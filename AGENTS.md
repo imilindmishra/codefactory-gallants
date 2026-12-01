@@ -25,8 +25,8 @@ Operational notes for the build loop. Keep under 80 lines; not a diary.
   failure (mode `code-only`). Failures go into a marked section of `BLOCKED.md`.
 
 ## Config (`factory.toml`)
-- `[providers.*]`: base URLs and API key env-var NAMES, never values. Model IDs go here (M3.1).
-- `[repo]`, `[environment]`: target repo, base commit, base image digest. Install steps: the adapter.
+- `[providers.*]`: base URLs, API key env-var NAMES (never values), model IDs (M3.1). `[repo]`,
+  `[environment]`: target repo, base commit, base image digest. Install steps live in the adapter.
 
 ## Harbor 0.25.0 mechanics (R = live run, S = read in installed source)
 - R claims regenerate with `.venv/bin/factory mechanics` (fixture `tests/fixtures/mechanics_task`,
@@ -35,21 +35,18 @@ Operational notes for the build loop. Keep under 80 lines; not a diary.
 - PITFALL R: `harbor run` exits 0 even when the trial raised. Read
   `<out>/<timestamp>/<task>__<id>/result.json` (`exception_info`, `verifier_result`) and
   `exception.txt`. A missing `verifier_result` is the "null reward" case.
-- R: `harbor lint <dir>` and `harbor check <dir>` exist; `harbor tasks check` exits 1, "removed".
+- R: `harbor lint`/`harbor check <dir>` exist; `harbor tasks check` was removed (exit 1).
 - R: reward read from `/logs/verifier/reward.txt` (host copy `<trial>/verifier/`, with
   `test-stdout.txt`). S: `reward.json` wins over `reward.txt`; stale ones are removed first.
-- R: oracle uploads `solution/` to `/solution`, runs `solve.sh`; `/solution` is absent under nop.
-  Tests go to `/tests`. Both scripts run as root with cwd = image WORKDIR.
+- R: oracle runs `/solution/solve.sh` (absent under nop); tests go to `/tests`; root, cwd = WORKDIR.
 - DECIDED (2.0): `environment_mode = "separate"` (fresh verifier container, gets only artifacts) +
   `no-network`; lint clean on default rules (shared fails `shared-verifier`). Agent work crosses as
   `/logs/artifacts/agent.patch` from a `[[verifier.collect]]` hook. Fixture
   `tests/fixtures/separate_verifier_task`; a second image `<trial>__verifier__trial-main` is built.
-- R: `no-network` needs the `docker buildx` plugin (doctor checks it); without it the trial fails
-  "unknown flag: --file" while building Harbor's egress sidecar.
+- R: `no-network` needs the `docker buildx` plugin (doctor checks it): else "unknown flag: --file".
 - PITFALL R: under no-network a raw TCP connect still SUCCEEDS (sidecar proxy). Prove "no network"
   with an application reply (HTTP), never with a connect.
-- R: top-level `base_commit` fails lint (`unknown-config-field`); under `[metadata]` it is clean
-  (noted in HUMAN_TODO.md; no guide template in `specs/`).
+- R: top-level `base_commit` fails lint (`unknown-config-field`); `[metadata]` is clean (HUMAN_TODO.md).
 - R: tag 8.5.1 peels to cf19179e… (the base commit); it is annotated (tag object 57292a9…).
 
 ## Target repo and image

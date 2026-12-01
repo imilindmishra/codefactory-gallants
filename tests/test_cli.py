@@ -71,3 +71,8 @@ def test_pipeline_code_names_no_target_repository():
         if "adapters" not in p.parts and re.search(r"\bclick\b", p.read_text(), re.I)
     ]
     assert offenders == []
+
+
+def test_agents_md_stays_under_80_lines():
+    """PROMPT.md section 2: keep AGENTS.md under 80 lines; it is not a diary."""
+    assert len((REPO / "AGENTS.md").read_text().splitlines()) < 80
