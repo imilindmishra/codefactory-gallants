@@ -4,18 +4,35 @@ from __future__ import annotations
 
 import argparse
 import re
+import sys
 from collections.abc import Sequence
 from pathlib import Path
 
 from factory import __version__, doctor, mechanics
 
-ROOT = Path(__file__).resolve().parent.parent
-PLAN = ROOT / "IMPLEMENTATION_PLAN.md"
-EVIDENCE = ROOT / "output" / "evidence"
+CONFIG = "factory.toml"
+PLAN = "IMPLEMENTATION_PLAN.md"
+
+
+class UsageError(Exception):
+    """A problem the user fixes; printed as one line, exit 2, no traceback."""
+
+
+def find_root(start: Path) -> Path:
+    """The nearest directory at or above start that holds factory.toml.
+
+    Found from the working directory, not from this file, so the command also works from a
+    non-editable install whose code lives in site-packages.
+    """
+    for candidate in (start, *start.parents):
+        if (candidate / CONFIG).is_file():
+            return candidate
+    raise UsageError(f"no {CONFIG} in {start} or any parent; run factory inside the project")
+
 
 _MILESTONE = re.compile(r"^\*\*(M\d+) (.+?)\*\*")
 # A marker counts only directly after the item id: "- [ ] 3.8 needs-key: ...".
-_ITEM = re.compile(r"^- \[( |x)\] \S+ (needs-key|blocked)?")
+_ITEM = re.compile(r"^- \[( |x|X)\] \S+ (needs-key|blocked)?")
 
 
 def milestone_table(plan_text: str) -> list[dict]:
@@ -27,7 +44,7 @@ def milestone_table(plan_text: str) -> list[dict]:
                 {"id": m[1], "title": m[2], "done": 0, "needs_key": 0, "blocked": 0, "open": 0}
             )
         elif (m := _ITEM.match(line)) and rows:
-            if m[1] == "x":
+            if m[1] in "xX":
                 key = "done"
             else:
                 key = {"needs-key": "needs_key", "blocked": "blocked", None: "open"}[m[2]]
@@ -35,36 +52,46 @@ def milestone_table(plan_text: str) -> list[dict]:
     return rows
 
 
-def cmd_status(_args: argparse.Namespace) -> int:
+def cmd_status(root: Path) -> int:
+    plan = root / PLAN
+    if not plan.is_file():
+        raise UsageError(f"no {PLAN} in {root}")
     print(f"{'milestone':<34}{'done':>5}{'needs-key':>10}{'blocked':>8}{'open':>5}")
-    for r in milestone_table(PLAN.read_text()):
+    for r in milestone_table(plan.read_text()):
         name = f"{r['id']} {r['title']}"
         print(f"{name:<34}{r['done']:>5}{r['needs_key']:>10}{r['blocked']:>8}{r['open']:>5}")
-    files = [p for p in EVIDENCE.rglob("*.json")] if EVIDENCE.is_dir() else []
+    evidence = root / "output" / "evidence"
+    files = list(evidence.rglob("*.json")) if evidence.is_dir() else []
     if files:
         latest = max(files, key=lambda p: p.stat().st_mtime)
-        print(f"latest evidence: {latest.relative_to(ROOT)}")
+        print(f"latest evidence: {latest.relative_to(root)}")
     else:
         print("latest evidence: none yet")
     return 0
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="factory", description="Click Task Factory")
+    parser = argparse.ArgumentParser(
+        prog="factory", description="Generates and validates Harbor feature-development tasks."
+    )
     parser.add_argument("--version", action="version", version=f"factory {__version__}")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("status", help="milestone table and latest evidence").set_defaults(
         func=cmd_status
     )
     sub.add_parser("doctor", help="check the host; writes reports/env.json").set_defaults(
-        func=lambda _args: doctor.run(ROOT)
+        func=doctor.run
     )
     sub.add_parser(
         "mechanics", help="rerun the Harbor mechanics fixture; writes reports/harbor_mechanics.json"
-    ).set_defaults(func=lambda _args: mechanics.run(ROOT))
+    ).set_defaults(func=mechanics.run)
     return parser
 
 
 def main(argv: Sequence[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
-    return args.func(args)
+    try:
+        return args.func(find_root(Path.cwd()))
+    except UsageError as exc:
+        print(f"factory: error: {exc}", file=sys.stderr)
+        return 2

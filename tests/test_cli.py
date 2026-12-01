@@ -1,6 +1,11 @@
+import re
+from pathlib import Path
+
 import pytest
 
-from factory.cli import main, milestone_table
+from factory.cli import build_parser, main, milestone_table
+
+REPO = Path(__file__).resolve().parent.parent
 
 PLAN = """\
 **M0 Bootstrap**
@@ -11,6 +16,7 @@ PLAN = """\
 - [ ] 3.8 needs-key: live model
 - [ ] 3.9 blocked: see BLOCKED.md
 - [x] 3.1 built
+- [X] 3.2 built, capital X
 """
 
 
@@ -18,10 +24,11 @@ def test_milestone_table_counts_each_state():
     m0, m3 = milestone_table(PLAN)
     assert (m0["id"], m0["title"]) == ("M0", "Bootstrap")
     assert (m0["done"], m0["open"], m0["needs_key"], m0["blocked"]) == (1, 1, 0, 0)
-    assert (m3["done"], m3["open"], m3["needs_key"], m3["blocked"]) == (1, 0, 1, 1)
+    assert (m3["done"], m3["open"], m3["needs_key"], m3["blocked"]) == (2, 0, 1, 1)
 
 
-def test_status_runs_on_real_plan(capsys):
+def test_status_finds_project_root_from_a_subdirectory(capsys, monkeypatch):
+    monkeypatch.chdir(REPO / "tests")
     assert main(["status"]) == 0
     out = capsys.readouterr().out
     assert "M0 Bootstrap" in out and "latest evidence" in out
@@ -31,3 +38,36 @@ def test_unknown_command_is_rejected():
     with pytest.raises(SystemExit) as exc:
         main(["no-such-command"])
     assert exc.value.code == 2
+
+
+def test_outside_a_project_is_one_line_exit_2(tmp_path, monkeypatch, capsys):
+    monkeypatch.chdir(tmp_path)
+    assert main(["status"]) == 2
+    err = capsys.readouterr().err
+    assert err.count("\n") == 1 and "factory.toml" in err and "Traceback" not in err
+
+
+def test_missing_plan_is_one_line_exit_2(tmp_path, monkeypatch, capsys):
+    (tmp_path / "factory.toml").write_text("")
+    monkeypatch.chdir(tmp_path)
+    assert main(["status"]) == 2
+    assert "IMPLEMENTATION_PLAN.md" in capsys.readouterr().err
+
+
+def test_version_and_help_work_outside_a_project(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    for flag in ("--version", "--help"):
+        with pytest.raises(SystemExit) as exc:
+            main([flag])
+        assert exc.value.code == 0
+
+
+def test_pipeline_code_names_no_target_repository():
+    """Hard rule 5: repo specifics live in factory/adapters/<repo>.py, config and prompts."""
+    assert "click" not in build_parser().description.lower()
+    offenders = [
+        str(p.relative_to(REPO))
+        for p in (REPO / "factory").rglob("*.py")
+        if "adapters" not in p.parts and re.search(r"\bclick\b", p.read_text(), re.I)
+    ]
+    assert offenders == []

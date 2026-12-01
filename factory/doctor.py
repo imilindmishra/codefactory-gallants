@@ -12,24 +12,36 @@ import sys
 import tomllib
 from pathlib import Path
 
+from factory import harbor
+
 START, END = "<!-- doctor:start -->", "<!-- doctor:end -->"
 
 
 def _run(cmd: list[str]) -> tuple[int, str]:
-    """Return (exit code, last output line); 127 when the tool is not installed."""
+    """Return (exit code, last line); 127 when the tool is not installed.
+
+    The line comes from stdout on success, so a stray stderr warning never stands in for a
+    version; on failure it comes from stderr, which is where the reason is.
+    """
     try:
         p = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
     except FileNotFoundError:
         return 127, f"{cmd[0]}: not found"
     except subprocess.TimeoutExpired:
         return 124, f"{cmd[0]}: timed out"
-    lines = (p.stdout + p.stderr).strip().splitlines()
+    text = p.stdout if p.returncode == 0 else (p.stderr or p.stdout)
+    lines = text.strip().splitlines()
     return p.returncode, lines[-1].strip() if lines else ""
 
 
-def _harbor_exe() -> str:
-    beside = Path(sys.executable).parent / "harbor"
-    return str(beside) if beside.exists() else "harbor"
+def _free_gb(path: Path) -> float:
+    """Free space on the filesystem holding path, from its nearest existing ancestor."""
+    for candidate in (path, *path.parents):
+        try:
+            return shutil.disk_usage(candidate).free / 1e9
+        except OSError:
+            continue
+    raise OSError(f"no readable ancestor of {path}")
 
 
 def collect(root: Path) -> dict:
@@ -47,12 +59,14 @@ def collect(root: Path) -> dict:
     add("git", rc == 0, out)
 
     rc, out = _run(["docker", "info", "--format", "{{.ServerVersion}}"])
-    add("docker_daemon", rc == 0, out if rc == 0 else f"daemon not reachable: {out}")
+    # Older clients exit 0 with an empty answer when the daemon is down.
+    daemon_up = rc == 0 and bool(out)
+    add("docker_daemon", daemon_up, out if daemon_up else f"daemon not reachable: {out or 'empty'}")
 
     rc, out = _run(["docker", "buildx", "version"])
     add("docker_buildx", rc == 0, out if rc == 0 else "plugin missing (Harbor no-network needs it)")
 
-    rc, out = _run([_harbor_exe(), "--version"])
+    rc, out = _run([harbor.harbor_exe(), "--version"])
     prefix = want["harbor_version_prefix"]
     version = re.search(r"\d+\.\d+\.\d+\S*", out)
     add(
@@ -61,12 +75,16 @@ def collect(root: Path) -> dict:
         f"{version[0] if version else out} (need {prefix}x)",
     )
 
-    free_gb = shutil.disk_usage(root).free / 1e9
-    add(
-        "disk_space",
-        free_gb >= want["min_free_gb"],
-        f"{free_gb:.1f} GB free (need {want['min_free_gb']})",
-    )
+    # Images and build cache land under Docker's root dir, often a different filesystem.
+    disks = {"disk_space": root}
+    if daemon_up:
+        rc, docker_root = _run(["docker", "info", "--format", "{{.DockerRootDir}}"])
+        if rc == 0 and docker_root:
+            disks["docker_disk_space"] = Path(docker_root)
+    for name, path in disks.items():
+        free_gb = _free_gb(path)
+        need = want["min_free_gb"]
+        add(name, free_gb >= need, f"{free_gb:.1f} GB free at {path} (need {need})")
 
     # Names only: the value of a key is never read into the report.
     api_keys = {

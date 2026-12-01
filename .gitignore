@@ -7,3 +7,4 @@ __pycache__/
 /click/
 # machine-specific, rewritten by every `factory doctor`
 reports/env.json
+build/

@@ -27,6 +27,8 @@ Operational notes for the build loop. Keep under 80 lines; not a diary.
   stamp `.venv/.installed`. Every other target depends on the stamp, so a fresh clone needs only `make check`.
 - `make lock` after changing dependencies in pyproject.toml (rewrites constraints.txt from `.venv`).
 - `make check`: ruff check, ruff format --check, pytest. Run `.venv/bin/python -m ruff format .` before it.
+- `factory` finds the project by walking up from the working directory to `factory.toml`; outside a
+  project it prints one line and exits 2. Raise `cli.UsageError` for user errors, never a traceback.
 - `make status`: milestone table. `probe`/`generate`/`reproduce`/`verify` fail with
   "invalid choice" until their subcommand is built; add subcommands in `factory/cli.py`.
 - `.venv/bin/factory doctor`: host checks; writes `reports/env.json` (gitignored, machine-specific).
