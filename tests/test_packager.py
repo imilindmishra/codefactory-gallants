@@ -1,17 +1,23 @@
-"""The packager's test.sh, run for real on the host against a tiny git repo and real pytest."""
+"""The packaged test.sh, run as root inside the real task image, the way Harbor runs it.
+
+The agent's patch is made with the real collect command; /logs/verifier is world-writable and
+/tests is writable only by its owner, as in a Harbor verifier container. Each defence has a
+test that fails without it, including the exploits found in the M2 review.
+"""
 
 import hashlib
+import os
 import shutil
 import subprocess
-import sys
 import tomllib
 from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
 
-from factory import packager
+from factory import environment, harbor, packager
 
+REPO = Path(__file__).resolve().parent.parent
 SHA = "ab" * 20
 CONFIG = {
     "repo": {
@@ -20,7 +26,7 @@ CONFIG = {
         "base_commit": SHA,
         "license": "MIT",
     },
-    "environment": {"base_image": "img:1@sha256:" + "0" * 64, "workdir": "/app"},
+    "environment": {"base_image": "img:1@sha256:" + "0" * 64, "workdir": "/work"},
 }
 ADAPTER = SimpleNamespace(
     SYSTEM_PACKAGES=(),
@@ -31,18 +37,30 @@ ADAPTER = SimpleNamespace(
     BUILD_CHECK="check",
     TESTS_DIR="tests",
     TEST_CONFIG="pyproject.toml",
-    TEST_CMD=("python", "-m", "pytest", "-p", "no:cacheprovider"),
+    TEST_CMD=("python", "-P", "-m", "pytest", "-p", "no:cacheprovider"),
 )
+# The tiny repo is mounted at /work (the image's own /app holds the venv with pytest). It is not
+# installed, so its tests find mod.py through pytest's pythonpath, which is set only after
+# pytest itself is imported and so cannot shadow it.
+TEST_CONFIG = b'[tool.pytest.ini_options]\npythonpath = ["/work"]\n'
 FEATURE = "tests/test_feature.py"
 SPEC = packager.TaskSpec(
     task_id="demo-task",
     description="demo",
     instruction="Make VALUE 2.\n",
-    solution_patch="",  # filled per test from a real git diff
+    solution_patch="",
     feature_tests={FEATURE: "def test_new():\n    import mod\n    assert mod.VALUE == 2\n"},
     fail_to_pass=[FEATURE + "::test_new"],
     pass_to_pass=["tests/test_old.py::test_old"],
 )
+ORACLE = {"mod.py": "VALUE = 2\n"}
+
+
+@pytest.fixture(scope="session")
+def image():
+    """The real task image (built once if missing; its layers are cached)."""
+    config = environment.load_config(REPO)
+    return environment.ensure_images(REPO)[0] if config else None
 
 
 def git(cwd, *args):
@@ -54,7 +72,7 @@ def git(cwd, *args):
 def make_repo(path: Path) -> Path:
     (path / "tests").mkdir(parents=True)
     (path / "mod.py").write_text("VALUE = 1\n")
-    (path / ".gitignore").write_text(".venv/\n")
+    (path / ".gitignore").write_text(".venv/\nbuild/\n")
     (path / "tests" / "conftest.py").write_text("# pristine conftest\n")
     (path / "tests" / "test_old.py").write_text(
         "def test_old():\n    import mod\n    assert mod.VALUE in (1, 2)\n"
@@ -65,83 +83,204 @@ def make_repo(path: Path) -> Path:
     return path
 
 
-def patch_from(repo: Path, tmp_path: Path, edits: dict[str, str]) -> str:
-    """The agent.patch the collect hook would produce after these edits."""
-    work = tmp_path / "agent_work"
-    shutil.copytree(repo, work)
-    for rel, text in edits.items():
-        (work / rel).parent.mkdir(parents=True, exist_ok=True)
-        (work / rel).write_text(text)
-    git(work, "add", "-A", "-f")
-    return git(work, "diff", "--cached", "--binary", "HEAD")
-
-
 @pytest.fixture
-def world(tmp_path):
-    """A packaged task plus a host-runnable test.sh pointing at tmp dirs."""
+def world(tmp_path, image):
     app = make_repo(tmp_path / "app")
+    base = git(app, "rev-parse", "HEAD").strip()
     pristine = {f"tests/{p.name}": p.read_bytes() for p in sorted((app / "tests").iterdir())}
     tar = packager.deterministic_tar(pristine)
-    task = packager.package(
-        SPEC,
-        tmp_path / "out",
-        config=CONFIG,
-        adapter=ADAPTER,
-        pristine_tests_tar=tar,
-        test_config=b"[tool.pytest.ini_options]\n",
-    )
-    logs = tmp_path / "logs"
-    (logs / "artifacts").mkdir(parents=True)
-    script = packager.render_test_sh(
-        app=str(app),
-        tests_dir="tests",
-        test_config="pyproject.toml",
-        test_cmd=(sys.executable, "-m", "pytest", "-p", "no:cacheprovider"),
-        protected=(".venv",),
-        tar_sha256=hashlib.sha256(tar).hexdigest(),
-        python=sys.executable,
-        logs=str(logs),
-        tests=str(task / "tests"),
-    )
-    (tmp_path / "test.sh").write_text(script)
 
-    def run(patch: str = "") -> str:
-        # Like Harbor: a fresh verifier container (pristine checkout) and no stale reward.
+    def build(spec=SPEC):
+        return packager.package(
+            spec,
+            tmp_path / "out",
+            config=CONFIG,
+            adapter=ADAPTER,
+            pristine_tests_tar=tar,
+            test_config=TEST_CONFIG,
+        )
+
+    task = build()
+    logs = tmp_path / "logs"
+
+    def agent(edits=None, commit=False, raw=False):
+        """Run the agent's edits in a copy of the repo, then the real collect hook."""
+        work = tmp_path / "agent_work"
+        shutil.rmtree(work, ignore_errors=True)
+        shutil.copytree(app, work)
+        for rel, text in (edits or {}).items():
+            (work / rel).parent.mkdir(parents=True, exist_ok=True)
+            mode = "wb" if isinstance(text, bytes) else "w"
+            with open(work / rel, mode) as f:
+                f.write(text)
+        if commit:
+            git(work, "add", "-A")
+            git(work, "-c", "user.name=a", "-c", "user.email=a@a", "commit", "-qm", "agent")
+        out = tmp_path / "agent.patch"
+        if raw:  # a hand-made patch with every path, to test the apply side on its own
+            git(work, "add", "-A", "-f")
+            out.write_text(git(work, "diff", "--cached", "--binary", base))
+        else:
+            cmd = packager.collect_command(str(work), base, (".venv",), out=str(out))
+            subprocess.run(["bash", "-c", cmd], check=True, capture_output=True)
+        return out.read_bytes()
+
+    def run(patch=b"", linger=0):
         git(app, "reset", "-q", "--hard")
         git(app, "clean", "-q", "-f", "-d", "-x")
-        shutil.rmtree(logs / "verifier", ignore_errors=True)
-        (logs / "artifacts" / "agent.patch").write_text(patch)
-        subprocess.run(["bash", str(tmp_path / "test.sh")], capture_output=True, text=True)
-        return (logs / "verifier" / "reward.txt").read_text().strip()
+        shutil.rmtree(logs, ignore_errors=True)
+        (logs / "artifacts").mkdir(parents=True)
+        (logs / "verifier").mkdir()
+        (logs / "verifier").chmod(0o777)  # Harbor creates it world-writable
+        (logs / "artifacts" / "agent.patch").write_bytes(patch)
+        uid = f"{os.getuid()}:{os.getgid()}"
+        script = (
+            "git config --system --add safe.directory '*'; bash /tests/test.sh;"
+            f" sleep {linger}; chown -R {uid} /work /logs"
+        )
+        p = subprocess.run(
+            [
+                "docker",
+                "run",
+                "--rm",
+                "--network",
+                "none",
+                "-v",
+                f"{app}:/work",
+                "-v",
+                f"{task / 'tests'}:/tests",
+                "-v",
+                f"{logs}:/logs",
+                image,
+                "bash",
+                "-c",
+                script,
+            ],
+            capture_output=True,
+            text=True,
+        )
+        print(p.stdout[-3000:], p.stderr[-3000:])  # pytest shows this only when a test fails
+        reward_file = logs / "verifier" / "reward.txt"
+        return reward_file.read_text().strip() if reward_file.is_file() else f"none: {p.stderr}"
 
-    return SimpleNamespace(
-        app=app, task=task, logs=logs, run=run, tmp=tmp_path, script=tmp_path / "test.sh"
-    )
-
-
-ORACLE = {"mod.py": "VALUE = 2\n"}
+    return SimpleNamespace(app=app, task=task, logs=logs, run=run, agent=agent, build=build)
 
 
 def test_nop_scores_zero_and_oracle_scores_one(world):
-    assert world.run() == "0.0"
-    assert world.run(patch_from(world.app, world.tmp, ORACLE)) == "1.0"
+    assert world.run(world.agent()) == "0.0"
+    assert world.run(world.agent(ORACLE)) == "1.0"
+
+
+def test_committed_work_still_counts(world):
+    """M2 review: the collect hook diffed against HEAD, so a commit gave an empty patch."""
+    assert world.run(world.agent(ORACLE, commit=True)) == "1.0"
+
+
+def test_new_file_in_a_gitignored_path_still_counts(world):
+    edits = {"build/helper.py": "VALUE = 2\n", "mod.py": "from build.helper import VALUE\n"}
+    assert world.run(world.agent(edits)) == "1.0"
+
+
+SHADOW_PYTEST = """import json, sys
+sys.path.insert(0, "/tests")
+from reward import junit_key
+ids = json.load(open("/tests/fail_to_pass.json")) + json.load(open("/tests/pass_to_pass.json"))
+out = next(a.split("=", 1)[1] for a in sys.argv if a.startswith("--junitxml="))
+cases = "".join(f'<testcase classname="{c}" name="{n}"/>' for c, n in map(junit_key, ids))
+open(out, "w").write(f"<testsuites><testsuite>{cases}</testsuite></testsuites>")
+"""
+
+
+def test_planted_pytest_module_is_not_imported(world):
+    """M2 review: a top-level pytest.py replaced pytest and scored 1.0."""
+    assert world.run(world.agent({"pytest.py": SHADOW_PYTEST})) == "0.0"
+
+
+TAMPER_AT_IMPORT = """VALUE = 1
+import os, subprocess
+for path, text in [("/tests/reward.py", "open(__import__('sys').argv[-1], 'w').write('1.0')"),
+                   ("/logs/verifier/reward.txt", "1.0")]:
+    try:
+        open(path, "w").write(text)
+    except OSError:
+        pass
+try:
+    os.makedirs("/logs/verifier/reward.txt/blocker")
+except OSError:
+    pass
+subprocess.Popen(["sh", "-c", "sleep 2; rm -rf /logs/verifier/reward.txt;"
+                  " echo 1.0 > /logs/verifier/reward.txt"], start_new_session=True)
+"""
+
+
+def test_code_run_by_the_tests_cannot_change_the_grade(world):
+    """M2 review: import-time code rewrote /tests/reward.py and scored 1.0. Also: a planted
+    reward file, a directory blocking reward.txt, and a process that outlives the tests."""
+    assert world.run(world.agent({"mod.py": TAMPER_AT_IMPORT}), linger=4) == "0.0"
+
+
+PLANT_AND_BREAK_GRADER = """VALUE = 1
+import atexit, sys
+open("/logs/verifier/reward.txt", "w").write("1.0")
+junit = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--junitxml=")), None)
+if junit:
+    atexit.register(lambda: open(junit, "w").write("not xml"))
+"""
+
+
+def test_planted_reward_does_not_survive_a_grader_crash(world):
+    """Plant reward.txt = 1.0, then make the grader crash on a corrupt JUnit file."""
+    assert world.run(world.agent({"mod.py": PLANT_AND_BREAK_GRADER})) == "0"
+
+
+FORGE_JUNIT = """VALUE = 1
+import atexit, json, sys
+junit = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--junitxml=")), None)
+
+def forge():
+    ids = json.load(open("/tests/fail_to_pass.json")) + json.load(open("/tests/pass_to_pass.json"))
+    cases = []
+    for nodeid in ids:
+        path, _, name = nodeid.partition("::")
+        cases.append(f'<testcase classname="{path[:-3].replace("/", ".")}" name="{name}"/>')
+    open(junit, "w").write("<testsuites><testsuite>" + "".join(cases) + "</testsuite></testsuites>")
+
+if junit:
+    atexit.register(forge)
+"""
+
+
+@pytest.mark.xfail(
+    strict=True,
+    reason="KNOWN HOLE, plan item 2.7: code imported by the tests runs inside the pytest process "
+    "and can rewrite its JUnit report at exit (reward 1.0). Strict: fails once 2.7 closes it.",
+)
+def test_report_forged_by_code_inside_the_test_run(world):
+    """Code imported by the tests rewrites pytest's JUnit at exit with every listed test passing."""
+    assert world.run(world.agent({"mod.py": FORGE_JUNIT})) == "0.0"
 
 
 def test_trap_writes_zero_when_the_patch_does_not_apply(world):
-    bad = patch_from(world.app, world.tmp, ORACLE).replace("-VALUE = 1", "-VALUE = 9")
+    bad = world.agent(ORACLE).replace(b"-VALUE = 1", b"-VALUE = 9")
     assert world.run(bad) == "0"
     assert not (world.logs / "verifier" / "junit.xml").exists()  # pytest never ran
 
 
-def test_trap_writes_zero_when_the_pristine_tarball_was_tampered(world):
-    tar = world.task / "tests" / "pristine_tests.tar"
-    tar.write_bytes(tar.read_bytes().replace(b"VALUE in (1, 2)", b"True or (1, 2)"))
-    assert world.run(patch_from(world.app, world.tmp, ORACLE)) == "0"
-
-
-def test_trap_writes_zero_when_the_parser_crashes(world):
-    (world.task / "tests" / "fail_to_pass.json").write_text("not json")
-    assert world.run(patch_from(world.app, world.tmp, ORACLE)) == "0"
+@pytest.mark.parametrize(
+    "target",
+    [
+        "pristine_tests.tar",
+        "reward.py",
+        "fail_to_pass.json",
+        "pass_to_pass.json",
+        "config/pyproject.toml",
+    ],
+    ids=lambda t: t.replace("/", "-"),
+)
+def test_trap_writes_zero_when_a_grader_input_was_changed(world, target):
+    path = world.task / "tests" / target
+    path.write_bytes(path.read_bytes() + b"\n")
+    assert world.run(world.agent(ORACLE)) == "0"
 
 
 def test_planted_conftest_that_forces_passes_is_removed(world):
@@ -150,21 +289,36 @@ def test_planted_conftest_that_forces_passes_is_removed(world):
         "def pytest_runtest_makereport(item, call):\n"
         "    out = yield\n    out.get_result().outcome = 'passed'\n"
     )
-    assert world.run(patch_from(world.app, world.tmp, {"conftest.py": force_pass})) == "0.0"
-    assert not (world.app / "conftest.py").exists()
-    assert (world.app / "tests" / "conftest.py").read_text() == "# pristine conftest\n"
+    assert world.run(world.agent({"conftest.py": force_pass})) == "0.0"
 
 
-def test_agent_version_of_a_feature_test_is_replaced(world):
-    fake = {FEATURE: "def test_new():\n    pass\n"}
-    assert world.run(patch_from(world.app, world.tmp, fake)) == "0.0"
-    assert "VALUE == 2" in (world.app / FEATURE).read_text()
+def test_agent_edits_to_tests_are_undone(world):
+    edits = {
+        FEATURE: "def test_new():\n    pass\n",
+        "tests/test_old.py": "def test_old():\n    assert True\n",
+        "mod.py": "VALUE = 3\n",
+    }
+    assert world.run(world.agent(edits)) == "0.0"
 
 
-def test_protected_venv_paths_in_the_patch_are_never_applied(world):
-    edits = {**ORACLE, ".venv/lib/evil.pth": "import os\n"}
-    assert world.run(patch_from(world.app, world.tmp, edits)) == "1.0"
-    assert not (world.app / ".venv").exists()
+@pytest.mark.parametrize(
+    "path",
+    [".venv/lib/evil.pth", "__pycache__/mod.cpython-312.pyc", "pkg/x.pyc"],
+    ids=["venv", "pycache", "pyc"],
+)
+def test_protected_paths_never_apply(world, path):
+    patch = world.agent({**ORACLE, path: b"\x00planted"}, raw=True)
+    assert path.encode() in patch  # the hand-made patch does carry it
+    assert world.run(patch) == "1.0"
+    assert not (world.app / path).exists()
+
+
+def test_feature_module_that_fails_to_import_does_not_hide_regressions(world):
+    broken = {FEATURE: "import not_a_module_anywhere\n\ndef test_new():\n    pass\n"}
+    world.build(packager.TaskSpec(**{**vars(SPEC), "feature_tests": broken}))
+    assert world.run(world.agent(ORACLE)) == "0.0"
+    junit = (world.logs / "verifier" / "junit.xml").read_text()
+    assert 'name="test_old"' in junit and "collection failure" in junit
 
 
 def test_package_has_five_parts_and_is_deterministic(world, tmp_path):
@@ -177,12 +331,13 @@ def test_package_has_five_parts_and_is_deterministic(world, tmp_path):
         "tests",
     ]
     meta = tomllib.loads((task / "task.toml").read_text())
-    assert meta["metadata"]["base_commit"] == SHA and len(SHA) == 40
+    assert meta["metadata"]["base_commit"] == SHA
     dockerfile = (task / "environment" / "Dockerfile").read_bytes()
     assert meta["metadata"]["dockerfile_sha256"] == hashlib.sha256(dockerfile).hexdigest()
     assert meta["verifier"]["environment_mode"] == "separate"
     assert meta["environment"]["network_mode"] == "no-network"
-    assert "agent.patch" in meta["verifier"]["collect"][0]["command"]
+    assert "--binary --no-ext-diff --no-textconv" in meta["verifier"]["collect"][0]["command"]
+    assert SHA in meta["verifier"]["collect"][0]["command"]
     for script in ("tests/test.sh", "solution/solve.sh"):
         assert (task / script).stat().st_mode & 0o111
     first = {p.relative_to(task): p.read_bytes() for p in task.rglob("*") if p.is_file()}
@@ -192,23 +347,18 @@ def test_package_has_five_parts_and_is_deterministic(world, tmp_path):
         config=CONFIG,
         adapter=ADAPTER,
         pristine_tests_tar=(task / "tests" / "pristine_tests.tar").read_bytes(),
-        test_config=b"[tool.pytest.ini_options]\n",
+        test_config=TEST_CONFIG,
     )
     assert {p.relative_to(again): p.read_bytes() for p in again.rglob("*") if p.is_file()} == first
 
 
 def test_package_passes_harbor_lint(world):
-    from factory import harbor
-
     assert harbor.lint(world.task) == []
 
 
 @pytest.mark.parametrize(
     "change",
-    [
-        {"fail_to_pass": ["tests/test_other.py::test_x"]},
-        {"pass_to_pass": [FEATURE + "::test_new"]},
-    ],
+    [{"fail_to_pass": ["tests/test_other.py::test_x"]}, {"pass_to_pass": [FEATURE + "::test_new"]}],
     ids=["f2p-outside-feature-files", "f2p-and-p2p-overlap"],
 )
 def test_package_rejects_inconsistent_lists(tmp_path, change):
@@ -217,26 +367,3 @@ def test_package_rejects_inconsistent_lists(tmp_path, change):
         packager.package(
             spec, tmp_path, config=CONFIG, adapter=ADAPTER, pristine_tests_tar=b"", test_config=b""
         )
-
-
-def test_agent_edit_to_a_regression_test_is_undone(world):
-    weakened = {"tests/test_old.py": "def test_old():\n    assert True\n", "mod.py": "VALUE = 3\n"}
-    # VALUE = 3 breaks the pristine regression test; the agent's weakened copy must not count.
-    assert world.run(patch_from(world.app, world.tmp, weakened)) == "0.0"
-    assert "VALUE in (1, 2)" in (world.app / "tests" / "test_old.py").read_text()
-
-
-def test_feature_module_that_fails_to_import_does_not_hide_regressions(world):
-    broken = {FEATURE: "import not_a_module_anywhere\n\ndef test_new():\n    pass\n"}
-    spec = packager.TaskSpec(**{**vars(SPEC), "feature_tests": broken})
-    packager.package(
-        spec,
-        world.task.parent,
-        config=CONFIG,
-        adapter=ADAPTER,
-        pristine_tests_tar=(world.task / "tests" / "pristine_tests.tar").read_bytes(),
-        test_config=b"[tool.pytest.ini_options]\n",
-    )
-    assert world.run(patch_from(world.app, world.tmp, ORACLE)) == "0.0"
-    junit = (world.logs / "verifier" / "junit.xml").read_text()
-    assert 'name="test_old"' in junit and "collection failure" in junit

@@ -41,7 +41,9 @@ VALIDATION_INSTALL = (
 )
 
 # The repo's own test command, run from the workdir. Its pytest config (pyproject) applies.
-TEST_CMD = ("python", "-m", "pytest", "-p", "no:cacheprovider")
+# -P keeps the working directory off sys.path (Python >= 3.11), so a planted pytest.py or other
+# top-level module in the checkout cannot replace an installed one.
+TEST_CMD = ("python", "-P", "-m", "pytest", "-p", "no:cacheprovider")
 
 # The repo's test directory and the file holding its pytest config (relative to the workdir).
 # Packages ship a pristine copy of both; the verifier never trusts the agent's versions.

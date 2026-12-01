@@ -18,9 +18,8 @@ Operational notes for the build loop. Keep under 80 lines; not a diary.
 - `make install [PYTHON=python3.12]` creates `.venv`, installs with `-c constraints.txt`, writes stamp
   `.venv/.installed` (every target depends on it). `make lock` after changing pyproject dependencies.
 - `make check`: ruff check, ruff format --check, pytest. Run `.venv/bin/python -m ruff format .` first.
-- `factory` walks up from the working directory to `factory.toml`; outside a project: one line, exit 2.
-  Raise `cli.UsageError` for user errors, never a traceback. Add subcommands in `factory/cli.py`;
-  `make probe/generate/reproduce/verify` fail with "invalid choice" until theirs exist.
+- `factory` walks up to `factory.toml`; user errors raise `cli.UsageError` (one line, exit 2). Add
+  subcommands in `factory/cli.py`; `make generate/reproduce/verify` fail until theirs exist.
 - `.venv/bin/factory doctor`: host checks -> `reports/env.json` (gitignored). Missing API key is not a
   failure (mode `code-only`). Failures go into a marked section of `BLOCKED.md`.
 
@@ -68,12 +67,13 @@ Operational notes for the build loop. Keep under 80 lines; not a diary.
 
 ## Packages (`factory/packager.py`, `factory/reward.py`)
 - `package(TaskSpec, ...)` writes the five parts; output bytes depend only on inputs (deterministic tar).
-- test.sh order: trap -> snapshot hook files -> apply agent.patch (venv excluded) -> check tarball
-  SHA -> restore tests -> delete new hook files -> copy feature tests -> pytest (explicit `-c`,
-  `--rootdir`, junit) -> `tests/reward.py` (stdlib only; shipped verbatim) writes reward.txt.
-- tests/test_packager.py runs the real test.sh on the host; each defence has a test that fails
-  without it. PITFALL: one module failing to import stops pytest's whole session (no results at
-  all), so test.sh passes `--continue-on-collection-errors`.
+- test.sh: trap -> check grader/list/config/tar SHA-256s (baked in) -> copy grader root-only ->
+  apply agent.patch (no venv, __pycache__, .pyc) -> restore tests -> delete new hook files -> feature
+  tests -> pytest as nobody (setpriv, `-P`) -> kill nobody's processes -> rm planted reward -> grader.
+- Collect hook diffs against the pinned base commit (`git add -A -f`), so committed work counts.
+- KNOWN HOLE (2.7): code imported during pytest can forge the JUnit report (strict xfail test).
+- tests/test_packager.py runs test.sh as root in the real image (tiny repo at /work, so the image's
+  /app/.venv stays visible); each defence has a test that fails without it. Probe runs as nobody too.
 - `factory package <spec_dir> <out>` (needs `factory probe` first) -> package; `factory validate <pkg>
   --gates G1,G2,G3 [--evidence-dir d]` (~3 min) -> gate JSON + per-test trial records. Golden fixture:
   `tests/fixtures/golden_task` -> `build/golden` (gitignored, never shipped) -> `reports/golden/`.

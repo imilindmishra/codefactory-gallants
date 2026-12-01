@@ -153,6 +153,7 @@
   ],
   "test_cmd": [
     "python",
+    "-P",
     "-m",
     "pytest",
     "-p",

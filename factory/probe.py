@@ -12,14 +12,13 @@ is collection-dependent: quarantined with the reason and kept out of the stable 
 from __future__ import annotations
 
 import json
-import os
 import shlex
 import subprocess
 import tempfile
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from factory import environment
+from factory import environment, packager
 from factory.reward import junit_key
 
 RUNS = 3
@@ -81,11 +80,13 @@ def _docker(
     image: str, workdir: str, out: Path, args: list[str], body: str = '"$@"'
 ) -> subprocess.CompletedProcess:
     """Run a bash body with args in a throwaway container with no network; /out is out."""
-    owner = f"{os.getuid()}:{os.getgid()}"
-    script = body + "; rc=$?; chown -R " + owner + " /out; exit $rc"
+    # Same user as the verifier's test run (packager.RUN_UID), so stable IDs are measured
+    # under the conditions they are graded in. out must be writable by that user.
+    out.chmod(0o777)
     return subprocess.run(
         ["docker", "run", "--rm", "--network", "none", "-w", workdir, "-v", f"{out}:/out"]
-        + [image, "bash", "-c", script, "probe", *args],
+        + ["--user", f"{packager.RUN_UID}:{packager.RUN_UID}", "-e", "HOME=/tmp"]
+        + [image, "bash", "-c", body, "probe", *args],
         capture_output=True,
         text=True,
     )
