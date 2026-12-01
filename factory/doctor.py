@@ -49,6 +49,9 @@ def collect(root: Path) -> dict:
     rc, out = _run(["docker", "info", "--format", "{{.ServerVersion}}"])
     add("docker_daemon", rc == 0, out if rc == 0 else f"daemon not reachable: {out}")
 
+    rc, out = _run(["docker", "buildx", "version"])
+    add("docker_buildx", rc == 0, out if rc == 0 else "plugin missing (Harbor no-network needs it)")
+
     rc, out = _run([_harbor_exe(), "--version"])
     prefix = want["harbor_version_prefix"]
     version = re.search(r"\d+\.\d+\.\d+\S*", out)

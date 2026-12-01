@@ -21,7 +21,11 @@ def root(tmp_path, monkeypatch):
 
 
 def fake_run(table):
-    return lambda cmd: table[cmd[0].rsplit("/", 1)[-1]]
+    def run(cmd):
+        key = "buildx" if cmd[:2] == ["docker", "buildx"] else cmd[0].rsplit("/", 1)[-1]
+        return table.get(key, (0, "buildx 0.30.1"))
+
+    return run
 
 
 def test_all_present_exits_zero_and_writes_env_json(root, monkeypatch):
@@ -50,8 +54,9 @@ def test_key_is_reported_by_name_never_by_value(root, monkeypatch):
         ("harbor", (127, "harbor: not found"), "harbor"),
         ("docker", (1, "Cannot connect to the Docker daemon"), "docker_daemon"),
         ("git", (127, "git: not found"), "git"),
+        ("buildx", (1, "docker: unknown command: docker buildx"), "docker_buildx"),
     ],
-    ids=["harbor-wrong-version", "harbor-absent", "docker-down", "git-absent"],
+    ids=["harbor-wrong-version", "harbor-absent", "docker-down", "git-absent", "buildx-absent"],
 )
 def test_missing_tool_fails_and_is_listed_in_blocked(root, monkeypatch, tool, result, name):
     monkeypatch.setattr(doctor, "_run", fake_run({**GOOD, tool: result}))

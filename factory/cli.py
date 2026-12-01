@@ -7,7 +7,7 @@ import re
 from collections.abc import Sequence
 from pathlib import Path
 
-from factory import __version__, doctor
+from factory import __version__, doctor, mechanics
 
 ROOT = Path(__file__).resolve().parent.parent
 PLAN = ROOT / "IMPLEMENTATION_PLAN.md"
@@ -59,6 +59,9 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("doctor", help="check the host; writes reports/env.json").set_defaults(
         func=lambda _args: doctor.run(ROOT)
     )
+    sub.add_parser(
+        "mechanics", help="rerun the Harbor mechanics fixture; writes reports/harbor_mechanics.json"
+    ).set_defaults(func=lambda _args: mechanics.run(ROOT))
     return parser
 
 
