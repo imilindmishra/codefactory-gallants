@@ -1,0 +1,16 @@
+# Factory configuration. Secrets are never stored here, only the names of the
+# environment variables that hold them.
+
+[doctor]
+harbor_version_prefix = "0.25."
+min_free_gb = 10
+
+# Any OpenAI-compatible endpoint. Change the provider here, not in code.
+[providers.primary]
+base_url = "https://api.openai.com/v1"
+api_key_env = "OPENAI_API_KEY"
+
+# Optional second vendor for the independent solver (agent C).
+[providers.secondary]
+base_url = "https://api.anthropic.com/v1"
+api_key_env = "ANTHROPIC_API_KEY"

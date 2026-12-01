@@ -6,7 +6,7 @@ Never start a milestone while an earlier one has an unchecked, unblocked item.
 
 **M0 Bootstrap**
 - [x] 0.1 Skeleton: `pyproject.toml`, `factory` entry point, packages per section 4, Makefile targets, ruff, pytest for the factory, `.gitignore` with `.env`. Accept: `make check` exits 0.
-- [ ] 0.2 `factory doctor`: Docker daemon, git, Harbor 0.25.x, Python, API key names present, disk space; writes `reports/env.json`. Accept: exits 0, or lists what is missing in `BLOCKED.md`.
+- [x] 0.2 `factory doctor`: Docker daemon, git, Harbor 0.25.x, Python, API key names present, disk space; writes `reports/env.json`. Accept: exits 0, or lists what is missing in `BLOCKED.md`.
 - [ ] 0.3 Confirm the Harbor mechanics in section 6. Accept: findings in `AGENTS.md`.
 
 **M1 Probe**

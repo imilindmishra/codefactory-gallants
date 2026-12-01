@@ -7,7 +7,7 @@ import re
 from collections.abc import Sequence
 from pathlib import Path
 
-from factory import __version__
+from factory import __version__, doctor
 
 ROOT = Path(__file__).resolve().parent.parent
 PLAN = ROOT / "IMPLEMENTATION_PLAN.md"
@@ -55,6 +55,9 @@ def build_parser() -> argparse.ArgumentParser:
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("status", help="milestone table and latest evidence").set_defaults(
         func=cmd_status
+    )
+    sub.add_parser("doctor", help="check the host; writes reports/env.json").set_defaults(
+        func=lambda _args: doctor.run(ROOT)
     )
     return parser
 

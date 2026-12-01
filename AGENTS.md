@@ -25,3 +25,9 @@ Operational notes for the build loop. Keep under 80 lines; not a diary.
 - `make check`: ruff check, ruff format --check, pytest. Run `.venv/bin/python -m ruff format .` before it.
 - `make status`: milestone table. `probe`/`generate`/`reproduce`/`verify` fail with
   "invalid choice" until their subcommand is built; add subcommands in `factory/cli.py`.
+- `.venv/bin/factory doctor`: host checks; writes `reports/env.json` (gitignored, machine-specific).
+  A missing API key is not a failure (mode `code-only`). Failures go into a marked section of `BLOCKED.md`.
+
+## Config
+- `factory.toml`: provider base URLs and API key env-var NAMES (`[providers.*]`), doctor thresholds.
+  Model IDs go here too (M3.1). Never put a key value in it.
