@@ -125,3 +125,7 @@ mistake = "Leaking global state between invocations"
 upstream = "pallets/click"
 third_party = ["janluke/cloup", "kdeldycke/click-extra", "click-contrib/click-option-group"]
 third_party_orgs = ["click-contrib"]
+
+# Solver A: attempts per card (each failed attempt is sent back with its errors).
+[solve]
+attempts = 3
