@@ -43,6 +43,11 @@ VALIDATION_INSTALL = (
 # The repo's own test command, run from the workdir. Its pytest config (pyproject) applies.
 TEST_CMD = ("python", "-m", "pytest", "-p", "no:cacheprovider")
 
+# The repo's test directory and the file holding its pytest config (relative to the workdir).
+# Packages ship a pristine copy of both; the verifier never trusts the agent's versions.
+TESTS_DIR = "tests"
+TEST_CONFIG = "pyproject.toml"
+
 # Extra arguments for a random-order run in the validation image; {seed} is filled in.
 RANDOM_ORDER_ARGS = ("-p", "randomly", "--randomly-seed={seed}")
 

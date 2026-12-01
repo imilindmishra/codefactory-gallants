@@ -20,19 +20,9 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 from factory import environment
+from factory.reward import junit_key
 
 RUNS = 3
-
-
-def junit_key(nodeid: str) -> tuple[str, str]:
-    """The (classname, name) pair pytest's JUnit XML writes for a node ID.
-
-    "tests/a/test_b.py::TestC::test_d[x::y]" -> ("tests.a.test_b.TestC", "test_d[x::y]")
-    """
-    head, bracket, params = nodeid.partition("[")
-    path, *scopes = head.split("::")
-    module = path.removesuffix(".py").replace("/", ".")
-    return ".".join([module, *scopes[:-1]]), scopes[-1] + bracket + params
 
 
 def outcomes(junit_xml: str, nodeids: list[str]) -> dict[str, str]:

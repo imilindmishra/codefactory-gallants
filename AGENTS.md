@@ -42,13 +42,10 @@ Operational notes for the build loop. Keep under 80 lines; not a diary.
   `test-stdout.txt`). S: `reward.json` wins over `reward.txt`; stale ones are removed first.
 - R: oracle uploads `solution/` to `/solution`, runs `solve.sh`; `/solution` is absent under nop.
   Tests go to `/tests`. Both scripts run as root with cwd = image WORKDIR.
-- S: verifier mode defaults to `shared` unless `[verifier.environment]` is set. `separate` runs
-  test.sh in a fresh container that gets only declared `artifacts`, not the agent's filesystem.
-- DECIDED (2.0): tasks use `environment_mode = "separate"` + `no-network`; lint is clean on default
-  rules (shared mode fails rule `shared-verifier`). Agent work crosses as `/logs/artifacts/agent.patch`
-  from a `[[verifier.collect]]` hook; test.sh applies it in a pristine container. Fixture:
-  `tests/fixtures/separate_verifier_task`. Separate mode builds a second image `<trial>__verifier__trial-main`.
-- S: `[environment].network_mode` defaults to `public` (`public`, `no-network`, `allowlist`).
+- DECIDED (2.0): `environment_mode = "separate"` (fresh verifier container, gets only artifacts) +
+  `no-network`; lint clean on default rules (shared fails `shared-verifier`). Agent work crosses as
+  `/logs/artifacts/agent.patch` from a `[[verifier.collect]]` hook. Fixture
+  `tests/fixtures/separate_verifier_task`; a second image `<trial>__verifier__trial-main` is built.
 - R: `no-network` needs the `docker buildx` plugin (doctor checks it); without it the trial fails
   "unknown flag: --file" while building Harbor's egress sidecar.
 - PITFALL R: under no-network a raw TCP connect still SUCCEEDS (the sidecar redirects all TCP to a
@@ -63,12 +60,11 @@ Operational notes for the build loop. Keep under 80 lines; not a diary.
   `tests-random` is for the validation image only. Image Python 3.12.16. uv 0.13.11 is COPY'd from
   a digest-pinned image. DEPARTURE: click is installed editable (tox tests a wheel) so agent edits
   to src/ are what tests import. `less` is a recorded decision (see adapter, HUMAN_TODO.md).
-- Image tags are content-addressed: `factory-env-click:<sha12>-<dockerfile sha8>`; the validation image
-  `factory-validate-click:...` adds `tests-random`. Changing the Dockerfile means a new tag, never stale reuse.
+- Image tags are content-addressed (`factory-env-click:<sha12>-<dockerfile sha8>`); the validation
+  image `factory-validate-click:...` adds `tests-random`. A changed Dockerfile is never served stale.
 - `.venv/bin/factory image [--no-cache]` (~1 min, network) builds the shipped image, checks HEAD,
   commits, refs, remotes; builds 3 wrong commits (tag name, short SHA, tag object id), which must
   fail; writes `reports/image.json` (image ID) and the rendered `reports/*.Dockerfile`.
-- The image needs `less` (adapter SYSTEM_PACKAGES): 24 pager tests fail without it.
 - `.venv/bin/factory probe` (~1 min): collect, 3 default-order runs, 1 random run (seed from the base
   commit), then each of the 43 test files alone -> `reports/probe.json`, `reports/stable_tests.json`.
   Base: 2459 collected (31000 stress deselected by click's addopts), 2373 stable, 25 skipped/xfail,
@@ -76,3 +72,11 @@ Operational notes for the build loop. Keep under 80 lines; not a diary.
 - PITFALL: `tests/test_utils/test_echo_via_pager.py` uses `click._termui_impl` without importing it.
   It is COLLECTION-dependent, not order-dependent: alone it fails (61 failed); collected with
   `test_echo.py` or `test_termui.py` it passes. Random seeds never catch it; subset runs do.
+
+## Packages (`factory/packager.py`, `factory/reward.py`)
+- `package(TaskSpec, ...)` writes the five parts; output bytes depend only on inputs (deterministic tar).
+- test.sh order: trap -> snapshot hook files -> apply agent.patch (venv excluded) -> check tarball
+  SHA -> restore tests -> delete new hook files -> copy feature tests -> pytest (explicit `-c`,
+  `--rootdir`, junit) -> `tests/reward.py` (stdlib only; shipped verbatim) writes reward.txt.
+- tests/test_packager.py runs the real test.sh on the host; each defence has a test that fails
+  without it (checked by disabling them one at a time).
