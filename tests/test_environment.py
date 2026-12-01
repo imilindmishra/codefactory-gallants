@@ -8,6 +8,8 @@ from factory import environment
 REPO = Path(__file__).resolve().parent.parent
 SHA = "ab" * 20
 ADAPTER = SimpleNamespace(
+    SYSTEM_PACKAGES=("pkg-a", "pkg-b"),
+    VALIDATION_INSTALL=("extra-tools",),
     INSTALL=("step-one --flag", "step-two"),
     VENV_BIN="venv/bin",
     ENV={"OFFLINE": "1"},
@@ -27,6 +29,7 @@ def test_render_pins_commit_and_runs_adapter_steps_in_order():
     text = environment.render_dockerfile(config(), ADAPTER)
     assert f"ARG BASE_COMMIT={SHA}" in text
     assert "FROM img:1@sha256:" in text and "WORKDIR /work" in text
+    assert "install -y --no-install-recommends git ca-certificates pkg-a pkg-b" in text
     assert text.index("RUN step-one --flag") < text.index("RUN step-two") < text.index("smoke-test")
     assert "ENV PATH=/work/venv/bin:$PATH \\\n    OFFLINE=1" in text
     # The in-image check that a judge relies on when Harbor builds the Dockerfile directly.
@@ -52,4 +55,22 @@ def test_real_config_renders_and_names_its_image():
     cfg = environment.load_config(REPO)
     text = environment.render_dockerfile(cfg, environment.load_adapter(cfg))
     assert text == environment.render_dockerfile(cfg, environment.load_adapter(cfg))
-    assert environment.image_tag(cfg).endswith(":" + cfg["repo"]["base_commit"][:12])
+    tag = environment.image_tag(cfg, environment.load_adapter(cfg))
+    assert tag.startswith("factory-env-") and cfg["repo"]["base_commit"][:12] + "-" in tag
+
+
+def test_validation_image_builds_on_the_shipped_one():
+    text = environment.render_validation_dockerfile(config(), ADAPTER)
+    assert text == f"FROM {environment.image_tag(config(), ADAPTER)}\nRUN extra-tools\n"
+    assert environment.validation_tag(config(), ADAPTER).startswith(
+        f"factory-validate-x:{SHA[:12]}-"
+    )
+
+
+def test_tags_change_whenever_the_dockerfile_changes():
+    other = SimpleNamespace(**{**vars(ADAPTER), "SYSTEM_PACKAGES": ("pkg-a",)})
+    assert environment.image_tag(config(), ADAPTER) != environment.image_tag(config(), other)
+    assert environment.validation_tag(config(), ADAPTER) != environment.validation_tag(
+        config(), other
+    )
+    assert environment.image_tag(config(), ADAPTER) == environment.image_tag(config(), ADAPTER)

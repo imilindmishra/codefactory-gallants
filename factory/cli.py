@@ -8,7 +8,7 @@ import sys
 from collections.abc import Sequence
 from pathlib import Path
 
-from factory import __version__, doctor, environment, mechanics
+from factory import __version__, doctor, environment, mechanics, probe
 
 CONFIG = "factory.toml"
 PLAN = "IMPLEMENTATION_PLAN.md"
@@ -88,6 +88,9 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser(
         "image", help="build the environment image at the base commit; writes reports/image.json"
     ).set_defaults(func=environment.run)
+    sub.add_parser(
+        "probe", help="run the repo's suite in the image; writes reports/probe.json"
+    ).set_defaults(func=probe.run)
     return parser
 
 

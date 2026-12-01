@@ -1,0 +1,89 @@
+{
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "collected": 2459,
+  "counts": {
+    "failing": 0,
+    "flaky": 0,
+    "skipped": 25,
+    "stable": 2434
+  },
+  "failing": [],
+  "flaky": [],
+  "images": {
+    "shipped": "factory-env-click:cf19179e8e2f-2228e16b",
+    "validation": "factory-validate-click:cf19179e8e2f-05ea5953"
+  },
+  "ok": true,
+  "random_order": {
+    "args": [
+      "-p",
+      "randomly",
+      "--randomly-seed=3474528158"
+    ],
+    "seed": 3474528158
+  },
+  "runs": {
+    "default-1": {
+      "counts": {
+        "passed": 2434,
+        "skipped": 25
+      },
+      "exit_code": 0
+    },
+    "default-2": {
+      "counts": {
+        "passed": 2434,
+        "skipped": 25
+      },
+      "exit_code": 0
+    },
+    "default-3": {
+      "counts": {
+        "passed": 2434,
+        "skipped": 25
+      },
+      "exit_code": 0
+    },
+    "random": {
+      "counts": {
+        "passed": 2434,
+        "skipped": 25
+      },
+      "exit_code": 0
+    }
+  },
+  "skipped": [
+    "tests/test_chain.py::test_group_chaining",
+    "tests/test_termui.py::test_editor_windows_path_normalization[plain notepad]",
+    "tests/test_termui.py::test_editor_windows_path_normalization[quoted path with flag]",
+    "tests/test_termui.py::test_getchar_special_key_windows[\\x00-a]",
+    "tests/test_termui.py::test_getchar_special_key_windows[\\x00-b]",
+    "tests/test_termui.py::test_getchar_special_key_windows[\\xe0-c]",
+    "tests/test_termui.py::test_getchar_windows[False- ]",
+    "tests/test_termui.py::test_getchar_windows[False-H]",
+    "tests/test_termui.py::test_getchar_windows[False-\\u5b57]",
+    "tests/test_termui.py::test_getchar_windows[False-\\xc0]",
+    "tests/test_termui.py::test_getchar_windows[False-\\xe0H]",
+    "tests/test_termui.py::test_getchar_windows[False-\\xe0R]",
+    "tests/test_termui.py::test_getchar_windows[False-\\xe9]",
+    "tests/test_termui.py::test_getchar_windows[False-h]",
+    "tests/test_termui.py::test_getchar_windows[True- ]",
+    "tests/test_termui.py::test_getchar_windows[True-H]",
+    "tests/test_termui.py::test_getchar_windows[True-\\u5b57]",
+    "tests/test_termui.py::test_getchar_windows[True-\\xc0]",
+    "tests/test_termui.py::test_getchar_windows[True-\\xe0H]",
+    "tests/test_termui.py::test_getchar_windows[True-\\xe0R]",
+    "tests/test_termui.py::test_getchar_windows[True-\\xe9]",
+    "tests/test_termui.py::test_getchar_windows[True-h]",
+    "tests/test_termui.py::test_getchar_windows_exceptions[\\x03-KeyboardInterrupt]",
+    "tests/test_termui.py::test_getchar_windows_exceptions[\\x1a-EOFError]",
+    "tests/test_testing.py::test_capture_fd_windows_error"
+  ],
+  "test_cmd": [
+    "python",
+    "-m",
+    "pytest",
+    "-p",
+    "no:cacheprovider"
+  ]
+}

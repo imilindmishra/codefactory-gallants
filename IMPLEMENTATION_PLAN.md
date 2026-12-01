@@ -14,7 +14,7 @@ Never start a milestone while an earlier one has an unchecked, unblocked item.
 
 **M1 Probe**
 - [x] 1.1 Click adapter and environment Dockerfile template. Accept: the image builds and the SHA check passes.
-- [ ] 1.2 `factory probe`: the full click suite 3 times in the image, one run in random order; stable IDs saved. Accept: all existing tests pass at the base commit.
+- [x] 1.2 `factory probe`: the full click suite 3 times in the image, one run in random order; stable IDs saved. Accept: all existing tests pass at the base commit.
 
 **M2 One task through Harbor**
 - [ ] 2.0 (found in 0.3) Decide verifier mode and record the reason here: `shared` with an explicit `[metadata.harbor.lint] ignore = ["shared-verifier"]` and tamper checks, or `separate` with declared artifacts. Decide network mode while 0.4 is blocked (`no-network` cannot run on this host yet). Accept: a throwaway task in the chosen configuration passes `harbor lint` and gives nop 0.0 / oracle 1.0.
@@ -33,7 +33,7 @@ Never start a milestone while an earlier one has an unchecked, unblocked item.
 - [ ] 3.8 Accept: `factory generate --repo ./click --commit <hash> --tasks 1` produces a fresh task that passes G1–G3 with no hand edits.
 
 **M4 Gates**
-- [ ] 4.1 G4.
+- [ ] 4.1 G4. (found in 1.2: click's `test_echo_via_pager.py` passes only when an earlier test has imported `click._termui_impl`; one random seed passed, others may not. G4 must run several seeds and quarantine order-dependent regression tests with the reason, never drop them silently.)
 - [ ] 4.2 G5.
 - [ ] 4.3 G6.
 - [ ] 4.4 G7 with the hardening loop.

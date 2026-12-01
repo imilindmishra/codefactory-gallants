@@ -21,7 +21,7 @@ FROM {base_image}
 ARG BASE_COMMIT={base_commit}
 ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update \\
- && apt-get install -y --no-install-recommends git ca-certificates \\
+ && apt-get install -y --no-install-recommends git ca-certificates{packages} \\
  && rm -rf /var/lib/apt/lists/*
 WORKDIR {workdir}
 # Fetch only BASE_COMMIT. The build fails unless it is a full SHA, HEAD is exactly that
@@ -57,6 +57,7 @@ def render_dockerfile(config: dict, adapter: ModuleType) -> str:
         raise ValueError(f"base_image must be pinned by @sha256 digest: {env['base_image']!r}")
     return TEMPLATE.format(
         url=repo["url"],
+        packages="".join(f" {p}" for p in adapter.SYSTEM_PACKAGES),
         base_image=env["base_image"],
         base_commit=repo["base_commit"],
         workdir=env["workdir"],
@@ -67,8 +68,39 @@ def render_dockerfile(config: dict, adapter: ModuleType) -> str:
     )
 
 
-def image_tag(config: dict) -> str:
-    return f"factory-env-{config['repo']['adapter']}:{config['repo']['base_commit'][:12]}"
+def _tag(config: dict, kind: str, dockerfile: str) -> str:
+    """Content-addressed: any change to the Dockerfile gives a new tag, so no stale reuse."""
+    digest = hashlib.sha256(dockerfile.encode()).hexdigest()[:8]
+    return (
+        f"factory-{kind}-{config['repo']['adapter']}:{config['repo']['base_commit'][:12]}-{digest}"
+    )
+
+
+def image_tag(config: dict, adapter: ModuleType) -> str:
+    return _tag(config, "env", render_dockerfile(config, adapter))
+
+
+def render_validation_dockerfile(config: dict, adapter: ModuleType) -> str:
+    """The shipped image plus ordering tools. Only gates use it; it is never packaged."""
+    steps = "".join(f"RUN {cmd}\n" for cmd in adapter.VALIDATION_INSTALL)
+    return f"FROM {image_tag(config, adapter)}\n{steps}"
+
+
+def validation_tag(config: dict, adapter: ModuleType) -> str:
+    return _tag(config, "validate", render_validation_dockerfile(config, adapter))
+
+
+def ensure_images(root: Path) -> tuple[str, str]:
+    """Build the shipped and validation images if missing; return their tags."""
+    config = load_config(root)
+    adapter = load_adapter(config)
+    tags = image_tag(config, adapter), validation_tag(config, adapter)
+    for tag, render in zip(tags, (render_dockerfile, render_validation_dockerfile), strict=True):
+        if subprocess.run(["docker", "image", "inspect", tag], capture_output=True).returncode:
+            rc, tail = build(render(config, adapter), tag)
+            if rc:
+                raise RuntimeError(f"building {tag} failed:\n{tail}")
+    return tags
 
 
 def build(dockerfile: str, tag: str) -> tuple[int, str]:
@@ -101,8 +133,9 @@ def inspect(tag: str, workdir: str) -> dict:
 
 def run(root: Path) -> int:
     config = load_config(root)
-    dockerfile = render_dockerfile(config, load_adapter(config))
-    tag = image_tag(config)
+    adapter = load_adapter(config)
+    dockerfile = render_dockerfile(config, adapter)
+    tag = image_tag(config, adapter)
     rc, tail = build(dockerfile, tag)
     print(tail)
     report: dict = {

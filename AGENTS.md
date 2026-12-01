@@ -60,7 +60,15 @@ Operational notes for the build loop. Keep under 80 lines; not a diary.
 - click at the base commit installs its tests the uv way: `tests` dependency group in pyproject,
   locked in uv.lock (pytest 9.0.2). `tests-random` (pytest-randomly, xdist) is for the derived
   validation image only. Image Python: 3.12.16.
-- `.venv/bin/factory image` (~40 s, network) builds `factory-env-click:<sha12>`, checks HEAD,
+- Image tags are content-addressed: `factory-env-click:<sha12>-<dockerfile sha8>`; the validation image
+  `factory-validate-click:...` adds `tests-random`. Changing the Dockerfile means a new tag, never stale reuse.
+- `.venv/bin/factory image` (~40 s, network) builds the shipped image, checks HEAD,
   commit count, refs and remotes inside it, writes `reports/image.json`.
 - The Dockerfile itself fails the build unless BASE_COMMIT is a full SHA equal to HEAD; a tag name
   or the tag object id both fail (proven with `docker build --build-arg BASE_COMMIT=...`).
+- The image needs `less` (adapter SYSTEM_PACKAGES): 24 pager tests fail without it.
+- `.venv/bin/factory probe` (~1 min): collect, 3 default-order runs, 1 random run (seed from the base
+  commit) -> `reports/probe.json`, `reports/stable_tests.json`. Base: 2459 collected (31000 stress
+  tests deselected by click's own addopts), 2434 stable, 25 skipped/xfail, 0 flaky.
+- PITFALL: `tests/test_utils/test_echo_via_pager.py` uses `click._termui_impl` without importing it;
+  run alone it fails (AttributeError). It passes only if an earlier test imported it (order-dependent).
