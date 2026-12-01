@@ -5,20 +5,18 @@ Operational notes for the build loop. Keep under 80 lines; not a diary.
 ## Loop
 - Re-read `PROMPT.md` every iteration. Memory: this file, `IMPLEMENTATION_PLAN.md`, `BLOCKED.md`,
   `git log --oneline -15`. One plan item per iteration; commit locally; never push or publish.
-- Code-only mode (no model API key): build and unit-test against `FakeAgentRunner`; items needing a
-  live model are marked `needs-key` (no attempts, not in BLOCKED.md). Docker/Harbor work is still proven.
-- Deadline: 6 Dec 2026, 11:55 PM IST.
+- Code-only mode (no key): unit-test against `FakeAgentRunner`; live-model items are `needs-key` (no
+  attempts, not in BLOCKED.md); Docker/Harbor work is still proven. Deadline 6 Dec 2026, 23:55 IST.
 
 ## Environment (observed 2026-12-02)
-- Host Python 3.13.7; floor 3.12 (Harbor 0.25.0 requires it; `/usr/bin/python3.12` works). Docker 29.1.3.
-- Harbor 0.25.0 is a runtime dependency; every package pinned in `constraints.txt`.
+- Host Python 3.13.7; floor 3.12 (Harbor 0.25.0 requires it). Docker 29.1.3. Every package is pinned
+  in `constraints.txt`.
 - PITFALL: Harbor pulls `click==8.5.1` into `.venv`. That is the factory's own dependency, never the
   repo under test; tasks run click from the Docker image only.
 
 ## Commands
 - `make install [PYTHON=python3.12]` creates `.venv`, installs with `-c constraints.txt`, writes stamp
-  `.venv/.installed`; every target depends on it, so a fresh clone needs only `make check`.
-- `make lock` after changing dependencies in pyproject.toml.
+  `.venv/.installed` (every target depends on it). `make lock` after changing pyproject dependencies.
 - `make check`: ruff check, ruff format --check, pytest. Run `.venv/bin/python -m ruff format .` first.
 - `factory` walks up from the working directory to `factory.toml`; outside a project: one line, exit 2.
   Raise `cli.UsageError` for user errors, never a traceback. Add subcommands in `factory/cli.py`;
@@ -52,8 +50,7 @@ Operational notes for the build loop. Keep under 80 lines; not a diary.
   local proxy). Prove "no network" with an application reply (HTTP), never with a connect.
 - R: top-level `base_commit` fails lint (`unknown-config-field`); under `[metadata]` it is clean
   (noted in HUMAN_TODO.md; no guide template in `specs/`).
-- R: `git ls-remote https://github.com/pallets/click 'refs/tags/8.5.1^{}'` -> cf19179e…, the base
-  commit. The tag is annotated (tag object 57292a9…).
+- R: tag 8.5.1 peels to cf19179e… (the base commit); it is annotated (tag object 57292a9…).
 
 ## Target repo and image
 - click installs its tests the uv way: `tests` group in pyproject, locked in uv.lock (pytest 9.0.2);
