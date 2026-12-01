@@ -14,14 +14,18 @@ Operational notes for the build loop. Keep under 80 lines; not a diary.
 - Docker and Harbor nop/oracle runs need no key and must still be proven.
 
 ## Environment (observed 2026-12-02)
-- Python 3.13.7; virtualenv at `.venv/` (self-ignoring). Use `.venv/bin/python`, `.venv/bin/harbor`.
-- `harbor --version` -> 0.25.0, pinned as `harbor==0.25.0` in the `dev` extra.
-- `ruff` and `pytest` are in `.venv`; `setuptools` is not (pip fetches it for the editable install).
+- Python 3.13.7 here; floor is 3.12 (Harbor 0.25.0 `Requires-Python >=3.12`). `/usr/bin/python3.12` also works.
+- Virtualenv `.venv/` is created by `make install`. Use `.venv/bin/python`, `.venv/bin/harbor`.
+- `harbor --version` -> 0.25.0: a runtime dependency, every package pinned in `constraints.txt`.
+- PITFALL: Harbor pulls `click==8.5.1` into `.venv`. That is the factory's own dependency, never the
+  base repo under test; tasks run click from the Docker image only.
 - Docker server 29.1.3. `uv` is not installed; use `pip`.
 - Deadline: 6 Dec 2026, 11:55 PM IST.
 
 ## Commands
-- `make install` once (editable install, needs network for setuptools).
+- `make install [PYTHON=python3.12]`: creates `.venv`, installs with `-c constraints.txt`, writes the
+  stamp `.venv/.installed`. Every other target depends on the stamp, so a fresh clone needs only `make check`.
+- `make lock` after changing dependencies in pyproject.toml (rewrites constraints.txt from `.venv`).
 - `make check`: ruff check, ruff format --check, pytest. Run `.venv/bin/python -m ruff format .` before it.
 - `make status`: milestone table. `probe`/`generate`/`reproduce`/`verify` fail with
   "invalid choice" until their subcommand is built; add subcommands in `factory/cli.py`.

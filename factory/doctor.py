@@ -41,7 +41,7 @@ def collect(root: Path) -> dict:
         checks.append({"name": name, "ok": ok, "detail": detail})
 
     py = sys.version_info
-    add("python", py >= (3, 11), f"{platform.python_version()} (need >= 3.11)")
+    add("python", py >= (3, 12), f"{platform.python_version()} (need >= 3.12)")
 
     rc, out = _run(["git", "--version"])
     add("git", rc == 0, out)
