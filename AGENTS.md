@@ -68,8 +68,9 @@ Operational notes for the build loop. Keep under 80 lines; not a diary.
   or the tag object id both fail (proven with `docker build --build-arg BASE_COMMIT=...`).
 - The image needs `less` (adapter SYSTEM_PACKAGES): 24 pager tests fail without it.
 - `.venv/bin/factory probe` (~1 min): collect, 3 default-order runs, 1 random run (seed from the base
-  commit) -> `reports/probe.json`, `reports/stable_tests.json`. Base: 2459 collected (31000 stress
-  tests deselected by click's own addopts), 2434 stable, 25 skipped/xfail, 0 flaky.
+  commit), then each of the 43 test files alone -> `reports/probe.json`, `reports/stable_tests.json`.
+  Base: 2459 collected (31000 stress deselected by click's addopts), 2373 stable, 25 skipped/xfail,
+  0 flaky, 61 quarantined (pass in the suite, fail alone). Only stable IDs may go in pass_to_pass.
 - PITFALL: `tests/test_utils/test_echo_via_pager.py` uses `click._termui_impl` without importing it.
   It is COLLECTION-dependent, not order-dependent: alone it fails (61 failed); collected with
   `test_echo.py` or `test_termui.py` it passes. Random seeds never catch it; subset runs do.

@@ -2,13 +2,18 @@
 
 Runs the suite N times in the shipped image (the repo's default order) and once in random
 order in the validation image. A test that passes in every run is stable; one whose outcome
-differs between runs is flaky and quarantined; failures or errors mean the base is not green.
+differs between runs is flaky; failures or errors mean the base is not green.
+
+Then every test file runs on its own. A task's verifier runs a subset of the suite, so a test
+that passes with the whole suite but not alone (it relies on another file's imports or state)
+is collection-dependent: quarantined with the reason and kept out of the stable list.
 """
 
 from __future__ import annotations
 
 import json
 import os
+import shlex
 import subprocess
 import tempfile
 import xml.etree.ElementTree as ET
@@ -68,13 +73,29 @@ def classify(runs: list[dict[str, str]]) -> dict[str, list[str]]:
     return groups
 
 
-def _docker(image: str, workdir: str, out: Path, cmd: list[str]) -> subprocess.CompletedProcess:
-    """Run cmd in a throwaway container with no network; /out is the host directory out."""
+QUARANTINE_ALONE = (
+    "passes with the whole suite, not when its file runs alone (collection-dependent)"
+)
+
+
+def quarantine(stable: list[str], alone: dict[str, str]) -> tuple[list[str], dict[str, str]]:
+    """Split stable IDs into those that also pass alone, and quarantined ones with a reason."""
+    kept = [n for n in stable if alone.get(n) == "passed"]
+    quarantined = {n: f"{QUARANTINE_ALONE}: alone it was {alone.get(n, 'missing')}" for n in stable}
+    for n in kept:
+        del quarantined[n]
+    return kept, quarantined
+
+
+def _docker(
+    image: str, workdir: str, out: Path, args: list[str], body: str = '"$@"'
+) -> subprocess.CompletedProcess:
+    """Run a bash body with args in a throwaway container with no network; /out is out."""
     owner = f"{os.getuid()}:{os.getgid()}"
-    script = '"$@"; rc=$?; chown -R ' + owner + " /out; exit $rc"
+    script = body + "; rc=$?; chown -R " + owner + " /out; exit $rc"
     return subprocess.run(
         ["docker", "run", "--rm", "--network", "none", "-w", workdir, "-v", f"{out}:/out"]
-        + [image, "bash", "-c", script, "probe", *cmd],
+        + [image, "bash", "-c", script, "probe", *args],
         capture_output=True,
         text=True,
     )
@@ -101,6 +122,27 @@ def run_suite(image: str, workdir: str, cmd: list[str], out: Path, nodeids: list
     }
 
 
+def run_each_file(
+    image: str, workdir: str, test_cmd: tuple[str, ...], out: Path, nodeids: list[str]
+) -> dict[str, str]:
+    """Outcome of every test when its file is the only one collected (one container)."""
+    files = sorted({n.split("::", 1)[0] for n in nodeids})
+    body = (
+        'n=0; for f in "$@"; do n=$((n+1)); '
+        + shlex.join(test_cmd)
+        + ' -q "$f" --junitxml=/out/alone_$n.xml > /dev/null; done'
+    )
+    _docker(image, workdir, out, files, body)
+    result: dict[str, str] = {}
+    for i, f in enumerate(files, 1):
+        junit = out / f"alone_{i}.xml"
+        if not junit.exists():
+            raise RuntimeError(f"no JUnit XML for {f} run alone")
+        result |= outcomes(junit.read_text(), [n for n in nodeids if n.startswith(f + "::")])
+        junit.unlink()
+    return result
+
+
 def run(root: Path) -> int:
     config = environment.load_config(root)
     adapter = environment.load_adapter(config)
@@ -118,8 +160,11 @@ def run(root: Path) -> int:
         for name, image, cmd in plan:
             runs[name] = run_suite(image, workdir, cmd, out, nodeids)
             print(f"{name:<10} exit={runs[name]['exit_code']} {runs[name]['summary']}")
+        alone = run_each_file(shipped, workdir, adapter.TEST_CMD, out, nodeids)
+        print(f"{'each-file':<10} {_counts(alone)}")
 
     groups = classify([r["tests"] for r in runs.values()])
+    groups["stable"], quarantined = quarantine(groups["stable"], alone)
     report = {
         "base_commit": config["repo"]["base_commit"],
         "images": {"shipped": shipped, "validation": validation},
@@ -130,7 +175,10 @@ def run(root: Path) -> int:
             name: {"exit_code": r["exit_code"], "counts": _counts(r["tests"])}
             for name, r in runs.items()
         },
-        "counts": {k: len(v) for k, v in groups.items()},
+        "each_file_alone": {"files": len({n.split("::", 1)[0] for n in nodeids})}
+        | {"counts": _counts(alone)},
+        "counts": {k: len(v) for k, v in groups.items()} | {"quarantined": len(quarantined)},
+        "quarantined": quarantined,
         "flaky": groups["flaky"],
         "failing": groups["failing"],
         "skipped": groups["skipped"],
@@ -143,7 +191,8 @@ def run(root: Path) -> int:
     c = report["counts"]
     print(
         f"PROBE: {'OK' if report['ok'] else 'FAIL'} collected={len(nodeids)} stable={c['stable']}"
-        f" skipped={c['skipped']} flaky={c['flaky']} failing={c['failing']};"
+        f" skipped={c['skipped']} flaky={c['flaky']} failing={c['failing']}"
+        f" quarantined={c['quarantined']};"
         " wrote reports/probe.json, reports/stable_tests.json"
     )
     return 0 if report["ok"] else 1

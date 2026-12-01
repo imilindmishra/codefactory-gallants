@@ -52,3 +52,19 @@ def test_classify_across_runs():
         "flaky": ["b"],
         "failing": ["d", "e"],
     }
+
+
+def test_quarantine_keeps_only_ids_that_also_pass_alone():
+    stable = ["f.py::ok", "f.py::needs_other_file", "g.py::lost"]
+    alone = {"f.py::ok": "passed", "f.py::needs_other_file": "failed"}
+    kept, quarantined = probe.quarantine(stable, alone)
+    assert kept == ["f.py::ok"]
+    assert set(quarantined) == {"f.py::needs_other_file", "g.py::lost"}
+    assert quarantined["f.py::needs_other_file"].endswith("alone it was failed")
+    assert quarantined["g.py::lost"].endswith("alone it was missing")
+    assert all("collection-dependent" in reason for reason in quarantined.values())
+
+
+def test_quarantine_never_promotes_a_test_that_only_passes_alone():
+    kept, quarantined = probe.quarantine([], {"f.py::flaky_in_suite": "passed"})
+    assert kept == [] and quarantined == {}
