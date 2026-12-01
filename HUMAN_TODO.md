@@ -11,3 +11,8 @@ Things only a human can do or confirm.
   the agent's patch, so `harbor lint` is clean on its default rules. No organiser input needed.
 - [ ] Confirm with the organisers that adding Debian `less` to the task image is acceptable. click's
   repo does not declare it, but 24 of its pager tests need it and click's CI runners ship it.
+- [ ] Choose the models. In `factory.toml`, set `model` for each `[roles.*]` (and
+  `fallback_model` for `solver_c`), add `[prices."<model-id>"]` with `input_usd_per_mtok` and
+  `output_usd_per_mtok` for each, and check `[providers.*].base_url`. Then export the key
+  variables named there (`OPENAI_API_KEY`, and `ANTHROPIC_API_KEY` for a second vendor for agent
+  C). Until then the factory runs code-only: live calls refuse with the exact key to set.

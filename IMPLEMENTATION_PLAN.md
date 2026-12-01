@@ -29,7 +29,7 @@ Never start a milestone while an earlier one has an unchecked, unblocked item.
 - [x] 2.7 (found in 2.4) In-process report forgery: code the patch adds runs inside the pytest process and can rewrite the JUnit report at exit with every listed test passing (reproduced: reward 1.0; `tests/test_packager.py::test_report_forged_by_code_inside_the_test_run`, strict xfail until fixed). No file-permission or container scheme stops code inside the process that produces the results, so: (a) make `/tests` unreadable to the test runner so it cannot learn the listed IDs; (b) end the run with `os._exit` after `pytest.main` so exit hooks cannot rewrite the report; (c) reject agent patches whose non-test code references the test framework (`pytest`, `_pytest`, `pluggy`, `junitxml`, `atexit`, `sys.argv` access to `--junitxml`) with the reason logged; (d) state the remaining ceiling in TECHNICAL.md and make it a permanent G10 case (7.2). Accept: the xfail test flips to a pass (and its marker is removed), plus one test per added check.
 
 **M3 Generation**
-- [ ] 3.1 `AgentRunner`, LLM client, cache, cost log, budget cap, replay mode.
+- [x] 3.1 `AgentRunner`, LLM client, cache, cost log, budget cap, replay mode. (Built and unit-tested against a fake transport and `FakeAgentRunner`; no live call made: model IDs are empty until a human sets them, see HUMAN_TODO.md.)
 - [ ] 3.2 Mine and propose: at least 15 cards.
 - [ ] 3.3 Novelty gate with its evidence file.
 - [ ] 3.4 Spec writer.

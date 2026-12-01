@@ -1,0 +1,244 @@
+"""AgentRunner: the one interface every model call goes through.
+
+Any OpenAI-compatible `/chat/completions` endpoint works; base URL, API key variable and model
+IDs come from factory.toml. Every call is cached under cache/llm/ by the SHA-256 of its model,
+messages and parameters; each paid call is logged to reports/cost.jsonl (cache hits are free and
+not logged, so replaying never changes the log). Paid calls stop when the logged cost
+reaches the budget (FACTORY_BUDGET_USD, else [budget].usd), which is recorded in BLOCKED.md.
+Replay mode (FACTORY_REPLAY=1, or FakeAgentRunner) answers from the cache only and never
+touches the network.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import time
+import urllib.error
+import urllib.request
+from collections.abc import Callable
+from dataclasses import dataclass
+from pathlib import Path
+
+Transport = Callable[[str, dict, dict], dict]  # (url, headers, body) -> response JSON
+
+
+class AgentError(Exception):
+    """Configuration or call failure; the message never contains a secret."""
+
+
+class CacheMiss(AgentError):
+    pass
+
+
+class BudgetExceeded(AgentError):
+    pass
+
+
+@dataclass(frozen=True)
+class Route:
+    role: str
+    provider: str
+    base_url: str
+    api_key_env: str
+    model: str
+    label: str  # e.g. "primary", or for agent C "different vendor" / "same vendor, other model"
+
+
+@dataclass(frozen=True)
+class AgentResult:
+    text: str
+    model: str
+    provider: str
+    label: str
+    cached: bool
+    cost_usd: float
+    cache_key: str
+
+
+def http_transport(url: str, headers: dict, body: dict, attempts: int = 3) -> dict:
+    """POST JSON with retries on rate limits and server errors."""
+    data = json.dumps(body).encode()
+    for attempt in range(attempts):
+        req = urllib.request.Request(url, data=data, headers=headers, method="POST")
+        try:
+            with urllib.request.urlopen(req, timeout=600) as resp:
+                return json.loads(resp.read())
+        except urllib.error.HTTPError as exc:
+            if exc.code in (429, 500, 502, 503, 504) and attempt + 1 < attempts:
+                time.sleep(2**attempt * 5)
+                continue
+            raise AgentError(f"{url} answered HTTP {exc.code}") from None
+        except urllib.error.URLError as exc:
+            if attempt + 1 < attempts:
+                time.sleep(2**attempt * 5)
+                continue
+            raise AgentError(f"{url} unreachable: {exc.reason}") from None
+    raise AgentError(f"{url}: no answer after {attempts} attempts")
+
+
+def cache_key(model: str, messages: list[dict], params: dict) -> str:
+    blob = json.dumps({"model": model, "messages": messages, "params": params}, sort_keys=True)
+    return hashlib.sha256(blob.encode()).hexdigest()
+
+
+class AgentRunner:
+    def __init__(
+        self,
+        root: Path,
+        config: dict,
+        *,
+        transport: Transport = http_transport,
+        replay: bool | None = None,
+        cache_dir: Path | None = None,
+        env: dict | None = None,
+    ):
+        self.root = root
+        self.config = config
+        self.transport = transport
+        self.env = os.environ if env is None else env
+        self.replay = self.env.get("FACTORY_REPLAY") == "1" if replay is None else replay
+        self.cache_dir = cache_dir or root / "cache" / "llm"
+        self.cost_log = root / "reports" / "cost.jsonl"
+
+    # -- configuration -------------------------------------------------------------------
+    def route(self, role: str) -> Route:
+        roles = self.config.get("roles", {})
+        if role not in roles:
+            raise AgentError(f"no [roles.{role}] in factory.toml")
+        spec = roles[role]
+        provider, model, label = spec["provider"], spec.get("model", ""), spec["provider"]
+        if "fallback_provider" in spec:
+            key_env = self.config["providers"][provider]["api_key_env"]
+            if self.env.get(key_env):
+                label = "different vendor"
+            else:
+                provider, model = spec["fallback_provider"], spec.get("fallback_model", "")
+                label = "same vendor, different model"
+        prov = self.config["providers"][provider]
+        return Route(
+            role, provider, prov["base_url"].rstrip("/"), prov["api_key_env"], model, label
+        )
+
+    def params(self, role: str) -> dict:
+        spec = self.config["roles"][role]
+        return {"temperature": spec.get("temperature", 0.0), "max_tokens": spec.get("max_tokens")}
+
+    def budget_usd(self) -> float:
+        raw = self.env.get("FACTORY_BUDGET_USD")
+        return float(raw) if raw else float(self.config.get("budget", {}).get("usd", 0.0))
+
+    def spent_usd(self) -> float:
+        if not self.cost_log.exists():
+            return 0.0
+        return sum(json.loads(line)["cost_usd"] for line in self.cost_log.read_text().splitlines())
+
+    def price(self, model: str, usage: dict) -> float:
+        prices = self.config.get("prices", {}).get(model)
+        if prices is None:
+            raise AgentError(f'no [prices."{model}"] in factory.toml; budget cannot be enforced')
+        return (
+            usage.get("prompt_tokens", 0) * prices["input_usd_per_mtok"]
+            + usage.get("completion_tokens", 0) * prices["output_usd_per_mtok"]
+        ) / 1e6
+
+    # -- calls ---------------------------------------------------------------------------
+    def run(self, role: str, messages: list[dict]) -> AgentResult:
+        route = self.route(role)
+        params = self.params(role)
+        key = cache_key(route.model, messages, params)
+        entry_path = self.cache_dir / f"{key}.json"
+        if entry_path.exists():
+            entry = json.loads(entry_path.read_text())
+            return AgentResult(
+                entry["text"], route.model, route.provider, route.label, True, 0.0, key
+            )
+        if self.replay:
+            raise CacheMiss(f"replay mode: no cached answer for role {role} (key {key[:12]})")
+        if not route.model:
+            field = "fallback_model" if route.label.startswith("same vendor") else "model"
+            raise AgentError(f"set [roles.{role}].{field} in factory.toml")
+        if route.model not in self.config.get("prices", {}):
+            raise AgentError(f'no [prices."{route.model}"] in factory.toml; budget unenforceable')
+        api_key = self.env.get(route.api_key_env)
+        if not api_key:
+            raise AgentError(f"environment variable {route.api_key_env} is not set")
+        if self.spent_usd() >= self.budget_usd():
+            self._record_budget_stop()
+            raise BudgetExceeded(f"spent {self.spent_usd():.2f} of {self.budget_usd():.2f} USD")
+        body = {"model": route.model, "messages": messages, **params}
+        headers = {"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"}
+        response = self.transport(f"{route.base_url}/chat/completions", headers, body)
+        try:
+            text = response["choices"][0]["message"]["content"]
+        except (KeyError, IndexError, TypeError):
+            raise AgentError(f"unexpected response shape from {route.base_url}") from None
+        usage = response.get("usage", {})
+        cost = self.price(route.model, usage)
+        self.cache_dir.mkdir(parents=True, exist_ok=True)
+        entry = {
+            "role": role,
+            "model": route.model,
+            "messages": messages,
+            "params": params,
+            "text": text,
+            "usage": usage,
+        }
+        entry_path.write_text(json.dumps(entry, indent=1, sort_keys=True) + "\n")
+        # Only paid calls are logged: cache hits cost nothing, and replaying must not change
+        # the log (make verify replays from cache and must leave the tree clean).
+        self.cost_log.parent.mkdir(parents=True, exist_ok=True)
+        line = {
+            "role": role,
+            "provider": route.provider,
+            "model": route.model,
+            "label": route.label,
+            "cost_usd": cost,
+            "usage": usage,
+            "cache_key": key,
+        }
+        with self.cost_log.open("a") as f:
+            f.write(json.dumps(line, sort_keys=True) + "\n")
+        return AgentResult(text, route.model, route.provider, route.label, False, cost, key)
+
+    def _record_budget_stop(self) -> None:
+        blocked = self.root / "BLOCKED.md"
+        marker = "## Budget reached (FACTORY_BUDGET_USD)"
+        text = blocked.read_text() if blocked.exists() else "# BLOCKED\n"
+        if marker not in text:
+            blocked.write_text(
+                text.rstrip("\n") + f"\n\n{marker}\n- Paid model calls stopped at "
+                f"{self.spent_usd():.2f} USD (budget {self.budget_usd():.2f}). A human must raise "
+                "FACTORY_BUDGET_USD or accept the work done so far.\n"
+            )
+
+
+def FakeAgentRunner(root: Path, config: dict, fixtures: Path) -> AgentRunner:
+    """Answers only from recorded fixture outputs (cache entries); never calls a network."""
+
+    def refuse(url: str, headers: dict, body: dict) -> dict:
+        raise AgentError("FakeAgentRunner never calls a network")
+
+    return AgentRunner(root, config, transport=refuse, replay=True, cache_dir=fixtures, env={})
+
+
+def record_fixture(
+    fixtures: Path, config: dict, role: str, messages: list[dict], text: str
+) -> Path:
+    """Write the recorded output FakeAgentRunner will return for exactly this request."""
+    runner = AgentRunner(Path("."), config, replay=True, cache_dir=fixtures, env={})
+    route, params = runner.route(role), runner.params(role)
+    path = fixtures / f"{cache_key(route.model, messages, params)}.json"
+    fixtures.mkdir(parents=True, exist_ok=True)
+    entry = {
+        "role": role,
+        "model": route.model,
+        "messages": messages,
+        "params": params,
+        "text": text,
+        "usage": {},
+        "recorded": True,
+    }
+    path.write_text(json.dumps(entry, indent=1, sort_keys=True) + "\n")
+    return path

@@ -27,8 +27,14 @@ Decisions and their reasons live in IMPLEMENTATION_PLAN.md; this file holds comm
   G1,G2,G3 [--evidence-dir d]` (~3 min) -> gate + trial JSON with `provenance`; stale evidence fails.
 - Golden fixture: `tests/fixtures/golden_task` -> `build/golden` (gitignored) -> `reports/golden/`.
 
+## Agents (`factory/agents/runner.py`)
+- `AgentRunner(root, config).run(role, messages)`: OpenAI-compatible; cache `cache/llm/<sha>.json`
+  (COMMITTED: reproduce/verify replay it); paid calls only -> `reports/cost.jsonl`; budget
+  `FACTORY_BUDGET_USD`; `FACTORY_REPLAY=1` = cache only. Tests: `FakeAgentRunner(root, config,
+  fixtures)` + `record_fixture(...)`. Model IDs are empty until a human sets them (HUMAN_TODO.md).
+
 ## Config
-- `factory.toml`: `[providers.*]` base URLs, API key env-var NAMES (never values), model IDs;
+- `factory.toml`: `[providers.*]` base URLs, API key env-var NAMES (never values), `[roles.*]` models;
   `[repo]`, `[environment]` repo, base commit, image digest. Repo specifics: `factory/adapters/click.py`.
 - A unit test fails if pipeline code outside `factory/adapters/` names the target repo.
 

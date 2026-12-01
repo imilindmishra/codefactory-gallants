@@ -1,0 +1,198 @@
+import json
+import tomllib
+from pathlib import Path
+
+import pytest
+
+from factory.agents import runner as ar
+
+REPO = Path(__file__).resolve().parent.parent
+SECRET = "sk-test-value-never-written-anywhere"
+MSGS = [{"role": "user", "content": "propose a feature"}]
+
+
+def config(**role_overrides):
+    cfg = {
+        "providers": {
+            "primary": {"base_url": "https://primary.invalid/v1/", "api_key_env": "KEY_A"},
+            "secondary": {"base_url": "https://secondary.invalid/v1", "api_key_env": "KEY_B"},
+        },
+        "roles": {
+            "propose": {
+                "provider": "primary",
+                "model": "model-a",
+                "temperature": 0.7,
+                "max_tokens": 100,
+            },
+            "solver_c": {
+                "provider": "secondary",
+                "model": "model-b",
+                "fallback_provider": "primary",
+                "fallback_model": "model-a2",
+                "temperature": 0.0,
+                "max_tokens": 100,
+            },
+        },
+        "prices": {
+            "model-a": {"input_usd_per_mtok": 2.0, "output_usd_per_mtok": 10.0},
+            "model-b": {"input_usd_per_mtok": 3.0, "output_usd_per_mtok": 15.0},
+            "model-a2": {"input_usd_per_mtok": 1.0, "output_usd_per_mtok": 4.0},
+        },
+        "budget": {"usd": 1.0},
+    }
+    cfg["roles"]["propose"].update(role_overrides)
+    return cfg
+
+
+class FakeTransport:
+    """Stands in for the HTTP endpoint and records every request it receives."""
+
+    def __init__(self, text="card text", usage=None):
+        self.calls, self.text = [], text
+        self.usage = usage or {"prompt_tokens": 1000, "completion_tokens": 500}
+
+    def __call__(self, url, headers, body):
+        self.calls.append((url, headers, body))
+        return {"choices": [{"message": {"content": self.text}}], "usage": self.usage}
+
+
+def make(tmp_path, transport=None, env=None, cfg=None, replay=False):
+    env = {"KEY_A": SECRET} if env is None else env
+    return ar.AgentRunner(
+        tmp_path, cfg or config(), transport=transport or FakeTransport(), replay=replay, env=env
+    )
+
+
+def test_live_call_hits_the_configured_endpoint_and_caches(tmp_path):
+    t = FakeTransport()
+    result = make(tmp_path, t).run("propose", MSGS)
+    url, headers, body = t.calls[0]
+    assert url == "https://primary.invalid/v1/chat/completions"
+    assert headers["Authorization"] == f"Bearer {SECRET}"
+    assert body == {"model": "model-a", "messages": MSGS, "temperature": 0.7, "max_tokens": 100}
+    assert result.text == "card text" and not result.cached
+    assert result.cost_usd == pytest.approx((1000 * 2.0 + 500 * 10.0) / 1e6)
+    assert (tmp_path / "cache" / "llm" / f"{result.cache_key}.json").exists()
+
+
+def test_identical_call_is_served_from_cache_and_not_logged(tmp_path):
+    t = FakeTransport()
+    first = make(tmp_path, t).run("propose", MSGS)
+    log_before = (tmp_path / "reports" / "cost.jsonl").read_text()
+    second = make(tmp_path, t).run("propose", MSGS)
+    assert len(t.calls) == 1 and second.cached and second.text == first.text
+    assert second.cost_usd == 0.0
+    assert (tmp_path / "reports" / "cost.jsonl").read_text() == log_before
+
+
+@pytest.mark.parametrize(
+    "change",
+    [{"temperature": 0.1}, {"max_tokens": 99}, {"model": "model-b"}],
+    ids=["temperature", "max-tokens", "model"],
+)
+def test_cache_key_covers_model_and_parameters(tmp_path, change):
+    base = make(tmp_path).run("propose", MSGS).cache_key
+    other = make(tmp_path, cfg=config(**change)).run("propose", MSGS).cache_key
+    assert base != other
+    assert ar.cache_key("m", MSGS, {}) != ar.cache_key("m", [{"role": "user", "content": "x"}], {})
+
+
+def test_cost_log_records_each_paid_call_without_secrets(tmp_path):
+    runner = make(tmp_path)
+    runner.run("propose", MSGS)
+    runner.run("propose", [{"role": "user", "content": "another"}])
+    lines = [json.loads(x) for x in (tmp_path / "reports" / "cost.jsonl").read_text().splitlines()]
+    assert len(lines) == 2 and all(line["model"] == "model-a" for line in lines)
+    assert runner.spent_usd() == pytest.approx(2 * 0.007)
+    for path in tmp_path.rglob("*"):
+        if path.is_file():
+            assert SECRET not in path.read_text()
+
+
+def test_budget_cap_stops_paid_calls_and_records_it(tmp_path):
+    (tmp_path / "BLOCKED.md").write_text("# BLOCKED\n\n(none)\n")
+    t = FakeTransport(usage={"prompt_tokens": 100_000, "completion_tokens": 100_000})
+    runner = make(tmp_path, t)
+    runner.run("propose", MSGS)  # costs 1.2 USD, over the 1.0 budget
+    with pytest.raises(ar.BudgetExceeded):
+        runner.run("propose", [{"role": "user", "content": "one more"}])
+    assert len(t.calls) == 1
+    assert "Budget reached" in (tmp_path / "BLOCKED.md").read_text()
+    # A cached answer is still served once the budget is gone.
+    assert runner.run("propose", MSGS).cached
+
+
+def test_budget_environment_variable_overrides_config(tmp_path):
+    runner = make(tmp_path, env={"KEY_A": SECRET, "FACTORY_BUDGET_USD": "0"})
+    with pytest.raises(ar.BudgetExceeded):
+        runner.run("propose", MSGS)
+
+
+def test_replay_mode_never_calls_the_network(tmp_path):
+    make(tmp_path).run("propose", MSGS)  # fills the cache
+    t = FakeTransport()
+    replay = make(tmp_path, t, env={}, replay=True)
+    assert replay.run("propose", MSGS).cached
+    with pytest.raises(ar.CacheMiss):
+        replay.run("propose", [{"role": "user", "content": "not cached"}])
+    assert t.calls == []
+
+
+def test_replay_mode_from_environment(tmp_path):
+    runner = ar.AgentRunner(
+        tmp_path, config(), transport=FakeTransport(), env={"FACTORY_REPLAY": "1", "KEY_A": SECRET}
+    )
+    with pytest.raises(ar.CacheMiss):
+        runner.run("propose", MSGS)
+
+
+@pytest.mark.parametrize(
+    ("cfg", "env", "message"),
+    [
+        (config(model=""), {"KEY_A": SECRET}, "set [roles.propose].model"),
+        (config(), {}, "KEY_A is not set"),
+        (config(model="unpriced"), {"KEY_A": SECRET}, 'no [prices."unpriced"]'),
+    ],
+    ids=["empty-model", "missing-key", "missing-price"],
+)
+def test_live_call_refuses_incomplete_setup(tmp_path, cfg, env, message):
+    t = FakeTransport()
+    with pytest.raises(ar.AgentError, match=message.replace("[", r"\[").replace(".", r"\.")):
+        make(tmp_path, t, env=env, cfg=cfg).run("propose", MSGS)
+    assert t.calls == []
+
+
+def test_agent_c_uses_another_vendor_when_its_key_is_set_and_labels_it(tmp_path):
+    with_b = make(tmp_path, env={"KEY_A": SECRET, "KEY_B": "kb"}).route("solver_c")
+    assert (with_b.provider, with_b.model, with_b.label) == (
+        "secondary",
+        "model-b",
+        "different vendor",
+    )
+    without_b = make(tmp_path).route("solver_c")
+    assert (without_b.provider, without_b.model, without_b.label) == (
+        "primary",
+        "model-a2",
+        "same vendor, different model",
+    )
+
+
+def test_fake_runner_returns_recorded_outputs_and_nothing_else(tmp_path):
+    cfg = config()
+    fixtures = tmp_path / "fixtures"
+    ar.record_fixture(fixtures, cfg, "propose", MSGS, "recorded card")
+    fake = ar.FakeAgentRunner(tmp_path, cfg, fixtures)
+    result = fake.run("propose", MSGS)
+    assert result.text == "recorded card" and result.cached
+    with pytest.raises(ar.CacheMiss):
+        fake.run("propose", [{"role": "user", "content": "unrecorded"}])
+    assert not (tmp_path / "reports" / "cost.jsonl").exists()
+
+
+def test_real_config_has_every_role_and_no_hard_coded_model():
+    cfg = tomllib.loads((REPO / "factory.toml").read_text())
+    assert set(cfg["roles"]) >= {"propose", "spec", "solver_a", "testgen_b", "repair", "solver_c"}
+    for role in cfg["roles"].values():
+        assert role["provider"] in cfg["providers"]
+    source = (REPO / "factory" / "agents" / "runner.py").read_text()
+    assert "gpt" not in source.lower() and "claude" not in source.lower()
