@@ -74,7 +74,7 @@ Never start a milestone while an earlier one has an unchecked, unblocked item.
 
 ## Review log
 
-**M0 review (2026-12-02, fresh-context subagent, hostile-judge brief).** 18 findings. Accepted into 0.4, 0.5, 0.6 and 5.3 as tagged above. Not acted on, with the reason:
+### M0 review (2026-12-02, fresh-context subagent, hostile-judge brief) 18 findings. Accepted into 0.4, 0.5, 0.6 and 5.3 as tagged above. Not acted on, with the reason:
 - 4 (0.4 blocked without three attempts): moot, the prerequisite is installed and 0.4 is open again. BLOCKED.md's header now names external prerequisites as a blocker class.
 - 6 (stub Makefile targets): the targets call subcommands that do not exist yet and fail loudly; printing a fake `FACTORY_VERIFY` line before the gates exist would be worse. Tracked in 5.3.
 - 10, `.gitignore` and `pyproject.toml` naming click: these are config, which hard rule 5 allows.
@@ -83,4 +83,4 @@ Never start a milestone while an earlier one has an unchecked, unblocked item.
 - 15: covered by 0.4's evidence file.
 - 17 (`latest evidence` by mtime): nothing to observe until evidence exists; revisit in 8.1.
 
-**M1 review (2026-12-02, fresh-context subagent, hostile-judge brief).** 3 verified defects, 4 suspicions. Defect 1 reproduced here (file alone: 61 failed; with `test_echo.py`: 67 passed; whole suite, seed 7: 2434 passed). Accepted into 1.3 and 1.4; defect 2 fixed now in 4.1 and AGENTS.md (the earlier "order-dependent" note was wrong). Not acted on: none. Suspicion 2 (`less` as an added dependency) is a judgement call; 1.4 records the reason as a decision, and HUMAN_TODO.md asks the organisers.
+### M1 review (2026-12-02, fresh-context subagent, hostile-judge brief) 3 verified defects, 4 suspicions. Defect 1 reproduced here (file alone: 61 failed; with `test_echo.py`: 67 passed; whole suite, seed 7: 2434 passed). Accepted into 1.3 and 1.4; defect 2 fixed now in 4.1 and AGENTS.md (the earlier "order-dependent" note was wrong). Not acted on: none. Suspicion 2 (`less` as an added dependency) is a judgement call; 1.4 records the reason as a decision, and HUMAN_TODO.md asks the organisers.
