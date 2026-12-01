@@ -16,7 +16,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from types import ModuleType
 
-from factory import environment, reward
+from factory import environment, patch_guard, reward
 
 LOGS = "/logs"
 TESTS = "/tests"
@@ -51,12 +51,14 @@ cd @APP@ || exit 1
 # unprivileged test run below cannot reach them.
 check() { echo "$2  $1" | sha256sum -c --quiet || { echo "checksum mismatch: $1" >&2; exit 1; }; }
 check @TESTS@/reward.py @SHA_REWARD@
+check @TESTS@/patch_guard.py @SHA_GUARD@
 check @TESTS@/fail_to_pass.json @SHA_F2P@
 check @TESTS@/pass_to_pass.json @SHA_P2P@
 check @TESTS@/config/@TEST_CONFIG@ @SHA_CONFIG@
 check @TESTS@/pristine_tests.tar @TAR_SHA@
 GRADER=$(mktemp -d) && chmod 700 "$GRADER" || exit 1
-cp @TESTS@/reward.py @TESTS@/fail_to_pass.json @TESTS@/pass_to_pass.json "$GRADER"/ || exit 1
+cp @TESTS@/reward.py @TESTS@/patch_guard.py @TESTS@/fail_to_pass.json @TESTS@/pass_to_pass.json \
+  "$GRADER"/ || exit 1
 
 # Hook files (conftest.py, sitecustomize.py, usercustomize.py, *.pth) in the pristine tree.
 hooks() { find @APP@ \( @HOOK_FIND@ \) -print | LC_ALL=C sort; }
@@ -65,6 +67,8 @@ hooks > "$GRADER/hooks_pristine"
 # The agent's work: one patch made after the agent finished. Protected paths, __pycache__
 # and compiled bytecode never apply.
 if [ -s @AGENT_PATCH@ ]; then
+  # Non-test code that reaches for the test framework or the grader is rejected outright.
+  @PYTHON@ -I -S "$GRADER/patch_guard.py" @TESTS_DIR@ @AGENT_PATCH@ || exit 1
   git -C @APP@ apply --binary @EXCLUDES@ @AGENT_PATCH@ \
     || { echo "agent patch does not apply" >&2; exit 1; }
 fi
@@ -82,10 +86,16 @@ cp -R @TESTS@/feature/. @APP@/ || exit 1
 # the reward file or anything else root owns. -P in the test command keeps the checkout's top
 # level off sys.path, so a planted pytest.py cannot stand in for the real one.
 OUT=$(mktemp -d) && chown @RUN_UID@:@RUN_UID@ "$OUT" || exit 1
+# The runner may read the pytest config but nothing else of the grader: /tests (test lists,
+# tarball, grader) becomes root-only, so code under test cannot learn it is being graded.
+CFG=$(mktemp -d) && chmod 755 "$CFG" && cp @TESTS@/config/@TEST_CONFIG@ "$CFG"/ || exit 1
+chmod 700 @TESTS@
 as_runner() { setpriv --reuid=@RUN_UID@ --regid=@RUN_UID@ --clear-groups -- "$@"; }
 # A module that fails to import must not stop the session: its tests are then missing (scored
 # as failed) and every other test still reports. No set -e: pytest's exit code is not the reward.
-as_runner env HOME="$OUT" @TEST_CMD@ -c @TESTS@/config/@TEST_CONFIG@ --rootdir @APP@ \
+# @RUNNER@ saves os._exit before any code under test loads and calls it as soon as pytest has
+# written its report, so exit hooks registered by that code never run.
+as_runner env HOME="$OUT" @RUNNER@ -c "$CFG/@TEST_CONFIG@" --rootdir @APP@ \
   --continue-on-collection-errors --junitxml="$OUT/junit.xml" @APP@/@TESTS_DIR@
 
 # Nothing the test run started may outlive it, and no reward it planted may count.
@@ -115,6 +125,21 @@ NEVER_APPLY = ("*/__pycache__/*", "__pycache__/*", "*.pyc")
 RUN_UID = 65534  # nobody
 
 
+# Runs pytest in-process and leaves through the os._exit saved before any test code loaded.
+RUNNER = (
+    "import os, sys; _exit = os._exit; import pytest; rc = pytest.main(sys.argv[1:]); "
+    "sys.stdout.flush(); sys.stderr.flush(); _exit(int(rc))"
+)
+
+
+def runner_cmd(test_cmd: tuple[str, ...]) -> tuple[str, ...]:
+    """The adapter's `... -m pytest ...` command with `-m pytest` replaced by the RUNNER."""
+    for i in range(len(test_cmd) - 1):
+        if test_cmd[i : i + 2] == ("-m", "pytest"):
+            return (*test_cmd[:i], "-c", RUNNER, *test_cmd[i + 2 :])
+    raise ValueError(f"test command must run `-m pytest`: {test_cmd}")
+
+
 def render_test_sh(
     *,
     app: str,
@@ -139,13 +164,14 @@ def render_test_sh(
             "HOOK_FIND": find,
             "EXCLUDES": excludes,
             "SHA_REWARD": hashes["reward.py"],
+            "SHA_GUARD": hashes["patch_guard.py"],
             "SHA_F2P": hashes["fail_to_pass.json"],
             "SHA_P2P": hashes["pass_to_pass.json"],
             "SHA_CONFIG": hashes["config"],
             "TAR_SHA": hashes["pristine_tests.tar"],
             "TESTS_DIR": tests_dir,
             "TEST_CONFIG": test_config,
-            "TEST_CMD": shlex.join(test_cmd),
+            "RUNNER": shlex.join(runner_cmd(test_cmd)),
             "RUN_UID": str(RUN_UID),
             "PYTHON": python,
         },
@@ -250,6 +276,7 @@ def package(
     protected = (adapter.VENV_BIN.split("/", 1)[0],)
     grader = {
         "reward.py": Path(reward.__file__).read_text(),
+        "patch_guard.py": Path(patch_guard.__file__).read_text(),
         "fail_to_pass.json": json.dumps(sorted(spec.fail_to_pass), indent=1) + "\n",
         "pass_to_pass.json": json.dumps(sorted(spec.pass_to_pass), indent=1) + "\n",
     }
