@@ -9,3 +9,5 @@ Things only a human can do or confirm.
   guide template.
 - [ ] Confirm whether a shared-mode verifier is acceptable. Harbor's default lint rule
   `shared-verifier` flags it; the alternative is a separate verifier container fed by artifacts.
+- [ ] Confirm with the organisers that adding Debian `less` to the task image is acceptable. click's
+  repo does not declare it, but 24 of its pager tests need it and click's CI runners ship it.

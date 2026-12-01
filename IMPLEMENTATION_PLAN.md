@@ -15,6 +15,8 @@ Never start a milestone while an earlier one has an unchecked, unblocked item.
 **M1 Probe**
 - [x] 1.1 Click adapter and environment Dockerfile template. Accept: the image builds and the SHA check passes.
 - [x] 1.2 `factory probe`: the full click suite 3 times in the image, one run in random order; stable IDs saved. Accept: all existing tests pass at the base commit.
+- [ ] 1.3 (M1 review 1, 2) Collection-dependent tests: the probe also runs each test file on its own; any ID whose outcome alone differs from the whole-suite runs is quarantined with the reason in `reports/probe.json` and left out of `reports/stable_tests.json`. Known case: the 65 `tests/test_utils/test_echo_via_pager.py` IDs use `click._termui_impl` without importing it (alone: 61 failed; with `test_echo.py`: 67 passed). Accept: probe exits 0, those IDs are quarantined with the reason, a unit test covers the rule.
+- [ ] 1.4 (M1 review 3 and suspicions 1-4) Image provenance and disclosure: the adapter and AGENTS.md state that click is installed editable (tox tests a built wheel) and why; the `less` system package is recorded as a decision with its reason; uv comes from a digest-pinned image or a hash-checked install, with the source of its version stated; `reports/image.json` records the image ID, the exit codes of the wrong-commit builds (tag name, tag object id), and the rendered Dockerfile is saved under `reports/`. Accept: `factory image` writes all of it; a no-cache rebuild passes.
 
 **M2 One task through Harbor**
 - [ ] 2.0 (found in 0.3) Decide verifier mode and record the reason here: `shared` with an explicit `[metadata.harbor.lint] ignore = ["shared-verifier"]` and tamper checks, or `separate` with declared artifacts. Decide network mode while 0.4 is blocked (`no-network` cannot run on this host yet). Accept: a throwaway task in the chosen configuration passes `harbor lint` and gives nop 0.0 / oracle 1.0.
@@ -33,7 +35,7 @@ Never start a milestone while an earlier one has an unchecked, unblocked item.
 - [ ] 3.8 Accept: `factory generate --repo ./click --commit <hash> --tasks 1` produces a fresh task that passes G1–G3 with no hand edits.
 
 **M4 Gates**
-- [ ] 4.1 G4. (found in 1.2: click's `test_echo_via_pager.py` passes only when an earlier test has imported `click._termui_impl`; one random seed passed, others may not. G4 must run several seeds and quarantine order-dependent regression tests with the reason, never drop them silently.)
+- [ ] 4.1 G4. (M1 review: some click tests depend on which files are collected, not on order; 5 random seeds and xdist all pass the whole suite. G4 must vary the collected set as well as the seed and order, and quarantine with the reason, never drop silently. See 1.3.)
 - [ ] 4.2 G5.
 - [ ] 4.3 G6.
 - [ ] 4.4 G7 with the hardening loop.
@@ -80,3 +82,5 @@ Never start a milestone while an earlier one has an unchecked, unblocked item.
 - 14 (`mode: live` from a set variable): doctor reports presence only, by design; the key is validated on first use in 3.1.
 - 15: covered by 0.4's evidence file.
 - 17 (`latest evidence` by mtime): nothing to observe until evidence exists; revisit in 8.1.
+
+**M1 review (2026-12-02, fresh-context subagent, hostile-judge brief).** 3 verified defects, 4 suspicions. Defect 1 reproduced here (file alone: 61 failed; with `test_echo.py`: 67 passed; whole suite, seed 7: 2434 passed). Accepted into 1.3 and 1.4; defect 2 fixed now in 4.1 and AGENTS.md (the earlier "order-dependent" note was wrong). Not acted on: none. Suspicion 2 (`less` as an added dependency) is a judgement call; 1.4 records the reason as a decision, and HUMAN_TODO.md asks the organisers.
