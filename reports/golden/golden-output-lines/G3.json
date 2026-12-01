@@ -1,0 +1,57 @@
+{
+ "checks": {
+  "every_run_rewards_one": {
+   "detail": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "pass": true
+  },
+  "everything_passes": {
+   "detail": [
+    [
+     {
+      "passed": 8
+     },
+     {
+      "passed": 2374
+     }
+    ],
+    [
+     {
+      "passed": 8
+     },
+     {
+      "passed": 2374
+     }
+    ],
+    [
+     {
+      "passed": 8
+     },
+     {
+      "passed": 2374
+     }
+    ]
+   ],
+   "pass": true
+  },
+  "identical_test_id_sets": {
+   "detail": [
+    "41c461a4349a481addce9f9f5b9d33d8a17ef405e48dd5842e0a48f78654e88d"
+   ],
+   "pass": true
+  },
+  "rewards_match_junit": {
+   "detail": null,
+   "pass": true
+  },
+  "three_runs": {
+   "detail": 3,
+   "pass": true
+  }
+ },
+ "gate": "G3",
+ "pass": true
+}

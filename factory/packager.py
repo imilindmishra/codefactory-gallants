@@ -236,3 +236,45 @@ def package(
         if rel.endswith(".sh"):
             path.chmod(0o755)
     return task
+
+
+def build_from_spec_dir(root: Path, spec_dir: Path, out_dir: Path) -> Path:
+    """Package a spec directory: spec.json, instruction.md, solution.patch, feature/<repo paths>.
+
+    Regression tests (pass_to_pass) are the probe's stable IDs plus the spec's own extras, so the
+    probe must have run first. The repo's pristine tests and pytest config come from the image.
+    """
+    stable = root / "reports" / "stable_tests.json"
+    if not stable.is_file():
+        raise FileNotFoundError("reports/stable_tests.json is missing; run `factory probe` first")
+    meta = json.loads((spec_dir / "spec.json").read_text())
+    feature_root = spec_dir / "feature"
+    spec = TaskSpec(
+        task_id=meta["task_id"],
+        description=meta["description"],
+        instruction=(spec_dir / "instruction.md").read_text(),
+        solution_patch=(spec_dir / "solution.patch").read_text(),
+        feature_tests={
+            str(p.relative_to(feature_root)): p.read_text()
+            for p in sorted(feature_root.rglob("*"))
+            if p.is_file() and "__pycache__" not in p.parts
+        },
+        fail_to_pass=meta["fail_to_pass"],
+        pass_to_pass=json.loads(stable.read_text()) + meta.get("pass_to_pass_extra", []),
+        superseded=meta.get("superseded", {}),
+    )
+    config = environment.load_config(root)
+    adapter = environment.load_adapter(config)
+    tag, _ = environment.ensure_images(root)
+    exported = environment.export_files(
+        tag, config["environment"]["workdir"], [adapter.TESTS_DIR, adapter.TEST_CONFIG]
+    )
+    tests = {k: v for k, v in exported.items() if k.startswith(adapter.TESTS_DIR + "/")}
+    return package(
+        spec,
+        out_dir,
+        config=config,
+        adapter=adapter,
+        pristine_tests_tar=deterministic_tar(tests),
+        test_config=exported[adapter.TEST_CONFIG],
+    )

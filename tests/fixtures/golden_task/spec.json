@@ -1,0 +1,17 @@
+{
+ "task_id": "golden-output-lines",
+ "description": "Golden-path fixture: Result.output_lines. Hand-written to test the factory; never shipped.",
+ "fail_to_pass": [
+  "tests/test_factory_output_lines.py::test_r1_output_lines_includes_stderr_like_output",
+  "tests/test_factory_output_lines.py::test_r1_output_lines_splits_terminal_output[keeps-inner-whitespace]",
+  "tests/test_factory_output_lines.py::test_r1_output_lines_splits_terminal_output[no-final-newline]",
+  "tests/test_factory_output_lines.py::test_r1_output_lines_splits_terminal_output[two-lines]",
+  "tests/test_factory_output_lines.py::test_r2_property_matches_the_lines_that_were_echoed",
+  "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[blank-line-kept]",
+  "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[empty]",
+  "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[single-trailing-newline]"
+ ],
+ "pass_to_pass_extra": [
+  "tests/test_factory_output_lines.py::test_r3_output_is_unchanged"
+ ]
+}

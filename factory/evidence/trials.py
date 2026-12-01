@@ -8,6 +8,7 @@ Each listed test (fail_to_pass and pass_to_pass) gets one record:
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import tempfile
@@ -84,6 +85,14 @@ def _counts(records: dict[str, dict]) -> dict[str, int]:
     return dict(sorted(counts.items()))
 
 
+def _reported_ids_sha256(junit_xml: str) -> str:
+    """Fingerprint of every test the run reported (listed or not), to compare runs."""
+    ids = sorted(
+        f"{c.get('classname')}::{c.get('name')}" for c in ET.fromstring(junit_xml).iter("testcase")
+    )
+    return hashlib.sha256("\n".join(ids).encode()).hexdigest()
+
+
 def summarise(trial: dict, task_dir: Path, agent: str, label: str) -> dict:
     """Evidence for one finished trial: Harbor's reward plus every listed test's record."""
     f2p = json.loads((task_dir / "tests" / "fail_to_pass.json").read_text())
@@ -113,6 +122,7 @@ def summarise(trial: dict, task_dir: Path, agent: str, label: str) -> dict:
             n: r for n, r in p2p_records.items() if r["outcome"] != "passed"
         },
         "reward_recomputed": reward.reward(reward.passed_keys(text), f2p, p2p),
+        "reported_ids_sha256": _reported_ids_sha256(text),
     }
     evidence["reward_consistent"] = evidence["reward_recomputed"] == trial["reward"]
     return evidence

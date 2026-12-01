@@ -1,0 +1,46 @@
+{
+ "agent": "oracle",
+ "collection_errors": [],
+ "exception": null,
+ "fail_to_pass": {
+  "tests/test_factory_output_lines.py::test_r1_output_lines_includes_stderr_like_output": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_output_lines.py::test_r1_output_lines_splits_terminal_output[keeps-inner-whitespace]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_output_lines.py::test_r1_output_lines_splits_terminal_output[no-final-newline]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_output_lines.py::test_r1_output_lines_splits_terminal_output[two-lines]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_output_lines.py::test_r2_property_matches_the_lines_that_were_echoed": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[blank-line-kept]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[empty]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[single-trailing-newline]": {
+   "outcome": "passed"
+  }
+ },
+ "fail_to_pass_counts": {
+  "passed": 8
+ },
+ "harbor_exit_code": 0,
+ "junit_found": true,
+ "label": "G3 oracle 1",
+ "pass_to_pass_counts": {
+  "passed": 2374
+ },
+ "pass_to_pass_not_passed": {},
+ "reported_ids_sha256": "41c461a4349a481addce9f9f5b9d33d8a17ef405e48dd5842e0a48f78654e88d",
+ "reward": 1.0,
+ "reward_consistent": true,
+ "reward_recomputed": 1.0,
+ "task": "golden-output-lines"
+}

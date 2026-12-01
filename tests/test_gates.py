@@ -1,0 +1,190 @@
+"""Gates G1-G3: a planted failure for each check, against the real golden-path evidence."""
+
+import copy
+import json
+import shutil
+from pathlib import Path
+
+import pytest
+
+from factory.gates import core
+
+REPO = Path(__file__).resolve().parent.parent
+EVIDENCE = REPO / "reports" / "golden" / "golden-output-lines"
+NOP = json.loads((EVIDENCE / "G2_nop.json").read_text())
+ORACLE = [json.loads((EVIDENCE / f"G3_oracle_{i}.json").read_text()) for i in (1, 2, 3)]
+F2P = list(NOP["fail_to_pass"])
+P2P = ["p"] * NOP["pass_to_pass_counts"]["passed"]
+
+
+def failed_checks(result):
+    return sorted(name for name, c in result["checks"].items() if not c["pass"])
+
+
+def test_real_golden_evidence_passes_g2_and_g3():
+    assert core.judge_g2(NOP, F2P, P2P)["pass"]
+    assert core.judge_g3(ORACLE, F2P, P2P)["pass"]
+
+
+def plant_g2(change):
+    ev = copy.deepcopy(NOP)
+    change(ev)
+    return failed_checks(core.judge_g2(ev, F2P, P2P))
+
+
+@pytest.mark.parametrize(
+    ("change", "caught_by"),
+    [
+        (lambda ev: ev.update(reward=0.25), "reward_is_zero"),
+        (
+            lambda ev: ev["fail_to_pass"][F2P[0]].update(outcome="passed"),
+            "every_feature_test_fails_in_its_body",
+        ),
+        (
+            lambda ev: ev["fail_to_pass"][F2P[0]].update(outcome="skipped"),
+            "every_feature_test_fails_in_its_body",
+        ),
+        (
+            lambda ev: ev["fail_to_pass"][F2P[0]].update(outcome="error", kind="setup"),
+            "every_feature_test_fails_in_its_body",
+        ),
+        (
+            lambda ev: ev["fail_to_pass"][F2P[0]].update(outcome="collection_error"),
+            "every_feature_test_fails_in_its_body",
+        ),
+        (lambda ev: ev["fail_to_pass"].pop(F2P[0]), "every_feature_test_fails_in_its_body"),
+        (
+            lambda ev: ev.update(collection_errors=["tests.test_factory_output_lines"]),
+            "no_collection_errors",
+        ),
+        (
+            lambda ev: ev.update(pass_to_pass_counts={"passed": len(P2P) - 1, "failed": 1}),
+            "every_regression_test_passes",
+        ),
+        (lambda ev: ev.update(exception="RuntimeError"), "trial_ran"),
+        (lambda ev: ev.update(reward_consistent=False), "reward_matches_junit"),
+    ],
+    ids=[
+        "reward-not-zero",
+        "feature-passes-under-nop",
+        "feature-skipped",
+        "feature-setup-error",
+        "feature-collection-error",
+        "feature-missing",
+        "module-collection-error",
+        "regression-fails",
+        "environment-crashed",
+        "reward-disagrees-with-junit",
+    ],
+)
+def test_g2_catches_planted_failure(change, caught_by):
+    assert caught_by in plant_g2(change)
+
+
+@pytest.mark.parametrize(
+    ("change", "caught_by"),
+    [
+        (lambda runs: runs[1].update(reward=0.875), "every_run_rewards_one"),
+        (
+            lambda runs: runs[2].update(fail_to_pass_counts={"passed": 7, "failed:assertion": 1}),
+            "everything_passes",
+        ),
+        (
+            lambda runs: runs[0].update(
+                pass_to_pass_counts={"passed": 2373, "failed:exception": 1}
+            ),
+            "everything_passes",
+        ),
+        (lambda runs: runs[2].update(reported_ids_sha256="0" * 64), "identical_test_id_sets"),
+        (lambda runs: runs.pop(), "three_runs"),
+        (lambda runs: runs[0].update(reward_consistent=False), "rewards_match_junit"),
+    ],
+    ids=[
+        "one-run-short",
+        "feature-fails-once",
+        "regression-fails-once",
+        "id-sets-differ",
+        "only-two-runs",
+        "reward-disagrees-with-junit",
+    ],
+)
+def test_g3_catches_planted_failure(change, caught_by):
+    runs = copy.deepcopy(ORACLE)
+    change(runs)
+    assert caught_by in failed_checks(core.judge_g3(runs, F2P, P2P))
+
+
+@pytest.fixture
+def package(tmp_path):
+    """A copy of the committed golden fixture laid out like a package, for the static checks."""
+    src = REPO / "tests" / "fixtures" / "golden_task"
+    task = tmp_path / "task"
+    (task / "tests").mkdir(parents=True)
+    (task / "environment").mkdir()
+    (task / "solution").mkdir()
+    shutil.copytree(src / "feature", task / "tests" / "feature")
+    shutil.copy(src / "instruction.md", task / "instruction.md")
+    shutil.copy(src / "solution.patch", task / "solution" / "solution.patch")
+    (task / "environment" / "Dockerfile").write_text("FROM x@sha256:" + "0" * 64 + "\n")
+    import hashlib
+
+    sha = hashlib.sha256((task / "environment" / "Dockerfile").read_bytes()).hexdigest()
+    (task / "task.toml").write_text(
+        f'[metadata]\nbase_commit = "{"a" * 40}"\ndockerfile_sha256 = "{sha}"\n'
+    )
+    spec = json.loads((src / "spec.json").read_text())
+    (task / "tests" / "fail_to_pass.json").write_text(json.dumps(spec["fail_to_pass"]))
+    (task / "tests" / "pass_to_pass.json").write_text(json.dumps(spec["pass_to_pass_extra"]))
+    return task
+
+
+def test_static_g1_checks_pass_on_the_fixture(package):
+    assert failed_checks({"checks": core.static_checks(package)}) == []
+
+
+def test_g1_catches_dockerfile_edited_after_packaging(package):
+    (package / "environment" / "Dockerfile").write_text("FROM other\n")
+    assert "dockerfile_hash_matches_task_toml" in failed_checks(
+        {"checks": core.static_checks(package)}
+    )
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        "import socket",
+        "    requests.get('x')",
+        "    url = 'https://example.org/api'",
+        "    os.environ['OPENAI_API_KEY']",
+    ],
+    ids=["socket", "requests", "url", "credential"],
+)
+def test_g1_catches_network_or_credentials_in_tests(package, line):
+    test_file = package / "tests" / "feature" / "tests" / "test_factory_output_lines.py"
+    test_file.write_text(test_file.read_text() + f"\n{line}\n")
+    assert "no_network_or_credentials_in_tests" in failed_checks(
+        {"checks": core.static_checks(package)}
+    )
+
+
+def test_g1_catches_solution_code_copied_into_the_instruction(package):
+    instruction = package / "instruction.md"
+    instruction.write_text(instruction.read_text() + "\nHint: `return self.output.splitlines()`\n")
+    failed = failed_checks({"checks": core.static_checks(package)})
+    assert "no_patch_code_in_instruction" in failed
+
+
+def test_g1_allows_public_names_from_the_spec(package):
+    """`Result.output_lines` and its signature are the API the spec defines, not leaked code."""
+    instruction = package / "instruction.md"
+    instruction.write_text(instruction.read_text() + "\n`def output_lines(self) -> list[str]`\n")
+    assert failed_checks({"checks": core.static_checks(package)}) == []
+
+
+@pytest.mark.parametrize(
+    ("f2p", "p2p"), [([], ["a"]), (["a"], ["a", "b"])], ids=["no-feature-tests", "overlap"]
+)
+def test_g1_catches_bad_test_lists(package, f2p, p2p):
+    (package / "tests" / "fail_to_pass.json").write_text(json.dumps(f2p))
+    (package / "tests" / "pass_to_pass.json").write_text(json.dumps(p2p))
+    assert "lists_disjoint_and_nonempty" in failed_checks({"checks": core.static_checks(package)})

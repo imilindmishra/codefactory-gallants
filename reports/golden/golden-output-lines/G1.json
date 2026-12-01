@@ -1,0 +1,52 @@
+{
+ "checks": {
+  "base_commit_is_full_sha": {
+   "detail": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+   "pass": true
+  },
+  "dockerfile_hash_matches_task_toml": {
+   "detail": {
+    "dockerfile": "b12e38fe40cbbbd4b730b91cdb9afa4ce4afb51aa861b440469d3d8c3afcd9b5",
+    "task_toml": "b12e38fe40cbbbd4b730b91cdb9afa4ce4afb51aa861b440469d3d8c3afcd9b5"
+   },
+   "pass": true
+  },
+  "every_listed_test_is_collected": {
+   "detail": {
+    "collected": 2468,
+    "exit": 0,
+    "not_collected": []
+   },
+   "pass": true
+  },
+  "harbor_lint_clean": {
+   "detail": [],
+   "pass": true
+  },
+  "image_builds": {
+   "detail": "factory-g1:b12e38fe40cb",
+   "pass": true
+  },
+  "lists_disjoint_and_nonempty": {
+   "detail": {
+    "fail_to_pass": 8,
+    "pass_to_pass": 2374
+   },
+   "pass": true
+  },
+  "no_network_or_credentials_in_tests": {
+   "detail": [],
+   "pass": true
+  },
+  "no_patch_code_in_instruction": {
+   "detail": [],
+   "pass": true
+  },
+  "patch_applies_to_clean_checkout": {
+   "detail": "",
+   "pass": true
+  }
+ },
+ "gate": "G1",
+ "pass": true
+}

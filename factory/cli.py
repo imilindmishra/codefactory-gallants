@@ -8,7 +8,8 @@ import sys
 from collections.abc import Sequence
 from pathlib import Path
 
-from factory import __version__, doctor, environment, mechanics, probe
+from factory import __version__, doctor, environment, mechanics, packager, probe
+from factory.gates import core as gates_core
 
 CONFIG = "factory.toml"
 PLAN = "IMPLEMENTATION_PLAN.md"
@@ -70,6 +71,33 @@ def cmd_status(root: Path) -> int:
     return 0
 
 
+def cmd_package(root: Path, spec_dir: Path, out_dir: Path) -> int:
+    if not (spec_dir / "spec.json").is_file():
+        raise UsageError(f"{spec_dir} has no spec.json")
+    try:
+        task = packager.build_from_spec_dir(root, spec_dir, out_dir)
+    except FileNotFoundError as exc:
+        raise UsageError(str(exc)) from exc
+    print(f"PACKAGE: {task}")
+    return 0
+
+
+def cmd_validate(root: Path, task_dir: Path, gates: str, evidence_dir: Path) -> int:
+    wanted = [g.strip().upper() for g in gates.split(",") if g.strip()]
+    unknown = sorted(set(wanted) - {"G1", "G2", "G3"})
+    if unknown or not wanted:
+        raise UsageError(f"unknown gates {unknown}; choose from G1,G2,G3")
+    if not (task_dir / "task.toml").is_file():
+        raise UsageError(f"{task_dir} is not a task package (no task.toml)")
+    results = gates_core.validate(root, task_dir, wanted, root / evidence_dir)
+    for r in results:
+        failed = [name for name, c in r["checks"].items() if not c["pass"]]
+        print(f"{r['gate']}: {'PASS' if r['pass'] else 'FAIL ' + ', '.join(failed)}")
+    ok = all(r["pass"] for r in results)
+    print(f"VALIDATE: {'PASS' if ok else 'FAIL'} task={task_dir.name} gates={','.join(wanted)}")
+    return 0 if ok else 1
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="factory", description="Generates and validates Harbor feature-development tasks."
@@ -93,6 +121,15 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser(
         "probe", help="run the repo's suite in the image; writes reports/probe.json"
     ).set_defaults(func=probe.run)
+    pack = sub.add_parser("package", help="build a Harbor task package from a spec directory")
+    pack.add_argument("spec_dir", type=Path)
+    pack.add_argument("out_dir", type=Path)
+    pack.set_defaults(func=cmd_package)
+    val = sub.add_parser("validate", help="run gates on a task package; writes gate evidence")
+    val.add_argument("task_dir", type=Path)
+    val.add_argument("--gates", default="G1,G2,G3", help="comma-separated, from G1,G2,G3")
+    val.add_argument("--evidence-dir", type=Path, default=Path("output/evidence"))
+    val.set_defaults(func=cmd_validate)
     return parser
 
 

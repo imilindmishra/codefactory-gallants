@@ -28,4 +28,6 @@ select = ["E", "F", "I", "B", "UP"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+# Fixture tasks hold tests for the target repo, run only inside its image.
+norecursedirs = ["fixtures"]
 addopts = "-q -p no:cacheprovider"

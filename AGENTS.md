@@ -32,9 +32,8 @@ Operational notes for the build loop. Keep under 80 lines; not a diary.
 - R claims regenerate with `.venv/bin/factory mechanics` (fixture `tests/fixtures/mechanics_task`,
   ~1 min) into `reports/harbor_mechanics.json`; exit 0 means nop 0.0, oracle 1.0, no network.
 - R: both guide commands work as written (`-p -a -k -o --no-delete -y`; agents `nop`, `oracle`).
-- PITFALL R: `harbor run` exits 0 even when the trial raised. Read
-  `<out>/<timestamp>/<task>__<id>/result.json` (`exception_info`, `verifier_result`) and
-  `exception.txt`. A missing `verifier_result` is the "null reward" case.
+- PITFALL R: `harbor run` exits 0 even when the trial raised. Read `<out>/<ts>/<task>__<id>/result.json`
+  (`exception_info`, `verifier_result`); a missing `verifier_result` is the "null reward" case.
 - R: `harbor lint`/`harbor check <dir>` exist; `harbor tasks check` was removed (exit 1).
 - R: reward read from `/logs/verifier/reward.txt` (host copy `<trial>/verifier/`, with
   `test-stdout.txt`). S: `reward.json` wins over `reward.txt`; stale ones are removed first.
@@ -75,5 +74,6 @@ Operational notes for the build loop. Keep under 80 lines; not a diary.
 - tests/test_packager.py runs the real test.sh on the host; each defence has a test that fails
   without it. PITFALL: one module failing to import stops pytest's whole session (no results at
   all), so test.sh passes `--continue-on-collection-errors`.
-- `factory/evidence/trials.py`: `run_and_record(task, agent, path, label)` runs Harbor and writes per-
-  test records (outcome, failure kind: assertion | missing_symbol | exception) plus a recomputed reward.
+- `factory package <spec_dir> <out>` (needs `factory probe` first) -> package; `factory validate <pkg>
+  --gates G1,G2,G3 [--evidence-dir d]` (~3 min) -> gate JSON + per-test trial records. Golden fixture:
+  `tests/fixtures/golden_task` -> `build/golden` (gitignored, never shipped) -> `reports/golden/`.

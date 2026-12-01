@@ -4,9 +4,11 @@ from __future__ import annotations
 
 import hashlib
 import importlib
+import io
 import json
 import re
 import subprocess
+import tarfile
 import tempfile
 import tomllib
 from pathlib import Path
@@ -143,6 +145,34 @@ def wrong_commits(config: dict) -> dict[str, str]:
     if tag_object:
         cases["annotated tag object id"] = tag_object
     return cases
+
+
+def export_files(tag: str, workdir: str, paths: list[str]) -> dict[str, bytes]:
+    """Regular files under paths (relative to workdir) as they are in the image."""
+    p = subprocess.run(
+        [
+            "docker",
+            "run",
+            "--rm",
+            "--network",
+            "none",
+            tag,
+            "tar",
+            "-C",
+            workdir,
+            "-cf",
+            "-",
+            *paths,
+        ],
+        capture_output=True,
+        check=True,
+    )
+    files = {}
+    with tarfile.open(fileobj=io.BytesIO(p.stdout)) as tar:
+        for member in tar.getmembers():
+            if member.isfile() and "__pycache__" not in member.name.split("/"):
+                files[member.name.removeprefix("./")] = tar.extractfile(member).read()
+    return files
 
 
 def inspect(tag: str, workdir: str) -> dict:
