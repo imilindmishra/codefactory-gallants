@@ -52,7 +52,9 @@ def run_trial(task_dir: Path, agent: str, job_dir: Path) -> dict:
     trial = read_trial(job_dir)
     trial["exit_code"] = p.returncode
     if trial["dir"]:
-        # --no-delete keeps the trial's image; remove it so runs do not pile up.
-        image = f"{Path(trial['dir']).name.lower()}__env-main"
-        subprocess.run(["docker", "image", "rm", "-f", image], capture_output=True)
+        # --no-delete keeps the trial's images (agent, and verifier in separate mode); remove
+        # them so runs do not pile up.
+        name = Path(trial["dir"]).name.lower()
+        images = [f"{name}__env-main", f"{name}__verifier__trial-main"]
+        subprocess.run(["docker", "image", "rm", "-f", *images], capture_output=True)
     return trial

@@ -1,0 +1,30 @@
+schema_version = "1.4"
+artifacts = []
+
+[task]
+name = "factory/separate-verifier"
+version = "1.0.0"
+description = "Fixture for the chosen verifier configuration (item 2.0). Never shipped."
+authors = []
+keywords = []
+
+[metadata]
+base_commit = "0000000000000000000000000000000000000000"
+
+[verifier]
+timeout_sec = 120.0
+environment_mode = "separate"
+
+# After the agent finishes, snapshot its changes to the checkout as one binary patch. Files
+# under /logs/artifacts are carried into the fresh verifier container; nothing else is.
+[[verifier.collect]]
+command = "cd /app && git add -A && git diff --cached --binary HEAD > /logs/artifacts/agent.patch"
+
+[agent]
+timeout_sec = 120.0
+
+[environment]
+network_mode = "no-network"
+build_timeout_sec = 600.0
+os = "linux"
+mcp_servers = []

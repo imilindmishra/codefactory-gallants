@@ -39,5 +39,33 @@
       "user": "root"
     },
     "reward": 1.0
+  },
+  "separate_verifier": {
+    "fixture": "tests/fixtures/separate_verifier_task",
+    "lint_default_rules": [],
+    "nop": {
+      "exception": null,
+      "exit_code": 0,
+      "observed": {
+        "agent_tmp_visible": "no",
+        "net": "down",
+        "patch_bytes": "0",
+        "pristine_before_apply": "yes"
+      },
+      "reward": 0.0
+    },
+    "ok": true,
+    "oracle": {
+      "exception": null,
+      "exit_code": 0,
+      "observed": {
+        "agent_tmp_visible": "no",
+        "apply_exit": "0",
+        "net": "down",
+        "patch_bytes": "253",
+        "pristine_before_apply": "yes"
+      },
+      "reward": 1.0
+    }
   }
 }

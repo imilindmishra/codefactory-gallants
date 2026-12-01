@@ -44,8 +44,10 @@ Operational notes for the build loop. Keep under 80 lines; not a diary.
   Tests go to `/tests`. Both scripts run as root with cwd = image WORKDIR.
 - S: verifier mode defaults to `shared` unless `[verifier.environment]` is set. `separate` runs
   test.sh in a fresh container that gets only declared `artifacts`, not the agent's filesystem.
-- PITFALL R: default lint rule `shared-verifier` fails any shared-mode task. It passes with
-  `--ignore shared-verifier` or `[metadata.harbor.lint] ignore = [...]`. Decide in M2.0, explicitly.
+- DECIDED (2.0): tasks use `environment_mode = "separate"` + `no-network`; lint is clean on default
+  rules (shared mode fails rule `shared-verifier`). Agent work crosses as `/logs/artifacts/agent.patch`
+  from a `[[verifier.collect]]` hook; test.sh applies it in a pristine container. Fixture:
+  `tests/fixtures/separate_verifier_task`. Separate mode builds a second image `<trial>__verifier__trial-main`.
 - S: `[environment].network_mode` defaults to `public` (`public`, `no-network`, `allowlist`).
 - R: `no-network` needs the `docker buildx` plugin (doctor checks it); without it the trial fails
   "unknown flag: --file" while building Harbor's egress sidecar.

@@ -11,6 +11,9 @@ from pathlib import Path
 from factory import harbor
 
 FIXTURE = Path("tests") / "fixtures" / "mechanics_task"
+# The configuration the packager ships (item 2.0): separate verifier, agent work carried as a
+# patch through /logs/artifacts, no network.
+SEPARATE_FIXTURE = Path("tests") / "fixtures" / "separate_verifier_task"
 
 
 def _observed(trial: dict) -> dict:
@@ -21,6 +24,32 @@ def _observed(trial: dict) -> dict:
     if not path.exists():
         return {}
     return dict(line.split("=", 1) for line in path.read_text().splitlines() if "=" in line)
+
+
+def separate_verifier(fixture: Path, tmp: Path) -> dict:
+    """Lint with default rules, then nop and oracle, checking the verifier's isolation."""
+    report: dict = {"fixture": str(SEPARATE_FIXTURE), "lint_default_rules": harbor.lint(fixture)}
+    for agent in ("nop", "oracle"):
+        trial = harbor.run_trial(fixture, agent, tmp / f"separate_{agent}")
+        observed = _observed(trial)
+        del trial["dir"]
+        report[agent] = {**trial, "observed": observed}
+    nop, oracle = report["nop"], report["oracle"]
+    isolated = all(
+        r["exception"] is None
+        and r["observed"].get("net") == "down"
+        and r["observed"].get("pristine_before_apply") == "yes"
+        and r["observed"].get("agent_tmp_visible") == "no"
+        for r in (nop, oracle)
+    )
+    report["ok"] = (
+        report["lint_default_rules"] == []
+        and isolated
+        and nop["reward"] == 0.0
+        and oracle["reward"] == 1.0
+        and oracle["observed"].get("apply_exit") == "0"
+    )
+    return report
 
 
 def collect(root: Path) -> dict:
@@ -46,6 +75,8 @@ def collect(root: Path) -> dict:
             del trial["dir"]
             report[agent] = {**trial, "observed": observed}
 
+        report["separate_verifier"] = separate_verifier(root / SEPARATE_FIXTURE, tmp)
+
         broken = tmp / "broken" / "mechanics_task"
         shutil.copytree(fixture, broken)
         (broken / "environment" / "Dockerfile").write_text("FROM ubuntu:24.04\nRUN false\n")
@@ -54,7 +85,7 @@ def collect(root: Path) -> dict:
         report["broken_environment"] = trial
 
     nop, oracle = report["nop"], report["oracle"]
-    report["ok"] = (
+    report["ok"] = report["separate_verifier"]["ok"] and (
         nop["reward"] == 0.0
         and oracle["reward"] == 1.0
         and nop["exception"] is None
@@ -73,5 +104,9 @@ def run(root: Path) -> int:
     for agent in ("nop", "oracle", "broken_environment"):
         r = report[agent]
         print(f"{agent}: reward={r['reward']} exception={r['exception']} exit={r['exit_code']}")
+    sep = report["separate_verifier"]
+    print(f"separate verifier: lint={sep['lint_default_rules']} ok={sep['ok']}")
+    for agent in ("nop", "oracle"):
+        print(f"  {agent}: reward={sep[agent]['reward']} observed={sep[agent]['observed']}")
     print(f"MECHANICS: {'OK' if report['ok'] else 'FAIL'}; wrote {out.relative_to(root)}")
     return 0 if report["ok"] else 1

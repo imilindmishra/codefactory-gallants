@@ -7,7 +7,7 @@ Things only a human can do or confirm.
 - [ ] Confirm with the organisers that `base_commit` under `[metadata]` in `task.toml` is acceptable.
   Harbor 0.25.0 lint rejects it as a top-level key (`unknown-config-field`), and `specs/` has no
   guide template.
-- [ ] Confirm whether a shared-mode verifier is acceptable. Harbor's default lint rule
-  `shared-verifier` flags it; the alternative is a separate verifier container fed by artifacts.
+- [x] (decided 2026-12-02, item 2.0) Verifier mode: tasks use a separate verifier container fed by
+  the agent's patch, so `harbor lint` is clean on its default rules. No organiser input needed.
 - [ ] Confirm with the organisers that adding Debian `less` to the task image is acceptable. click's
   repo does not declare it, but 24 of its pager tests need it and click's CI runners ship it.
