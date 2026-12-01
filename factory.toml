@@ -129,3 +129,7 @@ third_party_orgs = ["click-contrib"]
 # Solver A: attempts per card (each failed attempt is sent back with its errors).
 [solve]
 attempts = 3
+
+# Test writer B: attempts per card (each rejected attempt is sent back with its problems).
+[testgen]
+attempts = 3
