@@ -69,7 +69,9 @@ hooks | LC_ALL=C comm -13 /tmp/factory_hooks_pristine - \
 cp -R @TESTS@/feature/. @APP@/ || exit 1
 
 # No set -e: pytest's exit code is not the reward; the parser reads the JUnit XML.
-@TEST_CMD@ -c @TESTS@/config/@TEST_CONFIG@ --rootdir @APP@ \
+# A module that fails to import must not stop the session: its tests are then missing (scored
+# as failed) and every other test still reports.
+@TEST_CMD@ -c @TESTS@/config/@TEST_CONFIG@ --rootdir @APP@ --continue-on-collection-errors \
   --junitxml=@LOGS@/verifier/junit.xml @APP@/@TESTS_DIR@
 @PYTHON@ @TESTS@/reward.py --junit @LOGS@/verifier/junit.xml \
   --fail-to-pass @TESTS@/fail_to_pass.json --pass-to-pass @TESTS@/pass_to_pass.json \

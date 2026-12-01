@@ -224,3 +224,19 @@ def test_agent_edit_to_a_regression_test_is_undone(world):
     # VALUE = 3 breaks the pristine regression test; the agent's weakened copy must not count.
     assert world.run(patch_from(world.app, world.tmp, weakened)) == "0.0"
     assert "VALUE in (1, 2)" in (world.app / "tests" / "test_old.py").read_text()
+
+
+def test_feature_module_that_fails_to_import_does_not_hide_regressions(world):
+    broken = {FEATURE: "import not_a_module_anywhere\n\ndef test_new():\n    pass\n"}
+    spec = packager.TaskSpec(**{**vars(SPEC), "feature_tests": broken})
+    packager.package(
+        spec,
+        world.task.parent,
+        config=CONFIG,
+        adapter=ADAPTER,
+        pristine_tests_tar=(world.task / "tests" / "pristine_tests.tar").read_bytes(),
+        test_config=b"[tool.pytest.ini_options]\n",
+    )
+    assert world.run(patch_from(world.app, world.tmp, ORACLE)) == "0.0"
+    junit = (world.logs / "verifier" / "junit.xml").read_text()
+    assert 'name="test_old"' in junit and "collection failure" in junit

@@ -46,8 +46,8 @@ Operational notes for the build loop. Keep under 80 lines; not a diary.
   `tests/fixtures/separate_verifier_task`; a second image `<trial>__verifier__trial-main` is built.
 - R: `no-network` needs the `docker buildx` plugin (doctor checks it); without it the trial fails
   "unknown flag: --file" while building Harbor's egress sidecar.
-- PITFALL R: under no-network a raw TCP connect still SUCCEEDS (the sidecar redirects all TCP to a
-  local proxy). Prove "no network" with an application reply (HTTP), never with a connect.
+- PITFALL R: under no-network a raw TCP connect still SUCCEEDS (sidecar proxy). Prove "no network"
+  with an application reply (HTTP), never with a connect.
 - R: top-level `base_commit` fails lint (`unknown-config-field`); under `[metadata]` it is clean
   (noted in HUMAN_TODO.md; no guide template in `specs/`).
 - R: tag 8.5.1 peels to cf19179e… (the base commit); it is annotated (tag object 57292a9…).
@@ -76,4 +76,7 @@ Operational notes for the build loop. Keep under 80 lines; not a diary.
   SHA -> restore tests -> delete new hook files -> copy feature tests -> pytest (explicit `-c`,
   `--rootdir`, junit) -> `tests/reward.py` (stdlib only; shipped verbatim) writes reward.txt.
 - tests/test_packager.py runs the real test.sh on the host; each defence has a test that fails
-  without it (checked by disabling them one at a time).
+  without it. PITFALL: one module failing to import stops pytest's whole session (no results at
+  all), so test.sh passes `--continue-on-collection-errors`.
+- `factory/evidence/trials.py`: `run_and_record(task, agent, path, label)` runs Harbor and writes per-
+  test records (outcome, failure kind: assertion | missing_symbol | exception) plus a recomputed reward.

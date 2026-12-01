@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="2" failures="4" skipped="2" tests="9"><testcase classname="" name="tests.test_collect_err"><error message="collection failure">ImportError while importing test module '/redacted/test_collect_err.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/redacted/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_collect_err.py:1: in &lt;module&gt;
+    import nonexistent_module_xyz
+E   ModuleNotFoundError: No module named 'nonexistent_module_xyz'</error></testcase><testcase classname="tests.test_kinds" name="test_pass" /><testcase classname="tests.test_kinds" name="test_assert"><failure message="assert 1 == 2">&gt;   def test_assert(): assert 1 == 2
+                       ^^^^^^^^^^^^^
+E   assert 1 == 2
+
+tests/test_kinds.py:8: AssertionError</failure></testcase><testcase classname="tests.test_kinds" name="test_missing_symbol"><failure message="ImportError: cannot import name 'does_not_exist' from 'json' (/redacted/__init__.py)">def test_missing_symbol():
+&gt;       from json import does_not_exist  # noqa
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       ImportError: cannot import name 'does_not_exist' from 'json' (/redacted/__init__.py)
+
+tests/test_kinds.py:10: ImportError</failure></testcase><testcase classname="tests.test_kinds" name="test_missing_attr"><failure message="AttributeError: module 'json' has no attribute 'not_there'">def test_missing_attr():
+        import json
+&gt;       json.not_there()
+        ^^^^^^^^^^^^^^
+E       AttributeError: module 'json' has no attribute 'not_there'
+
+tests/test_kinds.py:13: AttributeError</failure></testcase><testcase classname="tests.test_kinds" name="test_other_exc"><failure message="ValueError: bad value">&gt;   def test_other_exc(): raise ValueError("bad value")
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: bad value
+
+tests/test_kinds.py:14: ValueError</failure></testcase><testcase classname="tests.test_kinds" name="test_setup_error"><error message="failed on setup with &quot;RuntimeError: fixture boom&quot;">@pytest.fixture
+    def broken():
+&gt;       raise RuntimeError("fixture boom")
+E       RuntimeError: fixture boom
+
+tests/test_kinds.py:5: RuntimeError</error></testcase><testcase classname="tests.test_kinds" name="test_skip"><skipped type="pytest.skip" message="nope">/redacted/test_kinds.py:16: nope</skipped></testcase><testcase classname="tests.test_kinds" name="test_xfail"><skipped type="pytest.xfail" message="known" /></testcase></testsuite></testsuites>
