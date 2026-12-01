@@ -7,8 +7,10 @@ from factory import environment
 
 REPO = Path(__file__).resolve().parent.parent
 SHA = "ab" * 20
+TOOL = "tool:1@sha256:" + "1" * 64
 ADAPTER = SimpleNamespace(
     SYSTEM_PACKAGES=("pkg-a", "pkg-b"),
+    COPY_FROM=((TOOL, "/bin/tool", "/usr/local/bin/tool"),),
     VALIDATION_INSTALL=("extra-tools",),
     INSTALL=("step-one --flag", "step-two"),
     VENV_BIN="venv/bin",
@@ -30,6 +32,7 @@ def test_render_pins_commit_and_runs_adapter_steps_in_order():
     assert f"ARG BASE_COMMIT={SHA}" in text
     assert "FROM img:1@sha256:" in text and "WORKDIR /work" in text
     assert "install -y --no-install-recommends git ca-certificates pkg-a pkg-b" in text
+    assert f"COPY --from={TOOL} /bin/tool /usr/local/bin/tool\nWORKDIR /work" in text
     assert text.index("RUN step-one --flag") < text.index("RUN step-two") < text.index("smoke-test")
     assert "ENV PATH=/work/venv/bin:$PATH \\\n    OFFLINE=1" in text
     # The in-image check that a judge relies on when Harbor builds the Dockerfile directly.
@@ -74,3 +77,18 @@ def test_tags_change_whenever_the_dockerfile_changes():
         config(), other
     )
     assert environment.image_tag(config(), ADAPTER) == environment.image_tag(config(), ADAPTER)
+
+
+def test_render_rejects_unpinned_tool_image():
+    unpinned = SimpleNamespace(**{**vars(ADAPTER), "COPY_FROM": (("tool:latest", "/a", "/b"),)})
+    with pytest.raises(ValueError, match="pinned by @sha256"):
+        environment.render_dockerfile(config(), unpinned)
+
+
+def test_annotated_tag_object_is_found_only_when_it_differs_from_the_commit():
+    commit, tag_object = "c" * 40, "t" * 40
+    annotated = f"{tag_object}\trefs/tags/1.0\n{commit}\trefs/tags/1.0^{{}}\n"
+    assert environment.annotated_tag_object(annotated, "1.0", commit) == tag_object
+    lightweight = f"{commit}\trefs/tags/1.0\n"
+    assert environment.annotated_tag_object(lightweight, "1.0", commit) is None
+    assert environment.annotated_tag_object("", "1.0", commit) is None

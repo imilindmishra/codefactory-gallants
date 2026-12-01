@@ -19,8 +19,8 @@
   "failing": [],
   "flaky": [],
   "images": {
-    "shipped": "factory-env-click:cf19179e8e2f-2228e16b",
-    "validation": "factory-validate-click:cf19179e8e2f-05ea5953"
+    "shipped": "factory-env-click:cf19179e8e2f-b12e38fe",
+    "validation": "factory-validate-click:cf19179e8e2f-3e7f40c8"
   },
   "ok": true,
   "quarantined": {

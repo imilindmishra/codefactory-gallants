@@ -57,15 +57,15 @@ Operational notes for the build loop. Keep under 80 lines; not a diary.
   commit. The tag is annotated (tag object 57292a9…).
 
 ## Target repo and image
-- click at the base commit installs its tests the uv way: `tests` dependency group in pyproject,
-  locked in uv.lock (pytest 9.0.2). `tests-random` (pytest-randomly, xdist) is for the derived
-  validation image only. Image Python: 3.12.16.
+- click installs its tests the uv way: `tests` group in pyproject, locked in uv.lock (pytest 9.0.2);
+  `tests-random` is for the validation image only. Image Python 3.12.16. uv 0.13.11 is COPY'd from
+  a digest-pinned image. DEPARTURE: click is installed editable (tox tests a wheel) so agent edits
+  to src/ are what tests import. `less` is a recorded decision (see adapter, HUMAN_TODO.md).
 - Image tags are content-addressed: `factory-env-click:<sha12>-<dockerfile sha8>`; the validation image
   `factory-validate-click:...` adds `tests-random`. Changing the Dockerfile means a new tag, never stale reuse.
-- `.venv/bin/factory image` (~40 s, network) builds the shipped image, checks HEAD,
-  commit count, refs and remotes inside it, writes `reports/image.json`.
-- The Dockerfile itself fails the build unless BASE_COMMIT is a full SHA equal to HEAD; a tag name
-  or the tag object id both fail (proven with `docker build --build-arg BASE_COMMIT=...`).
+- `.venv/bin/factory image [--no-cache]` (~1 min, network) builds the shipped image, checks HEAD,
+  commits, refs, remotes; builds 3 wrong commits (tag name, short SHA, tag object id), which must
+  fail; writes `reports/image.json` (image ID) and the rendered `reports/*.Dockerfile`.
 - The image needs `less` (adapter SYSTEM_PACKAGES): 24 pager tests fail without it.
 - `.venv/bin/factory probe` (~1 min): collect, 3 default-order runs, 1 random run (seed from the base
   commit), then each of the 43 test files alone -> `reports/probe.json`, `reports/stable_tests.json`.

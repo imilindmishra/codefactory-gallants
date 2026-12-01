@@ -3,18 +3,33 @@
 Everything specific to the target repository lives here or in factory.toml (hard rule 5).
 """
 
-# Debian packages the test suite needs beyond git. tests/test_utils/test_echo_via_pager.py runs
-# `less` as a real pager; without it 24 tests fail (pager output empty). click's CI runners
-# (GitHub ubuntu images) ship less, so this matches the repo's own test setup.
+# DECISION (needs organiser confirmation, see HUMAN_TODO.md): Debian `less`. click's repo does
+# not declare it, but tests/test_utils/test_echo_via_pager.py runs `less` as a real pager and 24
+# tests fail without it (pager output empty). click's CI runners (GitHub ubuntu images) ship it,
+# so the image matches the environment the repo's own suite is run in.
 SYSTEM_PACKAGES = ("less",)
 
+# Tool binaries copied in from digest-pinned images: (image, path in image, path here).
+# click pins no uv version (its CI uses setup-uv with no version, i.e. the latest), so the
+# factory pins the latest release when this was written (0.13.11, 2026-12-02) by index digest;
+# `uv sync --locked` below proves it reads click's uv.lock (lock revision 3).
+COPY_FROM = (
+    (
+        "ghcr.io/astral-sh/uv:0.13.11"
+        "@sha256:1ea230654c80de5037be1cee4885211349a1cbae3606d4d69c9bd975783759e1",
+        "/uv",
+        "/usr/local/bin/uv",
+    ),
+)
+
 # Read from the repository at the base commit, not assumed: pyproject.toml declares its test
-# dependencies as the `tests` dependency group (just pytest), locked in uv.lock, and the
-# project's tox config installs them with uv (`uv-venv-lock-runner`, frozen constraints).
-# So the image runs `uv sync --locked` with only that group; uv installs click itself
-# editable from src/, so edits an agent makes are what the tests import.
+# dependencies as the `tests` dependency group (just pytest), locked in uv.lock, and the tox
+# config installs them with uv from the lock (`uv-venv-lock-runner`, frozen constraints).
+# DEPARTURE, on purpose: tox tests a built wheel (`package = "wheel"`); the image installs click
+# editable from src/ instead (uv sync's default), because the evaluated agent edits src/ and the
+# tests must import those edits without a rebuild step. The pytest options tox adds
+# (`-v --tb=short --basetemp=...`) only change output and temp location, so TEST_CMD omits them.
 INSTALL = (
-    "pip install --no-cache-dir uv==0.13.11",
     "UV_PYTHON_DOWNLOADS=never uv sync --locked --no-cache --no-default-groups --group tests",
 )
 

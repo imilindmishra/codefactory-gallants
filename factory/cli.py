@@ -85,9 +85,11 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser(
         "mechanics", help="rerun the Harbor mechanics fixture; writes reports/harbor_mechanics.json"
     ).set_defaults(func=mechanics.run)
-    sub.add_parser(
+    image = sub.add_parser(
         "image", help="build the environment image at the base commit; writes reports/image.json"
-    ).set_defaults(func=environment.run)
+    )
+    image.add_argument("--no-cache", action="store_true", help="rebuild every layer")
+    image.set_defaults(func=environment.run)
     sub.add_parser(
         "probe", help="run the repo's suite in the image; writes reports/probe.json"
     ).set_defaults(func=probe.run)
@@ -97,7 +99,8 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: Sequence[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
-        return args.func(find_root(Path.cwd()))
+        options = {k: v for k, v in vars(args).items() if k not in ("command", "func")}
+        return args.func(find_root(Path.cwd()), **options)
     except UsageError as exc:
         print(f"factory: error: {exc}", file=sys.stderr)
         return 2

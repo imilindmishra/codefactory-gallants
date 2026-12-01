@@ -23,7 +23,7 @@ ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update \\
  && apt-get install -y --no-install-recommends git ca-certificates{packages} \\
  && rm -rf /var/lib/apt/lists/*
-WORKDIR {workdir}
+{copies}WORKDIR {workdir}
 # Fetch only BASE_COMMIT. The build fails unless it is a full SHA, HEAD is exactly that
 # commit, and no other commit, ref or remote is left in the image.
 RUN echo "$BASE_COMMIT" | grep -Eq '^[0-9a-f]{{40}}$' \\
@@ -53,11 +53,13 @@ def render_dockerfile(config: dict, adapter: ModuleType) -> str:
     repo, env = config["repo"], config["environment"]
     if not SHA.match(repo["base_commit"]):
         raise ValueError(f"base_commit must be a full 40-hex SHA, got {repo['base_commit']!r}")
-    if not DIGEST.search(env["base_image"]):
-        raise ValueError(f"base_image must be pinned by @sha256 digest: {env['base_image']!r}")
+    for image in (env["base_image"], *(c[0] for c in adapter.COPY_FROM)):
+        if not DIGEST.search(image):
+            raise ValueError(f"image must be pinned by @sha256 digest: {image!r}")
     return TEMPLATE.format(
         url=repo["url"],
         packages="".join(f" {p}" for p in adapter.SYSTEM_PACKAGES),
+        copies="".join(f"COPY --from={img} {src} {dst}\n" for img, src, dst in adapter.COPY_FROM),
         base_image=env["base_image"],
         base_commit=repo["base_commit"],
         workdir=env["workdir"],
@@ -103,16 +105,44 @@ def ensure_images(root: Path) -> tuple[str, str]:
     return tags
 
 
-def build(dockerfile: str, tag: str) -> tuple[int, str]:
+def build(
+    dockerfile: str, tag: str | None, no_cache: bool = False, build_args: dict | None = None
+) -> tuple[int, str]:
     """docker build from the text alone (no context files); returns exit code and log tail."""
+    cmd = ["docker", "build", "--progress", "plain"]
+    cmd += ["-t", tag] if tag else []
+    cmd += ["--no-cache"] if no_cache else []
+    for key, value in (build_args or {}).items():
+        cmd += ["--build-arg", f"{key}={value}"]
     with tempfile.TemporaryDirectory() as ctx:
         (Path(ctx) / "Dockerfile").write_text(dockerfile)
-        p = subprocess.run(
-            ["docker", "build", "--progress", "plain", "-t", tag, ctx],
-            capture_output=True,
-            text=True,
-        )
+        p = subprocess.run([*cmd, ctx], capture_output=True, text=True)
     return p.returncode, "\n".join((p.stdout + p.stderr).strip().splitlines()[-15:])
+
+
+def annotated_tag_object(ls_remote: str, tag: str, commit: str) -> str | None:
+    """The tag object id from `git ls-remote <url> refs/tags/<tag>`, if it is not the commit."""
+    for line in ls_remote.splitlines():
+        sha, _, ref = line.partition("\t")
+        if ref == f"refs/tags/{tag}" and sha != commit:
+            return sha
+    return None
+
+
+def wrong_commits(config: dict) -> dict[str, str]:
+    """Values that name the right code but are not its full SHA; each must fail the build."""
+    repo = config["repo"]
+    cases = {"release tag name": repo["release_tag"], "short sha": repo["base_commit"][:12]}
+    p = subprocess.run(
+        ["git", "ls-remote", repo["url"], f"refs/tags/{repo['release_tag']}"],
+        capture_output=True,
+        text=True,
+        timeout=120,
+    )
+    tag_object = annotated_tag_object(p.stdout, repo["release_tag"], repo["base_commit"])
+    if tag_object:
+        cases["annotated tag object id"] = tag_object
+    return cases
 
 
 def inspect(tag: str, workdir: str) -> dict:
@@ -131,30 +161,50 @@ def inspect(tag: str, workdir: str) -> dict:
     return {"head": head, "commits": int(commits), "refs": int(refs), "remotes": int(remotes)}
 
 
-def run(root: Path) -> int:
+def run(root: Path, no_cache: bool = False) -> int:
     config = load_config(root)
     adapter = load_adapter(config)
     dockerfile = render_dockerfile(config, adapter)
     tag = image_tag(config, adapter)
-    rc, tail = build(dockerfile, tag)
+    rc, tail = build(dockerfile, tag, no_cache=no_cache)
     print(tail)
     report: dict = {
         "tag": tag,
+        "no_cache": no_cache,
         "base_commit": config["repo"]["base_commit"],
         "base_image": config["environment"]["base_image"],
+        "dockerfile": "reports/environment.Dockerfile",
         "dockerfile_sha256": hashlib.sha256(dockerfile.encode()).hexdigest(),
         "build_exit_code": rc,
     }
     if rc == 0:
+        report["image_id"] = subprocess.run(
+            ["docker", "image", "inspect", "--format", "{{.Id}}", tag],
+            capture_output=True,
+            text=True,
+            check=True,
+        ).stdout.strip()
         report["image"] = inspect(tag, config["environment"]["workdir"])
-    report["ok"] = rc == 0 and report["image"] == {
-        "head": report["base_commit"],
-        "commits": 1,
-        "refs": 0,
-        "remotes": 0,
-    }
-    (root / "reports").mkdir(exist_ok=True)
-    out = root / "reports" / "image.json"
-    out.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
-    print(f"IMAGE: {'OK' if report['ok'] else 'FAIL'} {tag}; wrote {out.relative_to(root)}")
+        # The Dockerfile's own check, exercised: Harbor builds it without the factory.
+        report["wrong_commit_builds"] = {
+            name: {
+                "base_commit": value,
+                "exit_code": build(dockerfile, None, build_args={"BASE_COMMIT": value})[0],
+            }
+            for name, value in wrong_commits(config).items()
+        }
+    report["ok"] = (
+        rc == 0
+        and report["image"]
+        == {"head": report["base_commit"], "commits": 1, "refs": 0, "remotes": 0}
+        and all(case["exit_code"] != 0 for case in report["wrong_commit_builds"].values())
+    )
+    reports = root / "reports"
+    reports.mkdir(exist_ok=True)
+    (reports / "environment.Dockerfile").write_text(dockerfile)
+    (reports / "validation.Dockerfile").write_text(render_validation_dockerfile(config, adapter))
+    (reports / "image.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
+    for name, case in report.get("wrong_commit_builds", {}).items():
+        print(f"wrong commit ({name}) {case['base_commit']}: build exit {case['exit_code']}")
+    print(f"IMAGE: {'OK' if report['ok'] else 'FAIL'} {tag}; wrote reports/image.json")
     return 0 if report["ok"] else 1

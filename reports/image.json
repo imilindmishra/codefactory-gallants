@@ -2,13 +2,30 @@
   "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
   "base_image": "python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
   "build_exit_code": 0,
-  "dockerfile_sha256": "2228e16b6dd767ce9dbca34d528a287ec1cc8ed285da0414d12a1e2133d09ae4",
+  "dockerfile": "reports/environment.Dockerfile",
+  "dockerfile_sha256": "b12e38fe40cbbbd4b730b91cdb9afa4ce4afb51aa861b440469d3d8c3afcd9b5",
   "image": {
     "commits": 1,
     "head": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
     "refs": 0,
     "remotes": 0
   },
+  "image_id": "sha256:14f675503b6035b0b50f2add77ed4fa936e88054df9262e3e645f3969ef39ca9",
+  "no_cache": true,
   "ok": true,
-  "tag": "factory-env-click:cf19179e8e2f-2228e16b"
+  "tag": "factory-env-click:cf19179e8e2f-b12e38fe",
+  "wrong_commit_builds": {
+    "annotated tag object id": {
+      "base_commit": "57292a92a56908efe3fd1e5bfaaea4a658181aa8",
+      "exit_code": 1
+    },
+    "release tag name": {
+      "base_commit": "8.5.1",
+      "exit_code": 1
+    },
+    "short sha": {
+      "base_commit": "cf19179e8e2f",
+      "exit_code": 1
+    }
+  }
 }
