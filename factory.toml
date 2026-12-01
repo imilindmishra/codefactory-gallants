@@ -117,3 +117,11 @@ mistake = "Eager validation that breaks lazy groups; wrong nested path"
 subsystem = "testing.CliRunner"
 feature = "terminal_width= for rendering inside invoke"
 mistake = "Leaking global state between invocations"
+
+# Novelty gate. A card's new names found in the target repo (base commit, its main branch, or
+# an open pull request title) reject it; found in a third-party package, it is kept but ranked
+# last. Upstream fetches are cached under cache/upstream/ (committed), so reruns are offline.
+[novelty]
+upstream = "pallets/click"
+third_party = ["janluke/cloup", "kdeldycke/click-extra", "click-contrib/click-option-group"]
+third_party_orgs = ["click-contrib"]

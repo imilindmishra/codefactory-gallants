@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import sys
 from collections.abc import Sequence
@@ -11,7 +12,7 @@ from pathlib import Path
 from factory import __version__, doctor, environment, mechanics, packager, probe
 from factory.agents.runner import AgentError
 from factory.gates import core as gates_core
-from factory.stages import mine, propose
+from factory.stages import mine, novelty, propose
 
 CONFIG = "factory.toml"
 PLAN = "IMPLEMENTATION_PLAN.md"
@@ -109,6 +110,26 @@ def cmd_propose(root: Path) -> int:
         raise UsageError(str(exc)) from exc
 
 
+def cmd_novelty(root: Path, seeds: bool) -> int:
+    config = environment.load_config(root)
+    if seeds:
+        cards = novelty.seed_cards(config)
+    else:
+        cards_path = root / "reports" / "cards.json"
+        if not cards_path.exists():
+            raise UsageError(
+                "reports/cards.json is missing; run `factory propose` (or use --seeds)"
+            )
+        cards = json.loads(cards_path.read_text())["cards"]
+    results = novelty.run_cards(root, cards, root / "reports" / "novelty")
+    for r in results:
+        hits = {w: sorted(h) for w, h in r["hits"].items() if h}
+        print(f"{r['card_id']}: {r['verdict']} new_names={r['new_names']} hits={hits}")
+    kept = sum(not r["rejected"] for r in results)
+    print(f"NOVELTY: {kept} kept, {len(results) - kept} rejected; wrote reports/novelty/")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="factory", description="Generates and validates Harbor feature-development tasks."
@@ -142,6 +163,9 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("propose", help="feature cards from the propose agent").set_defaults(
         func=cmd_propose
     )
+    nov = sub.add_parser("novelty", help="novelty gate; writes reports/novelty/<card>.json")
+    nov.add_argument("--seeds", action="store_true", help="judge the brief's seed features")
+    nov.set_defaults(func=cmd_novelty)
     val = sub.add_parser("validate", help="run gates on a task package; writes gate evidence")
     val.add_argument("task_dir", type=Path)
     val.add_argument("--gates", default="G1,G2,G3", help="comma-separated, from G1,G2,G3")

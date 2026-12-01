@@ -1,0 +1,45 @@
+{
+ "card_id": "seed-5",
+ "new_names": [
+  "terminal_width"
+ ],
+ "hits": {
+  "base": {
+   "terminal_width": [
+    "docs/testing.md:118: result = runner.invoke(cli, ['sync'], terminal_width=60)",
+    "src/click/core.py:240: :param terminal_width: the width of the terminal.  The default is",
+    "src/click/core.py:328: terminal_width: int | None",
+    "src/click/core.py:353: terminal_width: int | None = None,",
+    "src/click/core.py:413: if terminal_width is None and parent is not None:"
+   ]
+  },
+  "main": {
+   "terminal_width": [
+    "docs/testing.md:118: result = runner.invoke(cli, ['sync'], terminal_width=60)",
+    "src/click/core.py:263: :param terminal_width: the width of the terminal.  The default is",
+    "src/click/core.py:351: terminal_width: int | None",
+    "src/click/core.py:376: terminal_width: int | None = None,",
+    "src/click/core.py:436: if terminal_width is None and parent is not None:"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "terminal_width": [
+    "janluke/cloup/src/cloup/_context.py:159: \"terminal_width\", \"width\", ctx_kwargs, formatter_settings",
+    "janluke/cloup/src/cloup/_context.py:176: \"width\": self.terminal_width,",
+    "janluke/cloup/src/cloup/_context.py:192: terminal_width: Possibly[int] = MISSING,",
+    "janluke/cloup/src/cloup/_context.py:218: :param terminal_width:",
+    "janluke/cloup/src/cloup/formatting/_formatter.py:103: initialized to ``min(terminal_width - 1, max_width)`` where"
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+}

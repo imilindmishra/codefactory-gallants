@@ -28,6 +28,8 @@ Decisions and their reasons live in IMPLEMENTATION_PLAN.md; this file holds comm
 - Golden fixture: `tests/fixtures/golden_task` -> `build/golden` (gitignored) -> `reports/golden/`.
 - `factory mine` (no model, <1 s) -> `reports/mine.json`; `factory propose` -> `reports/cards.json`.
   Prompts live in `factory/prompts/*.md` (package data). Mark live-model items `- [ ] 3.x needs-key: ...`.
+- `factory novelty [--seeds]` -> `reports/novelty/`; remote sources cached (committed) in
+  `cache/upstream/`; delete those files to refetch. The prompt says CHANGES.rst; click has CHANGES.md.
 
 ## Agents (`factory/agents/runner.py`)
 - `AgentRunner(root, config).run(role, messages)`: OpenAI-compatible; cache `cache/llm/<sha>.json`
