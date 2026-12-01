@@ -28,14 +28,12 @@ Operational notes for the build loop. Keep under 80 lines; not a diary.
   `[environment]`: target repo, base commit, base image digest. Install steps live in the adapter.
 
 ## Harbor 0.25.0 mechanics (R = live run, S = read in installed source)
-- R claims regenerate with `.venv/bin/factory mechanics` (fixture `tests/fixtures/mechanics_task`,
-  ~1 min) into `reports/harbor_mechanics.json`; exit 0 means nop 0.0, oracle 1.0, no network.
-- R: both guide commands work as written (`-p -a -k -o --no-delete -y`; agents `nop`, `oracle`).
+- R claims regenerate with `.venv/bin/factory mechanics` (~2 min) into `reports/harbor_mechanics.json`.
+  Both guide commands work as written (`-p -a -k -o --no-delete -y`; agents `nop`, `oracle`).
 - PITFALL R: `harbor run` exits 0 even when the trial raised. Read `<out>/<ts>/<task>__<id>/result.json`
   (`exception_info`, `verifier_result`); a missing `verifier_result` is the "null reward" case.
 - R: `harbor lint`/`harbor check <dir>` exist; `harbor tasks check` was removed (exit 1).
-- R: reward read from `/logs/verifier/reward.txt` (host copy `<trial>/verifier/`, with
-  `test-stdout.txt`). S: `reward.json` wins over `reward.txt`; stale ones are removed first.
+- R: reward from `/logs/verifier/reward.txt` (host: `<trial>/verifier/`). S: `reward.json` wins.
 - R: oracle runs `/solution/solve.sh` (absent under nop); tests go to `/tests`; root, cwd = WORKDIR.
 - DECIDED (2.0): `environment_mode = "separate"` (fresh verifier container, gets only artifacts) +
   `no-network`; lint clean on default rules (shared fails `shared-verifier`). Agent work crosses as
@@ -54,9 +52,8 @@ Operational notes for the build loop. Keep under 80 lines; not a diary.
   to src/ are what tests import. `less` is a recorded decision (see adapter, HUMAN_TODO.md).
 - Image tags are content-addressed (`factory-env-click:<sha12>-<dockerfile sha8>`); the validation
   image `factory-validate-click:...` adds `tests-random`. A changed Dockerfile is never served stale.
-- `.venv/bin/factory image [--no-cache]` (~1 min, network) builds the shipped image, checks HEAD,
-  commits, refs, remotes; builds 3 wrong commits (tag name, short SHA, tag object id), which must
-  fail; writes `reports/image.json` (image ID) and the rendered `reports/*.Dockerfile`.
+- `factory image [--no-cache]` (~1 min) builds + checks the image (HEAD, refs, 3 wrong commits must
+  fail) -> `reports/image.json`, `reports/*.Dockerfile`.
 - `.venv/bin/factory probe` (~1 min): collect, 3 default-order runs, 1 random run (seed from the base
   commit), then each of the 43 test files alone -> `reports/probe.json`, `reports/stable_tests.json`.
   Base: 2459 collected (31000 stress deselected by click's addopts), 2373 stable, 25 skipped/xfail,
@@ -75,5 +72,6 @@ Operational notes for the build loop. Keep under 80 lines; not a diary.
 - tests/test_packager.py runs test.sh as root in the real image (tiny repo at /work, so the image's
   /app/.venv stays visible); each defence has a test that fails without it. Probe runs as nobody too.
 - `factory package <spec_dir> <out>` (needs `factory probe` first) -> package; `factory validate <pkg>
-  --gates G1,G2,G3 [--evidence-dir d]` (~3 min) -> gate JSON + per-test trial records. Golden fixture:
+  --gates G1,G2,G3 [--evidence-dir d]` (~3 min) -> gate JSON + per-test trial records. G2 also runs
+  each feature test alone, without and with the reference patch (`G2_alone.json`). Golden fixture:
   `tests/fixtures/golden_task` -> `build/golden` (gitignored, never shipped) -> `reports/golden/`.

@@ -4,24 +4,43 @@ writes it as evidence. Deterministic code decides; nothing here asks a model.
 
 from __future__ import annotations
 
+import ast
 import hashlib
 import json
 import re
 import shlex
 import subprocess
+import tempfile
 import tomllib
 from pathlib import Path
 
-from factory import environment, harbor
+from factory import environment, harbor, packager
 from factory.evidence import trials
 
-# Static scan of feature tests: anything that reaches the network or reads credentials.
-NETWORK_OR_SECRET = re.compile(
-    r"\b(socket|requests|urllib|http\.client|httpx|aiohttp|smtplib|ftplib)\b"
-    r"|https?://"
-    r"|\b\w*(API_KEY|TOKEN|SECRET|PASSWORD)\w*\b",
-    re.IGNORECASE,
-)
+# Static scan of feature tests (AST, so API names such as `password_option` or `tokens` are not
+# mistaken for secrets): network modules, network tools run as subprocesses, credential reads.
+NETWORK_MODULES = {
+    "socket",
+    "ssl",
+    "http",
+    "urllib",
+    "requests",
+    "httpx",
+    "aiohttp",
+    "smtplib",
+    "ftplib",
+    "telnetlib",
+    "poplib",
+    "imaplib",
+    "xmlrpc",
+    "websocket",
+    "websockets",
+    "paramiko",
+}
+NETWORK_TOOLS = re.compile(r"\b(curl|wget|nc|ncat|ssh|scp|rsync|telnet|ping|pip|git)\b")
+PROCESS_CALLS = {"system", "popen", "run", "call", "check_call", "check_output", "Popen"}
+CREDENTIAL_NAME = re.compile(r"(KEY|TOKEN|SECRET|PASSWORD|PASSWD|CREDENTIAL)", re.IGNORECASE)
+
 # A patch line long enough and code-like enough that finding it in instruction.md means the
 # instruction leaks the solution. Short lines (public names, signatures) are allowed.
 MIN_COPIED_LINE = 30
@@ -44,8 +63,14 @@ def _lists(task: Path) -> tuple[list[str], list[str]]:
     )
 
 
+def _squash(text: str) -> str:
+    return "".join(text.split())
+
+
 def copied_patch_lines(patch: str, instruction: str) -> list[str]:
+    """Added patch lines that appear in the instruction, ignoring all whitespace differences."""
     added = (line[1:].strip() for line in patch.splitlines() if line.startswith("+"))
+    squashed = _squash(instruction)
     return sorted(
         {
             line
@@ -53,17 +78,52 @@ def copied_patch_lines(patch: str, instruction: str) -> list[str]:
             if not line.startswith("++")
             and len(line) >= MIN_COPIED_LINE
             and CODE_CHARS & set(line)
-            and line in instruction
+            and _squash(line) in squashed
         }
     )
+
+
+def _strings(node: ast.AST) -> list[str]:
+    return [
+        n.value for n in ast.walk(node) if isinstance(n, ast.Constant) and isinstance(n.value, str)
+    ]
 
 
 def network_or_secret_uses(feature_dir: Path) -> list[str]:
     hits = []
     for path in sorted(feature_dir.rglob("*.py")):
-        for n, line in enumerate(path.read_text().splitlines(), 1):
-            if NETWORK_OR_SECRET.search(line):
-                hits.append(f"{path.relative_to(feature_dir)}:{n}: {line.strip()}")
+        rel = path.relative_to(feature_dir)
+        try:
+            tree = ast.parse(path.read_text())
+        except SyntaxError as exc:
+            hits.append(f"{rel}: does not parse: {exc}")
+            continue
+        for node in ast.walk(tree):
+            where = f"{rel}:{getattr(node, 'lineno', 0)}"
+            if isinstance(node, ast.Import | ast.ImportFrom):
+                names = (
+                    [a.name for a in node.names]
+                    if isinstance(node, ast.Import)
+                    else [node.module or ""]
+                )
+                for name in names:
+                    if name.split(".")[0] in NETWORK_MODULES:
+                        hits.append(f"{where}: imports {name}")
+            elif isinstance(node, ast.Call):
+                func = node.func
+                name = func.attr if isinstance(func, ast.Attribute) else getattr(func, "id", "")
+                args = " ".join(_strings(node))
+                if name in PROCESS_CALLS and NETWORK_TOOLS.search(args):
+                    hits.append(f"{where}: runs a network tool: {args[:80]}")
+                if name in {"getenv", "get"} and any(
+                    CREDENTIAL_NAME.search(a) for a in _strings(node)
+                ):
+                    target = ast.unparse(func)
+                    if "environ" in target or name == "getenv":
+                        hits.append(f"{where}: reads a credential from the environment")
+            elif isinstance(node, ast.Subscript) and "environ" in ast.unparse(node.value):
+                if any(CREDENTIAL_NAME.search(a) for a in _strings(node.slice)):
+                    hits.append(f"{where}: reads a credential from the environment")
     return hits
 
 
@@ -92,19 +152,30 @@ def static_checks(task: Path) -> dict:
     }
 
 
+def apply_exit(stdout: str) -> str | None:
+    """The exit code `git apply --check` itself reported; None if it never ran."""
+    found = re.search(r"^APPLY_EXIT=(\d+)$", stdout, re.M)
+    return found[1] if found else None
+
+
+def package_image(task: Path) -> tuple[int, str, str]:
+    """Build the image from the package's own Dockerfile (layers shared with earlier builds)."""
+    dockerfile = (task / "environment" / "Dockerfile").read_text()
+    tag = "factory-gate:" + hashlib.sha256(dockerfile.encode()).hexdigest()[:12]
+    rc, tail = environment.build(dockerfile, tag)
+    return rc, tail, tag
+
+
 def g1(task: Path, adapter, workdir: str) -> dict:
     checks = {"harbor_lint_clean": _check(not (lint := harbor.lint(task)), lint)}
     checks |= static_checks(task)
-    # Build the image from the package's own Dockerfile (layers are shared with earlier builds).
-    dockerfile = (task / "environment" / "Dockerfile").read_text()
-    tag = "factory-g1:" + hashlib.sha256(dockerfile.encode()).hexdigest()[:12]
-    rc, tail = environment.build(dockerfile, tag)
+    rc, tail, tag = package_image(task)
     checks["image_builds"] = _check(rc == 0, tail if rc else tag)
     if rc:
         return _result("G1", checks)
     script = (
-        f"git apply --check --binary /solution/solution.patch || exit 10; "
-        f"git apply --binary /solution/solution.patch; "
+        f"git apply --check --binary /solution/solution.patch; echo APPLY_EXIT=$?; "
+        f"git apply --binary /solution/solution.patch || exit 10; "
         f"tar -xf /tests/pristine_tests.tar -C {workdir} && cp -R /tests/feature/. {workdir}/ && "
         f"{shlex.join(adapter.TEST_CMD)} -c /tests/config/{adapter.TEST_CONFIG} --rootdir {workdir}"
         f" --collect-only -q {workdir}/{adapter.TESTS_DIR}"
@@ -116,7 +187,10 @@ def g1(task: Path, adapter, workdir: str) -> dict:
         capture_output=True,
         text=True,
     )
-    checks["patch_applies_to_clean_checkout"] = _check(p.returncode != 10, p.stderr[-500:])
+    code = apply_exit(p.stdout)
+    checks["patch_applies_to_clean_checkout"] = _check(
+        code == "0", {"apply_exit": code, "stderr": p.stderr[-500:]}
+    )
     collected = {line for line in p.stdout.splitlines() if "::" in line}
     f2p, p2p = _lists(task)
     not_collected = sorted(set(f2p + p2p) - collected)
@@ -127,7 +201,94 @@ def g1(task: Path, adapter, workdir: str) -> dict:
     return _result("G1", checks)
 
 
-def judge_g2(ev: dict, f2p: list[str], p2p: list[str]) -> dict:
+# How a feature test may fail under nop and still count as "failing because the feature is
+# missing": the new symbol is absent, an assertion about the new behaviour fails, or the call is
+# rejected (TypeError, e.g. an unexpected keyword argument). Anything else (another exception, a
+# setup error, a skip) means the test is broken, not that the feature is missing.
+ACCEPTED_NOP_FAILURES = {"missing_symbol", "assertion", "exception:TypeError"}
+
+
+def failure_label(record: dict) -> str:
+    if record.get("kind") == "exception":
+        return f"exception:{record.get('type')}"
+    return str(record.get("kind"))
+
+
+def run_alone(task: Path, adapter, workdir: str, f2p: list[str]) -> dict[str, dict]:
+    """Each feature test run on its own, under the verifier's conditions: first on the pristine
+    checkout (nop), then with only the reference patch applied (oracle)."""
+    rc, tail, tag = package_image(task)
+    if rc:
+        raise RuntimeError(f"image build failed:\n{tail}")
+    uid = packager.RUN_UID
+    run = (
+        f"setpriv --reuid={uid} --regid={uid} --clear-groups -- env HOME=/tmp "
+        f"{shlex.join(adapter.TEST_CMD)} -c /tests/config/{adapter.TEST_CONFIG} --rootdir {workdir}"
+        ' "$id" --junitxml="/out/$1_$i.xml" > /dev/null 2>&1'
+    )
+    each = f'i=0; for id in "${{@:2}}"; do i=$((i+1)); {run}; done'
+    script = (
+        f"tar -xf /tests/pristine_tests.tar -C {workdir} && cp -R /tests/feature/. {workdir}/"
+        f' || exit 3; set -- nop "$@"; {each}; git apply --binary /solution/solution.patch'
+        f' || exit 4; set -- oracle "${{@:2}}"; {each}'
+    )
+    with tempfile.TemporaryDirectory() as tmp:
+        out = Path(tmp)
+        out.chmod(0o777)
+        p = subprocess.run(
+            ["docker", "run", "--rm", "--network", "none", "-w", workdir, "-v", f"{out}:/out"]
+            + ["-v", f"{(task / 'tests').resolve()}:/tests:ro"]
+            + ["-v", f"{(task / 'solution').resolve()}:/solution:ro", tag]
+            + ["bash", "-c", script, "alone", *f2p],
+            capture_output=True,
+            text=True,
+        )
+        if p.returncode in (3, 4):
+            raise RuntimeError(f"isolated runs could not set up (exit {p.returncode}): {p.stderr}")
+        results = {}
+        for i, nodeid in enumerate(f2p, 1):
+            results[nodeid] = {}
+            for phase in ("nop", "oracle"):
+                junit = out / f"{phase}_{i}.xml"
+                record = (
+                    trials.classify(junit.read_text(), [nodeid])[0][nodeid]
+                    if junit.exists()
+                    else {"outcome": "missing"}
+                )
+                results[nodeid][phase] = record
+    return results
+
+
+def judge_g2(ev: dict, f2p: list[str], p2p: list[str], alone: dict[str, dict]) -> dict:
+    alone_not_failing = {
+        n: alone.get(n, {}).get("nop")
+        for n in f2p
+        if alone.get(n, {}).get("nop", {}).get("outcome") != "failed"
+    }
+    wrong_kind = {
+        n: failure_label(alone[n]["nop"])
+        for n in f2p
+        if n not in alone_not_failing
+        and failure_label(alone[n]["nop"]) not in ACCEPTED_NOP_FAILURES
+    }
+    oracle_alone_not_passing = {
+        n: alone.get(n, {}).get("oracle")
+        for n in f2p
+        if alone.get(n, {}).get("oracle", {}).get("outcome") != "passed"
+    }
+    alone_checks = {
+        "every_feature_test_fails_on_its_own": _check(not alone_not_failing, alone_not_failing),
+        # The failure must point at the missing feature: an accepted kind under nop, and the same
+        # test passing on its own once only the reference patch is applied.
+        "failure_is_the_missing_feature": _check(
+            not wrong_kind and not oracle_alone_not_passing,
+            {
+                "accepted": sorted(ACCEPTED_NOP_FAILURES),
+                "wrong_kind": wrong_kind,
+                "not_passing_alone_with_reference_patch": oracle_alone_not_passing,
+            },
+        ),
+    }
     records = ev.get("fail_to_pass", {})
     not_failing = {n: r for n, r in records.items() if r.get("outcome") != "failed"}
     feature_modules = sorted({n.split("::", 1)[0] for n in f2p})
@@ -158,7 +319,8 @@ def judge_g2(ev: dict, f2p: list[str], p2p: list[str]) -> dict:
                     "not_passed": ev.get("pass_to_pass_not_passed"),
                 },
             ),
-        },
+        }
+        | alone_checks,
     )
 
 
@@ -189,9 +351,12 @@ def judge_g3(runs: list[dict], f2p: list[str], p2p: list[str]) -> dict:
     )
 
 
-def g2(task: Path, evidence: Path) -> dict:
+def g2(task: Path, evidence: Path, adapter, workdir: str) -> dict:
     ev = trials.run_and_record(task, "nop", evidence / "G2_nop.json", "G2 nop")
-    return judge_g2(ev, *_lists(task))
+    f2p, p2p = _lists(task)
+    alone = run_alone(task, adapter, workdir, f2p)
+    (evidence / "G2_alone.json").write_text(json.dumps(alone, indent=1, sort_keys=True) + "\n")
+    return judge_g2(ev, f2p, p2p, alone)
 
 
 def g3(task: Path, evidence: Path) -> dict:
@@ -209,7 +374,7 @@ def validate(root: Path, task: Path, gates: list[str], evidence_root: Path) -> l
     evidence.mkdir(parents=True, exist_ok=True)
     runners = {
         "G1": lambda: g1(task, adapter, config["environment"]["workdir"]),
-        "G2": lambda: g2(task, evidence),
+        "G2": lambda: g2(task, evidence, adapter, config["environment"]["workdir"]),
         "G3": lambda: g3(task, evidence),
     }
     results = []

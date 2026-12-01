@@ -9,12 +9,28 @@
    },
    "pass": true
   },
+  "every_feature_test_fails_on_its_own": {
+   "detail": {},
+   "pass": true
+  },
   "every_regression_test_passes": {
    "detail": {
     "counts": {
      "passed": 2374
     },
     "not_passed": {}
+   },
+   "pass": true
+  },
+  "failure_is_the_missing_feature": {
+   "detail": {
+    "accepted": [
+     "assertion",
+     "exception:TypeError",
+     "missing_symbol"
+    ],
+    "not_passing_alone_with_reference_patch": {},
+    "wrong_kind": {}
    },
    "pass": true
   },

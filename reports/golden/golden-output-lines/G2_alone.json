@@ -1,0 +1,90 @@
+{
+ "tests/test_factory_output_lines.py::test_r1_output_lines_includes_stderr_like_output": {
+  "nop": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "oracle": {
+   "outcome": "passed"
+  }
+ },
+ "tests/test_factory_output_lines.py::test_r1_output_lines_splits_terminal_output[keeps-inner-whitespace]": {
+  "nop": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "oracle": {
+   "outcome": "passed"
+  }
+ },
+ "tests/test_factory_output_lines.py::test_r1_output_lines_splits_terminal_output[no-final-newline]": {
+  "nop": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "oracle": {
+   "outcome": "passed"
+  }
+ },
+ "tests/test_factory_output_lines.py::test_r1_output_lines_splits_terminal_output[two-lines]": {
+  "nop": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "oracle": {
+   "outcome": "passed"
+  }
+ },
+ "tests/test_factory_output_lines.py::test_r2_property_matches_the_lines_that_were_echoed": {
+  "nop": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "oracle": {
+   "outcome": "passed"
+  }
+ },
+ "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[blank-line-kept]": {
+  "nop": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "oracle": {
+   "outcome": "passed"
+  }
+ },
+ "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[empty]": {
+  "nop": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "oracle": {
+   "outcome": "passed"
+  }
+ },
+ "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[single-trailing-newline]": {
+  "nop": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "oracle": {
+   "outcome": "passed"
+  }
+ }
+}

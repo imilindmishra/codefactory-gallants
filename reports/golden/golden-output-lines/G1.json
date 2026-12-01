@@ -24,7 +24,7 @@
    "pass": true
   },
   "image_builds": {
-   "detail": "factory-g1:b12e38fe40cb",
+   "detail": "factory-gate:b12e38fe40cb",
    "pass": true
   },
   "lists_disjoint_and_nonempty": {
@@ -43,7 +43,10 @@
    "pass": true
   },
   "patch_applies_to_clean_checkout": {
-   "detail": "",
+   "detail": {
+    "apply_exit": "0",
+    "stderr": ""
+   },
    "pass": true
   }
  },

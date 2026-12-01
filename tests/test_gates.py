@@ -21,15 +21,25 @@ def failed_checks(result):
     return sorted(name for name, c in result["checks"].items() if not c["pass"])
 
 
+# Each feature test on its own: fails without the patch (missing symbol), passes with it.
+ALONE = {
+    n: {
+        "nop": {"outcome": "failed", "kind": "missing_symbol", "type": "AttributeError"},
+        "oracle": {"outcome": "passed"},
+    }
+    for n in F2P
+}
+
+
 def test_real_golden_evidence_passes_g2_and_g3():
-    assert core.judge_g2(NOP, F2P, P2P)["pass"]
+    assert core.judge_g2(NOP, F2P, P2P, ALONE)["pass"]
     assert core.judge_g3(ORACLE, F2P, P2P)["pass"]
 
 
 def plant_g2(change):
     ev = copy.deepcopy(NOP)
     change(ev)
-    return failed_checks(core.judge_g2(ev, F2P, P2P))
+    return failed_checks(core.judge_g2(ev, F2P, P2P, ALONE))
 
 
 @pytest.mark.parametrize(
@@ -151,13 +161,8 @@ def test_g1_catches_dockerfile_edited_after_packaging(package):
 
 @pytest.mark.parametrize(
     "line",
-    [
-        "import socket",
-        "    requests.get('x')",
-        "    url = 'https://example.org/api'",
-        "    os.environ['OPENAI_API_KEY']",
-    ],
-    ids=["socket", "requests", "url", "credential"],
+    ["import socket", "import requests", "key = os.environ['OPENAI_API_KEY']"],
+    ids=["socket", "requests", "credential"],
 )
 def test_g1_catches_network_or_credentials_in_tests(package, line):
     test_file = package / "tests" / "feature" / "tests" / "test_factory_output_lines.py"
@@ -188,3 +193,126 @@ def test_g1_catches_bad_test_lists(package, f2p, p2p):
     (package / "tests" / "fail_to_pass.json").write_text(json.dumps(f2p))
     (package / "tests" / "pass_to_pass.json").write_text(json.dumps(p2p))
     assert "lists_disjoint_and_nonempty" in failed_checks({"checks": core.static_checks(package)})
+
+
+def plant_alone(nop=None, oracle=None):
+    alone = copy.deepcopy(ALONE)
+    if nop is not None:
+        alone[F2P[0]]["nop"] = nop
+    if oracle is not None:
+        alone[F2P[0]]["oracle"] = oracle
+    return failed_checks(core.judge_g2(NOP, F2P, P2P, alone))
+
+
+@pytest.mark.parametrize(
+    ("nop", "oracle", "caught_by"),
+    [
+        ({"outcome": "passed"}, None, "every_feature_test_fails_on_its_own"),
+        ({"outcome": "error", "kind": "setup"}, None, "every_feature_test_fails_on_its_own"),
+        ({"outcome": "skipped"}, None, "every_feature_test_fails_on_its_own"),
+        (
+            {"outcome": "failed", "kind": "exception", "type": "ValueError"},
+            None,
+            "failure_is_the_missing_feature",
+        ),
+        (
+            {"outcome": "failed", "kind": "exception", "type": "FileNotFoundError"},
+            None,
+            "failure_is_the_missing_feature",
+        ),
+        # `assert False`: fails without the patch, and still fails with it.
+        (
+            {"outcome": "failed", "kind": "assertion", "type": "AssertionError"},
+            {"outcome": "failed", "kind": "assertion"},
+            "failure_is_the_missing_feature",
+        ),
+        (None, {"outcome": "error", "kind": "setup"}, "failure_is_the_missing_feature"),
+    ],
+    ids=[
+        "passes-alone",
+        "setup-error-alone",
+        "skipped-alone",
+        "unrelated-exception",
+        "environment-exception",
+        "assert-false",
+        "reference-patch-alone-errors",
+    ],
+)
+def test_g2_isolated_runs_catch_planted_failure(nop, oracle, caught_by):
+    assert caught_by in plant_alone(nop, oracle)
+
+
+@pytest.mark.parametrize(
+    "nop",
+    [
+        {"outcome": "failed", "kind": "assertion", "type": "AssertionError"},
+        {"outcome": "failed", "kind": "exception", "type": "TypeError"},
+    ],
+    ids=["behaviour-assertion", "unexpected-keyword"],
+)
+def test_g2_accepts_the_stated_failure_kinds(nop):
+    assert plant_alone(nop) == []
+
+
+def scan(tmp_path, source):
+    feature = tmp_path / "feature" / "tests"
+    feature.mkdir(parents=True)
+    (feature / "test_x.py").write_text(source)
+    return core.network_or_secret_uses(tmp_path / "feature")
+
+
+@pytest.mark.parametrize(
+    "source",
+    [
+        "import click\n\n@click.password_option()\ndef cli(password): pass\n",
+        "def test_tokens(parser):\n    assert parser.tokens == []\n",
+        "def test_url():\n    assert 'https://example.org' in text\n",
+        "import subprocess\nsubprocess.run(['echo', 'hi'])\n",
+        "import os\nos.environ['COLUMNS'] = '80'\n",
+    ],
+    ids=["password-option", "tokens", "url-string", "local-subprocess", "columns-env"],
+)
+def test_g1_scan_allows_ordinary_click_tests(tmp_path, source):
+    assert scan(tmp_path, source) == []
+
+
+@pytest.mark.parametrize(
+    "source",
+    [
+        "import ssl\n",
+        "from urllib.request import urlopen\n",
+        "import socket\n",
+        "import subprocess\nsubprocess.run(['curl', 'example.com'])\n",
+        "import os\nos.system('wget http://x')\n",
+        "import os\nkey = os.environ['OPENAI_API_KEY']\n",
+        "import os\ntoken = os.getenv('GITHUB_TOKEN')\n",
+        "import os\nsecret = os.environ.get('DB_PASSWORD')\n",
+    ],
+    ids=[
+        "ssl",
+        "urllib",
+        "socket",
+        "curl",
+        "wget",
+        "environ-key",
+        "getenv-token",
+        "environ-get-password",
+    ],
+)
+def test_g1_scan_catches_network_and_credentials(tmp_path, source):
+    assert scan(tmp_path, source) != []
+
+
+def test_g1_leak_check_ignores_whitespace_changes(package):
+    instruction = package / "instruction.md"
+    instruction.write_text(instruction.read_text() + "\n`return self.output.splitlines( )`\n")
+    assert "no_patch_code_in_instruction" in failed_checks({"checks": core.static_checks(package)})
+
+
+@pytest.mark.parametrize(
+    ("stdout", "expected"),
+    [("APPLY_EXIT=0\ntests/x.py::t\n", "0"), ("APPLY_EXIT=1\n", "1"), ("", None)],
+    ids=["applies", "does-not-apply", "never-ran"],
+)
+def test_g1_patch_applies_reads_the_apply_step_itself(stdout, expected):
+    assert core.apply_exit(stdout) == expected
