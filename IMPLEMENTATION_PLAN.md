@@ -13,7 +13,7 @@ Never start a milestone while an earlier one has an unchecked, unblocked item.
 - [x] 0.6 (M0 review 7, 8, 10, 13, 16, 18) Doctor and CLI hardening: disk check also covers Docker's root dir (`docker info --format '{{.DockerRootDir}}'`, a different filesystem on this host); tool versions parsed from stdout only and an empty `docker info` answer counts as down; project root resolved from the working directory with a one-line error and exit 2 when `factory.toml` or the plan is missing (no traceback, works from a non-editable install); neutral CLI description (no repo name in pipeline code); `status` counts `- [X]`. Accept: a unit test per point.
 
 **M1 Probe**
-- [ ] 1.1 Click adapter and environment Dockerfile template. Accept: the image builds and the SHA check passes.
+- [x] 1.1 Click adapter and environment Dockerfile template. Accept: the image builds and the SHA check passes.
 - [ ] 1.2 `factory probe`: the full click suite 3 times in the image, one run in random order; stable IDs saved. Accept: all existing tests pass at the base commit.
 
 **M2 One task through Harbor**
