@@ -8,7 +8,9 @@ Never start a milestone while an earlier one has an unchecked, unblocked item.
 - [x] 0.1 Skeleton: `pyproject.toml`, `factory` entry point, packages per section 4, Makefile targets, ruff, pytest for the factory, `.gitignore` with `.env`. Accept: `make check` exits 0.
 - [x] 0.2 `factory doctor`: Docker daemon, git, Harbor 0.25.x, Python, API key names present, disk space; writes `reports/env.json`. Accept: exits 0, or lists what is missing in `BLOCKED.md`.
 - [x] 0.3 Confirm the Harbor mechanics in section 6. Accept: findings in `AGENTS.md`.
-- [ ] 0.4 blocked: (found in 0.3) `factory doctor` checks `docker buildx`, and a Harbor nop/oracle run with `network_mode = "no-network"` works on this host. Needs a human to install the buildx plugin; see BLOCKED.md. Accept: doctor reports buildx ok and a no-network throwaway task gives nop 0.0 / oracle 1.0.
+- [ ] 0.4 (found in 0.3; unblocked 2026-12-02, a human installed docker-buildx 0.30.1) `factory doctor` checks `docker buildx`. A mechanics fixture task under `tests/fixtures/` and a command that reruns lint, nop and oracle on it with `network_mode = "no-network"` and writes `reports/harbor_mechanics.json`, so the R-marked claims in `AGENTS.md` have regenerable evidence (review finding 5). Accept: doctor reports buildx ok; the evidence file shows nop 0.0 / oracle 1.0 with no network.
+- [ ] 0.5 (M0 review 1, 2, 9, 12) Fresh-clone install: `make install` creates `.venv` itself; Python floor 3.12 everywhere (Harbor 0.25.0 declares `Requires-Python >=3.12`; pyproject, ruff target and doctor say 3.11); `harbor==0.25.0` moves to runtime `dependencies` with a committed constraints lock used by `make install`; delete the package-data globs that point at nothing. Accept: a fresh `git clone` into a scratch directory passes `make install && make check`.
+- [ ] 0.6 (M0 review 7, 8, 10, 13, 16, 18) Doctor and CLI hardening: disk check also covers Docker's root dir (`docker info --format '{{.DockerRootDir}}'`, a different filesystem on this host); tool versions parsed from stdout only and an empty `docker info` answer counts as down; project root resolved from the working directory with a one-line error and exit 2 when `factory.toml` or the plan is missing (no traceback, works from a non-editable install); neutral CLI description (no repo name in pipeline code); `status` counts `- [X]`. Accept: a unit test per point.
 
 **M1 Probe**
 - [ ] 1.1 Click adapter and environment Dockerfile template. Accept: the image builds and the SHA check passes.
@@ -41,7 +43,7 @@ Never start a milestone while an earlier one has an unchecked, unblocked item.
 **M5 Five tasks**
 - [ ] 5.1 Selector: five subsystems, distinct mistake labels, a 5×5 cross matrix (solution i scores 1.0 on its own tests and 0.0 on every other task's), Jaccard distance of touched functions.
 - [ ] 5.2 Accept: `factory generate --tasks 5` ends with five packages at L4 or higher and a recorded funnel.
-- [ ] 5.3 `make verify`. Accept: prints `FACTORY_VERIFY: PASS tasks=5 min_level=L4` with the API keys unset.
+- [ ] 5.3 `make verify` (M0 review 6: until this lands the target fails with an argparse error, which is honest but not the specified `FACTORY_VERIFY: FAIL <reasons>` line; the real command must print that line on every failure path). Accept: prints `FACTORY_VERIFY: PASS tasks=5 min_level=L4` with the API keys unset.
 
 **M6 Repeatability**
 - [ ] 6.1 `make reproduce` rebuilds the shipped packages byte for byte from cache.
@@ -67,3 +69,14 @@ Never start a milestone while an earlier one has an unchecked, unblocked item.
 **M9 Stretch**
 - [ ] 9.1 A second adapter producing one L1 task on zod or jsoncpp.
 - [ ] 9.2 `factory break <task>`: apply a one-line change supplied by the user to the reference patch and name the requirement-tagged test that catches it.
+
+## Review log
+
+**M0 review (2026-12-02, fresh-context subagent, hostile-judge brief).** 18 findings. Accepted into 0.4, 0.5, 0.6 and 5.3 as tagged above. Not acted on, with the reason:
+- 4 (0.4 blocked without three attempts): moot, the prerequisite is installed and 0.4 is open again. BLOCKED.md's header now names external prerequisites as a blocker class.
+- 6 (stub Makefile targets): the targets call subcommands that do not exist yet and fail loudly; printing a fake `FACTORY_VERIFY` line before the gates exist would be worse. Tracked in 5.3.
+- 10, `.gitignore` and `pyproject.toml` naming click: these are config, which hard rule 5 allows.
+- 11 (doctor edits tracked BLOCKED.md): item 0.2's acceptance asks for exactly this.
+- 14 (`mode: live` from a set variable): doctor reports presence only, by design; the key is validated on first use in 3.1.
+- 15: covered by 0.4's evidence file.
+- 17 (`latest evidence` by mtime): nothing to observe until evidence exists; revisit in 8.1.

@@ -2,7 +2,7 @@
 
 Things only a human can do or confirm.
 
-- [ ] Install the Docker buildx plugin on the build host (`sudo apt install docker-buildx`, or Docker's
+- [x] (done 2026-12-02, buildx 0.30.1) Install the Docker buildx plugin on the build host (`sudo apt install docker-buildx`, or Docker's
   `docker-buildx-plugin`). Harbor 0.25.0 needs it to run any task with `network_mode = "no-network"`.
 - [ ] Confirm with the organisers that `base_commit` under `[metadata]` in `task.toml` is acceptable.
   Harbor 0.25.0 lint rejects it as a top-level key (`unknown-config-field`), and `specs/` has no

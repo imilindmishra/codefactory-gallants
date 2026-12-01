@@ -51,8 +51,9 @@ Operational notes for the build loop. Keep under 80 lines; not a diary.
   shared+ignore vs separate+artifacts in M2.0; do not silently ignore.
 - S: `[environment].network_mode` defaults to `public`; values `public`, `no-network`, `allowlist`.
   `allow_internet` is deprecated.
-- BLOCKER R: `no-network` needs the `docker buildx` plugin (Harbor builds an egress sidecar with
-  `docker buildx build`). This host has none: trial fails with "unknown flag: --file". See BLOCKED.md.
+- R: `no-network` needs the `docker buildx` plugin (Harbor builds an egress sidecar with
+  `docker buildx build`). Without it the trial fails with "unknown flag: --file". Installed here
+  2026-12-02 (0.30.1); a no-network run is still unproven until 0.4.
 - R: top-level `base_commit` fails lint (`unknown-config-field`); under `[metadata]` it is clean.
   No guide template in `specs/`, so it goes under `[metadata]` (noted in HUMAN_TODO.md).
 - R: `git ls-remote https://github.com/pallets/click 'refs/tags/8.5.1^{}'` ->
