@@ -7,13 +7,15 @@ Never start a milestone while an earlier one has an unchecked, unblocked item.
 **M0 Bootstrap**
 - [x] 0.1 Skeleton: `pyproject.toml`, `factory` entry point, packages per section 4, Makefile targets, ruff, pytest for the factory, `.gitignore` with `.env`. Accept: `make check` exits 0.
 - [x] 0.2 `factory doctor`: Docker daemon, git, Harbor 0.25.x, Python, API key names present, disk space; writes `reports/env.json`. Accept: exits 0, or lists what is missing in `BLOCKED.md`.
-- [ ] 0.3 Confirm the Harbor mechanics in section 6. Accept: findings in `AGENTS.md`.
+- [x] 0.3 Confirm the Harbor mechanics in section 6. Accept: findings in `AGENTS.md`.
+- [ ] 0.4 blocked: (found in 0.3) `factory doctor` checks `docker buildx`, and a Harbor nop/oracle run with `network_mode = "no-network"` works on this host. Needs a human to install the buildx plugin; see BLOCKED.md. Accept: doctor reports buildx ok and a no-network throwaway task gives nop 0.0 / oracle 1.0.
 
 **M1 Probe**
 - [ ] 1.1 Click adapter and environment Dockerfile template. Accept: the image builds and the SHA check passes.
 - [ ] 1.2 `factory probe`: the full click suite 3 times in the image, one run in random order; stable IDs saved. Accept: all existing tests pass at the base commit.
 
 **M2 One task through Harbor**
+- [ ] 2.0 (found in 0.3) Decide verifier mode and record the reason here: `shared` with an explicit `[metadata.harbor.lint] ignore = ["shared-verifier"]` and tamper checks, or `separate` with declared artifacts. Decide network mode while 0.4 is blocked (`no-network` cannot run on this host yet). Accept: a throwaway task in the chosen configuration passes `harbor lint` and gives nop 0.0 / oracle 1.0.
 - [ ] 2.1 Packager: five-part folder, hardened `test.sh`, `solve.sh`, reward parser, `task.toml`. Accept: unit tests for the reward formula, including the trap path.
 - [ ] 2.2 Harbor runner and per-test parser with failure-type classification, writing evidence JSON.
 - [ ] 2.3 Golden path from a fixture spec, patch and tests kept under the factory's own `tests/fixtures/` and never shipped. Accept: `factory validate <dir> --gates G1,G2,G3` exits 0.
