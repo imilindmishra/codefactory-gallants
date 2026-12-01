@@ -15,7 +15,7 @@ import tomllib
 from pathlib import Path
 
 from factory import environment, harbor, packager
-from factory.evidence import trials
+from factory.evidence import provenance, trials
 
 # Static scan of feature tests (AST, so API names such as `password_option` or `tokens` are not
 # mistaken for secrets): network modules, network tools run as subprocesses, credential reads.
@@ -351,35 +351,48 @@ def judge_g3(runs: list[dict], f2p: list[str], p2p: list[str]) -> dict:
     )
 
 
-def g2(task: Path, evidence: Path, adapter, workdir: str) -> dict:
-    ev = trials.run_and_record(task, "nop", evidence / "G2_nop.json", "G2 nop")
+def g2(task: Path, evidence: Path, adapter, workdir: str, prov: dict) -> dict:
+    ev = trials.run_and_record(task, "nop", evidence / "G2_nop.json", "G2 nop", prov)
     f2p, p2p = _lists(task)
     alone = run_alone(task, adapter, workdir, f2p)
-    (evidence / "G2_alone.json").write_text(json.dumps(alone, indent=1, sort_keys=True) + "\n")
+    record = {"provenance": prov, "tests": alone}
+    (evidence / "G2_alone.json").write_text(json.dumps(record, indent=1, sort_keys=True) + "\n")
     return judge_g2(ev, f2p, p2p, alone)
 
 
-def g3(task: Path, evidence: Path) -> dict:
+def g3(task: Path, evidence: Path, prov: dict) -> dict:
     runs = [
-        trials.run_and_record(task, "oracle", evidence / f"G3_oracle_{i}.json", f"G3 oracle {i}")
+        trials.run_and_record(
+            task, "oracle", evidence / f"G3_oracle_{i}.json", f"G3 oracle {i}", prov
+        )
         for i in (1, 2, 3)
     ]
     return judge_g3(runs, *_lists(task))
 
 
-def validate(root: Path, task: Path, gates: list[str], evidence_root: Path) -> list[dict]:
+def validate(
+    root: Path, task: Path, gates: list[str], evidence_root: Path
+) -> tuple[list[dict], list[str]]:
+    """Run gates, stamping every evidence file with the package and factory it came from.
+
+    Returns the gate results and the evidence files in this task's directory that belong to a
+    different package (for example gates not rerun after the package changed); callers must
+    treat any such file as a failure, never as evidence for this package.
+    """
     config = environment.load_config(root)
     adapter = environment.load_adapter(config)
+    workdir = config["environment"]["workdir"]
     evidence = evidence_root / task.name
     evidence.mkdir(parents=True, exist_ok=True)
+    prov = provenance.provenance(task)
     runners = {
-        "G1": lambda: g1(task, adapter, config["environment"]["workdir"]),
-        "G2": lambda: g2(task, evidence, adapter, config["environment"]["workdir"]),
-        "G3": lambda: g3(task, evidence),
+        "G1": lambda: g1(task, adapter, workdir),
+        "G2": lambda: g2(task, evidence, adapter, workdir, prov),
+        "G3": lambda: g3(task, evidence, prov),
     }
     results = []
     for gate in gates:
-        result = runners[gate]()
+        result = runners[gate]() | {"provenance": prov}
         (evidence / f"{gate}.json").write_text(json.dumps(result, indent=1, sort_keys=True) + "\n")
         results.append(result)
-    return results
+    return results, provenance.stale_evidence(task, evidence)

@@ -16,6 +16,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 from factory import harbor, reward
+from factory.evidence import provenance
 
 # An exception the test raised because something it imports or calls does not exist yet.
 MISSING_SYMBOL = {"ImportError", "ModuleNotFoundError", "AttributeError", "NameError"}
@@ -128,11 +129,14 @@ def summarise(trial: dict, task_dir: Path, agent: str, label: str) -> dict:
     return evidence
 
 
-def run_and_record(task_dir: Path, agent: str, evidence_path: Path, label: str) -> dict:
+def run_and_record(
+    task_dir: Path, agent: str, evidence_path: Path, label: str, prov: dict | None = None
+) -> dict:
     """Run the guide's Harbor command for agent, then write the evidence JSON."""
     with tempfile.TemporaryDirectory() as tmp:
         trial = harbor.run_trial(task_dir, agent, Path(tmp) / "jobs")
         evidence = summarise(trial, task_dir, agent, label)
+    evidence["provenance"] = prov if prov is not None else provenance.provenance(task_dir)
     evidence_path.parent.mkdir(parents=True, exist_ok=True)
     evidence_path.write_text(json.dumps(evidence, indent=1, sort_keys=True) + "\n")
     return evidence

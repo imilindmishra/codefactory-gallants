@@ -89,11 +89,13 @@ def cmd_validate(root: Path, task_dir: Path, gates: str, evidence_dir: Path) -> 
         raise UsageError(f"unknown gates {unknown}; choose from G1,G2,G3")
     if not (task_dir / "task.toml").is_file():
         raise UsageError(f"{task_dir} is not a task package (no task.toml)")
-    results = gates_core.validate(root, task_dir, wanted, root / evidence_dir)
+    results, stale = gates_core.validate(root, task_dir, wanted, root / evidence_dir)
     for r in results:
         failed = [name for name, c in r["checks"].items() if not c["pass"]]
         print(f"{r['gate']}: {'PASS' if r['pass'] else 'FAIL ' + ', '.join(failed)}")
-    ok = all(r["pass"] for r in results)
+    if stale:
+        print(f"STALE: evidence from a different package, rerun or delete: {', '.join(stale)}")
+    ok = all(r["pass"] for r in results) and not stale
     print(f"VALIDATE: {'PASS' if ok else 'FAIL'} task={task_dir.name} gates={','.join(wanted)}")
     return 0 if ok else 1
 
