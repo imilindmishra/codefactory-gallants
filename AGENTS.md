@@ -1,79 +1,68 @@
 # AGENTS.md
 
-Operational notes for the build loop. Keep under 80 lines; not a diary.
+Operational notes for the build loop. Keep under 80 lines (a unit test enforces it); not a diary.
+Decisions and their reasons live in IMPLEMENTATION_PLAN.md; this file holds commands and pitfalls.
 
 ## Loop
 - Re-read `PROMPT.md` every iteration. Memory: this file, `IMPLEMENTATION_PLAN.md`, `BLOCKED.md`,
   `git log --oneline -15`. One plan item per iteration; commit locally; never push or publish.
 - Code-only mode (no key): unit-test against `FakeAgentRunner`; live-model items are `needs-key` (no
   attempts, not in BLOCKED.md); Docker/Harbor work is still proven. Deadline 6 Dec 2026, 23:55 IST.
+- Commit only when `make check` is green (`make check && git commit ...`). Commit code BEFORE
+  regenerating evidence, or the evidence records `+dirty`.
 
 ## Environment (observed 2026-12-02)
-- Host Python 3.13.7; floor 3.12 (Harbor 0.25.0 requires it). Docker 29.1.3. Every package is pinned
-  in `constraints.txt`.
-- PITFALL: Harbor pulls `click==8.5.1` into `.venv`. That is the factory's own dependency, never the
-  repo under test; tasks run click from the Docker image only.
+- Host Python 3.13.7; floor 3.12 (Harbor 0.25.0). Docker 29.1.3 + buildx. Pins in `constraints.txt`.
+- PITFALL: Harbor pulls `click==8.5.1` into `.venv`; tasks use click from the Docker image only.
 
 ## Commands
-- `make install [PYTHON=python3.12]` creates `.venv`, installs with `-c constraints.txt`, writes stamp
-  `.venv/.installed` (every target depends on it). `make lock` after changing pyproject dependencies.
-- `make check`: ruff check, ruff format --check, pytest. Run `.venv/bin/python -m ruff format .` first.
-- `factory` walks up to `factory.toml`; user errors raise `cli.UsageError` (one line, exit 2). Add
-  subcommands in `factory/cli.py`; `make generate/reproduce/verify` fail until theirs exist.
-- `.venv/bin/factory doctor`: host checks -> `reports/env.json` (gitignored). Missing API key is not a
-  failure (mode `code-only`). Failures go into a marked section of `BLOCKED.md`.
+- `make install [PYTHON=python3.12]` creates `.venv` (stamp `.venv/.installed`); `make lock` after
+  changing pyproject dependencies. `make check` = ruff, ruff format --check, pytest (~20 s, Docker).
+- `factory` walks up to `factory.toml`; user errors raise `cli.UsageError` (one line, exit 2).
+- `factory doctor` -> `reports/env.json` (gitignored). `factory mechanics` (~2 min) regenerates the
+  Harbor facts below -> `reports/harbor_mechanics.json`.
+- `factory image [--no-cache]` (~1 min) -> `reports/image.json`, `reports/*.Dockerfile`.
+- `factory probe` (~1 min) -> `reports/probe.json`, `reports/stable_tests.json`.
+- `factory package <spec_dir> <out>` (needs probe) -> package. `factory validate <pkg> --gates
+  G1,G2,G3 [--evidence-dir d]` (~3 min) -> gate + trial JSON with `provenance`; stale evidence fails.
+- Golden fixture: `tests/fixtures/golden_task` -> `build/golden` (gitignored) -> `reports/golden/`.
 
-## Config (`factory.toml`)
-- `[providers.*]`: base URLs, API key env-var NAMES (never values), model IDs (M3.1). `[repo]`,
-  `[environment]`: target repo, base commit, base image digest. Install steps live in the adapter.
+## Config
+- `factory.toml`: `[providers.*]` base URLs, API key env-var NAMES (never values), model IDs;
+  `[repo]`, `[environment]` repo, base commit, image digest. Repo specifics: `factory/adapters/click.py`.
+- A unit test fails if pipeline code outside `factory/adapters/` names the target repo.
 
-## Harbor 0.25.0 mechanics (R = live run, S = read in installed source)
-- R claims regenerate with `.venv/bin/factory mechanics` (~2 min) into `reports/harbor_mechanics.json`.
-  Both guide commands work as written (`-p -a -k -o --no-delete -y`; agents `nop`, `oracle`).
-- PITFALL R: `harbor run` exits 0 even when the trial raised. Read `<out>/<ts>/<task>__<id>/result.json`
-  (`exception_info`, `verifier_result`); a missing `verifier_result` is the "null reward" case.
-- R: `harbor lint`/`harbor check <dir>` exist; `harbor tasks check` was removed (exit 1).
-- R: reward from `/logs/verifier/reward.txt` (host: `<trial>/verifier/`). S: `reward.json` wins.
-- R: oracle runs `/solution/solve.sh` (absent under nop); tests go to `/tests`; root, cwd = WORKDIR.
-- DECIDED (2.0): `environment_mode = "separate"` (fresh verifier container, gets only artifacts) +
-  `no-network`; lint clean on default rules (shared fails `shared-verifier`). Agent work crosses as
-  `/logs/artifacts/agent.patch` from a `[[verifier.collect]]` hook. Fixture
-  `tests/fixtures/separate_verifier_task`; a second image `<trial>__verifier__trial-main` is built.
-- R: `no-network` needs the `docker buildx` plugin (doctor checks it): else "unknown flag: --file".
-- PITFALL R: under no-network a raw TCP connect still SUCCEEDS (sidecar proxy). Prove "no network"
-  with an application reply (HTTP), never with a connect.
-- R: top-level `base_commit` fails lint (`unknown-config-field`); `[metadata]` is clean (HUMAN_TODO.md).
-- R: tag 8.5.1 peels to cf19179e… (the base commit); it is annotated (tag object 57292a9…).
+## Harbor 0.25.0 (R = live run, S = read in installed source)
+- R: guide commands work as written (`-p -a -k -o --no-delete -y`; agents `nop`, `oracle`).
+- PITFALL R: `harbor run` exits 0 even when the trial raised; read `<out>/<ts>/<task>__<id>/result.json`
+  (`exception_info`, `verifier_result`). No `verifier_result` = null reward.
+- R: `harbor lint`/`check` exist; `tasks check` was removed. Reward: `/logs/verifier/reward.txt`
+  (host `<trial>/verifier/`); S: `reward.json` wins. Oracle runs `/solution/solve.sh`; root, cwd WORKDIR.
+- Tasks use `environment_mode = "separate"` + `no-network` (plan 2.0). Separate mode builds a second
+  image `<trial>__verifier__trial-main`; `run_trial` removes both images.
+- R: `no-network` needs docker buildx. PITFALL R: under no-network a raw TCP connect SUCCEEDS
+  (sidecar proxy); prove "no network" with an HTTP reply.
+- R: top-level `base_commit` fails lint; `[metadata]` is clean. Tag 8.5.1 is annotated (57292a9…).
 
 ## Target repo and image
-- click installs its tests the uv way: `tests` group in pyproject, locked in uv.lock (pytest 9.0.2);
-  `tests-random` is for the validation image only. Image Python 3.12.16. uv 0.13.11 is COPY'd from
-  a digest-pinned image. DEPARTURE: click is installed editable (tox tests a wheel) so agent edits
-  to src/ are what tests import. `less` is a recorded decision (see adapter, HUMAN_TODO.md).
+- click tests install from uv.lock (`tests` group, pytest 9.0.2), editable (tox uses a wheel; agent
+  edits must be what tests import). Image Python 3.12.16, uv COPY'd from a pinned image, plus `less`.
 - Image tags are content-addressed (`factory-env-click:<sha12>-<dockerfile sha8>`); the validation
-  image `factory-validate-click:...` adds `tests-random`. A changed Dockerfile is never served stale.
-- `factory image [--no-cache]` (~1 min) builds + checks the image (HEAD, refs, 3 wrong commits must
-  fail) -> `reports/image.json`, `reports/*.Dockerfile`.
-- `.venv/bin/factory probe` (~1 min): collect, 3 default-order runs, 1 random run (seed from the base
-  commit), then each of the 43 test files alone -> `reports/probe.json`, `reports/stable_tests.json`.
-  Base: 2459 collected (31000 stress deselected by click's addopts), 2373 stable, 25 skipped/xfail,
-  0 flaky, 61 quarantined (pass in the suite, fail alone). Only stable IDs may go in pass_to_pass.
-- PITFALL: `tests/test_utils/test_echo_via_pager.py` uses `click._termui_impl` without importing it.
-  It is COLLECTION-dependent, not order-dependent: alone it fails (61 failed); collected with
-  `test_echo.py` or `test_termui.py` it passes. Random seeds never catch it; subset runs do.
+  image `factory-validate-click:...` adds `tests-random`.
+- Base suite: 2459 collected (31000 stress deselected by click's addopts), 2373 stable, 25 skip/xfail,
+  0 flaky, 61 quarantined. Only stable IDs go in pass_to_pass. Probe runs as nobody with `-P`.
+- PITFALL: `test_echo_via_pager.py` uses `click._termui_impl` without importing it: it is
+  COLLECTION-dependent (fails alone, passes with `test_echo.py`). Random seeds never catch it.
 
-## Packages (`factory/packager.py`, `factory/reward.py`)
-- `package(TaskSpec, ...)` writes the five parts; output bytes depend only on inputs (deterministic tar).
-- test.sh: trap -> check grader/list/config/tar SHA-256s (baked in) -> copy grader root-only ->
-  apply agent.patch (no venv, __pycache__, .pyc) -> restore tests -> delete new hook files -> feature
-  tests -> pytest as nobody (setpriv, `-P`) -> kill nobody's processes -> rm planted reward -> grader.
+## Verifier (`factory/packager.py`, `reward.py`, `patch_guard.py`)
+- test.sh: trap -> grader/list/config/tar SHA-256 checks -> grader root-only -> patch guard -> apply
+  agent.patch (no venv/__pycache__/.pyc) -> restore tests -> drop new hook files -> feature tests ->
+  /tests root-only -> pytest as nobody (`-P`, os._exit runner) -> kill leftovers -> rm reward -> grade.
 - Collect hook diffs against the pinned base commit (`git add -A -f`), so committed work counts.
-- KNOWN HOLE (2.7): code imported during pytest can forge the JUnit report (strict xfail test).
-- tests/test_packager.py runs test.sh as root in the real image (tiny repo at /work, so the image's
-  /app/.venv stays visible); each defence has a test that fails without it. Probe runs as nobody too.
-- `factory package <spec_dir> <out>` (needs `factory probe` first) -> package; `factory validate <pkg>
-  --gates G1,G2,G3 [--evidence-dir d]` (~3 min) -> gate JSON + per-test trial records. G2 also runs
-  each feature test alone, without and with the reference patch (`G2_alone.json`). Every evidence
-  JSON has `provenance` (package tree hash, factory commit); stale evidence fails validate. Commit
-  code BEFORE regenerating evidence, or it records `+dirty`. Golden fixture:
-  `tests/fixtures/golden_task` -> `build/golden` (gitignored, never shipped) -> `reports/golden/`.
+- CEILING: obfuscated in-process tampering can still forge results (TECHNICAL.md, G10).
+- tests/test_packager.py runs test.sh as root in the real image (tiny repo at /work keeps the image's
+  /app/.venv visible). Every defence has an exploit test that only it stops; exploits spell guard
+  words in pieces. Check by disabling each defence in turn.
+- PITFALL: one module failing to import stops pytest's session; test.sh passes
+  `--continue-on-collection-errors`.
+- G2 also runs each feature test alone, without and with the reference patch (`G2_alone.json`).
