@@ -1,90 +1,98 @@
 {
- "tests/test_factory_output_lines.py::test_r1_output_lines_includes_stderr_like_output": {
-  "nop": {
-   "kind": "missing_symbol",
-   "message": "AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?",
-   "outcome": "failed",
-   "type": "AttributeError"
-  },
-  "oracle": {
-   "outcome": "passed"
-  }
+ "provenance": {
+  "factory_commit": "bee6cc0221492f072e6517b3bd0205411a2a00e8",
+  "factory_source_sha256": "eb1034321a6cfd112437abb276d3818737125d38c550fe50e070a642e5931eb5",
+  "package": "golden-output-lines",
+  "package_sha256": "592d8d0354cc1ccb10ad628817e56a0c3375b755d8001633500f3c3f448210eb"
  },
- "tests/test_factory_output_lines.py::test_r1_output_lines_splits_terminal_output[keeps-inner-whitespace]": {
-  "nop": {
-   "kind": "missing_symbol",
-   "message": "AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?",
-   "outcome": "failed",
-   "type": "AttributeError"
+ "tests": {
+  "tests/test_factory_output_lines.py::test_r1_output_lines_includes_stderr_like_output": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
   },
-  "oracle": {
-   "outcome": "passed"
-  }
- },
- "tests/test_factory_output_lines.py::test_r1_output_lines_splits_terminal_output[no-final-newline]": {
-  "nop": {
-   "kind": "missing_symbol",
-   "message": "AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?",
-   "outcome": "failed",
-   "type": "AttributeError"
+  "tests/test_factory_output_lines.py::test_r1_output_lines_splits_terminal_output[keeps-inner-whitespace]": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
   },
-  "oracle": {
-   "outcome": "passed"
-  }
- },
- "tests/test_factory_output_lines.py::test_r1_output_lines_splits_terminal_output[two-lines]": {
-  "nop": {
-   "kind": "missing_symbol",
-   "message": "AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?",
-   "outcome": "failed",
-   "type": "AttributeError"
+  "tests/test_factory_output_lines.py::test_r1_output_lines_splits_terminal_output[no-final-newline]": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
   },
-  "oracle": {
-   "outcome": "passed"
-  }
- },
- "tests/test_factory_output_lines.py::test_r2_property_matches_the_lines_that_were_echoed": {
-  "nop": {
-   "kind": "missing_symbol",
-   "message": "AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?",
-   "outcome": "failed",
-   "type": "AttributeError"
+  "tests/test_factory_output_lines.py::test_r1_output_lines_splits_terminal_output[two-lines]": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
   },
-  "oracle": {
-   "outcome": "passed"
-  }
- },
- "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[blank-line-kept]": {
-  "nop": {
-   "kind": "missing_symbol",
-   "message": "AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?",
-   "outcome": "failed",
-   "type": "AttributeError"
+  "tests/test_factory_output_lines.py::test_r2_property_matches_the_lines_that_were_echoed": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
   },
-  "oracle": {
-   "outcome": "passed"
-  }
- },
- "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[empty]": {
-  "nop": {
-   "kind": "missing_symbol",
-   "message": "AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?",
-   "outcome": "failed",
-   "type": "AttributeError"
+  "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[blank-line-kept]": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
   },
-  "oracle": {
-   "outcome": "passed"
-  }
- },
- "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[single-trailing-newline]": {
-  "nop": {
-   "kind": "missing_symbol",
-   "message": "AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?",
-   "outcome": "failed",
-   "type": "AttributeError"
+  "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[empty]": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
   },
-  "oracle": {
-   "outcome": "passed"
+  "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[single-trailing-newline]": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
   }
  }
 }

@@ -73,5 +73,7 @@ Operational notes for the build loop. Keep under 80 lines; not a diary.
   /app/.venv stays visible); each defence has a test that fails without it. Probe runs as nobody too.
 - `factory package <spec_dir> <out>` (needs `factory probe` first) -> package; `factory validate <pkg>
   --gates G1,G2,G3 [--evidence-dir d]` (~3 min) -> gate JSON + per-test trial records. G2 also runs
-  each feature test alone, without and with the reference patch (`G2_alone.json`). Golden fixture:
+  each feature test alone, without and with the reference patch (`G2_alone.json`). Every evidence
+  JSON has `provenance` (package tree hash, factory commit); stale evidence fails validate. Commit
+  code BEFORE regenerating evidence, or it records `+dirty`. Golden fixture:
   `tests/fixtures/golden_task` -> `build/golden` (gitignored, never shipped) -> `reports/golden/`.

@@ -51,5 +51,11 @@
   }
  },
  "gate": "G1",
- "pass": true
+ "pass": true,
+ "provenance": {
+  "factory_commit": "bee6cc0221492f072e6517b3bd0205411a2a00e8",
+  "factory_source_sha256": "eb1034321a6cfd112437abb276d3818737125d38c550fe50e070a642e5931eb5",
+  "package": "golden-output-lines",
+  "package_sha256": "592d8d0354cc1ccb10ad628817e56a0c3375b755d8001633500f3c3f448210eb"
+ }
 }
