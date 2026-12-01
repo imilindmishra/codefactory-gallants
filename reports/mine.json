@@ -1,0 +1,2874 @@
+{
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "symbols": [
+  {
+   "name": "click.core.batch",
+   "kind": "function",
+   "signature": "(iterable: cabc.Iterable[V], batch_size: int)",
+   "doc": ""
+  },
+  {
+   "name": "click.core.augment_usage_errors",
+   "kind": "function",
+   "signature": "(ctx: Context, param: Parameter | None=None)",
+   "doc": "Context manager that attaches extra information to exceptions."
+  },
+  {
+   "name": "click.core.iter_params_for_processing",
+   "kind": "function",
+   "signature": "(invocation_order: cabc.Sequence[Parameter], declaration_order: cabc.Sequence[Parameter])",
+   "doc": "Returns all declared parameters in the order they should be processed."
+  },
+  {
+   "name": "click.core.ParameterSource",
+   "kind": "class",
+   "bases": [
+    "enum.IntEnum"
+   ],
+   "doc": "This is an :class:`~enum.IntEnum` that indicates the source of a"
+  },
+  {
+   "name": "click.core.Context",
+   "kind": "class",
+   "bases": [],
+   "doc": "The context is a special internal object that holds state relevant"
+  },
+  {
+   "name": "click.core.Context.__init__",
+   "kind": "method",
+   "signature": "(self, command: Command, parent: Context | None=None, info_name: str | None=None, obj: t.Any | None=None, auto_envvar_prefix: str | None=None, default_map: cabc.MutableMapping[str, t.Any] | None=None, terminal_width: int | None=None, max_content_width: int | None=None, resilient_parsing: bool=False, allow_extra_args: bool | None=None, allow_interspersed_args: bool | None=None, ignore_unknown_options: bool | None=None, help_option_names: list[str] | None=None, token_normalize_func: t.Callable[[str], str] | None=None, color: bool | None=None, show_default: bool | None=None)",
+   "doc": ""
+  },
+  {
+   "name": "click.core.Context.protected_args",
+   "kind": "method",
+   "signature": "(self)",
+   "doc": ""
+  },
+  {
+   "name": "click.core.Context.to_info_dict",
+   "kind": "method",
+   "signature": "(self)",
+   "doc": "Gather information that could be useful for a tool generating"
+  },
+  {
+   "name": "click.core.Context.scope",
+   "kind": "method",
+   "signature": "(self, cleanup: bool=True)",
+   "doc": "This helper method can be used with the context object to promote"
+  },
+  {
+   "name": "click.core.Context.meta",
+   "kind": "method",
+   "signature": "(self)",
+   "doc": "This is a dictionary which is shared with all the contexts"
+  },
+  {
+   "name": "click.core.Context.make_formatter",
+   "kind": "method",
+   "signature": "(self)",
+   "doc": "Creates the :class:`~click.HelpFormatter` for the help and"
+  },
+  {
+   "name": "click.core.Context.with_resource",
+   "kind": "method",
+   "signature": "(self, context_manager: AbstractContextManager[V])",
+   "doc": "Register a resource as if it were used in a ``with``"
+  },
+  {
+   "name": "click.core.Context.call_on_close",
+   "kind": "method",
+   "signature": "(self, f: t.Callable[..., t.Any])",
+   "doc": "Register a function to be called when the context tears down."
+  },
+  {
+   "name": "click.core.Context.close",
+   "kind": "method",
+   "signature": "(self)",
+   "doc": "Invoke all close callbacks registered with"
+  },
+  {
+   "name": "click.core.Context.command_path",
+   "kind": "method",
+   "signature": "(self)",
+   "doc": "The computed command path.  This is used for the ``usage``"
+  },
+  {
+   "name": "click.core.Context.find_root",
+   "kind": "method",
+   "signature": "(self)",
+   "doc": "Finds the outermost context."
+  },
+  {
+   "name": "click.core.Context.find_object",
+   "kind": "method",
+   "signature": "(self, object_type: type[V])",
+   "doc": "Finds the closest object of a given type."
+  },
+  {
+   "name": "click.core.Context.ensure_object",
+   "kind": "method",
+   "signature": "(self, object_type: type[V])",
+   "doc": "Like :meth:`find_object` but sets the innermost object to a"
+  },
+  {
+   "name": "click.core.Context.lookup_default",
+   "kind": "method",
+   "signature": "(self, name: str, call: t.Literal[True]=True)",
+   "doc": ""
+  },
+  {
+   "name": "click.core.Context.lookup_default",
+   "kind": "method",
+   "signature": "(self, name: str, call: t.Literal[False]=...)",
+   "doc": ""
+  },
+  {
+   "name": "click.core.Context.lookup_default",
+   "kind": "method",
+   "signature": "(self, name: str, call: bool=True)",
+   "doc": "Get the default for a parameter from :attr:`default_map`."
+  },
+  {
+   "name": "click.core.Context.fail",
+   "kind": "method",
+   "signature": "(self, message: str)",
+   "doc": "Aborts the execution of the program with a specific error"
+  },
+  {
+   "name": "click.core.Context.abort",
+   "kind": "method",
+   "signature": "(self)",
+   "doc": "Aborts the script."
+  },
+  {
+   "name": "click.core.Context.exit",
+   "kind": "method",
+   "signature": "(self, code: int=0)",
+   "doc": "Exits the application with a given exit code."
+  },
+  {
+   "name": "click.core.Context.get_usage",
+   "kind": "method",
+   "signature": "(self)",
+   "doc": "Helper method to get formatted usage string for the current"
+  },
+  {
+   "name": "click.core.Context.get_help",
+   "kind": "method",
+   "signature": "(self)",
+   "doc": "Helper method to get formatted help page for the current"
+  },
+  {
+   "name": "click.core.Context.invoke",
+   "kind": "method",
+   "signature": "(self, callback: t.Callable[..., V], /, *args: t.Any, **kwargs: t.Any)",
+   "doc": ""
+  },
+  {
+   "name": "click.core.Context.invoke",
+   "kind": "method",
+   "signature": "(self, callback: Command, /, *args: t.Any, **kwargs: t.Any)",
+   "doc": ""
+  },
+  {
+   "name": "click.core.Context.invoke",
+   "kind": "method",
+   "signature": "(self, callback: Command | t.Callable[..., V], /, *args: t.Any, **kwargs: t.Any)",
+   "doc": "Invokes a command callback in exactly the way it expects.  There"
+  },
+  {
+   "name": "click.core.Context.forward",
+   "kind": "method",
+   "signature": "(self, cmd: Command, /, *args: t.Any, **kwargs: t.Any)",
+   "doc": "Similar to :meth:`invoke` but fills in default keyword"
+  },
+  {
+   "name": "click.core.Context.set_parameter_source",
+   "kind": "method",
+   "signature": "(self, name: str, source: ParameterSource)",
+   "doc": "Set the source of a parameter. This indicates the location"
+  },
+  {
+   "name": "click.core.Context.get_parameter_source",
+   "kind": "method",
+   "signature": "(self, name: str)",
+   "doc": "Get the source of a parameter. This indicates the location"
+  },
+  {
+   "name": "click.core.Command",
+   "kind": "class",
+   "bases": [],
+   "doc": "Commands are the basic building block of command line interfaces in"
+  },
+  {
+   "name": "click.core.Command.__init__",
+   "kind": "method",
+   "signature": "(self, name: str | None, context_settings: cabc.MutableMapping[str, t.Any] | None=None, callback: t.Callable[..., t.Any] | None=None, params: list[Parameter] | None=None, help: str | None=None, epilog: str | None=None, short_help: str | None=None, options_metavar: str | None='[OPTIONS]', add_help_option: bool=True, no_args_is_help: bool=False, hidden: bool=False, deprecated: bool | str=False)",
+   "doc": ""
+  },
+  {
+   "name": "click.core.Command.to_info_dict",
+   "kind": "method",
+   "signature": "(self, ctx: Context)",
+   "doc": ""
+  },
+  {
+   "name": "click.core.Command.get_usage",
+   "kind": "method",
+   "signature": "(self, ctx: Context)",
+   "doc": "Formats the usage line into a string and returns it."
+  },
+  {
+   "name": "click.core.Command.get_params",
+   "kind": "method",
+   "signature": "(self, ctx: Context)",
+   "doc": ""
+  },
+  {
+   "name": "click.core.Command.format_usage",
+   "kind": "method",
+   "signature": "(self, ctx: Context, formatter: HelpFormatter)",
+   "doc": "Writes the usage line into the formatter."
+  },
+  {
+   "name": "click.core.Command.collect_usage_pieces",
+   "kind": "method",
+   "signature": "(self, ctx: Context)",
+   "doc": "Returns all the pieces that go into the usage line and returns"
+  },
+  {
+   "name": "click.core.Command.get_help_option_names",
+   "kind": "method",
+   "signature": "(self, ctx: Context)",
+   "doc": "Returns the names for the help option."
+  },
+  {
+   "name": "click.core.Command.get_help_option",
+   "kind": "method",
+   "signature": "(self, ctx: Context)",
+   "doc": "Returns the help option object."
+  },
+  {
+   "name": "click.core.Command.make_parser",
+   "kind": "method",
+   "signature": "(self, ctx: Context)",
+   "doc": "Creates the underlying option parser for this command."
+  },
+  {
+   "name": "click.core.Command.get_help",
+   "kind": "method",
+   "signature": "(self, ctx: Context)",
+   "doc": "Formats the help into a string and returns it."
+  },
+  {
+   "name": "click.core.Command.get_short_help_str",
+   "kind": "method",
+   "signature": "(self, limit: int=45)",
+   "doc": "Gets short help for the command or makes it by shortening the"
+  },
+  {
+   "name": "click.core.Command.format_help",
+   "kind": "method",
+   "signature": "(self, ctx: Context, formatter: HelpFormatter)",
+   "doc": "Writes the help into the formatter if it exists."
+  },
+  {
+   "name": "click.core.Command.format_help_text",
+   "kind": "method",
+   "signature": "(self, ctx: Context, formatter: HelpFormatter)",
+   "doc": "Writes the help text to the formatter if it exists."
+  },
+  {
+   "name": "click.core.Command.format_options",
+   "kind": "method",
+   "signature": "(self, ctx: Context, formatter: HelpFormatter)",
+   "doc": "Writes all the options into the formatter if they exist."
+  },
+  {
+   "name": "click.core.Command.format_arguments",
+   "kind": "method",
+   "signature": "(self, ctx: Context, formatter: HelpFormatter)",
+   "doc": "Writes all arguments into the formatter, if at least one is documented."
+  },
+  {
+   "name": "click.core.Command.format_epilog",
+   "kind": "method",
+   "signature": "(self, ctx: Context, formatter: HelpFormatter)",
+   "doc": "Writes the epilog into the formatter if it exists."
+  },
+  {
+   "name": "click.core.Command.make_context",
+   "kind": "method",
+   "signature": "(self, info_name: str | None, args: list[str], parent: Context | None=None, **extra: t.Any)",
+   "doc": "This function when given an info name and arguments will kick"
+  },
+  {
+   "name": "click.core.Command.parse_args",
+   "kind": "method",
+   "signature": "(self, ctx: Context, args: list[str])",
+   "doc": ""
+  },
+  {
+   "name": "click.core.Command.invoke",
+   "kind": "method",
+   "signature": "(self, ctx: Context)",
+   "doc": "Given a context, this invokes the attached callback (if it exists)"
+  },
+  {
+   "name": "click.core.Command.shell_complete",
+   "kind": "method",
+   "signature": "(self, ctx: Context, incomplete: str)",
+   "doc": "Return a list of completions for the incomplete value. Looks"
+  },
+  {
+   "name": "click.core.Command.main",
+   "kind": "method",
+   "signature": "(self, args: cabc.Sequence[str] | None=None, prog_name: str | None=None, complete_var: str | None=None, standalone_mode: t.Literal[True]=True, **extra: t.Any)",
+   "doc": ""
+  },
+  {
+   "name": "click.core.Command.main",
+   "kind": "method",
+   "signature": "(self, args: cabc.Sequence[str] | None=None, prog_name: str | None=None, complete_var: str | None=None, standalone_mode: bool=..., **extra: t.Any)",
+   "doc": ""
+  },
+  {
+   "name": "click.core.Command.main",
+   "kind": "method",
+   "signature": "(self, args: cabc.Sequence[str] | None=None, prog_name: str | None=None, complete_var: str | None=None, standalone_mode: bool=True, windows_expand_args: bool=True, **extra: t.Any)",
+   "doc": "This is the way to invoke a script with all the bells and"
+  },
+  {
+   "name": "click.core.Group",
+   "kind": "class",
+   "bases": [
+    "Command"
+   ],
+   "doc": "A group is a command that nests other commands (or more groups)."
+  },
+  {
+   "name": "click.core.Group.__init__",
+   "kind": "method",
+   "signature": "(self, name: str | None=None, commands: cabc.MutableMapping[str, Command] | cabc.Sequence[Command] | None=None, invoke_without_command: bool=False, no_args_is_help: bool | None=None, subcommand_metavar: str | None=None, chain: bool=False, result_callback: t.Callable[..., t.Any] | None=None, **kwargs: t.Any)",
+   "doc": ""
+  },
+  {
+   "name": "click.core.Group.to_info_dict",
+   "kind": "method",
+   "signature": "(self, ctx: Context)",
+   "doc": ""
+  },
+  {
+   "name": "click.core.Group.add_command",
+   "kind": "method",
+   "signature": "(self, cmd: Command, name: str | None=None)",
+   "doc": "Registers another :class:`Command` with this group.  If the name"
+  },
+  {
+   "name": "click.core.Group.command",
+   "kind": "method",
+   "signature": "(self, __func: t.Callable[..., t.Any])",
+   "doc": ""
+  },
+  {
+   "name": "click.core.Group.command",
+   "kind": "method",
+   "signature": "(self, *args: t.Any, **kwargs: t.Any)",
+   "doc": ""
+  },
+  {
+   "name": "click.core.Group.command",
+   "kind": "method",
+   "signature": "(self, *args: t.Any, **kwargs: t.Any)",
+   "doc": "A shortcut decorator for declaring and attaching a command to"
+  },
+  {
+   "name": "click.core.Group.group",
+   "kind": "method",
+   "signature": "(self, __func: t.Callable[..., t.Any])",
+   "doc": ""
+  },
+  {
+   "name": "click.core.Group.group",
+   "kind": "method",
+   "signature": "(self, *args: t.Any, **kwargs: t.Any)",
+   "doc": ""
+  },
+  {
+   "name": "click.core.Group.group",
+   "kind": "method",
+   "signature": "(self, *args: t.Any, **kwargs: t.Any)",
+   "doc": "A shortcut decorator for declaring and attaching a group to"
+  },
+  {
+   "name": "click.core.Group.result_callback",
+   "kind": "method",
+   "signature": "(self, replace: bool=False)",
+   "doc": "Adds a result callback to the command.  By default if a"
+  },
+  {
+   "name": "click.core.Group.get_command",
+   "kind": "method",
+   "signature": "(self, ctx: Context, cmd_name: str)",
+   "doc": "Given a context and a command name, this returns a :class:`Command`"
+  },
+  {
+   "name": "click.core.Group.list_commands",
+   "kind": "method",
+   "signature": "(self, ctx: Context)",
+   "doc": "Returns a list of subcommand names in the order they should appear."
+  },
+  {
+   "name": "click.core.Group.collect_usage_pieces",
+   "kind": "method",
+   "signature": "(self, ctx: Context)",
+   "doc": ""
+  },
+  {
+   "name": "click.core.Group.format_options",
+   "kind": "method",
+   "signature": "(self, ctx: Context, formatter: HelpFormatter)",
+   "doc": ""
+  },
+  {
+   "name": "click.core.Group.format_commands",
+   "kind": "method",
+   "signature": "(self, ctx: Context, formatter: HelpFormatter)",
+   "doc": "Extra format methods for multi methods that adds all the commands"
+  },
+  {
+   "name": "click.core.Group.parse_args",
+   "kind": "method",
+   "signature": "(self, ctx: Context, args: list[str])",
+   "doc": ""
+  },
+  {
+   "name": "click.core.Group.invoke",
+   "kind": "method",
+   "signature": "(self, ctx: Context)",
+   "doc": ""
+  },
+  {
+   "name": "click.core.Group.resolve_command",
+   "kind": "method",
+   "signature": "(self, ctx: Context, args: list[str])",
+   "doc": ""
+  },
+  {
+   "name": "click.core.Group.shell_complete",
+   "kind": "method",
+   "signature": "(self, ctx: Context, incomplete: str)",
+   "doc": "Return a list of completions for the incomplete value. Looks"
+  },
+  {
+   "name": "click.core.CommandCollection",
+   "kind": "class",
+   "bases": [
+    "Group"
+   ],
+   "doc": "A :class:`Group` that looks up subcommands on other groups. If a command"
+  },
+  {
+   "name": "click.core.CommandCollection.__init__",
+   "kind": "method",
+   "signature": "(self, name: str | None=None, sources: list[Group] | None=None, **kwargs: t.Any)",
+   "doc": ""
+  },
+  {
+   "name": "click.core.CommandCollection.add_source",
+   "kind": "method",
+   "signature": "(self, group: Group)",
+   "doc": "Add a group as a source of commands."
+  },
+  {
+   "name": "click.core.CommandCollection.get_command",
+   "kind": "method",
+   "signature": "(self, ctx: Context, cmd_name: str)",
+   "doc": ""
+  },
+  {
+   "name": "click.core.CommandCollection.list_commands",
+   "kind": "method",
+   "signature": "(self, ctx: Context)",
+   "doc": ""
+  },
+  {
+   "name": "click.core.Parameter",
+   "kind": "class",
+   "bases": [
+    "ABC"
+   ],
+   "doc": "A parameter to a command comes in two versions: they are either"
+  },
+  {
+   "name": "click.core.Parameter.__init__",
+   "kind": "method",
+   "signature": "(self, param_decls: cabc.Sequence[str] | None=None, type: types.ParamType[t.Any] | t.Any | None=None, required: bool=False, default: t.Any | t.Callable[[], t.Any] | None=UNSET, callback: t.Callable[[Context, Parameter, t.Any], t.Any] | None=None, nargs: int | None=None, multiple: bool=False, metavar: str | None=None, expose_value: bool=True, is_eager: bool=False, envvar: str | cabc.Sequence[str] | None=None, shell_complete: t.Callable[[Context, Parameter, str], list[CompletionItem] | list[str]] | None=None, deprecated: bool | str=False, help: str | None=None)",
+   "doc": ""
+  },
+  {
+   "name": "click.core.Parameter.to_info_dict",
+   "kind": "method",
+   "signature": "(self)",
+   "doc": "Gather information that could be useful for a tool generating"
+  },
+  {
+   "name": "click.core.Parameter.human_readable_name",
+   "kind": "method",
+   "signature": "(self)",
+   "doc": "Returns the human readable name of this parameter.  This is the"
+  },
+  {
+   "name": "click.core.Parameter.make_metavar",
+   "kind": "method",
+   "signature": "(self, ctx: Context)",
+   "doc": ""
+  },
+  {
+   "name": "click.core.Parameter.get_default",
+   "kind": "method",
+   "signature": "(self, ctx: Context, call: t.Literal[True]=True)",
+   "doc": ""
+  },
+  {
+   "name": "click.core.Parameter.get_default",
+   "kind": "method",
+   "signature": "(self, ctx: Context, call: bool=...)",
+   "doc": ""
+  },
+  {
+   "name": "click.core.Parameter.get_default",
+   "kind": "method",
+   "signature": "(self, ctx: Context, call: bool=True)",
+   "doc": "Get the default for the parameter. Tries"
+  },
+  {
+   "name": "click.core.Parameter.add_to_parser",
+   "kind": "method",
+   "signature": "(self, parser: _OptionParser, ctx: Context)",
+   "doc": ""
+  },
+  {
+   "name": "click.core.Parameter.consume_value",
+   "kind": "method",
+   "signature": "(self, ctx: Context, opts: cabc.Mapping[str, t.Any])",
+   "doc": "Returns the parameter value produced by the parser."
+  },
+  {
+   "name": "click.core.Parameter.type_cast_value",
+   "kind": "method",
+   "signature": "(self, ctx: Context, value: t.Any)",
+   "doc": "Convert and validate a value against the parameter's"
+  },
+  {
+   "name": "click.core.Parameter.value_is_missing",
+   "kind": "method",
+   "signature": "(self, value: t.Any)",
+   "doc": "A value is considered missing if:"
+  },
+  {
+   "name": "click.core.Parameter.process_value",
+   "kind": "method",
+   "signature": "(self, ctx: Context, value: t.Any)",
+   "doc": "Process the value of this parameter:"
+  },
+  {
+   "name": "click.core.Parameter.resolve_envvar_value",
+   "kind": "method",
+   "signature": "(self, ctx: Context)",
+   "doc": "Returns the value found in the environment variable(s) attached to this"
+  },
+  {
+   "name": "click.core.Parameter.value_from_envvar",
+   "kind": "method",
+   "signature": "(self, ctx: Context)",
+   "doc": "Process the raw environment variable string for this parameter."
+  },
+  {
+   "name": "click.core.Parameter.handle_parse_result",
+   "kind": "method",
+   "signature": "(self, ctx: Context, opts: cabc.Mapping[str, t.Any], args: list[str])",
+   "doc": "Process the value produced by the parser from user input."
+  },
+  {
+   "name": "click.core.Parameter.get_help_record",
+   "kind": "method",
+   "signature": "(self, ctx: Context)",
+   "doc": ""
+  },
+  {
+   "name": "click.core.Parameter.get_usage_pieces",
+   "kind": "method",
+   "signature": "(self, ctx: Context)",
+   "doc": ""
+  },
+  {
+   "name": "click.core.Parameter.get_error_hint",
+   "kind": "method",
+   "signature": "(self, ctx: Context | None)",
+   "doc": "Get a stringified version of the param for use in error messages to"
+  },
+  {
+   "name": "click.core.Parameter.shell_complete",
+   "kind": "method",
+   "signature": "(self, ctx: Context, incomplete: str)",
+   "doc": "Return a list of completions for the incomplete value. If a"
+  },
+  {
+   "name": "click.core.Option",
+   "kind": "class",
+   "bases": [
+    "Parameter"
+   ],
+   "doc": "Options are usually optional values on the command line and"
+  },
+  {
+   "name": "click.core.Option.__init__",
+   "kind": "method",
+   "signature": "(self, param_decls: cabc.Sequence[str] | None=None, show_default: bool | str | None=None, prompt: bool | str=False, confirmation_prompt: bool | str=False, prompt_required: bool=True, hide_input: bool=False, is_flag: bool | None=None, flag_value: t.Any=UNSET, multiple: bool=False, count: bool=False, allow_from_autoenv: bool=True, type: types.ParamType[t.Any] | t.Any | None=None, help: str | None=None, hidden: bool=False, show_choices: bool=True, show_envvar: bool=False, deprecated: bool | str=False, **attrs: t.Any)",
+   "doc": ""
+  },
+  {
+   "name": "click.core.Option.is_bool_flag",
+   "kind": "method",
+   "signature": "(self)",
+   "doc": "``True`` when this option is a flag with a boolean type."
+  },
+  {
+   "name": "click.core.Option.flag_activation_value",
+   "kind": "method",
+   "signature": "(self)",
+   "doc": "Value the function receives when this flag is activated on the command line."
+  },
+  {
+   "name": "click.core.Option.to_info_dict",
+   "kind": "method",
+   "signature": "(self)",
+   "doc": ".. versionchanged:: 8.5.0"
+  },
+  {
+   "name": "click.core.Option.get_default",
+   "kind": "method",
+   "signature": "(self, ctx: Context, call: bool=True)",
+   "doc": "Return the default value for this option."
+  },
+  {
+   "name": "click.core.Option.get_error_hint",
+   "kind": "method",
+   "signature": "(self, ctx: Context | None)",
+   "doc": ""
+  },
+  {
+   "name": "click.core.Option.add_to_parser",
+   "kind": "method",
+   "signature": "(self, parser: _OptionParser, ctx: Context)",
+   "doc": ""
+  },
+  {
+   "name": "click.core.Option.get_help_spec",
+   "kind": "method",
+   "signature": "(self, ctx: Context)",
+   "doc": "Returns the left column of the option's help record: its spellings"
+  },
+  {
+   "name": "click.core.Option.get_help_record",
+   "kind": "method",
+   "signature": "(self, ctx: Context)",
+   "doc": ""
+  },
+  {
+   "name": "click.core.Option.get_help_extra",
+   "kind": "method",
+   "signature": "(self, ctx: Context)",
+   "doc": ""
+  },
+  {
+   "name": "click.core.Option.prompt_for_value",
+   "kind": "method",
+   "signature": "(self, ctx: Context)",
+   "doc": "This is an alternative flow that can be activated in the full"
+  },
+  {
+   "name": "click.core.Option.resolve_envvar_value",
+   "kind": "method",
+   "signature": "(self, ctx: Context)",
+   "doc": ":class:`Option` resolves its environment variable the same way as"
+  },
+  {
+   "name": "click.core.Option.value_from_envvar",
+   "kind": "method",
+   "signature": "(self, ctx: Context)",
+   "doc": "For :class:`Option`, this method processes the raw environment variable"
+  },
+  {
+   "name": "click.core.Option.consume_value",
+   "kind": "method",
+   "signature": "(self, ctx: Context, opts: cabc.Mapping[str, Parameter])",
+   "doc": "For :class:`Option`, the value can be collected from an interactive prompt"
+  },
+  {
+   "name": "click.core.Option.process_value",
+   "kind": "method",
+   "signature": "(self, ctx: Context, value: t.Any)",
+   "doc": ""
+  },
+  {
+   "name": "click.core.Argument",
+   "kind": "class",
+   "bases": [
+    "Parameter"
+   ],
+   "doc": "Arguments are positional parameters to a command.  They generally"
+  },
+  {
+   "name": "click.core.Argument.__init__",
+   "kind": "method",
+   "signature": "(self, param_decls: cabc.Sequence[str], required: bool | None=None, help: str | None=None, **attrs: t.Any)",
+   "doc": ""
+  },
+  {
+   "name": "click.core.Argument.human_readable_name",
+   "kind": "method",
+   "signature": "(self)",
+   "doc": ""
+  },
+  {
+   "name": "click.core.Argument.make_metavar",
+   "kind": "method",
+   "signature": "(self, ctx: Context)",
+   "doc": ""
+  },
+  {
+   "name": "click.core.Argument.get_usage_pieces",
+   "kind": "method",
+   "signature": "(self, ctx: Context)",
+   "doc": ""
+  },
+  {
+   "name": "click.core.Argument.get_help_record",
+   "kind": "method",
+   "signature": "(self, ctx: Context)",
+   "doc": "Returns the argument's help row: its metavar and its help text."
+  },
+  {
+   "name": "click.core.Argument.get_error_hint",
+   "kind": "method",
+   "signature": "(self, ctx: Context | None)",
+   "doc": ""
+  },
+  {
+   "name": "click.core.Argument.add_to_parser",
+   "kind": "method",
+   "signature": "(self, parser: _OptionParser, ctx: Context)",
+   "doc": ""
+  },
+  {
+   "name": "click.decorators.pass_context",
+   "kind": "function",
+   "signature": "(f: t.Callable[te.Concatenate[Context, P], R])",
+   "doc": "Marks a callback as wanting to receive the current context"
+  },
+  {
+   "name": "click.decorators.pass_obj",
+   "kind": "function",
+   "signature": "(f: t.Callable[te.Concatenate[T, P], R])",
+   "doc": "Similar to :func:`pass_context`, but only pass the object on the"
+  },
+  {
+   "name": "click.decorators.make_pass_decorator",
+   "kind": "function",
+   "signature": "(object_type: type[T], ensure: bool=False)",
+   "doc": "Given an object type this creates a decorator that will work"
+  },
+  {
+   "name": "click.decorators.pass_meta_key",
+   "kind": "function",
+   "signature": "(key: str, *, doc_description: str | None=None)",
+   "doc": "Create a decorator that passes a key from"
+  },
+  {
+   "name": "click.decorators.command",
+   "kind": "function",
+   "signature": "(name: _AnyCallable)",
+   "doc": ""
+  },
+  {
+   "name": "click.decorators.command",
+   "kind": "function",
+   "signature": "(name: str | None, cls: type[CmdType], **attrs: t.Any)",
+   "doc": ""
+  },
+  {
+   "name": "click.decorators.command",
+   "kind": "function",
+   "signature": "(name: None=None, *, cls: type[CmdType], **attrs: t.Any)",
+   "doc": ""
+  },
+  {
+   "name": "click.decorators.command",
+   "kind": "function",
+   "signature": "(name: str | None=..., cls: None=None, **attrs: t.Any)",
+   "doc": ""
+  },
+  {
+   "name": "click.decorators.command",
+   "kind": "function",
+   "signature": "(name: str | _AnyCallable | None=None, cls: type[CmdType] | None=None, **attrs: t.Any)",
+   "doc": "Creates a new :class:`Command` and uses the decorated function as"
+  },
+  {
+   "name": "click.decorators.group",
+   "kind": "function",
+   "signature": "(name: _AnyCallable)",
+   "doc": ""
+  },
+  {
+   "name": "click.decorators.group",
+   "kind": "function",
+   "signature": "(name: str | None, cls: type[GrpType], **attrs: t.Any)",
+   "doc": ""
+  },
+  {
+   "name": "click.decorators.group",
+   "kind": "function",
+   "signature": "(name: None=None, *, cls: type[GrpType], **attrs: t.Any)",
+   "doc": ""
+  },
+  {
+   "name": "click.decorators.group",
+   "kind": "function",
+   "signature": "(name: str | None=..., cls: None=None, **attrs: t.Any)",
+   "doc": ""
+  },
+  {
+   "name": "click.decorators.group",
+   "kind": "function",
+   "signature": "(name: str | _AnyCallable | None=None, cls: type[GrpType] | None=None, **attrs: t.Any)",
+   "doc": "Creates a new :class:`Group` with a function as callback.  This"
+  },
+  {
+   "name": "click.decorators.argument",
+   "kind": "function",
+   "signature": "(*param_decls: str, cls: type[Argument] | None=None, **attrs: t.Any)",
+   "doc": "Attaches an argument to the command.  All positional arguments are"
+  },
+  {
+   "name": "click.decorators.option",
+   "kind": "function",
+   "signature": "(*param_decls: str, cls: type[Option] | None=None, **attrs: t.Any)",
+   "doc": "Attaches an option to the command.  All positional arguments are"
+  },
+  {
+   "name": "click.decorators.confirmation_option",
+   "kind": "function",
+   "signature": "(*param_decls: str, **kwargs: t.Any)",
+   "doc": "Add a ``--yes`` option which shows a prompt before continuing if"
+  },
+  {
+   "name": "click.decorators.password_option",
+   "kind": "function",
+   "signature": "(*param_decls: str, **kwargs: t.Any)",
+   "doc": "Add a ``--password`` option which prompts for a password, hiding"
+  },
+  {
+   "name": "click.decorators.version_option",
+   "kind": "function",
+   "signature": "(version: str | None=None, *param_decls: str, package_name: str | None=None, prog_name: str | None=None, message: str | None=None, **kwargs: t.Any)",
+   "doc": "Add a ``--version`` option which immediately prints the version"
+  },
+  {
+   "name": "click.decorators.custom_version_option",
+   "kind": "function",
+   "signature": "(callback: t.Callable[[Context], str], *param_decls: str, **kwargs: t.Any)",
+   "doc": "Add a ``--version`` option whose output is produced by ``callback``."
+  },
+  {
+   "name": "click.decorators.help_option",
+   "kind": "function",
+   "signature": "(*param_decls: str, **kwargs: t.Any)",
+   "doc": "Pre-configured ``--help`` option which immediately prints the help page"
+  },
+  {
+   "name": "click.exceptions.ClickException",
+   "kind": "class",
+   "bases": [
+    "Exception"
+   ],
+   "doc": "An exception that Click can handle and show to the user."
+  },
+  {
+   "name": "click.exceptions.ClickException.__init__",
+   "kind": "method",
+   "signature": "(self, message: str)",
+   "doc": ""
+  },
+  {
+   "name": "click.exceptions.ClickException.format_message",
+   "kind": "method",
+   "signature": "(self)",
+   "doc": ""
+  },
+  {
+   "name": "click.exceptions.ClickException.show",
+   "kind": "method",
+   "signature": "(self, file: t.IO[t.Any] | None=None)",
+   "doc": ""
+  },
+  {
+   "name": "click.exceptions.UsageError",
+   "kind": "class",
+   "bases": [
+    "ClickException"
+   ],
+   "doc": "An internal exception that signals a usage error.  This typically"
+  },
+  {
+   "name": "click.exceptions.UsageError.__init__",
+   "kind": "method",
+   "signature": "(self, message: str, ctx: Context | None=None)",
+   "doc": ""
+  },
+  {
+   "name": "click.exceptions.UsageError.show",
+   "kind": "method",
+   "signature": "(self, file: t.IO[t.Any] | None=None)",
+   "doc": ""
+  },
+  {
+   "name": "click.exceptions.BadParameter",
+   "kind": "class",
+   "bases": [
+    "UsageError"
+   ],
+   "doc": "An exception that formats out a standardized error message for a"
+  },
+  {
+   "name": "click.exceptions.BadParameter.__init__",
+   "kind": "method",
+   "signature": "(self, message: str, ctx: Context | None=None, param: Parameter | None=None, param_hint: cabc.Sequence[str] | str | None=None)",
+   "doc": ""
+  },
+  {
+   "name": "click.exceptions.BadParameter.format_message",
+   "kind": "method",
+   "signature": "(self)",
+   "doc": ""
+  },
+  {
+   "name": "click.exceptions.MissingParameter",
+   "kind": "class",
+   "bases": [
+    "BadParameter"
+   ],
+   "doc": "Raised if click required an option or argument but it was not"
+  },
+  {
+   "name": "click.exceptions.MissingParameter.__init__",
+   "kind": "method",
+   "signature": "(self, message: str | None=None, ctx: Context | None=None, param: Parameter | None=None, param_hint: cabc.Sequence[str] | str | None=None, param_type: str | None=None)",
+   "doc": ""
+  },
+  {
+   "name": "click.exceptions.MissingParameter.format_message",
+   "kind": "method",
+   "signature": "(self)",
+   "doc": ""
+  },
+  {
+   "name": "click.exceptions.NoSuchOption",
+   "kind": "class",
+   "bases": [
+    "UsageError"
+   ],
+   "doc": "Raised if Click attempted to handle an option that does not exist."
+  },
+  {
+   "name": "click.exceptions.NoSuchOption.__init__",
+   "kind": "method",
+   "signature": "(self, option_name: str, message: str | None=None, possibilities: cabc.Iterable[str] | None=None, ctx: Context | None=None)",
+   "doc": ""
+  },
+  {
+   "name": "click.exceptions.NoSuchOption.format_message",
+   "kind": "method",
+   "signature": "(self)",
+   "doc": ""
+  },
+  {
+   "name": "click.exceptions.NoSuchCommand",
+   "kind": "class",
+   "bases": [
+    "UsageError"
+   ],
+   "doc": "Raised if Click attempted to handle a command that does not exist."
+  },
+  {
+   "name": "click.exceptions.NoSuchCommand.__init__",
+   "kind": "method",
+   "signature": "(self, command_name: str, message: str | None=None, possibilities: cabc.Iterable[str] | None=None, ctx: Context | None=None)",
+   "doc": ""
+  },
+  {
+   "name": "click.exceptions.NoSuchCommand.format_message",
+   "kind": "method",
+   "signature": "(self)",
+   "doc": ""
+  },
+  {
+   "name": "click.exceptions.BadOptionUsage",
+   "kind": "class",
+   "bases": [
+    "UsageError"
+   ],
+   "doc": "Raised if an option is generally supplied but the use of the option"
+  },
+  {
+   "name": "click.exceptions.BadOptionUsage.__init__",
+   "kind": "method",
+   "signature": "(self, option_name: str, message: str, ctx: Context | None=None)",
+   "doc": ""
+  },
+  {
+   "name": "click.exceptions.BadArgumentUsage",
+   "kind": "class",
+   "bases": [
+    "UsageError"
+   ],
+   "doc": "Raised if an argument is generally supplied but the use of the argument"
+  },
+  {
+   "name": "click.exceptions.NoArgsIsHelpError",
+   "kind": "class",
+   "bases": [
+    "UsageError"
+   ],
+   "doc": ""
+  },
+  {
+   "name": "click.exceptions.NoArgsIsHelpError.__init__",
+   "kind": "method",
+   "signature": "(self, ctx: Context)",
+   "doc": ""
+  },
+  {
+   "name": "click.exceptions.NoArgsIsHelpError.show",
+   "kind": "method",
+   "signature": "(self, file: t.IO[t.Any] | None=None)",
+   "doc": ""
+  },
+  {
+   "name": "click.exceptions.FileError",
+   "kind": "class",
+   "bases": [
+    "ClickException"
+   ],
+   "doc": "Raised if a file cannot be opened."
+  },
+  {
+   "name": "click.exceptions.FileError.__init__",
+   "kind": "method",
+   "signature": "(self, filename: str, hint: str | None=None)",
+   "doc": ""
+  },
+  {
+   "name": "click.exceptions.FileError.format_message",
+   "kind": "method",
+   "signature": "(self)",
+   "doc": ""
+  },
+  {
+   "name": "click.exceptions.Abort",
+   "kind": "class",
+   "bases": [
+    "RuntimeError"
+   ],
+   "doc": "An internal signalling exception that signals Click to abort."
+  },
+  {
+   "name": "click.exceptions.Exit",
+   "kind": "class",
+   "bases": [
+    "RuntimeError"
+   ],
+   "doc": "An exception that indicates that the application should exit with some"
+  },
+  {
+   "name": "click.exceptions.Exit.__init__",
+   "kind": "method",
+   "signature": "(self, code: int=0)",
+   "doc": ""
+  },
+  {
+   "name": "click.formatting.measure_table",
+   "kind": "function",
+   "signature": "(rows: cabc.Iterable[tuple[str, str]])",
+   "doc": ""
+  },
+  {
+   "name": "click.formatting.iter_rows",
+   "kind": "function",
+   "signature": "(rows: cabc.Iterable[tuple[str, str]], col_count: int)",
+   "doc": ""
+  },
+  {
+   "name": "click.formatting.wrap_text",
+   "kind": "function",
+   "signature": "(text: str, width: int=78, initial_indent: str='', subsequent_indent: str='', preserve_paragraphs: bool=False)",
+   "doc": "A helper function that intelligently wraps text.  By default, it"
+  },
+  {
+   "name": "click.formatting.HelpFormatter",
+   "kind": "class",
+   "bases": [],
+   "doc": "This class helps with formatting text-based help pages.  It's"
+  },
+  {
+   "name": "click.formatting.HelpFormatter.__init__",
+   "kind": "method",
+   "signature": "(self, indent_increment: int=2, width: int | None=None, max_width: int | None=None)",
+   "doc": ""
+  },
+  {
+   "name": "click.formatting.HelpFormatter.write",
+   "kind": "method",
+   "signature": "(self, string: str)",
+   "doc": "Writes a unicode string into the internal buffer."
+  },
+  {
+   "name": "click.formatting.HelpFormatter.indent",
+   "kind": "method",
+   "signature": "(self)",
+   "doc": "Increases the indentation."
+  },
+  {
+   "name": "click.formatting.HelpFormatter.dedent",
+   "kind": "method",
+   "signature": "(self)",
+   "doc": "Decreases the indentation."
+  },
+  {
+   "name": "click.formatting.HelpFormatter.write_usage",
+   "kind": "method",
+   "signature": "(self, prog: str, args: str='', prefix: str | None=None)",
+   "doc": "Writes a usage line into the buffer."
+  },
+  {
+   "name": "click.formatting.HelpFormatter.write_heading",
+   "kind": "method",
+   "signature": "(self, heading: str)",
+   "doc": "Writes a heading into the buffer."
+  },
+  {
+   "name": "click.formatting.HelpFormatter.write_paragraph",
+   "kind": "method",
+   "signature": "(self)",
+   "doc": "Writes a paragraph into the buffer."
+  },
+  {
+   "name": "click.formatting.HelpFormatter.write_text",
+   "kind": "method",
+   "signature": "(self, text: str)",
+   "doc": "Writes re-indented text into the buffer.  This rewraps and"
+  },
+  {
+   "name": "click.formatting.HelpFormatter.write_dl",
+   "kind": "method",
+   "signature": "(self, rows: cabc.Iterable[tuple[str, str]], col_max: int=30, col_spacing: int=2)",
+   "doc": "Writes a definition list into the buffer.  This is how options"
+  },
+  {
+   "name": "click.formatting.HelpFormatter.section",
+   "kind": "method",
+   "signature": "(self, name: str)",
+   "doc": "Helpful context manager that writes a paragraph, a heading,"
+  },
+  {
+   "name": "click.formatting.HelpFormatter.indentation",
+   "kind": "method",
+   "signature": "(self)",
+   "doc": "A context manager that increases the indentation."
+  },
+  {
+   "name": "click.formatting.HelpFormatter.getvalue",
+   "kind": "method",
+   "signature": "(self)",
+   "doc": "Returns the buffer contents."
+  },
+  {
+   "name": "click.formatting.join_options",
+   "kind": "function",
+   "signature": "(options: cabc.Iterable[str])",
+   "doc": "Given a list of option strings this joins them in the most appropriate"
+  },
+  {
+   "name": "click.globals.get_current_context",
+   "kind": "function",
+   "signature": "(silent: t.Literal[False]=False)",
+   "doc": ""
+  },
+  {
+   "name": "click.globals.get_current_context",
+   "kind": "function",
+   "signature": "(silent: bool=...)",
+   "doc": ""
+  },
+  {
+   "name": "click.globals.get_current_context",
+   "kind": "function",
+   "signature": "(silent: bool=False)",
+   "doc": "Returns the current click context.  This can be used as a way to"
+  },
+  {
+   "name": "click.globals.push_context",
+   "kind": "function",
+   "signature": "(ctx: Context)",
+   "doc": "Pushes a new context to the current stack."
+  },
+  {
+   "name": "click.globals.pop_context",
+   "kind": "function",
+   "signature": "()",
+   "doc": "Removes the top level from the stack."
+  },
+  {
+   "name": "click.globals.resolve_color_default",
+   "kind": "function",
+   "signature": "(color: bool | None=None)",
+   "doc": "Internal helper to get the default value of the color flag.  If a"
+  },
+  {
+   "name": "click.shell_completion.shell_complete",
+   "kind": "function",
+   "signature": "(cli: Command, ctx_args: cabc.MutableMapping[str, t.Any], prog_name: str, complete_var: str, instruction: str)",
+   "doc": "Perform shell completion for the given CLI program."
+  },
+  {
+   "name": "click.shell_completion.CompletionItem",
+   "kind": "class",
+   "bases": [
+    "t.Generic[_ValueT_co]"
+   ],
+   "doc": "Represents a completion value and metadata about the value. The"
+  },
+  {
+   "name": "click.shell_completion.CompletionItem.__init__",
+   "kind": "method",
+   "signature": "(self, value: _ValueT_co, type: str='plain', help: str | None=None, **kwargs: t.Any)",
+   "doc": ""
+  },
+  {
+   "name": "click.shell_completion.ShellComplete",
+   "kind": "class",
+   "bases": [],
+   "doc": "Base class for providing shell completion support. A subclass for"
+  },
+  {
+   "name": "click.shell_completion.ShellComplete.__init__",
+   "kind": "method",
+   "signature": "(self, cli: Command, ctx_args: cabc.MutableMapping[str, t.Any], prog_name: str, complete_var: str)",
+   "doc": ""
+  },
+  {
+   "name": "click.shell_completion.ShellComplete.func_name",
+   "kind": "method",
+   "signature": "(self)",
+   "doc": "The name of the shell function defined by the completion"
+  },
+  {
+   "name": "click.shell_completion.ShellComplete.source_vars",
+   "kind": "method",
+   "signature": "(self)",
+   "doc": "Vars for formatting :attr:`source_template`."
+  },
+  {
+   "name": "click.shell_completion.ShellComplete.source",
+   "kind": "method",
+   "signature": "(self)",
+   "doc": "Produce the shell script that defines the completion"
+  },
+  {
+   "name": "click.shell_completion.ShellComplete.get_completion_args",
+   "kind": "method",
+   "signature": "(self)",
+   "doc": "Use the env vars defined by the shell script to return a"
+  },
+  {
+   "name": "click.shell_completion.ShellComplete.get_completions",
+   "kind": "method",
+   "signature": "(self, args: list[str], incomplete: str)",
+   "doc": "Determine the context and last complete command or parameter"
+  },
+  {
+   "name": "click.shell_completion.ShellComplete.format_completion",
+   "kind": "method",
+   "signature": "(self, item: CompletionItem[str])",
+   "doc": "Format a completion item into the form recognized by the"
+  },
+  {
+   "name": "click.shell_completion.ShellComplete.complete",
+   "kind": "method",
+   "signature": "(self)",
+   "doc": "Produce the completion data to send back to the shell."
+  },
+  {
+   "name": "click.shell_completion.BashComplete",
+   "kind": "class",
+   "bases": [
+    "ShellComplete"
+   ],
+   "doc": "Shell completion for Bash."
+  },
+  {
+   "name": "click.shell_completion.BashComplete.source",
+   "kind": "method",
+   "signature": "(self)",
+   "doc": ""
+  },
+  {
+   "name": "click.shell_completion.BashComplete.get_completion_args",
+   "kind": "method",
+   "signature": "(self)",
+   "doc": ""
+  },
+  {
+   "name": "click.shell_completion.BashComplete.format_completion",
+   "kind": "method",
+   "signature": "(self, item: CompletionItem[t.Any])",
+   "doc": ""
+  },
+  {
+   "name": "click.shell_completion.ZshComplete",
+   "kind": "class",
+   "bases": [
+    "ShellComplete"
+   ],
+   "doc": "Shell completion for Zsh."
+  },
+  {
+   "name": "click.shell_completion.ZshComplete.get_completion_args",
+   "kind": "method",
+   "signature": "(self)",
+   "doc": ""
+  },
+  {
+   "name": "click.shell_completion.ZshComplete.format_completion",
+   "kind": "method",
+   "signature": "(self, item: CompletionItem[str])",
+   "doc": ""
+  },
+  {
+   "name": "click.shell_completion.FishComplete",
+   "kind": "class",
+   "bases": [
+    "ShellComplete"
+   ],
+   "doc": "Shell completion for Fish."
+  },
+  {
+   "name": "click.shell_completion.FishComplete.get_completion_args",
+   "kind": "method",
+   "signature": "(self)",
+   "doc": ""
+  },
+  {
+   "name": "click.shell_completion.FishComplete.format_completion",
+   "kind": "method",
+   "signature": "(self, item: CompletionItem[str])",
+   "doc": ".. versionchanged:: 8.4.2"
+  },
+  {
+   "name": "click.shell_completion.PowerShellComplete",
+   "kind": "class",
+   "bases": [
+    "ShellComplete"
+   ],
+   "doc": "Shell completion for PowerShell (Windows PowerShell 5.1+ and pwsh 7+)."
+  },
+  {
+   "name": "click.shell_completion.PowerShellComplete.get_completion_args",
+   "kind": "method",
+   "signature": "(self)",
+   "doc": ""
+  },
+  {
+   "name": "click.shell_completion.PowerShellComplete.format_completion",
+   "kind": "method",
+   "signature": "(self, item: CompletionItem[str])",
+   "doc": ""
+  },
+  {
+   "name": "click.shell_completion.add_completion_class",
+   "kind": "function",
+   "signature": "(cls: type[_ShellCompleteT], name: str | None=None)",
+   "doc": "Register a :class:`ShellComplete` subclass under the given name."
+  },
+  {
+   "name": "click.shell_completion.get_completion_class",
+   "kind": "function",
+   "signature": "(shell: t.Literal['bash'])",
+   "doc": ""
+  },
+  {
+   "name": "click.shell_completion.get_completion_class",
+   "kind": "function",
+   "signature": "(shell: t.Literal['fish'])",
+   "doc": ""
+  },
+  {
+   "name": "click.shell_completion.get_completion_class",
+   "kind": "function",
+   "signature": "(shell: t.Literal['zsh'])",
+   "doc": ""
+  },
+  {
+   "name": "click.shell_completion.get_completion_class",
+   "kind": "function",
+   "signature": "(shell: str)",
+   "doc": ""
+  },
+  {
+   "name": "click.shell_completion.get_completion_class",
+   "kind": "function",
+   "signature": "(shell: str)",
+   "doc": "Look up a registered :class:`ShellComplete` subclass by the name"
+  },
+  {
+   "name": "click.shell_completion.split_arg_string",
+   "kind": "function",
+   "signature": "(string: str)",
+   "doc": "Split an argument string as with :func:`shlex.split`, but don't"
+  },
+  {
+   "name": "click.termui.hidden_prompt_func",
+   "kind": "function",
+   "signature": "(prompt: str)",
+   "doc": ""
+  },
+  {
+   "name": "click.termui.prompt",
+   "kind": "function",
+   "signature": "(text: str, default: str | None=None, hide_input: bool=False, confirmation_prompt: bool | str=False, type: None=None, value_proc: None=None, prompt_suffix: str=': ', show_default: bool | str=True, err: bool=False, show_choices: bool=True)",
+   "doc": ""
+  },
+  {
+   "name": "click.termui.prompt",
+   "kind": "function",
+   "signature": "(text: str, default: V | str | None=None, hide_input: bool=False, confirmation_prompt: bool | str=False, type: ParamType[V, str] | type[V] | None=None, value_proc: t.Callable[[str], V] | None=None, prompt_suffix: str=': ', show_default: bool | str=True, err: bool=False, show_choices: bool=True)",
+   "doc": ""
+  },
+  {
+   "name": "click.termui.prompt",
+   "kind": "function",
+   "signature": "(text: str, default: V | str | None=None, hide_input: bool=False, confirmation_prompt: bool | str=False, type: ParamType[V, str] | type[V] | None=None, value_proc: t.Callable[[str], V] | None=None, prompt_suffix: str=': ', show_default: bool | str=True, err: bool=False, show_choices: bool=True)",
+   "doc": "Prompts a user for input.  This is a convenience function that can"
+  },
+  {
+   "name": "click.termui.confirm",
+   "kind": "function",
+   "signature": "(text: str, default: bool | None=False, abort: bool=False, prompt_suffix: str=': ', show_default: bool=True, err: bool=False)",
+   "doc": "Prompts for confirmation (yes/no question)."
+  },
+  {
+   "name": "click.termui.get_pager_file",
+   "kind": "function",
+   "signature": "(color: bool | None=None)",
+   "doc": "Context manager."
+  },
+  {
+   "name": "click.termui.echo_via_pager",
+   "kind": "function",
+   "signature": "(text_or_generator: cabc.Iterable[str] | t.Callable[[], cabc.Iterable[str]] | str, color: bool | None=None)",
+   "doc": "This function takes a text and shows it via an environment specific"
+  },
+  {
+   "name": "click.termui.progressbar",
+   "kind": "function",
+   "signature": "(*, length: int, label: str | None=None, hidden: bool=False, show_eta: bool=True, show_percent: bool | None=None, show_pos: bool=False, fill_char: str='#', empty_char: str='-', bar_template: str='%(label)s  [%(bar)s]  %(info)s', info_sep: str='  ', width: int=36, file: t.TextIO | None=None, color: bool | None=None, update_min_steps: int=1)",
+   "doc": ""
+  },
+  {
+   "name": "click.termui.progressbar",
+   "kind": "function",
+   "signature": "(iterable: cabc.Iterable[V] | None=None, length: int | None=None, label: str | None=None, hidden: bool=False, show_eta: bool=True, show_percent: bool | None=None, show_pos: bool=False, item_show_func: t.Callable[[V | None], str | None] | None=None, fill_char: str='#', empty_char: str='-', bar_template: str='%(label)s  [%(bar)s]  %(info)s', info_sep: str='  ', width: int=36, file: t.TextIO | None=None, color: bool | None=None, update_min_steps: int=1)",
+   "doc": ""
+  },
+  {
+   "name": "click.termui.progressbar",
+   "kind": "function",
+   "signature": "(iterable: cabc.Iterable[V] | None=None, length: int | None=None, label: str | None=None, hidden: bool=False, show_eta: bool=True, show_percent: bool | None=None, show_pos: bool=False, item_show_func: t.Callable[[V | None], str | None] | None=None, fill_char: str='#', empty_char: str='-', bar_template: str='%(label)s  [%(bar)s]  %(info)s', info_sep: str='  ', width: int=36, file: t.TextIO | None=None, color: bool | None=None, update_min_steps: int=1)",
+   "doc": "This function creates an iterable context manager that can be used"
+  },
+  {
+   "name": "click.termui.clear",
+   "kind": "function",
+   "signature": "()",
+   "doc": "Clears the terminal screen.  This will have the effect of clearing"
+  },
+  {
+   "name": "click.termui.style",
+   "kind": "function",
+   "signature": "(text: t.Any, fg: int | tuple[int, int, int] | str | None=None, bg: int | tuple[int, int, int] | str | None=None, bold: bool | None=None, dim: bool | None=None, underline: bool | None=None, overline: bool | None=None, italic: bool | None=None, blink: bool | None=None, reverse: bool | None=None, strikethrough: bool | None=None, reset: bool=True)",
+   "doc": "Styles a text with ANSI styles and returns the new string.  By"
+  },
+  {
+   "name": "click.termui.unstyle",
+   "kind": "function",
+   "signature": "(text: str)",
+   "doc": "Removes ANSI styling information from a string.  Usually it's not"
+  },
+  {
+   "name": "click.termui.secho",
+   "kind": "function",
+   "signature": "(message: t.Any | None=None, file: t.IO[t.AnyStr] | None=None, nl: bool=True, err: bool=False, color: bool | None=None, **styles: t.Any)",
+   "doc": "This function combines :func:`echo` and :func:`style` into one"
+  },
+  {
+   "name": "click.termui.edit",
+   "kind": "function",
+   "signature": "(text: bytes | bytearray, editor: str | None=None, env: cabc.Mapping[str, str] | None=None, require_save: bool=False, extension: str='.txt')",
+   "doc": ""
+  },
+  {
+   "name": "click.termui.edit",
+   "kind": "function",
+   "signature": "(text: str, editor: str | None=None, env: cabc.Mapping[str, str] | None=None, require_save: bool=True, extension: str='.txt')",
+   "doc": ""
+  },
+  {
+   "name": "click.termui.edit",
+   "kind": "function",
+   "signature": "(text: None=None, editor: str | None=None, env: cabc.Mapping[str, str] | None=None, require_save: bool=True, extension: str='.txt', filename: str | os.PathLike[str] | cabc.Iterable[str | os.PathLike[str]] | None=None)",
+   "doc": ""
+  },
+  {
+   "name": "click.termui.edit",
+   "kind": "function",
+   "signature": "(text: str | bytes | bytearray | None=None, editor: str | None=None, env: cabc.Mapping[str, str] | None=None, require_save: bool=True, extension: str='.txt', filename: str | os.PathLike[str] | cabc.Iterable[str | os.PathLike[str]] | None=None)",
+   "doc": "Edits the given text in the defined editor.  If an editor is given"
+  },
+  {
+   "name": "click.termui.launch",
+   "kind": "function",
+   "signature": "(url: str, wait: bool=False, locate: bool=False)",
+   "doc": "This function launches the given URL (or filename) in the default"
+  },
+  {
+   "name": "click.termui.getchar",
+   "kind": "function",
+   "signature": "(echo: bool=False)",
+   "doc": "Fetches a single character from the terminal and returns it.  This"
+  },
+  {
+   "name": "click.termui.raw_terminal",
+   "kind": "function",
+   "signature": "()",
+   "doc": ""
+  },
+  {
+   "name": "click.termui.pause",
+   "kind": "function",
+   "signature": "(info: str | None=None, err: bool=False)",
+   "doc": "This command stops execution and waits for the user to press any"
+  },
+  {
+   "name": "click.testing.EchoingStdin",
+   "kind": "class",
+   "bases": [],
+   "doc": ""
+  },
+  {
+   "name": "click.testing.EchoingStdin.__init__",
+   "kind": "method",
+   "signature": "(self, input: t.BinaryIO, output: t.BinaryIO)",
+   "doc": ""
+  },
+  {
+   "name": "click.testing.EchoingStdin.read",
+   "kind": "method",
+   "signature": "(self, n: int=-1)",
+   "doc": ""
+  },
+  {
+   "name": "click.testing.EchoingStdin.read1",
+   "kind": "method",
+   "signature": "(self, n: int=-1)",
+   "doc": ""
+  },
+  {
+   "name": "click.testing.EchoingStdin.readline",
+   "kind": "method",
+   "signature": "(self, n: int=-1)",
+   "doc": ""
+  },
+  {
+   "name": "click.testing.EchoingStdin.readlines",
+   "kind": "method",
+   "signature": "(self)",
+   "doc": ""
+  },
+  {
+   "name": "click.testing.BytesIOCopy",
+   "kind": "class",
+   "bases": [
+    "io.BytesIO"
+   ],
+   "doc": "Patch ``io.BytesIO`` to let the written stream be copied to another."
+  },
+  {
+   "name": "click.testing.BytesIOCopy.__init__",
+   "kind": "method",
+   "signature": "(self, copy_to: io.BytesIO)",
+   "doc": ""
+  },
+  {
+   "name": "click.testing.BytesIOCopy.flush",
+   "kind": "method",
+   "signature": "(self)",
+   "doc": ""
+  },
+  {
+   "name": "click.testing.BytesIOCopy.write",
+   "kind": "method",
+   "signature": "(self, b: ReadableBuffer)",
+   "doc": ""
+  },
+  {
+   "name": "click.testing.StreamMixer",
+   "kind": "class",
+   "bases": [],
+   "doc": "Mixes `<stdout>` and `<stderr>` streams."
+  },
+  {
+   "name": "click.testing.StreamMixer.__init__",
+   "kind": "method",
+   "signature": "(self)",
+   "doc": ""
+  },
+  {
+   "name": "click.testing.make_input_stream",
+   "kind": "function",
+   "signature": "(input: str | bytes | t.IO[t.Any] | None, charset: str)",
+   "doc": ""
+  },
+  {
+   "name": "click.testing.Result",
+   "kind": "class",
+   "bases": [],
+   "doc": "Holds the captured result of an invoked CLI script."
+  },
+  {
+   "name": "click.testing.Result.__init__",
+   "kind": "method",
+   "signature": "(self, runner: CliRunner, stdout_bytes: bytes, stderr_bytes: bytes, output_bytes: bytes, return_value: t.Any, exit_code: int, exception: BaseException | None, exc_info: ExceptionInfo | None=None)",
+   "doc": ""
+  },
+  {
+   "name": "click.testing.Result.output",
+   "kind": "method",
+   "signature": "(self)",
+   "doc": "The terminal output as unicode string, as the user would see it."
+  },
+  {
+   "name": "click.testing.Result.stdout",
+   "kind": "method",
+   "signature": "(self)",
+   "doc": "The standard output as unicode string."
+  },
+  {
+   "name": "click.testing.Result.stderr",
+   "kind": "method",
+   "signature": "(self)",
+   "doc": "The standard error as unicode string."
+  },
+  {
+   "name": "click.testing.CliRunner",
+   "kind": "class",
+   "bases": [],
+   "doc": "The CLI runner provides functionality to invoke a Click command line"
+  },
+  {
+   "name": "click.testing.CliRunner.__init__",
+   "kind": "method",
+   "signature": "(self, charset: str='utf-8', env: cabc.Mapping[str, str | None] | None=None, echo_stdin: bool=False, catch_exceptions: bool=True, capture: CaptureMode='sys')",
+   "doc": ""
+  },
+  {
+   "name": "click.testing.CliRunner.get_default_prog_name",
+   "kind": "method",
+   "signature": "(self, cli: Command)",
+   "doc": "Given a command object it will return the default program name"
+  },
+  {
+   "name": "click.testing.CliRunner.make_env",
+   "kind": "method",
+   "signature": "(self, overrides: cabc.Mapping[str, str | None] | None=None)",
+   "doc": "Returns the environment overrides for invoking a script."
+  },
+  {
+   "name": "click.testing.CliRunner.isolation",
+   "kind": "method",
+   "signature": "(self, input: str | bytes | t.IO[t.Any] | None=None, env: cabc.Mapping[str, str | None] | None=None, color: bool=False)",
+   "doc": "A context manager that sets up the isolation for invoking of a"
+  },
+  {
+   "name": "click.testing.CliRunner.invoke",
+   "kind": "method",
+   "signature": "(self, cli: Command, args: str | cabc.Sequence[str] | None=None, input: str | bytes | t.IO[t.Any] | None=None, env: cabc.Mapping[str, str | None] | None=None, catch_exceptions: bool | None=None, color: bool=False, **extra: t.Any)",
+   "doc": "Invokes a command in an isolated environment.  The arguments are"
+  },
+  {
+   "name": "click.testing.CliRunner.isolated_filesystem",
+   "kind": "method",
+   "signature": "(self, temp_dir: str | os.PathLike[str] | None=None)",
+   "doc": "A context manager that creates a temporary directory and"
+  },
+  {
+   "name": "click.types.ParamTypeInfoDict",
+   "kind": "class",
+   "bases": [
+    "t.TypedDict"
+   ],
+   "doc": ""
+  },
+  {
+   "name": "click.types.ParamType",
+   "kind": "class",
+   "bases": [
+    "t.Generic[_ValueT_co, _InputT_contra]",
+    "abc.ABC"
+   ],
+   "doc": "Represents the type of a parameter. Validates and converts values"
+  },
+  {
+   "name": "click.types.ParamType.to_info_dict",
+   "kind": "method",
+   "signature": "(self)",
+   "doc": "Gather information that could be useful for a tool generating"
+  },
+  {
+   "name": "click.types.ParamType.get_metavar",
+   "kind": "method",
+   "signature": "(self, param: Parameter, ctx: Context)",
+   "doc": "Returns the metavar default for this param if it provides one."
+  },
+  {
+   "name": "click.types.ParamType.get_missing_message",
+   "kind": "method",
+   "signature": "(self, param: Parameter, ctx: Context | None)",
+   "doc": "Optionally might return extra information about a missing"
+  },
+  {
+   "name": "click.types.ParamType.convert",
+   "kind": "method",
+   "signature": "(self, value: _InputT_contra, param: Parameter | None, ctx: Context | None)",
+   "doc": "Convert the value to the correct type. This is not called if"
+  },
+  {
+   "name": "click.types.ParamType.split_envvar_value",
+   "kind": "method",
+   "signature": "(self, rv: str)",
+   "doc": "Given a value from an environment variable this splits it up"
+  },
+  {
+   "name": "click.types.ParamType.fail",
+   "kind": "method",
+   "signature": "(self, message: str, param: Parameter | None=None, ctx: Context | None=None)",
+   "doc": "Helper method to fail with an invalid value message."
+  },
+  {
+   "name": "click.types.ParamType.shell_complete",
+   "kind": "method",
+   "signature": "(self, ctx: Context, param: Parameter, incomplete: str)",
+   "doc": "Return a list of"
+  },
+  {
+   "name": "click.types.CompositeParamType",
+   "kind": "class",
+   "bases": [
+    "ParamType[_ValueT_co]"
+   ],
+   "doc": ""
+  },
+  {
+   "name": "click.types.CompositeParamType.arity",
+   "kind": "method",
+   "signature": "(self)",
+   "doc": ""
+  },
+  {
+   "name": "click.types.FuncParamType",
+   "kind": "class",
+   "bases": [
+    "ParamType[_ValueT_co]",
+    "t.Generic[_ValueT_contra, _ValueT_co]"
+   ],
+   "doc": ""
+  },
+  {
+   "name": "click.types.FuncParamType.__init__",
+   "kind": "method",
+   "signature": "(self, func: t.Callable[[_ValueT_contra], _ValueT_co])",
+   "doc": ""
+  },
+  {
+   "name": "click.types.FuncParamType.to_info_dict",
+   "kind": "method",
+   "signature": "(self)",
+   "doc": ""
+  },
+  {
+   "name": "click.types.FuncParamType.convert",
+   "kind": "method",
+   "signature": "(self, value: _ValueT_contra, param: Parameter | None, ctx: Context | None)",
+   "doc": ""
+  },
+  {
+   "name": "click.types.UnprocessedParamType",
+   "kind": "class",
+   "bases": [
+    "ParamType[t.Any]"
+   ],
+   "doc": ""
+  },
+  {
+   "name": "click.types.UnprocessedParamType.convert",
+   "kind": "method",
+   "signature": "(self, value: _ValueT, param: Parameter | None, ctx: Context | None)",
+   "doc": ""
+  },
+  {
+   "name": "click.types.StringParamType",
+   "kind": "class",
+   "bases": [
+    "ParamType[str]"
+   ],
+   "doc": ""
+  },
+  {
+   "name": "click.types.StringParamType.convert",
+   "kind": "method",
+   "signature": "(self, value: t.Any, param: Parameter | None, ctx: Context | None)",
+   "doc": ""
+  },
+  {
+   "name": "click.types.Choice",
+   "kind": "class",
+   "bases": [
+    "ParamType[_ValueT_co]",
+    "t.Generic[_ValueT_co]"
+   ],
+   "doc": "The choice type allows a value to be checked against a fixed set"
+  },
+  {
+   "name": "click.types.Choice.__init__",
+   "kind": "method",
+   "signature": "(self, choices: cabc.Iterable[_ValueT_co], case_sensitive: bool=True)",
+   "doc": ""
+  },
+  {
+   "name": "click.types.Choice.to_info_dict",
+   "kind": "method",
+   "signature": "(self)",
+   "doc": ""
+  },
+  {
+   "name": "click.types.Choice.normalize_choice",
+   "kind": "method",
+   "signature": "(self, choice: object, ctx: Context | None)",
+   "doc": "Normalize a choice value, used to map a passed string to a choice."
+  },
+  {
+   "name": "click.types.Choice.get_metavar",
+   "kind": "method",
+   "signature": "(self, param: Parameter, ctx: Context)",
+   "doc": ""
+  },
+  {
+   "name": "click.types.Choice.get_missing_message",
+   "kind": "method",
+   "signature": "(self, param: Parameter, ctx: Context | None)",
+   "doc": "Message shown when no choice is passed."
+  },
+  {
+   "name": "click.types.Choice.convert",
+   "kind": "method",
+   "signature": "(self, value: t.Any, param: Parameter | None, ctx: Context | None)",
+   "doc": "For a given value from the parser, normalize it and find its"
+  },
+  {
+   "name": "click.types.Choice.get_invalid_choice_message",
+   "kind": "method",
+   "signature": "(self, value: t.Any, ctx: Context | None)",
+   "doc": "Get the error message when the given choice is invalid."
+  },
+  {
+   "name": "click.types.Choice.shell_complete",
+   "kind": "method",
+   "signature": "(self, ctx: Context, param: Parameter, incomplete: str)",
+   "doc": "Complete choices that start with the incomplete value."
+  },
+  {
+   "name": "click.types.DateTimeInfoDict",
+   "kind": "class",
+   "bases": [
+    "ParamTypeInfoDict"
+   ],
+   "doc": ""
+  },
+  {
+   "name": "click.types.DateTime",
+   "kind": "class",
+   "bases": [
+    "ParamType[datetime]"
+   ],
+   "doc": "The DateTime type converts date strings into `datetime` objects."
+  },
+  {
+   "name": "click.types.DateTime.__init__",
+   "kind": "method",
+   "signature": "(self, formats: cabc.Sequence[str] | None=None)",
+   "doc": ""
+  },
+  {
+   "name": "click.types.DateTime.to_info_dict",
+   "kind": "method",
+   "signature": "(self)",
+   "doc": ""
+  },
+  {
+   "name": "click.types.DateTime.get_metavar",
+   "kind": "method",
+   "signature": "(self, param: Parameter, ctx: Context)",
+   "doc": ""
+  },
+  {
+   "name": "click.types.DateTime.convert",
+   "kind": "method",
+   "signature": "(self, value: t.Any, param: Parameter | None, ctx: Context | None)",
+   "doc": ""
+  },
+  {
+   "name": "click.types.IntParamType",
+   "kind": "class",
+   "bases": [
+    "_NumberParamTypeBase[t.SupportsInt | t.SupportsIndex, int]"
+   ],
+   "doc": ""
+  },
+  {
+   "name": "click.types.IntRange",
+   "kind": "class",
+   "bases": [
+    "_NumberRangeBase[int, int]",
+    "IntParamType"
+   ],
+   "doc": "Restrict an :data:`click.INT` value to a range of accepted"
+  },
+  {
+   "name": "click.types.FloatParamType",
+   "kind": "class",
+   "bases": [
+    "_NumberParamTypeBase[t.SupportsFloat | t.SupportsIndex, float]"
+   ],
+   "doc": ""
+  },
+  {
+   "name": "click.types.FloatRange",
+   "kind": "class",
+   "bases": [
+    "_NumberRangeBase[float, float]",
+    "FloatParamType"
+   ],
+   "doc": "Restrict a :data:`click.FLOAT` value to a range of accepted"
+  },
+  {
+   "name": "click.types.FloatRange.__init__",
+   "kind": "method",
+   "signature": "(self, min: float | None=None, max: float | None=None, min_open: bool=False, max_open: bool=False, clamp: bool=False)",
+   "doc": ""
+  },
+  {
+   "name": "click.types.BoolParamType",
+   "kind": "class",
+   "bases": [
+    "ParamType[bool]"
+   ],
+   "doc": ""
+  },
+  {
+   "name": "click.types.BoolParamType.str_to_bool",
+   "kind": "method",
+   "signature": "(value: str | bool)",
+   "doc": "Convert a string to a boolean value."
+  },
+  {
+   "name": "click.types.BoolParamType.convert",
+   "kind": "method",
+   "signature": "(self, value: t.Any, param: Parameter | None, ctx: Context | None)",
+   "doc": ""
+  },
+  {
+   "name": "click.types.UUIDParameterType",
+   "kind": "class",
+   "bases": [
+    "ParamType[uuid.UUID]"
+   ],
+   "doc": ""
+  },
+  {
+   "name": "click.types.UUIDParameterType.convert",
+   "kind": "method",
+   "signature": "(self, value: uuid.UUID | str, param: Parameter | None, ctx: Context | None)",
+   "doc": ""
+  },
+  {
+   "name": "click.types.FileInfoDict",
+   "kind": "class",
+   "bases": [
+    "ParamTypeInfoDict"
+   ],
+   "doc": ""
+  },
+  {
+   "name": "click.types.File",
+   "kind": "class",
+   "bases": [
+    "ParamType[t.IO[t.Any]]"
+   ],
+   "doc": "Declares a parameter to be a file for reading or writing.  The file"
+  },
+  {
+   "name": "click.types.File.__init__",
+   "kind": "method",
+   "signature": "(self, mode: str='r', encoding: str | None=None, errors: str | None='strict', lazy: bool | None=None, atomic: bool=False)",
+   "doc": ""
+  },
+  {
+   "name": "click.types.File.to_info_dict",
+   "kind": "method",
+   "signature": "(self)",
+   "doc": ""
+  },
+  {
+   "name": "click.types.File.resolve_lazy_flag",
+   "kind": "method",
+   "signature": "(self, value: str | os.PathLike[str])",
+   "doc": ""
+  },
+  {
+   "name": "click.types.File.convert",
+   "kind": "method",
+   "signature": "(self, value: str | os.PathLike[str] | t.IO[t.Any], param: Parameter | None, ctx: Context | None)",
+   "doc": ""
+  },
+  {
+   "name": "click.types.File.shell_complete",
+   "kind": "method",
+   "signature": "(self, ctx: Context, param: Parameter, incomplete: str)",
+   "doc": "Return a special completion marker that tells the completion"
+  },
+  {
+   "name": "click.types.PathInfoDict",
+   "kind": "class",
+   "bases": [
+    "ParamTypeInfoDict"
+   ],
+   "doc": ""
+  },
+  {
+   "name": "click.types.Path",
+   "kind": "class",
+   "bases": [
+    "ParamType[_PathT_co, str | os.PathLike[str]]",
+    "t.Generic[_PathT_co]"
+   ],
+   "doc": "The ``Path`` type is similar to the :class:`File` type, but"
+  },
+  {
+   "name": "click.types.Path.__init__",
+   "kind": "method",
+   "signature": "(self, exists: bool=False, file_okay: bool=True, dir_okay: bool=True, writable: bool=False, readable: bool=True, resolve_path: bool=False, allow_dash: bool=False, path_type: type[_PathT_co] | None=None, executable: bool=False)",
+   "doc": ""
+  },
+  {
+   "name": "click.types.Path.to_info_dict",
+   "kind": "method",
+   "signature": "(self)",
+   "doc": ""
+  },
+  {
+   "name": "click.types.Path.coerce_path_result",
+   "kind": "method",
+   "signature": "(self, value: str | os.PathLike[str])",
+   "doc": ""
+  },
+  {
+   "name": "click.types.Path.convert",
+   "kind": "method",
+   "signature": "(self, value: str | os.PathLike[str], param: Parameter | None, ctx: Context | None)",
+   "doc": ""
+  },
+  {
+   "name": "click.types.Path.shell_complete",
+   "kind": "method",
+   "signature": "(self, ctx: Context, param: Parameter, incomplete: str)",
+   "doc": "Return a special completion marker that tells the completion"
+  },
+  {
+   "name": "click.types.TupleInfoDict",
+   "kind": "class",
+   "bases": [
+    "ParamTypeInfoDict"
+   ],
+   "doc": ""
+  },
+  {
+   "name": "click.types.Tuple",
+   "kind": "class",
+   "bases": [
+    "CompositeParamType[tuple[t.Any, ...]]"
+   ],
+   "doc": "The default behavior of Click is to apply a type on a value directly."
+  },
+  {
+   "name": "click.types.Tuple.__init__",
+   "kind": "method",
+   "signature": "(self, types: cabc.Sequence[type[t.Any] | ParamType[t.Any]])",
+   "doc": ""
+  },
+  {
+   "name": "click.types.Tuple.to_info_dict",
+   "kind": "method",
+   "signature": "(self)",
+   "doc": ""
+  },
+  {
+   "name": "click.types.Tuple.name",
+   "kind": "method",
+   "signature": "(self)",
+   "doc": ""
+  },
+  {
+   "name": "click.types.Tuple.arity",
+   "kind": "method",
+   "signature": "(self)",
+   "doc": ""
+  },
+  {
+   "name": "click.types.Tuple.convert",
+   "kind": "method",
+   "signature": "(self, value: t.Any, param: Parameter | None, ctx: Context | None)",
+   "doc": ""
+  },
+  {
+   "name": "click.types.convert_type",
+   "kind": "function",
+   "signature": "(ty: None, default: None=None)",
+   "doc": ""
+  },
+  {
+   "name": "click.types.convert_type",
+   "kind": "function",
+   "signature": "(ty: type | ParamType[t.Any], default: t.Any | None=None)",
+   "doc": ""
+  },
+  {
+   "name": "click.types.convert_type",
+   "kind": "function",
+   "signature": "(ty: t.Any | None, default: t.Any | None=None)",
+   "doc": ""
+  },
+  {
+   "name": "click.types.convert_type",
+   "kind": "function",
+   "signature": "(ty: t.Any | None=None, default: t.Any | None=None)",
+   "doc": "Find the most appropriate :class:`ParamType` for the given Python"
+  },
+  {
+   "name": "click.types.OptionHelpExtra",
+   "kind": "class",
+   "bases": [
+    "t.TypedDict"
+   ],
+   "doc": ""
+  },
+  {
+   "name": "click.utils.make_str",
+   "kind": "function",
+   "signature": "(value: t.Any)",
+   "doc": "Converts a value into a valid string."
+  },
+  {
+   "name": "click.utils.echo",
+   "kind": "function",
+   "signature": "(message: object=None, file: t.IO[t.Any] | None=None, nl: bool=True, err: bool=False, color: bool | None=None)",
+   "doc": "Print a message and newline to stdout or a file. This should be"
+  },
+  {
+   "name": "click.utils.open_file",
+   "kind": "function",
+   "signature": "(filename: str | os.PathLike[str], mode: str='r', encoding: str | None=None, errors: str | None='strict', lazy: bool=False, atomic: bool=False)",
+   "doc": "Open a file, with extra behavior to handle ``'-'`` to indicate"
+  },
+  {
+   "name": "click.utils.format_filename",
+   "kind": "function",
+   "signature": "(filename: str | bytes | os.PathLike[str] | os.PathLike[bytes], shorten: bool=False)",
+   "doc": "Format a filename as a string for display. Ensures the filename can be"
+  },
+  {
+   "name": "click.utils.get_app_dir",
+   "kind": "function",
+   "signature": "(app_name: str, roaming: bool=True, force_posix: bool=False)",
+   "doc": "Returns the config folder for the application.  The default behavior"
+  }
+ ],
+ "docs": [
+  {
+   "path": "CHANGES.md",
+   "headings": [
+    "Version 8.5.1",
+    "Version 8.5.0",
+    "Version 8.4.2",
+    "Version 8.4.1",
+    "Version 8.4.0",
+    "Version 8.3.3",
+    "Version 8.3.2",
+    "Version 8.3.1",
+    "Version 8.3.0",
+    "Version 8.2.2",
+    "Version 8.2.1",
+    "Version 8.2.0",
+    "Version 8.1.8",
+    "Version 8.1.7",
+    "Version 8.1.6",
+    "Version 8.1.5",
+    "Version 8.1.4",
+    "Version 8.1.3",
+    "Version 8.1.2",
+    "Version 8.1.1",
+    "Version 8.1.0",
+    "Version 8.0.4",
+    "Version 8.0.3",
+    "Version 8.0.2",
+    "Version 8.0.1",
+    "Version 8.0.0",
+    "Version 7.1.2",
+    "Version 7.1.1",
+    "Version 7.1",
+    "Version 7.0",
+    "Version 6.7",
+    "Version 6.6",
+    "Version 6.4",
+    "Version 6.3",
+    "Version 6.2",
+    "Version 6.1",
+    "Version 6.0",
+    "Version 5.1",
+    "Version 5.0",
+    "Version 4.1",
+    "Version 4.0",
+    "Version 3.3",
+    "Version 3.2",
+    "Version 3.1",
+    "Version 3.0",
+    "Version 2.6",
+    "Version 2.5",
+    "Version 2.4",
+    "Version 2.3",
+    "Version 2.2",
+    "Version 2.1",
+    "Version 2.0",
+    "Version 1.1",
+    "Version 1.0"
+   ],
+   "bytes": 72227
+  },
+  {
+   "path": "README.md",
+   "headings": [
+    "Click",
+    "A Simple Example",
+    "Donate",
+    "Contributing"
+   ],
+   "bytes": 1778
+  },
+  {
+   "path": "docs/advanced.md",
+   "headings": [
+    "Advanced Patterns",
+    "Callbacks and Eager Options",
+    "Callbacks for Validation",
+    "Parameter Modifications",
+    "Token Normalization",
+    "And how it works on the command line:",
+    "Invoking Other Commands",
+    "Forwarding Unknown Options",
+    "Managing Resources"
+   ],
+   "bytes": 14172
+  },
+  {
+   "path": "docs/api.md",
+   "headings": [
+    "API",
+    "Decorators",
+    "Utilities",
+    "Commands",
+    "Parameters",
+    "Context",
+    "Types",
+    "Exceptions",
+    "Formatting",
+    "Parsing",
+    "Shell Completion",
+    "Testing"
+   ],
+   "bytes": 4323
+  },
+  {
+   "path": "docs/arguments.md",
+   "headings": [
+    "Arguments",
+    "Basic Arguments",
+    "Multiple Arguments",
+    "Argument Escape Sequences",
+    "Environment Variables"
+   ],
+   "bytes": 5195
+  },
+  {
+   "path": "docs/changes.md",
+   "headings": [
+    "Changes"
+   ],
+   "bytes": 42
+  },
+  {
+   "path": "docs/click-concepts.md",
+   "headings": [
+    "Click Concepts",
+    "Callback Evaluation Order"
+   ],
+   "bytes": 2866
+  },
+  {
+   "path": "docs/command-line-reference.md",
+   "headings": [
+    "General Command Line Topics",
+    "Exit Codes"
+   ],
+   "bytes": 1194
+  },
+  {
+   "path": "docs/commands-and-groups.md",
+   "headings": [
+    "Basic Commands, Groups, Context",
+    "Commands",
+    "Basic Command Example",
+    "Renaming Commands",
+    "Deprecating Commands",
+    "Groups",
+    "Basic Group Example",
+    "Renaming Groups",
+    "Group Invocation Without Command",
+    "Group Separation",
+    "Arbitrary Nesting",
+    "Lazily Attaching Commands",
+    "Context Object",
+    "Auto Envvar Prefix",
+    "Global Context Access",
+    "Parameter Source Priority",
+    "True if the value was explicitly set (command line, prompt, or env var).",
+    "True if the value came from any kind of default.",
+    "Detecting the Source of a Parameter"
+   ],
+   "bytes": 11635
+  },
+  {
+   "path": "docs/commands.md",
+   "headings": [
+    "Advanced Groups and Context",
+    "Callback Invocation",
+    "Nested Handling and Contexts",
+    "Decorating Commands",
+    "Command Chaining",
+    "Command Pipelines",
+    "Overriding Defaults",
+    "Multi-value parameters",
+    "Context Defaults",
+    "Command Return Values"
+   ],
+   "bytes": 14697
+  },
+  {
+   "path": "docs/complex.md",
+   "headings": [
+    "Complex Applications",
+    "Basic Concepts",
+    "Contexts",
+    "Calling Convention",
+    "Building a Git Clone",
+    "The Root Command",
+    "The First Child Command",
+    "Interleaved Commands",
+    "Ensuring Object Creation",
+    "Lazily Loading Subcommands",
+    "Defining the Lazy Group",
+    "in lazy_group.py",
+    "Using LazyGroup To Define a CLI",
+    "in main.py",
+    "in foo.py",
+    "in bar.py",
+    "in baz.py",
+    "What triggers Lazy Loading?",
+    "Further Deferring Imports"
+   ],
+   "bytes": 12896
+  },
+  {
+   "path": "docs/conf.py",
+   "headings": [
+    "Project --------------------------------------------------------------",
+    "General --------------------------------------------------------------",
+    "HTML -----------------------------------------------------------------"
+   ],
+   "bytes": 1996
+  },
+  {
+   "path": "docs/contrib.md",
+   "headings": [
+    "click-contrib",
+    "Third-party projects",
+    "Interactive input libraries"
+   ],
+   "bytes": 6264
+  },
+  {
+   "path": "docs/contributing.md",
+   "headings": [
+    "Contributing",
+    "Extra Test Environments",
+    "Code Style",
+    "Formatting"
+   ],
+   "bytes": 1195
+  },
+  {
+   "path": "docs/design-opinions.md",
+   "headings": [
+    "CLI Design Opinions",
+    "Options over arguments"
+   ],
+   "bytes": 906
+  },
+  {
+   "path": "docs/documentation.md",
+   "headings": [
+    "Help Pages",
+    "Help Texts",
+    "Command Short Help",
+    "Group Help Page",
+    "Command Epilog Help",
+    "Documenting Arguments",
+    "Showing Defaults",
+    "Showing Environment Variables",
+    "Click's Wrapping Behavior",
+    "Escaping Click's Wrapping",
+    "Truncating Help Texts",
+    "Placeholder / Meta Variable",
+    "Example usage:",
+    "Help Parameter Customization"
+   ],
+   "bytes": 10241
+  },
+  {
+   "path": "docs/entry-points.md",
+   "headings": [
+    "Packaging Entry Points",
+    "Project Files",
+    "Installation"
+   ],
+   "bytes": 2214
+  },
+  {
+   "path": "docs/exceptions.md",
+   "headings": [
+    "Exception Handling and Exit Codes",
+    "Where are Errors Handled?",
+    "What if I Don't Want That?",
+    "Which Exceptions Exist?",
+    "Help Pages and Exit Codes"
+   ],
+   "bytes": 5690
+  },
+  {
+   "path": "docs/extending-click.md",
+   "headings": [
+    "Extending Click",
+    "Custom Groups",
+    "Command Aliases"
+   ],
+   "bytes": 3752
+  },
+  {
+   "path": "docs/faqs.md",
+   "headings": [
+    "Frequently Asked Questions",
+    "General",
+    "Calling a command as a regular function",
+    "Answer",
+    "Shell Variable Expansion On Windows",
+    "Answer",
+    "`UnicodeEncodeError` on Windows",
+    "Answer",
+    "For library authors",
+    "The `edit` utility fails to open Visual Studio Code",
+    "Answer",
+    "{kbd}`Ctrl+C` in the pager stops the program",
+    "Answer",
+    "Tab completion during interactive prompts",
+    "Answer",
+    "Custom completions show the full value",
+    "Answer"
+   ],
+   "bytes": 11528
+  },
+  {
+   "path": "docs/handling-files.md",
+   "headings": [
+    "Handling Files",
+    "File Arguments",
+    "File Path Arguments",
+    "File Opening Behaviors"
+   ],
+   "bytes": 3574
+  },
+  {
+   "path": "docs/index.md",
+   "headings": [
+    "Welcome to Click",
+    "Documentation",
+    "Tutorials",
+    "How to Guides",
+    "Conceptual Guides",
+    "General Reference",
+    "API Reference",
+    "About Project"
+   ],
+   "bytes": 2611
+  },
+  {
+   "path": "docs/license.md",
+   "headings": [
+    "BSD-3-Clause License"
+   ],
+   "bytes": 86
+  },
+  {
+   "path": "docs/option-decorators.md",
+   "headings": [
+    "Options Shortcut Decorators",
+    "Password Option",
+    "Confirmation Option",
+    "Version Option"
+   ],
+   "bytes": 2424
+  },
+  {
+   "path": "docs/options.md",
+   "headings": [
+    "Options",
+    "Option Decorator",
+    "Basic Example",
+    "Setting a Default",
+    "Multi Value Options",
+    "Multi Value Options as Tuples",
+    "Multiple Options",
+    "Combining short options",
+    "Counting",
+    "Boolean",
+    "Flag Value",
+    "How `default` and `flag_value` interact",
+    "Boolean flags (`is_flag=True`, boolean `flag_value`)",
+    "Boolean flag pairs (`--flag/--no-flag`)",
+    "Non-boolean feature switches (`flag_value` is a string, class, etc.)",
+    "Feature switch groups (multiple flags sharing one variable)",
+    "Non-boolean groups",
+    "Boolean groups",
+    "Arbitration rules",
+    "Option value resolution",
+    "Type inference",
+    "`default` interpretation",
+    "Value sources",
+    "Slot arbitration",
+    "Values from Environment Variables",
+    "Multiple Options from Environment Values",
+    "Other Prefix Characters",
+    "Optional Value"
+   ],
+   "bytes": 25713
+  },
+  {
+   "path": "docs/parameter-types.md",
+   "headings": [
+    "Parameter Types",
+    "Built-in Types Examples",
+    "Choice",
+    "Int and Float Ranges",
+    "Built-in Types Listing",
+    "How Click Infers a Type",
+    "How to Implement Custom Types"
+   ],
+   "bytes": 9408
+  },
+  {
+   "path": "docs/parameters.md",
+   "headings": [
+    "Parameters",
+    "Options",
+    "Arguments",
+    "Parameter Names"
+   ],
+   "bytes": 2021
+  },
+  {
+   "path": "docs/prompts.md",
+   "headings": [
+    "User Input Prompts",
+    "Option Prompts",
+    "Input Prompts",
+    "Optional Prompts",
+    "Confirmation Prompts",
+    "Dynamic Defaults for Prompts"
+   ],
+   "bytes": 4575
+  },
+  {
+   "path": "docs/quickstart.md",
+   "headings": [
+    "Quickstart",
+    "Install",
+    "Examples",
+    "Basic Concepts - Creating a Command",
+    "Echoing",
+    "Nesting Commands",
+    "Registering Commands Later",
+    "Adding Parameters",
+    "Switching to Entry Points"
+   ],
+   "bytes": 6818
+  },
+  {
+   "path": "docs/setuptools.md",
+   "headings": [
+    "Setuptools Integration"
+   ],
+   "bytes": 78
+  },
+  {
+   "path": "docs/shell-completion.md",
+   "headings": [
+    "Shell Completion",
+    "Enabling Completion",
+    "Custom Type Completion",
+    "Overriding Value Completion",
+    "Adding Support for a Shell"
+   ],
+   "bytes": 10320
+  },
+  {
+   "path": "docs/standalone-apps-briefcase.md",
+   "headings": [
+    "Standalone Application with Briefcase",
+    "Installation",
+    "Configuration",
+    "Entry Point",
+    "Running from the Source Tree",
+    "Building and Packaging"
+   ],
+   "bytes": 3876
+  },
+  {
+   "path": "docs/standalone-apps-nuitka.md",
+   "headings": [
+    "Standalone Application with Nuitka",
+    "Installation",
+    "Configuration",
+    "Entry Point",
+    "Building",
+    "Running the Executable",
+    "Package Metadata",
+    "Lazily Loaded Subcommands"
+   ],
+   "bytes": 6613
+  },
+  {
+   "path": "docs/support-multiple-versions.md",
+   "headings": [
+    "Supporting Multiple Versions",
+    "Use Feature Detection",
+    "Changes in 8.2",
+    "`ParamType` methods require `ctx`"
+   ],
+   "bytes": 2122
+  },
+  {
+   "path": "docs/testing.md",
+   "headings": [
+    "Testing Click Applications",
+    "Basic Example",
+    "Subcommands",
+    "Context Settings",
+    "File System Isolation",
+    "Running tests in parallel",
+    "Input Streams",
+    "Capture modes",
+    "`capture=\"sys\"` (default)",
+    "`capture=\"fd\"`"
+   ],
+   "bytes": 7875
+  },
+  {
+   "path": "docs/unicode-support.md",
+   "headings": [
+    "Unicode Support",
+    "Surrogate Handling"
+   ],
+   "bytes": 4281
+  },
+  {
+   "path": "docs/upgrade-guides.md",
+   "headings": [
+    "Upgrade Guides",
+    "Upgrading 8.3.X to 9.0",
+    "Deprecations",
+    "Removals with prior deprecation",
+    "Removals with no prior deprecation",
+    "Changes",
+    "Fixes"
+   ],
+   "bytes": 1483
+  },
+  {
+   "path": "docs/utils.md",
+   "headings": [
+    "Utilities",
+    "Printing to Stdout",
+    "ANSI Colors",
+    "Pager Support",
+    "Screen Clearing",
+    "Getting Characters from Terminal",
+    "Waiting for Key Press",
+    "Launching Editors",
+    "Launching Applications",
+    "Printing Filenames",
+    "Intelligent File Opening",
+    "Finding Application Folders",
+    "Showing Progress Bars"
+   ],
+   "bytes": 11989
+  },
+  {
+   "path": "docs/virtualenv.md",
+   "headings": [
+    "Virtualenv",
+    "Why Use Virtualenv?",
+    "How to Use Virtualenv"
+   ],
+   "bytes": 1251
+  },
+  {
+   "path": "docs/why.md",
+   "headings": [
+    "Why Click?",
+    "Why not Argparse?",
+    "Why not Docopt etc.?",
+    "Why Hardcoded Behaviors?",
+    "Why No Auto Correction?"
+   ],
+   "bytes": 6948
+  },
+  {
+   "path": "docs/wincmd.md",
+   "headings": [
+    "Windows Console Notes",
+    "Unicode Arguments",
+    "Unicode Output and Input"
+   ],
+   "bytes": 3025
+  },
+  {
+   "path": "examples/aliases/aliases.py",
+   "headings": [],
+   "bytes": 4062
+  },
+  {
+   "path": "examples/colors/colors.py",
+   "headings": [],
+   "bytes": 926
+  },
+  {
+   "path": "examples/completion/completion.py",
+   "headings": [],
+   "bytes": 1388
+  },
+  {
+   "path": "examples/complex/complex/__init__.py",
+   "headings": [],
+   "bytes": 0
+  },
+  {
+   "path": "examples/complex/complex/cli.py",
+   "headings": [],
+   "bytes": 1608
+  },
+  {
+   "path": "examples/complex/complex/commands/__init__.py",
+   "headings": [],
+   "bytes": 0
+  },
+  {
+   "path": "examples/complex/complex/commands/cmd_init.py",
+   "headings": [],
+   "bytes": 385
+  },
+  {
+   "path": "examples/complex/complex/commands/cmd_status.py",
+   "headings": [],
+   "bytes": 286
+  },
+  {
+   "path": "examples/imagepipe/imagepipe.py",
+   "headings": [],
+   "bytes": 8257
+  },
+  {
+   "path": "examples/inout/inout.py",
+   "headings": [],
+   "bytes": 722
+  },
+  {
+   "path": "examples/naval/naval.py",
+   "headings": [],
+   "bytes": 1697
+  },
+  {
+   "path": "examples/repo/repo.py",
+   "headings": [],
+   "bytes": 4714
+  },
+  {
+   "path": "examples/termui/termui.py",
+   "headings": [],
+   "bytes": 4150
+  },
+  {
+   "path": "examples/validation/validation.py",
+   "headings": [],
+   "bytes": 1453
+  }
+ ]
+}

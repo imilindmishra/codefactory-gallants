@@ -26,6 +26,8 @@ Decisions and their reasons live in IMPLEMENTATION_PLAN.md; this file holds comm
 - `factory package <spec_dir> <out>` (needs probe) -> package. `factory validate <pkg> --gates
   G1,G2,G3 [--evidence-dir d]` (~3 min) -> gate + trial JSON with `provenance`; stale evidence fails.
 - Golden fixture: `tests/fixtures/golden_task` -> `build/golden` (gitignored) -> `reports/golden/`.
+- `factory mine` (no model, <1 s) -> `reports/mine.json`; `factory propose` -> `reports/cards.json`.
+  Prompts live in `factory/prompts/*.md` (package data). Mark live-model items `- [ ] 3.x needs-key: ...`.
 
 ## Agents (`factory/agents/runner.py`)
 - `AgentRunner(root, config).run(role, messages)`: OpenAI-compatible; cache `cache/llm/<sha>.json`

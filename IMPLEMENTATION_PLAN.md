@@ -30,7 +30,7 @@ Never start a milestone while an earlier one has an unchecked, unblocked item.
 
 **M3 Generation**
 - [x] 3.1 `AgentRunner`, LLM client, cache, cost log, budget cap, replay mode. (Built and unit-tested against a fake transport and `FakeAgentRunner`; no live call made: model IDs are empty until a human sets them, see HUMAN_TODO.md.)
-- [ ] 3.2 Mine and propose: at least 15 cards.
+- [ ] 3.2 needs-key: Mine and propose: at least 15 cards. Built: `factory mine` (no model; run on click: 354 public symbols, 55 documents -> `reports/mine.json`) and `factory propose` (prompt `factory/prompts/propose.md`, seeds and exclusions in factory.toml, deterministic card validation with reasons), unit-tested with FakeAgentRunner. The 15-card acceptance needs a live model; `factory propose` currently stops with `set [roles.propose].model in factory.toml`.
 - [ ] 3.3 Novelty gate with its evidence file.
 - [ ] 3.4 Spec writer.
 - [ ] 3.5 Solver A in the container.

@@ -81,3 +81,39 @@ max_tokens = 8000
 # variable overrides it.
 [budget]
 usd = 25.0
+
+# The proposer asks for `count` cards and the stage needs at least `min_cards` valid ones.
+# Ideas matching `excluded` (lower-case substrings) already exist in the ecosystem or are
+# common picks; such cards are rejected with that reason.
+[propose]
+count = 20
+min_cards = 15
+excluded = ["duration", "mutually exclusive", "conflicting option", "option group",
+            "subcommand alias", "command alias"]
+
+# Seed ideas from the brief. Their novelty is unverified (the novelty gate decides); the
+# proposer must also produce its own.
+[[seeds]]
+subsystem = "termui"
+feature = "prompt(..., max_attempts=N) aborts after N invalid answers"
+mistake = "Off-by-one counting; error text on stdout"
+
+[[seeds]]
+subsystem = "types.Choice"
+feature = "Deprecated values warn once on stderr"
+mistake = "Repeated warnings; duplicated message formatting; case-insensitive matches missed"
+
+[[seeds]]
+subsystem = "types.Path"
+feature = "suffixes= allow-list with multi-part suffixes"
+mistake = "Naive endswith; case handling; forgetting the - exemption"
+
+[[seeds]]
+subsystem = "Context"
+feature = "Strict default_map that rejects unknown keys by dotted path"
+mistake = "Eager validation that breaks lazy groups; wrong nested path"
+
+[[seeds]]
+subsystem = "testing.CliRunner"
+feature = "terminal_width= for rendering inside invoke"
+mistake = "Leaking global state between invocations"

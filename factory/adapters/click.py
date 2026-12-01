@@ -45,6 +45,12 @@ VALIDATION_INSTALL = (
 # top-level module in the checkout cannot replace an installed one.
 TEST_CMD = ("python", "-P", "-m", "pytest", "-p", "no:cacheprovider")
 
+# What the miner reads (relative to the workdir): the package source, and the human-facing
+# documents the docs index and the novelty gate search.
+SOURCE_DIR = "src/click"
+PACKAGE = "click"
+DOC_PATHS = ("docs", "examples", "CHANGES.md", "README.md")
+
 # The repo's test directory and the file holding its pytest config (relative to the workdir).
 # Packages ship a pristine copy of both; the verifier never trusts the agent's versions.
 TESTS_DIR = "tests"

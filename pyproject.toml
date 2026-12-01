@@ -18,6 +18,9 @@ factory = "factory.cli:main"
 [tool.setuptools.packages.find]
 include = ["factory*"]
 
+[tool.setuptools.package-data]
+factory = ["prompts/*.md"]
+
 [tool.ruff]
 line-length = 100
 target-version = "py312"

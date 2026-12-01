@@ -9,7 +9,9 @@ from collections.abc import Sequence
 from pathlib import Path
 
 from factory import __version__, doctor, environment, mechanics, packager, probe
+from factory.agents.runner import AgentError
 from factory.gates import core as gates_core
+from factory.stages import mine, propose
 
 CONFIG = "factory.toml"
 PLAN = "IMPLEMENTATION_PLAN.md"
@@ -100,6 +102,13 @@ def cmd_validate(root: Path, task_dir: Path, gates: str, evidence_dir: Path) -> 
     return 0 if ok else 1
 
 
+def cmd_propose(root: Path) -> int:
+    try:
+        return propose.run(root)
+    except (AgentError, FileNotFoundError) as exc:
+        raise UsageError(str(exc)) from exc
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="factory", description="Generates and validates Harbor feature-development tasks."
@@ -127,6 +136,12 @@ def build_parser() -> argparse.ArgumentParser:
     pack.add_argument("spec_dir", type=Path)
     pack.add_argument("out_dir", type=Path)
     pack.set_defaults(func=cmd_package)
+    sub.add_parser("mine", help="symbol map and docs index; writes reports/mine.json").set_defaults(
+        func=mine.run
+    )
+    sub.add_parser("propose", help="feature cards from the propose agent").set_defaults(
+        func=cmd_propose
+    )
     val = sub.add_parser("validate", help="run gates on a task package; writes gate evidence")
     val.add_argument("task_dir", type=Path)
     val.add_argument("--gates", default="G1,G2,G3", help="comma-separated, from G1,G2,G3")
