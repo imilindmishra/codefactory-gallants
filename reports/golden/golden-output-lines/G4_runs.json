@@ -59,8 +59,8 @@
   }
  },
  "provenance": {
-  "factory_commit": "788be55e5fa9408faf89f9be63ff71898fe16a97",
-  "factory_source_sha256": "a8db884c3ecc09597f25ba72c5cad81f111428e470b82b6d0e9ee0e6f4df301a",
+  "factory_commit": "af4ff6e404b75c9f51f667464fbfa32d0c98905b",
+  "factory_source_sha256": "0c993e2c95313654c2e82bd756bf5f266bdf79594fc03620912fd157dd9feb87",
   "generated_by": "hand-written fixture",
   "package": "golden-output-lines",
   "package_sha256": "3438a121259f4be8a429dcc08b343b4b7fa45a6425e1e31c8e542f2dd16f8c98"
