@@ -157,3 +157,6 @@ Decision (user, 2026-12-02): this is the last M4 review; its findings are filed 
 
 ### M5 review 2 (2026-12-02, fresh-context subagent, hostile-judge brief, fix diff dca0fd0..ea6966d)
 3 verified defects, 3 suspicions. Confirmed here in the code: `verify.origin_problems` checks only that a cache entry with the recorded key exists and that the patch matches a hash kept beside it (5.5 was ticked without its acceptance; reopened, attempts 1); `select.units` keeps `<module>`, so two features that each add an export line share a "subsystem"; `generate` recomputes the whole cross matrix after every new package. 5.7 and 5.8 held. Accepted into 5.5 (reopened), 5.9, 5.10.
+
+### M5 closed (2026-12-02, user decision)
+M5 needs no further reviews: findings of the third M5 review (on the 5.5/5.9/5.10 fixes, running when this was decided) are filed in M7 next to the G10 exploit suite instead of reopening M5. Work continues with M6.
