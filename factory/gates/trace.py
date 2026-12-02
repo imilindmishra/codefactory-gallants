@@ -8,19 +8,21 @@ this exact package (never re-run, never assumed):
                      pass_to_pass from the nop trial (G2_nop.json)
   with the patch     every feature test in all three oracle trials (G3_oracle_1..3.json,
                      all required)
-Every test function in the feature files (read from the source, so a test left out of both
-lists is seen too) must be in a list and carry an R-id.
+Every test pytest collects from the feature files (in the package image, so a test left out of
+both lists is seen too) must be in a list and carry an R-id; a collection error fails G5.
 NEW and CHANGED tests must fail without the patch and pass with it; PRESERVED tests must pass
 both ways. A NEW requirement is "real" when it has such a test.
 """
 
 from __future__ import annotations
 
-import ast
 import json
 import re
+import shlex
+import subprocess
 from pathlib import Path
 
+from factory import packager
 from factory.evidence import provenance
 from factory.stages import spec
 
@@ -36,32 +38,44 @@ def requirement_of(nodeid: str) -> str | None:
 ORACLE_RUNS = 3
 
 
-def test_functions(feature_dir: Path) -> dict[str, list[str]]:
-    """Every test function name in the feature test files (module level and in Test classes),
-    read from the source: what pytest collects, listed or not."""
-    found: dict[str, list[str]] = {}
-    for path in sorted(feature_dir.rglob("test_*.py")):
-        tree = ast.parse(path.read_text())
-        nodes = list(tree.body) + [
-            n for c in tree.body if isinstance(c, ast.ClassDef) for n in c.body
-        ]
-        names = [
-            n.name
-            for n in nodes
-            if isinstance(n, ast.FunctionDef | ast.AsyncFunctionDef) and n.name.startswith("test")
-        ]
-        found[path.relative_to(feature_dir).as_posix()] = names
-    return found
+def collect_feature_tests(task: Path, adapter, workdir: str, image: str) -> dict:
+    """What pytest collects from the package's feature files, as the tests' user in the package
+    image (full node IDs: any file name, nested classes, aliases, conditional definitions,
+    duplicates). A collection error is returned, never raised."""
+    feature = task / "tests" / "feature"
+    files = sorted(
+        p.relative_to(feature).as_posix()
+        for p in feature.rglob("*.py")
+        if p.name not in ("conftest.py", "__init__.py")
+    )
+    if not files:
+        return {"ids": [], "error": None}
+    uid = packager.RUN_UID
+    script = (
+        f"cp -R /tests/feature/. {workdir}/ && setpriv --reuid={uid} --regid={uid}"
+        f" --clear-groups -- env HOME=/tmp {shlex.join(adapter.TEST_CMD)}"
+        f" -c /tests/config/{adapter.TEST_CONFIG} --rootdir {workdir}"
+        f" --collect-only -q {shlex.join(files)}"
+    )
+    p = subprocess.run(
+        ["docker", "run", "--rm", "--network", "none", "-w", workdir]
+        + ["-v", f"{(task / 'tests').resolve()}:/tests:ro", image, "bash", "-c", script],
+        capture_output=True,
+        text=True,
+    )
+    ids = [line for line in p.stdout.splitlines() if line.split("::", 1)[0] in files]
+    # pytest exit 5: nothing collected; anything else non-zero is a collection problem.
+    error = None if p.returncode in (0, 5) else f"exit {p.returncode}: {p.stdout[-1500:]}"
+    return {"ids": ids, "error": error}
 
 
-def unlisted(functions: dict[str, list[str]], listed: list[str]) -> dict[str, list[str]]:
-    """Feature test functions that no listed node ID runs, and ones without an R-id."""
-    in_lists = {(n.split("::", 1)[0], n.split("::")[-1].split("[")[0]) for n in listed}
-    not_listed = [f"{f}::{name}" for f, names in functions.items() for name in names
-                  if (f, name) not in in_lists]  # fmt: skip
-    no_rid = [f"{f}::{name}" for f, names in functions.items() for name in names
-              if requirement_of(f"{f}::{name}") is None]  # fmt: skip
-    return {"not_in_any_list": not_listed, "no_r_id": no_rid}
+def unlisted(collected: list[str], listed: list[str]) -> dict[str, list[str]]:
+    """Collected feature tests that no list runs, and collected ones without an R-id."""
+    in_lists = set(listed)
+    return {
+        "not_in_any_list": [n for n in collected if n not in in_lists],
+        "no_r_id": [n for n in collected if requirement_of(n) is None],
+    }
 
 
 def observed(evidence: Path, f2p: list[str], p2p_feature: list[str]) -> tuple[dict, dict]:
@@ -132,7 +146,8 @@ def judge(
     return {"gate": "G5", "pass": all(c["pass"] for c in checks.values()), "checks": checks}
 
 
-def g5(task: Path, evidence: Path) -> dict:
+def g5(task: Path, evidence: Path, collected: dict | None) -> dict:
+    """collected: collect_feature_tests() for this package (None: not collected, which fails)."""
     needed = ["G2_alone.json", "G2_nop.json"] + [
         f"G3_oracle_{i}.json" for i in range(1, ORACLE_RUNS + 1)
     ]
@@ -163,9 +178,14 @@ def g5(task: Path, evidence: Path) -> dict:
     requirements = spec.parse_requirements((task / "instruction.md").read_text())
     without, with_patch = observed(evidence, f2p, p2p_feature)
     result = judge(requirements, f2p + p2p_feature, without, with_patch)
-    stray = unlisted(test_functions(task / "tests" / "feature"), f2p + p2p_feature)
+    if collected is None or collected["error"]:
+        stray = {"collection_error": None if collected is None else collected["error"]}
+        ok = False
+    else:
+        stray = unlisted(collected["ids"], f2p + p2p_feature)
+        ok = bool(collected["ids"]) and not any(stray.values())
     result["checks"]["every_collected_feature_test_is_listed_and_tagged"] = {
-        "pass": not any(stray.values()),
+        "pass": ok,
         "detail": stray,
     }
     result["pass"] = all(c["pass"] for c in result["checks"].values())

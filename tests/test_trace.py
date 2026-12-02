@@ -98,7 +98,7 @@ def copy_as_current_code(evidence, package=None):
 def test_committed_golden_evidence_passes_g5(golden_package, tmp_path):
     evidence = tmp_path / "ev"
     copy_as_current_code(evidence)
-    result = trace.g5(golden_package, evidence)
+    result = trace.g5(golden_package, evidence, collected_as_listed(golden_package))
     assert result["pass"], result["checks"]
     assert result["checks"]["at_least_one_real_new_requirement"]["detail"] == ["R1", "R2"]
 
@@ -106,11 +106,13 @@ def test_committed_golden_evidence_passes_g5(golden_package, tmp_path):
 def test_g5_refuses_missing_or_stale_evidence(golden_package, tmp_path):
     empty = tmp_path / "empty"
     empty.mkdir()
-    assert not trace.g5(golden_package, empty)["pass"]
+    assert not trace.g5(golden_package, empty, collected_as_listed(golden_package))["pass"]
     evidence = tmp_path / "ev"
     copy_as_current_code(evidence)
     (golden_package / "instruction.md").write_text("edited after the gates ran\n")
-    detail = trace.g5(golden_package, evidence)["checks"]["g2_g3_evidence_for_this_package"]
+    detail = trace.g5(golden_package, evidence, collected_as_listed(golden_package))["checks"][
+        "g2_g3_evidence_for_this_package"
+    ]
     assert not detail["pass"] and "G2_nop.json" in detail["detail"]["stale"]
 
 
@@ -119,35 +121,85 @@ def test_g5_needs_every_oracle_run(golden_package, tmp_path):
     evidence = tmp_path / "ev"
     copy_as_current_code(evidence)
     (evidence / "G3_oracle_2.json").unlink()
-    detail = trace.g5(golden_package, evidence)["checks"]["g2_g3_evidence_for_this_package"]
+    detail = trace.g5(golden_package, evidence, collected_as_listed(golden_package))["checks"][
+        "g2_g3_evidence_for_this_package"
+    ]
     assert not detail["pass"] and detail["detail"]["missing"] == ["G3_oracle_2.json"]
 
 
-@pytest.mark.parametrize(
-    ("extra", "where"),
-    [
-        ("def test_r1_never_listed():\n    assert True\n", "not_in_any_list"),
-        ("class TestX:\n    def test_no_requirement(self):\n        assert True\n", "no_r_id"),
-    ],
-    ids=["collected-but-in-no-list", "no-r-id-in-a-class"],
-)
-def test_g5_sees_feature_tests_outside_the_lists(golden_package, tmp_path, extra, where):
-    feature = next((golden_package / "tests" / "feature").rglob("test_*.py"))
-    functions = trace.test_functions(golden_package / "tests" / "feature")
-    f2p = [
+def listed(package):
+    """The package's feature tests as its lists name them."""
+    return [
         n
         for name in ("fail_to_pass.json", "pass_to_pass.json")
-        for n in json.loads((golden_package / "tests" / name).read_text())
+        for n in json.loads((package / "tests" / name).read_text())
         if "factory_output_lines" in n
     ]
-    assert trace.unlisted(functions, f2p) == {"not_in_any_list": [], "no_r_id": []}
-    feature.write_text(feature.read_text() + "\n\n" + extra)
-    stray = trace.unlisted(trace.test_functions(golden_package / "tests" / "feature"), f2p)
-    assert len(stray[where]) == 1
-    # And g5 itself fails on it (evidence restamped for this edited package, so only this check
-    # can fail it).
+
+
+def collected_as_listed(package):
+    return {"ids": listed(package), "error": None}
+
+
+# The M4 review 2 file set: pytest collects all of these; an AST scan of test_*.py saw none.
+HIDDEN = {
+    "extra_test.py": "def test_suffix_file_unlisted():\n    assert True\n",
+    "test_hidden.py": (
+        "def test_r1_listed_name():\n    assert True\n\n\n"
+        "class TestOuter:\n    class TestInner:\n"
+        "        def test_nested_unlisted(self):\n            assert True\n\n\n"
+        "if True:\n\n    def test_in_if_unlisted():\n        assert True\n\n\n"
+        "def _helper():\n    assert True\n\n\ntest_alias_unlisted = _helper\n\n\n"
+        "class TestDup:\n    def test_r1_listed_name(self):\n        assert False\n"
+    ),
+}
+
+
+def collect(package):
+    from factory import environment
+    from factory.gates import core
+
+    config = environment.load_config(REPO)
+    adapter = environment.load_adapter(config)
+    rc, tail, image = core.package_image(package)
+    assert rc == 0, tail
+    return trace.collect_feature_tests(package, adapter, config["environment"]["workdir"], image)
+
+
+def test_g5_collects_what_pytest_collects_not_what_an_ast_scan_sees(golden_package, tmp_path):
+    """M4 review 2, finding 1: six tests pytest collects outside the lists."""
+    feature = golden_package / "tests" / "feature" / "tests"
+    clean = collect(golden_package)
+    assert clean["error"] is None and sorted(clean["ids"]) == sorted(listed(golden_package))
+    for name, text in HIDDEN.items():
+        (feature / name).write_text(text)
+    found = collect(golden_package)
+    stray = trace.unlisted(found["ids"], listed(golden_package))["not_in_any_list"]
+    assert sorted(n.split("::", 1)[1] for n in stray) == [
+        "TestDup::test_r1_listed_name",
+        "TestOuter::TestInner::test_nested_unlisted",
+        "test_alias_unlisted",
+        "test_in_if_unlisted",
+        "test_r1_listed_name",
+        "test_suffix_file_unlisted",
+    ]
     evidence = tmp_path / "ev"
     copy_as_current_code(evidence, golden_package)
-    result = trace.g5(golden_package, evidence)
-    failing = [n for n, c in result["checks"].items() if not c["pass"]]
-    assert failing == ["every_collected_feature_test_is_listed_and_tagged"]
+    result = trace.g5(golden_package, evidence, found)
+    assert [n for n, c in result["checks"].items() if not c["pass"]] == [
+        "every_collected_feature_test_is_listed_and_tagged"
+    ]
+
+
+def test_a_feature_file_that_does_not_collect_fails_g5(golden_package, tmp_path):
+    """M4 review 2, suspicion 8: a syntax error fails the check instead of crashing G5."""
+    (golden_package / "tests" / "feature" / "tests" / "test_broken.py").write_text("def (:\n")
+    found = collect(golden_package)
+    assert found["error"]
+    evidence = tmp_path / "ev"
+    copy_as_current_code(evidence, golden_package)
+    check = trace.g5(golden_package, evidence, found)["checks"][
+        "every_collected_feature_test_is_listed_and_tagged"
+    ]
+    assert not check["pass"] and check["detail"]["collection_error"]
+    assert not trace.g5(golden_package, evidence, None)["pass"]

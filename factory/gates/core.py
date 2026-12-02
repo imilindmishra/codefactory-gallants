@@ -365,6 +365,13 @@ def g4(task: Path, adapter, workdir: str, evidence: Path, prov: dict) -> dict:
     return determinism.judge(runs, *_lists(task), observed)
 
 
+def g5(task: Path, evidence: Path, adapter, workdir: str) -> dict:
+    rc, tail, image = package_image(task)
+    if rc:
+        raise RuntimeError(f"image build failed:\n{tail}")
+    return trace.g5(task, evidence, trace.collect_feature_tests(task, adapter, workdir, image))
+
+
 def g6(task: Path, evidence: Path, prov: dict) -> dict:
     rc, tail, image = package_image(task)
     if rc:
@@ -411,7 +418,7 @@ def validate(
         "G2": lambda: g2(task, evidence, adapter, workdir, prov),
         "G3": lambda: g3(task, evidence, prov),
         "G4": lambda: g4(task, adapter, workdir, evidence, prov),
-        "G5": lambda: trace.g5(task, evidence),
+        "G5": lambda: g5(task, evidence, adapter, workdir),
         "G6": lambda: g6(task, evidence, prov),
         "G7": lambda: g7(task, evidence, prov, adapter, workdir, root),
     }
