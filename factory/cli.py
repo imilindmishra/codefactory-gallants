@@ -371,6 +371,57 @@ def cmd_delta(root: Path, run_a: Path, run_b: Path, out: Path) -> int:
     return 0
 
 
+def cmd_g8(root: Path, task_dir: Path, evidence_dir: Path, scripted: Path | None) -> int:
+    from factory.evidence import provenance
+    from factory.gates import core, determinism, independent
+    from factory.stages import solve as solve_stage
+
+    if not (task_dir / "task.toml").is_file():
+        raise UsageError(f"{task_dir} is not a task package (no task.toml)")
+    _require_evidence_identity()
+    config = environment.load_config(root)
+    adapter = environment.load_adapter(config)
+    workdir = config["environment"]["workdir"]
+    runner = (
+        ScriptedRunner(json.loads(scripted.read_text())) if scripted else AgentRunner(root, config)
+    )
+    env_image, _ = environment.ensure_images(root)
+    raw = environment.export_files(env_image, workdir, [adapter.SOURCE_DIR])
+    files = {k: v.decode("utf-8", "replace") for k, v in raw.items()}
+    rc, tail, pkg_image = core.package_image(task_dir)
+    if rc:
+        raise UsageError(f"image build failed:\n{tail}")
+    f2p = json.loads((task_dir / "tests" / "fail_to_pass.json").read_text())
+    p2p = json.loads((task_dir / "tests" / "pass_to_pass.json").read_text())
+
+    def grade(patch):
+        out = determinism._run_test_sh(pkg_image, task_dir, patch, {})
+        return out["reward"], determinism._records(out["junit"], f2p, p2p)["tests"]
+
+    def make_patch(changed):
+        return solve_stage.check_in_container(env_image, workdir, adapter, changed, [])
+
+    prov = provenance.provenance(task_dir) | {"runner": getattr(runner, "kind", "live")}
+    try:
+        result = independent.run(runner, adapter, task_dir, files, env_image, workdir, grade,
+                                 make_patch)  # fmt: skip
+    except AgentError as exc:
+        raise UsageError(str(exc)) from exc
+    gate = independent.judge(result) | {"provenance": prov}
+    evidence = root / evidence_dir / task_dir.name
+    evidence.mkdir(parents=True, exist_ok=True)
+    (evidence / "G8.json").write_text(json.dumps(gate, indent=1, sort_keys=True) + "\n")
+    record = {"provenance": prov} | result
+    (evidence / "G8_attempts.json").write_text(json.dumps(record, indent=1, sort_keys=True) + "\n")
+    rewards = [a.get("reward") for a in result["attempts"]]
+    cls = (result.get("classification") or {}).get("class")
+    print(
+        f"G8: {'PASS' if gate['pass'] else 'FAIL'} rewards={rewards}"
+        + (f" class={cls}" if cls else "")
+    )
+    return 0 if gate["pass"] else 1
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="factory", description="Generates and validates Harbor feature-development tasks."
@@ -456,6 +507,11 @@ def build_parser() -> argparse.ArgumentParser:
     dl.add_argument("run_b", type=Path)
     dl.add_argument("--out", type=Path, default=Path("reports/delta.md"))
     dl.set_defaults(func=cmd_delta)
+    g8 = sub.add_parser("g8", help="G8: an independent solver scores 1.0 from the instruction")
+    g8.add_argument("task_dir", type=Path)
+    g8.add_argument("--evidence-dir", type=Path, default=Path("output/evidence"))
+    g8.add_argument("--scripted", type=Path, help="hand-written replies per role (no model)")
+    g8.set_defaults(func=cmd_g8)
     val = sub.add_parser("validate", help="run gates on a task package; writes gate evidence")
     val.add_argument("task_dir", type=Path)
     val.add_argument(
