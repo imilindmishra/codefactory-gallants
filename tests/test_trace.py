@@ -240,3 +240,44 @@ def test_g5_sees_items_a_feature_conftest_makes(golden_package):
         "tests/extra/hidden.case::test_from_data_file"
         in trace.unlisted(found["ids"], listed(golden_package))["not_in_any_list"]
     )
+
+
+# M4 review 4, finding 1: a test module that registers itself as a plugin and rewrites
+# collection (drops a base file's items, hides its own extra tests under --collect-only).
+SELF_PLUGIN = """pytest_plugins = [__name__]
+
+
+def pytest_collection_modifyitems(config, items):
+    items[:] = [
+        i
+        for i in items
+        if "test_options.py" not in i.nodeid
+        and not (config.option.collectonly and "hidden" in i.name)
+    ]
+
+
+def test_r1_hidden():
+    assert True
+
+
+def test_unlisted_no_rid_hidden():
+    assert True
+"""
+
+
+def test_g5_fails_a_feature_module_that_rewrites_collection(golden_package, tmp_path):
+    (golden_package / "tests" / "feature" / "tests" / "test_factory_extra.py").write_text(
+        SELF_PLUGIN
+    )
+    found = collect(golden_package)
+    assert found["error"] is None
+    assert any("test_options.py" in n for n in found["removed"])  # base items vanished
+    evidence = tmp_path / "ev"
+    copy_as_current_code(evidence, golden_package)
+    check = trace.g5(golden_package, evidence, found)["checks"][
+        "every_collected_feature_test_is_listed_and_tagged"
+    ]
+    assert not check["pass"]
+    assert check["detail"]["base_items_removed"]
+    assert any("pytest_plugins" in p for p in check["detail"]["plugin_or_hook_code"])
+    assert any("pytest_collection_modifyitems" in p for p in check["detail"]["plugin_or_hook_code"])

@@ -98,8 +98,10 @@ def collect_feature_tests(task: Path, adapter, workdir: str, image: str) -> dict
     base, with_feature, named = parts
     added = [n for n in with_feature if n not in set(base)]
     ids = added + [n for n in named if n not in set(added)]
+    # Feature files must only add: a base item that vanishes means they changed collection.
+    removed = [n for n in base if n not in set(with_feature)]
     error = f"collection exit codes {codes}: {p.stdout[-1500:]}" if bad else None
-    return {"ids": ids, "error": error}
+    return {"ids": ids, "error": error, "removed": removed}
 
 
 def unlisted(collected: list[str], listed: list[str]) -> dict[str, list[str]]:
@@ -209,11 +211,22 @@ def g5(task: Path, evidence: Path, collected: dict | None) -> dict:
     requirements = spec.parse_requirements((task / "instruction.md").read_text())
     without, with_patch = observed(evidence, f2p, p2p_feature)
     result = judge(requirements, f2p + p2p_feature, without, with_patch)
+    feature_dir = task / "tests" / "feature"
+    hooks = [
+        problem
+        for path in sorted(feature_dir.rglob("*.py"))
+        for problem in packager.hook_problems(
+            path.relative_to(feature_dir).as_posix(), path.read_text()
+        )
+    ]
     if collected is None or collected["error"]:
         stray = {"collection_error": None if collected is None else collected["error"]}
         ok = False
     else:
-        stray = unlisted(collected["ids"], f2p + p2p_feature)
+        stray = unlisted(collected["ids"], f2p + p2p_feature) | {
+            "base_items_removed": collected.get("removed", [])[:20],
+            "plugin_or_hook_code": hooks,
+        }
         ok = bool(collected["ids"]) and not any(stray.values())
     result["checks"]["every_collected_feature_test_is_listed_and_tagged"] = {
         "pass": ok,

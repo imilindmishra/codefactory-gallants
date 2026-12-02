@@ -259,6 +259,33 @@ os = "linux"
 NEVER_FEATURE = {"conftest.py", "sitecustomize.py", "usercustomize.py", "__init__.py"}
 
 
+def hook_problems(rel: str, text: str) -> list[str]:
+    """A feature test module that registers itself or others as a pytest plugin, or defines
+    pytest hooks, can change collection and outcomes outside the graded lists (M4 review 4):
+    any `pytest_plugins` name, any `pytest_*` function or method, any `pluginmanager` use.
+    ponytail: static, names only; obfuscated access (getattr with built strings) is the G10
+    exploit suite's job."""
+    import ast
+
+    try:
+        tree = ast.parse(text)
+    except SyntaxError as exc:
+        return [f"{rel}: does not parse: {exc}"]
+    found = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.FunctionDef | ast.AsyncFunctionDef) and node.name.startswith(
+            "pytest_"
+        ):
+            found.append(f"{rel}:{node.lineno}: defines pytest hook {node.name}")
+        elif isinstance(node, ast.Name) and node.id == "pytest_plugins":
+            found.append(f"{rel}:{node.lineno}: uses pytest_plugins")
+        elif isinstance(node, ast.Attribute) and node.attr in ("pluginmanager", "pytest_plugins"):
+            found.append(f"{rel}:{node.lineno}: uses {node.attr}")
+        elif isinstance(node, ast.Constant) and node.value in ("pytest_plugins", "pluginmanager"):
+            found.append(f"{rel}:{node.lineno}: names {node.value}")
+    return found
+
+
 def package(
     spec: TaskSpec,
     out_dir: Path,
@@ -276,6 +303,9 @@ def package(
                 f"feature test files are plain test modules; refusing {rel} (hook files and"
                 " non-Python files change collection outside the graded lists)"
             )
+    hooks = [p for rel, text in spec.feature_tests.items() for p in hook_problems(rel, text)]
+    if hooks:
+        raise ValueError(f"feature test modules may not register plugins or hooks: {hooks}")
     for nodeid in spec.fail_to_pass:
         if nodeid.split("::", 1)[0] not in spec.feature_tests:
             raise ValueError(f"fail_to_pass test is not in a feature test file: {nodeid}")

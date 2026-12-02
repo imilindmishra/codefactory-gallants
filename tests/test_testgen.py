@@ -356,3 +356,22 @@ def test_a_new_requirement_with_one_test_is_sent_back(tmp_path, image_and_files)
     )  # fmt: skip
     assert out["ok"] and len(out["attempts"]) == 2
     assert out["attempts"][0]["problems"] == [problem]
+
+
+def test_test_writer_rejects_plugin_and_hook_code():
+    """4.22: feature modules may not register plugins or define pytest hooks."""
+    files = with_body(
+        "pytest_plugins = [__name__]\n\n\ndef pytest_runtest_makereport(item):\n    pass"
+    )
+    problems = testgen.check(
+        files,
+        rules=ADAPTER,
+        existing=set(),
+        tests_dir="tests",
+        package="click",
+        known=KNOWN,
+        requirements=REQS,
+        instruction=INSTRUCTION,
+    )
+    assert any("uses pytest_plugins" in p for p in problems)
+    assert any("defines pytest hook pytest_runtest_makereport" in p for p in problems)

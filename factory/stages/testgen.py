@@ -18,6 +18,7 @@ import tempfile
 from pathlib import Path, PurePosixPath
 
 from factory.agents.runner import stable_text
+from factory.packager import hook_problems
 from factory.stages import solve
 
 PROMPT = Path(__file__).resolve().parent.parent / "prompts" / "testgen.md"
@@ -172,6 +173,7 @@ def check(
         except SyntaxError as exc:
             problems.append(f"{path}: does not parse: {exc}")
             continue
+        problems += hook_problems(path, text)
         for module, names, line in _module_imports(tree):
             top = module.split(".")[0]
             if top in STDLIB or top == "pytest" or (top == package and not names):

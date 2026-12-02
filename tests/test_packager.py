@@ -440,3 +440,41 @@ def test_packager_refuses_hook_and_non_python_feature_files(tmp_path, rel):
             pristine_tests_tar=b"",
             test_config=b"",
         )
+
+
+def test_packager_refuses_a_feature_module_that_registers_itself_as_a_plugin(tmp_path):
+    """M4 review 4, finding 1 (4.22)."""
+    from factory import environment
+    from factory.packager import TaskSpec, hook_problems, package
+
+    evil = (
+        "pytest_plugins = [__name__]\n\n\ndef pytest_collection_modifyitems(config, items):\n"
+        "    items[:] = []\n\n\ndef test_r1_a():\n    pass\n"
+    )
+    assert len(hook_problems("tests/test_x.py", evil)) == 2
+    assert hook_problems("tests/test_x.py", "def test_r1_a():\n    assert 'plugins'\n") == []
+    for sneaky in (
+        "import pytest\n\n\ndef test_r1_a(request):\n"
+        "    request.config.pluginmanager.register(object())\n",
+        "def test_r1_a():\n    globals()['pytest_plugins'] = []\n",
+    ):
+        assert hook_problems("tests/test_x.py", sneaky), sneaky
+    spec = TaskSpec(
+        task_id="t",
+        description="d",
+        instruction="i",
+        solution_patch="p",
+        feature_tests={"tests/test_x.py": evil},
+        fail_to_pass=["tests/test_x.py::test_r1_a"],
+        pass_to_pass=[],
+    )
+    config = environment.load_config(REPO)
+    with pytest.raises(ValueError, match="may not register plugins or hooks"):
+        package(
+            spec,
+            tmp_path,
+            config=config,
+            adapter=environment.load_adapter(config),
+            pristine_tests_tar=b"",
+            test_config=b"",
+        )
