@@ -54,6 +54,7 @@ def repair(
     stable: list[str],
 ) -> dict:
     """One repair round. state: instruction, requirements, src (changed library files), tests.
+    stable must already exclude the task's superseded tests; repair never supersedes more.
 
     Returns {"ok": True, "state": new_state, "patch": ...} or {"ok": False, "problems": [...]}.
     """
@@ -70,7 +71,12 @@ def repair(
     src_edits = [e for e in edits if e["path"] not in state["tests"]]
     try:
         current_src = {**base_files, **state["src"]}
-        src = {**state["src"], **solve.apply_edits(current_src, src_edits, tests_dir, protected)}
+        src = {
+            **state["src"],
+            **solve.apply_edits(
+                current_src, src_edits, tests_dir, protected, (adapter.TEST_CONFIG,)
+            ),
+        }
         tests = {**state["tests"]}
         for edit in test_edits:
             path, text = edit["path"], tests[edit["path"]]

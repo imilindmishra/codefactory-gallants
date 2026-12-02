@@ -75,7 +75,7 @@ def stubbed(tmp_path, monkeypatch):
             "ok": True,
             "patch": "diff",
             "changed": {},
-            "superseded": [],
+            "superseded": {},
             "attempts": [],
         },
     )
@@ -221,7 +221,7 @@ def test_changed_requirement_lets_existing_tests_move_to_superseded(stubbed):
             "patch": "d",
             "changed": {},
             "attempts": [],
-            "superseded": ["tests/test_a.py::test_old"],
+            "superseded": {"tests/test_a.py::test_old": "assert 'a' == 'b'"},
         }
 
     stubbed.monkeypatch.setattr(generate.solve, "solve", solver)
@@ -229,7 +229,37 @@ def test_changed_requirement_lets_existing_tests_move_to_superseded(stubbed):
     stubbed.run()
     spec = stubbed.packaged[0]
     assert seen["max"] == 10 and spec.pass_to_pass == []
-    assert spec.superseded == {"tests/test_a.py::test_old": generate.SUPERSEDED_REASON}
+    assert spec.superseded == {
+        "tests/test_a.py::test_old": f"{generate.SUPERSEDED_REASON}: assert 'a' == 'b'"
+    }
+
+
+def test_repair_is_checked_against_stable_minus_superseded(stubbed):
+    changed = {**SPEC_OK, "requirements": [{"id": "R1", "tag": "CHANGED", "text": "x"}]}
+    stubbed.monkeypatch.setattr(generate.spec, "write_spec", lambda *a: changed)
+    stubbed.monkeypatch.setattr(
+        generate.solve,
+        "solve",
+        lambda *a, **k: {
+            "ok": True,
+            "patch": "d",
+            "changed": {},
+            "attempts": [],
+            "superseded": {"tests/test_a.py::test_old": "assert 1 == 2"},
+        },
+    )
+    results = iter([([gate(False)], []), ([gate(True)], [])])
+    stubbed.monkeypatch.setattr(generate.gates_core, "validate", lambda *a: next(results))
+    seen = {}
+
+    def fake_repair(*a, stable, **k):
+        seen["stable"] = stable
+        state = {"instruction": "", "requirements": [], "src": {}, "tests": {}}
+        return {"ok": True, "state": state, "patch": "d2", "fail_to_pass": [], "pass_to_pass": []}
+
+    stubbed.monkeypatch.setattr(generate.repair, "repair", fake_repair)
+    stubbed.run()
+    assert seen["stable"] == []  # the only stable test was superseded
 
 
 def test_slug_is_unique():

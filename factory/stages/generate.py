@@ -137,7 +137,10 @@ def generate(
             "tests": tests["files"],
         }
         patch, f2p, p2p = solved["patch"], tests["fail_to_pass"], tests["pass_to_pass"]
-        superseded = dict.fromkeys(solved["superseded"], SUPERSEDED_REASON)
+        superseded = {
+            test: f"{SUPERSEDED_REASON}: {message}"[:500]
+            for test, message in solved["superseded"].items()
+        }
         task_id = slug(card["title"], taken)
         for round_no in range(repair.MAX_ROUNDS + 1):
             task_spec = packager.TaskSpec(
@@ -179,7 +182,7 @@ def generate(
                 base_files=files,
                 known=known,
                 image=image,
-                stable=stable,
+                stable=[s for s in stable if s not in superseded],
             )
             if not fixed["ok"]:
                 ledger.rejected(cid, "gates", failed + fixed["problems"], gate_report=results)

@@ -9,6 +9,7 @@ goes back to the agent with its errors, up to [solve].attempts times.
 
 from __future__ import annotations
 
+import ast
 import json
 import re
 import shlex
@@ -16,7 +17,7 @@ import subprocess
 import tempfile
 from pathlib import Path, PurePosixPath
 
-from factory import packager
+from factory import packager, patch_guard
 from factory.evidence import trials
 
 PROMPT = Path(__file__).resolve().parent.parent / "prompts" / "solve.md"
@@ -40,23 +41,38 @@ def parse_edits(text: str) -> list[dict]:
     return edits
 
 
-def _check_path(path: str, tests_dir: str, protected: tuple[str, ...]) -> str:
+# Files that change how tests run rather than what the library does; never edited by an agent.
+HOOK_NAMES = {"conftest.py", "sitecustomize.py", "usercustomize.py"}
+
+
+def _check_path(
+    path: str, tests_dir: str, protected: tuple[str, ...], forbidden: tuple[str, ...] = ()
+) -> str:
     pure = PurePosixPath(path)
     if pure.is_absolute() or ".." in pure.parts or not pure.parts:
         raise EditError(f"{path}: path must be relative and inside the repository")
     top = pure.parts[0]
     if top == tests_dir or top in protected or top == ".git":
         raise EditError(f"{path}: edits under {top}/ are not allowed")
+    if pure.as_posix() in forbidden:
+        raise EditError(f"{path}: the test configuration is not editable")
+    if pure.name in HOOK_NAMES or pure.suffix == ".pth":
+        raise EditError(f"{path}: {pure.name} changes how tests run and is not editable")
     return pure.as_posix()
 
 
 def apply_edits(
-    files: dict[str, str], edits: list[dict], tests_dir: str, protected: tuple[str, ...]
+    files: dict[str, str],
+    edits: list[dict],
+    tests_dir: str,
+    protected: tuple[str, ...],
+    forbidden: tuple[str, ...] = (),
 ) -> dict[str, str]:
-    """The changed files after applying every edit; raises EditError naming the first problem."""
+    """The changed files after applying every edit; raises EditError naming the first problem.
+    forbidden: exact paths (the repo's pytest config) that may never be edited."""
     changed: dict[str, str] = {}
     for edit in edits:
-        path = _check_path(edit["path"], tests_dir, protected)
+        path = _check_path(edit["path"], tests_dir, protected, forbidden)
         current = changed.get(path, files.get(path))
         search, replace = edit["search"], edit["replace"]
         if not search.strip():
@@ -184,8 +200,9 @@ def solve(
     max_superseded: int = 0,
 ) -> dict:
     """max_superseded > 0 only for specs with a CHANGED requirement: up to that many existing
-    stable tests may fail with the patch (they assert the old behaviour) and are returned as
-    `superseded`; any more, a collection error or an empty patch still fails the attempt."""
+    stable tests may fail with the patch and are returned as `superseded` ({node id: failure
+    message}), but only if every one is an assertion failure in a test that exercises a touched
+    symbol (see `supersedable`). Anything else still fails the attempt."""
     msgs = messages(config, adapter, instruction, card, files)
     protected = (adapter.VENV_BIN.split("/", 1)[0],)
     attempts = []
@@ -193,21 +210,32 @@ def solve(
         reply = runner.run("solver_a", msgs)
         attempt: dict = {"cache_key": reply.cache_key}
         try:
-            changed = apply_edits(files, parse_edits(reply.text), adapter.TESTS_DIR, protected)
+            changed = apply_edits(
+                files,
+                parse_edits(reply.text),
+                adapter.TESTS_DIR,
+                protected,
+                (adapter.TEST_CONFIG,),
+            )
         except EditError as exc:
             attempt |= {"ok": False, "edit_error": str(exc)}
         else:
             attempt |= {"files": sorted(changed)} | check_in_container(
                 image, config["environment"]["workdir"], adapter, changed, stable
             )
+            # The reference patch passes the same guard as an agent's patch in test.sh.
+            guard = patch_guard.violations(attempt.get("patch", ""), adapter.TESTS_DIR)
+            if guard:
+                attempt |= {"ok": False, "error": "patch guard: " + "; ".join(guard)}
         failed = attempt.get("regressions_failed") or {}
-        superseded = sorted(failed)
+        superseded = {n: r.get("message", "") for n, r in failed.items()}
         tolerated = (
             not attempt["ok"]
             and attempt.get("patch")
             and not attempt.get("error")
             and not attempt.get("collection_errors")
             and 0 < len(failed) <= max_superseded
+            and all(supersedable(n, r, card, files) for n, r in failed.items())
         )
         attempts.append({k: v for k, v in attempt.items() if k != "patch"})
         if attempt["ok"] or tolerated:
@@ -215,7 +243,7 @@ def solve(
                 "ok": True,
                 "patch": attempt["patch"],
                 "changed": changed,
-                "superseded": superseded if tolerated else [],
+                "superseded": superseded if tolerated else {},
                 "attempts": attempts,
             }
         msgs = [
@@ -224,6 +252,35 @@ def solve(
             {"role": "user", "content": feedback(attempt)},
         ]
     return {"ok": False, "patch": "", "attempts": attempts}
+
+
+def _test_source(nodeid: str, files: dict[str, str]) -> str:
+    """Source of the test function a node ID names (top level or inside a class), or ""."""
+    path, _, rest = nodeid.partition("::")
+    if path not in files:
+        return ""
+    names = rest.split("[", 1)[0].split("::")
+    nodes = ast.parse(files[path]).body
+    node = None
+    for name in names:
+        node = next((n for n in nodes if getattr(n, "name", None) == name), None)
+        if node is None:
+            return ""
+        nodes = getattr(node, "body", [])
+    return ast.get_source_segment(files[path], node) or ""
+
+
+def supersedable(nodeid: str, record: dict, card: dict, files: dict[str, str]) -> bool:
+    """An existing test may move to superseded.json only if it failed on an assertion (it
+    asserts the old behaviour) and its source names one of the card's touched symbols."""
+    if record.get("outcome") != "failed" or record.get("kind") != "assertion":
+        return False
+    names = set()
+    for symbol in card.get("touched_symbols", []):
+        parts = symbol.split(".")
+        names.add(parts[-2] if parts[-1] == "__init__" and len(parts) > 1 else parts[-1])
+    source = _test_source(nodeid, files)
+    return any(re.search(rf"(?<![\w]){re.escape(n)}(?![\w])", source) for n in names if n)
 
 
 def stable_ids(root: Path) -> list[str]:
