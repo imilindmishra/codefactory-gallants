@@ -22,7 +22,8 @@
    "line": 314,
    "mutated": "''",
    "original": "\"\"\"The terminal output split into lines, without line endings.\n\n        A trailing newline does not produce an empty last line, and an empty\n        output gives an empty list.\n\n        .. versionadded:: 8.6\n        \"\"\"",
-   "path": "src/click/testing.py"
+   "path": "src/click/testing.py",
+   "stub": false
   },
   {
    "col": 8,
@@ -35,7 +36,8 @@
    "line": 314,
    "mutated": "pass",
    "original": "\"\"\"The terminal output split into lines, without line endings.\n\n        A trailing newline does not produce an empty last line, and an empty\n        output gives an empty list.\n\n        .. versionadded:: 8.6\n        \"\"\"",
-   "path": "src/click/testing.py"
+   "path": "src/click/testing.py",
+   "stub": true
   },
   {
    "col": 8,
@@ -57,14 +59,37 @@
    "line": 321,
    "mutated": "return None",
    "original": "return self.output.splitlines()",
-   "path": "src/click/testing.py"
+   "path": "src/click/testing.py",
+   "stub": false
+  },
+  {
+   "col": 8,
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -320,3 +320,3 @@\n         \"\"\"\n-        return self.output.splitlines()\n+        return []\n \n",
+   "equivalent": null,
+   "family": "return_replacement",
+   "id": "m004",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_output_lines.py::test_r1_output_lines_includes_stderr_like_output",
+    "tests/test_factory_output_lines.py::test_r1_output_lines_splits_terminal_output[keeps-inner-whitespace]",
+    "tests/test_factory_output_lines.py::test_r1_output_lines_splits_terminal_output[no-final-newline]",
+    "tests/test_factory_output_lines.py::test_r1_output_lines_splits_terminal_output[two-lines]",
+    "tests/test_factory_output_lines.py::test_r2_property_matches_the_lines_that_were_echoed",
+    "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[blank-line-kept]",
+    "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[single-trailing-newline]"
+   ],
+   "line": 321,
+   "mutated": "return []",
+   "original": "return self.output.splitlines()",
+   "path": "src/click/testing.py",
+   "stub": true
   },
   {
    "col": 8,
    "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -320,3 +320,3 @@\n         \"\"\"\n-        return self.output.splitlines()\n+        pass\n \n",
    "equivalent": null,
    "family": "statement_deletion",
-   "id": "m004",
+   "id": "m005",
    "killed": true,
    "killed_by": [
     "tests/test_factory_output_lines.py::test_r1_output_lines_includes_stderr_like_output",
@@ -79,12 +104,13 @@
    "line": 321,
    "mutated": "pass",
    "original": "return self.output.splitlines()",
-   "path": "src/click/testing.py"
+   "path": "src/click/testing.py",
+   "stub": false
   }
  ],
  "provenance": {
-  "factory_commit": "4eec7c19a963035e51f97aac7cd5dfe95129ecbb",
-  "factory_source_sha256": "585ed83ce575c94be94c71658c761a29725a5652c7e76f0d3c1c0e7f2c3620a1",
+  "factory_commit": "87493a7c3f3954c391742cd73056dd72f407c5fc",
+  "factory_source_sha256": "94356f31c5afc3f67e18fa2e3dead4ee53c20d3d62a8d669c869b117e9fbfc3c",
   "generated_by": "hand-written fixture",
   "package": "golden-output-lines",
   "package_sha256": "3438a121259f4be8a429dcc08b343b4b7fa45a6425e1e31c8e542f2dd16f8c98"

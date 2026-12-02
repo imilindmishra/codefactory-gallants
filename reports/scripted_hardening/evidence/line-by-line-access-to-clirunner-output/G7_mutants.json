@@ -3,13 +3,12 @@
   "tests/test_factory_output_lines.py::test_r1_output_lines_includes_stderr_like_output": "passed",
   "tests/test_factory_output_lines.py::test_r1_output_lines_splits_terminal_output[keeps-inner-whitespace]": "passed",
   "tests/test_factory_output_lines.py::test_r1_output_lines_splits_terminal_output[two-lines]": "passed",
+  "tests/test_factory_output_lines.py::test_r2_no_final_newline_keeps_the_last_line": "passed",
   "tests/test_factory_output_lines.py::test_r2_property_matches_the_lines_that_were_echoed": "passed",
   "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[blank-line-kept]": "passed",
   "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[empty]": "passed",
   "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[single-trailing-newline]": "passed",
-  "tests/test_factory_output_lines.py::test_r3_output_is_unchanged": "passed",
-  "tests/test_factory_output_lines_hardening.py::test_r2_no_final_newline_keeps_the_last_line[one-line]": "passed",
-  "tests/test_factory_output_lines_hardening.py::test_r2_no_final_newline_keeps_the_last_line[two-lines]": "passed"
+  "tests/test_factory_output_lines.py::test_r3_output_is_unchanged": "passed"
  },
  "mutants": [
   {
@@ -23,7 +22,8 @@
    "line": 314,
    "mutated": "''",
    "original": "\"\"\"The terminal output split into lines, without line endings.\n\n        A trailing newline does not produce an empty last line, and an empty\n        output gives an empty list.\n\n        .. versionadded:: 8.6\n        \"\"\"",
-   "path": "src/click/testing.py"
+   "path": "src/click/testing.py",
+   "stub": false
   },
   {
    "col": 8,
@@ -36,7 +36,8 @@
    "line": 314,
    "mutated": "pass",
    "original": "\"\"\"The terminal output split into lines, without line endings.\n\n        A trailing newline does not produce an empty last line, and an empty\n        output gives an empty list.\n\n        .. versionadded:: 8.6\n        \"\"\"",
-   "path": "src/click/testing.py"
+   "path": "src/click/testing.py",
+   "stub": true
   },
   {
    "col": 8,
@@ -49,17 +50,17 @@
     "tests/test_factory_output_lines.py::test_r1_output_lines_includes_stderr_like_output",
     "tests/test_factory_output_lines.py::test_r1_output_lines_splits_terminal_output[keeps-inner-whitespace]",
     "tests/test_factory_output_lines.py::test_r1_output_lines_splits_terminal_output[two-lines]",
+    "tests/test_factory_output_lines.py::test_r2_no_final_newline_keeps_the_last_line",
     "tests/test_factory_output_lines.py::test_r2_property_matches_the_lines_that_were_echoed",
     "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[blank-line-kept]",
     "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[empty]",
-    "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[single-trailing-newline]",
-    "tests/test_factory_output_lines_hardening.py::test_r2_no_final_newline_keeps_the_last_line[one-line]",
-    "tests/test_factory_output_lines_hardening.py::test_r2_no_final_newline_keeps_the_last_line[two-lines]"
+    "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[single-trailing-newline]"
    ],
    "line": 321,
    "mutated": "pass",
    "original": "lines = self.output.split(\"\\n\")",
-   "path": "src/click/testing.py"
+   "path": "src/click/testing.py",
+   "stub": true
   },
   {
    "col": 34,
@@ -72,17 +73,17 @@
     "tests/test_factory_output_lines.py::test_r1_output_lines_includes_stderr_like_output",
     "tests/test_factory_output_lines.py::test_r1_output_lines_splits_terminal_output[keeps-inner-whitespace]",
     "tests/test_factory_output_lines.py::test_r1_output_lines_splits_terminal_output[two-lines]",
+    "tests/test_factory_output_lines.py::test_r2_no_final_newline_keeps_the_last_line",
     "tests/test_factory_output_lines.py::test_r2_property_matches_the_lines_that_were_echoed",
     "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[blank-line-kept]",
     "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[empty]",
-    "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[single-trailing-newline]",
-    "tests/test_factory_output_lines_hardening.py::test_r2_no_final_newline_keeps_the_last_line[one-line]",
-    "tests/test_factory_output_lines_hardening.py::test_r2_no_final_newline_keeps_the_last_line[two-lines]"
+    "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[single-trailing-newline]"
    ],
    "line": 321,
    "mutated": "''",
    "original": "\"\\n\"",
-   "path": "src/click/testing.py"
+   "path": "src/click/testing.py",
+   "stub": false
   },
   {
    "col": 8,
@@ -95,17 +96,17 @@
     "tests/test_factory_output_lines.py::test_r1_output_lines_includes_stderr_like_output",
     "tests/test_factory_output_lines.py::test_r1_output_lines_splits_terminal_output[keeps-inner-whitespace]",
     "tests/test_factory_output_lines.py::test_r1_output_lines_splits_terminal_output[two-lines]",
+    "tests/test_factory_output_lines.py::test_r2_no_final_newline_keeps_the_last_line",
     "tests/test_factory_output_lines.py::test_r2_property_matches_the_lines_that_were_echoed",
     "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[blank-line-kept]",
     "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[empty]",
-    "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[single-trailing-newline]",
-    "tests/test_factory_output_lines_hardening.py::test_r2_no_final_newline_keeps_the_last_line[one-line]",
-    "tests/test_factory_output_lines_hardening.py::test_r2_no_final_newline_keeps_the_last_line[two-lines]"
+    "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[single-trailing-newline]"
    ],
    "line": 322,
    "mutated": "not (self.output.endswith('\\n') or not self.output)",
    "original": "self.output.endswith(\"\\n\") or not self.output",
-   "path": "src/click/testing.py"
+   "path": "src/click/testing.py",
+   "stub": false
   },
   {
    "col": 11,
@@ -126,7 +127,8 @@
    "line": 322,
    "mutated": "self.output.endswith('\\n') and (not self.output)",
    "original": "self.output.endswith(\"\\n\") or not self.output",
-   "path": "src/click/testing.py"
+   "path": "src/click/testing.py",
+   "stub": false
   },
   {
    "col": 32,
@@ -136,13 +138,13 @@
    "id": "m007",
    "killed": true,
    "killed_by": [
-    "tests/test_factory_output_lines_hardening.py::test_r2_no_final_newline_keeps_the_last_line[one-line]",
-    "tests/test_factory_output_lines_hardening.py::test_r2_no_final_newline_keeps_the_last_line[two-lines]"
+    "tests/test_factory_output_lines.py::test_r2_no_final_newline_keeps_the_last_line"
    ],
    "line": 322,
    "mutated": "''",
    "original": "\"\\n\"",
-   "path": "src/click/testing.py"
+   "path": "src/click/testing.py",
+   "stub": false
   },
   {
    "col": 41,
@@ -152,14 +154,14 @@
    "id": "m008",
    "killed": true,
    "killed_by": [
-    "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[empty]",
-    "tests/test_factory_output_lines_hardening.py::test_r2_no_final_newline_keeps_the_last_line[one-line]",
-    "tests/test_factory_output_lines_hardening.py::test_r2_no_final_newline_keeps_the_last_line[two-lines]"
+    "tests/test_factory_output_lines.py::test_r2_no_final_newline_keeps_the_last_line",
+    "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[empty]"
    ],
    "line": 322,
    "mutated": "self.output",
    "original": "not self.output",
-   "path": "src/click/testing.py"
+   "path": "src/click/testing.py",
+   "stub": false
   },
   {
    "col": 12,
@@ -180,7 +182,8 @@
    "line": 323,
    "mutated": "pass",
    "original": "lines.pop()",
-   "path": "src/click/testing.py"
+   "path": "src/click/testing.py",
+   "stub": true
   },
   {
    "col": 8,
@@ -193,47 +196,69 @@
     "tests/test_factory_output_lines.py::test_r1_output_lines_includes_stderr_like_output",
     "tests/test_factory_output_lines.py::test_r1_output_lines_splits_terminal_output[keeps-inner-whitespace]",
     "tests/test_factory_output_lines.py::test_r1_output_lines_splits_terminal_output[two-lines]",
+    "tests/test_factory_output_lines.py::test_r2_no_final_newline_keeps_the_last_line",
     "tests/test_factory_output_lines.py::test_r2_property_matches_the_lines_that_were_echoed",
     "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[blank-line-kept]",
     "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[empty]",
-    "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[single-trailing-newline]",
-    "tests/test_factory_output_lines_hardening.py::test_r2_no_final_newline_keeps_the_last_line[one-line]",
-    "tests/test_factory_output_lines_hardening.py::test_r2_no_final_newline_keeps_the_last_line[two-lines]"
+    "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[single-trailing-newline]"
    ],
    "line": 324,
    "mutated": "return None",
    "original": "return lines",
-   "path": "src/click/testing.py"
+   "path": "src/click/testing.py",
+   "stub": false
   },
   {
    "col": 8,
-   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -323,3 +323,3 @@\n             lines.pop()\n-        return lines\n+        pass\n \n",
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -323,3 +323,3 @@\n             lines.pop()\n-        return lines\n+        return []\n \n",
    "equivalent": null,
-   "family": "statement_deletion",
+   "family": "return_replacement",
    "id": "m011",
    "killed": true,
    "killed_by": [
     "tests/test_factory_output_lines.py::test_r1_output_lines_includes_stderr_like_output",
     "tests/test_factory_output_lines.py::test_r1_output_lines_splits_terminal_output[keeps-inner-whitespace]",
     "tests/test_factory_output_lines.py::test_r1_output_lines_splits_terminal_output[two-lines]",
+    "tests/test_factory_output_lines.py::test_r2_no_final_newline_keeps_the_last_line",
+    "tests/test_factory_output_lines.py::test_r2_property_matches_the_lines_that_were_echoed",
+    "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[blank-line-kept]",
+    "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[single-trailing-newline]"
+   ],
+   "line": 324,
+   "mutated": "return []",
+   "original": "return lines",
+   "path": "src/click/testing.py",
+   "stub": true
+  },
+  {
+   "col": 8,
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -323,3 +323,3 @@\n             lines.pop()\n-        return lines\n+        pass\n \n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m012",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_output_lines.py::test_r1_output_lines_includes_stderr_like_output",
+    "tests/test_factory_output_lines.py::test_r1_output_lines_splits_terminal_output[keeps-inner-whitespace]",
+    "tests/test_factory_output_lines.py::test_r1_output_lines_splits_terminal_output[two-lines]",
+    "tests/test_factory_output_lines.py::test_r2_no_final_newline_keeps_the_last_line",
     "tests/test_factory_output_lines.py::test_r2_property_matches_the_lines_that_were_echoed",
     "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[blank-line-kept]",
     "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[empty]",
-    "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[single-trailing-newline]",
-    "tests/test_factory_output_lines_hardening.py::test_r2_no_final_newline_keeps_the_last_line[one-line]",
-    "tests/test_factory_output_lines_hardening.py::test_r2_no_final_newline_keeps_the_last_line[two-lines]"
+    "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[single-trailing-newline]"
    ],
    "line": 324,
    "mutated": "pass",
    "original": "return lines",
-   "path": "src/click/testing.py"
+   "path": "src/click/testing.py",
+   "stub": false
   }
  ],
  "provenance": {
-  "factory_commit": "4eec7c19a963035e51f97aac7cd5dfe95129ecbb",
-  "factory_source_sha256": "585ed83ce575c94be94c71658c761a29725a5652c7e76f0d3c1c0e7f2c3620a1",
+  "factory_commit": "deeadf126a575a6bd7f563bbc5dd8e38d9069a80",
+  "factory_source_sha256": "94356f31c5afc3f67e18fa2e3dead4ee53c20d3d62a8d669c869b117e9fbfc3c",
   "generated_by": "scripted",
   "package": "line-by-line-access-to-clirunner-output",
-  "package_sha256": "d29c06a8bfe9b30976d0d86b9b0484e42418d63e438dfb94f3261739b818fed3"
+  "package_sha256": "53aad149c5d9f1faf1b4dd8992d00af72aa58449371348ce0969f68c056076c5"
  }
 }

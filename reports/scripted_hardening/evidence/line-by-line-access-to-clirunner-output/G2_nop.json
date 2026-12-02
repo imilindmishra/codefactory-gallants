@@ -21,6 +21,12 @@
    "outcome": "failed",
    "type": "AttributeError"
   },
+  "tests/test_factory_output_lines.py::test_r2_no_final_newline_keeps_the_last_line": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
   "tests/test_factory_output_lines.py::test_r2_property_matches_the_lines_that_were_echoed": {
    "kind": "missing_symbol",
    "message": "AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?",
@@ -44,22 +50,10 @@
    "message": "AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?",
    "outcome": "failed",
    "type": "AttributeError"
-  },
-  "tests/test_factory_output_lines_hardening.py::test_r2_no_final_newline_keeps_the_last_line[one-line]": {
-   "kind": "missing_symbol",
-   "message": "AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?",
-   "outcome": "failed",
-   "type": "AttributeError"
-  },
-  "tests/test_factory_output_lines_hardening.py::test_r2_no_final_newline_keeps_the_last_line[two-lines]": {
-   "kind": "missing_symbol",
-   "message": "AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?",
-   "outcome": "failed",
-   "type": "AttributeError"
   }
  },
  "fail_to_pass_counts": {
-  "failed:missing_symbol": 9
+  "failed:missing_symbol": 8
  },
  "harbor_exit_code": 0,
  "junit_found": true,
@@ -69,13 +63,13 @@
  },
  "pass_to_pass_not_passed": {},
  "provenance": {
-  "factory_commit": "4eec7c19a963035e51f97aac7cd5dfe95129ecbb",
-  "factory_source_sha256": "585ed83ce575c94be94c71658c761a29725a5652c7e76f0d3c1c0e7f2c3620a1",
+  "factory_commit": "deeadf126a575a6bd7f563bbc5dd8e38d9069a80",
+  "factory_source_sha256": "94356f31c5afc3f67e18fa2e3dead4ee53c20d3d62a8d669c869b117e9fbfc3c",
   "generated_by": "scripted",
   "package": "line-by-line-access-to-clirunner-output",
-  "package_sha256": "d29c06a8bfe9b30976d0d86b9b0484e42418d63e438dfb94f3261739b818fed3"
+  "package_sha256": "53aad149c5d9f1faf1b4dd8992d00af72aa58449371348ce0969f68c056076c5"
  },
- "reported_ids_sha256": "8d4b3caf52fa7b899dec6bc23e01509cf87d648ea6677d3197658e8462003846",
+ "reported_ids_sha256": "83453c0e0813b18bbe99e0e5e5a8f066ccb068381e35499c19d554d40205115d",
  "reward": 0.0,
  "reward_consistent": true,
  "reward_recomputed": 0.0,

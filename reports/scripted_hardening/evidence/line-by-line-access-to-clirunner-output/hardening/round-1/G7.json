@@ -5,21 +5,25 @@
    "pass": true
   },
   "every_new_test_function_fails_a_stub": {
-   "detail": {},
-   "pass": true
+   "detail": {
+    "R2": [
+     "tests/test_factory_output_lines.py::test_r2_result_has_output_lines"
+    ]
+   },
+   "pass": false
   },
   "mutants_generated": {
    "detail": {
     "equivalent": 2,
-    "total": 11
+    "total": 12
    },
    "pass": true
   },
   "triaged_kill_rate_at_least_90_percent": {
    "detail": {
     "equivalent": 2,
-    "killed": 8,
-    "raw": 0.7273,
+    "killed": 9,
+    "raw": 0.75,
     "survivors": [
      {
       "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -321,3 +321,3 @@\n         lines = self.output.split(\"\\n\")\n-        if self.output.endswith(\"\\n\") or not self.output:\n+        if self.output.endswith('') or not self.output:\n             lines.pop()\n",
@@ -28,23 +32,23 @@
       "line": 322
      }
     ],
-    "total": 11,
-    "triaged": 0.8889
+    "total": 12,
+    "triaged": 0.9
    },
-   "pass": false
+   "pass": true
   }
  },
  "gate": "G7",
  "pass": false,
  "provenance": {
-  "factory_commit": "4eec7c19a963035e51f97aac7cd5dfe95129ecbb",
-  "factory_source_sha256": "585ed83ce575c94be94c71658c761a29725a5652c7e76f0d3c1c0e7f2c3620a1",
+  "factory_commit": "deeadf126a575a6bd7f563bbc5dd8e38d9069a80",
+  "factory_source_sha256": "94356f31c5afc3f67e18fa2e3dead4ee53c20d3d62a8d669c869b117e9fbfc3c",
   "generated_by": "scripted",
   "package": "line-by-line-access-to-clirunner-output",
-  "package_sha256": "361b03741d84f9edc49d36d7b8875479e80bb1f4bac76f3411a30e690bf6c719"
+  "package_sha256": "fb0b6ee0c0369a34c260f54d7bde0101854994a812f76529d98794b82c5e3db2"
  },
  "scores": {
-  "raw": 0.7273,
-  "triaged": 0.8889
+  "raw": 0.75,
+  "triaged": 0.9
  }
 }

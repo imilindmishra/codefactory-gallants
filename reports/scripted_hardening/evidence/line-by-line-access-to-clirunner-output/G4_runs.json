@@ -59,11 +59,11 @@
   }
  },
  "provenance": {
-  "factory_commit": "4eec7c19a963035e51f97aac7cd5dfe95129ecbb",
-  "factory_source_sha256": "585ed83ce575c94be94c71658c761a29725a5652c7e76f0d3c1c0e7f2c3620a1",
+  "factory_commit": "deeadf126a575a6bd7f563bbc5dd8e38d9069a80",
+  "factory_source_sha256": "94356f31c5afc3f67e18fa2e3dead4ee53c20d3d62a8d669c869b117e9fbfc3c",
   "generated_by": "scripted",
   "package": "line-by-line-access-to-clirunner-output",
-  "package_sha256": "d29c06a8bfe9b30976d0d86b9b0484e42418d63e438dfb94f3261739b818fed3"
+  "package_sha256": "53aad149c5d9f1faf1b4dd8992d00af72aa58449371348ce0969f68c056076c5"
  },
  "runs": [
   {
@@ -2055,6 +2055,12 @@
      "outcome": "failed",
      "type": "AttributeError"
     },
+    "tests/test_factory_output_lines.py::test_r2_no_final_newline_keeps_the_last_line": {
+     "kind": "missing_symbol",
+     "message": "AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?",
+     "outcome": "failed",
+     "type": "AttributeError"
+    },
     "tests/test_factory_output_lines.py::test_r2_property_matches_the_lines_that_were_echoed": {
      "kind": "missing_symbol",
      "message": "AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?",
@@ -2081,18 +2087,6 @@
     },
     "tests/test_factory_output_lines.py::test_r3_output_is_unchanged": {
      "outcome": "passed"
-    },
-    "tests/test_factory_output_lines_hardening.py::test_r2_no_final_newline_keeps_the_last_line[one-line]": {
-     "kind": "missing_symbol",
-     "message": "AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?",
-     "outcome": "failed",
-     "type": "AttributeError"
-    },
-    "tests/test_factory_output_lines_hardening.py::test_r2_no_final_newline_keeps_the_last_line[two-lines]": {
-     "kind": "missing_symbol",
-     "message": "AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?",
-     "outcome": "failed",
-     "type": "AttributeError"
     },
     "tests/test_formatting.py::test_basic_functionality": {
      "outcome": "passed"
@@ -9255,6 +9249,9 @@
     "tests/test_factory_output_lines.py::test_r1_output_lines_splits_terminal_output[two-lines]": {
      "outcome": "passed"
     },
+    "tests/test_factory_output_lines.py::test_r2_no_final_newline_keeps_the_last_line": {
+     "outcome": "passed"
+    },
     "tests/test_factory_output_lines.py::test_r2_property_matches_the_lines_that_were_echoed": {
      "outcome": "passed"
     },
@@ -9268,12 +9265,6 @@
      "outcome": "passed"
     },
     "tests/test_factory_output_lines.py::test_r3_output_is_unchanged": {
-     "outcome": "passed"
-    },
-    "tests/test_factory_output_lines_hardening.py::test_r2_no_final_newline_keeps_the_last_line[one-line]": {
-     "outcome": "passed"
-    },
-    "tests/test_factory_output_lines_hardening.py::test_r2_no_final_newline_keeps_the_last_line[two-lines]": {
      "outcome": "passed"
     },
     "tests/test_formatting.py::test_basic_functionality": {
@@ -16446,6 +16437,12 @@
      "outcome": "failed",
      "type": "AttributeError"
     },
+    "tests/test_factory_output_lines.py::test_r2_no_final_newline_keeps_the_last_line": {
+     "kind": "missing_symbol",
+     "message": "AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?",
+     "outcome": "failed",
+     "type": "AttributeError"
+    },
     "tests/test_factory_output_lines.py::test_r2_property_matches_the_lines_that_were_echoed": {
      "kind": "missing_symbol",
      "message": "AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?",
@@ -16472,18 +16469,6 @@
     },
     "tests/test_factory_output_lines.py::test_r3_output_is_unchanged": {
      "outcome": "passed"
-    },
-    "tests/test_factory_output_lines_hardening.py::test_r2_no_final_newline_keeps_the_last_line[one-line]": {
-     "kind": "missing_symbol",
-     "message": "AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?",
-     "outcome": "failed",
-     "type": "AttributeError"
-    },
-    "tests/test_factory_output_lines_hardening.py::test_r2_no_final_newline_keeps_the_last_line[two-lines]": {
-     "kind": "missing_symbol",
-     "message": "AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?",
-     "outcome": "failed",
-     "type": "AttributeError"
     },
     "tests/test_formatting.py::test_basic_functionality": {
      "outcome": "passed"
@@ -23646,6 +23631,9 @@
     "tests/test_factory_output_lines.py::test_r1_output_lines_splits_terminal_output[two-lines]": {
      "outcome": "passed"
     },
+    "tests/test_factory_output_lines.py::test_r2_no_final_newline_keeps_the_last_line": {
+     "outcome": "passed"
+    },
     "tests/test_factory_output_lines.py::test_r2_property_matches_the_lines_that_were_echoed": {
      "outcome": "passed"
     },
@@ -23659,12 +23647,6 @@
      "outcome": "passed"
     },
     "tests/test_factory_output_lines.py::test_r3_output_is_unchanged": {
-     "outcome": "passed"
-    },
-    "tests/test_factory_output_lines_hardening.py::test_r2_no_final_newline_keeps_the_last_line[one-line]": {
-     "outcome": "passed"
-    },
-    "tests/test_factory_output_lines_hardening.py::test_r2_no_final_newline_keeps_the_last_line[two-lines]": {
      "outcome": "passed"
     },
     "tests/test_formatting.py::test_basic_functionality": {
@@ -30837,6 +30819,12 @@
      "outcome": "failed",
      "type": "AttributeError"
     },
+    "tests/test_factory_output_lines.py::test_r2_no_final_newline_keeps_the_last_line": {
+     "kind": "missing_symbol",
+     "message": "AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?",
+     "outcome": "failed",
+     "type": "AttributeError"
+    },
     "tests/test_factory_output_lines.py::test_r2_property_matches_the_lines_that_were_echoed": {
      "kind": "missing_symbol",
      "message": "AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?",
@@ -30863,18 +30851,6 @@
     },
     "tests/test_factory_output_lines.py::test_r3_output_is_unchanged": {
      "outcome": "passed"
-    },
-    "tests/test_factory_output_lines_hardening.py::test_r2_no_final_newline_keeps_the_last_line[one-line]": {
-     "kind": "missing_symbol",
-     "message": "AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?",
-     "outcome": "failed",
-     "type": "AttributeError"
-    },
-    "tests/test_factory_output_lines_hardening.py::test_r2_no_final_newline_keeps_the_last_line[two-lines]": {
-     "kind": "missing_symbol",
-     "message": "AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?",
-     "outcome": "failed",
-     "type": "AttributeError"
     },
     "tests/test_formatting.py::test_basic_functionality": {
      "outcome": "passed"
@@ -38037,6 +38013,9 @@
     "tests/test_factory_output_lines.py::test_r1_output_lines_splits_terminal_output[two-lines]": {
      "outcome": "passed"
     },
+    "tests/test_factory_output_lines.py::test_r2_no_final_newline_keeps_the_last_line": {
+     "outcome": "passed"
+    },
     "tests/test_factory_output_lines.py::test_r2_property_matches_the_lines_that_were_echoed": {
      "outcome": "passed"
     },
@@ -38050,12 +38029,6 @@
      "outcome": "passed"
     },
     "tests/test_factory_output_lines.py::test_r3_output_is_unchanged": {
-     "outcome": "passed"
-    },
-    "tests/test_factory_output_lines_hardening.py::test_r2_no_final_newline_keeps_the_last_line[one-line]": {
-     "outcome": "passed"
-    },
-    "tests/test_factory_output_lines_hardening.py::test_r2_no_final_newline_keeps_the_last_line[two-lines]": {
      "outcome": "passed"
     },
     "tests/test_formatting.py::test_basic_functionality": {
@@ -43264,6 +43237,12 @@
      "outcome": "failed",
      "type": "AttributeError"
     },
+    "tests/test_factory_output_lines.py::test_r2_no_final_newline_keeps_the_last_line": {
+     "kind": "missing_symbol",
+     "message": "AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?",
+     "outcome": "failed",
+     "type": "AttributeError"
+    },
     "tests/test_factory_output_lines.py::test_r2_property_matches_the_lines_that_were_echoed": {
      "kind": "missing_symbol",
      "message": "AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?",
@@ -43283,18 +43262,6 @@
      "type": "AttributeError"
     },
     "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[single-trailing-newline]": {
-     "kind": "missing_symbol",
-     "message": "AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?",
-     "outcome": "failed",
-     "type": "AttributeError"
-    },
-    "tests/test_factory_output_lines_hardening.py::test_r2_no_final_newline_keeps_the_last_line[one-line]": {
-     "kind": "missing_symbol",
-     "message": "AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?",
-     "outcome": "failed",
-     "type": "AttributeError"
-    },
-    "tests/test_factory_output_lines_hardening.py::test_r2_no_final_newline_keeps_the_last_line[two-lines]": {
      "kind": "missing_symbol",
      "message": "AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?",
      "outcome": "failed",
@@ -43319,6 +43286,9 @@
     "tests/test_factory_output_lines.py::test_r1_output_lines_splits_terminal_output[two-lines]": {
      "outcome": "passed"
     },
+    "tests/test_factory_output_lines.py::test_r2_no_final_newline_keeps_the_last_line": {
+     "outcome": "passed"
+    },
     "tests/test_factory_output_lines.py::test_r2_property_matches_the_lines_that_were_echoed": {
      "outcome": "passed"
     },
@@ -43329,12 +43299,6 @@
      "outcome": "passed"
     },
     "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[single-trailing-newline]": {
-     "outcome": "passed"
-    },
-    "tests/test_factory_output_lines_hardening.py::test_r2_no_final_newline_keeps_the_last_line[one-line]": {
-     "outcome": "passed"
-    },
-    "tests/test_factory_output_lines_hardening.py::test_r2_no_final_newline_keeps_the_last_line[two-lines]": {
      "outcome": "passed"
     }
    },

@@ -1,0 +1,34 @@
+{
+ "provenance": {
+  "factory_commit": "deeadf126a575a6bd7f563bbc5dd8e38d9069a80",
+  "factory_source_sha256": "94356f31c5afc3f67e18fa2e3dead4ee53c20d3d62a8d669c869b117e9fbfc3c",
+  "generated_by": "scripted",
+  "package": "line-by-line-access-to-clirunner-output",
+  "package_sha256": "fb0b6ee0c0369a34c260f54d7bde0101854994a812f76529d98794b82c5e3db2"
+ },
+ "results": {
+  "R1": {
+   "attempts": [
+    {
+     "cache_key": "f5ea72f6175ef132cfd54ae05d75b418209d3710b1d6a35170e0082e68747afb",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R1.patch",
+   "requirement": "R1"
+  },
+  "R2": {
+   "attempts": [
+    {
+     "cache_key": "06620e6efea5bf00da9d31c4b63e8fd40f504520d66c11ec025290194a93325b",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R2.patch",
+   "requirement": "R2"
+  }
+ },
+ "runner": "scripted"
+}
