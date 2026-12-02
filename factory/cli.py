@@ -355,6 +355,20 @@ def cmd_reproduce(root: Path, tasks_dir: Path, scratch: Path, scripted: Path | N
     return 0 if ok else 1
 
 
+def cmd_delta(root: Path, run_a: Path, run_b: Path, out: Path) -> int:
+    from factory import delta
+
+    for run in (run_a, run_b):
+        if not (root / run).is_dir():
+            raise UsageError(f"{run} is not a run directory (tasks/, evidence/, reports/)")
+    data, text = delta.report(root / run_a, root / run_b)
+    (root / out).parent.mkdir(parents=True, exist_ok=True)
+    (root / out).write_text(text)
+    (root / out).with_suffix(".json").write_text(json.dumps(data, indent=1) + "\n")
+    print(f"DELTA: {'identical' if data['identical'] else 'differs'} -> {out}")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="factory", description="Generates and validates Harbor feature-development tasks."
@@ -435,6 +449,11 @@ def build_parser() -> argparse.ArgumentParser:
     rep.add_argument("--scratch", type=Path, default=Path("build/reproduce"))
     rep.add_argument("--scripted", type=Path, help="hand-written replies instead of the cache")
     rep.set_defaults(func=cmd_reproduce)
+    dl = sub.add_parser("delta", help="what differs between two generation runs (6.3)")
+    dl.add_argument("run_a", type=Path)
+    dl.add_argument("run_b", type=Path)
+    dl.add_argument("--out", type=Path, default=Path("reports/delta.md"))
+    dl.set_defaults(func=cmd_delta)
     val = sub.add_parser("validate", help="run gates on a task package; writes gate evidence")
     val.add_argument("task_dir", type=Path)
     val.add_argument(
