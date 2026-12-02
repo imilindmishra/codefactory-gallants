@@ -56,6 +56,13 @@ DOC_PATHS = ("docs", "examples", "CHANGES.md", "README.md")
 TESTS_DIR = "tests"
 TEST_CONFIG = "pyproject.toml"
 
+# Test-writing rules that name repo APIs (the generic test-writer stage reads them from here):
+# calls a generated test may not make, calls that render wrapped output, and the settings that
+# pin the width for those (PROMPT.md section 4: "set terminal width explicitly where output wraps").
+BANNED_TEST_CALLS = ("isolated_filesystem",)
+WRAPPING_CALLS = ("--help", "get_help", "format_help", "get_usage", "echo_via_pager", "wrap_text")
+WIDTH_SETTINGS = ("terminal_width", "max_content_width", "COLUMNS", "width=")
+
 # Extra arguments for a random-order run in the validation image; {seed} is filled in.
 RANDOM_ORDER_ARGS = ("-p", "randomly", "--randomly-seed={seed}")
 

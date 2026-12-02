@@ -24,6 +24,7 @@ KNOWN = {s["name"] for s in json.loads((REPO / "reports" / "mine.json").read_tex
 def problems(files, existing=frozenset({"tests/test_basic.py"})):
     return testgen.check(
         files,
+        rules=ADAPTER,
         existing=set(existing),
         tests_dir="tests",
         package="click",
@@ -61,17 +62,17 @@ def with_line(line, at_top=False):
         (with_line("import requests", at_top=True), "module-level import of requests"),
         (
             with_line("@pytest.mark.parametrize('x', [1, 2])\ndef test_r1_more(x):\n    pass"),
-            "parametrize without explicit ids=",
+            "parametrize needs ids=[...] of literal strings",
         ),
         (
             with_line(
                 "def test_r1_fs(runner):\n    with runner.isolated_filesystem():\n        pass"
             ),
-            "use tmp_path, not isolated_filesystem",
+            "isolated_filesystem is not allowed",
         ),
         (
             {GOLDEN_PATH: GOLDEN_TESTS.replace("random.Random(20261206)", "random.Random()")},
-            "no property-style test",
+            "(a property-style test)",
         ),
         (
             with_line(
@@ -145,6 +146,7 @@ def run_writer(tmp_path, image_and_files, replies):
         ar.record_fixture(fixtures, CONFIG, "testgen_b", msgs, reply)
         found = testgen.check(
             testgen.parse_files(reply),
+            rules=ADAPTER,
             existing=existing,
             tests_dir="tests",
             package="click",
@@ -199,3 +201,111 @@ def test_rejected_attempt_is_retried_with_its_problems(tmp_path, image_and_files
     out = run_writer(tmp_path, image_and_files, [unseeded, block(GOLDEN_TESTS)])
     assert out["ok"] and len(out["attempts"]) == 2
     assert any("property-style" in p for p in out["attempts"][0]["problems"])
+
+
+# -- 3.12: the reviewer's evasions -----------------------------------------------------------
+def with_body(extra):
+    return {GOLDEN_PATH: GOLDEN_TESTS + "\n" + extra + "\n"}
+
+
+@pytest.mark.parametrize(
+    ("files", "problem"),
+    [
+        (
+            {GOLDEN_PATH: "if True:\n    from click.testing import output_lines\n" + GOLDEN_TESTS},
+            "module-level import of ['output_lines']",
+        ),
+        (
+            {
+                GOLDEN_PATH: "try:\n    import requests\nexcept ImportError:\n    pass\n"
+                + GOLDEN_TESTS
+            },
+            "module-level import of requests",
+        ),
+        (
+            with_body("@pytest.mark.parametrize('x', [1], ids=repr)\ndef test_r1_a(x):\n    pass"),
+            "parametrize needs ids=[...] of literal strings",
+        ),
+        (
+            with_body(
+                "IDS = ['a']\n@pytest.mark.parametrize('x', [1], ids=IDS)\n"
+                "def test_r1_b(x):\n    pass"
+            ),
+            "parametrize needs ids=[...] of literal strings",
+        ),
+        (
+            {
+                GOLDEN_PATH: GOLDEN_TESTS.replace(
+                    "rng = random.Random(20261206)",
+                    "random.Random(20261206)\n    rng = random.Random()",
+                )
+            },
+            "(a property-style test)",
+        ),
+        (
+            with_body("def test_r1_spelled():\n    assert _run('fir' + 'st').output_lines"),
+            "reuses the instruction's example input 'first'",
+        ),
+        (
+            with_body(
+                "def test_r1_help():\n    import click\n    from click.testing import "
+                "CliRunner\n    CliRunner().invoke(click.command()(lambda: None), ['--help'])"
+            ),
+            "renders wrapped output without setting the width",
+        ),
+    ],
+    ids=[
+        "import-inside-if",
+        "import-inside-try",
+        "ids-repr",
+        "ids-variable",
+        "unused-seeded-random",
+        "concatenated-example",
+        "help-without-width",
+    ],
+)
+def test_evasions_from_the_review_are_caught(files, problem):
+    found = problems(files)
+    assert any(problem in p for p in found), found
+
+
+def test_help_with_an_explicit_width_is_fine():
+    extra = (
+        "def test_r1_help():\n    import click\n    from click.testing import CliRunner\n"
+        "    CliRunner().invoke(click.command()(lambda: None), ['--help'], "
+        "terminal_width=60)"
+    )
+    assert problems(with_body(extra)) == []
+
+
+def test_checks_without_adapter_rules_still_apply_the_generic_ones():
+    found = testgen.check(
+        {
+            GOLDEN_PATH: GOLDEN_TESTS + "\ndef test_r1_x(runner):\n"
+            "    runner.isolated_filesystem()\n"
+        },
+        existing=set(),
+        tests_dir="tests",
+        package="click",
+        known=KNOWN,
+        requirements=REQS,
+        instruction=INSTRUCTION,
+    )
+    assert found == []  # the banned call is the adapter's rule, not a generic one
+
+
+def test_volatile_tool_output_gives_the_same_prompt_on_every_run():
+    from factory.agents.runner import stable_text
+
+    run1 = "ERROR collecting\n1 error in 0.07s\nat 0x7f3a2b9c1d00 /tmp/pytest-of-u/pytest-4/x"
+    run2 = "ERROR collecting\n1 error in 1.93s\nat 0x7f00deadbeef /tmp/pytest-of-u/pytest-9/x"
+    assert stable_text(run1) == stable_text(run2)
+    attempt = {
+        "error": "",
+        "regressions_failed": {
+            "tests/test_a.py::t": {"outcome": "failed", "message": "<A object at 0x7f3a2b9c1d00>"}
+        },
+    }
+    from factory.stages import solve as solve_stage
+
+    assert "0x<addr>" in solve_stage.feedback(attempt)

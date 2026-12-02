@@ -17,6 +17,7 @@ import sys
 import tempfile
 from pathlib import Path, PurePosixPath
 
+from factory.agents.runner import stable_text
 from factory.stages import solve
 
 PROMPT = Path(__file__).resolve().parent.parent / "prompts" / "testgen.md"
@@ -44,14 +45,78 @@ def _tests(tree: ast.Module) -> list[ast.FunctionDef]:
     return found
 
 
-def _module_imports(tree: ast.Module) -> list[tuple[str, list[str]]]:
+def _module_imports(tree: ast.Module) -> list[tuple[str, list[str], int]]:
+    """Every import that runs when the module loads: anywhere outside a function body, including
+    inside `if`, `try` or `with` blocks at module or class level."""
+    found = []
+
+    def visit(node: ast.AST) -> None:
+        for child in ast.iter_child_nodes(node):
+            if isinstance(child, ast.FunctionDef | ast.AsyncFunctionDef | ast.Lambda):
+                continue
+            if isinstance(child, ast.Import):
+                found.extend((a.name, [], child.lineno) for a in child.names)
+            elif isinstance(child, ast.ImportFrom):
+                found.append((child.module or "", [a.name for a in child.names], child.lineno))
+            visit(child)
+
+    visit(tree)
+    return found
+
+
+def _folded_strings(tree: ast.AST) -> list[tuple[str, int]]:
+    """String constants, with constant concatenations ("fir" + "st") folded into one."""
     out = []
-    for node in tree.body:
-        if isinstance(node, ast.Import):
-            out += [(a.name, []) for a in node.names]
-        elif isinstance(node, ast.ImportFrom):
-            out.append((node.module or "", [a.name for a in node.names]))
+    inner: set[int] = set()
+
+    def fold(node: ast.AST) -> str | None:
+        if isinstance(node, ast.Constant) and isinstance(node.value, str):
+            return node.value
+        if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Add):
+            left, right = fold(node.left), fold(node.right)
+            if left is not None and right is not None:
+                inner.update({id(node.left), id(node.right)})
+                return left + right
+        return None
+
+    for node in ast.walk(tree):
+        if id(node) in inner:
+            continue
+        value = fold(node)
+        if value is not None:
+            out.append((value, getattr(node, "lineno", 0)))
     return out
+
+
+def _ids_are_literal_strings(call: ast.Call) -> bool:
+    ids = next((k.value for k in call.keywords if k.arg == "ids"), None)
+    return isinstance(ids, ast.List | ast.Tuple) and all(
+        isinstance(e, ast.Constant) and isinstance(e.value, str) for e in ids.elts
+    )
+
+
+def _uses_seeded_random(fn: ast.FunctionDef) -> bool:
+    """random.Random(<constant>) created in this test and then used (a method called on it, or
+    the name it is bound to read again)."""
+
+    def seeded(node: ast.AST) -> bool:
+        return (
+            isinstance(node, ast.Call)
+            and ast.unparse(node.func).endswith("Random")
+            and len(node.args) == 1
+            and isinstance(node.args[0], ast.Constant)
+        )
+
+    names = set()
+    for node in ast.walk(fn):
+        if isinstance(node, ast.Attribute) and seeded(node.value):
+            return True  # random.Random(1).choice(...)
+        if isinstance(node, ast.Assign) and seeded(node.value):
+            names |= {t.id for t in node.targets if isinstance(t, ast.Name)}
+    return any(
+        isinstance(n, ast.Name) and isinstance(n.ctx, ast.Load) and n.id in names
+        for n in ast.walk(fn)
+    )
 
 
 def _instruction_examples(instruction: str) -> set[str]:
@@ -72,8 +137,16 @@ def check(
     known: set[str],
     requirements: list[dict],
     instruction: str,
+    rules=None,
 ) -> list[str]:
-    """Every rule from PROMPT.md section 4 that can be decided without running anything."""
+    """The PROMPT.md section-4 rules that can be decided without running anything.
+
+    rules: the adapter (BANNED_TEST_CALLS, WRAPPING_CALLS, WIDTH_SETTINGS); repo API names live
+    there, not here. A rule the code cannot decide (a test that passes for the wrong reason) is
+    left to G2, which runs each feature test alone with and without the reference patch."""
+    banned = getattr(rules, "BANNED_TEST_CALLS", ())
+    wrapping = getattr(rules, "WRAPPING_CALLS", ())
+    widths = getattr(rules, "WIDTH_SETTINGS", ())
     problems: list[str] = []
     if not files:
         return ["no FILE blocks found"]
@@ -99,7 +172,7 @@ def check(
         except SyntaxError as exc:
             problems.append(f"{path}: does not parse: {exc}")
             continue
-        for module, names in _module_imports(tree):
+        for module, names, line in _module_imports(tree):
             top = module.split(".")[0]
             if top in STDLIB or top == "pytest" or (top == package and not names):
                 continue
@@ -107,11 +180,11 @@ def check(
                 missing = [n for n in names if f"{module}.{n}" not in known]
                 if missing:
                     problems.append(
-                        f"{path}: module-level import of {missing} from {module}; "
+                        f"{path}:{line}: module-level import of {missing} from {module}; "
                         "import what the change adds inside the test body"
                     )
                 continue
-            problems.append(f"{path}: module-level import of {module} is not allowed")
+            problems.append(f"{path}:{line}: module-level import of {module} is not allowed")
         tests = _tests(tree)
         if not tests:
             problems.append(f"{path}: no tests")
@@ -123,30 +196,37 @@ def check(
                 problems.append(f"{path}: {fn.name} names R{match[1]}, which the spec lacks")
             else:
                 covered.add(f"R{match[1]}")
+            property_test = property_test or _uses_seeded_random(fn)
+            body = ast.get_source_segment(text, fn) or ""
+            if (
+                wrapping
+                and any(w in body for w in wrapping)
+                and not any(s in body or s in text.split("def ", 1)[0] for s in widths)
+            ):
+                problems.append(
+                    f"{path}: {fn.name} renders wrapped output without setting the width "
+                    f"explicitly (one of {list(widths)})"
+                )
         for node in ast.walk(tree):
             if isinstance(node, ast.Call):
                 name = ast.unparse(node.func)
-                if name.endswith("mark.parametrize") and not any(
-                    k.arg == "ids" for k in node.keywords
-                ):
-                    problems.append(f"{path}:{node.lineno}: parametrize without explicit ids=")
-                if name.endswith("isolated_filesystem"):
-                    problems.append(f"{path}:{node.lineno}: use tmp_path, not isolated_filesystem")
-                if name.endswith("Random") and node.args and isinstance(node.args[0], ast.Constant):
-                    property_test = True
-            if (
-                isinstance(node, ast.Constant)
-                and isinstance(node.value, str)
-                and (node.value in examples)
-            ):
-                problems.append(
-                    f"{path}:{node.lineno}: reuses the instruction's example input {node.value!r}"
-                )
+                if name.endswith("mark.parametrize") and not _ids_are_literal_strings(node):
+                    problems.append(
+                        f"{path}:{node.lineno}: parametrize needs ids=[...] of literal strings"
+                    )
+                for call in banned:
+                    if name.endswith(call):
+                        problems.append(
+                            f"{path}:{node.lineno}: {call} is not allowed; use tmp_path"
+                        )
+        for value, line in _folded_strings(tree):
+            if value in examples:
+                problems.append(f"{path}:{line}: reuses the instruction's example input {value!r}")
     missing = sorted(req_ids - covered, key=lambda r: int(r[1:]))
     if missing:
         problems.append(f"requirements without a test: {missing}")
     if not property_test:
-        problems.append("no property-style test driven by random.Random(<fixed seed>)")
+        problems.append("no test uses random.Random(<fixed seed>) (a property-style test)")
     return problems
 
 
@@ -230,6 +310,7 @@ def write_tests(
         written = parse_files(reply.text)
         problems = check(
             written,
+            rules=adapter,
             existing=existing,
             tests_dir=adapter.TESTS_DIR,
             package=adapter.PACKAGE,
@@ -241,7 +322,7 @@ def write_tests(
         if not problems:
             nodeids, error = collect(image, config["environment"]["workdir"], adapter, written)
             if error:
-                problems.append(f"collection failed on the base checkout:\n{error}")
+                problems.append(f"collection failed on the base checkout:\n{stable_text(error)}")
         attempts.append(
             {"cache_key": reply.cache_key, "files": sorted(written), "problems": problems}
         )

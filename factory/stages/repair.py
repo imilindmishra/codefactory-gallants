@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from factory.agents.runner import stable_text
 from factory.stages import solve, testgen
 
 PROMPT = Path(__file__).resolve().parent.parent / "prompts" / "repair.md"
@@ -23,7 +24,7 @@ def report_text(gate_results: list[dict], limit: int = 6000) -> str:
         for name, check in result["checks"].items():
             if not check["pass"]:
                 lines.append(f"- {result['gate']} {name}: {str(check['detail'])[:800]}")
-    text = "\n".join(lines) or "- (no failed checks)"
+    text = stable_text("\n".join(lines)) or "- (no failed checks)"
     return text if len(text) <= limit else text[:limit] + "\n[truncated]"
 
 
@@ -88,6 +89,7 @@ def repair(
     existing = {p for p in base_files if p.startswith(tests_dir + "/")}
     problems = testgen.check(
         tests,
+        rules=adapter,
         existing=existing,
         tests_dir=tests_dir,
         package=adapter.PACKAGE,

@@ -18,6 +18,7 @@ import tempfile
 from pathlib import Path, PurePosixPath
 
 from factory import packager, patch_guard
+from factory.agents.runner import stable_text
 from factory.evidence import trials
 
 PROMPT = Path(__file__).resolve().parent.parent / "prompts" / "solve.md"
@@ -179,6 +180,10 @@ def messages(
 
 
 def feedback(attempt: dict) -> str:
+    return stable_text(_feedback(attempt))
+
+
+def _feedback(attempt: dict) -> str:
     if attempt.get("edit_error"):
         return f"Your edits could not be applied: {attempt['edit_error']}. Reply again with edits."
     lines = [f"Applied, but {attempt.get('error') or 'existing tests failed'}:"]

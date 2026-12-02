@@ -73,6 +73,27 @@ def test_pipeline_code_names_no_target_repository():
     assert offenders == []
 
 
+def test_pipeline_code_uses_no_repo_api_names_the_adapter_declares():
+    """Hard rule 5, wider: API names the adapter lists (banned test calls, calls that wrap
+    output, width settings) appear only in the adapter, never in generic pipeline code."""
+    from factory.adapters import click as adapter
+
+    names = [
+        n
+        for group in ("BANNED_TEST_CALLS", "WRAPPING_CALLS", "WIDTH_SETTINGS")
+        for n in getattr(adapter, group)
+        if len(n) > 6
+    ]
+    offenders = [
+        f"{p.relative_to(REPO)}: {n}"
+        for p in (REPO / "factory").rglob("*.py")
+        if "adapters" not in p.parts
+        for n in names
+        if n in p.read_text()
+    ]
+    assert offenders == []
+
+
 def test_agents_md_stays_under_80_lines():
     """PROMPT.md section 2: keep AGENTS.md under 80 lines; it is not a diary."""
     assert len((REPO / "AGENTS.md").read_text().splitlines()) < 80

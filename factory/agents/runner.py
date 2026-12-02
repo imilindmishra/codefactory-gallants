@@ -15,6 +15,7 @@ import hashlib
 import json
 import math
 import os
+import re
 import socket
 import time
 import urllib.error
@@ -301,3 +302,20 @@ class ScriptedRunner:
         text = queue.pop(0)
         key = hashlib.sha256(json.dumps([role, messages]).encode()).hexdigest()
         return AgentResult(text, "scripted", "scripted", "scripted", False, 0.0, key)
+
+
+_VOLATILE = (
+    (re.compile(r"\b\d+(?:\.\d+)?s\b(?=\W*(?:=+)?\s*$)", re.M), "<t>s"),  # pytest "in 0.07s"
+    (re.compile(r"\bin \d+(?:\.\d+)?s\b"), "in <t>s"),
+    (re.compile(r"\b0x[0-9a-fA-F]{6,}\b"), "0x<addr>"),
+    (re.compile(r"/tmp/[^\s'\"\]):,]+"), "/tmp/<tmp>"),
+    (re.compile(r"\bpytest-of-[\w.-]+/pytest-\d+"), "pytest-of-<user>/pytest-<n>"),
+)
+
+
+def stable_text(text: str) -> str:
+    """Tool output with run-specific detail (timings, memory addresses, temp paths) replaced,
+    so a prompt built from it, and so its cache key, is the same on every run."""
+    for pattern, replacement in _VOLATILE:
+        text = pattern.sub(replacement, text)
+    return text
