@@ -44,8 +44,8 @@
   "triaged": 1.0
  },
  "provenance": {
-  "factory_commit": "00cb0ddab670d3d1183dbf67efd04dddc1a63c62",
-  "factory_source_sha256": "bc3373b396fbe6cac2173422b550c3c50efbb677b0f96694bfd1b78f22f16e05",
+  "factory_commit": "112e90c26021519ae23cd1d901f30231e3276f70",
+  "factory_source_sha256": "5c5d235a076add8716d33dccf8dacdc93a67fa2b60579532cb2f1cc701db2ab1",
   "generated_by": "hand-written fixture",
   "package": "golden-output-lines",
   "package_sha256": "3438a121259f4be8a429dcc08b343b4b7fa45a6425e1e31c8e542f2dd16f8c98"

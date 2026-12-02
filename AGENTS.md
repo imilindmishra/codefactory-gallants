@@ -17,7 +17,7 @@ Decisions and their reasons live in IMPLEMENTATION_PLAN.md; this file holds comm
 
 ## Commands
 - `make install [PYTHON=python3.12]` creates `.venv` (stamp `.venv/.installed`); `make lock` after
-  changing pyproject dependencies. `make check` = ruff, ruff format --check, pytest (~65 s, Docker).
+  changing pyproject dependencies. `make check` = ruff, ruff format --check, pytest (~110 s, Docker).
 - `factory` walks up to `factory.toml`; user errors raise `cli.UsageError` (one line, exit 2).
 - `factory doctor` -> `reports/env.json` (gitignored). `factory mechanics` (~2 min) regenerates the
   Harbor facts below -> `reports/harbor_mechanics.json`.
