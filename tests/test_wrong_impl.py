@@ -108,13 +108,9 @@ def test_wrong_stage_keeps_only_patches_that_spare_the_repos_own_tests(tmp_path,
         "@@ -1 +1 @@\n-x = 1\n+x = 2\n"
     )
     edit = "FILE: src/pkg/m.py\n<<<<<<< SEARCH\nx = 2\n=======\nx = 3\n>>>>>>> REPLACE\n"
-    outcomes = iter(
-        [
-            {"ok": True, "patch": "PATCH-R1"},
-            {"ok": False, "patch": "p", "regressions_failed": {REG: {}}, "error": ""},
-            {"ok": False, "patch": "p", "regressions_failed": {REG: {}}, "error": ""},  # retry
-        ]
-    )
+    broken = {"ok": False, "patch": "p", "regressions_failed": {REG: {}}, "error": ""}
+    # R1 is accepted at once; every attempt for R2 breaks the repo's tests.
+    outcomes = iter([{"ok": True, "patch": "PATCH-R1"}] + [broken] * wrong.ATTEMPTS)
     monkeypatch.setattr(wrong.solve, "check_in_container", lambda *a: next(outcomes))
     monkeypatch.setattr(wrong, "grade", lambda *a: [])
     adapter = SimpleNamespace(
@@ -122,7 +118,7 @@ def test_wrong_stage_keeps_only_patches_that_spare_the_repos_own_tests(tmp_path,
     )
     config = {"environment": {"workdir": "/app"}}
     out = wrong.make(
-        ScriptedRunner({"wrong_impl": [edit, edit, edit]}),
+        ScriptedRunner({"wrong_impl": [edit] * (1 + wrong.ATTEMPTS)}),
         config,
         adapter,
         task,

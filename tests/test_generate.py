@@ -1008,3 +1008,34 @@ def test_packages_that_got_error_cards_are_printed_and_the_run_is_unchanged(stub
     out = stubbed.run()
     assert out["shipped"] == ["widget-borders"]
     assert "report: error card for widget-borders: ValueError" in capsys.readouterr().out
+
+
+def test_more_proposal_rounds_run_only_while_the_selection_is_short(stubbed):
+    """First live five-task run: one round gave 6 novel cards of 19. A later round excludes the
+    titles already proposed and its card ids cannot collide with the first round's."""
+    calls = []
+
+    def propose(runner, config, adapter, mined):
+        calls.append(list(config["propose"]["excluded"]))
+        card = dict(CARD, title=f"Idea {len(calls)}")
+        return {"cards": [card], "rejected": [], "parse_error": None, "enough": False}
+
+    stubbed.monkeypatch.setattr(generate.environment, "load_config", lambda root: {
+        "environment": {"workdir": "/app"}, "solve": {"max_superseded": 10},
+        "repo": {"base_commit": "a" * 40},
+        "propose": {"rounds": 3, "excluded": ["duration"]},
+    })  # fmt: skip
+    stubbed.monkeypatch.setattr(generate.propose, "propose", propose)
+    stubbed.monkeypatch.setattr(generate.gates_core, "validate", lambda *a: ([gate(True)], []))
+    stubbed.monkeypatch.setattr(
+        generate.select, "run",
+        lambda tasks, *a, **k: {"selected": [t.name for t in tasks], "rejected": {},
+                                "enough": len(tasks) >= 2},
+    )  # fmt: skip
+    out, ev = stubbed.tmp / "out", stubbed.tmp / "ev"
+    result = generate.generate(
+        stubbed.tmp, None, tasks=2, out_dir=out, evidence_dir=ev, reports_dir=stubbed.reports
+    )
+    assert len(calls) == 2  # enough after round 2: no third round
+    assert calls[0] == ["duration"] and calls[1] == ["duration", "Idea 1"]
+    assert len(result["shipped"]) == 2 and len(set(result["shipped"])) == 2

@@ -14,6 +14,7 @@ packaged and gated again: nothing here weakens a gate.
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 from factory.agents.runner import stable_text
@@ -92,8 +93,10 @@ def test_messages(
 
 
 def _edits(text: str) -> list[dict] | None:
-    """Edit blocks, or None for NO CHANGE."""
-    if text.strip() == NO_CHANGE:
+    """Edit blocks, or None for NO CHANGE. Models often explain a NO CHANGE on the lines after
+    it (first live five-task run: three tasks lost to "no edit blocks found"), so a reply whose
+    first line is NO CHANGE and that has no edit blocks means no change."""
+    if re.match(r"\s*no change\b", text, re.I) and not solve._BLOCK.search(text):
         return None
     return solve.parse_edits(text)
 

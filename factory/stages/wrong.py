@@ -53,7 +53,7 @@ def messages(adapter, instruction: str, requirement: dict, ref: dict[str, str]) 
     return [{"role": "user", "content": prompt}]
 
 
-ATTEMPTS = 2
+ATTEMPTS = 3  # 2 lost requirements in the first live five-task run
 
 
 def grade(task: Path, requirement: str, patch: str) -> list[str]:

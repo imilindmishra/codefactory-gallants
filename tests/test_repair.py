@@ -222,3 +222,22 @@ def test_test_repair_may_not_drop_a_rule(world):
 def test_no_change_from_both_sides_is_not_a_repair(world):
     out = run_repair(world, {"repair": ["NO CHANGE"], "testgen_b": ["NO CHANGE"]})
     assert not out["ok"] and out["problems"] == ["repair proposed no change"]
+
+
+@pytest.mark.parametrize(
+    "reply",
+    ["NO CHANGE", "NO CHANGE\n\nThe edits already do what the instruction asks.",
+     "NO CHANGE: the implementation is right; the failures are in the tests.", "No change."],
+)  # fmt: skip
+def test_no_change_with_an_explanation_is_no_change(reply):
+    """First live five-task run: three tasks were lost because Sonnet explains its NO CHANGE."""
+    from factory.stages import repair
+
+    assert repair._edits(reply) is None
+
+
+def test_edit_blocks_still_win_over_a_no_change_first_line():
+    from factory.stages import repair
+
+    reply = "NO CHANGE\nFILE: src/m.py\n<<<<<<< SEARCH\nx = 1\n=======\nx = 2\n>>>>>>> REPLACE\n"
+    assert repair._edits(reply)[0]["path"] == "src/m.py"
