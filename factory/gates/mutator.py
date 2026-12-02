@@ -25,6 +25,7 @@ FLIP = {
     ast.Is: ast.IsNot,
     ast.IsNot: ast.Is,
 }
+STUB_FAMILIES = ("return_replacement", "statement_deletion")
 BOUNDARY = {ast.Lt: ast.LtE, ast.LtE: ast.Lt, ast.Gt: ast.GtE, ast.GtE: ast.Gt}
 
 
@@ -100,6 +101,46 @@ def _variants(node: ast.AST) -> list[tuple[str, ast.AST, ast.AST]]:
     return out
 
 
+_EMPTY_BY_NAME = {
+    "list": lambda: ast.List(elts=[]),
+    "List": lambda: ast.List(elts=[]),
+    "Sequence": lambda: ast.List(elts=[]),
+    "Iterable": lambda: ast.List(elts=[]),
+    "tuple": lambda: ast.Tuple(elts=[]),
+    "Tuple": lambda: ast.Tuple(elts=[]),
+    "dict": lambda: ast.Dict(keys=[], values=[]),
+    "Dict": lambda: ast.Dict(keys=[], values=[]),
+    "Mapping": lambda: ast.Dict(keys=[], values=[]),
+    "set": lambda: ast.Call(func=ast.Name("set"), args=[], keywords=[]),
+    "str": lambda: ast.Constant(""),
+    "bytes": lambda: ast.Constant(b""),
+    "int": lambda: ast.Constant(0),
+    "float": lambda: ast.Constant(0.0),
+    "bool": lambda: ast.Constant(False),
+}
+
+
+def _empty(node: ast.AST | None) -> ast.AST | None:
+    """A trivial value of the type an annotation names or a literal has (`[]` for list[str],
+    `""` for a string): what a stub of the same type returns. None when unknown or when the
+    type already admits None (then `return None` is the type-correct stub)."""
+    if isinstance(node, ast.Subscript):
+        node = node.value
+    if isinstance(node, ast.Attribute):
+        node = ast.Name(node.attr)
+    if isinstance(node, ast.Name) and node.id in _EMPTY_BY_NAME:
+        return _EMPTY_BY_NAME[node.id]()
+    if isinstance(node, ast.List | ast.ListComp):
+        return ast.List(elts=[])
+    if isinstance(node, ast.Tuple):
+        return ast.Tuple(elts=[])
+    if isinstance(node, ast.Dict | ast.DictComp):
+        return ast.Dict(keys=[], values=[])
+    if isinstance(node, ast.Constant) and node.value is not None:
+        return _EMPTY_BY_NAME.get(type(node.value).__name__, lambda: None)()
+    return None
+
+
 def _offset(lines: list[str], lineno: int, col: int) -> int:
     return sum(len(line) for line in lines[: lineno - 1]) + len(
         lines[lineno - 1].encode()[:col].decode(errors="ignore")
@@ -126,11 +167,27 @@ def mutants(path: str, source: str, lines: set[int]) -> list[dict]:
     tree = ast.parse(source)
     docstrings = _docstring_nodes(tree)
     text_lines = source.splitlines(keepends=True)
+    # Enclosing function of every node: its return annotation types the stub returns, and a
+    # deleted statement outside any function (e.g. `name = property(...)`) does not stub the
+    # feature, it removes the name.
+    function_of: dict[int, ast.AST] = {}
+    for fn in ast.walk(tree):
+        if isinstance(fn, ast.FunctionDef | ast.AsyncFunctionDef):
+            for inner in ast.walk(fn):
+                if inner is not fn:  # outer functions first: the innermost one wins
+                    function_of[id(inner)] = fn
     found = []
     for node in ast.walk(tree):
         if getattr(node, "lineno", None) not in lines or getattr(node, "end_lineno", None) is None:
             continue
-        for family, target, replacement in _variants(node):
+        variants = _variants(node)
+        typed = None
+        if isinstance(node, ast.Return) and node.value is not None:
+            fn = function_of.get(id(node))
+            typed = _empty(getattr(fn, "returns", None)) or _empty(node.value)
+            if typed is not None:
+                variants.append(("return_replacement", node, ast.Return(value=typed)))
+        for family, target, replacement in variants:
             start = _offset(text_lines, target.lineno, target.col_offset)
             end = _offset(text_lines, target.end_lineno, target.end_col_offset)
             original = source[start:end]
@@ -147,8 +204,20 @@ def mutants(path: str, source: str, lines: set[int]) -> list[dict]:
                 equivalent = "docstring"
             elif ast.dump(mutated_tree) == ast.dump(tree):
                 equivalent = "identical AST"
+            # Counts for "every NEW test function fails a stub": a return of a trivial value of
+            # the right type (or None when no type is known), or a statement deleted inside a
+            # function body; never deleting a definition at class or module level.
+            if isinstance(node, ast.Return):
+                is_none = isinstance(replacement, ast.Pass) or (
+                    isinstance(getattr(replacement, "value", None), ast.Constant)
+                    and replacement.value.value is None
+                )
+                stub = family in STUB_FAMILIES and (not is_none or typed is None)
+            else:
+                stub = family == "statement_deletion" and id(node) in function_of
             found.append(
                 {
+                    "stub": stub,
                     "path": path,
                     "line": node.lineno,
                     "col": node.col_offset,

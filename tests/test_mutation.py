@@ -62,6 +62,7 @@ def result(killed, survivors=0, equivalent=0, baseline="passed"):
                 "killed": True,
                 "equivalent": None,
                 "family": "return_replacement",
+                "stub": True,
                 "killed_by": ["t.py::test_r1_a[x]", "t.py::test_r1_b"],
             }
         ]
@@ -136,7 +137,7 @@ def test_a_new_test_function_no_stub_fails_is_caught():
     assert failed(result(10, 0), None) == [STUB]  # not given: unproven, so it fails
     constant_only = result(10, 0)
     for m in constant_only["mutants"]:
-        m["family"] = "constant_swap"  # killed, but not by a stub mutant
+        m["family"], m["stub"] = "constant_swap", False  # killed, but not by a stub mutant
     assert failed(constant_only) == [STUB]
 
 
@@ -233,3 +234,44 @@ def test_no_survivors_means_no_change():
 def test_hardening_prompt_shows_the_mutated_line(monkeypatch):
     text = harden.messages(CONFIG, ADAPTER, STATE, {"touched_symbols": []}, {}, SURVIVOR)
     assert "constant_swap at src/pkg/m.py:3: `1` became `2`" in text[0]["content"]
+
+
+STUB_SAMPLE = """class R:
+    @property
+    def lines(self) -> list[str]:
+        return self.output.split("\\n")
+
+    def _ol(self):
+        return self.output.splitlines()
+
+    output_lines = property(_ol)
+
+    def name(self):
+        return "x"
+"""
+
+
+def test_stub_mutants_keep_the_type_and_never_delete_a_definition():
+    """M4 review 5, findings 1 and 2: `return None` is no stub of a list-returning feature (an
+    isinstance test catches it while `return []` passes), and deleting `name = property(...)`
+    removes the name instead of stubbing it."""
+    lines = set(range(1, STUB_SAMPLE.count("\n") + 2))
+    flags = {
+        (m["line"], m["mutated"]): m["stub"]
+        for m in mutator.mutants("m.py", STUB_SAMPLE, lines)
+        if m["family"] in ("return_replacement", "statement_deletion")
+    }
+    assert flags[(4, "return []")] and not flags[(4, "return None")]
+    assert flags[(7, "return None")]  # no type known: None is the stub
+    assert not flags[(9, "pass")]  # the class-level definition
+    assert flags[(12, "return ''")] and not flags[(12, "return None")]
+
+
+def test_a_mutant_run_without_a_report_credits_no_test():
+    res = result(10, 0)
+    res["mutants"].append(
+        {"killed": True, "equivalent": None, "family": "statement_deletion", "stub": True,
+         "killed_by": [], "no_report": True}
+    )  # fmt: skip
+    weak = {"R1": FUNCTIONS["R1"] | {"t.py::test_r1_only_broken_runs_fail_it"}}
+    assert failed(res, weak) == [STUB]

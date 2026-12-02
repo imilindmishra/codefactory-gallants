@@ -100,7 +100,13 @@ def run(task: Path, adapter, workdir: str, image: str, base: dict[str, str]) -> 
         )
         for m in found:
             junit = out / f"{m['id']}.xml"
-            outcomes = determinism._outcomes(junit.read_text() if junit.exists() else None, ids)
+            if not junit.exists():
+                # The run broke (timeout, import error): the mutant is killed, but it names no
+                # test as a killer, so it proves nothing about any single test (M4 review 5).
+                m["killed"], m["killed_by"], m["no_report"] = True, [], True
+                del m["source"]
+                continue
+            outcomes = determinism._outcomes(junit.read_text(), ids)
             failing = sorted(n for n, o in outcomes.items() if o != "passed")
             m["killed"] = bool(failing)
             m["killed_by"] = failing  # all of them: the stub check below needs every killer
@@ -108,8 +114,8 @@ def run(task: Path, adapter, workdir: str, image: str, base: dict[str, str]) -> 
     return {"baseline": baseline, "mutants": found}
 
 
-# Mutants that turn the feature into a stub (it returns nothing, or a statement is gone).
-STUB_FAMILIES = ("return_replacement", "statement_deletion")
+# Which mutants count as stubs of the feature is decided by the mutator (`stub`): a trivial
+# value of the right type, or a statement deleted inside a function body.
 
 
 def new_test_functions(task: Path) -> dict[str, set[str]]:
@@ -134,7 +140,7 @@ def weak_functions(mutants: list[dict], functions: dict[str, set[str]]) -> dict:
     (M4 review 4)."""
     from factory.gates.wrong_impl import test_function
 
-    stubs = [m for m in mutants if m.get("family") in STUB_FAMILIES and not m.get("equivalent")]
+    stubs = [m for m in mutants if m.get("stub") and not m.get("equivalent")]
     if not stubs:
         return {"no_stub_mutants": True}
     killers = {test_function(n) for m in stubs for n in m.get("killed_by", [])}
