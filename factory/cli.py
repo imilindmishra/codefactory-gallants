@@ -372,9 +372,7 @@ def cmd_delta(root: Path, run_a: Path, run_b: Path, out: Path) -> int:
 
 
 def cmd_g8(root: Path, task_dir: Path, evidence_dir: Path, scripted: Path | None) -> int:
-    from factory.evidence import provenance
-    from factory.gates import core, determinism, independent
-    from factory.stages import solve as solve_stage
+    from factory.gates import independent
 
     if not (task_dir / "task.toml").is_file():
         raise UsageError(f"{task_dir} is not a task package (no task.toml)")
@@ -388,31 +386,15 @@ def cmd_g8(root: Path, task_dir: Path, evidence_dir: Path, scripted: Path | None
     env_image, _ = environment.ensure_images(root)
     raw = environment.export_files(env_image, workdir, [adapter.SOURCE_DIR])
     files = {k: v.decode("utf-8", "replace") for k, v in raw.items()}
-    rc, tail, pkg_image = core.package_image(task_dir)
-    if rc:
-        raise UsageError(f"image build failed:\n{tail}")
-    f2p = json.loads((task_dir / "tests" / "fail_to_pass.json").read_text())
-    p2p = json.loads((task_dir / "tests" / "pass_to_pass.json").read_text())
-
-    def grade(patch):
-        out = determinism._run_test_sh(pkg_image, task_dir, patch, {})
-        return out["reward"], determinism._records(out["junit"], f2p, p2p)["tests"]
-
-    def make_patch(changed):
-        return solve_stage.check_in_container(env_image, workdir, adapter, changed, [])
-
-    prov = provenance.provenance(task_dir) | {"runner": getattr(runner, "kind", "live")}
+    grade, make_patch = independent.tools(task_dir, adapter, workdir, env_image)
     try:
         result = independent.run(runner, adapter, task_dir, files, env_image, workdir, grade,
                                  make_patch)  # fmt: skip
     except AgentError as exc:
         raise UsageError(str(exc)) from exc
-    gate = independent.judge(result) | {"provenance": prov}
-    evidence = root / evidence_dir / task_dir.name
-    evidence.mkdir(parents=True, exist_ok=True)
-    (evidence / "G8.json").write_text(json.dumps(gate, indent=1, sort_keys=True) + "\n")
-    record = {"provenance": prov} | result
-    (evidence / "G8_attempts.json").write_text(json.dumps(record, indent=1, sort_keys=True) + "\n")
+    gate = independent.write(
+        task_dir, root / evidence_dir / task_dir.name, result, getattr(runner, "kind", "live")
+    )
     rewards = [a.get("reward") for a in result["attempts"]]
     cls = (result.get("classification") or {}).get("class")
     print(

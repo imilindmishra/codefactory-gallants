@@ -120,3 +120,33 @@ def test_modules_named_by_the_instruction(instruction, modules):
 def test_the_g8_role_and_classifier_prompts_exist():
     for name in ("g8_solve.md", "g8_classify.md"):
         assert (Path(independent.PROMPTS) / name).is_file()
+
+
+INSTRUCTION = """# Task
+
+Make lines available.
+
+## Requirements
+
+- **R1 (NEW).** `pkg.core.f` returns a list of lines.
+- **R2 (PRESERVED).** Output is unchanged.
+"""
+
+
+@pytest.mark.parametrize(
+    ("reply", "ok"),
+    [
+        (INSTRUCTION.replace("a list of lines", "a list of lines, without line endings"), True),
+        (INSTRUCTION.replace("- **R2 (PRESERVED).** Output is unchanged.\n", ""), False),
+        (INSTRUCTION.replace("R2 (PRESERVED)", "R2 (NEW)"), False),
+    ],
+    ids=["clarified", "dropped-a-requirement", "retagged-a-requirement"],
+)
+def test_a_spec_repair_must_keep_every_requirement_id_and_tag(reply, ok):
+    """7.1b: an ambiguous spec is reworded, never re-scoped."""
+    result = {
+        "attempts": [{"failing": []}],
+        "classification": {"class": "ambiguous_spec", "reason": "r"},
+    }
+    out = independent.spec_repair(ScriptedRunner({"repair": [reply]}), INSTRUCTION, result)
+    assert out["ok"] is ok, out["problems"]

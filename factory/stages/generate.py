@@ -105,6 +105,66 @@ def _stale_for(stale: list[str], gates: list[str]) -> list[str]:
     return [s for s in stale if any(s == f"{g}.json" or s.startswith(f"{g}_") for g in gates)]
 
 
+def _g8_step(
+    root, runner, config, adapter, card, state, task_spec, task, out_dir, evidence_dir, files,
+    known, image, regressions, tar, test_config, ledger, cert,
+):  # fmt: skip
+    """G8 (L5) on a task that already ships at L4: agent C from the instruction alone. An
+    ambiguous spec is rewritten and an over-strict test repaired (test repair, never the
+    reference), then the package is rebuilt and G1-G8 run once more. If the repaired task no
+    longer ships, the original package is restored and re-proven: reaching for L5 never loses an
+    L4 task. A solver error keeps the task at L4 with its G8 failure recorded."""
+    from factory.gates import independent
+
+    cid, workdir = card["id"], config["environment"]["workdir"]
+    source = {p: t for p, t in files.items() if p.startswith(adapter.SOURCE_DIR.rstrip("/") + "/")}
+    kind = getattr(runner, "kind", "live")
+
+    def run_g8(pkg):
+        grade, make_patch = independent.tools(pkg, adapter, workdir, image)
+        result = independent.run(runner, adapter, pkg, source, image, workdir, grade, make_patch)
+        independent.write(pkg, evidence_dir / pkg.name, result, kind)
+        return result
+
+    result = run_g8(task)
+    cls = (result.get("classification") or {}).get("class")
+    if result["passed"] or cls not in independent.REPAIRABLE:
+        return task, levels.certify(task, evidence_dir / task.name)
+    if cls == "ambiguous_spec":
+        fixed = independent.spec_repair(runner, state["instruction"], result)
+        if not fixed["ok"]:
+            ledger.passed(cid, "packaged", g8_repair=cls, g8_repair_problems=fixed["problems"])
+            return task, cert
+        new_spec = dataclasses.replace(task_spec, instruction=fixed["instruction"])
+    else:  # over_strict_test: test repair (testgen_b, base files only)
+        fixed = repair.repair(
+            runner, config, adapter, state, [independent.as_gate_failure(result)], round_no=1,
+            card=card, base_files=files, known=known, image=image, stable=regressions,
+        )  # fmt: skip
+        if not fixed["ok"]:
+            ledger.passed(cid, "packaged", g8_repair=cls, g8_repair_problems=fixed["problems"])
+            return task, cert
+        new_spec = dataclasses.replace(
+            task_spec,
+            feature_tests=fixed["state"]["tests"],
+            fail_to_pass=fixed["fail_to_pass"],
+            pass_to_pass=regressions + fixed["pass_to_pass"],
+        )
+    pack = dict(config=config, adapter=adapter, pristine_tests_tar=tar, test_config=test_config)
+    repaired = packager.package(new_spec, out_dir, **pack)
+    ledger.passed(cid, "packaged", g8_repair=cls)
+    gates_core.validate(root, repaired, LOWER + ["G4", "G5", "G6", "G7"], evidence_dir)
+    run_g8(repaired)
+    new_cert = levels.certify(repaired, evidence_dir / repaired.name)
+    if new_cert["ships"]:
+        return repaired, new_cert
+    # The repair broke the task: restore and re-prove the original L4 package.
+    original = packager.package(task_spec, out_dir, **pack)
+    gates_core.validate(root, original, LOWER + ["G4", "G5", "G6", "G7"], evidence_dir)
+    ledger.passed(cid, "packaged", g8_repair=cls, g8_repair_reverted=True)
+    return original, levels.certify(original, evidence_dir / original.name)
+
+
 def _upper_levels(
     root,
     runner,
@@ -215,6 +275,10 @@ def _upper_levels(
             break
     cert = levels.certify(task, evidence)
     if cert["ships"]:
+        task, cert = _g8_step(
+            root, runner, config, adapter, card, state, task_spec, task, out_dir, evidence_dir,
+            files, known, image, regressions, tar, test_config, ledger, cert,
+        )  # fmt: skip
         ledger.passed(cid, "gates", task=task.name, level=cert["level"])
         return True
     ledger.rejected(

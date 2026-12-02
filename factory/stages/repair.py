@@ -28,6 +28,8 @@ TEST_CHECKS = {
     ("G1", "no_network_or_credentials_in_tests"),
     # A test function no stub of the feature fails (M4 review 5): only rewriting it helps.
     ("G7", "every_new_test_function_fails_a_stub"),
+    # G8: tests that check what the instruction does not ask for (7.1b).
+    ("G8", "over_strict_test"),
 }
 
 

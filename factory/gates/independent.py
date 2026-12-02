@@ -141,3 +141,83 @@ def judge(result: dict) -> dict:
         "within_three_attempts": check(len(rewards) <= ATTEMPTS, len(rewards)),
     }
     return {"gate": "G8", "pass": all(c["pass"] for c in checks.values()), "checks": checks}
+
+
+# -- shared tools and the repairs (7.1b) ---------------------------------------------------
+REPAIRABLE = ("ambiguous_spec", "over_strict_test")
+
+
+def tools(task: Path, adapter, workdir: str, env_image: str):
+    """grade(patch) through the package's own test.sh in its image, and make_patch(changed)
+    in the environment image: the two things `run` needs."""
+    from factory.gates import core, determinism
+    from factory.stages import solve
+
+    rc, tail, pkg_image = core.package_image(task)
+    if rc:
+        raise RuntimeError(f"image build failed:\n{tail}")
+    f2p = json.loads((task / "tests" / "fail_to_pass.json").read_text())
+    p2p = json.loads((task / "tests" / "pass_to_pass.json").read_text())
+
+    def grade(patch):
+        out = determinism._run_test_sh(pkg_image, task, patch, {})
+        return out["reward"], determinism._records(out["junit"], f2p, p2p)["tests"]
+
+    def make_patch(changed):
+        return solve.check_in_container(env_image, workdir, adapter, changed, [])
+
+    return grade, make_patch
+
+
+def write(task: Path, evidence: Path, result: dict, runner_kind: str) -> dict:
+    """G8.json (counted by certify) and G8_attempts.json, with provenance."""
+    from factory.evidence import provenance
+
+    prov = provenance.provenance(task) | {"runner": runner_kind}
+    gate = judge(result) | {"provenance": prov}
+    evidence.mkdir(parents=True, exist_ok=True)
+    (evidence / "G8.json").write_text(json.dumps(gate, indent=1, sort_keys=True) + "\n")
+    record = {"provenance": prov} | result
+    (evidence / "G8_attempts.json").write_text(json.dumps(record, indent=1, sort_keys=True) + "\n")
+    return gate
+
+
+def spec_repair(runner, instruction: str, result: dict) -> dict:
+    """An ambiguous spec, rewritten by the `repair` role to remove the ambiguity: the same
+    requirement ids and tags, checked by the spec stage's own rules."""
+    from factory.stages import spec
+
+    attempts = result["attempts"]
+    prompt = (
+        (PROMPTS / "g8_spec_repair.md")
+        .read_text()
+        .format(
+            instruction=instruction,
+            reason=result["classification"]["reason"],
+            failing="\n".join(attempts[-1].get("failing", [])) or "(none recorded)",
+        )
+    )
+    reply = runner.run("repair", [{"role": "user", "content": prompt}])
+    new = spec.strip_fence(reply.text)
+    before = [(r["id"], r["tag"]) for r in spec.parse_requirements(instruction)]
+    after_reqs = spec.parse_requirements(new)
+    problems = spec.problems(new, after_reqs)
+    if [(r["id"], r["tag"]) for r in after_reqs] != before:
+        problems.append(
+            f"requirements changed: {before} -> {[(r['id'], r['tag']) for r in after_reqs]}"
+        )
+    return {"ok": not problems, "instruction": new, "problems": problems}
+
+
+def as_gate_failure(result: dict) -> dict:
+    """The G8 failure in the shape repair reads: only the classification, never C's patch."""
+    cls = result["classification"]
+    detail = {
+        "reason": cls["reason"],
+        "failing": result["attempts"][-1].get("failing", []),
+    }
+    return {
+        "gate": "G8",
+        "pass": False,
+        "checks": {cls["class"]: {"pass": False, "detail": detail}},
+    }

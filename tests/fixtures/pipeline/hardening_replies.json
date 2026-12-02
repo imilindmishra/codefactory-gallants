@@ -17,5 +17,8 @@
   "FILE: src/click/testing.py\n<<<<<<< SEARCH\n        if self.output.endswith(\"\\n\") or not self.output:\n=======\n        if self.output.endswith(\"\\n\"):\n>>>>>>> REPLACE\n",
   "FILE: src/click/testing.py\n<<<<<<< SEARCH\n        lines = self.output.split(\"\\n\")\n=======\n        lines = self.stdout.split(\"\\n\")\n>>>>>>> REPLACE\n",
   "FILE: src/click/testing.py\n<<<<<<< SEARCH\n        if self.output.endswith(\"\\n\") or not self.output:\n=======\n        if self.output.endswith(\"\\n\"):\n>>>>>>> REPLACE\n"
+ ],
+ "solver_c": [
+  "FILE: src/click/testing.py\n<<<<<<< SEARCH\n        return self.stderr_bytes.decode(self.runner.charset, \"replace\").replace(\n            \"\\r\\n\", \"\\n\"\n        )\n=======\n        return self.stderr_bytes.decode(self.runner.charset, \"replace\").replace(\n            \"\\r\\n\", \"\\n\"\n        )\n\n    @property\n    def output_lines(self) -> list[str]:\n        \"\"\"The terminal output split into lines, without line endings.\n\n        A trailing newline does not produce an empty last line, and an empty\n        output gives an empty list.\n\n        .. versionadded:: 8.6\n        \"\"\"\n        lines = self.output.split(\"\\n\")\n        if self.output.endswith(\"\\n\") or not self.output:\n            lines.pop()\n        return lines\n>>>>>>> REPLACE\n"
  ]
 }

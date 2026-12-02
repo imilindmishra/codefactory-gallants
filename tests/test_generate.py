@@ -302,7 +302,7 @@ def test_golden_replies_fixture_is_complete():
     replies = json.loads(
         (Path(__file__).parent / "fixtures" / "pipeline" / "golden_replies.json").read_text()
     )
-    assert set(replies) == {"propose", "spec", "solver_a", "testgen_b", "wrong_impl"}
+    assert set(replies) == {"propose", "spec", "solver_a", "testgen_b", "wrong_impl", "solver_c"}
 
 
 def test_aborted_run_still_writes_its_ledger_with_the_reason(stubbed):
@@ -393,6 +393,7 @@ def upper(tmp_path, monkeypatch):
     evidence = tmp_path / "ev"
     task = tmp_path / "out" / "widget-borders"
     task.mkdir(parents=True)
+    monkeypatch.setattr(g, "_g8_step", lambda *a: (a[7], a[-1]))  # tested on its own (7.1b)
     wrong_rounds = []
     monkeypatch.setattr(
         g.wrong, "make", lambda *a: wrong_rounds.append(a[3]) or {"R1": {"ok": True}}
@@ -586,7 +587,7 @@ def test_hardening_fixture_has_a_reply_for_every_role_and_round():
         (Path(__file__).parent / "fixtures" / "pipeline" / "hardening_replies.json").read_text()
     )
     assert {k: len(v) for k, v in replies.items()} == {
-        "propose": 1, "spec": 1, "solver_a": 1, "testgen_b": 2, "wrong_impl": 4
+        "propose": 1, "spec": 1, "solver_a": 1, "testgen_b": 2, "wrong_impl": 4, "solver_c": 1
     }  # fmt: skip
 
 
@@ -722,3 +723,121 @@ def test_an_aborted_run_still_selects_and_removes_unselected_packages(stubbed):
     assert not any((stubbed.tmp / "out").iterdir())  # the shipped one was not selected: removed
     assert (stubbed.reports / "selection.json").exists()
     assert seen == [[]]  # the selector got source files only (pyproject.toml is not source)
+
+
+# -- 7.1b: G8 after a task ships at L4 -------------------------------------------------------
+@pytest.fixture
+def g8(tmp_path, monkeypatch):
+    """Arguments for generate._g8_step with packaging, gates and agent C stubbed."""
+    from factory.evidence.ledger import Ledger
+    from factory.gates import independent
+    from factory.packager import TaskSpec
+
+    g = generate
+    out = tmp_path / "out"
+    calls = {"packaged": [], "validated": [], "g8": [], "repair": [], "spec": []}
+    outcomes = []  # one G8 result per run, in order
+    level_of = {}  # instruction or tests marker -> level after certify
+
+    def package(spec, out_dir, **k):
+        calls["packaged"].append(spec)
+        task = out_dir / spec.task_id
+        task.mkdir(parents=True, exist_ok=True)
+        (task / "marker").write_text(spec.instruction + "|" + str(sorted(spec.feature_tests)))
+        return task
+
+    def certify(task, ev):
+        marker = (task / "marker").read_text() if (task / "marker").exists() else "orig"
+        lvl = level_of.get(marker, "L4")
+        return {"level": lvl, "ships": int(lvl[1:]) >= 4}
+
+    monkeypatch.setattr(g.packager, "package", package)
+    monkeypatch.setattr(
+        g.gates_core,
+        "validate",
+        lambda root, t, gates, ev: calls["validated"].append(gates) or ([], []),
+    )
+    monkeypatch.setattr(g.levels, "certify", certify)
+    monkeypatch.setattr(independent, "tools", lambda *a: (None, None))
+    monkeypatch.setattr(independent, "write", lambda *a: {})
+    monkeypatch.setattr(independent, "run", lambda *a: calls["g8"].append(1) or outcomes.pop(0))
+
+    def spec_repair(runner, instruction, result):
+        calls["spec"].append(instruction)
+        return {"ok": True, "instruction": "clearer", "problems": []}
+
+    def fake_repair(runner, config, adapter, state, results, **k):
+        calls["repair"].append(results)
+        return {
+            "ok": True,
+            "state": {**state, "tests": {"tests/test_f.py": "relaxed"}},
+            "patch": "p",
+            "fail_to_pass": ["tests/test_f.py::test_r1_a"],
+            "pass_to_pass": [],
+        }
+
+    monkeypatch.setattr(independent, "spec_repair", spec_repair)
+    monkeypatch.setattr(g.repair, "repair", fake_repair)
+    spec = TaskSpec(
+        "t", "d", "orig", "p", {"tests/test_f.py": "strict"}, ["tests/test_f.py::test_r1_a"], []
+    )
+    task = package(spec, out)
+    calls["packaged"].clear()
+
+    def call():
+        return g._g8_step(
+            tmp_path, "runner", {"environment": {"workdir": "/app"}},
+            SimpleNamespace(SOURCE_DIR="src/pkg"), {"id": "c1"},
+            {"instruction": "orig", "tests": {"tests/test_f.py": "strict"}}, spec, task, out,
+            tmp_path / "ev", {}, set(), "img", ["tests/test_a.py::test_old"], b"", b"",
+            Ledger(tmp_path / "reports"), {"level": "L4", "ships": True},
+        )  # fmt: skip
+
+    return SimpleNamespace(call=call, calls=calls, outcomes=outcomes, level_of=level_of)
+
+
+def failed_with(cls):
+    return {"passed": False, "attempts": [{"failing": ["t::x: boom"]}],
+            "classification": {"class": cls, "reason": "r"}}  # fmt: skip
+
+
+def test_g8_pass_keeps_the_task_without_repair(g8):
+    g8.outcomes.append({"passed": True, "attempts": [{"reward": 1.0}]})
+    task, cert = g8.call()
+    assert g8.calls["spec"] == g8.calls["repair"] == g8.calls["packaged"] == []
+    assert cert["ships"]
+
+
+def test_an_ambiguous_spec_is_rewritten_and_regated(g8):
+    g8.outcomes += [failed_with("ambiguous_spec"), {"passed": True, "attempts": []}]
+    g8.level_of["clearer|['tests/test_f.py']"] = "L5"
+    task, cert = g8.call()
+    assert g8.calls["spec"] == ["orig"] and g8.calls["packaged"][0].instruction == "clearer"
+    assert g8.calls["validated"] == [["G1", "G2", "G3", "G4", "G5", "G6", "G7"]]
+    assert len(g8.calls["g8"]) == 2 and cert["level"] == "L5"
+
+
+def test_an_over_strict_test_goes_to_test_repair_with_only_the_g8_check(g8):
+    g8.outcomes += [failed_with("over_strict_test"), {"passed": True, "attempts": []}]
+    task, cert = g8.call()
+    (results,) = g8.calls["repair"]
+    assert [r["gate"] for r in results] == ["G8"]
+    assert list(results[0]["checks"]) == ["over_strict_test"]
+    assert "patch" not in str(results[0]["checks"]["over_strict_test"]["detail"])  # never C's patch
+    assert g8.calls["packaged"][0].feature_tests == {"tests/test_f.py": "relaxed"}
+    assert g8.calls["packaged"][0].pass_to_pass == ["tests/test_a.py::test_old"]
+
+
+def test_a_solver_error_keeps_the_l4_task_unrepaired(g8):
+    g8.outcomes.append(failed_with("solver_error"))
+    task, cert = g8.call()
+    assert g8.calls["spec"] == g8.calls["repair"] == [] and cert["ships"]
+
+
+def test_a_repair_that_breaks_the_task_restores_the_original(g8):
+    g8.outcomes += [failed_with("ambiguous_spec"), failed_with("solver_error")]
+    g8.level_of["clearer|['tests/test_f.py']"] = "L1"  # the rewrite broke G2, say
+    task, cert = g8.call()
+    instructions = [s.instruction for s in g8.calls["packaged"]]
+    assert instructions == ["clearer", "orig"]  # repaired, then the original rebuilt
+    assert cert["ships"] and cert["level"] == "L4"
