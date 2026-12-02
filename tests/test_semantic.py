@@ -105,7 +105,7 @@ def test_a_killed_mutant_keeps_no_equivalence_and_the_score_counts_survivors(tas
     assert [m["equivalent"] for m in result["mutants"]] == [None, None, None]
     gate = semantic.judge(result)
     assert not gate["pass"] and gate["scores"] == {"raw": 0.6667, "triaged": 0.6667}
-    survivors = gate["checks"]["triaged_kill_rate_at_least_90_percent"]["detail"]["survivors"]
+    survivors = gate["checks"]["triaged_kill_rate_meets_threshold"]["detail"]["survivors"]
     assert [s["id"] for s in survivors] == ["s003"]
 
 

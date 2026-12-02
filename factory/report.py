@@ -154,7 +154,12 @@ def _mutation(evidence: Path) -> str:
     if not g7:
         return ""
     scores = g7.get("scores") if isinstance(g7.get("scores"), dict) else {}
-    check = (g7.get("checks") or {}).get("triaged_kill_rate_at_least_90_percent") or {}
+    from factory.gates import mutation
+
+    checks = g7.get("checks") if isinstance(g7.get("checks"), dict) else {}
+    check = (
+        checks.get(mutation.KILL_RATE_CHECK) or checks.get(mutation.LEGACY_KILL_RATE_CHECK) or {}
+    )
     detail = check.get("detail") if isinstance(check.get("detail"), dict) else {}
     out = (
         f"<h2>Mutation (G7)</h2><p>raw {_e(scores.get('raw'))}, triaged "

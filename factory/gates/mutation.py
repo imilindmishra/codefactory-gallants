@@ -23,6 +23,10 @@ from factory.gates import determinism, mutator
 from factory.stages import wrong
 
 THRESHOLD = 0.9
+# The check is named after the constant, not its value (plan 8.15); evidence written before 8.15
+# carries LEGACY_KILL_RATE_CHECK, which readers still accept.
+KILL_RATE_CHECK = "triaged_kill_rate_meets_threshold"
+LEGACY_KILL_RATE_CHECK = "triaged_kill_rate_at_least_90_percent"
 PER_MUTANT_TIMEOUT = 120  # seconds; a mutant that hangs is killed
 
 
@@ -189,7 +193,7 @@ def judge(result: dict, functions: dict[str, set[str]] | None = None) -> dict:
             functions is not None and not (weak := weak_functions(mutants, functions)),
             "functions not given" if functions is None else weak,
         ),
-        "triaged_kill_rate_at_least_90_percent": check(
+        KILL_RATE_CHECK: check(
             counted > 0 and triaged >= THRESHOLD,
             {
                 "raw": round(raw, 4),

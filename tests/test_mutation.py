@@ -96,13 +96,13 @@ def failed(res, functions=FUNCTIONS):
     [
         (result(9, 1), []),
         (result(9, 1, equivalent=5), []),
-        (result(8, 2), ["triaged_kill_rate_at_least_90_percent"]),
+        (result(8, 2), ["triaged_kill_rate_meets_threshold"]),
         (
             result(0, 0, equivalent=3),
             [
                 "every_new_test_function_fails_a_stub",
                 "mutants_generated",
-                "triaged_kill_rate_at_least_90_percent",
+                "triaged_kill_rate_meets_threshold",
             ],
         ),
         (result(10, 0, baseline="failed"), ["baseline_passes"]),
@@ -111,7 +111,7 @@ def failed(res, functions=FUNCTIONS):
             [
                 "every_new_test_function_fails_a_stub",
                 "mutants_generated",
-                "triaged_kill_rate_at_least_90_percent",
+                "triaged_kill_rate_meets_threshold",
             ],
         ),
     ],
@@ -144,7 +144,7 @@ def test_a_new_test_function_no_stub_fails_is_caught():
 def test_scores_and_survivor_diffs_are_reported():
     out = mutation.judge(result(8, 2, equivalent=2), FUNCTIONS)
     assert out["scores"] == {"raw": 0.6667, "triaged": 0.8}
-    detail = out["checks"]["triaged_kill_rate_at_least_90_percent"]["detail"]
+    detail = out["checks"]["triaged_kill_rate_meets_threshold"]["detail"]
     assert [s["diff"] for s in detail["survivors"]] == ["-a\n+b\n", "-a\n+b\n"]
 
 
@@ -324,3 +324,10 @@ def test_a_quoted_return_annotation_gives_no_typed_stub():
     found = mutator.mutants("m.py", REVIEWER_REFERENCE, {10})
     returns = {m["mutated"]: m["stub"] for m in found if m["family"] == "return_replacement"}
     assert "return ''" not in returns and returns.get("return None") is True
+
+
+def test_check_names_do_not_hard_code_the_threshold():
+    """Plan 8.15: the kill-rate check is named after mutation.THRESHOLD, not its value."""
+    names = mutation.judge(result(8, 2), FUNCTIONS)["checks"]
+    assert mutation.KILL_RATE_CHECK in names
+    assert not any(ch.isdigit() for name in names for ch in name)

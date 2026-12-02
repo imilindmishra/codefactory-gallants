@@ -38,8 +38,9 @@ make install          # creates .venv (PYTHON=python3.12 if python3 is older)
 make verify
 ```
 
-`make verify` re-runs every deterministic gate on the shipped packages in `output/tasks` with no
-API keys (wrong implementations and semantic mutants are replayed from the committed cache). It
+`make verify` re-runs gates G1-G7 and the selection on the packages in `output/tasks` with no
+API keys (wrong implementations and semantic mutants are replayed from the committed cache).
+G8-G12 are not re-run, G10's static exploit suite included. It
 fails unless the packages are committed factory output, all at a shipping level, and a full
 selection. It prints a single line and exits accordingly:
 

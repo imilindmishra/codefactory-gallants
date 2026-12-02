@@ -1,7 +1,7 @@
-"""`make verify` (PROMPT.md 4, 5.3): re-run every deterministic gate on the shipped packages with
-no API keys, replaying wrong implementations from their saved patches and mutants from the
-reference patch, and print one line: `FACTORY_VERIFY: PASS tasks=N min_level=Lk` or
-`FACTORY_VERIFY: FAIL <reasons>`.
+"""`make verify` (PROMPT.md 4, 5.3): re-run G1-G7 and the selection on the shipped packages with
+no API keys (G8-G12, G10's static exploit suite included, are not re-run), replaying wrong
+implementations from their saved patches and mutants from the reference patch, and print one line:
+`FACTORY_VERIFY: PASS tasks=N min_level=Lk` or `FACTORY_VERIFY: FAIL <reasons>`.
 
 Gate evidence is written to a scratch copy of the evidence directory, so verifying never changes
 the tree. A run's recorded LLM cache entries (`cache_used.json`, 4.28) must each be committed
