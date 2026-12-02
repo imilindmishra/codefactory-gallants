@@ -2,7 +2,7 @@
 
 Generates Harbor task packages from [pallets/click](https://github.com/pallets/click) at a pinned
 commit and proves each package with executable gates (G1–G12). Rules: `PROMPT.md`; progress:
-`IMPLEMENTATION_PLAN.md`.
+`IMPLEMENTATION_PLAN.md`; design, models used and limits: `TECHNICAL.md`.
 
 LLMs propose, deterministic code decides: every model output is a candidate that must pass the
 gates, and every gate writes JSON evidence. A task ships at level L4 or higher.

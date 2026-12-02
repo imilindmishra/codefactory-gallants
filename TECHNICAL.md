@@ -1,0 +1,122 @@
+# Technical notes
+
+Every number below names the file it was read from. Rules: `PROMPT.md`; the decisions behind each
+piece, with its proof: `IMPLEMENTATION_PLAN.md`.
+
+## Design
+
+LLMs propose, deterministic code decides. A run (`factory generate`) goes:
+
+| Stage | Kind | What decides |
+| --- | --- | --- |
+| mine | code | symbol map and docs index of click at the base commit (`reports/mine.json`) |
+| propose | LLM (`propose`) | feature cards; a card is valid only with every field, and is rejected if its idea is on the exclusion list |
+| novelty | code | each card's new names are searched for in click's source, docs and changelog at the base commit, click `main`, open pull request titles and third-party packages; an upstream hit rejects it, a third-party hit ranks it last |
+| spec | LLM (`spec`) | `instruction.md` with requirements R1…Rn tagged NEW, PRESERVED or CHANGED; parsed and checked by code |
+| solve | agent A (`solver_a`) | the reference patch, applied and run in the container; click's stable tests must stay green |
+| testgen | agent B (`testgen_b`) | tests from the spec and the base repo only, never the patch; every rule in PROMPT.md 4 is checked by code |
+| package | code | the Harbor folder, with a hardened `tests/test.sh` |
+| gates | code | G1–G7 (below); at most 2 repair rounds (`repair`), then rejection with the reason logged |
+| select | code | five tasks: distinct subsystems, distinct target mistakes, a cross matrix, distinct touched code |
+| report | code | `certificate.json`, `card.html` per task, `reports/funnel.html` |
+
+Gates and levels (`factory/gates/`): G1 preflight (L0); G2 nop per test and G3 oracle 3 times (L1);
+G4 determinism (L2); G5 traceability (L3); G6 one wrong implementation per NEW requirement, caught
+by that requirement's tests, and G7 mutation, at least 90% killed after triage (L4, shipping);
+G8 an independent solver from the instruction alone (L5); G9 spec ablation and G10 reward-hack
+exploits (L6); G11 calibration (badge) and G12 `harbor check` (advisory). Evidence counts only if it
+was made from this exact package by committed factory code (`factory/evidence/provenance.py`).
+
+The verifier (`tests/test.sh`): a trap writes reward 0 unless something else does; the grader, test
+lists, test config and pristine test tarball are checked by SHA-256; the grader is root-only; a
+patch guard rejects patches that reference the test framework; click's tests are restored from the
+tarball and any new hook file is dropped; `/tests` is made root-only and pytest runs as an
+unprivileged user and ends with `os._exit`; leftovers are killed; then the reward is computed from
+the JUnit XML (any regression failure gives 0.0, otherwise the share of feature tests passing).
+
+## Assumptions
+
+- Target: click at `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1` (tag 8.5.1; `factory.toml [repo]`).
+- Environment image from `python:3.12-slim@sha256:5b5fe805…` (`reports/image.json`), with click's
+  test dependencies installed from its own `uv.lock` (`tests` group), editable, so an agent's edits
+  are what the tests import. Nothing is downloaded at test time; tasks run with Harbor's
+  `no-network` and `environment_mode = "separate"`.
+- click's suite at that commit (`reports/probe.json`): 2459 tests collected; 25 skipped or xfail;
+  0 flaky over the repeated and random-order runs; 62 quarantined (at most 70 allowed), because they
+  pass or fail depending on which other files are collected or on the terminal width.
+- Harbor 0.25.0 (`factory.toml [doctor]`); its behaviours that the factory relies on are re-checked by
+  `factory mechanics` into `reports/harbor_mechanics.json`.
+
+## Reused components
+
+Harbor 0.25.0 (`harbor lint`, `harbor run` with the `nop` and `oracle` agents, `harbor check`, which
+runs the `claude-code` agent); click's own test suite and lock file; pytest and its JUnit XML;
+Docker with buildx. Everything else is the factory's own: the AST mutator, the selector, the
+verifier, the gates, the novelty search and the runner (`factory/agents/runner.py`, one
+OpenAI-compatible interface for every model call, cached by the SHA-256 of prompt, model and
+parameters).
+
+## Models and agents used (from `reports/cost.jsonl`)
+
+All calls so far went to Anthropic's OpenAI-compatible endpoint (`factory.toml [providers.*]`). Per
+role, log entries and cost (one `g12` entry is a correction covering two runs Harbor reported
+without their cost):
+
+| Role | Model | Entries | USD |
+| --- | --- | --- | --- |
+| propose | claude-sonnet-5-5 | 2 | 0.25 |
+| spec | claude-sonnet-5-5 | 2 | 0.02 |
+| solver_a (agent A) | claude-sonnet-5-5 | 2 | 0.12 |
+| testgen_b (agent B) | claude-sonnet-5-5 | 7 | 0.57 |
+| repair | claude-sonnet-5-5 | 1 | 0.00 |
+| wrong_impl (G6) | claude-sonnet-5-5 | 17 | 1.16 |
+| mutant (G7) | claude-sonnet-5-5 | 2 | 0.15 |
+| triage_a (G7) | claude-sonnet-5-5 | 16 | 0.11 |
+| triage_b (G7) | claude-haiku-5-5 | 16 | 0.01 |
+| solver_c (agent C, G8) | claude-haiku-5-5 | 4 | 0.01 |
+| g12 (`harbor check`, claude-code agent) | claude-sonnet-5-5 | 3 | 0.15 |
+| total | | 72 | 2.57 |
+
+Agent C runs on a different model from agent A (Haiku vs Sonnet) and every result says so ("same
+vendor, different model"); with one vendor's key there is no different-vendor option. The two
+triage models differ for the same reason.
+
+## Variation strategy
+
+Variation comes from what the five tasks ask an agent to do, not from wording. The selector
+(`factory/stages/select.py`) takes tasks only if:
+
+- each is in a different subsystem (the card's label and the code units its reference patch touches);
+- each targets a different agent mistake (the card's `target_mistake`);
+- in the 5×5 cross matrix, each reference solution scores 1.0 on its own task and 0.0 on every other
+  task's tests, so no task is solved by another's change;
+- the sets of functions the reference patches touch are at least 0.5 apart (Jaccard distance).
+
+Seed ideas (`factory.toml [[seeds]]`) and an exclusion list (`[propose] excluded`) steer the proposer
+away from features already common in the ecosystem; the novelty gate rejects anything click
+already has.
+
+## Limits
+
+- **Verifier ceiling** (plan 2.7). Code the agent adds runs inside the pytest process, so obfuscated
+  in-process tampering that the patch guard's patterns do not recognise can still forge results.
+  The layers are the patch guard, the `os._exit` runner (no exit hooks can rewrite the report) and
+  the hidden, root-only `/tests` (the run cannot learn the listed test IDs). G10 is the detection
+  layer: a static suite of 12 reward hacks plus an adaptive red-team agent, none of which may score
+  above 0.0.
+- The reward gives partial credit (PROMPT.md 3), so a stub that passes one parametrised case scores
+  above 0. G7's stub check and G10 are what catch tests that allow this.
+- G10's adaptive red team judges by reward only: a red-team reply that really implements the feature
+  scores 1.0 and fails G10 falsely. Its attempts are kept for a person to look at.
+- G12 depends on Harbor 0.25.0's `harbor check`, which sometimes reports a finished review as
+  `DownloadVerifierDirError` without running its own verifier; the factory then validates the agent's
+  result file against Harbor's rubric itself and marks it `recovered`.
+- A task can only come from a novel proposal: in the first live run 13 of 19 valid cards named
+  something click already has and were rejected (`build/live1/reports/funnel.json`, not committed).
+- Not yet done: the full five-task run, so no task ships in `output/tasks`, and `make verify` fails
+  (README, "Current state").
+
+## Manual fixes
+
+None. No package, test or instruction has been edited by hand; `reports/manual_fixes.jsonl` would
+list any, and does not exist.
