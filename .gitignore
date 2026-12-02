@@ -8,3 +8,5 @@ __pycache__/
 # machine-specific, rewritten by every `factory doctor`
 reports/env.json
 build/
+# make pipeline: the container venv, HOME and TMPDIR (6.5)
+.pipeline/

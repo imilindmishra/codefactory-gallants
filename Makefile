@@ -41,17 +41,25 @@ reproduce: $(INSTALLED)
 verify: $(INSTALLED)
 	$(FACTORY) verify
 
-# The pipeline in a container that drives the host Docker daemon (6.2): `make pipeline
-# TARGET=verify`. Same repo path inside and out, /tmp shared, host user and docker group, so bind
-# mounts and file ownership work as on the host.
+# The pipeline in a container that drives the host Docker daemon (6.2, 6.5): `make pipeline
+# TARGET=verify`. The repo is mounted at the same path inside and out, and all of the run's state
+# (venv, HOME, TMPDIR) lives in the gitignored .pipeline/ dir, so bind mounts resolve on the host
+# daemon and nothing is written outside the repo. The socket is DOCKER_SOCK, else DOCKER_HOST
+# (unix://...), else /var/run/docker.sock; its group is read inside a container (no host `stat`).
 PIPELINE_IMAGE = factory-pipeline:local
 TARGET ?= verify
-DOCKER_GID = $(shell stat -c %g /var/run/docker.sock)
+DOCKER_SOCK ?= $(or $(patsubst unix://%,%,$(filter unix://%,$(DOCKER_HOST))),/var/run/docker.sock)
+PIPELINE_STATE = $(CURDIR)/.pipeline
 
 pipeline-image:
 	docker build -q -f docker/pipeline.Dockerfile -t $(PIPELINE_IMAGE) docker
 
 pipeline: pipeline-image
-	docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v $(CURDIR):$(CURDIR) \
-		-v /tmp:/tmp -w $(CURDIR) --user $(shell id -u):$(shell id -g) \
-		--group-add $(DOCKER_GID) $(PIPELINE_IMAGE) make install $(TARGET)
+	@test -S "$(DOCKER_SOCK)" || { echo "pipeline: no Docker socket at $(DOCKER_SOCK); set DOCKER_SOCK" >&2; exit 1; }
+	@gid=$$(docker run --rm -v "$(DOCKER_SOCK)":/s --entrypoint stat $(PIPELINE_IMAGE) -c %g /s); \
+	test -n "$$gid" || { echo "pipeline: cannot read the group of $(DOCKER_SOCK)" >&2; exit 1; }; \
+	mkdir -p "$(PIPELINE_STATE)/home" "$(PIPELINE_STATE)/tmp"; \
+	docker run --rm -v "$(DOCKER_SOCK)":/var/run/docker.sock -v "$(CURDIR)":"$(CURDIR)" \
+		-w "$(CURDIR)" --user "$$(id -u):$$(id -g)" --group-add "$$gid" \
+		-e VENV="$(PIPELINE_STATE)/venv" -e HOME="$(PIPELINE_STATE)/home" \
+		-e TMPDIR="$(PIPELINE_STATE)/tmp" $(PIPELINE_IMAGE) make install $(TARGET)

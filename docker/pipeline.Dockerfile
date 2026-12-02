@@ -1,7 +1,7 @@
 # The factory's own pipeline image (6.2): the factory runs here and drives the HOST Docker daemon
 # through its socket, so task images, verifier containers and Harbor trials are siblings of this
 # container. Run it with `make pipeline TARGET=verify` (see README.md): the repo is mounted at the
-# same path as on the host and /tmp is shared, because bind mounts are resolved by the host daemon.
+# same path as on the host, because bind mounts are resolved by the host daemon.
 # Pinned by digest (docker buildx imagetools inspect, 2026-12-02).
 FROM docker:29-cli@sha256:4e60c31615e83523afbb59773b25d055c0da9edcd5f80a4c6a6eebad49de1a25 AS cli
 FROM docker/buildx-bin:0.30.1@sha256:cc16bd35c1bbdde2c9d4ee08cf33be55b17e6ed2188816292dbde51064105e25 AS buildx
@@ -14,5 +14,7 @@ RUN apt-get update \
 COPY --from=cli /usr/local/bin/docker /usr/local/bin/docker
 COPY --from=buildx /buildx /usr/libexec/docker/cli-plugins/docker-buildx
 COPY --from=compose /docker-compose /usr/libexec/docker/cli-plugins/docker-compose
-# The virtualenv lives outside the repo, so the host's .venv is never touched.
-ENV VENV=/tmp/factory-pipeline-venv PYTHON=python3.12 HOME=/tmp
+# VENV, HOME and TMPDIR are set by `make pipeline` to a gitignored .pipeline/ dir inside the
+# repo: the run writes nothing outside the repository (hard rule 8), and every temp dir it
+# bind-mounts into sibling containers is at a path the host daemon can see.
+ENV PYTHON=python3.12
