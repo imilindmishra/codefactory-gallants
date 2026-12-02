@@ -39,6 +39,12 @@ def _failed_checks(results: list[dict]) -> list[str]:
 
 
 MAX_HARDEN_ROUNDS = 2
+LOWER = ["G1", "G2", "G3"]
+
+
+def _stale_for(stale: list[str], gates: list[str]) -> list[str]:
+    """The stale evidence files that belong to these gates (G2.json, G2_alone.json, ...)."""
+    return [s for s in stale if any(s == f"{g}.json" or s.startswith(f"{g}_") for g in gates)]
 
 
 def _upper_levels(
@@ -73,6 +79,12 @@ def _upper_levels(
         survivors = [m for m in mutants if not m["killed"] and not m["equivalent"]]
         if g7["pass"] or not survivors or not others_pass or hardening_round == MAX_HARDEN_ROUNDS:
             break
+        # Keep the survivors' evidence: the rerun below overwrites G7.json and G7_mutants.json.
+        kept = evidence / "hardening" / f"round-{hardening_round + 1}"
+        kept.mkdir(parents=True, exist_ok=True)
+        for name in ("G7.json", "G7_mutants.json"):
+            if (evidence / name).exists():
+                shutil.copy(evidence / name, kept / name)
         hardened = harden.harden(
             runner,
             config,
@@ -105,8 +117,9 @@ def _upper_levels(
             test_config=test_config,
         )
         ledger.passed(cid, "packaged", hardening_round=hardening_round + 1)
-        lower, stale = gates_core.validate(root, task, ["G1", "G2", "G3"], evidence_dir)
-        if _failed_checks(lower) or stale:
+        lower, stale = gates_core.validate(root, task, LOWER, evidence_dir)
+        # G4-G7 files are stale here by construction: the next round reruns them.
+        if _failed_checks(lower) or _stale_for(stale, LOWER):
             upper = lower
             break
     cert = levels.certify(task, evidence)

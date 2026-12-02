@@ -8,6 +8,7 @@ from types import SimpleNamespace
 import pytest
 
 from factory.agents.runner import CacheMiss, ScriptedRunner
+from factory.gates.levels import certify as real_certify
 from factory.stages import generate
 
 CARD = {"id": "card-01", "title": "Widget borders", "touched_symbols": ["pkg.core.run"]}
@@ -510,3 +511,57 @@ def test_failed_hardening_is_recorded(upper, monkeypatch):
     assert upper.call() is False
     reasons = [r for e in upper.ledger.rejections() for r in e["reasons"]]
     assert "hardening failed" in reasons and "no FILE blocks found" in reasons
+
+
+def test_hardening_reruns_g4_to_g7_on_the_new_package_with_real_provenance(upper, monkeypatch):
+    """M4 review 1: re-packaging makes the old G4-G7 files stale. The loop must rerun them on
+    the new package, not stop on that staleness (the old fake validate always said stale=[])."""
+    from factory.evidence import provenance
+
+    monkeypatch.setattr(generate.levels, "certify", real_certify)
+    (upper.task / "task.toml").write_text("[metadata]\n")
+    runs = []
+
+    def validate(root, task_dir, gates, evidence_dir):
+        runs.append(list(gates))
+        ev = evidence_dir / task_dir.name
+        ev.mkdir(parents=True, exist_ok=True)
+        prov = {"package_sha256": provenance.tree_sha256(task_dir)}
+        survivor = upper.survivors["n"] > 0
+        killed = [{"killed": not survivor, "equivalent": None, "family": "f", "path": "p",
+                   "line": 1, "original": "1", "mutated": "2"}]  # fmt: skip
+        if "G7" in gates:
+            (ev / "G7_mutants.json").write_text(json.dumps({"provenance": prov, "mutants": killed}))
+        results = []
+        for n in gates:
+            ok = not (n == "G7" and survivor)
+            result = {"gate": n, "pass": ok, "checks": {"c": {"pass": ok, "detail": ""}}}
+            (ev / f"{n}.json").write_text(json.dumps(result | {"provenance": prov}))
+            results.append(result)
+        return results, provenance.stale_evidence(task_dir, ev)
+
+    def package(spec, out_dir, **k):
+        upper.packaged.append(spec)
+        (upper.task / "tests").mkdir(exist_ok=True)
+        (upper.task / "tests" / "test_h.py").write_text("y")  # the package's content changes
+        return upper.task
+
+    monkeypatch.setattr(generate.gates_core, "validate", validate)
+    monkeypatch.setattr(generate.packager, "package", package)
+    assert upper.call() is True
+    assert runs == [["G4", "G5", "G6", "G7"], ["G1", "G2", "G3"], ["G4", "G5", "G6", "G7"]]
+    cert = json.loads((upper.task.parent.parent / "ev" / upper.task.name / "certificate.json")
+                      .read_text())  # fmt: skip
+    assert cert["level"] == "L4" and not any(g["stale"] for g in cert["gates"].values())
+    kept = upper.task.parent.parent / "ev" / upper.task.name / "hardening" / "round-1"
+    survivors = json.loads((kept / "G7_mutants.json").read_text())["mutants"]
+    assert [m["killed"] for m in survivors] == [False] and (kept / "G7.json").exists()
+
+
+def test_hardening_fixture_has_a_reply_for_every_role_and_round():
+    replies = json.loads(
+        (Path(__file__).parent / "fixtures" / "pipeline" / "hardening_replies.json").read_text()
+    )
+    assert {k: len(v) for k, v in replies.items()} == {
+        "propose": 1, "spec": 1, "solver_a": 1, "testgen_b": 2, "wrong_impl": 2
+    }  # fmt: skip
