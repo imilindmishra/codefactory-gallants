@@ -64,7 +64,10 @@ def test_real_config_renders_and_names_its_image():
 
 def test_validation_image_builds_on_the_shipped_one():
     text = environment.render_validation_dockerfile(config(), ADAPTER)
-    assert text == f"FROM {environment.image_tag(config(), ADAPTER)}\nRUN extra-tools\n"
+    assert text == (
+        f"FROM {environment.image_tag(config(), ADAPTER)}\nRUN extra-tools\n"
+        f"RUN {environment.LOCALE_STEP}\n"
+    )
     assert environment.validation_tag(config(), ADAPTER).startswith(
         f"factory-validate-x:{SHA[:12]}-"
     )

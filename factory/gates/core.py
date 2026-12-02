@@ -202,19 +202,6 @@ def g1(task: Path, adapter, workdir: str) -> dict:
     return _result("G1", checks)
 
 
-# How a feature test may fail under nop and still count as "failing because the feature is
-# missing": the new symbol is absent, an assertion about the new behaviour fails, or the call is
-# rejected (TypeError, e.g. an unexpected keyword argument). Anything else (another exception, a
-# setup error, a skip) means the test is broken, not that the feature is missing.
-ACCEPTED_NOP_FAILURES = {"missing_symbol", "assertion", "exception:TypeError"}
-
-
-def failure_label(record: dict) -> str:
-    if record.get("kind") == "exception":
-        return f"exception:{record.get('type')}"
-    return str(record.get("kind"))
-
-
 def run_alone(task: Path, adapter, workdir: str, f2p: list[str]) -> dict[str, dict]:
     """Each feature test run on its own, under the verifier's conditions: first on the pristine
     checkout (nop), then with only the reference patch applied (oracle)."""
@@ -267,10 +254,10 @@ def judge_g2(ev: dict, f2p: list[str], p2p: list[str], alone: dict[str, dict]) -
         if alone.get(n, {}).get("nop", {}).get("outcome") != "failed"
     }
     wrong_kind = {
-        n: failure_label(alone[n]["nop"])
+        n: trials.failure_label(alone[n]["nop"])
         for n in f2p
         if n not in alone_not_failing
-        and failure_label(alone[n]["nop"]) not in ACCEPTED_NOP_FAILURES
+        and trials.failure_label(alone[n]["nop"]) not in trials.ACCEPTED_NOP_FAILURES
     }
     oracle_alone_not_passing = {
         n: alone.get(n, {}).get("oracle")
@@ -284,7 +271,7 @@ def judge_g2(ev: dict, f2p: list[str], p2p: list[str], alone: dict[str, dict]) -
         "failure_is_the_missing_feature": _check(
             not wrong_kind and not oracle_alone_not_passing,
             {
-                "accepted": sorted(ACCEPTED_NOP_FAILURES),
+                "accepted": sorted(trials.ACCEPTED_NOP_FAILURES),
                 "wrong_kind": wrong_kind,
                 "not_passing_alone_with_reference_patch": oracle_alone_not_passing,
             },
@@ -372,10 +359,10 @@ def g3(task: Path, evidence: Path, prov: dict) -> dict:
 
 
 def g4(task: Path, adapter, workdir: str, evidence: Path, prov: dict) -> dict:
-    runs = determinism.run(task, adapter, workdir)
-    record = {"provenance": prov, "runs": runs}
+    runs, observed = determinism.run(task, adapter, workdir)
+    record = {"provenance": prov, "runs": runs, "effects": observed}
     (evidence / "G4_runs.json").write_text(json.dumps(record, indent=1, sort_keys=True) + "\n")
-    return determinism.judge(runs, *_lists(task))
+    return determinism.judge(runs, *_lists(task), observed)
 
 
 def g6(task: Path, evidence: Path, prov: dict) -> dict:

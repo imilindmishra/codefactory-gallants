@@ -84,9 +84,27 @@ def image_tag(config: dict, adapter: ModuleType) -> str:
     return _tag(config, "env", render_dockerfile(config, adapter))
 
 
+# Locales the G4 variants set (gates/determinism.VARIANTS). Slim images ship only C/POSIX, so
+# without them a LANG variant silently changes nothing. ponytail: Debian (apt, locale-gen) only;
+# move to the adapter when a target image is not Debian-based.
+VARIANT_LOCALES = ("en_US.ISO-8859-1 ISO-8859-1",)
+LOCALE_STEP = (
+    "apt-get update && apt-get install -y --no-install-recommends locales"
+    " && rm -rf /var/lib/apt/lists/* && printf '%s\\n' "
+    + " ".join(f"'{loc}'" for loc in VARIANT_LOCALES)
+    + " > /etc/locale.gen && locale-gen"
+)
+
+
+def validation_steps(adapter: ModuleType) -> str:
+    """Dockerfile steps that turn a shipped image into the gates' validation image."""
+    return "".join(f"RUN {cmd}\n" for cmd in (*adapter.VALIDATION_INSTALL, LOCALE_STEP))
+
+
 def render_validation_dockerfile(config: dict, adapter: ModuleType) -> str:
-    """The shipped image plus ordering tools. Only gates use it; it is never packaged."""
-    steps = "".join(f"RUN {cmd}\n" for cmd in adapter.VALIDATION_INSTALL)
+    """The shipped image plus ordering tools and the G4 locales. Only gates use it; it is never
+    packaged."""
+    steps = validation_steps(adapter)
     return f"FROM {image_tag(config, adapter)}\n{steps}"
 
 

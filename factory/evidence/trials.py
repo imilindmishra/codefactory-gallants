@@ -54,6 +54,19 @@ def classify_case(case: ET.Element) -> dict:
     return {"outcome": "passed"}
 
 
+# How a feature test may fail under nop and still count as "failing because the feature is
+# missing": the new symbol is absent, an assertion about the new behaviour fails, or the call is
+# rejected (TypeError, e.g. an unexpected keyword argument). Anything else (another exception, a
+# setup error, a skip) means the test is broken, not that the feature is missing.
+ACCEPTED_NOP_FAILURES = {"missing_symbol", "assertion", "exception:TypeError"}
+
+
+def failure_label(record: dict) -> str:
+    if record.get("kind") == "exception":
+        return f"exception:{record.get('type')}"
+    return str(record.get("kind"))
+
+
 def classify(junit_xml: str, nodeids: list[str]) -> tuple[dict[str, dict], list[str]]:
     """Records for every listed node ID, and the modules that failed to collect."""
     by_key: dict[tuple[str, str], dict] = {}

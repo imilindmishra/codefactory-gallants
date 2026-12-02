@@ -7,6 +7,12 @@ package's real tests/test.sh, once with no agent patch (nop) and once with the r
 (oracle); order and environment reach pytest through the container environment (the verifier
 inherits it; an agent cannot set it). One more pair varies the collected set: only the feature
 test files are collected. A test whose outcome differs between variants is a flake.
+
+Every nop run is judged as G2 judges its run (each feature test fails in its body for an
+accepted reason, no collection errors, reward 0 and equal to the reward recomputed from JUnit),
+every oracle run as G3. A probe inside the image, as the tests' user, records what each variant
+actually changes (locale, encoding, time zone, terminal width, str hash): a variant whose knob
+has no effect fails the gate.
 """
 
 from __future__ import annotations
@@ -21,6 +27,7 @@ import tempfile
 from pathlib import Path
 
 from factory import environment, packager
+from factory import reward as reward_mod
 from factory.evidence import trials
 
 # Each variant: its random-order seed and the environment it runs under.
@@ -40,7 +47,7 @@ VARIANTS = (
         "seed": 3,
         "env": {
             "COLUMNS": "200",
-            "LANG": "en_US.UTF-8",
+            "LANG": "en_US.ISO-8859-1",  # a non-UTF-8 locale (environment.VARIANT_LOCALES)
             "TZ": "EST+5",
             "PYTHONHASHSEED": "4294967295",
         },
@@ -57,7 +64,7 @@ def validation_image(task: Path, adapter) -> str:
             rc, tail = environment.build(text, tag)
             if rc:
                 raise RuntimeError(f"building {tag} failed:\n{tail}")
-    derived = f"FROM {base}\n" + "".join(f"RUN {c}\n" for c in adapter.VALIDATION_INSTALL)
+    derived = f"FROM {base}\n" + environment.validation_steps(adapter)
     tag = "factory-gate-validate:" + hashlib.sha256(derived.encode()).hexdigest()[:12]
     if subprocess.run(["docker", "image", "inspect", tag], capture_output=True).returncode:
         rc, tail = environment.build(derived, tag)
@@ -144,20 +151,58 @@ def _run_feature_files(
         return {"reward": None, "junit": junit.read_text() if junit.exists() else None}
 
 
-def _outcomes(junit: str | None, ids: list[str]) -> dict[str, str]:
+def _records(junit: str | None, f2p: list[str], p2p: list[str]) -> dict:
+    """Every listed test's record (outcome, failure kind), the modules that failed to collect,
+    and the reward recomputed from the JUnit report."""
     if junit is None:
-        return dict.fromkeys(ids, "missing")
-    records, _ = trials.classify(junit, ids)
-    return {n: r["outcome"] for n, r in records.items()}
+        return {
+            "tests": {n: {"outcome": "missing"} for n in f2p + p2p},
+            "collection_errors": [],
+            "reward_recomputed": None,
+        }
+    records, broken = trials.classify(junit, f2p + p2p)
+    return {
+        "tests": records,
+        "collection_errors": broken,
+        "reward_recomputed": reward_mod.reward(reward_mod.passed_keys(junit), f2p, p2p),
+    }
 
 
-def run(task: Path, adapter, workdir: str) -> list[dict]:
+# What each knob observably changes, read by the tests' own interpreter in the image.
+EFFECT_PROBE = (
+    "import json, locale, shutil, time\n"
+    "loc = locale.setlocale(locale.LC_ALL, '')\n"
+    "print(json.dumps({'LANG': [loc, locale.getpreferredencoding(False)],"
+    " 'TZ': [list(time.tzname), time.timezone],"
+    " 'COLUMNS': shutil.get_terminal_size().columns, 'PYTHONHASHSEED': hash('g4')}))"
+)
+
+
+def effects(image: str, adapter, workdir: str, env: dict[str, str]) -> dict:
+    uid = packager.RUN_UID
+    cmd = ["docker", "run", "--rm", "--network", "none", "-w", workdir]
+    for key, value in env.items():
+        cmd += ["-e", f"{key}={value}"]
+    p = subprocess.run(
+        [*cmd, image, "setpriv", f"--reuid={uid}", f"--regid={uid}", "--clear-groups", "--"]
+        + ["env", "HOME=/tmp", adapter.TEST_CMD[0], "-P", "-c", EFFECT_PROBE],
+        capture_output=True,
+        text=True,
+    )
+    try:
+        return json.loads(p.stdout.strip().splitlines()[-1])
+    except (IndexError, json.JSONDecodeError):
+        return {"error": (p.stderr or p.stdout)[-500:]}
+
+
+def run(task: Path, adapter, workdir: str) -> tuple[list[dict], dict[str, dict]]:
     f2p = json.loads((task / "tests" / "fail_to_pass.json").read_text())
     p2p = json.loads((task / "tests" / "pass_to_pass.json").read_text())
     image = validation_image(task, adapter)
     patch = (task / "solution" / "solution.patch").read_text()
-    runs = []
+    runs, observed = [], {}
     for variant in VARIANTS:
+        observed[variant["name"]] = effects(image, adapter, workdir, variant["env"])
         order = " ".join(a.format(seed=variant["seed"]) for a in adapter.RANDOM_ORDER_ARGS)
         env = {**variant["env"], "PYTEST_ADDOPTS": order}
         for agent, agent_patch in (("nop", ""), ("oracle", patch)):
@@ -168,7 +213,7 @@ def run(task: Path, adapter, workdir: str) -> list[dict]:
                     "agent": agent,
                     "env": env,
                     "reward": result["reward"],
-                    "tests": _outcomes(result["junit"], f2p + p2p),
+                    **_records(result["junit"], f2p, p2p),
                 }
             )
     feature_files = sorted({n.split("::", 1)[0] for n in f2p})
@@ -180,45 +225,86 @@ def run(task: Path, adapter, workdir: str) -> list[dict]:
                 "agent": agent,
                 "env": {},
                 "reward": None,
-                "tests": _outcomes(result["junit"], f2p),
+                **_records(result["junit"], f2p, []),
             }
         )
-    return runs
+    return runs, observed
 
 
-def judge(runs: list[dict], f2p: list[str], p2p: list[str]) -> dict:
-    """G2 and G3 must hold in every variant, and no test may change outcome between them."""
+def _outcome(record) -> str:
+    return record["outcome"] if isinstance(record, dict) else record
+
+
+def _bad_run(run: dict, f2p: list[str], p2p: list[str]) -> list[str]:
+    """Why one run breaks G2 (nop) or G3 (oracle); empty when it holds."""
+    tests, problems = run["tests"], []
+    if run.get("collection_errors"):
+        problems.append(f"collection errors: {run['collection_errors']}")
+    if run["agent"] == "nop":
+        for n in f2p:
+            record = tests.get(n) or {"outcome": "missing"}
+            if _outcome(record) != "failed":
+                problems.append(f"{n}: {_outcome(record)}, not failed")
+            elif trials.failure_label(record) not in trials.ACCEPTED_NOP_FAILURES:
+                problems.append(f"{n}: fails for {trials.failure_label(record)}")
+        problems += [f"{n}: {_outcome(tests[n])}" for n in p2p if n in tests
+                     and _outcome(tests[n]) != "passed"]  # fmt: skip
+        expected = 0.0
+    else:
+        problems += [f"{n}: {_outcome(r)}" for n, r in tests.items() if _outcome(r) != "passed"]
+        expected = 1.0
+    if run["reward"] is not None:
+        if run["reward"] != expected:
+            problems.append(f"reward {run['reward']}")
+        if run.get("reward_recomputed") != run["reward"]:
+            problems.append(f"reward {run['reward']} != JUnit {run.get('reward_recomputed')}")
+    return problems[:20]
+
+
+def ineffective(observed: dict[str, dict] | None) -> dict:
+    """Knobs whose variants did not produce as many distinct observed values as requested."""
+    if not observed or set(observed) != {v["name"] for v in VARIANTS}:
+        return {"missing": sorted({v["name"] for v in VARIANTS} - set(observed or {}))}
+    errors = {name: o["error"] for name, o in observed.items() if "error" in o}
+    if errors:
+        return {"errors": errors}
+    out = {}
+    for knob in VARIANTS[0]["env"]:
+        asked = {v["env"][knob] for v in VARIANTS}
+        seen = {json.dumps(observed[v["name"]].get(knob)) for v in VARIANTS}
+        if len(seen) < len(asked):
+            out[knob] = {v["name"]: observed[v["name"]].get(knob) for v in VARIANTS}
+    return out
+
+
+def judge(
+    runs: list[dict], f2p: list[str], p2p: list[str], observed: dict[str, dict] | None = None
+) -> dict:
+    """G2 and G3 must hold in every variant, each variant must take effect, and no test may
+    change outcome between variants."""
 
     def check(passed: bool, detail) -> dict:
         return {"pass": bool(passed), "detail": detail}
 
-    bad_nop, bad_oracle, flakes = [], [], {}
+    bad = {"nop": [], "oracle": []}
     for run in runs:
-        tests = run["tests"]
-        if run["agent"] == "nop":
-            wrong = [n for n in f2p if tests.get(n) != "failed"]
-            wrong += [n for n in p2p if n in tests and tests[n] != "passed"]
-            if wrong or (run["reward"] is not None and run["reward"] != 0.0):
-                bad_nop.append(
-                    {"variant": run["variant"], "reward": run["reward"], "tests": wrong[:20]}
-                )
-        else:
-            wrong = [n for n, outcome in tests.items() if outcome != "passed"]
-            if wrong or (run["reward"] is not None and run["reward"] != 1.0):
-                bad_oracle.append(
-                    {"variant": run["variant"], "reward": run["reward"], "tests": wrong[:20]}
-                )
+        problems = _bad_run(run, f2p, p2p)
+        if problems:
+            bad[run["agent"]].append({"variant": run["variant"], "problems": problems})
+    flakes = {}
     for agent in ("nop", "oracle"):
         seen: dict[str, set[str]] = {}
         for run in (r for r in runs if r["agent"] == agent):
-            for nodeid, outcome in run["tests"].items():
-                seen.setdefault(nodeid, set()).add(outcome)
+            for nodeid, record in run["tests"].items():
+                seen.setdefault(nodeid, set()).add(_outcome(record))
         flakes |= {f"{agent}: {n}": sorted(o) for n, o in seen.items() if len(o) > 1}
     variants = sorted({r["variant"] for r in runs})
+    no_effect = ineffective(observed)
     checks = {
         "variants_ran": check(len(variants) == len(VARIANTS) + 1, variants),
-        "g2_holds_in_every_variant": check(not bad_nop, bad_nop),
-        "g3_holds_in_every_variant": check(not bad_oracle, bad_oracle),
+        "every_variant_takes_effect": check(not no_effect, no_effect),
+        "g2_holds_in_every_variant": check(not bad["nop"], bad["nop"]),
+        "g3_holds_in_every_variant": check(not bad["oracle"], bad["oracle"]),
         "zero_flakes": check(not flakes, dict(list(flakes.items())[:20])),
     }
     return {"gate": "G4", "pass": all(c["pass"] for c in checks.values()), "checks": checks}
