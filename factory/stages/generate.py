@@ -562,7 +562,12 @@ def generate(
         try:  # quality cards and funnel page (8.1); never hides the run's own outcome
             from factory import report
 
-            report.write(out_dir, evidence_dir, reports_dir, root / "reports" / "cost.jsonl")
+            card_errors: list[str] = []
+            report.write(
+                out_dir, evidence_dir, reports_dir, root / "reports" / "cost.jsonl", card_errors
+            )
+            for problem in card_errors:
+                print(f"report: error card for {problem}")
         except Exception as exc:  # noqa: BLE001
             print(f"report: not written ({type(exc).__name__}: {exc})")
     return {

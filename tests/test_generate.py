@@ -993,3 +993,18 @@ def test_an_interrupted_run_skips_the_selection_and_ships_nothing(stubbed):
     funnel = json.loads((stubbed.reports / "funnel.json").read_text())
     assert funnel["aborted"] == "KeyboardInterrupt" and funnel["rejected"]["selected"] == 1
     assert list((stubbed.tmp / "out").iterdir()) == []
+
+
+def test_packages_that_got_error_cards_are_printed_and_the_run_is_unchanged(stubbed, capsys):
+    """8.14 (M8 review 2: 8): generate says which packages got error cards."""
+    from factory import report
+
+    def write(*args):
+        args[4].append("widget-borders: ValueError: G3.json is not a JSON object")
+        return []
+
+    stubbed.monkeypatch.setattr(report, "write", write)
+    stubbed.monkeypatch.setattr(generate.gates_core, "validate", lambda *a: ([gate(True)], []))
+    out = stubbed.run()
+    assert out["shipped"] == ["widget-borders"]
+    assert "report: error card for widget-borders: ValueError" in capsys.readouterr().out

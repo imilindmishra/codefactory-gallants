@@ -228,3 +228,37 @@ def test_rejection_reasons_are_shown_whole_and_rejected_only_stages_stay(tmp_pat
     assert "x" * 500 + " &amp; the end" in html
     assert "<td>made_up_stage</td>" in html and "Tasks requested: 1" in html
     assert "<td>spec</td><td>2</td><td>0</td><td>4</td>" in html  # 6 novel, 2 reached spec
+
+
+def test_stale_mutation_and_solver_sections_show_no_numbers(tmp_path, fresh_by_package):
+    """8.14 (M8 review 2: 7): G7 and G8 numbers come only from a fresh gate file."""
+    task, ev = certified(tmp_path, L4 | {"G8": True})
+    (ev / "G8_attempts.json").write_text(json.dumps({"attempts": [{"reward": 0.25}]}))
+    html = report.card(task, ev)
+    assert "raw 0.8, triaged 0.85" in html and "rewards [0.25]" in html
+    (task / "instruction.md").write_text(INSTRUCTION + "- **R9 (NEW).** Fake.\n")
+    html = report.card(task, ev)  # every gate file is now stale
+    assert "0.85" not in html and "17 of 20" not in html and "x = &lt;2&gt;" not in html
+    assert "0.25" not in html
+    assert "G7 evidence is stale" in html and "G8 evidence is stale" in html
+
+
+@pytest.mark.parametrize("gate", ["G11", "G12"])
+@pytest.mark.parametrize("content", ['{"pass": tr', "[]"], ids=["truncated", "not-a-dict"])
+def test_a_malformed_badge_or_advisory_file_is_unreadable_in_its_row_only(
+    tmp_path, fresh_by_package, gate, content
+):
+    """8.14 (M8 review 2: 8): G11 and G12 never change the level, so they never break the card."""
+    task, ev = certified(tmp_path, L4)
+    (ev / f"{gate}.json").write_text(content)
+    html = report.card(task, ev)
+    assert "L4 (ships)" in html and "No card" not in html
+    assert f'<td>{gate}</td><td><span class="fail">unreadable</span>' in html
+
+
+def test_a_malformed_level_gate_file_still_stops_shipping(tmp_path, fresh_by_package):
+    task, ev = certified(tmp_path, L4)
+    (ev / "G10.json").write_text('{"pass": tr')
+    errors = []
+    report.write(tmp_path / "tasks", tmp_path / "ev", tmp_path / "r", tmp_path / "c", errors)
+    assert errors and "No card" in (ev / "card.html").read_text()

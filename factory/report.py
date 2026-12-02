@@ -138,21 +138,34 @@ def card(task: Path, evidence: Path) -> str:
             failing = [c for c, v in (data.get("checks") or {}).items() if not v.get("pass")]
         gates.append([
             name,
-            _verdict(None if g is None else g["pass"], bool(g and g["stale"])),
+            '<span class="fail">unreadable</span>' if g and g.get("unreadable")
+            else _verdict(None if g is None else g["pass"], bool(g and g["stale"])),
             escape(", ".join(failing)) or '<span class="muted">-</span>',
             note,
         ])  # fmt: skip
     body = _table(["", ""], facts) + "<h2>Requirements</h2>" + _table(["Id", "Tag", "Text"], reqs)
     body += "<h2>Gates (freshness checked now)</h2>"
     body += _table(["Gate", "Result", "Failing checks", ""], gates)
-    body += _mutation(evidence) + _independent(evidence)
+    body += _mutation(evidence, st["gates"]) + _independent(evidence, st["gates"])
     return _page(title, body)
 
 
-def _mutation(evidence: Path) -> str:
+def _stale_section(title: str, gate: str, gates: dict) -> str | None:
+    """None when `gate`'s result file is fresh; otherwise the section saying it is not (8.14):
+    numbers from a stale file describe another package or factory, so none are shown."""
+    g = gates.get(gate)
+    if g is not None and not g["stale"]:
+        return None
+    return f'<h2>{title}</h2><p class="fail">{gate} evidence is stale or missing: not shown.</p>'
+
+
+def _mutation(evidence: Path, gates: dict) -> str:
     g7 = _json(evidence / "G7.json", {})
     if not g7:
         return ""
+    stale = _stale_section("Mutation (G7)", "G7", gates)
+    if stale is not None:
+        return stale
     scores = g7.get("scores") if isinstance(g7.get("scores"), dict) else {}
     check = (g7.get("checks") or {}).get("triaged_kill_rate_at_least_90_percent") or {}
     detail = check.get("detail") if isinstance(check.get("detail"), dict) else {}
@@ -171,10 +184,13 @@ def _mutation(evidence: Path) -> str:
     return out
 
 
-def _independent(evidence: Path) -> str:
+def _independent(evidence: Path, gates: dict) -> str:
     g8 = _json(evidence / "G8_attempts.json", {})
     if not g8:
         return ""
+    stale = _stale_section("Independent solver (G8)", "G8", gates)
+    if stale is not None:
+        return stale
     rewards = [a.get("reward") for a in g8.get("attempts") or [] if isinstance(a, dict)]
     cls = (g8.get("classification") or {}).get("class")
     runner = (g8.get("provenance") or {}).get("runner", "")

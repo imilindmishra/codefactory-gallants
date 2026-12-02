@@ -52,14 +52,24 @@ def required_inputs(task: Path, gate: str) -> set[str] | None:
 
 def gate_results(task: Path, evidence: Path) -> dict[str, dict]:
     """Each gate's result file for this package; stale files are reported, never counted. A
-    gate whose recorded inputs are not the ones it depends on is stale too (M4 review 2)."""
+    gate whose recorded inputs are not the ones it depends on is stale too (M4 review 2). An
+    unreadable G1-G10 file raises; an unreadable badge or advisory file is marked "unreadable"."""
     current, source = provenance.tree_sha256(task), provenance.source_sha256()
     results = {}
     for n in range(1, 13):
         path = evidence / f"G{n}.json"
         if not path.exists():
             continue
-        data = json.loads(path.read_text())
+        try:
+            data = json.loads(path.read_text())
+            if not isinstance(data, dict):
+                raise ValueError(f"{path.name} is not a JSON object")
+        except (OSError, UnicodeDecodeError, ValueError):
+            if f"G{n}" not in (BADGE, ADVISORY):
+                raise  # a gate that sets the level: an unreadable file stops the card (8.7)
+            # Badge and advisory never change the level: unreadable is shown, nothing more (8.14).
+            results[f"G{n}"] = {"pass": False, "stale": True, "unreadable": True, "file": path.name}
+            continue
         prov = data.get("provenance", {})
         required = required_inputs(task, f"G{n}")
         fresh = provenance.fresh(prov, current, evidence, source) and (
