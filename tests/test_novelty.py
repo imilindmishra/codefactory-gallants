@@ -218,3 +218,17 @@ def test_seed_evidence_rejects_the_seed_that_already_exists():
     )
     seed1 = json.loads(next((REPO / "reports" / "novelty").glob("seed-1-*.json")).read_text())
     assert seed1["verdict"] == "novel" and seed1["new_names"] == ["max_attempts"]
+
+
+def test_python_keywords_and_builtins_are_never_new_names():
+    """First live run: `max_attempts: int | None = None` gave the names None and ValueError,
+    which every source contains, so every card was rejected as already upstream."""
+    from factory.stages import novelty
+
+    card = {
+        "title": "prompt max_attempts",
+        "new_behaviour": "Add `max_attempts: int | None = None`. Values below 1 raise "
+        "ValueError; TypeError for a bool. `None` keeps today's behaviour.",
+        "touched_symbols": ["click.termui.prompt"],
+    }
+    assert novelty.new_names(card) == ["max_attempts"]

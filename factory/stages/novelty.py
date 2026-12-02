@@ -16,10 +16,12 @@ treated as a pass on novelty), third_party (rank 2: last, as PROMPT.md asks).
 
 from __future__ import annotations
 
+import builtins
 import gzip
 import hashlib
 import io
 import json
+import keyword
 import re
 import subprocess
 import tarfile
@@ -34,6 +36,9 @@ _BACKTICK = re.compile(r"`([^`]+)`")
 _IDENT = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
 _KWARG = re.compile(r"\b([A-Za-z_][A-Za-z0-9_]*)\s*=")
 _CAMEL = re.compile(r"\b[A-Z][a-z0-9]+(?:[A-Z][a-z0-9]*)+\b")
+# Python's own words are never a card's new names: `x: int | None = None` read `None` as a
+# keyword argument and `ValueError` as a new class, and every card hit them (first live run).
+_PYTHON = set(keyword.kwlist) | set(keyword.softkwlist) | set(dir(builtins))
 
 
 def http_fetch(url: str) -> bytes:
@@ -54,7 +59,7 @@ def new_names(card: dict, known: set[str] = frozenset()) -> list[str]:
     existing = set()
     for symbol in card.get("touched_symbols", []):
         existing |= set(symbol.split("."))
-    return sorted(n for n in candidates - existing if len(n) >= 4 and not n.isupper())
+    return sorted(n for n in candidates - existing - _PYTHON if len(n) >= 4 and not n.isupper())
 
 
 def _pattern(name: str) -> re.Pattern:
