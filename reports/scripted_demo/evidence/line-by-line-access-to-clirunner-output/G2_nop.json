@@ -1,0 +1,76 @@
+{
+ "agent": "nop",
+ "collection_errors": [],
+ "exception": null,
+ "fail_to_pass": {
+  "tests/test_factory_output_lines.py::test_r1_output_lines_includes_stderr_like_output": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_output_lines.py::test_r1_output_lines_splits_terminal_output[keeps-inner-whitespace]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_output_lines.py::test_r1_output_lines_splits_terminal_output[no-final-newline]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_output_lines.py::test_r1_output_lines_splits_terminal_output[two-lines]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_output_lines.py::test_r2_property_matches_the_lines_that_were_echoed": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[blank-line-kept]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[empty]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[single-trailing-newline]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  }
+ },
+ "fail_to_pass_counts": {
+  "failed:missing_symbol": 8
+ },
+ "harbor_exit_code": 0,
+ "junit_found": true,
+ "label": "G2 nop",
+ "pass_to_pass_counts": {
+  "passed": 2374
+ },
+ "pass_to_pass_not_passed": {},
+ "provenance": {
+  "factory_commit": "109cd0b9201a2f6ed3fcc9a9e105c58c94eb2455",
+  "factory_source_sha256": "33346ef45aabe9eab91641aeaf8f0c4afee4cd574c203f26400ce5be5a5f9b58",
+  "package": "line-by-line-access-to-clirunner-output",
+  "package_sha256": "7e4e1fbf3aef079df4c9f70c6836d52499affa75ac4159e41edd430a44f21f85"
+ },
+ "reported_ids_sha256": "41c461a4349a481addce9f9f5b9d33d8a17ef405e48dd5842e0a48f78654e88d",
+ "reward": 0.0,
+ "reward_consistent": true,
+ "reward_recomputed": 0.0,
+ "task": "line-by-line-access-to-clirunner-output"
+}

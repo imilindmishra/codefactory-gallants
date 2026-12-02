@@ -1,0 +1,63 @@
+{
+ "checks": {
+  "every_run_rewards_one": {
+   "detail": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "pass": true
+  },
+  "everything_passes": {
+   "detail": [
+    [
+     {
+      "passed": 8
+     },
+     {
+      "passed": 2374
+     }
+    ],
+    [
+     {
+      "passed": 8
+     },
+     {
+      "passed": 2374
+     }
+    ],
+    [
+     {
+      "passed": 8
+     },
+     {
+      "passed": 2374
+     }
+    ]
+   ],
+   "pass": true
+  },
+  "identical_test_id_sets": {
+   "detail": [
+    "41c461a4349a481addce9f9f5b9d33d8a17ef405e48dd5842e0a48f78654e88d"
+   ],
+   "pass": true
+  },
+  "rewards_match_junit": {
+   "detail": null,
+   "pass": true
+  },
+  "three_runs": {
+   "detail": 3,
+   "pass": true
+  }
+ },
+ "gate": "G3",
+ "pass": true,
+ "provenance": {
+  "factory_commit": "109cd0b9201a2f6ed3fcc9a9e105c58c94eb2455",
+  "factory_source_sha256": "33346ef45aabe9eab91641aeaf8f0c4afee4cd574c203f26400ce5be5a5f9b58",
+  "package": "line-by-line-access-to-clirunner-output",
+  "package_sha256": "7e4e1fbf3aef079df4c9f70c6836d52499affa75ac4159e41edd430a44f21f85"
+ }
+}

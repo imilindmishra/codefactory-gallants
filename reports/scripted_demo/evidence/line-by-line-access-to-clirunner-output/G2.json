@@ -1,0 +1,67 @@
+{
+ "checks": {
+  "every_feature_test_fails_in_its_body": {
+   "detail": {
+    "kinds": {
+     "failed:missing_symbol": 8
+    },
+    "not_failing": {}
+   },
+   "pass": true
+  },
+  "every_feature_test_fails_on_its_own": {
+   "detail": {},
+   "pass": true
+  },
+  "every_regression_test_passes": {
+   "detail": {
+    "counts": {
+     "passed": 2374
+    },
+    "not_passed": {}
+   },
+   "pass": true
+  },
+  "failure_is_the_missing_feature": {
+   "detail": {
+    "accepted": [
+     "assertion",
+     "exception:TypeError",
+     "missing_symbol"
+    ],
+    "not_passing_alone_with_reference_patch": {},
+    "wrong_kind": {}
+   },
+   "pass": true
+  },
+  "no_collection_errors": {
+   "detail": {
+    "errors": [],
+    "feature_modules": [
+     "tests/test_factory_output_lines.py"
+    ]
+   },
+   "pass": true
+  },
+  "reward_is_zero": {
+   "detail": 0.0,
+   "pass": true
+  },
+  "reward_matches_junit": {
+   "detail": 0.0,
+   "pass": true
+  },
+  "trial_ran": {
+   "detail": null,
+   "pass": true
+  }
+ },
+ "gate": "G2",
+ "pass": true,
+ "provenance": {
+  "factory_commit": "109cd0b9201a2f6ed3fcc9a9e105c58c94eb2455",
+  "factory_source_sha256": "33346ef45aabe9eab91641aeaf8f0c4afee4cd574c203f26400ce5be5a5f9b58",
+  "package": "line-by-line-access-to-clirunner-output",
+  "package_sha256": "7e4e1fbf3aef079df4c9f70c6836d52499affa75ac4159e41edd430a44f21f85"
+ }
+}

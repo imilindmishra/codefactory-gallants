@@ -1,0 +1,23 @@
+{
+ "card_id": "card-01",
+ "new_names": [
+  "output_lines"
+ ],
+ "hits": {
+  "base": {},
+  "main": {},
+  "pulls": {},
+  "third": {
+   "output_lines": [
+    "kdeldycke/click-extra/click_extra/sphinx/click_runner.py:296: output_lines = _output_lines if _output_lines is not None else []",
+    "kdeldycke/click-extra/click_extra/sphinx/click_runner.py:315: output_lines.append(",
+    "kdeldycke/click-extra/click_extra/sphinx/click_runner.py:347: output_lines.extend(result.output.splitlines())",
+    "kdeldycke/click-extra/tests/test_parameters.py:2044: output_lines = result.stdout.strip().splitlines()",
+    "kdeldycke/click-extra/tests/test_parameters.py:2046: assert len(output_lines) == len(expected_lines)"
+   ]
+  }
+ },
+ "verdict": "third_party",
+ "rejected": false,
+ "rank": 2
+}

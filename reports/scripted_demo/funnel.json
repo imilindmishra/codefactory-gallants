@@ -1,0 +1,25 @@
+{
+ "passed": {
+  "gates": 1,
+  "novel": 1,
+  "packaged": 1,
+  "proposed": 1,
+  "selected": 0,
+  "solved": 1,
+  "spec": 1,
+  "tests": 1,
+  "valid_card": 1
+ },
+ "rejected": {
+  "gates": 0,
+  "novel": 0,
+  "packaged": 0,
+  "proposed": 0,
+  "selected": 0,
+  "solved": 0,
+  "spec": 0,
+  "tests": 0,
+  "valid_card": 0
+ },
+ "repair_rounds": 0
+}
