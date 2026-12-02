@@ -23,16 +23,14 @@ from factory.gates import mutator
 from factory.stages import wrong
 
 
-def _function_spans(tree: ast.AST) -> list[tuple[int, int, str]]:
-    """(first line, last line, Class.function) for every function, nested ones included."""
+def _spans(tree: ast.AST) -> list[tuple[int, int, str]]:
+    """(first line, last line, dotted name) for every class and function, nested ones
+    included; a span starts at its first decorator (`@property` belongs to its function)."""
     spans = []
 
     def visit(node: ast.AST, prefix: str) -> None:
         for child in ast.iter_child_nodes(node):
-            if isinstance(child, ast.ClassDef):
-                visit(child, f"{prefix}{child.name}.")
-            elif isinstance(child, ast.FunctionDef | ast.AsyncFunctionDef):
-                # A function's span starts at its first decorator (`@property` is part of it).
+            if isinstance(child, ast.ClassDef | ast.FunctionDef | ast.AsyncFunctionDef):
                 start = min([d.lineno for d in child.decorator_list] + [child.lineno])
                 spans.append((start, child.end_lineno, f"{prefix}{child.name}"))
                 visit(child, f"{prefix}{child.name}.")
@@ -41,27 +39,73 @@ def _function_spans(tree: ast.AST) -> list[tuple[int, int, str]]:
     return spans
 
 
-def touched_functions(patch: str, base: dict[str, str]) -> set[str]:
-    """`path::Class.function` for every function the patch adds lines to (`path::<module>` for
-    added lines outside any function)."""
-    after = wrong.patched_files(base, patch)
-    touched: set[str] = set()
-    for path, lines in mutator.added_lines(patch).items():
-        if path not in after:
+def _owners(source: str, lines: set[int]) -> set[str]:
+    """The innermost class or function owning each code line (`<module>` outside them);
+    blank lines and comments own nothing."""
+    try:
+        spans = _spans(ast.parse(source))
+    except SyntaxError:
+        return {"<unparsed>"} if lines else set()
+    text = source.splitlines()
+    owners = set()
+    for line in lines:
+        if line > len(text) or not text[line - 1].strip() or text[line - 1].lstrip()[:1] == "#":
             continue
-        spans = _function_spans(ast.parse(after[path]))
-        text = after[path].splitlines()
-        for line in lines:
-            if (
-                line > len(text)
-                or text[line - 1].strip() in ("",)
-                or text[line - 1].lstrip().startswith("#")
-            ):
-                continue  # blank lines and comments touch no code
-            inside = [s for s in spans if s[0] <= line <= s[1]]
-            # The innermost function (the latest start) owns the line.
-            name = max(inside)[2] if inside else "<module>"
-            touched.add(f"{path}::{name}")
+        inside = [s for s in spans if s[0] <= line <= s[1]]
+        # Innermost: the latest start, then the shortest span.
+        owners.add(max(inside, key=lambda s: (s[0], -s[1]))[2] if inside else "<module>")
+    return owners
+
+
+def _sections(patch: str) -> dict[str, str]:
+    """The patch split per file, keyed by its b/ path."""
+    out: dict[str, str] = {}
+    for part in re.split(r"(?m)^(?=diff --git )", patch):
+        if m := re.match(r"diff --git a/(\S+) b/(\S+)", part):
+            out[m[2]] = part
+    return out
+
+
+def removed_lines(patch: str) -> dict[str, set[int]]:
+    """Line numbers (in the original file) of every line the patch removes, per file."""
+    removed: dict[str, set[int]] = {}
+    path, line = None, 0
+    for text in patch.splitlines():
+        if text.startswith("--- "):
+            path = text[4:].removeprefix("a/").strip()
+            removed.setdefault(path, set())
+        elif text.startswith("+++ "):
+            continue
+        elif text.startswith("@@"):
+            line = int(re.search(r"-(\d+)", text)[1])
+        elif path and text.startswith("-"):
+            removed[path].add(line)
+            line += 1
+        elif path and text.startswith(" "):
+            line += 1
+    return removed
+
+
+def touched_functions(patch: str, base: dict[str, str]) -> set[str]:
+    """`path::Class.function` (or `path::Class` for class-body lines, `path::<module>` outside
+    any) for every Python unit the patch adds lines to or removes lines from. Non-Python files
+    (CHANGES.md, docs) touch no code and are skipped (M5 review 6)."""
+    py = {
+        path: part
+        for path, part in _sections(patch).items()
+        if path.endswith(".py") and (path in base or "new file mode" in part)
+    }
+    if not py:
+        return set()
+    py_patch = "".join(py.values())
+    after = wrong.patched_files(base, py_patch)
+    touched: set[str] = set()
+    for path, lines in mutator.added_lines(py_patch).items():
+        if path in after:
+            touched |= {f"{path}::{o}" for o in _owners(after[path], lines)}
+    for path, lines in removed_lines(py_patch).items():
+        if path in base:
+            touched |= {f"{path}::{o}" for o in _owners(base[path], lines)}
     return touched
 
 

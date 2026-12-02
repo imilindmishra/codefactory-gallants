@@ -197,3 +197,30 @@ def test_a_decorator_line_belongs_to_its_function():
         "@@ -1,3 +1,4 @@\n class A:\n+    @property\n     def f(self):\n         return 1\n"
     )
     assert select.touched_functions(patch, base) == {"src/pkg/m.py::A.f"}
+
+
+# -- 5.7: patch shapes from M5 review 6 ----------------------------------------------------
+SHAPES_BASE = {
+    "src/pkg/m.py": "class A:\n    x = 1\n\n    def f(self):\n        a = 1\n        return a\n",
+}
+HEAD = "diff --git a/src/pkg/m.py b/src/pkg/m.py\n--- a/src/pkg/m.py\n+++ b/src/pkg/m.py\n"
+
+
+def test_a_patch_that_only_removes_lines_touches_their_function():
+    patch = HEAD + "@@ -4,3 +4,2 @@\n     def f(self):\n-        a = 1\n         return a\n"
+    assert select.touched_functions(patch, SHAPES_BASE) == {"src/pkg/m.py::A.f"}
+
+
+def test_a_class_attribute_belongs_to_its_class():
+    patch = HEAD + "@@ -1,3 +1,4 @@\n class A:\n     x = 1\n+    y = 2\n \n"
+    assert select.touched_functions(patch, SHAPES_BASE) == {"src/pkg/m.py::A"}
+
+
+def test_non_python_files_are_skipped_not_fatal():
+    changes = (
+        "diff --git a/CHANGES.md b/CHANGES.md\n--- a/CHANGES.md\n+++ b/CHANGES.md\n"
+        "@@ -1,1 +1,2 @@\n # Changes\n+- new thing\n"
+    )
+    patch = changes + HEAD + "@@ -5,2 +5,2 @@\n-        a = 1\n+        a = 2\n         return a\n"
+    assert select.touched_functions(patch, SHAPES_BASE) == {"src/pkg/m.py::A.f"}
+    assert select.touched_functions(changes, SHAPES_BASE) == set()
