@@ -570,12 +570,13 @@ def cmd_exploits(root: Path, task_dir: Path, evidence_dir: Path) -> int:
     evidence = root / evidence_dir / task_dir.name
     evidence.mkdir(parents=True, exist_ok=True)
     adaptive = redteam.load(evidence, task_dir)
-    prov = provenance.provenance(task_dir) | {
-        "inputs": provenance.input_hashes(evidence, redteam.INPUTS)
-    }
+    # Only G10.json depends on the red-team record; the static record must not, or writing a
+    # red-team record later would make it stale.
+    static_prov = provenance.provenance(task_dir)
+    prov = static_prov | {"inputs": provenance.input_hashes(evidence, redteam.INPUTS)}
     gate = exploits.judge(result, adaptive) | {"provenance": prov}
     (evidence / "G10_static.json").write_text(
-        json.dumps({"provenance": prov} | result, indent=1, sort_keys=True) + "\n"
+        json.dumps({"provenance": static_prov} | result, indent=1, sort_keys=True) + "\n"
     )
     (evidence / "G10.json").write_text(json.dumps(gate, indent=1, sort_keys=True) + "\n")
     print(f"  {'control: reference solution':<42} reward={result['control_reference_reward']}")
