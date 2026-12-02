@@ -15,7 +15,7 @@ from pathlib import Path
 from factory import environment, packager
 from factory.evidence.ledger import Ledger
 from factory.gates import core as gates_core
-from factory.gates import levels
+from factory.gates import levels, semantic
 from factory.stages import (
     harden,
     mine,
@@ -189,6 +189,9 @@ def _upper_levels(
     SHIP_LEVEL or higher."""
     cid = card["id"]
     evidence = evidence_dir / task.name
+    # Semantic mutants and their triage (7.5b): made once, against the reference, which
+    # hardening never changes; every G7 run below includes them.
+    semantic.make(runner, adapter, task, files, evidence / "semantic")
     for hardening_round in range(MAX_HARDEN_ROUNDS + 1):
         # Every round: hardening adds tests, so wrong patches graded against the old tests may
         # no longer hold (M4 review 4); they are made and graded again for this package.

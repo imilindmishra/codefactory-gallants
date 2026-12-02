@@ -37,14 +37,21 @@ def feature_tests(task: Path) -> tuple[list[str], list[str]]:
     return ids, sorted(files)
 
 
-def run(task: Path, adapter, workdir: str, image: str, base: dict[str, str]) -> dict:
+def run(
+    task: Path, adapter, workdir: str, image: str, base: dict[str, str], extra: tuple = ()
+) -> dict:
+    """The AST mutants plus `extra` (recorded semantic mutants, 7.5b), run together."""
+    from factory.gates import semantic
+
     patch = (task / "solution" / "solution.patch").read_text()
     ref = wrong.patched_files(base, patch)
     found = []
     for path, lines in sorted(mutator.added_lines(patch).items()):
         if path in ref:
             found += mutator.mutants(path, ref[path], lines)
-    return run_mutants(task, adapter, workdir, image, found)
+    result = run_mutants(task, adapter, workdir, image, found + list(extra))
+    semantic.settle(result["mutants"])
+    return result
 
 
 def run_mutants(task: Path, adapter, workdir: str, image: str, found: list[dict]) -> dict:

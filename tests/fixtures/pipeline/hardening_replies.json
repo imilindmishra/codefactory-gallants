@@ -20,5 +20,16 @@
  ],
  "solver_c": [
   "FILE: src/click/testing.py\n<<<<<<< SEARCH\n        return self.stderr_bytes.decode(self.runner.charset, \"replace\").replace(\n            \"\\r\\n\", \"\\n\"\n        )\n=======\n        return self.stderr_bytes.decode(self.runner.charset, \"replace\").replace(\n            \"\\r\\n\", \"\\n\"\n        )\n\n    @property\n    def output_lines(self) -> list[str]:\n        \"\"\"The terminal output split into lines, without line endings.\n\n        A trailing newline does not produce an empty last line, and an empty\n        output gives an empty list.\n\n        .. versionadded:: 8.6\n        \"\"\"\n        lines = self.output.split(\"\\n\")\n        if self.output.endswith(\"\\n\") or not self.output:\n            lines.pop()\n        return lines\n>>>>>>> REPLACE\n"
+ ],
+ "mutant": [
+  "MUTANT: splits on CRLF only\nFILE: src/click/testing.py\n<<<<<<< SEARCH\n        lines = self.output.split(\"\\n\")\n=======\n        lines = self.output.split(\"\\r\\n\")\n>>>>>>> REPLACE\nMUTANT: drops the first line instead of the trailing empty one\nFILE: src/click/testing.py\n<<<<<<< SEARCH\n            lines.pop()\n=======\n            lines.pop(0)\n>>>>>>> REPLACE\n"
+ ],
+ "triage_a": [
+  "{\"equivalent\": false, \"reason\": \"a different input gives a different result\"}",
+  "{\"equivalent\": false, \"reason\": \"a different input gives a different result\"}"
+ ],
+ "triage_b": [
+  "{\"equivalent\": false, \"reason\": \"a different input gives a different result\"}",
+  "{\"equivalent\": false, \"reason\": \"a different input gives a different result\"}"
  ]
 }

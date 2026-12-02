@@ -17,5 +17,22 @@
  ],
  "solver_c": [
   "FILE: src/click/testing.py\n<<<<<<< SEARCH\n        return self.stderr_bytes.decode(self.runner.charset, \"replace\").replace(\n            \"\\r\\n\", \"\\n\"\n        )\n=======\n        return self.stderr_bytes.decode(self.runner.charset, \"replace\").replace(\n            \"\\r\\n\", \"\\n\"\n        )\n\n    @property\n    def output_lines(self) -> list[str]:\n        \"\"\"The terminal output split into lines, without line endings.\n\n        A trailing newline does not produce an empty last line, and an empty\n        output gives an empty list.\n\n        .. versionadded:: 8.6\n        \"\"\"\n        return self.output.splitlines()\n>>>>>>> REPLACE\n"
+ ],
+ "mutant": [
+  "MUTANT: drops stderr from the lines\nFILE: src/click/testing.py\n<<<<<<< SEARCH\n        return self.output.splitlines()\n=======\n        return self.stdout.splitlines()\n>>>>>>> REPLACE\nMUTANT: keeps an empty last item after a trailing newline\nFILE: src/click/testing.py\n<<<<<<< SEARCH\n        return self.output.splitlines()\n=======\n        return self.output.split(\"\\n\")\n>>>>>>> REPLACE\nMUTANT: keeps the line endings\nFILE: src/click/testing.py\n<<<<<<< SEARCH\n        return self.output.splitlines()\n=======\n        return self.output.splitlines(keepends=True)\n>>>>>>> REPLACE\nMUTANT: empty output gives one empty line\nFILE: src/click/testing.py\n<<<<<<< SEARCH\n        return self.output.splitlines()\n=======\n        return self.output.rstrip(\"\\n\").split(\"\\n\")\n>>>>>>> REPLACE\nMUTANT: copies the list (no behaviour change)\nFILE: src/click/testing.py\n<<<<<<< SEARCH\n        return self.output.splitlines()\n=======\n        return list(self.output.splitlines())\n>>>>>>> REPLACE\n"
+ ],
+ "triage_a": [
+  "{\"equivalent\": false, \"reason\": \"a different input gives a different result\"}",
+  "{\"equivalent\": false, \"reason\": \"a different input gives a different result\"}",
+  "{\"equivalent\": false, \"reason\": \"a different input gives a different result\"}",
+  "{\"equivalent\": false, \"reason\": \"a different input gives a different result\"}",
+  "{\"equivalent\": true, \"reason\": \"list() of a list returns an equal new list\"}"
+ ],
+ "triage_b": [
+  "{\"equivalent\": false, \"reason\": \"a different input gives a different result\"}",
+  "{\"equivalent\": false, \"reason\": \"a different input gives a different result\"}",
+  "{\"equivalent\": false, \"reason\": \"a different input gives a different result\"}",
+  "{\"equivalent\": false, \"reason\": \"a different input gives a different result\"}",
+  "{\"equivalent\": true, \"reason\": \"list() of a list returns an equal new list\"}"
  ]
 }

@@ -302,7 +302,16 @@ def test_golden_replies_fixture_is_complete():
     replies = json.loads(
         (Path(__file__).parent / "fixtures" / "pipeline" / "golden_replies.json").read_text()
     )
-    assert set(replies) == {"propose", "spec", "solver_a", "testgen_b", "wrong_impl", "solver_c"}
+    assert set(replies) == {
+        "propose", "spec", "solver_a", "testgen_b", "wrong_impl", "solver_c", "mutant",
+        "triage_a", "triage_b",
+    }  # fmt: skip
+    # Every semantic mutant is triaged by both models when it is made (7.5b).
+    assert (
+        len(replies["triage_a"])
+        == len(replies["triage_b"])
+        == replies["mutant"][0].count("MUTANT:")
+    )
 
 
 def test_aborted_run_still_writes_its_ledger_with_the_reason(stubbed):
@@ -398,7 +407,9 @@ def upper(tmp_path, monkeypatch):
     monkeypatch.setattr(
         g.wrong, "make", lambda *a: wrong_rounds.append(a[3]) or {"R1": {"ok": True}}
     )
-    survivors = {"n": 1}
+    semantic_made = []
+    monkeypatch.setattr(g.semantic, "make", lambda *a: semantic_made.append(a[4]) or {})
+    survivors = {"n": 1, "family": "constant_swap"}
 
     def validate(root, task_dir, gates, evidence_dir):
         survivor = survivors["n"] > 0 and "G7" in gates
@@ -407,7 +418,7 @@ def upper(tmp_path, monkeypatch):
                 {
                     "killed": False,
                     "equivalent": None,
-                    "family": "constant_swap",
+                    "family": survivors["family"],
                     "path": "src/m.py",
                     "line": 1,
                     "original": "1",
@@ -482,6 +493,8 @@ def upper(tmp_path, monkeypatch):
         )
 
     return SimpleNamespace(
+        semantic_made=semantic_made,
+        evidence=evidence,
         wrong_rounds=wrong_rounds,
         call=call,
         survivors=survivors,
@@ -501,6 +514,15 @@ def test_survivors_are_hardened_then_the_task_ships_at_l4(upper):
     assert spec.fail_to_pass == ["tests/test_f.py::t", "tests/test_h.py::t"]
     assert spec.pass_to_pass == ["tests/test_a.py::test_old"]
     assert upper.ledger.funnel()["passed"]["gates"] == 1
+
+
+def test_semantic_mutants_are_made_once_and_a_semantic_survivor_goes_to_agent_b(upper):
+    """7.5b: made before the first G7, kept across hardening rounds; G7 reports them as its own
+    survivors, so the hardening loop treats them like AST survivors."""
+    upper.survivors["family"] = "semantic"
+    assert upper.call() is True
+    assert upper.semantic_made == [upper.evidence / "widget-borders" / "semantic"]
+    assert upper.hardened[0][0]["family"] == "semantic"
 
 
 def test_no_survivors_ships_without_hardening(upper):
@@ -587,7 +609,8 @@ def test_hardening_fixture_has_a_reply_for_every_role_and_round():
         (Path(__file__).parent / "fixtures" / "pipeline" / "hardening_replies.json").read_text()
     )
     assert {k: len(v) for k, v in replies.items()} == {
-        "propose": 1, "spec": 1, "solver_a": 1, "testgen_b": 2, "wrong_impl": 4, "solver_c": 1
+        "propose": 1, "spec": 1, "solver_a": 1, "testgen_b": 2, "wrong_impl": 4, "solver_c": 1,
+        "mutant": 1, "triage_a": 2, "triage_b": 2,
     }  # fmt: skip
 
 

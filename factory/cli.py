@@ -437,8 +437,7 @@ def cmd_g9(root: Path, task_dir: Path, evidence_dir: Path, scripted: Path | None
 
 def cmd_semantic(root: Path, task_dir: Path, evidence_dir: Path, scripted: Path | None) -> int:
     from factory.evidence import provenance
-    from factory.gates import core, mutation, mutator, semantic
-    from factory.stages import wrong
+    from factory.gates import core, mutation, semantic
 
     if not (task_dir / "task.toml").is_file():
         raise UsageError(f"{task_dir} is not a task package (no task.toml)")
@@ -454,19 +453,16 @@ def cmd_semantic(root: Path, task_dir: Path, evidence_dir: Path, scripted: Path 
         raise UsageError(f"image build failed:\n{tail}")
     raw = environment.export_files(image, workdir, [adapter.SOURCE_DIR])
     base = {k: v.decode("utf-8", "replace") for k, v in raw.items()}
-    patch = (task_dir / "solution" / "solution.patch").read_text()
-    ref = wrong.patched_files(base, patch)
-    paths = sorted(p for p in mutator.added_lines(patch) if p in ref and p.endswith(".py"))
+    evidence = root / evidence_dir / task_dir.name
+    evidence.mkdir(parents=True, exist_ok=True)
     try:
-        result = semantic.run(runner, adapter, task_dir, ref, paths,
+        result = semantic.run(runner, adapter, task_dir, base, evidence / "semantic",
                               lambda found: mutation.run_mutants(task_dir, adapter, workdir,
                                                                  image, found))  # fmt: skip
     except AgentError as exc:
         raise UsageError(str(exc)) from exc
     prov = provenance.provenance(task_dir) | {"runner": getattr(runner, "kind", "live")}
     gate = semantic.judge(result) | {"provenance": prov}
-    evidence = root / evidence_dir / task_dir.name
-    evidence.mkdir(parents=True, exist_ok=True)
     (evidence / "G7_semantic_mutants.json").write_text(
         json.dumps({"provenance": prov} | result, indent=1, sort_keys=True) + "\n"
     )

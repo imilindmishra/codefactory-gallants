@@ -131,7 +131,9 @@ def test_a_short_selection_fails(shipped, tmp_path):
 
 
 BASE = {"src/pkg/m.py": "x = 1\n"}
-ADAPTER = SimpleNamespace(VENV_BIN=".venv/bin", TESTS_DIR="tests", TEST_CONFIG="pyproject.toml")
+ADAPTER = SimpleNamespace(
+    PACKAGE="pkg", VENV_BIN=".venv/bin", TESTS_DIR="tests", TEST_CONFIG="pyproject.toml"
+)
 SOLUTION = (
     "diff --git a/src/pkg/m.py b/src/pkg/m.py\n--- a/src/pkg/m.py\n+++ b/src/pkg/m.py\n"
     "@@ -1 +1 @@\n-x = 1\n+x = 2\n"
@@ -179,8 +181,37 @@ def write_run(root, *, generated_by="live", wrong=WRONG, reply=REPLY, role="wron
         )
     )
     record = {"cache/llm/k1.json": hashlib.sha256(entry.encode()).hexdigest()} if used else {}
+    record |= write_semantic(root, task)
     (root / "reports" / "cache_used.json").write_text(json.dumps(record))
     commit(root)
+
+
+MUTANT_REPLY = "MUTANT: off by one\nFILE: src/pkg/m.py\n<<<<<<< SEARCH\nx = 2\n=======\nx = 4\n>>>>>>> REPLACE\n"  # noqa: E501
+NOT_EQUIVALENT = '{"equivalent": false, "reason": "x differs"}'
+
+
+def write_semantic(root, task):
+    """semantic/ as generate leaves it (7.5b), each reply written to the cache as a live
+    runner would; returns the cache_used entries."""
+    from factory.agents.runner import AgentResult
+    from factory.gates import semantic
+
+    (task / "instruction.md").write_text("Set x.\n")
+    replies = {"mutant": MUTANT_REPLY, "triage_a": NOT_EQUIVALENT, "triage_b": NOT_EQUIVALENT}
+    used = {}
+
+    class Live:
+        kind = "live"
+
+        def run(self, role, messages):
+            text = replies[role]
+            entry = json.dumps({"role": role, "text": text})
+            (root / "cache" / "llm" / f"{role}.json").write_text(entry)
+            used[f"cache/llm/{role}.json"] = hashlib.sha256(entry.encode()).hexdigest()
+            return AgentResult(text, "m", "p", "l", False, 0.0, role)
+
+    semantic.make(Live(), ADAPTER, task, BASE, root / "output/evidence/t1/semantic")
+    return used
 
 
 @pytest.fixture
@@ -231,6 +262,27 @@ def test_committed_factory_output_passes_the_origin_check(factory_repo):
             lambda r: (r / "output/evidence/t1/wrong/wrong.json").unlink(),
             "t1 has no wrong.json",
         ),
+        (
+            lambda r: (r / "output/evidence/t1/semantic/semantic.json").unlink(),
+            "t1 has no semantic/semantic.json",
+        ),
+        (
+            lambda r: (r / "output/evidence/t1/semantic/s001.py").write_text("x = 5\n"),
+            "s001.py is not the file its run recorded",
+        ),
+        (
+            lambda r: (r / "cache/llm/mutant.json").write_text(
+                json.dumps({"role": "mutant", "text": MUTANT_REPLY.replace("x = 4", "x = 6")})
+            ),
+            "its mutants differ from what the cached mutant reply makes",
+        ),
+        (
+            lambda r: (r / "cache/llm/triage_b.json").write_text(
+                json.dumps({"role": "triage_b", "text": '{"equivalent": true, "reason": "r"}'})
+            ),
+            "s001 triage_b verdict differs from its cached reply",
+        ),
+        (lambda r: (r / "cache/llm/mutant.json").unlink(), "mutant reply is not in the cache"),
     ],
     ids=[
         "hand-written-package",
@@ -239,6 +291,11 @@ def test_committed_factory_output_passes_the_origin_check(factory_repo):
         "no-cache-record",
         "no-cached-reply",
         "no-wrong-record",
+        "no-semantic-record",
+        "edited-semantic-mutant",
+        "changed-mutant-reply",
+        "changed-triage-reply",
+        "no-mutant-reply",
     ],
 )
 def test_origin_check_rejects_output_the_factory_did_not_commit(factory_repo, change, problem):

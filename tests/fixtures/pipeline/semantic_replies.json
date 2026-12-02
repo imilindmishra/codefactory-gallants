@@ -3,9 +3,17 @@
   "MUTANT: drops stderr from the lines\nFILE: src/click/testing.py\n<<<<<<< SEARCH\n        return self.output.splitlines()\n=======\n        return self.stdout.splitlines()\n>>>>>>> REPLACE\nMUTANT: keeps an empty last item after a trailing newline\nFILE: src/click/testing.py\n<<<<<<< SEARCH\n        return self.output.splitlines()\n=======\n        return self.output.split(\"\\n\")\n>>>>>>> REPLACE\nMUTANT: keeps the line endings\nFILE: src/click/testing.py\n<<<<<<< SEARCH\n        return self.output.splitlines()\n=======\n        return self.output.splitlines(keepends=True)\n>>>>>>> REPLACE\nMUTANT: empty output gives one empty line\nFILE: src/click/testing.py\n<<<<<<< SEARCH\n        return self.output.splitlines()\n=======\n        return self.output.rstrip(\"\\n\").split(\"\\n\")\n>>>>>>> REPLACE\nMUTANT: copies the list (no behaviour change)\nFILE: src/click/testing.py\n<<<<<<< SEARCH\n        return self.output.splitlines()\n=======\n        return list(self.output.splitlines())\n>>>>>>> REPLACE\n"
  ],
  "triage_a": [
+  "{\"equivalent\": false, \"reason\": \"a different input gives a different result\"}",
+  "{\"equivalent\": false, \"reason\": \"a different input gives a different result\"}",
+  "{\"equivalent\": false, \"reason\": \"a different input gives a different result\"}",
+  "{\"equivalent\": false, \"reason\": \"a different input gives a different result\"}",
   "{\"equivalent\": true, \"reason\": \"list() of a list returns an equal new list\"}"
  ],
  "triage_b": [
+  "{\"equivalent\": false, \"reason\": \"a different input gives a different result\"}",
+  "{\"equivalent\": false, \"reason\": \"a different input gives a different result\"}",
+  "{\"equivalent\": false, \"reason\": \"a different input gives a different result\"}",
+  "{\"equivalent\": false, \"reason\": \"a different input gives a different result\"}",
   "{\"equivalent\": true, \"reason\": \"list() of a list returns an equal new list\"}"
  ]
 }

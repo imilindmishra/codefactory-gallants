@@ -117,6 +117,36 @@ def replay_problem(
     return f"differs from its cached reply in {differing}" if differing else None
 
 
+def semantic_problems(
+    root: Path, task: Path, evidence_root: Path, used: dict, base: dict[str, str], adapter
+) -> list[str]:
+    """7.5b: the task's semantic mutants and triage verdicts are what their cached replies make,
+    and every reply they came from is in the run's cache record."""
+    from factory.gates import semantic
+
+    out_dir = evidence_root / task.name / "semantic"
+    if not (out_dir / "semantic.json").exists():
+        return [f"{task.name} has no semantic/semantic.json"]
+    record = json.loads((out_dir / "semantic.json").read_text())
+    if record.get("runner") not in FACTORY_MADE:
+        return [f"{task.name} semantic mutants were made by {record.get('runner')!r}"]
+    keys = [record.get("cache_key")] + [
+        k
+        for m in record.get("mutants", [])
+        for k in (m.get("triage") or {}).get("cache_keys", {}).values()
+    ]
+    entries, problems = {}, []
+    for key in keys:
+        rel = f"cache/llm/{key}.json"
+        entries[key] = (
+            json.loads((root / rel).read_text()) if key and (root / rel).exists() else None
+        )
+        if entries[key] is not None and rel not in used:
+            problems.append(f"{task.name} semantic reply {rel} is not in cache_used.json")
+    why = semantic.replay_problems(record, entries, adapter, task, base, out_dir)
+    return problems + [f"{task.name} semantic: {w}" for w in why]
+
+
 def origin_problems(
     root: Path,
     tasks: list[Path],
@@ -156,6 +186,7 @@ def origin_problems(
             problems.append(f"{task.name} has no solution/solution.patch")
             continue
         solution = solution_path.read_text()
+        problems += semantic_problems(root, task, evidence_root, used, base, adapter)
         for rid, res in wrong.get("results", {}).items():
             if not res.get("ok"):
                 continue

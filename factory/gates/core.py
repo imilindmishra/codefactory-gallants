@@ -393,10 +393,17 @@ def g7(task: Path, evidence: Path, prov: dict, adapter, workdir: str, root: Path
     config = environment.load_config(root)
     raw = environment.export_files(image, config["environment"]["workdir"], [adapter.SOURCE_DIR])
     base = {k: v.decode("utf-8", "replace") for k, v in raw.items()}
-    result = mutation.run(task, adapter, workdir, image, base)
+    from factory.gates import semantic
+
+    # The recorded semantic mutants (7.5b) are inputs: changing or adding them makes G7 stale.
+    prov = prov | {
+        "inputs": provenance.input_hashes(evidence, semantic.inputs(evidence / "semantic"))
+    }
+    extra = semantic.load(evidence / "semantic")
+    result = mutation.run(task, adapter, workdir, image, base, extra)
     record = {"provenance": prov} | result
     (evidence / "G7_mutants.json").write_text(json.dumps(record, indent=1, sort_keys=True) + "\n")
-    return mutation.judge(result, mutation.new_test_functions(task))
+    return mutation.judge(result, mutation.new_test_functions(task)) | {"provenance": prov}
 
 
 def validate(
