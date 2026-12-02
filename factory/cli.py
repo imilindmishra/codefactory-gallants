@@ -339,8 +339,10 @@ def cmd_verify(root: Path, tasks_dir: Path, evidence_dir: Path, expect: str | No
 def cmd_reproduce(root: Path, tasks_dir: Path, scratch: Path, scripted: Path | None) -> int:
     from factory import reproduce
 
-    if not str(scratch).startswith("build"):
-        raise UsageError(f"--scratch must stay under build/ (it is deleted first), not {scratch}")
+    try:
+        reproduce.safe_scratch(root, scratch)
+    except ValueError as exc:
+        raise UsageError(str(exc)) from exc
     config = environment.load_config(root)
     if scripted:
         runner = ScriptedRunner(json.loads(scripted.read_text()))

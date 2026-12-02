@@ -14,16 +14,47 @@ import shutil
 from pathlib import Path
 
 
-def tree_hashes(tasks_dir: Path) -> dict[str, str]:
-    from factory.evidence import provenance
+def content_sha256(task: Path) -> str:
+    """The package's tree hash with task.toml's `generated_by` line left out: that line names the
+    runner (a live run writes `live`, its cache replay `replay`) and nothing else, so a replayed
+    rebuild of a live package must still match (M6 review 1). Every other byte counts."""
+    import hashlib
 
+    digest = hashlib.sha256()
+    for path in sorted(p for p in task.rglob("*") if p.is_file()):
+        rel = path.relative_to(task).as_posix()
+        data = path.read_bytes()
+        if rel == "task.toml":
+            data = b"".join(
+                line
+                for line in data.splitlines(keepends=True)
+                if not line.startswith(b"generated_by = ")
+            )
+        executable = "x" if path.stat().st_mode & 0o111 else "-"
+        digest.update(f"{rel}\0{executable}\0".encode())
+        digest.update(hashlib.sha256(data).digest())
+    return digest.hexdigest()
+
+
+def tree_hashes(tasks_dir: Path) -> dict[str, str]:
     if not tasks_dir.is_dir():
         return {}
     return {
-        p.name: provenance.tree_sha256(p)
+        p.name: content_sha256(p)
         for p in sorted(tasks_dir.iterdir())
         if (p / "task.toml").is_file()
     }
+
+
+def safe_scratch(root: Path, scratch: Path) -> Path:
+    """The scratch dir is deleted first: it must resolve strictly inside root/build."""
+    build = (root / "build").resolve()
+    target = (root / scratch).resolve()
+    if target == build or not target.is_relative_to(build):
+        raise ValueError(
+            f"--scratch must be a directory inside build/ (it is deleted), not {scratch}"
+        )
+    return target
 
 
 def compare(shipped: dict[str, str], rebuilt: dict[str, str]) -> list[str]:
@@ -38,7 +69,9 @@ def compare(shipped: dict[str, str], rebuilt: dict[str, str]) -> list[str]:
     return problems
 
 
-def run(root: Path, tasks_dir: Path, scratch: Path, runner) -> tuple[bool, str, dict]:
+def run(
+    root: Path, tasks_dir: Path, scratch: Path, runner, reports_dir: Path | None = None
+) -> tuple[bool, str, dict]:
     from factory import environment
     from factory.stages import generate
 
@@ -46,11 +79,15 @@ def run(root: Path, tasks_dir: Path, scratch: Path, runner) -> tuple[bool, str, 
     shipped = tree_hashes(tasks_dir)
     if not shipped:
         return False, f"REPRODUCE: FAIL nothing ships in {tasks_dir}", {}
+    scratch = safe_scratch(root, scratch)
+    # The same request as the shipped run: its selection records how many tasks it asked for.
+    selection = (reports_dir or root / "reports") / "selection.json"
+    asked = json.loads(selection.read_text()).get("k") if selection.exists() else None
     shutil.rmtree(scratch, ignore_errors=True)
     result = generate.generate(
         root,
         runner,
-        tasks=len(shipped),
+        tasks=asked or len(shipped),
         out_dir=scratch / "tasks",
         evidence_dir=scratch / "evidence",
         reports_dir=scratch / "reports",
