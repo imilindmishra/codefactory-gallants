@@ -4,6 +4,13 @@
    "detail": {},
    "pass": true
   },
+  "each_wrong_patch_differs_from_no_patch": {
+   "detail": {
+    "nop_found": true,
+    "same_as_no_patch": {}
+   },
+   "pass": true
+  },
   "each_wrong_patch_is_caught_by_its_requirement": {
    "detail": {},
    "pass": true
@@ -18,9 +25,13 @@
  "gate": "G6",
  "pass": true,
  "provenance": {
-  "factory_commit": "64d95f36b348281ba9e3221f4a2120d7076a357a",
-  "factory_source_sha256": "8b14402854355f89544c7f28e215a5d28c406b59aa20965d00319ef16b990fb3",
+  "factory_commit": "0bc4000d9a0d3776cdf9a48b6dfb275043631c6f",
+  "factory_source_sha256": "80d546f1c9db7403b0d2f55f8794894ceffabb7804fafae7bf1181808672938c",
   "generated_by": "hand-written fixture",
+  "inputs": {
+   "wrong/R1.patch": "6a8e1da71f5b88c983e2bcb7f096fe48b807a2586ef52d589512f814c862472a",
+   "wrong/R2.patch": "5cb3ee9bd26422aae4b9a7a324b25213b1ad62c713ce88d18d088c50af0d696c"
+  },
   "package": "golden-output-lines",
   "package_sha256": "3438a121259f4be8a429dcc08b343b4b7fa45a6425e1e31c8e542f2dd16f8c98"
  }
