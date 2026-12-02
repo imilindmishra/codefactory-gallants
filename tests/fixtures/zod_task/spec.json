@@ -1,0 +1,16 @@
+{
+ "task_id": "zod-number-between",
+ "description": "Second-adapter fixture (plan 9.1): ZodNumber.between(min, max). Hand-written to prove the zod adapter, not generation; never shipped.",
+ "fail_to_pass": [
+  "packages/zod/src/v4/classic/tests/factory-number-between.test.ts::r1 accepts every value from min to max, both bounds included",
+  "packages/zod/src/v4/classic/tests/factory-number-between.test.ts::r1 rejects a value above max with a too_big issue",
+  "packages/zod/src/v4/classic/tests/factory-number-between.test.ts::r1 rejects a value below min with a too_small issue",
+  "packages/zod/src/v4/classic/tests/factory-number-between.test.ts::r1 seeded random ranges agree with the inclusive comparison",
+  "packages/zod/src/v4/classic/tests/factory-number-between.test.ts::r2 min greater than max throws a RangeError when the schema is built",
+  "packages/zod/src/v4/classic/tests/factory-number-between.test.ts::r3 equal bounds accept that one value only",
+  "packages/zod/src/v4/classic/tests/factory-number-between.test.ts::r4 minValue and maxValue report the bounds"
+ ],
+ "pass_to_pass_extra": [
+  "packages/zod/src/v4/classic/tests/factory-number-between.test.ts::r5 gte and lte without between are unchanged"
+ ]
+}

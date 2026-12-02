@@ -112,8 +112,11 @@ def effects_plugin_step() -> str:
 
 
 def validation_steps(adapter: ModuleType) -> str:
-    """Dockerfile steps that turn a shipped image into the gates' validation image."""
-    steps = (*adapter.VALIDATION_INSTALL, LOCALE_STEP, effects_plugin_step())
+    """Dockerfile steps that turn a shipped image into the gates' validation image. The G4
+    effects plugin is a pytest plugin: an adapter whose runner is not pytest sets
+    G4_EFFECTS = False and leaves it out."""
+    plugin = (effects_plugin_step(),) if getattr(adapter, "G4_EFFECTS", True) else ()
+    steps = (*adapter.VALIDATION_INSTALL, LOCALE_STEP, *plugin)
     return "".join(f"RUN {cmd}\n" for cmd in steps)
 
 

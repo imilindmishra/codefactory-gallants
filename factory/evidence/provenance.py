@@ -29,6 +29,8 @@ def tree_sha256(root: Path) -> str:
 CODE_PATHS = (
     "factory",
     "factory.toml",
+    # Other targets' configs (plan 9.1); their reports/ beside them are evidence, not code.
+    "targets/*/factory.toml",
     "pyproject.toml",
     "constraints.txt",
     "Makefile",

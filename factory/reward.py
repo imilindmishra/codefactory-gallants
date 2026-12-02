@@ -20,7 +20,14 @@ def junit_key(nodeid: str) -> tuple[str, str]:
     """The (classname, name) pair pytest's JUnit XML writes for a node ID.
 
     "tests/a/test_b.py::TestC::test_d[x::y]" -> ("tests.a.test_b.TestC", "test_d[x::y]")
+
+    Any other runner's ID is "<file>::<name>" exactly as its JUnit XML names them (vitest:
+    classname is the file, name the "suite > test" path):
+    "src/a.test.ts::suite > it works" -> ("src/a.test.ts", "suite > it works")
     """
+    path, _, rest = nodeid.partition("::")
+    if not path.endswith(".py"):
+        return path, rest
     head, bracket, params = nodeid.partition("[")
     path, *scopes = head.split("::")
     module = path.removesuffix(".py").replace("/", ".")
@@ -28,12 +35,18 @@ def junit_key(nodeid: str) -> tuple[str, str]:
 
 
 def passed_keys(junit_xml: str) -> set[tuple[str, str]]:
-    """Keys of test cases that passed: no failure, error or skipped (xfail is skipped) child."""
-    keys = set()
+    """Keys of test cases that passed: no failure, error or skipped (xfail is skipped) child.
+
+    A key reported more than once (vitest reports a test's run and its type check) passes only
+    if every report of it passed."""
+    keys, bad = set(), set()
     for case in ET.fromstring(junit_xml).iter("testcase"):
-        if not {child.tag for child in case} & {"failure", "error", "skipped"}:
-            keys.add((case.get("classname", ""), case.get("name", "")))
-    return keys
+        key = (case.get("classname", ""), case.get("name", ""))
+        if {child.tag for child in case} & {"failure", "error", "skipped"}:
+            bad.add(key)
+        else:
+            keys.add(key)
+    return keys - bad
 
 
 def reward(passed: set[tuple[str, str]], fail_to_pass: list[str], pass_to_pass: list[str]) -> float:

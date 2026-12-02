@@ -14,7 +14,7 @@ import tempfile
 import tomllib
 from pathlib import Path
 
-from factory import environment, harbor, packager
+from factory import environment, harbor, packager, testrun
 from factory.evidence import provenance, trials
 from factory.gates import determinism, mutation, trace, wrong_impl
 
@@ -41,6 +41,13 @@ NETWORK_MODULES = {
 NETWORK_TOOLS = re.compile(r"\b(curl|wget|nc|ncat|ssh|scp|rsync|telnet|ping|pip|git)\b")
 PROCESS_CALLS = {"system", "popen", "run", "call", "check_call", "check_output", "Popen"}
 CREDENTIAL_NAME = re.compile(r"(KEY|TOKEN|SECRET|PASSWORD|PASSWD|CREDENTIAL)", re.IGNORECASE)
+# Feature tests in other languages (JavaScript/TypeScript) get a text scan: network modules,
+# fetch/WebSocket, child processes and any environment read.
+# ponytail: regex, not a parser; a computed import name gets past it.
+SCRIPT_NETWORK = re.compile(
+    r"""(?:from\s+|require\(\s*|import\(\s*)["'](?:node:)?(?:https?|http2|net|tls|dgram|dns"""
+    r"""|child_process)["']|\bfetch\s*\(|\bWebSocket\b|\bprocess\.env\b"""
+)
 
 # A patch line long enough and code-like enough that finding it in instruction.md means the
 # instruction leaks the solution. Short lines (public names, signatures) are allowed.
@@ -92,6 +99,10 @@ def _strings(node: ast.AST) -> list[str]:
 
 def network_or_secret_uses(feature_dir: Path) -> list[str]:
     hits = []
+    for path in sorted(p for p in feature_dir.rglob("*") if p.is_file() and p.suffix != ".py"):
+        for n, line in enumerate(path.read_text(errors="replace").splitlines(), 1):
+            if found := SCRIPT_NETWORK.search(line):
+                hits.append(f"{path.relative_to(feature_dir)}:{n}: {found[0]}")
     for path in sorted(feature_dir.rglob("*.py")):
         rel = path.relative_to(feature_dir)
         try:
@@ -174,12 +185,17 @@ def g1(task: Path, adapter, workdir: str) -> dict:
     checks["image_builds"] = _check(rc == 0, tail if rc else tag)
     if rc:
         return _result("G1", checks)
+    collect = testrun.collect_cmd(
+        adapter,
+        [f"{workdir}/{adapter.TESTS_DIR}"],
+        f"/tests/config/{adapter.TEST_CONFIG}",
+        workdir,
+    )
     script = (
         f"git apply --check --binary /solution/solution.patch; echo APPLY_EXIT=$?; "
         f"git apply --binary /solution/solution.patch || exit 10; "
         f"tar -xf /tests/pristine_tests.tar -C {workdir} && cp -R /tests/feature/. {workdir}/ && "
-        f"{shlex.join(adapter.TEST_CMD)} -c /tests/config/{adapter.TEST_CONFIG} --rootdir {workdir}"
-        f" --collect-only -q {workdir}/{adapter.TESTS_DIR}"
+        f"{shlex.join(collect)}"
     )
     p = subprocess.run(
         ["docker", "run", "--rm", "--network", "none", "-w", workdir]
@@ -192,7 +208,7 @@ def g1(task: Path, adapter, workdir: str) -> dict:
     checks["patch_applies_to_clean_checkout"] = _check(
         code == "0", {"apply_exit": code, "stderr": p.stderr[-500:]}
     )
-    collected = {line for line in p.stdout.splitlines() if "::" in line}
+    collected = set(testrun.parse_collected(adapter, p.stdout, workdir))
     f2p, p2p = _lists(task)
     not_collected = sorted(set(f2p + p2p) - collected)
     checks["every_listed_test_is_collected"] = _check(
@@ -209,16 +225,29 @@ def run_alone(task: Path, adapter, workdir: str, f2p: list[str]) -> dict[str, di
     if rc:
         raise RuntimeError(f"image build failed:\n{tail}")
     uid = packager.RUN_UID
-    run = (
-        f"setpriv --reuid={uid} --regid={uid} --clear-groups -- env HOME=/tmp "
-        f"{shlex.join(adapter.TEST_CMD)} -c /tests/config/{adapter.TEST_CONFIG} --rootdir {workdir}"
-        ' "$id" --junitxml="/out/$1_$i.xml" > /dev/null 2>&1'
-    )
-    each = f'i=0; for id in "${{@:2}}"; do i=$((i+1)); {run}; done'
+
+    def each(phase: str) -> str:
+        return "".join(
+            f"setpriv --reuid={uid} --regid={uid} --clear-groups -- env HOME=/tmp "
+            + shlex.join(adapter.TEST_CMD)
+            + " "
+            + " ".join(
+                testrun.run_args(
+                    adapter,
+                    f"/out/{phase}_{i}.xml",
+                    [shlex.join(testrun.select_args(adapter, nodeid))],
+                    f"/tests/config/{adapter.TEST_CONFIG}",
+                    workdir,
+                )
+            )
+            + " > /dev/null 2>&1; "
+            for i, nodeid in enumerate(f2p, 1)
+        )
+
     script = (
         f"tar -xf /tests/pristine_tests.tar -C {workdir} && cp -R /tests/feature/. {workdir}/"
-        f' || exit 3; set -- nop "$@"; {each}; git apply --binary /solution/solution.patch'
-        f' || exit 4; set -- oracle "${{@:2}}"; {each}'
+        f" || exit 3; {each('nop')}git apply --binary /solution/solution.patch"
+        f" || exit 4; {each('oracle')}"
     )
     with tempfile.TemporaryDirectory() as tmp:
         out = Path(tmp)
@@ -227,7 +256,7 @@ def run_alone(task: Path, adapter, workdir: str, f2p: list[str]) -> dict[str, di
             ["docker", "run", "--rm", "--network", "none", "-w", workdir, "-v", f"{out}:/out"]
             + ["-v", f"{(task / 'tests').resolve()}:/tests:ro"]
             + ["-v", f"{(task / 'solution').resolve()}:/solution:ro", tag]
-            + ["bash", "-c", script, "alone", *f2p],
+            + ["bash", "-c", script],
             capture_output=True,
             text=True,
         )

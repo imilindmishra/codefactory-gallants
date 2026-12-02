@@ -137,8 +137,15 @@ def test_git_in_a_root_container_on_the_bind_mounted_repo_names_the_commit():
         "cp /repo/factory/evidence/provenance.py /tmp/p.py && cd /tmp && python -c "
         "\"import pathlib, p; print(p.factory_identity(pathlib.Path('/repo'))['factory_commit'])\""
     )
+    # In a git worktree, .git is a file naming the main repository's git dir: mount that too.
+    common = subprocess.run(
+        ["git", "-C", str(REPO), "rev-parse", "--path-format=absolute", "--git-common-dir"],
+        capture_output=True,
+        text=True,
+    ).stdout.strip()
+    extra = ["-v", f"{common}:{common}:ro"] if (REPO / ".git").is_file() else []
     out = subprocess.run(
-        ["docker", "run", "--rm", "-v", f"{REPO}:/repo:ro", image, "bash", "-c", script],
+        ["docker", "run", "--rm", "-v", f"{REPO}:/repo:ro", *extra, image, "bash", "-c", script],
         capture_output=True,
         text=True,
     )

@@ -16,7 +16,7 @@ from dataclasses import dataclass, field
 from pathlib import Path, PurePosixPath
 from types import ModuleType
 
-from factory import environment, patch_guard, reward
+from factory import environment, patch_guard, reward, testrun
 
 LOGS = "/logs"
 TESTS = "/tests"
@@ -110,8 +110,7 @@ as_runner() { setpriv --reuid=@RUN_UID@ --regid=@RUN_UID@ --clear-groups -- "$@"
 # as failed) and every other test still reports. No set -e: pytest's exit code is not the reward.
 # @RUNNER@ saves os._exit before any code under test loads and calls it as soon as pytest has
 # written its report, so exit hooks registered by that code never run.
-as_runner env HOME="$OUT" @RUNNER@ -c "$CFG/@TEST_CONFIG@" --rootdir @APP@ \
-  --continue-on-collection-errors --junitxml="$OUT/junit.xml" @APP@/@TESTS_DIR@
+as_runner env HOME="$OUT" @RUNNER@ @RUN_ARGS@
 
 # Nothing the test run started may outlive it, and no reward it planted may count.
 as_runner bash -c 'kill -9 -1' 2>/dev/null  # bash builtin; signals all but itself
@@ -164,10 +163,27 @@ def render_test_sh(
     protected: tuple[str, ...],
     hashes: dict[str, str],
     python: str = "python",
+    adapter: ModuleType | None = None,
+    verifier_cmd: tuple[str, ...] | None = None,
 ) -> str:
-    """hashes: SHA-256 of reward.py, fail_to_pass.json, pass_to_pass.json, config, tarball."""
+    """hashes: SHA-256 of reward.py, fail_to_pass.json, pass_to_pass.json, config, tarball.
+
+    verifier_cmd: the command the graded run starts (default: test_cmd under the pytest RUNNER);
+    adapter: whose testrun hooks build its arguments (default: pytest's)."""
+    words = testrun.run_args(
+        adapter,
+        junit='"$OUT/junit.xml"',
+        targets=[f"{app}/{tests_dir}"],
+        config=f'"$CFG/{test_config}"',
+        rootdir=app,
+    )
+    # The config words (if any) stay on the first line, the rest on a continuation line, so a
+    # pytest package's test.sh is byte-for-byte what it was before the runner hooks (plan 9.1).
+    plain = testrun.run_args(adapter, junit='"$OUT/junit.xml"', targets=[f"{app}/{tests_dir}"])
+    head = words[: len(words) - len(plain)]
+    run_args = (" ".join(head) + " \\\n  " if head else "") + " ".join(plain)
     find = " -o ".join(f"-name {shlex.quote(name)}" for name in HOOK_FILES)
-    patterns = [f"{p}/*" for p in protected] + list(NEVER_APPLY)
+    patterns = [p if p.endswith("/*") else f"{p}/*" for p in protected] + list(NEVER_APPLY)
     excludes = " ".join(f"--exclude={shlex.quote(p)}" for p in patterns)
     return _fill(
         TEST_SH,
@@ -186,7 +202,8 @@ def render_test_sh(
             "TAR_SHA": hashes["pristine_tests.tar"],
             "TESTS_DIR": tests_dir,
             "TEST_CONFIG": test_config,
-            "RUNNER": shlex.join(runner_cmd(test_cmd)),
+            "RUNNER": shlex.join(verifier_cmd or runner_cmd(test_cmd)),
+            "RUN_ARGS": run_args,
             "RUN_UID": str(RUN_UID),
             "PYTHON": python,
         },
@@ -310,12 +327,17 @@ def package(
     """Write the package for spec into out_dir/<task_id>; returns that directory."""
     for rel in spec.feature_tests:
         name = PurePosixPath(rel).name
-        if name in NEVER_FEATURE or not name.endswith(".py"):
+        if name in NEVER_FEATURE or not name.endswith(testrun.feature_suffix(adapter)):
             raise ValueError(
                 f"feature test files are plain test modules; refusing {rel} (hook files and"
-                " non-Python files change collection outside the graded lists)"
+                " files of another kind change collection outside the graded lists)"
             )
-    hooks = [p for rel, text in spec.feature_tests.items() for p in hook_problems(rel, text)]
+    hooks = [
+        p
+        for rel, text in spec.feature_tests.items()
+        if rel.endswith(".py")
+        for p in hook_problems(rel, text)
+    ]
     if hooks:
         raise ValueError(f"feature test modules may not register plugins or hooks: {hooks}")
     for nodeid in spec.fail_to_pass:
@@ -330,7 +352,7 @@ def package(
         shutil.rmtree(task)
     dockerfile = environment.render_dockerfile(config, adapter)
     workdir = config["environment"]["workdir"]
-    protected = (adapter.VENV_BIN.split("/", 1)[0],)
+    protected = testrun.protected(adapter)
     grader = {
         "reward.py": Path(reward.__file__).read_text(),
         "patch_guard.py": Path(patch_guard.__file__).read_text(),
@@ -355,6 +377,9 @@ def package(
             test_cmd=adapter.TEST_CMD,
             protected=protected,
             hashes=hashes,
+            python=testrun.python(adapter),
+            adapter=adapter,
+            verifier_cmd=getattr(adapter, "VERIFIER_CMD", None),
         ),
         "tests/pristine_tests.tar": pristine_tests_tar,
         f"tests/config/{adapter.TEST_CONFIG}": test_config,
@@ -405,7 +430,9 @@ def build_from_spec_dir(root: Path, spec_dir: Path, out_dir: Path) -> Path:
     adapter = environment.load_adapter(config)
     tag, _ = environment.ensure_images(root)
     exported = environment.export_files(
-        tag, config["environment"]["workdir"], [adapter.TESTS_DIR, adapter.TEST_CONFIG]
+        tag,
+        config["environment"]["workdir"],
+        [adapter.TESTS_DIR, adapter.TEST_CONFIG, *testrun.pristine_extra(adapter)],
     )
     tar, test_config = pristine_inputs(exported, adapter)
     return package(
@@ -419,6 +446,10 @@ def build_from_spec_dir(root: Path, spec_dir: Path, out_dir: Path) -> Path:
 
 
 def pristine_inputs(exported: dict[str, bytes], adapter) -> tuple[bytes, bytes]:
-    """The pristine tests tarball and pytest config from files exported from the image."""
-    tests = {k: v for k, v in exported.items() if k.startswith(adapter.TESTS_DIR + "/")}
+    """The pristine tests tarball (TESTS_DIR plus the adapter's PRISTINE_EXTRA files, which the
+    verifier restores in place) and the test config, from files exported from the image."""
+    extra = testrun.pristine_extra(adapter)
+    tests = {
+        k: v for k, v in exported.items() if k.startswith(adapter.TESTS_DIR + "/") or k in extra
+    }
     return deterministic_tar(tests), exported[adapter.TEST_CONFIG]

@@ -1,0 +1,21 @@
+# Second target (plan 9.1): colinhacks/zod through factory/adapters/zod.py. The factory finds the
+# nearest factory.toml above the working directory, so commands run from here use this file and
+# write reports/ here; the repository root's factory.toml (click) stays the default.
+# Only what image, probe, package and validate G1-G3 read is configured; no model roles.
+
+[repo]
+adapter = "zod"
+url = "https://github.com/colinhacks/zod"
+# Tag v4.5.4 (lightweight: `git ls-remote` gives the commit itself), the last release whose
+# package.json pins pnpm (pnpm@10.12.1); later releases moved to the nub package manager.
+base_commit = "e8e206fa33ac5fe7ce20a2beb12d57b1cb3df653"
+release_tag = "v4.5.4"
+license = "MIT"
+
+[probe]
+max_quarantined = 70
+
+[environment]
+# Pinned by digest (docker buildx imagetools inspect node:24-slim, 2026-12-03); .nvmrc says 24.
+base_image = "node:24-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f"
+workdir = "/app"

@@ -136,6 +136,7 @@ def test_clean_repo_is_not_dirty(repo):
 MUST_COUNT = (
     "factory",
     "factory.toml",
+    "targets/*/factory.toml",
     "pyproject.toml",
     "constraints.txt",
     "Makefile",

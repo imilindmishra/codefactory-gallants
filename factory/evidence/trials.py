@@ -30,7 +30,8 @@ def classify_case(case: ET.Element) -> dict:
         message = (kids["failure"].get("message") or "").strip()
         first = message.splitlines()[0] if message else ""
         match = _EXC.match(first)
-        exc = match[1].rsplit(".", 1)[-1] if match else None
+        # Runners that keep the exception name out of the message (vitest) give it as `type`.
+        exc = match[1].rsplit(".", 1)[-1] if match else kids["failure"].get("type")
         if exc is None and first.startswith("assert"):
             exc = "AssertionError"
         if exc == "AssertionError":
@@ -77,7 +78,10 @@ def classify(junit_xml: str, nodeids: list[str]) -> tuple[dict[str, dict], list[
         ):
             broken_modules.append(case.get("name", ""))
             continue
-        by_key[(case.get("classname", ""), case.get("name", ""))] = classify_case(case)
+        key = (case.get("classname", ""), case.get("name", ""))
+        # Reported twice (vitest: the run and its type check): the first non-pass stands.
+        if by_key.get(key, {"outcome": "passed"})["outcome"] == "passed":
+            by_key[key] = classify_case(case)
     records = {}
     for nodeid in nodeids:
         key = reward.junit_key(nodeid)
