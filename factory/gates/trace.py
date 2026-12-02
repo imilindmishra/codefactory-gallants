@@ -38,6 +38,13 @@ def requirement_of(nodeid: str) -> str | None:
 ORACLE_RUNS = 3
 
 
+# The G2/G3 evidence G5 judges from; hashed into G5's provenance, so a later G2/G3 rerun makes
+# G5 stale.
+INPUTS = ["G2_alone.json", "G2_nop.json"] + [
+    f"G3_oracle_{i}.json" for i in range(1, ORACLE_RUNS + 1)
+]
+
+
 def collect_feature_tests(task: Path, adapter, workdir: str, image: str) -> dict:
     """What pytest collects from the package's feature files, as the tests' user in the package
     image (full node IDs: any file name, nested classes, aliases, conditional definitions,
@@ -148,9 +155,7 @@ def judge(
 
 def g5(task: Path, evidence: Path, collected: dict | None) -> dict:
     """collected: collect_feature_tests() for this package (None: not collected, which fails)."""
-    needed = ["G2_alone.json", "G2_nop.json"] + [
-        f"G3_oracle_{i}.json" for i in range(1, ORACLE_RUNS + 1)
-    ]
+    needed = INPUTS
     missing = [n for n in needed if not (evidence / n).exists()]
     stale = [n for n in provenance.stale_evidence(task, evidence) if n.startswith(("G2", "G3"))]
     if missing or stale:

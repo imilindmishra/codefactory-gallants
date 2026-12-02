@@ -5,7 +5,7 @@ import json
 import pytest
 
 from factory.evidence import provenance
-from factory.gates import levels
+from factory.gates import levels, trace
 
 ALL = {f"G{n}": True for n in range(1, 13)}
 SOURCE = provenance.source_sha256()
@@ -43,12 +43,15 @@ def test_level_is_the_highest_unbroken_level(passed, expected):
 
 
 def write_gate(evidence, gate, ok, sha, source=None):
+    prov = {"package_sha256": sha, "factory_source_sha256": source or SOURCE}
+    if gate == "G5":  # G5 records the G2/G3 evidence it judged from
+        prov["inputs"] = provenance.input_hashes(evidence, trace.INPUTS)
     (evidence / f"{gate}.json").write_text(
         json.dumps(
             {
                 "gate": gate,
                 "pass": ok,
-                "provenance": {"package_sha256": sha, "factory_source_sha256": source or SOURCE},
+                "provenance": prov,
             }
         )
     )
@@ -97,3 +100,41 @@ def test_results_from_other_factory_code_are_stale(package, tmp_path):
     cert = levels.certify(package, evidence)
     assert cert["level"] == "L2" and cert["gates"]["G5"]["stale"] and not cert["ships"]
     assert provenance.stale_evidence(package, evidence) == ["G5.json"]
+
+
+def full_evidence(package, evidence):
+    """G1-G7 for a package with one NEW requirement, its wrong patch and G2/G3 files."""
+    (package / "instruction.md").write_text("## Requirements\n\n- **R1 (NEW).** A thing.\n")
+    (evidence / "wrong").mkdir(parents=True)
+    (evidence / "wrong" / "R1.patch").write_text("wrong\n")
+    for name in trace.INPUTS:
+        (evidence / name).write_text('{"run": 1}')
+    sha = provenance.tree_sha256(package)
+    for n in range(1, 8):
+        write_gate(evidence, f"G{n}", True, sha)
+    g6 = json.loads((evidence / "G6.json").read_text())
+    g6["provenance"]["inputs"] = provenance.input_hashes(evidence, ["wrong/R1.patch"])
+    (evidence / "G6.json").write_text(json.dumps(g6))
+    return sha
+
+
+def test_a_g6_result_without_its_wrong_patch_inputs_is_stale(package, tmp_path):
+    """M4 review 2, finding 4: deleting `inputs` from G6.json brought L4 back."""
+    evidence = tmp_path / "ev"
+    full_evidence(package, evidence)
+    assert levels.certify(package, evidence)["level"] == "L4"
+    g6 = json.loads((evidence / "G6.json").read_text())
+    g6["provenance"].pop("inputs")
+    (evidence / "G6.json").write_text(json.dumps(g6))
+    cert = levels.certify(package, evidence)
+    assert cert["level"] == "L3" and cert["gates"]["G6"]["stale"]
+
+
+def test_rerunning_g2_after_g5_makes_g5_stale(package, tmp_path):
+    """M4 review 2, finding 5: G5 judged from G2/G3 files that may change after it ran."""
+    evidence = tmp_path / "ev"
+    full_evidence(package, evidence)
+    assert levels.certify(package, evidence)["level"] == "L4"
+    (evidence / "G2_nop.json").write_text('{"run": 2}')
+    cert = levels.certify(package, evidence)
+    assert cert["level"] == "L2" and cert["gates"]["G5"]["stale"]

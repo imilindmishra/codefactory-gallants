@@ -164,11 +164,12 @@ def test_editing_a_saved_wrong_patch_makes_g6_stale_and_drops_the_level(tmp_path
     import json
 
     from factory.evidence import provenance
-    from factory.gates import levels
+    from factory.gates import levels, trace
 
     task, evidence = tmp_path / "task", tmp_path / "ev"
     task.mkdir()
     (task / "task.toml").write_text("[metadata]\n")
+    (task / "instruction.md").write_text("## Requirements\n\n- **R1 (NEW).** A thing.\n")
     (evidence / "wrong").mkdir(parents=True)
     (evidence / "wrong" / "R1.patch").write_text("wrong patch\n")
     sha = provenance.tree_sha256(task)
@@ -176,6 +177,8 @@ def test_editing_a_saved_wrong_patch_makes_g6_stale_and_drops_the_level(tmp_path
         prov = {"package_sha256": sha, "factory_source_sha256": provenance.source_sha256()}
         if n == 6:
             prov["inputs"] = provenance.input_hashes(evidence, ["wrong/R1.patch"])
+        if n == 5:
+            prov["inputs"] = provenance.input_hashes(evidence, trace.INPUTS)
         (evidence / f"G{n}.json").write_text(json.dumps({"pass": True, "provenance": prov}))
     assert levels.certify(task, evidence)["level"] == "L4"
     (evidence / "wrong" / "R1.patch").write_text("a different patch\n")

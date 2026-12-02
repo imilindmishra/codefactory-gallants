@@ -12,6 +12,7 @@ import json
 from pathlib import Path
 
 from factory.evidence import provenance
+from factory.gates import trace, wrong_impl
 
 LEVELS = (
     (0, ("G1",)),
@@ -36,8 +37,20 @@ def level(passed: dict[str, bool]) -> int | None:
     return earned
 
 
+def required_inputs(task: Path, gate: str) -> set[str] | None:
+    """Evidence files outside the package a gate's verdict depends on; its result counts only
+    if it recorded exactly these (with their hashes, which fresh() then checks)."""
+    if gate == "G5":
+        return set(trace.INPUTS)
+    if gate == "G6":
+        # No instruction.md means no NEW requirements to have wrong patches for (and G1 fails).
+        return set(wrong_impl.inputs(task)) if (task / "instruction.md").exists() else set()
+    return None
+
+
 def gate_results(task: Path, evidence: Path) -> dict[str, dict]:
-    """Each gate's result file for this package; stale files are reported, never counted."""
+    """Each gate's result file for this package; stale files are reported, never counted. A
+    gate whose recorded inputs are not the ones it depends on is stale too (M4 review 2)."""
     current, source = provenance.tree_sha256(task), provenance.source_sha256()
     results = {}
     for n in range(1, 13):
@@ -45,7 +58,11 @@ def gate_results(task: Path, evidence: Path) -> dict[str, dict]:
         if not path.exists():
             continue
         data = json.loads(path.read_text())
-        fresh = provenance.fresh(data.get("provenance", {}), current, evidence, source)
+        prov = data.get("provenance", {})
+        required = required_inputs(task, f"G{n}")
+        fresh = provenance.fresh(prov, current, evidence, source) and (
+            required is None or set(prov.get("inputs") or {}) == required
+        )
         results[f"G{n}"] = {
             "pass": bool(data.get("pass")) and fresh,
             "stale": not fresh,

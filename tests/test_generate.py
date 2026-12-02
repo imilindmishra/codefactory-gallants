@@ -8,6 +8,7 @@ from types import SimpleNamespace
 import pytest
 
 from factory.agents.runner import CacheMiss, ScriptedRunner
+from factory.gates import trace
 from factory.gates.levels import certify as real_certify
 from factory.stages import generate
 
@@ -539,7 +540,10 @@ def test_hardening_reruns_g4_to_g7_on_the_new_package_with_real_provenance(upper
         for n in gates:
             ok = not (n == "G7" and survivor)
             result = {"gate": n, "pass": ok, "checks": {"c": {"pass": ok, "detail": ""}}}
-            (ev / f"{n}.json").write_text(json.dumps(result | {"provenance": prov}))
+            gate_prov = prov
+            if n == "G5":
+                gate_prov = prov | {"inputs": provenance.input_hashes(ev, trace.INPUTS)}
+            (ev / f"{n}.json").write_text(json.dumps(result | {"provenance": gate_prov}))
             results.append(result)
         return results, provenance.stale_evidence(task_dir, ev)
 
