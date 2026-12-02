@@ -86,6 +86,13 @@ def cmd_package(root: Path, spec_dir: Path, out_dir: Path) -> int:
     return 0
 
 
+def _require_evidence_identity() -> None:
+    from factory.evidence import provenance
+
+    if problem := provenance.evidence_problem(provenance.factory_identity()):
+        raise UsageError(problem)
+
+
 def cmd_validate(root: Path, task_dir: Path, gates: str, evidence_dir: Path) -> int:
     wanted = [g.strip().upper() for g in gates.split(",") if g.strip()]
     unknown = sorted(set(wanted) - {"G1", "G2", "G3", "G4", "G5", "G6", "G7"})
@@ -93,6 +100,7 @@ def cmd_validate(root: Path, task_dir: Path, gates: str, evidence_dir: Path) -> 
         raise UsageError(f"unknown gates {unknown}; choose from G1-G7")
     if not (task_dir / "task.toml").is_file():
         raise UsageError(f"{task_dir} is not a task package (no task.toml)")
+    _require_evidence_identity()
     results, stale = gates_core.validate(root, task_dir, wanted, root / evidence_dir)
     for r in results:
         failed = [name for name, c in r["checks"].items() if not c["pass"]]
@@ -195,6 +203,7 @@ def cmd_generate(
     base = config["repo"]["base_commit"]
     if commit and commit != base:
         raise UsageError(f"--commit {commit} differs from [repo].base_commit {base}")
+    _require_evidence_identity()
     if repo is not None:
         _check_repo(root / repo, config["repo"]["url"], base)
     if scripted:

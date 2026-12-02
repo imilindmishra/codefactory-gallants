@@ -63,7 +63,9 @@ def test_package_edited_after_its_evidence_makes_that_evidence_stale(
     assert provenance.stale_evidence(package, evidence) == ["G2_nop.json", "no_provenance.json"]
 
 
-def test_validate_fails_on_evidence_from_an_edited_package(package, tmp_path, monkeypatch, capsys):
+def test_validate_fails_on_evidence_from_an_edited_package(
+    package, tmp_path, monkeypatch, capsys, clean_identity
+):
     root = tmp_path / "root"
     root.mkdir()
     (root / "factory.toml").write_text(

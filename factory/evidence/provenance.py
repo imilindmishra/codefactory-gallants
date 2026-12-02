@@ -49,7 +49,10 @@ def factory_identity(repo: Path = FACTORY.parent) -> dict:
     under CODE_PATHS, which stays meaningful even without git."""
 
     def git(*args: str) -> str:
-        p = subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True)
+        # safe.directory: as root in a container on a bind-mounted repo, git otherwise refuses
+        # ("dubious ownership") and the commit would read `unknown` (M4 review 5).
+        cmd = ["git", "-c", f"safe.directory={repo}", "-C", str(repo), *args]
+        p = subprocess.run(cmd, capture_output=True, text=True)
         return p.stdout.strip() if p.returncode == 0 else ""
 
     commit = git("rev-parse", "HEAD") or "unknown"
@@ -57,6 +60,23 @@ def factory_identity(repo: Path = FACTORY.parent) -> dict:
     if any(not line.startswith(f"?? {RUN_WRITES}/") for line in changes.splitlines()):
         commit += "+dirty"
     return {"factory_commit": commit, "factory_source_sha256": source_sha256()}
+
+
+def evidence_problem(identity: dict) -> str | None:
+    """Why evidence made now could never count (fresh() rejects it), or None. Commands that
+    write evidence refuse to start rather than spend a run on results that are void."""
+    commit = str(identity.get("factory_commit", ""))
+    if commit.endswith("+dirty"):
+        return (
+            f"the factory is dirty ({commit}): commit everything under {', '.join(CODE_PATHS)}"
+            " first; evidence made now would never count"
+        )
+    if not re.fullmatch(r"[0-9a-f]{40}", commit):
+        return (
+            f"the factory commit is {commit or 'missing'} (no git, or git refused the repo):"
+            " evidence made now would never count"
+        )
+    return None
 
 
 def source_sha256(root: Path = FACTORY.parent) -> str:

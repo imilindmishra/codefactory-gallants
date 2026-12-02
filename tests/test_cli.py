@@ -98,3 +98,50 @@ def test_pipeline_code_uses_no_repo_api_names_the_adapter_declares():
 def test_agents_md_stays_under_80_lines():
     """PROMPT.md section 2: keep AGENTS.md under 80 lines; it is not a diary."""
     assert len((REPO / "AGENTS.md").read_text().splitlines()) < 80
+
+
+@pytest.mark.parametrize(
+    ("commit", "words"),
+    [("a" * 40 + "+dirty", "is dirty"), ("unknown", "is unknown"), ("", "is missing")],
+    ids=["dirty", "no-git", "missing"],
+)
+def test_evidence_writing_commands_refuse_an_identity_that_could_never_count(
+    monkeypatch, capsys, tmp_path, commit, words
+):
+    """M4 review 5, finding 3 (4.27): refuse up front instead of writing void evidence."""
+    from factory.evidence import provenance
+
+    monkeypatch.setattr(
+        provenance, "factory_identity", lambda repo=None: {"factory_commit": commit}
+    )
+    monkeypatch.chdir(REPO)
+    task = tmp_path / "pkg"
+    task.mkdir()
+    (task / "task.toml").write_text("")
+    assert main(["validate", str(task), "--gates", "G1", "--evidence-dir", str(tmp_path)]) == 2
+    assert main(["generate", "--scripted", "tests/fixtures/pipeline/golden_replies.json"]) == 2
+    err = capsys.readouterr().err
+    assert err.count(words) == 2 and "would never count" in err
+    assert provenance.evidence_problem({"factory_commit": "c" * 40}) is None
+
+
+def test_git_in_a_root_container_on_the_bind_mounted_repo_names_the_commit():
+    """M4 review 5, finding 3: git refuses ("dubious ownership") without safe.directory."""
+    import subprocess
+
+    from factory import environment
+
+    image, _ = environment.ensure_images(REPO)
+    script = (
+        "cp /repo/factory/evidence/provenance.py /tmp/p.py && cd /tmp && python -c "
+        "\"import pathlib, p; print(p.factory_identity(pathlib.Path('/repo'))['factory_commit'])\""
+    )
+    out = subprocess.run(
+        ["docker", "run", "--rm", "-v", f"{REPO}:/repo:ro", image, "bash", "-c", script],
+        capture_output=True,
+        text=True,
+    )
+    head = subprocess.run(
+        ["git", "-C", str(REPO), "rev-parse", "HEAD"], capture_output=True, text=True
+    )
+    assert out.stdout.strip().removesuffix("+dirty") == head.stdout.strip(), out.stderr
