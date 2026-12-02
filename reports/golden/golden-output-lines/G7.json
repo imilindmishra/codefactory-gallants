@@ -1,0 +1,39 @@
+{
+ "checks": {
+  "baseline_passes": {
+   "detail": {},
+   "pass": true
+  },
+  "mutants_generated": {
+   "detail": {
+    "equivalent": 2,
+    "total": 4
+   },
+   "pass": true
+  },
+  "triaged_kill_rate_at_least_90_percent": {
+   "detail": {
+    "equivalent": 2,
+    "killed": 2,
+    "raw": 0.5,
+    "survivors": [],
+    "total": 4,
+    "triaged": 1.0
+   },
+   "pass": true
+  }
+ },
+ "gate": "G7",
+ "pass": true,
+ "provenance": {
+  "factory_commit": "2353659e8f4a8941a75069f50657a15d6a746f7d",
+  "factory_source_sha256": "d1fefba058837a233de9a34fd358473894ec34097b8b175de789ae4729acfa8e",
+  "generated_by": "hand-written fixture",
+  "package": "golden-output-lines",
+  "package_sha256": "3438a121259f4be8a429dcc08b343b4b7fa45a6425e1e31c8e542f2dd16f8c98"
+ },
+ "scores": {
+  "raw": 0.5,
+  "triaged": 1.0
+ }
+}
