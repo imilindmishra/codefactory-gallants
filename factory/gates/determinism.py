@@ -10,9 +10,10 @@ test files are collected. A test whose outcome differs between variants is a fla
 
 Every nop run is judged as G2 judges its run (each feature test fails in its body for an
 accepted reason, no collection errors, reward 0 and equal to the reward recomputed from JUnit),
-every oracle run as G3. A probe inside the image, as the tests' user, records what each variant
-actually changes (locale, encoding, time zone, terminal width, str hash): a variant whose knob
-has no effect fails the gate.
+every oracle run as G3. A pytest plugin (gates/g4_effects.py, validation image only) records
+from inside each real test run what the variant changed, normalised to its effect (text
+encoding, time zone, terminal width, str hash): a knob with fewer distinct effects than
+variants fails the gate.
 """
 
 from __future__ import annotations
@@ -40,14 +41,19 @@ VARIANTS = (
     {
         "name": "seed-2",
         "seed": 2,
-        "env": {"COLUMNS": "40", "LANG": "C", "TZ": "IST-5:30", "PYTHONHASHSEED": "1"},
+        "env": {
+            "COLUMNS": "40",
+            "LANG": "en_US.ISO-8859-15",  # Latin-9; LANG=C would still be UTF-8 in Python 3.12
+            "TZ": "IST-5:30",
+            "PYTHONHASHSEED": "1",
+        },
     },
     {
         "name": "seed-3",
         "seed": 3,
         "env": {
             "COLUMNS": "200",
-            "LANG": "en_US.ISO-8859-1",  # a non-UTF-8 locale (environment.VARIANT_LOCALES)
+            "LANG": "en_US.ISO-8859-1",  # Latin-1 (both from environment.VARIANT_LOCALES)
             "TZ": "EST+5",
             "PYTHONHASHSEED": "4294967295",
         },
@@ -100,9 +106,11 @@ def _run_test_sh(image: str, task: Path, patch: str, env: dict[str, str]) -> dic
         subprocess.run([*cmd, image, "bash", "-c", script], capture_output=True, text=True)
         reward = logs / "verifier" / "reward.txt"
         junit = logs / "verifier" / "junit.xml"
+        effects = logs / "verifier" / Path(EFFECTS_FILE).name
         return {
             "reward": float(reward.read_text()) if reward.exists() else None,
             "junit": junit.read_text() if junit.exists() else None,
+            "effects": json.loads(effects.read_text()) if effects.exists() else None,
         }
 
 
@@ -173,31 +181,9 @@ def _outcomes(junit: str | None, ids: list[str]) -> dict[str, str]:
     return {n: r["outcome"] for n, r in _records(junit, ids, [])["tests"].items()}
 
 
-# What each knob observably changes, read by the tests' own interpreter in the image.
-EFFECT_PROBE = (
-    "import json, locale, shutil, time\n"
-    "loc = locale.setlocale(locale.LC_ALL, '')\n"
-    "print(json.dumps({'LANG': [loc, locale.getpreferredencoding(False)],"
-    " 'TZ': [list(time.tzname), time.timezone],"
-    " 'COLUMNS': shutil.get_terminal_size().columns, 'PYTHONHASHSEED': hash('g4')}))"
-)
-
-
-def effects(image: str, adapter, workdir: str, env: dict[str, str]) -> dict:
-    uid = packager.RUN_UID
-    cmd = ["docker", "run", "--rm", "--network", "none", "-w", workdir]
-    for key, value in env.items():
-        cmd += ["-e", f"{key}={value}"]
-    p = subprocess.run(
-        [*cmd, image, "setpriv", f"--reuid={uid}", f"--regid={uid}", "--clear-groups", "--"]
-        + ["env", "HOME=/tmp", adapter.TEST_CMD[0], "-P", "-c", EFFECT_PROBE],
-        capture_output=True,
-        text=True,
-    )
-    try:
-        return json.loads(p.stdout.strip().splitlines()[-1])
-    except (IndexError, json.JSONDecodeError):
-        return {"error": (p.stderr or p.stdout)[-500:]}
+# The plugin (gates/g4_effects.py, in the validation image) writes here from inside the run.
+EFFECTS_FILE = "/logs/verifier/g4_effects.json"
+EFFECTS_ARGS = "-p factory_g4_effects"
 
 
 def run(task: Path, adapter, workdir: str) -> tuple[list[dict], dict[str, dict]]:
@@ -207,9 +193,12 @@ def run(task: Path, adapter, workdir: str) -> tuple[list[dict], dict[str, dict]]
     patch = (task / "solution" / "solution.patch").read_text()
     runs, observed = [], {}
     for variant in VARIANTS:
-        observed[variant["name"]] = effects(image, adapter, workdir, variant["env"])
         order = " ".join(a.format(seed=variant["seed"]) for a in adapter.RANDOM_ORDER_ARGS)
-        env = {**variant["env"], "PYTEST_ADDOPTS": order}
+        env = {
+            **variant["env"],
+            "PYTEST_ADDOPTS": f"{order} {EFFECTS_ARGS}",
+            "FACTORY_G4_EFFECTS": EFFECTS_FILE,
+        }
         for agent, agent_patch in (("nop", ""), ("oracle", patch)):
             result = _run_test_sh(image, task, agent_patch, env)
             runs.append(
@@ -218,9 +207,16 @@ def run(task: Path, adapter, workdir: str) -> tuple[list[dict], dict[str, dict]]
                     "agent": agent,
                     "env": env,
                     "reward": result["reward"],
+                    "effects": result["effects"],
                     **_records(result["junit"], f2p, p2p),
                 }
             )
+            # What the test process itself saw; nop and oracle must agree (same environment).
+            seen = observed.setdefault(variant["name"], result["effects"])
+            if seen != result["effects"]:
+                observed[variant["name"]] = {"error": f"nop saw {seen}, oracle {result['effects']}"}
+            if result["effects"] is None:
+                observed[variant["name"]] = {"error": "the test run wrote no effects file"}
     feature_files = sorted({n.split("::", 1)[0] for n in f2p})
     for agent, agent_patch in (("nop", ""), ("oracle", patch)):
         result = _run_feature_files(image, task, adapter, workdir, agent_patch, feature_files)

@@ -1,6 +1,7 @@
 """G4: planted failures for every check (runs are synthetic; the live run is factory validate)."""
 
 import copy
+import json
 from types import SimpleNamespace
 
 import pytest
@@ -166,3 +167,51 @@ def test_variant_locales_are_installed_in_the_validation_image():
     assert {v["env"]["LANG"] for v in determinism.VARIANTS} <= installed
     adapter = SimpleNamespace(VALIDATION_INSTALL=("tools",))
     assert environment.LOCALE_STEP in environment.validation_steps(adapter)
+
+
+def plugin_effects(**env):
+    """Run the real G4 plugin's effects() in a fresh interpreter under env."""
+    import os
+    import subprocess
+    import sys
+
+    from factory.gates import g4_effects
+
+    out = subprocess.run(
+        [sys.executable, "-I", g4_effects.__file__],
+        env={"PATH": os.environ["PATH"], **env},
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    return json.loads(out.stdout)
+
+
+def test_lang_c_and_c_utf8_are_one_effect_not_two():
+    """M4 review 2, finding 3: LANG=C is coerced to UTF-8, so it must not count as a variant."""
+    c, c_utf8 = plugin_effects(LANG="C"), plugin_effects(LANG="C.UTF-8")
+    assert c["LANG"] == c_utf8["LANG"] == ["utf-8", "utf-8"]
+    effects = clean_effects()
+    effects["seed-1"]["LANG"], effects["seed-2"]["LANG"] = c["LANG"], c_utf8["LANG"]
+    assert failed(clean_runs(), effects) == ["every_variant_takes_effect"]
+    assert plugin_effects(TZ="UTC")["TZ"] != plugin_effects(TZ="EST+5")["TZ"]
+
+
+def test_a_test_run_that_writes_no_effects_fails_g4(tmp_path, monkeypatch):
+    """The effects come from the run test.sh starts; none written means not proven."""
+    task = tmp_path / "task"
+    (task / "tests").mkdir(parents=True)
+    (task / "solution").mkdir()
+    (task / "tests" / "fail_to_pass.json").write_text(json.dumps(F2P))
+    (task / "tests" / "pass_to_pass.json").write_text(json.dumps(P2P))
+    (task / "solution" / "solution.patch").write_text("")
+    monkeypatch.setattr(determinism, "validation_image", lambda *a: "img")
+    monkeypatch.setattr(
+        determinism, "_run_test_sh", lambda *a: {"reward": 0.0, "junit": None, "effects": None}
+    )
+    monkeypatch.setattr(determinism, "_run_feature_files", lambda *a: {"junit": None})
+    adapter = SimpleNamespace(RANDOM_ORDER_ARGS=("-p", "randomly", "--randomly-seed={seed}"))
+    runs, observed = determinism.run(task, adapter, "/app")
+    assert all("error" in o for o in observed.values()) and len(observed) == 3
+    assert "every_variant_takes_effect" in failed(runs, observed)
+    assert all("-p factory_g4_effects" in r["env"]["PYTEST_ADDOPTS"] for r in runs[:6])

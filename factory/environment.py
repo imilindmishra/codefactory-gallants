@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import base64
 import hashlib
 import importlib
 import io
@@ -87,7 +88,7 @@ def image_tag(config: dict, adapter: ModuleType) -> str:
 # Locales the G4 variants set (gates/determinism.VARIANTS). Slim images ship only C/POSIX, so
 # without them a LANG variant silently changes nothing. ponytail: Debian (apt, locale-gen) only;
 # move to the adapter when a target image is not Debian-based.
-VARIANT_LOCALES = ("en_US.ISO-8859-1 ISO-8859-1",)
+VARIANT_LOCALES = ("en_US.ISO-8859-1 ISO-8859-1", "en_US.ISO-8859-15 ISO-8859-15")
 LOCALE_STEP = (
     "apt-get update && apt-get install -y --no-install-recommends locales"
     " && rm -rf /var/lib/apt/lists/* && printf '%s\\n' "
@@ -96,9 +97,24 @@ LOCALE_STEP = (
 )
 
 
+EFFECTS_PLUGIN = Path(__file__).parent / "gates" / "g4_effects.py"
+
+
+def effects_plugin_step() -> str:
+    """Installs gates/g4_effects.py as the importable module `factory_g4_effects` in the image's
+    Python (the venv first on PATH), so G4 can load it with -p inside the real test run."""
+    blob = base64.b64encode(EFFECTS_PLUGIN.read_bytes()).decode()
+    return (
+        'python -c "import base64, site; open(site.getsitepackages()[0]'
+        f" + '/factory_g4_effects.py', 'wb').write(base64.b64decode('{blob}'))\" "
+        "&& python -c 'import factory_g4_effects'"
+    )
+
+
 def validation_steps(adapter: ModuleType) -> str:
     """Dockerfile steps that turn a shipped image into the gates' validation image."""
-    return "".join(f"RUN {cmd}\n" for cmd in (*adapter.VALIDATION_INSTALL, LOCALE_STEP))
+    steps = (*adapter.VALIDATION_INSTALL, LOCALE_STEP, effects_plugin_step())
+    return "".join(f"RUN {cmd}\n" for cmd in steps)
 
 
 def render_validation_dockerfile(config: dict, adapter: ModuleType) -> str:

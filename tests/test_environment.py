@@ -67,6 +67,7 @@ def test_validation_image_builds_on_the_shipped_one():
     assert text == (
         f"FROM {environment.image_tag(config(), ADAPTER)}\nRUN extra-tools\n"
         f"RUN {environment.LOCALE_STEP}\n"
+        f"RUN {environment.effects_plugin_step()}\n"
     )
     assert environment.validation_tag(config(), ADAPTER).startswith(
         f"factory-validate-x:{SHA[:12]}-"
