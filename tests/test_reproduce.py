@@ -1,5 +1,6 @@
 """make reproduce (6.1): the rebuild is compared byte for byte with what ships."""
 
+import json
 from pathlib import Path
 
 import pytest
@@ -23,7 +24,13 @@ def shipped(tmp_path):
     tasks = tmp_path / "output" / "tasks"
     write_pkg(tasks, "a", "A")
     write_pkg(tasks, "b", "B")
+    write_selection(tmp_path / "reports", 2)  # the default run writes to the root reports/
     return tasks
+
+
+def write_selection(reports: Path, k: int) -> None:
+    reports.mkdir(parents=True, exist_ok=True)
+    (reports / "selection.json").write_text(json.dumps({"k": k, "selected": []}))
 
 
 def rebuild_with(monkeypatch, packages: dict[str, str], generated_by: str = "live"):
@@ -78,11 +85,12 @@ def test_the_cli_replays_from_cache_only_and_scratch_stays_under_build(monkeypat
 
     seen = {}
 
-    def fake_run(root, tasks_dir, scratch, runner):
+    def fake_run(root, tasks_dir, scratch, runner, reports_dir=None):
         seen["replay"], seen["scratch"] = runner.replay, scratch
         return True, "REPRODUCE: OK 1 packages identical (replay)", {}
 
     monkeypatch.setattr(reproduce, "run", fake_run)
+    monkeypatch.setattr(reproduce, "selection_file", lambda *a: Path("selection.json"))
     monkeypatch.chdir(REPO)
     assert cli.main(["reproduce"]) == 0
     assert seen["replay"] is True and seen["scratch"] == REPO / "build" / "reproduce"
@@ -117,7 +125,46 @@ def test_the_rebuild_asks_for_the_task_count_the_shipped_run_asked_for(
 ):
     """M6 review suspicion 1: a run that asked for 5 and shipped 2 is replayed asking for 5."""
     calls = rebuild_with(monkeypatch, {"a": "A", "b": "B"})
-    (tmp_path / "reports").mkdir()
-    (tmp_path / "reports" / "selection.json").write_text('{"k": 5}')
+    write_selection(tmp_path / "reports", 5)
     reproduce.run(tmp_path, shipped, tmp_path / "build" / "r", "runner")
     assert calls[0]["tasks"] == 5
+
+
+# -- 7.14: the reproduced run's own selection, and a scratch dir that cannot eat it ----------
+@pytest.fixture
+def other_run(tmp_path):
+    """A run with a non-default tasks dir (build/live1/tasks) and its reports beside it; the
+    root reports/ holds a different run's selection, which must not be read."""
+    (tmp_path / "factory.toml").write_text("")
+    tasks = tmp_path / "build" / "live1" / "tasks"
+    write_pkg(tasks, "a", "A")
+    write_selection(tmp_path / "build" / "live1" / "reports", 3)
+    write_selection(tmp_path / "reports", 9)
+    return tasks
+
+
+def test_a_non_default_run_is_reproduced_with_its_own_selection(other_run, tmp_path, monkeypatch):
+    calls = rebuild_with(monkeypatch, {"a": "A"})
+    ok, line, _ = reproduce.run(tmp_path, other_run, tmp_path / "build" / "r", "runner")
+    assert ok, line
+    assert calls[0]["tasks"] == 3  # build/live1/reports, not the root reports/ (k=9)
+
+
+def test_reports_dir_overrides_and_a_missing_selection_fails(other_run, tmp_path, monkeypatch):
+    calls = rebuild_with(monkeypatch, {"a": "A"})
+    write_selection(tmp_path / "elsewhere", 4)
+    reproduce.run(tmp_path, other_run, tmp_path / "build" / "r", "runner", tmp_path / "elsewhere")
+    assert calls[-1]["tasks"] == 4
+    (tmp_path / "build" / "live1" / "reports" / "selection.json").unlink()
+    ok, line, _ = reproduce.run(tmp_path, other_run, tmp_path / "build" / "r", "runner")
+    assert not ok and "no selection.json" in line and len(calls) == 1  # no fallback to k=9
+
+
+@pytest.mark.parametrize("scratch", ["build/live1", "build/live1/tasks"])
+def test_a_scratch_dir_that_holds_the_tasks_dir_is_refused(
+    other_run, tmp_path, monkeypatch, scratch
+):
+    calls = rebuild_with(monkeypatch, {"a": "A"})
+    ok, line, _ = reproduce.run(tmp_path, other_run, tmp_path / scratch, "runner")
+    assert not ok and "contains the tasks dir" in line and calls == []
+    assert (other_run / "a" / "task.toml").exists()  # nothing was deleted

@@ -336,11 +336,14 @@ def cmd_verify(root: Path, tasks_dir: Path, evidence_dir: Path, expect: str | No
     return 0 if ok else 1
 
 
-def cmd_reproduce(root: Path, tasks_dir: Path, scratch: Path, scripted: Path | None) -> int:
+def cmd_reproduce(
+    root: Path, tasks_dir: Path, scratch: Path, scripted: Path | None, reports_dir: Path | None
+) -> int:
     from factory import reproduce
 
     try:
-        reproduce.safe_scratch(root, scratch)
+        reproduce.safe_scratch(root, scratch, tasks_dir)
+        reproduce.selection_file(root, tasks_dir, reports_dir and root / reports_dir)
     except ValueError as exc:
         raise UsageError(str(exc)) from exc
     config = environment.load_config(root)
@@ -350,7 +353,9 @@ def cmd_reproduce(root: Path, tasks_dir: Path, scratch: Path, scripted: Path | N
         # Cache only: a reproduction never calls a model, and a miss is a failure.
         runner = AgentRunner(root, config, replay=True)
     try:
-        ok, line, _ = reproduce.run(root, root / tasks_dir, root / scratch, runner)
+        ok, line, _ = reproduce.run(
+            root, root / tasks_dir, root / scratch, runner, reports_dir and root / reports_dir
+        )
     except AgentError as exc:
         ok, line = False, f"REPRODUCE: FAIL {type(exc).__name__}: {exc}"
     print(" ".join(line.split()))
@@ -699,6 +704,7 @@ def build_parser() -> argparse.ArgumentParser:
     rep.add_argument("--tasks-dir", type=Path, default=Path("output/tasks"))
     rep.add_argument("--scratch", type=Path, default=Path("build/reproduce"))
     rep.add_argument("--scripted", type=Path, help="hand-written replies instead of the cache")
+    rep.add_argument("--reports-dir", type=Path, help="the run's reports (default: next to it)")
     rep.set_defaults(func=cmd_reproduce)
     dl = sub.add_parser("delta", help="what differs between two generation runs (6.3)")
     dl.add_argument("run_a", type=Path)

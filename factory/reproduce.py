@@ -46,15 +46,33 @@ def tree_hashes(tasks_dir: Path) -> dict[str, str]:
     }
 
 
-def safe_scratch(root: Path, scratch: Path) -> Path:
-    """The scratch dir is deleted first: it must resolve strictly inside root/build."""
+def safe_scratch(root: Path, scratch: Path, tasks_dir: Path | None = None) -> Path:
+    """The scratch dir is deleted first: it must resolve strictly inside root/build, and never
+    be (or contain) the tasks dir being reproduced (M6 review 2: 1)."""
     build = (root / "build").resolve()
     target = (root / scratch).resolve()
     if target == build or not target.is_relative_to(build):
         raise ValueError(
             f"--scratch must be a directory inside build/ (it is deleted), not {scratch}"
         )
+    if tasks_dir is not None and (root / tasks_dir).resolve().is_relative_to(target):
+        raise ValueError(f"--scratch {scratch} contains the tasks dir {tasks_dir}; it is deleted")
     return target
+
+
+def selection_file(root: Path, tasks_dir: Path, reports_dir: Path | None = None) -> Path:
+    """The selection.json of the run being reproduced: --reports-dir, else reports/ next to
+    its tasks dir (the default output/tasks run writes to the root reports/). Missing is an
+    error, never a fallback to another run's selection (M6 review 2, suspicion 3)."""
+    if reports_dir is not None:
+        path = reports_dir / "selection.json"
+    elif (root / tasks_dir).resolve() == (root / "output" / "tasks").resolve():
+        path = root / "reports" / "selection.json"
+    else:
+        path = (root / tasks_dir).parent / "reports" / "selection.json"
+    if not path.is_file():
+        raise ValueError(f"no selection.json for {tasks_dir} at {path}; pass --reports-dir")
+    return path
 
 
 def compare(shipped: dict[str, str], rebuilt: dict[str, str]) -> list[str]:
@@ -79,15 +97,20 @@ def run(
     shipped = tree_hashes(tasks_dir)
     if not shipped:
         return False, f"REPRODUCE: FAIL nothing ships in {tasks_dir}", {}
-    scratch = safe_scratch(root, scratch)
+    try:
+        scratch = safe_scratch(root, scratch, tasks_dir)
+        selection = selection_file(root, tasks_dir, reports_dir)
+    except ValueError as exc:
+        return False, f"REPRODUCE: FAIL {exc}", {}
     # The same request as the shipped run: its selection records how many tasks it asked for.
-    selection = (reports_dir or root / "reports") / "selection.json"
-    asked = json.loads(selection.read_text()).get("k") if selection.exists() else None
+    asked = json.loads(selection.read_text()).get("k")
+    if not isinstance(asked, int) or asked < 1:
+        return False, f"REPRODUCE: FAIL {selection} records no task count (k)", {}
     shutil.rmtree(scratch, ignore_errors=True)
     result = generate.generate(
         root,
         runner,
-        tasks=asked or len(shipped),
+        tasks=asked,
         out_dir=scratch / "tasks",
         evidence_dir=scratch / "evidence",
         reports_dir=scratch / "reports",
