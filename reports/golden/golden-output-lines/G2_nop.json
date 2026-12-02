@@ -63,8 +63,8 @@
  },
  "pass_to_pass_not_passed": {},
  "provenance": {
-  "factory_commit": "a51f61dfa3ac8dff1caff167edf01a041fcdb85e",
-  "factory_source_sha256": "d0e4e9d6aa18e82493abfbe0d7508a6d16147da2894e9a8900991f8fa5dd9488",
+  "factory_commit": "a8fc42501e4abf3390723428f9d6a15956411a9a",
+  "factory_source_sha256": "f85facaa96a637306b103fc16b707b935aaec2df1f71aa143348da939e8452fb",
   "generated_by": "hand-written fixture",
   "package": "golden-output-lines",
   "package_sha256": "be819a38e1af9a3c6ce32b005b1aed2ba9e680fa615c71b7dfcbb2c98a3ffe8c"
