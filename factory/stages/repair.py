@@ -1,9 +1,15 @@
 """Repair: at most MAX_ROUNDS rounds from a gate report, then the candidate is rejected.
 
-The `repair` agent sees the failed checks, the instruction, the library files the reference
-patch changed and the feature tests, and replies with edit blocks. Source edits go through the
-same in-image regression check as solver A; test edits through every agent-B rule and
-collection. Nothing here weakens a gate: the repaired candidate is packaged and gated again.
+Repair is split by who may see what (PROMPT.md section 4):
+- source repair (`repair` role) sees the failed checks, the instruction and the reference
+  implementation, and may edit only library files;
+- test repair (`testgen_b` role, agent B) sees the failed checks, the instruction, the base
+  source and its own tests, never the reference implementation, and may edit only those tests.
+Which runs depends on the gate that failed: G3 (oracle) and a failed patch apply call for source
+repair, G2 and G1's test checks for test repair; G3 is ambiguous (the patch or an over-strict
+test), so both run and either may answer NO CHANGE. Source edits go through the in-image
+regression check, test edits through every agent-B rule and collection, and the result is
+packaged and gated again: nothing here weakens a gate.
 """
 
 from __future__ import annotations
@@ -13,12 +19,18 @@ from pathlib import Path
 from factory.agents.runner import stable_text
 from factory.stages import solve, testgen
 
-PROMPT = Path(__file__).resolve().parent.parent / "prompts" / "repair.md"
+PROMPTS = Path(__file__).resolve().parent.parent / "prompts"
 MAX_ROUNDS = 2  # PROMPT.md section 4
+NO_CHANGE = "NO CHANGE"
+SOURCE_CHECKS = {("G1", "patch_applies_to_clean_checkout")}
+TEST_CHECKS = {
+    ("G1", "every_listed_test_is_collected"),
+    ("G1", "no_network_or_credentials_in_tests"),
+}
 
 
 def report_text(gate_results: list[dict], limit: int = 6000) -> str:
-    """The failed checks of every gate, with their details, for the repair prompt."""
+    """The failed checks of every gate, with their details, for the repair prompts."""
     lines = []
     for result in gate_results:
         for name, check in result["checks"].items():
@@ -28,17 +40,58 @@ def report_text(gate_results: list[dict], limit: int = 6000) -> str:
     return text if len(text) <= limit else text[:limit] + "\n[truncated]"
 
 
-def messages(config: dict, adapter, state: dict, report: str) -> list[dict]:
-    src = "\n\n".join(f"### {p}\n```python\n{t}\n```" for p, t in sorted(state["src"].items()))
-    tests = "\n\n".join(f"### {p}\n```python\n{t}\n```" for p, t in sorted(state["tests"].items()))
-    prompt = PROMPT.read_text().format(
-        package=adapter.PACKAGE,
-        report=report,
-        instruction=state["instruction"],
-        sources=src or "(none)",
-        tests=tests or "(none)",
+def needs(gate_results: list[dict]) -> tuple[bool, bool]:
+    """(source repair, test repair) for the failed checks."""
+    failed = {
+        (r["gate"], name) for r in gate_results for name, c in r["checks"].items() if not c["pass"]
+    }
+    source = any(g == "G3" for g, _ in failed) or bool(failed & SOURCE_CHECKS)
+    tests = any(g in ("G2", "G3") for g, _ in failed) or bool(failed & TEST_CHECKS)
+    return source, tests
+
+
+def _block(files: dict[str, str]) -> str:
+    return "\n\n".join(f"### {p}\n```python\n{t}\n```" for p, t in sorted(files.items()))
+
+
+def source_messages(adapter, state: dict, report: str) -> list[dict]:
+    prompt = (
+        (PROMPTS / "repair.md")
+        .read_text()
+        .format(
+            package=adapter.PACKAGE,
+            report=report,
+            instruction=state["instruction"],
+            sources=_block(state["src"]) or "(none)",
+        )
     )
     return [{"role": "user", "content": prompt}]
+
+
+def test_messages(
+    config: dict, adapter, state: dict, card: dict, base_files: dict[str, str], report: str
+) -> list[dict]:
+    base = testgen.messages(config, adapter, state["instruction"], card, base_files)[0]
+    sources = base["content"].split("## Current source of the modules involved", 1)[-1].strip()
+    prompt = (
+        (PROMPTS / "repair_tests.md")
+        .read_text()
+        .format(
+            package=adapter.PACKAGE,
+            report=report,
+            instruction=state["instruction"],
+            sources=sources,
+            tests=_block(state["tests"]) or "(none)",
+        )
+    )
+    return [{"role": "user", "content": prompt}]
+
+
+def _edits(text: str) -> list[dict] | None:
+    """Edit blocks, or None for NO CHANGE."""
+    if text.strip() == NO_CHANGE:
+        return None
+    return solve.parse_edits(text)
 
 
 def repair(
@@ -49,43 +102,53 @@ def repair(
     gate_results: list[dict],
     *,
     round_no: int,
+    card: dict,
     base_files: dict[str, str],
     known: set[str],
     image: str,
     stable: list[str],
 ) -> dict:
-    """One repair round. state: instruction, requirements, src (changed library files), tests.
+    """One repair round. state: instruction, requirements, src, tests, patch.
     stable must already exclude the task's superseded tests; repair never supersedes more.
 
-    Returns {"ok": True, "state": new_state, "patch": ...} or {"ok": False, "problems": [...]}.
+    Returns {"ok": True, "state", "patch", "fail_to_pass", "pass_to_pass"} or
+    {"ok": False, "problems": [...]}.
     """
     if round_no > MAX_ROUNDS:
         return {"ok": False, "problems": [f"repair limit reached ({MAX_ROUNDS} rounds)"]}
-    reply = runner.run("repair", messages(config, adapter, state, report_text(gate_results)))
+    fix_source, fix_tests = needs(gate_results)
+    if not (fix_source or fix_tests):
+        return {"ok": False, "problems": ["no failed check that repair can address"]}
+    report = report_text(gate_results)
     tests_dir = adapter.TESTS_DIR
     protected = (adapter.VENV_BIN.split("/", 1)[0],)
+    src, tests, patch = dict(state["src"]), dict(state["tests"]), state["patch"]
+    changed_src = changed_tests = False
     try:
-        edits = solve.parse_edits(reply.text)
+        if fix_source:
+            edits = _edits(runner.run("repair", source_messages(adapter, state, report)).text)
+            if edits:
+                current = {**base_files, **src}
+                src |= solve.apply_edits(
+                    current, edits, tests_dir, protected, (adapter.TEST_CONFIG,)
+                )
+                changed_src = True
+        if fix_tests:
+            msgs = test_messages(config, adapter, state, card, base_files, report)
+            edits = _edits(runner.run("testgen_b", msgs).text)
+            for edit in edits or []:
+                path = edit["path"]
+                if path not in tests:
+                    raise solve.EditError(f"{path}: only your own test files may be edited")
+                text = tests[path]
+                if not edit["search"].strip() or text.count(edit["search"]) != 1:
+                    raise solve.EditError(f"{path}: SEARCH text must match the test file once")
+                tests[path] = text.replace(edit["search"], edit["replace"], 1)
+                changed_tests = True
     except solve.EditError as exc:
-        return {"ok": False, "problems": [str(exc)], "cache_key": reply.cache_key}
-    test_edits = [e for e in edits if e["path"] in state["tests"]]
-    src_edits = [e for e in edits if e["path"] not in state["tests"]]
-    try:
-        current_src = {**base_files, **state["src"]}
-        src = {
-            **state["src"],
-            **solve.apply_edits(
-                current_src, src_edits, tests_dir, protected, (adapter.TEST_CONFIG,)
-            ),
-        }
-        tests = {**state["tests"]}
-        for edit in test_edits:
-            path, text = edit["path"], tests[edit["path"]]
-            if not edit["search"].strip() or text.count(edit["search"]) != 1:
-                raise solve.EditError(f"{path}: SEARCH text must match the test file once")
-            tests[path] = text.replace(edit["search"], edit["replace"], 1)
-    except solve.EditError as exc:
-        return {"ok": False, "problems": [str(exc)], "cache_key": reply.cache_key}
+        return {"ok": False, "problems": [str(exc)]}
+    if not (changed_src or changed_tests):
+        return {"ok": False, "problems": ["repair proposed no change"]}
     existing = {p for p in base_files if p.startswith(tests_dir + "/")}
     problems = testgen.check(
         tests,
@@ -98,31 +161,27 @@ def repair(
         instruction=state["instruction"],
     )
     if problems:
-        return {"ok": False, "problems": problems, "cache_key": reply.cache_key}
+        return {"ok": False, "problems": problems}
     workdir = config["environment"]["workdir"]
-    checked = solve.check_in_container(image, workdir, adapter, src, stable)
-    if not checked["ok"]:
-        failed = list(checked.get("regressions_failed", {}))[:20]
-        return {
-            "ok": False,
-            "cache_key": reply.cache_key,
-            "problems": [checked.get("error") or f"regressions failed: {failed}"],
-        }
+    if changed_src:
+        checked = solve.check_in_container(image, workdir, adapter, src, stable)
+        if not checked["ok"]:
+            failed = list(checked.get("regressions_failed", {}))[:20]
+            return {
+                "ok": False,
+                "problems": [checked.get("error") or f"regressions failed: {failed}"],
+            }
+        patch = checked["patch"]
     nodeids, error = testgen.collect(image, workdir, adapter, tests)
     if error:
-        return {
-            "ok": False,
-            "problems": [f"collection failed: {error}"],
-            "cache_key": reply.cache_key,
-        }
+        return {"ok": False, "problems": [f"collection failed: {stable_text(error)}"]}
     f2p, p2p = testgen.split_lists(nodeids, state["requirements"])
-    new_state = {**state, "src": src, "tests": tests}
+    new_state = {**state, "src": src, "tests": tests, "patch": patch}
     return {
         "ok": True,
         "state": new_state,
-        "patch": checked["patch"],
+        "patch": patch,
         "fail_to_pass": f2p,
         "pass_to_pass": p2p,
-        "cache_key": reply.cache_key,
         "round": round_no,
     }

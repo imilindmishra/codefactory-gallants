@@ -37,6 +37,9 @@ class TaskSpec:
     fail_to_pass: list[str]
     pass_to_pass: list[str]
     superseded: dict[str, str] = field(default_factory=dict)
+    # What wrote the task: live, replay, fake, scripted or "hand-written fixture". It is
+    # stored in task.toml so every gate's evidence can say what produced the package.
+    generated_by: str = "live"
 
 
 TEST_SH = r"""#!/bin/bash
@@ -231,6 +234,7 @@ repository = {_toml_str(repo["url"])}
 base_commit = {_toml_str(repo["base_commit"])}
 license = {_toml_str(repo["license"])}
 dockerfile_sha256 = {_toml_str(dockerfile_sha256)}
+generated_by = {_toml_str(spec.generated_by)}
 
 [verifier]
 timeout_sec = 900.0
@@ -342,6 +346,7 @@ def build_from_spec_dir(root: Path, spec_dir: Path, out_dir: Path) -> Path:
         fail_to_pass=meta["fail_to_pass"],
         pass_to_pass=json.loads(stable.read_text()) + meta.get("pass_to_pass_extra", []),
         superseded=meta.get("superseded", {}),
+        generated_by="hand-written fixture",
     )
     config = environment.load_config(root)
     adapter = environment.load_adapter(config)

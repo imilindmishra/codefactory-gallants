@@ -74,3 +74,10 @@ def test_validate_fails_on_evidence_from_an_edited_package(package, tmp_path, mo
     assert "G1: PASS" in out and "STALE:" in out and "G2.json" in out
     g1 = json.loads((evidence / "G1.json").read_text())
     assert g1["provenance"]["package_sha256"] == provenance.tree_sha256(package)
+
+
+def test_provenance_names_what_generated_the_package(package):
+    (package / "task.toml").write_text('[metadata]\ngenerated_by = "scripted"\n')
+    assert provenance.provenance(package)["generated_by"] == "scripted"
+    (package / "task.toml").write_text("[metadata]\n")
+    assert provenance.provenance(package)["generated_by"] == "unknown"

@@ -122,6 +122,8 @@ class AgentRunner:
         self.replay = self.env.get("FACTORY_REPLAY") == "1" if replay is None else replay
         self.cache_dir = cache_dir or root / "cache" / "llm"
         self.cost_log = root / "reports" / "cost.jsonl"
+        # What produced this run's outputs; written into the ledger and every package.
+        self.kind = "replay" if self.replay else "live"
 
     # -- configuration -------------------------------------------------------------------
     def route(self, role: str) -> Route:
@@ -264,7 +266,9 @@ def FakeAgentRunner(root: Path, config: dict, fixtures: Path) -> AgentRunner:
     def refuse(url: str, headers: dict, body: dict) -> dict:
         raise AgentError("FakeAgentRunner never calls a network")
 
-    return AgentRunner(root, config, transport=refuse, replay=True, cache_dir=fixtures, env={})
+    runner = AgentRunner(root, config, transport=refuse, replay=True, cache_dir=fixtures, env={})
+    runner.kind = "fake"
+    return runner
 
 
 def record_fixture(
@@ -291,6 +295,8 @@ def record_fixture(
 class ScriptedRunner:
     """Plays back hand-written replies per role, in order. For demonstrating the pipeline
     without a model only: everything it produces is labelled `scripted` and is never shipped."""
+
+    kind = "scripted"
 
     def __init__(self, replies: dict[str, list[str]]):
         self.replies = {role: list(texts) for role, texts in replies.items()}

@@ -23,9 +23,15 @@ STAGES = (
 
 
 class Ledger:
-    def __init__(self, reports: Path):
+    def __init__(self, reports: Path, runner: str = "live"):
         self.reports = reports
+        self.runner = runner  # live, replay, fake or scripted: what produced this run
         self.events: list[dict] = []
+        self.aborted: str | None = None
+
+    def abort(self, reason: str) -> None:
+        """The run stopped early (a budget stop, a cache miss in replay, ...)."""
+        self.aborted = reason
 
     def passed(self, card_id: str, stage: str, **detail) -> None:
         self._add(card_id, stage, True, [], detail)
@@ -39,18 +45,22 @@ class Ledger:
         if stage not in STAGES:
             raise ValueError(f"unknown stage {stage!r}; one of {STAGES}")
         self.events.append(
-            {"card_id": card_id, "stage": stage, "ok": ok, "reasons": reasons, **detail}
+            {
+                "card_id": card_id,
+                "stage": stage,
+                "ok": ok,
+                "reasons": reasons,
+                "runner": self.runner,
+                **detail,
+            }
         )
 
     def funnel(self) -> dict:
-        counts = {stage: 0 for stage in STAGES}
+        """Distinct candidates that passed, and that were rejected, at each stage."""
+        passed = {stage: set() for stage in STAGES}
+        rejected = {stage: set() for stage in STAGES}
         for event in self.events:
-            if event["ok"]:
-                counts[event["stage"]] += 1
-        rejected = {stage: 0 for stage in STAGES}
-        for event in self.events:
-            if not event["ok"]:
-                rejected[event["stage"]] += 1
+            (passed if event["ok"] else rejected)[event["stage"]].add(event["card_id"])
         # One repair round = one re-packaging of a candidate after a repair.
         repaired = len(
             {
@@ -59,7 +69,13 @@ class Ledger:
                 if e["stage"] == "packaged" and e.get("repair_round")
             }
         )
-        return {"passed": counts, "rejected": rejected, "repair_rounds": repaired}
+        return {
+            "runner": self.runner,
+            "aborted": self.aborted,
+            "passed": {s: len(c) for s, c in passed.items()},
+            "rejected": {s: len(c) for s, c in rejected.items()},
+            "repair_rounds": repaired,
+        }
 
     def rejections(self) -> list[dict]:
         return [e for e in self.events if not e["ok"]]

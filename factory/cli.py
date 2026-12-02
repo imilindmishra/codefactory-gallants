@@ -151,6 +151,36 @@ def _check_repo(repo: Path, url: str, commit: str) -> None:
         raise UsageError(f"{repo} is at {head or 'no commit'}, not the base commit {commit}")
 
 
+GENERATE_DEFAULTS = {
+    "out": Path("output/tasks"),
+    "evidence_dir": Path("output/evidence"),
+    "reports_dir": Path("reports"),
+}
+
+
+def _scripted_paths(root: Path, out: Path, evidence_dir: Path, reports_dir: Path):
+    """Scripted runs never write where real tasks, evidence or reports live: defaults move under
+    build/scripted/, and any other path must be under build/ or a folder named scripted*
+    (e.g. reports/scripted_demo, kept as labelled evidence)."""
+    build = (root / "build").resolve()
+    chosen = []
+    for name, path in (("out", out), ("evidence_dir", evidence_dir), ("reports_dir", reports_dir)):
+        if path == GENERATE_DEFAULTS[name]:
+            path = Path("build/scripted") / ("tasks" if name == "out" else name.split("_")[0])
+        resolved = (root / path).resolve()
+        labelled = (
+            any(part.startswith("scripted") for part in resolved.relative_to(root.resolve()).parts)
+            if resolved.is_relative_to(root.resolve())
+            else False
+        )
+        if not (resolved.is_relative_to(build) or labelled):
+            raise UsageError(
+                f"--scripted output must stay under build/ or a scripted* folder, not {path}"
+            )
+        chosen.append(path)
+    return tuple(chosen)
+
+
 def cmd_generate(
     root: Path,
     repo: Path | None,
@@ -169,12 +199,7 @@ def cmd_generate(
         _check_repo(root / repo, config["repo"]["url"], base)
     if scripted:
         runner = ScriptedRunner(json.loads(scripted.read_text()))
-        if out == Path("output/tasks"):  # never let scripted output land where tasks ship
-            out, evidence_dir, reports_dir = (
-                Path("build/scripted/tasks"),
-                Path("build/scripted/evidence"),
-                Path("build/scripted/reports"),
-            )
+        out, evidence_dir, reports_dir = _scripted_paths(root, out, evidence_dir, reports_dir)
     else:
         runner = AgentRunner(root, config)
     try:

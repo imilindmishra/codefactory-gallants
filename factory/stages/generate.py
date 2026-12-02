@@ -44,7 +44,7 @@ def generate(
     evidence_dir: Path,
     reports_dir: Path,
     gates: tuple[str, ...] = ("G1", "G2", "G3"),
-    runner_kind: str = "live",
+    runner_kind: str | None = None,
 ) -> dict:
     config = environment.load_config(root)
     adapter = environment.load_adapter(config)
@@ -63,141 +63,153 @@ def generate(
     known = {s["name"] for s in mined["symbols"]}
     stable = solve.stable_ids(root)
     tar, test_config = packager.pristine_inputs(raw, adapter)
-    ledger = Ledger(reports_dir)
-
-    proposal = propose.propose(runner, config, adapter, mined)
-    for i, rejected in enumerate(proposal["rejected"], 1):
-        ledger.passed(f"proposal-{i}", "proposed")
-        ledger.rejected(f"proposal-{i}", "valid_card", rejected["reasons"])
-    if proposal["parse_error"]:
-        ledger.passed("proposal-reply", "proposed")
-        ledger.rejected("proposal-reply", "valid_card", [proposal["parse_error"]])
-
-    sources, notes = novelty.upstream_sources(root, config, adapter, files)
-    known_short = novelty.known_names(raw, adapter)
-    ranked = []
-    for card in proposal["cards"]:
-        ledger.passed(card["id"], "proposed")
-        ledger.passed(card["id"], "valid_card")
-        verdict = novelty.judge(
-            card,
-            sources,
-            notes,
-            config["repo"]["base_commit"],
-            known_short,
-            reports_dir / "novelty",
-            runner_kind,
-        )
-        if verdict["rejected"]:
-            hits = {w: sorted(h) for w, h in verdict["hits"].items() if h}
-            ledger.rejected(
-                card["id"], "novel", [f"upstream hit: {hits}"], novelty_file=verdict["file"]
-            )
-        else:
-            ledger.passed(
-                card["id"], "novel", verdict=verdict["verdict"], novelty_file=verdict["file"]
-            )
-            ranked.append((verdict["rank"], card))
-    ranked.sort(key=lambda pair: pair[0])
-
+    # What produces this run (live, replay, fake, scripted): on every ledger event, novelty
+    # file and package, so evidence never passes for something it is not.
+    runner_kind = runner_kind or getattr(runner, "kind", "live")
+    ledger = Ledger(reports_dir, runner_kind)
     shipped: list[str] = []
-    taken: set[str] = set()
-    for _, card in ranked:
-        if len(shipped) >= tasks:
-            break
-        cid = card["id"]
-        written = spec.write_spec(runner, config, adapter, card, files)
-        if not written["ok"]:
-            ledger.rejected(cid, "spec", written["problems"])
-            continue
-        ledger.passed(cid, "spec")
-        changed = any(r["tag"] == "CHANGED" for r in written["requirements"])
-        solved = solve.solve(
-            runner,
-            config,
-            adapter,
-            written["instruction"],
-            card,
-            files,
-            image,
-            stable,
-            max_superseded=config["solve"]["max_superseded"] if changed else 0,
-        )
-        if not solved["ok"]:
-            last = solved["attempts"][-1] if solved["attempts"] else {}
-            reason = (
-                last.get("edit_error")
-                or last.get("error")
-                or (f"regressions failed: {sorted(last.get('regressions_failed', {}))[:10]}")
-            )
-            ledger.rejected(cid, "solved", [reason])
-            continue
-        ledger.passed(cid, "solved", superseded=len(solved["superseded"]))
-        tests = testgen.write_tests(runner, config, adapter, written, card, files, known, image)
-        if not tests["ok"]:
-            ledger.rejected(cid, "tests", tests["attempts"][-1]["problems"])
-            continue
-        ledger.passed(cid, "tests")
+    proposal = {"enough": False}
 
-        state = {
-            "instruction": written["instruction"],
-            "requirements": written["requirements"],
-            "src": solved["changed"],
-            "tests": tests["files"],
-        }
-        patch, f2p, p2p = solved["patch"], tests["fail_to_pass"], tests["pass_to_pass"]
-        superseded = {
-            test: f"{SUPERSEDED_REASON}: {message}"[:500]
-            for test, message in solved["superseded"].items()
-        }
-        task_id = slug(card["title"], taken)
-        for round_no in range(repair.MAX_ROUNDS + 1):
-            task_spec = packager.TaskSpec(
-                task_id=task_id,
-                description=card["title"],
-                instruction=state["instruction"],
-                solution_patch=patch,
-                feature_tests=state["tests"],
-                fail_to_pass=f2p,
-                pass_to_pass=[t for t in stable if t not in superseded] + p2p,
-                superseded=superseded,
+    try:
+        proposal = propose.propose(runner, config, adapter, mined)
+        for i, rejected in enumerate(proposal["rejected"], 1):
+            ledger.passed(f"proposal-{i}", "proposed")
+            ledger.rejected(f"proposal-{i}", "valid_card", rejected["reasons"])
+        if proposal["parse_error"]:
+            ledger.passed("proposal-reply", "proposed")
+            ledger.rejected("proposal-reply", "valid_card", [proposal["parse_error"]])
+
+        sources, notes = novelty.upstream_sources(root, config, adapter, files)
+        known_short = novelty.known_names(raw, adapter)
+        ranked = []
+        for card in proposal["cards"]:
+            ledger.passed(card["id"], "proposed")
+            ledger.passed(card["id"], "valid_card")
+            verdict = novelty.judge(
+                card,
+                sources,
+                notes,
+                config["repo"]["base_commit"],
+                known_short,
+                reports_dir / "novelty",
+                runner_kind,
             )
-            task = packager.package(
-                task_spec,
-                out_dir,
-                config=config,
-                adapter=adapter,
-                pristine_tests_tar=tar,
-                test_config=test_config,
-            )
-            ledger.passed(cid, "packaged", repair_round=round_no)
-            results, stale = gates_core.validate(root, task, list(gates), evidence_dir)
-            failed = _failed_checks(results) + [f"stale evidence: {s}" for s in stale]
-            if not failed:
-                ledger.passed(cid, "gates", task=task_id, repair_round=round_no)
-                shipped.append(task_id)
+            if verdict["rejected"]:
+                hits = {w: sorted(h) for w, h in verdict["hits"].items() if h}
+                ledger.rejected(
+                    card["id"], "novel", [f"upstream hit: {hits}"], novelty_file=verdict["file"]
+                )
+            else:
+                ledger.passed(
+                    card["id"], "novel", verdict=verdict["verdict"], novelty_file=verdict["file"]
+                )
+                ranked.append((verdict["rank"], card))
+        ranked.sort(key=lambda pair: pair[0])
+
+        taken: set[str] = set()
+        for _, card in ranked:
+            if len(shipped) >= tasks:
                 break
-            if round_no == repair.MAX_ROUNDS:
-                ledger.rejected(cid, "gates", failed, gate_report=results)
-                shutil.rmtree(task)
-                break
-            fixed = repair.repair(
+            cid = card["id"]
+            written = spec.write_spec(runner, config, adapter, card, files)
+            if not written["ok"]:
+                ledger.rejected(cid, "spec", written["problems"])
+                continue
+            ledger.passed(cid, "spec")
+            changed = any(r["tag"] == "CHANGED" for r in written["requirements"])
+            solved = solve.solve(
                 runner,
                 config,
                 adapter,
-                state,
-                results,
-                round_no=round_no + 1,
-                base_files=files,
-                known=known,
-                image=image,
-                stable=[s for s in stable if s not in superseded],
+                written["instruction"],
+                card,
+                files,
+                image,
+                stable,
+                max_superseded=config["solve"]["max_superseded"] if changed else 0,
             )
-            if not fixed["ok"]:
-                ledger.rejected(cid, "gates", failed + fixed["problems"], gate_report=results)
-                shutil.rmtree(task)
-                break
-            state, patch = fixed["state"], fixed["patch"]
-            f2p, p2p = fixed["fail_to_pass"], fixed["pass_to_pass"]
-    ledger.write()
+            if not solved["ok"]:
+                last = solved["attempts"][-1] if solved["attempts"] else {}
+                reason = (
+                    last.get("edit_error")
+                    or last.get("error")
+                    or (f"regressions failed: {sorted(last.get('regressions_failed', {}))[:10]}")
+                )
+                ledger.rejected(cid, "solved", [reason])
+                continue
+            ledger.passed(cid, "solved", superseded=len(solved["superseded"]))
+            tests = testgen.write_tests(runner, config, adapter, written, card, files, known, image)
+            if not tests["ok"]:
+                ledger.rejected(cid, "tests", tests["attempts"][-1]["problems"])
+                continue
+            ledger.passed(cid, "tests")
+
+            state = {
+                "instruction": written["instruction"],
+                "requirements": written["requirements"],
+                "src": solved["changed"],
+                "tests": tests["files"],
+                "patch": solved["patch"],
+            }
+            patch, f2p, p2p = solved["patch"], tests["fail_to_pass"], tests["pass_to_pass"]
+            superseded = {
+                test: f"{SUPERSEDED_REASON}: {message}"[:500]
+                for test, message in solved["superseded"].items()
+            }
+            task_id = slug(card["title"], taken)
+            for round_no in range(repair.MAX_ROUNDS + 1):
+                task_spec = packager.TaskSpec(
+                    task_id=task_id,
+                    description=card["title"],
+                    instruction=state["instruction"],
+                    solution_patch=patch,
+                    feature_tests=state["tests"],
+                    fail_to_pass=f2p,
+                    pass_to_pass=[t for t in stable if t not in superseded] + p2p,
+                    superseded=superseded,
+                    generated_by=runner_kind,
+                )
+                task = packager.package(
+                    task_spec,
+                    out_dir,
+                    config=config,
+                    adapter=adapter,
+                    pristine_tests_tar=tar,
+                    test_config=test_config,
+                )
+                ledger.passed(cid, "packaged", repair_round=round_no)
+                results, stale = gates_core.validate(root, task, list(gates), evidence_dir)
+                failed = _failed_checks(results) + [f"stale evidence: {s}" for s in stale]
+                if not failed:
+                    ledger.passed(cid, "gates", task=task_id, repair_round=round_no)
+                    shipped.append(task_id)
+                    break
+                if round_no == repair.MAX_ROUNDS:
+                    ledger.rejected(cid, "gates", failed, gate_report=results)
+                    shutil.rmtree(task)
+                    break
+                fixed = repair.repair(
+                    runner,
+                    config,
+                    adapter,
+                    state,
+                    results,
+                    round_no=round_no + 1,
+                    card=card,
+                    base_files=files,
+                    known=known,
+                    image=image,
+                    stable=[s for s in stable if s not in superseded],
+                )
+                if not fixed["ok"]:
+                    ledger.rejected(cid, "gates", failed + fixed["problems"], gate_report=results)
+                    shutil.rmtree(task)
+                    break
+                state, patch = fixed["state"], fixed["patch"]
+                f2p, p2p = fixed["fail_to_pass"], fixed["pass_to_pass"]
+    except Exception as exc:
+        ledger.abort(f"{type(exc).__name__}: {exc}")
+        raise
+    finally:
+        ledger.write()
     return {"shipped": shipped, "funnel": ledger.funnel(), "enough_cards": proposal["enough"]}

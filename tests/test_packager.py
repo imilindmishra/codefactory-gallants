@@ -329,6 +329,7 @@ def test_package_has_five_parts_and_is_deterministic(world, tmp_path):
     ]
     meta = tomllib.loads((task / "task.toml").read_text())
     assert meta["metadata"]["base_commit"] == SHA
+    assert meta["metadata"]["generated_by"] == "live"
     dockerfile = (task / "environment" / "Dockerfile").read_bytes()
     assert meta["metadata"]["dockerfile_sha256"] == hashlib.sha256(dockerfile).hexdigest()
     assert meta["verifier"]["environment_mode"] == "separate"

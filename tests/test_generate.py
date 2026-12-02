@@ -285,3 +285,80 @@ def test_golden_replies_fixture_is_complete():
         (Path(__file__).parent / "fixtures" / "pipeline" / "golden_replies.json").read_text()
     )
     assert set(replies) == {"propose", "spec", "solver_a", "testgen_b"}
+
+
+def test_aborted_run_still_writes_its_ledger_with_the_reason(stubbed):
+    from factory.agents.runner import BudgetExceeded
+
+    def boom(*a):
+        raise BudgetExceeded("spent 25.00 + this call up to 1.00 exceeds 25.00 USD")
+
+    stubbed.monkeypatch.setattr(generate.spec, "write_spec", boom)
+    with pytest.raises(BudgetExceeded):
+        stubbed.run()
+    funnel = json.loads((stubbed.reports / "funnel.json").read_text())
+    assert funnel["aborted"].startswith("BudgetExceeded: spent 25.00")
+    assert funnel["passed"]["novel"] == 1  # work done before the stop is kept
+
+
+def test_packages_and_ledger_carry_the_runner_kind(stubbed):
+    stubbed.monkeypatch.setattr(generate.gates_core, "validate", lambda *a: ([gate(True)], []))
+    runner = ScriptedRunner({})
+    generate.generate(
+        stubbed.tmp,
+        runner,
+        tasks=1,
+        out_dir=stubbed.tmp / "out",
+        evidence_dir=stubbed.tmp / "ev",
+        reports_dir=stubbed.reports,
+    )
+    assert stubbed.packaged[0].generated_by == "scripted"
+    assert json.loads((stubbed.reports / "funnel.json").read_text())["runner"] == "scripted"
+
+
+@pytest.mark.parametrize(
+    ("given", "result"),
+    [
+        (
+            (Path("output/tasks"), Path("output/evidence"), Path("reports")),
+            (
+                Path("build/scripted/tasks"),
+                Path("build/scripted/evidence"),
+                Path("build/scripted/reports"),
+            ),
+        ),
+        (
+            (Path("build/a"), Path("build/b"), Path("build/c")),
+            (Path("build/a"), Path("build/b"), Path("build/c")),
+        ),
+        ((Path("build/a"), Path("output/evidence"), Path("reports/other")), None),
+        ((Path("build/../output/tasks"), Path("build/b"), Path("build/c")), None),
+        (
+            (
+                Path("build/t"),
+                Path("reports/scripted_demo/evidence"),
+                Path("reports/scripted_demo"),
+            ),
+            (
+                Path("build/t"),
+                Path("reports/scripted_demo/evidence"),
+                Path("reports/scripted_demo"),
+            ),
+        ),
+    ],
+    ids=[
+        "defaults-move-to-build",
+        "build-paths-kept",
+        "real-reports-refused",
+        "escape-refused",
+        "labelled-scripted-folder",
+    ],
+)
+def test_scripted_runs_write_only_under_build(tmp_path, given, result):
+    from factory.cli import UsageError, _scripted_paths
+
+    if result is None:
+        with pytest.raises(UsageError, match="must stay under build/ or a scripted"):
+            _scripted_paths(tmp_path, *given)
+    else:
+        assert _scripted_paths(tmp_path, *given) == result

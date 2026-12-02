@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import subprocess
+import tomllib
 from pathlib import Path
 
 FACTORY = Path(__file__).resolve().parent.parent
@@ -41,7 +42,17 @@ def factory_identity() -> dict:
 
 
 def provenance(task: Path) -> dict:
-    return {"package": task.name, "package_sha256": tree_sha256(task), **factory_identity()}
+    """Which package (by content), which factory code, and what wrote the package."""
+    try:
+        meta = tomllib.loads((task / "task.toml").read_text()).get("metadata", {})
+    except (OSError, tomllib.TOMLDecodeError):
+        meta = {}
+    return {
+        "package": task.name,
+        "package_sha256": tree_sha256(task),
+        "generated_by": meta.get("generated_by", "unknown"),
+        **factory_identity(),
+    }
 
 
 def stale_evidence(task: Path, evidence_dir: Path) -> list[str]:
