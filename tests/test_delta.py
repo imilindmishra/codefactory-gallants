@@ -6,7 +6,7 @@ from pathlib import Path
 from factory import delta
 
 
-def make_run(root: Path, *, cards, shipped, gates=None, passed=None, reasons=()):
+def make_run(root: Path, *, cards, shipped, gates=None, passed=None, reasons=(), runner="live"):
     (root / "reports" / "novelty").mkdir(parents=True)
     for i, title in enumerate(cards):
         (root / "reports" / "novelty" / f"c{i}.json").write_text(
@@ -20,7 +20,9 @@ def make_run(root: Path, *, cards, shipped, gates=None, passed=None, reasons=())
     )
     for name, content in shipped.items():
         (root / "tasks" / name).mkdir(parents=True)
-        (root / "tasks" / name / "task.toml").write_text("[metadata]\n")
+        (root / "tasks" / name / "task.toml").write_text(
+            f'[metadata]\nrepository = "r"\ngenerated_by = "{runner}"\n'
+        )
         (root / "tasks" / name / "instruction.md").write_text(content)
         ev = root / "evidence" / name
         ev.mkdir(parents=True)
@@ -85,3 +87,14 @@ def test_a_directory_that_is_not_a_run_is_refused(tmp_path, monkeypatch, capsys)
 def test_the_statement_says_what_the_report_shows():
     assert "designed to be repeatable" in delta.STATEMENT
     assert "only for packages both runs shipped with the same tree hash" in delta.STATEMENT
+
+
+def test_a_live_run_and_its_replay_are_compared_package_by_package(tmp_path):
+    """7.15 (M6 review 2: 3): task.toml names the runner; nothing else differs, so the delta
+    reports the same packages, not every package as changed."""
+    a = make_run(tmp_path / "a", cards=["X"], shipped={"t": "same"}, runner="live")
+    b = make_run(tmp_path / "b", cards=["X"], shipped={"t": "same"}, runner="replay")
+    data, _ = delta.report(a, b)
+    assert data["identical"], data
+    c = make_run(tmp_path / "c", cards=["X"], shipped={"t": "other"}, runner="replay")
+    assert not delta.report(a, c)[0]["identical"]  # real content still differs

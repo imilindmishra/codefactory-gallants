@@ -33,14 +33,11 @@ def _json(path: Path, default):
 
 
 def summary(run: Path) -> dict:
-    from factory.evidence import provenance
+    from factory import reproduce
 
-    tasks = run / "tasks"
-    shipped = {
-        p.name: provenance.tree_sha256(p)
-        for p in sorted(tasks.iterdir() if tasks.is_dir() else [])
-        if (p / "task.toml").is_file()
-    }
+    # Content hashes as reproduce compares them: the runner line (`generated_by = "live"` vs
+    # "replay") is not the package's content, so a live run and its replay match (M6 review 2).
+    shipped = reproduce.tree_hashes(run / "tasks")
     gates = {}
     for name in shipped:
         ev = run / "evidence" / name
