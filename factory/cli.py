@@ -361,8 +361,8 @@ def cmd_delta(root: Path, run_a: Path, run_b: Path, out: Path) -> int:
     from factory import delta
 
     for run in (run_a, run_b):
-        if not (root / run).is_dir():
-            raise UsageError(f"{run} is not a run directory (tasks/, evidence/, reports/)")
+        if not delta.is_run(root / run):
+            raise UsageError(f"{run} is not a generation run (no reports/funnel.json)")
     data, text = delta.report(root / run_a, root / run_b)
     (root / out).parent.mkdir(parents=True, exist_ok=True)
     (root / out).write_text(text)

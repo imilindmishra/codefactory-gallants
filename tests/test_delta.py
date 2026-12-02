@@ -35,7 +35,7 @@ def test_identical_runs_are_reported_identical_with_the_statement(tmp_path):
     b = make_run(tmp_path / "b", cards=["X"], shipped={"t": "same"})
     data, text = delta.report(a, b)
     assert data["identical"] and "identical" in text
-    assert "Gates on shipped packages are repeatable" in text
+    assert "Gates on shipped packages are designed to be repeatable" in text
     assert "LLM generations are\nnot" in text or "LLM generations are not" in text.replace(
         "\n", " "
     )
@@ -68,3 +68,20 @@ def test_cli_writes_the_report(tmp_path, monkeypatch, capsys):
     assert cli.main(["delta", "a", "b", "--out", "out/delta.md"]) == 0
     assert "DELTA: identical" in capsys.readouterr().out
     assert (tmp_path / "out" / "delta.md").exists() and (tmp_path / "out" / "delta.json").exists()
+
+
+def test_a_directory_that_is_not_a_run_is_refused(tmp_path, monkeypatch, capsys):
+    """M6 review: `factory delta docker tests` printed `identical`."""
+    from factory import cli
+
+    make_run(tmp_path / "a", cards=["X"], shipped={"t": "s"})
+    (tmp_path / "docs").mkdir()
+    (tmp_path / "factory.toml").write_text("")
+    monkeypatch.chdir(tmp_path)
+    assert cli.main(["delta", "a", "docs"]) == 2
+    assert "docs is not a generation run" in capsys.readouterr().err
+
+
+def test_the_statement_says_what_the_report_shows():
+    assert "designed to be repeatable" in delta.STATEMENT
+    assert "only for packages both runs shipped with the same tree hash" in delta.STATEMENT

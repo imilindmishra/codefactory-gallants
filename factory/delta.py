@@ -14,11 +14,18 @@ from collections import Counter
 from pathlib import Path
 
 STATEMENT = (
-    "Gates on shipped packages are repeatable: they are deterministic checks over fixed "
-    "packages and images, and `make verify` re-runs them with no model. LLM generations are "
-    "not: the cards, specs, reference solutions and tests a model writes can differ from run to "
-    "run, so a second generation can ship different tasks, or fewer."
+    "Gates on shipped packages are designed to be repeatable: they are deterministic checks "
+    "over fixed packages and images, and `make verify` re-runs them with no model; this report "
+    "shows it only for packages both runs shipped with the same tree hash (same package, "
+    "different gate results is called out below). LLM generations are not repeatable: the "
+    "cards, specs, reference solutions and tests a model writes can differ from run to run, so "
+    "a second generation can ship different tasks, or fewer."
 )
+
+
+def is_run(path: Path) -> bool:
+    """A generation run leaves reports/funnel.json; anything else is not a run."""
+    return (path / "reports" / "funnel.json").is_file()
 
 
 def _json(path: Path, default):
