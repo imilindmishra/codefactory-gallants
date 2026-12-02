@@ -238,3 +238,35 @@ def test_a_shared_export_line_is_not_a_shared_subsystem():
     tch["t1"] = {"p/__init__.py::<module>"}  # distance 0.0 -> Jaccard decides: rejected
     out = chosen(tch=tch)
     assert any("Jaccard distance to t1 is 0.00" in r for r in out["rejected"]["t5"])
+
+
+def test_cross_matrix_cells_are_graded_once_across_selections(tmp_path, monkeypatch):
+    """M5 review 2, finding 3 (5.10): re-selecting after each new package must not re-grade."""
+    from factory.gates import core, determinism
+
+    def package(name, patch):
+        task = tmp_path / name
+        (task / "solution").mkdir(parents=True)
+        (task / "solution" / "solution.patch").write_text(patch)
+        (task / "tests").mkdir()
+        (task / "tests" / "t.txt").write_text(name)
+        return task
+
+    a, b, c = package("a", "pa"), package("b", "pb"), package("c", "pc")
+    graded = []
+    monkeypatch.setattr(core, "package_image", lambda task: (0, "", "img-" + task.name))
+    monkeypatch.setattr(
+        determinism,
+        "_run_test_sh",
+        lambda image, task, patch, env: (
+            graded.append((patch, task.name))
+            or {"reward": 1.0 if patch == "p" + task.name else 0.0}
+        ),
+    )
+    cells = {}
+    first = select.cross_matrix([a, b], cells)
+    assert len(graded) == 4 and first["a"] == {"a": 1.0, "b": 0.0}
+    select.cross_matrix([a, b], cells)
+    assert len(graded) == 4  # nothing graded again
+    third = select.cross_matrix([a, b, c], cells)
+    assert len(graded) == 9 and third["c"] == {"a": 0.0, "b": 0.0, "c": 1.0}  # only c's 5 cells

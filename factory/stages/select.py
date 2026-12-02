@@ -198,18 +198,33 @@ def choose(
     }
 
 
-def cross_matrix(tasks: list[Path]) -> dict[str, dict[str, float | None]]:
-    """reward of task i's reference solution graded by task j's test.sh in task j's image."""
+def cross_matrix(
+    tasks: list[Path], cells: dict[tuple[str, str], float | None] | None = None
+) -> dict[str, dict[str, float | None]]:
+    """reward of task i's reference solution graded by task j's test.sh in task j's image.
+    cells: a memo kept across calls, keyed by (solution patch sha, task j's package sha), so a
+    run that re-selects after every new package grades each pair once (M5 review 2)."""
+    import hashlib
+
+    from factory.evidence import provenance
     from factory.gates import core, determinism
 
+    cells = {} if cells is None else cells
+    patches = {t.name: (t / "solution" / "solution.patch").read_text() for t in tasks}
+    shas = {n: hashlib.sha256(p.encode()).hexdigest() for n, p in patches.items()}
     matrix: dict[str, dict[str, float | None]] = {t.name: {} for t in tasks}
     for j in tasks:
-        rc, tail, image = core.package_image(j)
-        if rc:
-            raise RuntimeError(f"image build failed for {j.name}:\n{tail}")
+        package = provenance.tree_sha256(j)
+        todo = [i for i in tasks if (shas[i.name], package) not in cells]
+        if todo:
+            rc, tail, image = core.package_image(j)
+            if rc:
+                raise RuntimeError(f"image build failed for {j.name}:\n{tail}")
+            for i in todo:
+                graded = determinism._run_test_sh(image, j, patches[i.name], {})
+                cells[(shas[i.name], package)] = graded["reward"]
         for i in tasks:
-            patch = (i / "solution" / "solution.patch").read_text()
-            matrix[i.name][j.name] = determinism._run_test_sh(image, j, patch, {})["reward"]
+            matrix[i.name][j.name] = cells[(shas[i.name], package)]
     return matrix
 
 
@@ -233,7 +248,13 @@ def candidate(task: Path, evidence_root: Path) -> dict:
 
 
 def run(
-    tasks: list[Path], base: dict[str, str], evidence_root: Path, *, k: int, min_distance: float
+    tasks: list[Path],
+    base: dict[str, str],
+    evidence_root: Path,
+    *,
+    k: int,
+    min_distance: float,
+    cells: dict | None = None,
 ) -> dict:
     """The selection over packages, with its cross matrix and touched functions."""
     candidates = [candidate(t, evidence_root) for t in tasks]
@@ -242,7 +263,7 @@ def run(
         t.name: touched_functions((t / "solution" / "solution.patch").read_text(), base)
         for t in tasks
     }
-    matrix = cross_matrix([t for t in tasks if t.name in {c["name"] for c in shipping}])
+    matrix = cross_matrix([t for t in tasks if t.name in {c["name"] for c in shipping}], cells)
     result = choose(shipping, matrix, touched, k=k, min_distance=min_distance)
     for c in candidates:
         if not c["ships"]:

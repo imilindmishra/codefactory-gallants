@@ -679,3 +679,46 @@ def test_a_short_selection_is_not_ok_and_unselected_packages_are_removed(stubbed
                 if e["stage"] == "selected"]  # fmt: skip
     assert rejected and "subsystem 'x' is taken by y" in rejected[0]["reasons"]
     assert json.loads((stubbed.reports / "selection.json").read_text())["enough"] is False
+
+
+def test_an_aborted_run_still_selects_and_removes_unselected_packages(stubbed):
+    """M5 review 2, suspicion 5 (5.10): a crash after a package shipped must not leave an
+    unselected package in the output."""
+    second = {**CARD, "id": "card-02", "title": "Second card"}
+    stubbed.monkeypatch.setattr(
+        generate.propose,
+        "propose",
+        lambda *a: {"cards": [CARD, second], "rejected": [], "parse_error": None, "enough": False},
+    )
+    stubbed.monkeypatch.setattr(generate.gates_core, "validate", lambda *a: ([gate(True)], []))
+    calls = {"n": 0}
+    real_spec = generate.spec.write_spec
+
+    def spec_then_crash(*a):
+        calls["n"] += 1
+        if calls["n"] == 2:
+            raise RuntimeError("budget stop")
+        return real_spec(*a)
+
+    stubbed.monkeypatch.setattr(generate.spec, "write_spec", spec_then_crash)
+    seen = []
+    stubbed.monkeypatch.setattr(
+        generate.select,
+        "run",
+        lambda tasks, base, *a, **k: (
+            seen.append(sorted(base))
+            or {"selected": [], "rejected": {t.name: ["short"] for t in tasks}, "enough": False}
+        ),
+    )
+    with pytest.raises(RuntimeError, match="budget stop"):
+        generate.generate(
+            stubbed.tmp,
+            None,
+            tasks=2,
+            out_dir=stubbed.tmp / "out",
+            evidence_dir=stubbed.tmp / "ev",
+            reports_dir=stubbed.reports,
+        )
+    assert not any((stubbed.tmp / "out").iterdir())  # the shipped one was not selected: removed
+    assert (stubbed.reports / "selection.json").exists()
+    assert seen == [[]]  # the selector got source files only (pyproject.toml is not source)

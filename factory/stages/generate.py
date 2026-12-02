@@ -34,14 +34,17 @@ SUPERSEDED_REASON = (
 )
 
 
-def _selection(config, files, out_dir, shipped, evidence_dir, k) -> dict:
-    """The selector over every package shipped so far (PROMPT.md 4 select stage)."""
+def _selection(config, files, out_dir, shipped, evidence_dir, k, cells=None) -> dict:
+    """The selector over every package shipped so far (PROMPT.md 4 select stage). It sees the
+    source files only, as `verify` does, so both select over the same base."""
+    source_dir = environment.load_adapter(config).SOURCE_DIR.rstrip("/") + "/"
     return select.run(
         [out_dir / t for t in shipped],
-        files,
+        {p: text for p, text in files.items() if p.startswith(source_dir)},
         evidence_dir,
         k=k,
         min_distance=config.get("select", {}).get("min_jaccard_distance", 0.5),
+        cells=cells,
     )
 
 
@@ -260,6 +263,7 @@ def generate(
     shipped: list[str] = []
     card_of: dict[str, str] = {}
     selection: dict | None = None
+    cells: dict = {}  # cross-matrix cells, graded once per run
     selected: list[str] = []
     proposal = {"enough": False}
 
@@ -402,7 +406,7 @@ def generate(
                         card_of[task_id] = cid
                         if len(shipped) >= tasks:
                             selection = _selection(
-                                config, files, out_dir, shipped, evidence_dir, tasks
+                                config, files, out_dir, shipped, evidence_dir, tasks, cells
                             )
                     break
                 if round_no == repair.MAX_ROUNDS:
@@ -428,14 +432,25 @@ def generate(
                     break
                 state, patch = fixed["state"], fixed["patch"]
                 f2p, p2p = fixed["fail_to_pass"], fixed["pass_to_pass"]
-        if shipped:
-            if selection is None:  # fewer than `tasks` shipped: still record why
-                selection = _selection(config, files, out_dir, shipped, evidence_dir, tasks)
-            selected = _keep_selected(selection, shipped, card_of, out_dir, reports_dir, ledger)
     except Exception as exc:
         ledger.abort(f"{type(exc).__name__}: {exc}")
         raise
     finally:
+        # Also when the run stopped early (budget, cache miss, crash): whatever shipped is
+        # selected or removed, so no unselected package is left behind (M5 review 2).
+        if shipped:
+            try:
+                seen = {c["name"] for c in (selection or {}).get("candidates", [])}
+                if selection is None or seen != set(shipped):
+                    selection = _selection(
+                        config, files, out_dir, shipped, evidence_dir, tasks, cells
+                    )
+                selected = _keep_selected(selection, shipped, card_of, out_dir, reports_dir, ledger)
+            except Exception as exc:  # selection itself failed: ship nothing
+                ledger.abort(f"selection failed: {type(exc).__name__}: {exc}")
+                for name in shipped:
+                    shutil.rmtree(out_dir / name, ignore_errors=True)
+                selected = []
         ledger.write()
         _write_cache_used(root, runner, reports_dir)
     return {
