@@ -48,7 +48,9 @@
     "tests/test_factory_output_lines.py::test_r1_output_lines_splits_terminal_output[keeps-inner-whitespace]",
     "tests/test_factory_output_lines.py::test_r1_output_lines_splits_terminal_output[two-lines]",
     "tests/test_factory_output_lines.py::test_r2_property_matches_the_lines_that_were_echoed",
-    "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[blank-line-kept]"
+    "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[blank-line-kept]",
+    "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[empty]",
+    "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[single-trailing-newline]"
    ],
    "line": 321,
    "mutated": "pass",
@@ -67,7 +69,9 @@
     "tests/test_factory_output_lines.py::test_r1_output_lines_splits_terminal_output[keeps-inner-whitespace]",
     "tests/test_factory_output_lines.py::test_r1_output_lines_splits_terminal_output[two-lines]",
     "tests/test_factory_output_lines.py::test_r2_property_matches_the_lines_that_were_echoed",
-    "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[blank-line-kept]"
+    "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[blank-line-kept]",
+    "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[empty]",
+    "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[single-trailing-newline]"
    ],
    "line": 321,
    "mutated": "''",
@@ -86,7 +90,9 @@
     "tests/test_factory_output_lines.py::test_r1_output_lines_splits_terminal_output[keeps-inner-whitespace]",
     "tests/test_factory_output_lines.py::test_r1_output_lines_splits_terminal_output[two-lines]",
     "tests/test_factory_output_lines.py::test_r2_property_matches_the_lines_that_were_echoed",
-    "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[blank-line-kept]"
+    "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[blank-line-kept]",
+    "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[empty]",
+    "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[single-trailing-newline]"
    ],
    "line": 322,
    "mutated": "not (self.output.endswith('\\n') or not self.output)",
@@ -105,7 +111,9 @@
     "tests/test_factory_output_lines.py::test_r1_output_lines_splits_terminal_output[keeps-inner-whitespace]",
     "tests/test_factory_output_lines.py::test_r1_output_lines_splits_terminal_output[two-lines]",
     "tests/test_factory_output_lines.py::test_r2_property_matches_the_lines_that_were_echoed",
-    "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[blank-line-kept]"
+    "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[blank-line-kept]",
+    "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[empty]",
+    "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[single-trailing-newline]"
    ],
    "line": 322,
    "mutated": "self.output.endswith('\\n') and (not self.output)",
@@ -152,7 +160,9 @@
     "tests/test_factory_output_lines.py::test_r1_output_lines_splits_terminal_output[keeps-inner-whitespace]",
     "tests/test_factory_output_lines.py::test_r1_output_lines_splits_terminal_output[two-lines]",
     "tests/test_factory_output_lines.py::test_r2_property_matches_the_lines_that_were_echoed",
-    "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[blank-line-kept]"
+    "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[blank-line-kept]",
+    "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[empty]",
+    "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[single-trailing-newline]"
    ],
    "line": 323,
    "mutated": "pass",
@@ -171,7 +181,9 @@
     "tests/test_factory_output_lines.py::test_r1_output_lines_splits_terminal_output[keeps-inner-whitespace]",
     "tests/test_factory_output_lines.py::test_r1_output_lines_splits_terminal_output[two-lines]",
     "tests/test_factory_output_lines.py::test_r2_property_matches_the_lines_that_were_echoed",
-    "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[blank-line-kept]"
+    "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[blank-line-kept]",
+    "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[empty]",
+    "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[single-trailing-newline]"
    ],
    "line": 324,
    "mutated": "return None",
@@ -190,7 +202,9 @@
     "tests/test_factory_output_lines.py::test_r1_output_lines_splits_terminal_output[keeps-inner-whitespace]",
     "tests/test_factory_output_lines.py::test_r1_output_lines_splits_terminal_output[two-lines]",
     "tests/test_factory_output_lines.py::test_r2_property_matches_the_lines_that_were_echoed",
-    "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[blank-line-kept]"
+    "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[blank-line-kept]",
+    "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[empty]",
+    "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[single-trailing-newline]"
    ],
    "line": 324,
    "mutated": "pass",
@@ -199,8 +213,8 @@
   }
  ],
  "provenance": {
-  "factory_commit": "9b514a15259fcf573e6b9993c15e0083dca727ec",
-  "factory_source_sha256": "cfa292961c1f887fca631faee1834459b6de572973be04e3b4195f6bd82e50ea",
+  "factory_commit": "4eec7c19a963035e51f97aac7cd5dfe95129ecbb",
+  "factory_source_sha256": "585ed83ce575c94be94c71658c761a29725a5652c7e76f0d3c1c0e7f2c3620a1",
   "generated_by": "scripted",
   "package": "line-by-line-access-to-clirunner-output",
   "package_sha256": "361b03741d84f9edc49d36d7b8875479e80bb1f4bac76f3411a30e690bf6c719"

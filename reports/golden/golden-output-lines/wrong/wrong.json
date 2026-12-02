@@ -1,13 +1,23 @@
 {
  "results": {
   "R1": {
-   "cache_key": "1150006d8ed904e0e70a84c32b01e687fcb95e49ca2aaca300835a5d0459547e",
+   "attempts": [
+    {
+     "cache_key": "6b6776cf82f32d09d6aa74bfefb3f460de28d1c368f37efa6afbc50ee91f180a",
+     "problems": []
+    }
+   ],
    "ok": true,
    "patch_file": "R1.patch",
    "requirement": "R1"
   },
   "R2": {
-   "cache_key": "1922c39c4deab2c65a1093440392eba25e1a48e26425012675bd8644fe0ca615",
+   "attempts": [
+    {
+     "cache_key": "3500f7dd302e36f58032683cf5f9a3634ba9a54be651a29030ab29804a646324",
+     "problems": []
+    }
+   ],
    "ok": true,
    "patch_file": "R2.patch",
    "requirement": "R2"

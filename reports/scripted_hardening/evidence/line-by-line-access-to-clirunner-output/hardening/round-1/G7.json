@@ -4,6 +4,10 @@
    "detail": {},
    "pass": true
   },
+  "every_new_test_function_fails_a_stub": {
+   "detail": {},
+   "pass": true
+  },
   "mutants_generated": {
    "detail": {
     "equivalent": 2,
@@ -33,8 +37,8 @@
  "gate": "G7",
  "pass": false,
  "provenance": {
-  "factory_commit": "9b514a15259fcf573e6b9993c15e0083dca727ec",
-  "factory_source_sha256": "cfa292961c1f887fca631faee1834459b6de572973be04e3b4195f6bd82e50ea",
+  "factory_commit": "4eec7c19a963035e51f97aac7cd5dfe95129ecbb",
+  "factory_source_sha256": "585ed83ce575c94be94c71658c761a29725a5652c7e76f0d3c1c0e7f2c3620a1",
   "generated_by": "scripted",
   "package": "line-by-line-access-to-clirunner-output",
   "package_sha256": "361b03741d84f9edc49d36d7b8875479e80bb1f4bac76f3411a30e690bf6c719"

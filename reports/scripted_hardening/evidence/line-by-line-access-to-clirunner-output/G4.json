@@ -1,5 +1,9 @@
 {
  "checks": {
+  "every_variant_takes_effect": {
+   "detail": {},
+   "pass": true
+  },
   "g2_holds_in_every_variant": {
    "detail": [],
    "pass": true
@@ -25,8 +29,8 @@
  "gate": "G4",
  "pass": true,
  "provenance": {
-  "factory_commit": "9b514a15259fcf573e6b9993c15e0083dca727ec",
-  "factory_source_sha256": "cfa292961c1f887fca631faee1834459b6de572973be04e3b4195f6bd82e50ea",
+  "factory_commit": "4eec7c19a963035e51f97aac7cd5dfe95129ecbb",
+  "factory_source_sha256": "585ed83ce575c94be94c71658c761a29725a5652c7e76f0d3c1c0e7f2c3620a1",
   "generated_by": "scripted",
   "package": "line-by-line-access-to-clirunner-output",
   "package_sha256": "d29c06a8bfe9b30976d0d86b9b0484e42418d63e438dfb94f3261739b818fed3"

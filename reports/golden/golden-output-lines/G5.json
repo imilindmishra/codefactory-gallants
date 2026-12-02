@@ -9,8 +9,10 @@
   },
   "every_collected_feature_test_is_listed_and_tagged": {
    "detail": {
+    "base_items_removed": [],
     "no_r_id": [],
-    "not_in_any_list": []
+    "not_in_any_list": [],
+    "plugin_or_hook_code": []
    },
    "pass": true
   },
@@ -33,15 +35,15 @@
  "gate": "G5",
  "pass": true,
  "provenance": {
-  "factory_commit": "a206fd3f40a5f08225265ec0149ff5a3f671d536",
-  "factory_source_sha256": "a6ccb72d292e249fee06e8d97281f47ce1c72c313ccdda0b568057c65970ed42",
+  "factory_commit": "4eec7c19a963035e51f97aac7cd5dfe95129ecbb",
+  "factory_source_sha256": "585ed83ce575c94be94c71658c761a29725a5652c7e76f0d3c1c0e7f2c3620a1",
   "generated_by": "hand-written fixture",
   "inputs": {
-   "G2_alone.json": "a602a22b694d4d0b664072babc4d719941af684a9ac270f73910717c97575ddf",
-   "G2_nop.json": "a230dbcb4f89aa49b38c8d87bddae86be35249f8b39647637e52e0901cbc26de",
-   "G3_oracle_1.json": "c636950bf594899c889e135449d7c6ac0ac07f061a0b23dd8d1457350a5df1f9",
-   "G3_oracle_2.json": "fcd7a14c383d83a1f4a0d2603c58f5de4b7a842379ae1aa296ca1e7df11560c9",
-   "G3_oracle_3.json": "dfd35b69ddce2fbbcf33ddf5e7f7cd385ada0b8ea6cf3434ec1daf7488b85fd3"
+   "G2_alone.json": "cdb3a785ebfc02bbb2bcb57deedd937129976cde7bcfd366e25b1ae009d8f2d9",
+   "G2_nop.json": "e5477f465f01f6b5552222007d5d9eb227ae2a571e30e5b2f514f0364c67279c",
+   "G3_oracle_1.json": "87b9bbb7dedc6b14716a9fd4bf200daaa340e93679fd91a562379a73eb6c6221",
+   "G3_oracle_2.json": "053ecf53e9152b87894fd091d43e8880ac329af29f93f16f3c99bdf7e96352e7",
+   "G3_oracle_3.json": "84290fa92c970c3cb78c650e7a8ffe670c03b5d5e5d06b3c5d2b8775f1eeaebc"
   },
   "package": "golden-output-lines",
   "package_sha256": "3438a121259f4be8a429dcc08b343b4b7fa45a6425e1e31c8e542f2dd16f8c98"
