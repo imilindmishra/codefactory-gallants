@@ -90,6 +90,7 @@ The `factory` CLI (`.venv/bin/python -m factory <command> --help`) also runs sin
 | `g8`, `g9` | independent solver (agent C) and spec ablation |
 | `exploits`, `redteam` | G10: the static reward-hack suite and the adaptive red team |
 | `semantic` | model-written semantic mutants with two-model equivalence triage |
+| `break <pkg> --file F --line N --replace TEXT` | change a line the reference patch adds; print the R-tagged tests that catch it, or `not caught` |
 | `calibrate` | G11 badge: real agents through Harbor, pass@1 and pass@k |
 | `g12` | the advisory `harbor check` rubric report |
 | `report` | a quality card per task (`card.html`) and the funnel page (`funnel.html`) |
