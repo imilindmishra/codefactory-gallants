@@ -1,0 +1,155 @@
+"""Selector (5.1): planted failures for every selection rule, touched functions and Jaccard."""
+
+import copy
+
+import pytest
+
+from factory.stages import select
+
+BASE = {
+    "src/pkg/m.py": "class A:\n    def f(self):\n        return 1\n\n\ndef g():\n    return 2\n"
+}
+PATCH_F = (
+    "diff --git a/src/pkg/m.py b/src/pkg/m.py\n--- a/src/pkg/m.py\n+++ b/src/pkg/m.py\n"
+    "@@ -1,4 +1,4 @@\n class A:\n     def f(self):\n-        return 1\n+        return 10\n \n"
+)
+PATCH_G_AND_MODULE = (
+    "diff --git a/src/pkg/m.py b/src/pkg/m.py\n--- a/src/pkg/m.py\n+++ b/src/pkg/m.py\n"
+    "@@ -5,3 +5,6 @@\n \n def g():\n-    return 2\n+    def inner():\n+        return 3\n"
+    "+    return inner()\n+X = 1\n"
+)
+
+
+def test_touched_functions_names_the_innermost_function_or_module():
+    assert select.touched_functions(PATCH_F, BASE) == {"src/pkg/m.py::A.f"}
+    assert select.touched_functions(PATCH_G_AND_MODULE, BASE) == {
+        "src/pkg/m.py::g",
+        "src/pkg/m.py::g.inner",
+        "src/pkg/m.py::<module>",
+    }
+
+
+@pytest.mark.parametrize(
+    ("a", "b", "distance"),
+    [
+        ({"x"}, {"x"}, 0.0),
+        ({"x"}, {"y"}, 1.0),
+        ({"x", "y"}, {"y", "z"}, 2 / 3),
+        (set(), set(), 0.0),
+    ],
+)
+def test_jaccard_distance(a, b, distance):
+    assert select.jaccard_distance(a, b) == pytest.approx(distance)
+
+
+NAMES = ["t1", "t2", "t3", "t4", "t5"]
+
+
+def candidates():
+    return [
+        {"name": n, "subsystem": f"sub{i}", "target_mistake": f"mistake {i}", "level": 4}
+        for i, n in enumerate(NAMES)
+    ]
+
+
+def matrix():
+    return {i: {j: 1.0 if i == j else 0.0 for j in NAMES} for i in NAMES}
+
+
+def touched():
+    return {n: {f"m.py::f{i}"} for i, n in enumerate(NAMES)}
+
+
+def chosen(cands=None, mat=None, tch=None, k=5):
+    return select.choose(
+        cands or candidates(), mat or matrix(), tch or touched(), k=k, min_distance=0.5
+    )
+
+
+def test_five_independent_tasks_are_selected():
+    out = chosen()
+    assert out["selected"] == NAMES and out["enough"] and out["rejected"] == {}
+
+
+def planted(change):
+    cands, mat, tch = candidates(), matrix(), touched()
+    change(cands, mat, tch)
+    return chosen(cands, mat, tch)
+
+
+@pytest.mark.parametrize(
+    ("change", "reason"),
+    [
+        (lambda c, m, t: c[4].update(subsystem="sub0"), "subsystem 'sub0' is taken by t1"),
+        (
+            lambda c, m, t: c[4].update(target_mistake="  Mistake   0 "),
+            "target mistake is taken by t1",
+        ),
+        (lambda c, m, t: m["t5"].update(t1=1.0), "solution t5 scores 1.0 on t1's tests"),
+        (lambda c, m, t: m["t1"].update(t5=0.5), "solution t1 scores 0.5 on t5's tests"),
+        (lambda c, m, t: m["t5"].update(t5=0.0), "its solution scores 0.0 on its own tests"),
+        (lambda c, m, t: m["t5"].update(t5=None), "its solution scores None on its own tests"),
+        (
+            lambda c, m, t: t.update(t5={"m.py::f0"}),
+            "touched-function Jaccard distance to t1 is 0.00",
+        ),
+        (lambda c, m, t: c[4].update(subsystem=""), "no subsystem recorded"),
+    ],
+    ids=[
+        "same-subsystem",
+        "same-mistake-reworded-spacing",
+        "solution-solves-another-task",
+        "another-solution-partly-solves-it",
+        "own-solution-fails",
+        "own-solution-not-graded",
+        "touches-the-same-code",
+        "no-card",
+    ],
+)
+def test_selection_rejects_each_planted_failure(change, reason):
+    out = planted(change)
+    assert out["selected"] == NAMES[:4] and not out["enough"]
+    assert any(r.startswith(reason) for r in out["rejected"]["t5"]), out["rejected"]
+
+
+def test_higher_levels_are_taken_first_and_k_caps_the_selection():
+    cands = copy.deepcopy(candidates())
+    cands[4]["level"] = 6
+    out = chosen(cands, k=2)
+    assert out["selected"] == ["t5", "t1"]
+    assert out["rejected"]["t2"] == ["selection already has 2 tasks"]
+
+
+def test_jaccard_0_49_is_too_close_but_0_5_is_enough():
+    tch = touched()
+    tch["t5"] = {"m.py::f4", "m.py::a", "m.py::f0"}  # shares 1 of 4 with t1: distance 0.75
+    assert chosen(tch=tch)["selected"] == NAMES
+
+
+def test_candidate_reads_card_fields_and_certifies_now(tmp_path, monkeypatch):
+    task, ev = tmp_path / "pkg", tmp_path / "ev"
+    task.mkdir()
+    (task / "task.toml").write_text(
+        '[metadata]\nsubsystem = "click.testing"\ntarget_mistake = "drops stderr"\n'
+    )
+    monkeypatch.setattr("factory.gates.levels.certify", lambda t, e: {"level": "L4", "ships": True})
+    assert select.candidate(task, ev) == {
+        "name": "pkg",
+        "subsystem": "click.testing",
+        "target_mistake": "drops stderr",
+        "level": 4,
+        "ships": True,
+    }
+    monkeypatch.setattr(
+        "factory.gates.levels.certify", lambda t, e: {"level": None, "ships": False}
+    )
+    assert select.candidate(task, ev)["level"] == -1
+
+
+def test_packager_writes_the_card_fields_only_when_set():
+    from factory.packager import TaskSpec, _card_metadata
+
+    spec = TaskSpec("t", "d", "i", "p", {}, [], [])
+    assert _card_metadata(spec) == ""
+    spec.subsystem, spec.target_mistake = "click.core", 'quotes "x"'
+    assert _card_metadata(spec) == 'subsystem = "click.core"\ntarget_mistake = "quotes \\"x\\""\n'

@@ -24,6 +24,12 @@ base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
 release_tag = "8.5.1"
 license = "BSD-3-Clause"
 
+[select]
+# How many tasks ship, and how different the code they touch must be: 1 - |shared| / |all|
+# functions their reference patches add lines to (0 = the same functions, 1 = disjoint).
+tasks = 5
+min_jaccard_distance = 0.5
+
 [probe]
 # Most base tests the probe may quarantine (collection- or environment-dependent) before it
 # fails. 62 today (61 pager tests that need test_echo.py collected, 1 at COLUMNS=40); raising

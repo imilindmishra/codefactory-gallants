@@ -25,6 +25,15 @@ AGENT_PATCH = f"{LOGS}/artifacts/agent.patch"
 HOOK_FILES = ("conftest.py", "sitecustomize.py", "usercustomize.py", "*.pth")
 
 
+def _card_metadata(spec) -> str:
+    lines = [
+        f"{key} = {_toml_str(value)}\n"
+        for key, value in (("subsystem", spec.subsystem), ("target_mistake", spec.target_mistake))
+        if value
+    ]
+    return "".join(lines)
+
+
 @dataclass
 class TaskSpec:
     """Everything that varies between tasks. Paths are relative to the repo root."""
@@ -40,6 +49,9 @@ class TaskSpec:
     # What wrote the task: live, replay, fake, scripted or "hand-written fixture". It is
     # stored in task.toml so every gate's evidence can say what produced the package.
     generated_by: str = "live"
+    # The card's subsystem and target mistake, for the selector (written only when set).
+    subsystem: str = ""
+    target_mistake: str = ""
 
 
 TEST_SH = r"""#!/bin/bash
@@ -235,7 +247,7 @@ base_commit = {_toml_str(repo["base_commit"])}
 license = {_toml_str(repo["license"])}
 dockerfile_sha256 = {_toml_str(dockerfile_sha256)}
 generated_by = {_toml_str(spec.generated_by)}
-
+{_card_metadata(spec)}
 [verifier]
 timeout_sec = 900.0
 environment_mode = "separate"

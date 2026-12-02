@@ -16,11 +16,43 @@ from factory import environment, packager
 from factory.evidence.ledger import Ledger
 from factory.gates import core as gates_core
 from factory.gates import levels
-from factory.stages import harden, mine, novelty, propose, repair, solve, spec, testgen, wrong
+from factory.stages import (
+    harden,
+    mine,
+    novelty,
+    propose,
+    repair,
+    select,
+    solve,
+    spec,
+    testgen,
+    wrong,
+)
 
 SUPERSEDED_REASON = (
     "asserts behaviour that a CHANGED requirement replaces (fails with the reference patch)"
 )
+
+
+def _select(config, files, tasks, card_of, evidence_dir, reports_dir, ledger) -> dict:
+    """The selection over the shipped packages; every candidate's outcome goes in the ledger."""
+    cfg = config.get("select", {})
+    result = select.run(
+        tasks,
+        files,
+        evidence_dir,
+        k=cfg.get("tasks", 5),
+        min_distance=cfg.get("min_jaccard_distance", 0.5),
+    )
+    reports_dir.mkdir(parents=True, exist_ok=True)
+    (reports_dir / "selection.json").write_text(json.dumps(result, indent=1) + "\n")
+    for task in tasks:
+        cid = card_of[task.name]
+        if task.name in result["selected"]:
+            ledger.passed(cid, "selected", task=task.name)
+        else:
+            ledger.rejected(cid, "selected", result["rejected"].get(task.name, ["not selected"]))
+    return result
 
 
 def _write_cache_used(root: Path, runner, reports_dir: Path) -> None:
@@ -221,6 +253,7 @@ def generate(
     runner_kind = runner_kind or getattr(runner, "kind", "live")
     ledger = Ledger(reports_dir, runner_kind)
     shipped: list[str] = []
+    card_of: dict[str, str] = {}
     proposal = {"enough": False}
 
     try:
@@ -321,6 +354,8 @@ def generate(
                     pass_to_pass=[t for t in stable if t not in superseded] + p2p,
                     superseded=superseded,
                     generated_by=runner_kind,
+                    subsystem=card.get("subsystem", ""),
+                    target_mistake=card.get("target_mistake", ""),
                 )
                 task = packager.package(
                     task_spec,
@@ -355,6 +390,7 @@ def generate(
                         ledger,
                     ):
                         shipped.append(task_id)
+                        card_of[task_id] = cid
                     break
                 if round_no == repair.MAX_ROUNDS:
                     ledger.rejected(cid, "gates", failed, gate_report=results)
@@ -379,6 +415,9 @@ def generate(
                     break
                 state, patch = fixed["state"], fixed["patch"]
                 f2p, p2p = fixed["fail_to_pass"], fixed["pass_to_pass"]
+        if shipped:
+            _select(config, files, [out_dir / t for t in shipped], card_of, evidence_dir,
+                    reports_dir, ledger)  # fmt: skip
     except Exception as exc:
         ledger.abort(f"{type(exc).__name__}: {exc}")
         raise

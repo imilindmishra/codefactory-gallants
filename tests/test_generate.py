@@ -113,6 +113,11 @@ def stubbed(tmp_path, monkeypatch):
         return True
 
     monkeypatch.setattr(g, "_upper_levels", ships)  # tested on its own below
+    monkeypatch.setattr(
+        g.select,
+        "run",
+        lambda tasks, *a, **k: {"selected": [t.name for t in tasks], "rejected": {}},
+    )  # the selector is tested on its own (test_select.py)
     reports = tmp_path / "reports"
 
     def run(**kw):

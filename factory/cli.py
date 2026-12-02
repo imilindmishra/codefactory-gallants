@@ -282,6 +282,41 @@ def cmd_certify(root: Path, task_dir: Path, evidence_dir: Path) -> int:
     return 0 if cert["ships"] else 1
 
 
+def cmd_select(root: Path, task_dirs: list[Path], evidence_dir: Path, report: Path) -> int:
+    from factory.stages import select
+
+    config = environment.load_config(root)
+    adapter = environment.load_adapter(config)
+    for task in task_dirs:
+        if not (task / "task.toml").is_file():
+            raise UsageError(f"{task} is not a task package (no task.toml)")
+    image, _ = environment.ensure_images(root)
+    raw = environment.export_files(image, config["environment"]["workdir"], [adapter.SOURCE_DIR])
+    base = {k: v.decode("utf-8", "replace") for k, v in raw.items()}
+    cfg = config.get("select", {})
+    result = select.run(
+        task_dirs,
+        base,
+        root / evidence_dir,
+        k=cfg.get("tasks", 5),
+        min_distance=cfg.get("min_jaccard_distance", 0.5),
+    )
+    (root / report).parent.mkdir(parents=True, exist_ok=True)
+    (root / report).write_text(json.dumps(result, indent=1) + "\n")
+    names = [t.name for t in task_dirs]
+    print("cross matrix (row: solution, column: task's tests)")
+    for i in names:
+        row = " ".join(f"{result['cross_matrix'].get(i, {}).get(j, '-')!s:>5}" for j in names)
+        print(f"  {i[:40]:<40} {row}")
+    for name, why in result["rejected"].items():
+        print(f"rejected {name}: {'; '.join(why)}")
+    print(
+        f"SELECT: {'OK' if result['enough'] else 'SHORT'} {len(result['selected'])}/"
+        f"{result['k']} {result['selected']} -> {report}"
+    )
+    return 0 if result["enough"] else 1
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="factory", description="Generates and validates Harbor feature-development tasks."
@@ -341,6 +376,13 @@ def build_parser() -> argparse.ArgumentParser:
     cert.add_argument("task_dir", type=Path)
     cert.add_argument("--evidence-dir", type=Path, default=Path("output/evidence"))
     cert.set_defaults(func=cmd_certify)
+    sel = sub.add_parser(
+        "select", help="cross matrix and selection over packages; writes reports/selection.json"
+    )
+    sel.add_argument("task_dirs", type=Path, nargs="+")
+    sel.add_argument("--evidence-dir", type=Path, default=Path("output/evidence"))
+    sel.add_argument("--report", type=Path, default=Path("reports/selection.json"))
+    sel.set_defaults(func=cmd_select)
     val = sub.add_parser("validate", help="run gates on a task package; writes gate evidence")
     val.add_argument("task_dir", type=Path)
     val.add_argument(
