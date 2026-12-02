@@ -172,3 +172,6 @@ M5 needs no further reviews: findings of the third M5 review (on the 5.5/5.9/5.1
 
 ### M6 review (2026-12-02, fresh-context subagent, hostile-judge brief, diff f3d1934..cbd18e3)
 5 verified defects, 3 lesser, 4 suspicions. Confirmed here in the code: packages record `generated_by`, so a replayed rebuild (`replay`) can never hash like a live package (`live`) and reproduce could never pass on a real run; `cmd_reproduce` checks `str(scratch).startswith("build")` before an rmtree; 6.1 and 6.2 were ticked while their acceptance needs shipped tasks (re-marked needs-key); the pipeline container put its venv in the host's /tmp (removed /tmp/factory-pipeline-venv, which that run created; /tmp/.cache/pip may also be from it and was left in place). Accepted into 6.4-6.6.
+
+### M6 closed (2026-12-02, user decision)
+M6 needs no further reviews: findings of the second M6 review (on the 6.4-6.6 fixes, running when this was decided) are filed in M7 instead of reopening M6. Work continues with M7.
