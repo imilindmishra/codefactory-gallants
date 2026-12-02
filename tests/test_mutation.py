@@ -57,7 +57,15 @@ def test_only_added_lines_are_mutated_and_docstrings_are_equivalent():
 
 def result(killed, survivors=0, equivalent=0, baseline="passed"):
     mutants = (
-        [{"killed": True, "equivalent": None}] * killed
+        [
+            {
+                "killed": True,
+                "equivalent": None,
+                "family": "return_replacement",
+                "killed_by": ["t.py::test_r1_a[x]", "t.py::test_r1_b"],
+            }
+        ]
+        * killed
         + [
             {
                 "id": f"s{i}",
@@ -74,8 +82,12 @@ def result(killed, survivors=0, equivalent=0, baseline="passed"):
     return {"baseline": {"t": baseline}, "mutants": mutants}
 
 
-def failed(res):
-    return sorted(n for n, c in mutation.judge(res)["checks"].items() if not c["pass"])
+FUNCTIONS = {"R1": {"t.py::test_r1_a", "t.py::test_r1_b"}}
+STUB = "every_new_test_function_fails_a_stub"
+
+
+def failed(res, functions=FUNCTIONS):
+    return sorted(n for n, c in mutation.judge(res, functions)["checks"].items() if not c["pass"])
 
 
 @pytest.mark.parametrize(
@@ -86,10 +98,21 @@ def failed(res):
         (result(8, 2), ["triaged_kill_rate_at_least_90_percent"]),
         (
             result(0, 0, equivalent=3),
-            ["mutants_generated", "triaged_kill_rate_at_least_90_percent"],
+            [
+                "every_new_test_function_fails_a_stub",
+                "mutants_generated",
+                "triaged_kill_rate_at_least_90_percent",
+            ],
         ),
         (result(10, 0, baseline="failed"), ["baseline_passes"]),
-        (result(0, 0), ["mutants_generated", "triaged_kill_rate_at_least_90_percent"]),
+        (
+            result(0, 0),
+            [
+                "every_new_test_function_fails_a_stub",
+                "mutants_generated",
+                "triaged_kill_rate_at_least_90_percent",
+            ],
+        ),
     ],
     ids=[
         "exactly-90-percent",
@@ -104,8 +127,21 @@ def test_g7_verdict(res, caught_by):
     assert failed(res) == caught_by
 
 
+def test_a_new_test_function_no_stub_fails_is_caught():
+    """M4 review 4, finding 3: a hasattr/isinstance-style function passes any stub."""
+    weak = {"R1": FUNCTIONS["R1"] | {"t.py::TestK::test_r1_has_attribute"}}
+    assert failed(result(10, 0), weak) == [STUB]
+    detail = mutation.judge(result(10, 0), weak)["checks"][STUB]["detail"]
+    assert detail == {"R1": ["t.py::TestK::test_r1_has_attribute"]}
+    assert failed(result(10, 0), None) == [STUB]  # not given: unproven, so it fails
+    constant_only = result(10, 0)
+    for m in constant_only["mutants"]:
+        m["family"] = "constant_swap"  # killed, but not by a stub mutant
+    assert failed(constant_only) == [STUB]
+
+
 def test_scores_and_survivor_diffs_are_reported():
-    out = mutation.judge(result(8, 2, equivalent=2))
+    out = mutation.judge(result(8, 2, equivalent=2), FUNCTIONS)
     assert out["scores"] == {"raw": 0.6667, "triaged": 0.8}
     detail = out["checks"]["triaged_kill_rate_at_least_90_percent"]["detail"]
     assert [s["diff"] for s in detail["survivors"]] == ["-a\n+b\n", "-a\n+b\n"]

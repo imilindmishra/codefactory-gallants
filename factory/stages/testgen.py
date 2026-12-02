@@ -277,10 +277,13 @@ def thin_requirements(nodeids: list[str], requirements: list[dict]) -> list[str]
     from factory.gates.trace import requirement_of
     from factory.gates.wrong_impl import test_function
 
-    functions: dict[str, set[str]] = {}
+    functions: dict[str, set[tuple[str, str]]] = {}
     for nodeid in nodeids:
         if rid := requirement_of(nodeid):
-            functions.setdefault(rid, set()).add(test_function(nodeid))
+            # (file, function name), ignoring the class: a subclass re-running an inherited
+            # test, or one name in two classes, is still one function (M4 review 4).
+            name = test_function(nodeid).split("::")[-1]
+            functions.setdefault(rid, set()).add((nodeid.split("::", 1)[0], name))
     return [
         f"{r['id']} (NEW) has {len(functions.get(r['id'], ()))} test function(s); it needs at"
         f" least {MIN_TESTS_PER_NEW} (parametrised cases of one function count once)"

@@ -396,7 +396,7 @@ def g7(task: Path, evidence: Path, prov: dict, adapter, workdir: str, root: Path
     result = mutation.run(task, adapter, workdir, image, base)
     record = {"provenance": prov} | result
     (evidence / "G7_mutants.json").write_text(json.dumps(record, indent=1, sort_keys=True) + "\n")
-    return mutation.judge(result)
+    return mutation.judge(result, mutation.new_test_functions(task))
 
 
 def validate(

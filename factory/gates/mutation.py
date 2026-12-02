@@ -103,12 +103,48 @@ def run(task: Path, adapter, workdir: str, image: str, base: dict[str, str]) -> 
             outcomes = determinism._outcomes(junit.read_text() if junit.exists() else None, ids)
             failing = sorted(n for n, o in outcomes.items() if o != "passed")
             m["killed"] = bool(failing)
-            m["killed_by"] = failing[:5]
+            m["killed_by"] = failing  # all of them: the stub check below needs every killer
             del m["source"]
     return {"baseline": baseline, "mutants": found}
 
 
-def judge(result: dict) -> dict:
+# Mutants that turn the feature into a stub (it returns nothing, or a statement is gone).
+STUB_FAMILIES = ("return_replacement", "statement_deletion")
+
+
+def new_test_functions(task: Path) -> dict[str, set[str]]:
+    """The test functions of each NEW requirement, from the package's lists."""
+    from factory.gates.trace import requirement_of
+    from factory.gates.wrong_impl import test_function
+    from factory.stages import spec
+
+    reqs = spec.parse_requirements((task / "instruction.md").read_text())
+    new = {r["id"] for r in reqs if r["tag"] == "NEW"}
+    ids, _ = feature_tests(task)
+    out: dict[str, set[str]] = {}
+    for nodeid in ids:
+        if (rid := requirement_of(nodeid)) in new:
+            out.setdefault(rid, set()).add(test_function(nodeid))
+    return out
+
+
+def weak_functions(mutants: list[dict], functions: dict[str, set[str]]) -> dict:
+    """NEW test functions that no stub mutant fails: a stub of the feature passes them (e.g. a
+    hasattr or isinstance check), so they cannot tell a stub from an implementation
+    (M4 review 4)."""
+    from factory.gates.wrong_impl import test_function
+
+    stubs = [m for m in mutants if m.get("family") in STUB_FAMILIES and not m.get("equivalent")]
+    if not stubs:
+        return {"no_stub_mutants": True}
+    killers = {test_function(n) for m in stubs for n in m.get("killed_by", [])}
+    weak = {rid: sorted(fns - killers) for rid, fns in functions.items() if fns - killers}
+    return weak
+
+
+def judge(result: dict, functions: dict[str, set[str]] | None = None) -> dict:
+    """functions: new_test_functions(task); None means not given, which fails that check."""
+
     def check(passed: bool, detail) -> dict:
         return {"pass": bool(passed), "detail": detail}
 
@@ -129,6 +165,10 @@ def judge(result: dict) -> dict:
         "baseline_passes": check(bool(result["baseline"]) and not baseline_bad, baseline_bad),
         "mutants_generated": check(
             counted > 0, {"total": len(mutants), "equivalent": len(equivalent)}
+        ),
+        "every_new_test_function_fails_a_stub": check(
+            functions is not None and not (weak := weak_functions(mutants, functions)),
+            "functions not given" if functions is None else weak,
         ),
         "triaged_kill_rate_at_least_90_percent": check(
             counted > 0 and triaged >= THRESHOLD,

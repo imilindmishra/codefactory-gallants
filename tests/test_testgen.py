@@ -323,6 +323,8 @@ def test_thin_requirements_counts_collected_tests_per_new_requirement():
         "t.py::TestK::test_r1_b[1]",
         "t.py::test_r2_only[x]",  # two cases of one function: still one function (4.17)
         "t.py::test_r2_only[y]",
+        "t.py::TestA::test_r2_only",  # a subclass re-running one test: one function
+        "t.py::TestB::test_r2_only",
         "t.py::test_r3_keep",
     ]
     problems = testgen.thin_requirements(ids, reqs)
