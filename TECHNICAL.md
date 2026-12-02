@@ -59,8 +59,8 @@ parameters).
 ## Models and agents used (from `reports/cost.jsonl`)
 
 All calls so far went to Anthropic's OpenAI-compatible endpoint (`factory.toml [providers.*]`). Per
-role, log entries and cost (one `g12` entry is a correction covering two runs Harbor reported
-without their cost):
+role, log entries and cost. Two earlier `g12` runs that Harbor reported without their cost are
+not in this log; their $0.09 is recorded as a manual fix (below) and the budget counts it.
 
 | Role | Model | Entries | USD |
 | --- | --- | --- | --- |
@@ -74,8 +74,8 @@ without their cost):
 | triage_a (G7) | claude-sonnet-5-5 | 16 | 0.11 |
 | triage_b (G7) | claude-haiku-5-5 | 16 | 0.01 |
 | solver_c (agent C, G8) | claude-haiku-5-5 | 4 | 0.01 |
-| g12 (`harbor check`, claude-code agent) | claude-sonnet-5-5 | 3 | 0.15 |
-| total | | 72 | 2.57 |
+| g12 (`harbor check`, claude-code agent) | claude-sonnet-5-5 | 2 | 0.06 |
+| total | | 71 | 2.47 |
 
 Agent C runs on a different model from agent A (Haiku vs Sonnet) and every result says so ("same
 vendor, different model"); with one vendor's key there is no different-vendor option. The two
@@ -118,5 +118,11 @@ already has.
 
 ## Manual fixes
 
-None. No package, test or instruction has been edited by hand; `reports/manual_fixes.jsonl` would
-list any, and does not exist.
+One, recorded in `reports/manual_fixes.jsonl`; no package, test or instruction has been edited by
+hand.
+
+- 2026-12-02, `reports/cost.jsonl`: two `harbor check` (G12) runs had been logged at $0, because
+  Harbor 0.25.0 drops the cost from its report when a trial errors. Their real cost, read from each
+  trial's `result.json` ($0.0472 each, $0.0944 in all), was first added to the cost log by hand. It
+  now lives in `reports/manual_fixes.jsonl`, the budget adds it (`AgentRunner.spent_usd`), and the
+  code takes the trial's cost itself since commit 5e7185f.

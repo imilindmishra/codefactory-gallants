@@ -328,3 +328,13 @@ def test_a_truncated_or_empty_reply_is_logged_but_never_cached(tmp_path, text, f
         run.run("propose", MSGS)
     assert list((tmp_path / "cache" / "llm").glob("*.json")) == []
     assert (tmp_path / "reports" / "cost.jsonl").read_text().strip()  # the spend still counts
+
+
+def test_spend_recorded_with_a_manual_fix_counts_toward_the_budget(tmp_path):
+    """8.8: the hand-added cost moved to reports/manual_fixes.jsonl; the budget still counts it."""
+    run = make(tmp_path)
+    run.run("propose", MSGS)
+    logged = json.loads((tmp_path / "reports" / "cost.jsonl").read_text())
+    assert logged["source"] == "runner"
+    (tmp_path / "reports" / "manual_fixes.jsonl").write_text('{"cost_usd": 0.5, "file": "x"}\n')
+    assert run.spent_usd() == pytest.approx(logged["cost_usd"] + 0.5)

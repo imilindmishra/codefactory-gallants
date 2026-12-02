@@ -103,6 +103,6 @@ def log_cost(root: Path, model: str, cost: float) -> None:
     log = root / "reports" / "cost.jsonl"
     log.parent.mkdir(parents=True, exist_ok=True)
     line = {"role": "g12", "provider": "harbor check", "model": model, "label": "harbor check",
-            "cost_usd": cost, "usage": {}, "cache_key": None}  # fmt: skip
+            "cost_usd": cost, "usage": {}, "cache_key": None, "source": "advisory"}  # fmt: skip
     with log.open("a") as f:
         f.write(json.dumps(line, sort_keys=True) + "\n")

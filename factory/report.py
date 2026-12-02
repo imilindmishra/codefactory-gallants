@@ -33,6 +33,19 @@ def _json(path: Path, default=None):
     return data
 
 
+def _json_lines(path: Path) -> list[dict]:
+    rows = []
+    if path.is_file():
+        for line in path.read_text().splitlines():
+            try:
+                row = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            if isinstance(row, dict):
+                rows.append(row)
+    return rows
+
+
 def _e(value) -> str:
     """Any value, as escaped text: numbers from evidence files are text too."""
     return escape(str(value))
@@ -219,8 +232,12 @@ def funnel_page(reports: Path, cost_file: Path | None = None) -> str:
                 entries.append(float(json.loads(line)["cost_usd"]))
             except (json.JSONDecodeError, KeyError, TypeError, ValueError):
                 continue
-        body += (f"<p>Spent by the factory in all runs so far (reports/cost.jsonl): "
-                 f"${sum(entries):.2f} in {len(entries)} entries.</p>")  # fmt: skip
+        fixes = _json_lines(cost.parent / "manual_fixes.jsonl")
+        fixed = sum(float(f.get("cost_usd", 0) or 0) for f in fixes)
+        body += (f"<p>Spent by the factory in all runs so far: ${sum(entries):.2f} in "
+                 f"{len(entries)} entries (reports/cost.jsonl)"
+                 + (f", plus ${fixed:.2f} recorded with {len(fixes)} manual fix(es)"
+                    f" (reports/manual_fixes.jsonl)" if fixes else "") + ".</p>")  # fmt: skip
     by_stage: dict[str, list[str]] = {}
     for r in _json(reports / "rejections.json", []):
         if not isinstance(r, dict):

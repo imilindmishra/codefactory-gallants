@@ -41,6 +41,21 @@ def test_the_model_table_matches_the_cost_log():
 
 
 def test_manual_fixes_match_the_log():
+    """Every manual fix in reports/manual_fixes.jsonl is listed, by date and file."""
     log = REPO / "reports" / "manual_fixes.jsonl"
     fixes = TEXT.split("## Manual fixes", 1)[1]
-    assert ("None." in fixes) == (not log.exists() or not log.read_text().strip())
+    rows = [json.loads(line) for line in log.read_text().splitlines()] if log.exists() else []
+    assert ("None." in fixes) == (not rows)
+    for row in rows:
+        assert row["date"] in fixes and row["file"] in fixes
+
+
+def test_the_cost_log_is_machine_written():
+    """M8 review 1: 7. A row typed in by hand once stood here; spend that no code logged goes to
+    reports/manual_fixes.jsonl. Rows written since then name their writer; the 71 before it
+    are the runner's and advisory's own format and none is a correction."""
+    rows = [json.loads(line) for line in (REPO / "reports" / "cost.jsonl").read_text().splitlines()]
+    legacy = 71
+    assert all(set(r) >= {"role", "model", "cost_usd", "cache_key"} for r in rows)
+    assert not any(str(r.get("label", "")).startswith("correction") for r in rows)
+    assert all(r.get("source") in ("runner", "advisory") for r in rows[legacy:])

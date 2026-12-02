@@ -178,9 +178,17 @@ class AgentRunner:
         return self.price(model, usage)
 
     def spent_usd(self) -> float:
-        if not self.cost_log.exists():
-            return 0.0
-        return sum(json.loads(line)["cost_usd"] for line in self.cost_log.read_text().splitlines())
+        """Everything paid so far: the cost log, plus any spend recorded with a manual fix
+        (reports/manual_fixes.jsonl), so a fix never hides real money from the budget."""
+        total = 0.0
+        for log in (self.cost_log, self.cost_log.parent / "manual_fixes.jsonl"):
+            if log.exists():
+                total += sum(
+                    json.loads(line).get("cost_usd", 0.0)
+                    for line in log.read_text().splitlines()
+                    if line.strip()
+                )
+        return total
 
     def price(self, model: str, usage: dict) -> float:
         prices = self.config.get("prices", {}).get(model)
@@ -265,6 +273,7 @@ class AgentRunner:
             "cost_usd": cost,
             "usage": usage,
             "cache_key": key,
+            "source": "runner",  # which code wrote the row; cost.jsonl is machine-written only
         }
         with self.cost_log.open("a") as f:
             f.write(json.dumps(line, sort_keys=True) + "\n")
