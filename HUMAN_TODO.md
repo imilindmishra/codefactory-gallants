@@ -13,15 +13,15 @@ Things only a human can do or confirm. Deadline (AGENTS.md): 6 Dec 2026, 23:55 I
   the second triage judge, with prices; the key is `ANTHROPIC_API_KEY`, kept in the git-ignored
   `.env`.
 - [ ] Rotate the Anthropic API key once the work is done: it was pasted into a chat on 2026-12-02.
-- [ ] Approve the full five-task generation (`make generate`, about $10-15 of the $25 budget by
-  the first live run's cost), then review and commit `output/`, `reports/` and `cache/llm/`.
+- [ ] Approve the full five-task generation (`make generate`; it stops at `[budget] usd` in
+  factory.toml), then review and commit `output/`, `reports/` and `cache/llm/`.
 
 ## Confirm with the organisers
 
 - [ ] That `base_commit` under `[metadata]` in `task.toml` is acceptable. Harbor 0.25.0 lint rejects
   it as a top-level key (`unknown-config-field`), and `specs/` has no guide template.
 - [ ] That adding Debian `less` to the task image is acceptable. click's repo does not declare it,
-  but 24 of its pager tests need it and click's CI runners ship it.
+  but its pager tests (`tests/test_utils/test_echo_via_pager.py`) need it.
 
 ## Before submitting
 

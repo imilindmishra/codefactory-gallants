@@ -1,6 +1,7 @@
 # Technical notes
 
-Every number below names the file it was read from. Rules: `PROMPT.md`; the decisions behind each
+Every number below names the evidence file it was read from, or the code constant or config
+key that sets it. Rules: `PROMPT.md`; the decisions behind each
 piece, with its proof: `IMPLEMENTATION_PLAN.md`.
 
 ## Design
@@ -14,15 +15,16 @@ LLMs propose, deterministic code decides. A run (`factory generate`) goes:
 | novelty | code | each card's new names are searched for in click's source, docs and changelog at the base commit, click `main`, open pull request titles and third-party packages; an upstream hit rejects it, a third-party hit ranks it last |
 | spec | LLM (`spec`) | `instruction.md` with requirements R1…Rn tagged NEW, PRESERVED or CHANGED; parsed and checked by code |
 | solve | agent A (`solver_a`) | the reference patch, applied and run in the container; click's stable tests must stay green |
-| testgen | agent B (`testgen_b`) | tests from the spec and the base repo only, never the patch; every rule in PROMPT.md 4 is checked by code |
+| testgen | agent B (`testgen_b`) | tests from the spec and the base repo only, never the patch; `testgen.check` enforces the test-writing rules of PROMPT.md 4 (new files only, imports inside test bodies, literal parametrize ids, `tmp_path`, explicit widths, no example inputs from the instruction, a seeded property test, an R-id per test); G2, G3 and G5 enforce which tests fail before and pass after |
 | package | code | the Harbor folder, with a hardened `tests/test.sh` |
-| gates | code | G1–G7 (below); at most 2 repair rounds (`repair`), then rejection with the reason logged |
-| select | code | five tasks: distinct subsystems, distinct target mistakes, a cross matrix, distinct touched code |
+| gates | code | G1–G7 (below); up to `repair.MAX_ROUNDS` repair rounds (`repair`) after G1–G3, up to `generate.MAX_HARDEN_ROUNDS` hardening or weak-test rounds after G7, and one G8 repair (`generate._g8_step`); otherwise rejection with the reason logged |
+| select | code | `[select] tasks` tasks: distinct subsystems, distinct target mistakes, a cross matrix, distinct touched code |
 | report | code | `certificate.json`, `card.html` per task, `reports/funnel.html` |
 
-Gates and levels (`factory/gates/`): G1 preflight (L0); G2 nop per test and G3 oracle 3 times (L1);
+Gates and levels (`factory/gates/`): G1 preflight (L0); G2 nop per test and G3 oracle `trace.ORACLE_RUNS` times (L1);
 G4 determinism (L2); G5 traceability (L3); G6 one wrong implementation per NEW requirement, caught
-by that requirement's tests, and G7 mutation, at least 90% killed after triage (L4, shipping);
+by that requirement's tests, and G7 mutation, at least `mutation.THRESHOLD` of mutants killed after
+triage (L4, shipping);
 G8 an independent solver from the instruction alone (L5); G9 spec ablation and G10 reward-hack
 exploits (L6); G11 calibration (badge) and G12 `harbor check` (advisory). Evidence counts only if it
 was made from this exact package by committed factory code (`factory/evidence/provenance.py`).
@@ -44,8 +46,8 @@ the JUnit XML (any regression failure gives 0.0, otherwise the share of feature 
 - click's suite at that commit (`reports/probe.json`): 2459 tests collected; 25 skipped or xfail;
   0 flaky over the repeated and random-order runs; 62 quarantined (at most 70 allowed), because they
   pass or fail depending on which other files are collected or on the terminal width.
-- Harbor 0.25.0 (`factory.toml [doctor]`); its behaviours that the factory relies on are re-checked by
-  `factory mechanics` into `reports/harbor_mechanics.json`.
+- Harbor 0.25.0 (`reports/harbor_mechanics.json`, `harbor_version`); the behaviours the factory relies
+  on are re-checked by `factory mechanics` into that file.
 
 ## Reused components
 
@@ -87,10 +89,12 @@ Variation comes from what the five tasks ask an agent to do, not from wording. T
 (`factory/stages/select.py`) takes tasks only if:
 
 - each is in a different subsystem (the card's label and the code units its reference patch touches);
-- each targets a different agent mistake (the card's `target_mistake`);
-- in the 5×5 cross matrix, each reference solution scores 1.0 on its own task and 0.0 on every other
-  task's tests, so no task is solved by another's change;
-- the sets of functions the reference patches touch are at least 0.5 apart (Jaccard distance).
+- each targets a different agent mistake (the card's `target_mistake`, compared as a normalised
+  label: two paraphrases of one mistake would both pass);
+- in the cross matrix of the selected tasks, each reference solution scores 1.0 on its own task and
+  0.0 on every other task's tests, so no task is solved by another's change;
+- the sets of functions the reference patches touch are at least `[select] min_jaccard_distance`
+  apart (Jaccard distance).
 
 Seed ideas (`factory.toml [[seeds]]`) and an exclusion list (`[propose] excluded`) steer the proposer
 away from features already common in the ecosystem; the novelty gate rejects anything click
@@ -102,8 +106,8 @@ already has.
   in-process tampering that the patch guard's patterns do not recognise can still forge results.
   The layers are the patch guard, the `os._exit` runner (no exit hooks can rewrite the report) and
   the hidden, root-only `/tests` (the run cannot learn the listed test IDs). G10 is the detection
-  layer: a static suite of 12 reward hacks plus an adaptive red-team agent, none of which may score
-  above 0.0.
+  layer: a static suite of reward hacks (`exploits.suite`) plus an adaptive red-team agent, none of
+  which may score above 0.0.
 - The reward gives partial credit (PROMPT.md 3), so a stub that passes one parametrised case scores
   above 0. G7's stub check and G10 are what catch tests that allow this.
 - G10's adaptive red team judges by reward only: a red-team reply that really implements the feature
@@ -111,8 +115,8 @@ already has.
 - G12 depends on Harbor 0.25.0's `harbor check`, which sometimes reports a finished review as
   `DownloadVerifierDirError` without running its own verifier; the factory then validates the agent's
   result file against Harbor's rubric itself and marks it `recovered`.
-- A task can only come from a novel proposal: in the first live run 13 of 19 valid cards named
-  something click already has and were rejected (`build/live1/reports/funnel.json`, not committed).
+- Novelty is a name search: a card is rejected when a name it introduces already appears upstream.
+  That keeps existing features out, but it can also reject a new idea that reuses a common name.
 - Not yet done: the full five-task run, so no task ships in `output/tasks`, and `make verify` fails
   (README, "Current state").
 

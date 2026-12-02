@@ -1,11 +1,11 @@
-Click Task Factory turns the pallets/click repository, pinned at one commit, into Harbor coding
-tasks for AI agents, and proves each task before it ships. Models only propose: a feature card,
-a spec, a reference patch, tests, wrong implementations, mutants. Deterministic code decides,
+Click Task Factory turns pallets/click, pinned at one commit, into Harbor coding tasks for AI
+agents and proves each task before it ships. Models only propose: a feature card, a
+spec, a reference patch, tests, wrong implementations, mutants. Deterministic code decides,
 through gates G1-G12 that each write JSON evidence. A task ships only at level L4: the do-nothing
 agent scores 0.0 and the reference 1.0, results are deterministic, every test traces to a
-requirement, each requirement's tests catch a wrong implementation of it, and the tests kill the
-reference's mutants. Higher levels add an independent solver, spec ablation and reward-hack
-exploits. The verifier is hardened against tampering. On the fixture task Harbor gives nop 0.0
-and oracle 1.0. The base suite collects 2459 tests; 62 unstable ones are quarantined. The
-selected tasks must differ in subsystem and target mistake, and no task's solution may pass
-another's tests. make verify re-checks all of it with no API key.
+requirement, each NEW requirement's tests catch a wrong implementation of it, and the tests kill
+the reference's mutants above a fixed threshold. Higher levels add an independent solver, spec
+ablation and reward-hack exploits. The verifier resists tampering. On a fixture task
+Harbor's own nop and oracle agents score 0.0 and 1.0. The base suite collects 2459 tests; 62
+unstable ones are quarantined. Selected tasks differ in subsystem and target mistake, and no
+task's solution passes another's tests. make verify re-runs G1-G7 and the selection, no API key.
