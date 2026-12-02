@@ -3,20 +3,20 @@
 Keep it short. Every command runs from the repo root; long ones are recorded ahead and cut in.
 Nothing here shows a result that was not produced by the command on screen.
 
-## 1. The problem (0:00-0:45)
+## 1. The problem
 
 - Say: coding-agent benchmarks need many tasks that are new, solvable, and graded so they cannot be
   gamed. Writing them by hand does not scale; letting a model write them unchecked gives tasks
   whose tests are wrong or trivially passed.
 - Show `README.md`, first paragraph: LLMs propose, deterministic code decides.
 
-## 2. The pipeline (0:45-2:00)
+## 2. The pipeline
 
 - Show the stage table in `TECHNICAL.md` ("Design"): propose, novelty, spec, solve (agent A),
   testgen (agent B, never sees the patch), package, gates, repair, select, report.
 - Show `factory.toml`: models per role, budget, nothing hard-coded.
 
-## 3. A task and its proof (2:00-4:30)
+## 3. A task and its proof
 
 - `.venv/bin/python -m factory package tests/fixtures/golden_task build/golden`, then
   `ls build/golden/golden-output-lines/`: the five parts of a Harbor package.
@@ -29,22 +29,22 @@ Nothing here shows a result that was not produced by the command on screen.
 - Point at G6 (a wrong implementation per NEW requirement must be caught by that requirement's tests)
   and G7 (AST and model-written mutants, two-model equivalence triage).
 
-## 4. Can it be cheated? (4:30-5:45)
+## 4. Can it be cheated?
 
 - `.venv/bin/python -m factory exploits build/golden/golden-output-lines`: the static reward hacks
   (planted pytest, conftest, .pth, report forging at exit, grader rewrites) must each score 0.0,
   while the reference solution must score 1.0 through the same path; read the lines it prints.
 - Mention the adaptive red team (`factory redteam`) and the stated ceiling in TECHNICAL.md "Limits".
 
-## 5. A live run (5:45-7:00)
+## 5. A live run
 
 - `(set -a; . ./.env; set +a; make generate)`; cut to the end.
 - Open `reports/funnel.html`, which the run writes: how many cards were proposed, rejected as
   already upstream, solved, gated, selected, never reached, and what it cost.
-- Show one rejection reason and one repair round.
+- Show a rejection reason and a repair round.
 
-## 6. Anyone can check it (7:00-8:00)
+## 6. Anyone can check it
 
-- `make verify`: one line, no API key; G1-G7 and the selection re-run on the shipped packages.
+- `make verify`: a single line, no API key; G1-G7 and the selection re-run on the shipped packages.
 - `make reproduce`: the shipped packages rebuilt from the cache, compared by content hash.
 - Close on `docs/BRIEF.txt`.

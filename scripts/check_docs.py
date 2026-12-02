@@ -40,66 +40,124 @@ LIMIT = 1024
 LIMITED = ("docs/BRIEF.txt", "docs/STACK.txt")
 DOCS = ("README.md", "TECHNICAL.md", *LIMITED, "docs/DEMO_SCRIPT.md", "docs/DECK_OUTLINE.md")
 _CARDINALS = (
-    "zero _ two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen "
+    "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen "
     "sixteen seventeen eighteen nineteen twenty"
 ).split()
-WORDS = {w: n for n, w in enumerate(_CARDINALS) if w != "_"} | {
+WORDS = {w: n for n, w in enumerate(_CARDINALS)} | {
     "thirty": 30, "forty": 40, "fifty": 50, "sixty": 60, "seventy": 70, "eighty": 80,
-    "ninety": 90, "hundred": 100, "thousand": 1000, "million": 10**6,
+    "ninety": 90, "hundred": 100, "thousand": 1000, "million": 10**6, "dozen": 12,
+    "once": 1, "twice": 2, "thrice": 3, "half": 0.5,
 }  # fmt: skip
 _MONTHS = "Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec"
-_SKIP = re.compile(
-    r"`[^`]*`"  # code span
-    r"|\bSHA-256\b|\bpass@[\dk]+"
+# Not numbers: blanked, never checked against evidence (they make no claim about it).
+_NAMES = re.compile(
+    r"\bSHA-256\b|\bpass@[\dk]+\b|\bR\d+\b"
     r"|\b\d{4}-\d{2}-\d{2}\b|\b\d{1,2} (?:" + _MONTHS + r")[a-z]* \d{4}\b"
-    r"|\b\d{1,2}:\d{2}\b"  # clock times
-    r"|\b(?:PROMPT\.md|plan|item|section|review|milestone|step)\s+\d+(?:\.\d+)*[a-z]?\b"
-    r"|\b(?=[0-9a-f]*[a-f])(?=[0-9a-f]*\d)[0-9a-f]{7,64}\b"  # hex hash: needs a letter a-f
-    r"|^\s*#*\s*\d+\.(?=\s)",  # ordered-list or heading number
-    re.M,
 )
+# Checked, then blanked: references, hashes, gate and level names, model IDs.
+_REF = re.compile(r"\b(PROMPT\.md|plan|section)\s+(\d+(?:\.\d+)*[a-z]?)\b")
+_HASH = re.compile(r"\b(?=[0-9a-f]*[a-f])(?=[0-9a-f]*\d)[0-9a-f]{7,64}\b")
 _GATE = re.compile(r"\b([GL])(\d+)\b")
-# A model ID ends in a version number (claude-sonnet-5-5); claude-code is an agent, not a model.
-_MODEL = re.compile(r"\b(?:claude|gpt|gemini|llama|mistral)(?:-[a-z]+)*(?:-\d+)+\b")
+# Anything shaped like a model ID (vendor-name-version, o3, deepseek-v4) must be configured.
+_MODEL = re.compile(r"\b(?:[a-z][a-z0-9]*(?:-[a-z][a-z0-9]*)*-v?\d+(?:[.-]\d+)*|o\d(?:-[a-z]+)?)\b")
+_MARKER = re.compile(r"^(#+\s*)?(\d+)\.(?=\s)", re.M)
+_SPAN = re.compile(r"^```.*?^```|`[^`\n]*`", re.S | re.M)
+# In prose a number may have letters glued on (x10, 5min, 1st, L7s): still a number.
 _NUMBER = re.compile(
-    r"(?<![\w.])[-−]?\$?\d+(?:[.,]\d+)*%?[A-Za-z]*" r"|\b(?:" + "|".join(WORDS) + r")\b",
+    r"(?<![\w.])(?:[A-Za-z]+(?=\d))?[-−]?\$?\.?\d+(?:[.,]\d+)*%?[A-Za-z]*"
+    r"|\b(?:" + "|".join(WORDS) + r")\b",
     re.I,
 )
+# Inside code, a digit glued to an identifier (G7.json, g12, python3) is part of a name.
+_CODE_NUMBER = re.compile(r"(?<![\w.])-?\d+(?:\.\d+)*%?(?![\w])")
 
 
 def _blank(match: re.Match) -> str:
     return re.sub(r"\S", " ", match[0])
 
 
-def readable(text: str, exempt: list[str]) -> str:
-    """The doc with fences, exempt sections and skipped spans blanked (positions kept)."""
-    text = re.sub(r"^```.*?^```", _blank, text, flags=re.S | re.M)
+def _blank_span(text: str, start: int, end: int) -> str:
+    return text[:start] + re.sub(r"\S", " ", text[start:end]) + text[end:]
+
+
+class Context:
+    """What a doc's names are checked against: the plan, the spec, git, the evidence, config."""
+
+    def __init__(self, root: Path):
+        import subprocess
+
+        self.root = root
+        plan = (root / "IMPLEMENTATION_PLAN.md").read_text()
+        self.plan_items = set(re.findall(r"^- \[[ x]\] (\d+\.\d+[a-z]?)\b", plan, re.M))
+        prompt = (root / "PROMPT.md").read_text()
+        self.sections = set(re.findall(r"^## (\d+)\.", prompt, re.M))
+        self.evidence = "\n".join(p.read_text() for p in sorted((root / "reports").glob("*.json")))
+        self.models = _models(root)
+        self._git = lambda h: (
+            subprocess.run(
+                ["git", "-C", str(root), "cat-file", "-e", f"{h}^{{commit}}"], capture_output=True
+            ).returncode
+            == 0
+        )
+
+    def ref_ok(self, kind: str, number: str) -> bool:
+        if kind == "plan":
+            return number in self.plan_items
+        return number.split(".")[0] in self.sections
+
+    def hash_ok(self, h: str) -> bool:
+        return h in self.evidence or self._git(h)
+
+
+def readable(text: str, exempt: list[str], ctx: Context) -> tuple[str, list[str]]:
+    """The doc with every non-number blanked (positions kept), and problems with its names.
+    Table rows of an exempt section are blanked; nothing else is skipped unchecked."""
+    found = []
     for heading in exempt:
         start = text.find(heading)
         if start >= 0:
             nxt = text.find("\n## ", start + len(heading))
             end = len(text) if nxt < 0 else nxt
-            # Only the section's table rows: its prose is still read.
             rows = re.sub(r"^\|.*$", _blank, text[start:end], flags=re.M)
             text = text[:start] + rows + text[end:]
-    return _SKIP.sub(_blank, text)
+    text = _NAMES.sub(_blank, text)
+    for m in list(_REF.finditer(text)):
+        if not ctx.ref_ok(m[1], m[2]):
+            found.append(f"{m[0]} does not exist")
+        text = _blank_span(text, m.start(), m.end())
+    for m in list(_HASH.finditer(text)):
+        if not ctx.hash_ok(m[0]):
+            found.append(f"{m[0]} is neither a commit in git nor in an evidence file")
+        text = _blank_span(text, m.start(), m.end())
+    for m in list(_GATE.finditer(text)):
+        low, high = (1, 12) if m[1] == "G" else (0, 6)
+        if not low <= int(m[2]) <= high:
+            found.append(f"{m[0]} is not a gate or level the factory has")
+        text = _blank_span(text, m.start(), m.end())
+    for m in list(_MODEL.finditer(text)):
+        if m[0] not in ctx.models:
+            found.append(f"model {m[0]} is not configured in factory.toml")
+        text = _blank_span(text, m.start(), m.end())
+    # Code spans and fences: keep the numbers, blank digits that are part of a name.
+    for m in list(_SPAN.finditer(text)):
+        keep = [(t.start() + m.start(), t.end() + m.start()) for t in _CODE_NUMBER.finditer(m[0])]
+        chars = list(text)
+        for k in range(m.start(), m.end()):
+            if text[k].isdigit() and not any(a <= k < b for a, b in keep):
+                chars[k] = " "
+        text = "".join(chars)
+    # A list or heading number counts as a marker only at the start of a line, in sequence.
+    last: dict[bool, int] = {}
+    for m in list(_MARKER.finditer(text)):
+        heading, n = bool(m[1]), int(m[2])
+        if n == 1 or n == last.get(heading, 0) + 1:
+            last[heading] = n
+            text = _blank_span(text, m.start(), m.end())
+    return text, found
 
 
 def tokens(text: str) -> list[re.Match]:
     return list(_NUMBER.finditer(text))
-
-
-def names_problems(text: str, models: set) -> list[str]:
-    """Gate and level names outside the factory's range; model IDs not in factory.toml."""
-    found = []
-    for kind, n in _GATE.findall(text):
-        low, high = (1, 12) if kind == "G" else (0, 6)
-        if not low <= int(n) <= high:
-            found.append(f"{kind}{n} is not a gate or level the factory has")
-    for model in _MODEL.findall(text):
-        if model not in models:
-            found.append(f"model {model} is not configured in factory.toml")
-    return found
 
 
 def lookup(root: Path, ref: str):
@@ -128,7 +186,8 @@ def lookup(root: Path, ref: str):
         value = [json.loads(x) for x in raw.splitlines() if x.strip()]
     else:
         value = json.loads(raw)
-    for key in (field[4:-1] if count else field).split("."):
+    inner = field[4:-1] if count else field
+    for key in inner.split(".") if inner else []:
         value = value[int(key)] if isinstance(value, list) else value[key]
     return len(value) if count else value
 
@@ -136,7 +195,7 @@ def lookup(root: Path, ref: str):
 def _numeric(token: str):
     t = token.lower().replace("−", "-").replace(",", "").lstrip("$")
     if t in WORDS:
-        return float(WORDS[t]), 0, False
+        return float(WORDS[t]), 1 if WORDS[t] == 0.5 else 0, False
     m = re.fullmatch(r"(-?\d+(?:\.\d+)?)(%?)", t)
     if not m:
         return None, 0, False
@@ -184,7 +243,7 @@ def _models(root: Path) -> set:
 
 def problems(root: Path) -> list[str]:
     spec = json.loads((root / "docs" / "numbers.json").read_text())
-    models = _models(root)
+    ctx = Context(root)
     tests_text = "\n".join(p.read_text() for p in (root / "tests").glob("test_*.py"))
     found = []
     for doc in DOCS:
@@ -199,14 +258,13 @@ def problems(root: Path) -> list[str]:
         for heading, test in entry.get("exempt", {}).items():
             if f"def {test.split('::')[-1]}(" not in tests_text:
                 found.append(f"{doc}: exempt section {heading!r} names no existing test {test}")
-        visible = readable(text, list(entry.get("exempt", {})))
-        found += [f"{doc}: {p}" for p in names_problems(visible, models)]
-        visible = _MODEL.sub(_blank, visible)  # checked above; its digits are not numbers
+        visible, named = readable(text, list(entry.get("exempt", {})), ctx)
+        found += [f"{doc}: {p}" for p in named]
         flat, where = _flat(visible)
         flat_tokens = tokens(flat)
         covered: set[int] = set()
         for item in entry.get("phrases", []):
-            phrase = " ".join(_SKIP.sub(_blank, item["phrase"]).split())  # as the text is read
+            phrase = " ".join(readable(item["phrase"], [], ctx)[0].split())  # as the text is read
             hits = [m.start() for m in re.finditer(re.escape(phrase), flat)]
             if not hits:
                 found.append(f"{doc}: numbers.json phrase not in the text: {phrase!r}")

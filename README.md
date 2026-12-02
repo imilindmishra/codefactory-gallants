@@ -21,7 +21,7 @@ Route B also needs Python ≥ 3.12 on the host.
 A model API key is needed only to generate tasks (and for the live-model gates: G8–G11 agents, G12).
 `make check`, `make verify` and `make reproduce` never call a model.
 
-## Setup and the one command
+## Setup and the command
 
 From a fresh clone, either way works:
 
@@ -41,19 +41,16 @@ make verify
 `make verify` re-runs every deterministic gate on the shipped packages in `output/tasks` with no
 API keys (wrong implementations and semantic mutants are replayed from the committed cache). It
 fails unless the packages are committed factory output, all at a shipping level, and a full
-selection. It prints exactly one line and exits accordingly:
+selection. It prints a single line and exits accordingly:
 
 ```
 FACTORY_VERIFY: PASS tasks=5 min_level=L4
 FACTORY_VERIFY: FAIL <reasons>
 ```
 
-**Current state** (output of `make verify` on 3 Dec 2026): no tasks ship yet, because the full
-five-task generation has not been run. Today it prints, and exits with a failing status:
-
-```
-FACTORY_VERIFY: FAIL found 0 tasks in .../output/tasks, expected 5; output/tasks is not committed; output/evidence is not committed; reports/cache_used.json is not committed
-```
+**Current state** (`make verify` on 3 Dec 2026): no tasks ship yet, because the full five-task
+generation has not been run. Today it prints the FAIL line, naming the missing tasks and the
+uncommitted output, and exits with a failing status.
 
 That is the expected result until `make generate` has been run with a key and its output committed.
 
@@ -62,7 +59,7 @@ That is the expected result until `make generate` has been run with a key and it
 Every model role, its model ID, its provider and its token limit are in `factory.toml`
 (`[providers.*]`, `[roles.*]`, `[prices]`); the code names no model. The key is read from the
 environment variable each provider names (`ANTHROPIC_API_KEY` today), never from a file the
-factory reads. If you keep it in a git-ignored `.env`, export it for the one command:
+factory reads. If you keep it in a git-ignored `.env`, export it for that command only:
 
 ```bash
 (set -a; . ./.env; set +a; make generate)
@@ -80,7 +77,7 @@ replays it for free.
 | `make status` | milestone table |
 | `make probe` | runs the base suite in the environment image; writes `reports/probe.json` |
 | `make generate` | five tasks with a live model (needs a key) |
-| `make verify` | the one-line verdict above (no key) |
+| `make verify` | the single-line verdict above (no key) |
 | `make reproduce` | rebuilds the shipped packages from the LLM cache and compares content hashes |
 | `make pipeline TARGET=<t>` | runs `make install <t>` inside the pipeline container |
 
@@ -88,7 +85,7 @@ The `factory` CLI (`.venv/bin/python -m factory <command> --help`) also runs sin
 
 | Command | What it does |
 | --- | --- |
-| `validate <pkg> --gates G1,...,G7` | the deterministic gates on one package |
+| `validate <pkg> --gates G1,...,G7` | the deterministic gates on a package |
 | `certify <pkg>` | level and `certificate.json` from fresh gate evidence |
 | `g8`, `g9` | independent solver (agent C) and spec ablation |
 | `exploits`, `redteam` | G10: the static reward-hack suite and the adaptive red team |

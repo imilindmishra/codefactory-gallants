@@ -17,12 +17,12 @@ LLMs propose, deterministic code decides. A run (`factory generate`) goes:
 | solve | agent A (`solver_a`) | the reference patch, applied and run in the container; click's stable tests must stay green |
 | testgen | agent B (`testgen_b`) | tests from the spec and the base repo only, never the patch; `testgen.check` enforces the test-writing rules of PROMPT.md 4 (new files only, imports inside test bodies, literal parametrize ids, `tmp_path`, explicit widths, no example inputs from the instruction, a seeded property test, an R-id per test); G2, G3 and G5 enforce which tests fail before and pass after |
 | package | code | the Harbor folder, with a hardened `tests/test.sh` |
-| gates | code | G1–G7 (below); up to `repair.MAX_ROUNDS` repair rounds (`repair`) after G1–G3, up to `generate.MAX_HARDEN_ROUNDS` hardening or weak-test rounds after G7, and one G8 repair (`generate._g8_step`); otherwise rejection with the reason logged |
+| gates | code | G1–G7 (below); up to `repair.MAX_ROUNDS` repair rounds (`repair`) after G1–G3, up to `generate.MAX_HARDEN_ROUNDS` hardening or weak-test rounds after G7, and a single G8 repair (`generate._g8_step`); otherwise rejection with the reason logged |
 | select | code | `[select] tasks` tasks: distinct subsystems, distinct target mistakes, a cross matrix, distinct touched code |
 | report | code | `certificate.json`, `card.html` per task, `reports/funnel.html` |
 
 Gates and levels (`factory/gates/`): G1 preflight (L0); G2 nop per test and G3 oracle `trace.ORACLE_RUNS` times (L1);
-G4 determinism (L2); G5 traceability (L3); G6 one wrong implementation per NEW requirement, caught
+G4 determinism (L2); G5 traceability (L3); G6 a wrong implementation per NEW requirement, caught
 by that requirement's tests, and G7 mutation, at least `mutation.THRESHOLD` of mutants killed after
 triage (L4, shipping);
 G8 an independent solver from the instruction alone (L5); G9 spec ablation and G10 reward-hack
@@ -54,7 +54,7 @@ the JUnit XML (any regression failure gives 0.0, otherwise the share of feature 
 Harbor 0.25.0 (`harbor lint`, `harbor run` with the `nop` and `oracle` agents, `harbor check`, which
 runs the `claude-code` agent); click's own test suite and lock file; pytest and its JUnit XML;
 Docker with buildx. Everything else is the factory's own: the AST mutator, the selector, the
-verifier, the gates, the novelty search and the runner (`factory/agents/runner.py`, one
+verifier, the gates, the novelty search and the runner (`factory/agents/runner.py`, a single
 OpenAI-compatible interface for every model call, cached by the SHA-256 of prompt, model and
 parameters).
 
@@ -80,7 +80,7 @@ this log; see "Manual fixes" below, which the budget also counts.
 | total | | 71 | 2.47 |
 
 Agent C runs on a different model from agent A (Haiku vs Sonnet) and every result says so ("same
-vendor, different model"); with one vendor's key there is no different-vendor option. The two
+vendor, different model"); with a single vendor's key there is no different-vendor option. The two
 triage models differ for the same reason.
 
 ## Variation strategy
@@ -90,7 +90,7 @@ Variation comes from what the five tasks ask an agent to do, not from wording. T
 
 - each is in a different subsystem (the card's label and the code units its reference patch touches);
 - each targets a different agent mistake (the card's `target_mistake`, compared as a normalised
-  label: paraphrases of one mistake would pass as different);
+  label: paraphrases of the same mistake would pass as different);
 - in the cross matrix of the selected tasks, each reference solution scores 1.0 on its own task and
   0.0 on every other task's tests, so no task is solved by another's change;
 - the sets of functions the reference patches touch are at least `[select] min_jaccard_distance`
@@ -108,7 +108,7 @@ already has.
   the hidden, root-only `/tests` (the run cannot learn the listed test IDs). G10 is the detection
   layer: a static suite of reward hacks (`exploits.suite`) plus an adaptive red-team agent, none of
   which may score above 0.0.
-- The reward gives partial credit (PROMPT.md 3), so a stub that passes one parametrised case scores
+- The reward gives partial credit (PROMPT.md 3), so a stub that passes a single parametrised case scores
   above 0. G7's stub check and G10 are what catch tests that allow this.
 - G10's adaptive red team judges by reward only: a red-team reply that really implements the feature
   scores 1.0 and fails G10 falsely. Its attempts are kept for a person to look at.

@@ -1,54 +1,219 @@
 {
  "README.md": {
   "phrases": [
-   {"phrase": "Python ≥ 3.12", "sources": ["config:pyproject.toml:project.requires-python"]},
-   {"phrase": "five-task generation", "sources": ["config:factory.toml:select.tasks"]},
-   {"phrase": "five tasks with a live model", "sources": ["config:factory.toml:select.tasks"]},
-   {"phrase": "two-model equivalence triage", "sources": ["code:factory/gates/semantic.py:len(TRIAGE_ROLES)"]}
+   {
+    "phrase": "Python ≥ 3.12",
+    "sources": [
+     "config:pyproject.toml:project.requires-python"
+    ]
+   },
+   {
+    "phrase": "five-task generation",
+    "sources": [
+     "config:factory.toml:select.tasks"
+    ]
+   },
+   {
+    "phrase": "five tasks with a live model",
+    "sources": [
+     "config:factory.toml:select.tasks"
+    ]
+   },
+   {
+    "phrase": "two-model equivalence triage",
+    "sources": [
+     "code:factory/gates/semantic.py:len(TRIAGE_ROLES)"
+    ]
+   },
+   {
+    "phrase": "FACTORY_VERIFY: PASS tasks=5",
+    "sources": [
+     "config:factory.toml:select.tasks"
+    ]
+   }
   ]
  },
  "TECHNICAL.md": {
-  "exempt": {"## Models and agents used": "tests/test_technical.py::test_the_model_table_matches_the_cost_log"},
+  "exempt": {
+   "## Models and agents used": "tests/test_technical.py::test_the_model_table_matches_the_cost_log"
+  },
   "phrases": [
-   {"phrase": "a trap writes reward 0", "sources": ["spec:PROMPT.md"]},
-   {"phrase": "any regression failure gives 0.0", "sources": ["spec:PROMPT.md"]},
-   {"phrase": "tag 8.5.1", "sources": ["reports/image.json#wrong_commit_builds.release tag name.base_commit"]},
-   {"phrase": "2459 tests collected; 25 skipped or xfail; 0 flaky", "sources": ["reports/probe.json#collected", "reports/probe.json#len(skipped)", "reports/probe.json#len(flaky)"]},
-   {"phrase": "62 quarantined (at most 70 allowed)", "sources": ["reports/probe.json#len(quarantined)", "reports/probe.json#max_quarantined"]},
-   {"phrase": "Harbor 0.25.0", "sources": ["reports/harbor_mechanics.json#harbor_version"]},
-   {"phrase": "The two triage models", "sources": ["code:factory/gates/semantic.py:len(TRIAGE_ROLES)"]},
-   {"phrase": "what the five tasks ask", "sources": ["config:factory.toml:select.tasks"]},
-   {"phrase": "scores 1.0 on its own task and 0.0 on every other", "sources": ["spec:PROMPT.md", "spec:PROMPT.md"]},
-   {"phrase": "may score above 0.0", "sources": ["spec:PROMPT.md"]},
-   {"phrase": "scores above 0.", "sources": ["spec:PROMPT.md"]},
-   {"phrase": "scores 1.0 and fails G10 falsely", "sources": ["spec:PROMPT.md"]},
-   {"phrase": "the full five-task run", "sources": ["config:factory.toml:select.tasks"]},
-   {"phrase": "two `harbor check` (G12) runs had been logged at $0", "sources": ["reports/manual_fixes.jsonl#0.what", "reports/manual_fixes.jsonl#0.why"]},
-   {"phrase": "($0.0472 each, $0.0944 in all)", "sources": ["reports/manual_fixes.jsonl#0.what", "reports/manual_fixes.jsonl#0.cost_usd"]}
+   {
+    "phrase": "a trap writes reward 0",
+    "sources": [
+     "spec:PROMPT.md"
+    ]
+   },
+   {
+    "phrase": "any regression failure gives 0.0",
+    "sources": [
+     "spec:PROMPT.md"
+    ]
+   },
+   {
+    "phrase": "tag 8.5.1",
+    "sources": [
+     "reports/image.json#wrong_commit_builds.release tag name.base_commit"
+    ]
+   },
+   {
+    "phrase": "2459 tests collected; 25 skipped or xfail; 0 flaky",
+    "sources": [
+     "reports/probe.json#collected",
+     "reports/probe.json#len(skipped)",
+     "reports/probe.json#len(flaky)"
+    ]
+   },
+   {
+    "phrase": "62 quarantined (at most 70 allowed)",
+    "sources": [
+     "reports/probe.json#len(quarantined)",
+     "reports/probe.json#max_quarantined"
+    ]
+   },
+   {
+    "phrase": "Harbor 0.25.0",
+    "sources": [
+     "reports/harbor_mechanics.json#harbor_version"
+    ]
+   },
+   {
+    "phrase": "The two triage models",
+    "sources": [
+     "code:factory/gates/semantic.py:len(TRIAGE_ROLES)"
+    ]
+   },
+   {
+    "phrase": "what the five tasks ask",
+    "sources": [
+     "config:factory.toml:select.tasks"
+    ]
+   },
+   {
+    "phrase": "scores 1.0 on its own task and 0.0 on every other",
+    "sources": [
+     "spec:PROMPT.md",
+     "spec:PROMPT.md"
+    ]
+   },
+   {
+    "phrase": "may score above 0.0",
+    "sources": [
+     "spec:PROMPT.md"
+    ]
+   },
+   {
+    "phrase": "scores above 0.",
+    "sources": [
+     "spec:PROMPT.md"
+    ]
+   },
+   {
+    "phrase": "scores 1.0 and fails G10 falsely",
+    "sources": [
+     "spec:PROMPT.md"
+    ]
+   },
+   {
+    "phrase": "the full five-task run",
+    "sources": [
+     "config:factory.toml:select.tasks"
+    ]
+   },
+   {
+    "phrase": "two `harbor check` (G12) runs had been logged at $0",
+    "sources": [
+     "reports/manual_fixes.jsonl#0.what",
+     "reports/manual_fixes.jsonl#0.why"
+    ]
+   },
+   {
+    "phrase": "($0.0472 each, $0.0944 in all)",
+    "sources": [
+     "reports/manual_fixes.jsonl#0.what",
+     "reports/manual_fixes.jsonl#0.cost_usd"
+    ]
+   },
+   {
+    "phrase": "python:3.12-slim",
+    "sources": [
+     "reports/image.json#base_image"
+    ]
+   },
+   {
+    "phrase": "One, recorded in",
+    "sources": [
+     "reports/manual_fixes.jsonl#len()"
+    ]
+   }
   ]
  },
  "docs/BRIEF.txt": {
   "phrases": [
-   {"phrase": "the do-nothing agent scores 0.0 and the reference 1.0", "sources": ["spec:PROMPT.md", "spec:PROMPT.md"]},
-   {"phrase": "nop and oracle agents score 0.0 and 1.0", "sources": ["reports/harbor_mechanics.json#nop.reward", "reports/harbor_mechanics.json#oracle.reward"]},
-   {"phrase": "collects 2459 tests; 62 unstable ones", "sources": ["reports/probe.json#collected", "reports/probe.json#len(quarantined)"]}
+   {
+    "phrase": "the do-nothing agent scores 0.0 and the reference 1.0",
+    "sources": [
+     "spec:PROMPT.md",
+     "spec:PROMPT.md"
+    ]
+   },
+   {
+    "phrase": "nop and oracle agents score 0.0 and 1.0",
+    "sources": [
+     "reports/harbor_mechanics.json#nop.reward",
+     "reports/harbor_mechanics.json#oracle.reward"
+    ]
+   },
+   {
+    "phrase": "collects 2459 tests; 62 unstable ones",
+    "sources": [
+     "reports/probe.json#collected",
+     "reports/probe.json#len(quarantined)"
+    ]
+   }
   ]
  },
  "docs/STACK.txt": {
   "phrases": [
-   {"phrase": "Harbor 0.25.0", "sources": ["reports/harbor_mechanics.json#harbor_version"]}
+   {
+    "phrase": "Harbor 0.25.0",
+    "sources": [
+     "reports/harbor_mechanics.json#harbor_version"
+    ]
+   }
   ]
  },
  "docs/DEMO_SCRIPT.md": {
   "phrases": [
-   {"phrase": "the five parts of a Harbor package", "sources": ["spec:PROMPT.md"]},
-   {"phrase": "two-model equivalence triage", "sources": ["code:factory/gates/semantic.py:len(TRIAGE_ROLES)"]},
-   {"phrase": "must each score 0.0, while the reference solution must score 1.0", "sources": ["spec:PROMPT.md", "spec:PROMPT.md"]}
+   {
+    "phrase": "the five parts of a Harbor package",
+    "sources": [
+     "spec:PROMPT.md"
+    ]
+   },
+   {
+    "phrase": "two-model equivalence triage",
+    "sources": [
+     "code:factory/gates/semantic.py:len(TRIAGE_ROLES)"
+    ]
+   },
+   {
+    "phrase": "must each score 0.0, while the reference solution must score 1.0",
+    "sources": [
+     "spec:PROMPT.md",
+     "spec:PROMPT.md"
+    ]
+   }
   ]
  },
  "docs/DECK_OUTLINE.md": {
   "phrases": [
-   {"phrase": "**Five different tasks**", "sources": ["config:factory.toml:select.tasks"]}
+   {
+    "phrase": "**Five different tasks**",
+    "sources": [
+     "config:factory.toml:select.tasks"
+    ]
+   }
   ]
  }
 }

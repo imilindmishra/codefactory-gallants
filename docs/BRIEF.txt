@@ -1,4 +1,4 @@
-Click Task Factory turns pallets/click, pinned at one commit, into Harbor coding tasks for AI
+Click Task Factory turns pallets/click, pinned at a commit, into Harbor coding tasks for AI
 agents and proves each task before it ships. Models only propose: a feature card, a
 spec, a reference patch, tests, wrong implementations, mutants. Deterministic code decides,
 through gates G1-G12 that each write JSON evidence. A task ships only at level L4: the do-nothing

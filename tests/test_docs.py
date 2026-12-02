@@ -21,6 +21,7 @@ def test_the_committed_docs_pass():
 @pytest.fixture
 def copy(tmp_path):
     for rel in ("docs", "reports", "factory", "tests", "README.md", "TECHNICAL.md", "PROMPT.md",
+                "IMPLEMENTATION_PLAN.md",
                 "factory.toml", "pyproject.toml"):  # fmt: skip
         src, dst = REPO / rel, tmp_path / rel
         if src.is_dir():
@@ -67,6 +68,43 @@ V = "The verifier resists"
 )  # fmt: skip
 def test_the_checker_catches(copy, change, problem):
     edit(copy, *change)
+    found = check_docs.problems(copy)
+    assert any(problem in p for p in found), found
+
+
+T = "TECHNICAL.md"
+LIMITS = "## Limits\n"
+
+
+@pytest.mark.parametrize(
+    ("added", "problem"),
+    [
+        # M8 review 2, finding 1 (8.11a): each of these passed the previous checker.
+        ("The suite collects\n  9999. All pass.\n", "9999 has no evidence"),
+        ("9999. All pass.\n", "9999 has no evidence"),  # at column 0 but out of sequence
+        ("A full run takes 3:30 hours.\n", "3 has no evidence"),
+        ("See plan 99.9.\n", "plan 99.9 does not exist"),
+        ("See PROMPT.md 42.\n", "PROMPT.md 42 does not exist"),
+        ("Fixed since commit 0000abc.\n", "0000abc is neither a commit"),
+        ("It takes one minute.\n", "one has no evidence"),
+        ("A dozen tasks ship.\n", "dozen has no evidence"),
+        ("It runs twice.\n", "twice has no evidence"),
+        ("Half of them pass.\n", "Half has no evidence"),
+        ("It is x10 faster.\n", "x10 has no evidence"),
+        ("Accuracy is .95 now.\n", ".95 has no evidence"),
+        ("It collects `9999` tests.\n", "9999 has no evidence"),
+        ("```\nREPORT: 5 tasks at L6, reward 1.0\n```\n", "5 has no evidence"),
+        ("We used o3 for it.\n", "model o3 is not configured"),
+        ("And deepseek-v4 too.\n", "model deepseek-v4 is not configured"),
+        ("Levels go up to L7s.\n", "L7s has no evidence"),
+        ("Gate `G13` too.\n", "G13 is not a gate"),
+    ],
+    ids=["wrapped-line", "out-of-sequence", "clock-time", "missing-plan-item", "missing-section",
+         "fake-hash", "one", "dozen", "twice", "half", "x10", "dot-95", "code-span",
+         "fenced-output", "o3", "deepseek", "L7s", "gate-in-code-span"],
+)  # fmt: skip
+def test_added_text_is_checked(copy, added, problem):
+    edit(copy, T, LIMITS, LIMITS + added)
     found = check_docs.problems(copy)
     assert any(problem in p for p in found), found
 

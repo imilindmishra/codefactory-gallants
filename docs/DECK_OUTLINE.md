@@ -1,9 +1,9 @@
 # Deck outline
 
-One slide per heading. The judging weight each slide serves (PROMPT.md 1) is in brackets. Every
+A slide per heading. The judging weight each slide serves (PROMPT.md 1) is in brackets. Every
 figure on a slide is taken from the evidence file named beside it, at the time the deck is built.
 
-1. **Click Task Factory**: one line from `docs/BRIEF.txt`; the repository and pinned commit.
+1. **Click Task Factory**: a line from `docs/BRIEF.txt`; the repository and pinned commit.
 2. **The problem**: hand-written tasks don't scale; model-written tasks are unchecked. [Practical
    impact]
 3. **LLMs propose, code decides**: the stage diagram from TECHNICAL.md "Design". [Originality and
