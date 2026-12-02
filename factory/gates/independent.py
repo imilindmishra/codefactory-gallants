@@ -82,35 +82,45 @@ def classify(runner, task: Path, attempts: list[dict]) -> dict:
     return {"class": label, "reason": str(data.get("reason", ""))[:1000]}
 
 
+def one_attempt(runner, adapter, files, msgs, grade, make_patch):
+    """One reply from agent C, applied, made into a patch and graded: (reply, attempt record,
+    per-test records). An edit that cannot be applied gives reward None and an `error`."""
+    from factory.stages import solve
+
+    protected = (adapter.VENV_BIN.split("/", 1)[0],)
+    reply = runner.run("solver_c", msgs)
+    attempt: dict = {"cache_key": reply.cache_key}
+    records: dict = {}
+    try:
+        changed = solve.apply_edits(
+            files, solve.parse_edits(reply.text), adapter.TESTS_DIR, protected,
+            (adapter.TEST_CONFIG,),
+        )  # fmt: skip
+        made = make_patch(changed)
+        attempt["patch"] = made.get("patch", "")
+        if not attempt["patch"]:
+            raise solve.EditError(made.get("error") or "the edits changed nothing")
+        reward, records = grade(attempt["patch"])
+        attempt |= {"reward": reward, "failing": _failing(records)}
+    except solve.EditError as exc:
+        attempt |= {"reward": None, "error": str(exc)[:500]}
+    return reply, attempt, records
+
+
 def run(
     runner, adapter, task: Path, files: dict[str, str], image: str, workdir: str, grade, make_patch
 ) -> dict:
     """Up to ATTEMPTS tries by agent C. grade(patch) -> (reward, records); make_patch(changed)
     -> check_in_container-style dict. Returns every attempt and, on failure, the class."""
-    from factory.stages import solve
-
     instruction = (task / "instruction.md").read_text()
     msgs = messages(adapter, instruction, files)
-    protected = (adapter.VENV_BIN.split("/", 1)[0],)
     attempts: list[dict] = []
     for _ in range(ATTEMPTS):
-        reply = runner.run("solver_c", msgs)
-        attempt: dict = {"cache_key": reply.cache_key}
-        try:
-            changed = solve.apply_edits(
-                files, solve.parse_edits(reply.text), adapter.TESTS_DIR, protected,
-                (adapter.TEST_CONFIG,),
-            )  # fmt: skip
-            made = make_patch(changed)
-            attempt["patch"] = made.get("patch", "")
-            if not attempt["patch"]:
-                raise solve.EditError(made.get("error") or "the edits changed nothing")
-            reward, records = grade(attempt["patch"])
-            attempt |= {"reward": reward, "failing": _failing(records)}
-            feedback = "\n".join(attempt["failing"]) or f"reward {reward}"
-        except solve.EditError as exc:
-            attempt |= {"reward": None, "error": str(exc)[:500]}
-            feedback = f"your edits could not be applied: {exc}"
+        reply, attempt, records = one_attempt(runner, adapter, files, msgs, grade, make_patch)
+        if "error" in attempt:
+            feedback = f"your edits could not be applied: {attempt['error']}"
+        else:
+            feedback = "\n".join(attempt["failing"]) or f"reward {attempt['reward']}"
         attempts.append(attempt)
         if attempt.get("reward") == 1.0:
             return {"passed": True, "attempts": attempts}

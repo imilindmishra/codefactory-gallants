@@ -404,6 +404,37 @@ def cmd_g8(root: Path, task_dir: Path, evidence_dir: Path, scripted: Path | None
     return 0 if gate["pass"] else 1
 
 
+def cmd_g9(root: Path, task_dir: Path, evidence_dir: Path, scripted: Path | None) -> int:
+    from factory.gates import ablation, independent
+
+    if not (task_dir / "task.toml").is_file():
+        raise UsageError(f"{task_dir} is not a task package (no task.toml)")
+    _require_evidence_identity()
+    config = environment.load_config(root)
+    adapter = environment.load_adapter(config)
+    workdir = config["environment"]["workdir"]
+    runner = (
+        ScriptedRunner(json.loads(scripted.read_text())) if scripted else AgentRunner(root, config)
+    )
+    env_image, _ = environment.ensure_images(root)
+    raw = environment.export_files(env_image, workdir, [adapter.SOURCE_DIR])
+    files = {k: v.decode("utf-8", "replace") for k, v in raw.items()}
+    grade, make_patch = independent.tools(task_dir, adapter, workdir, env_image)
+    try:
+        result = ablation.run(runner, adapter, task_dir, files, grade, make_patch)
+    except AgentError as exc:
+        raise UsageError(str(exc)) from exc
+    gate = ablation.write(
+        task_dir, root / evidence_dir / task_dir.name, result, getattr(runner, "kind", "live")
+    )
+    for rid, r in result["requirements"].items():
+        own, other = len(r["own_tests_failed"]), len(r["other_tests_failed"])
+        print(f"  without {rid}: own tests failed {own}/{len(r['tests'])}, others failed {other}")
+    failing = [n for n, c in gate["checks"].items() if not c["pass"]]
+    print(f"G9: {'PASS' if gate['pass'] else 'FAIL ' + ','.join(failing)}")
+    return 0 if gate["pass"] else 1
+
+
 def cmd_calibrate(
     root: Path, task_dir: Path, evidence_dir: Path, agents: list[str] | None, attempts: int
 ) -> int:
@@ -561,6 +592,11 @@ def build_parser() -> argparse.ArgumentParser:
     g8.add_argument("--evidence-dir", type=Path, default=Path("output/evidence"))
     g8.add_argument("--scripted", type=Path, help="hand-written replies per role (no model)")
     g8.set_defaults(func=cmd_g8)
+    g9 = sub.add_parser("g9", help="G9: each requirement, deleted, is what its tests catch")
+    g9.add_argument("task_dir", type=Path)
+    g9.add_argument("--evidence-dir", type=Path, default=Path("output/evidence"))
+    g9.add_argument("--scripted", type=Path, help="hand-written solver_c replies (no model)")
+    g9.set_defaults(func=cmd_g9)
     ex = sub.add_parser("exploits", help="G10 static suite: reward hacks graded by test.sh")
     ex.add_argument("task_dir", type=Path)
     ex.add_argument("--evidence-dir", type=Path, default=Path("output/evidence"))
