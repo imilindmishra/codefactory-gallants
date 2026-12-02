@@ -93,6 +93,9 @@ Never start a milestone while an earlier one has an unchecked, unblocked item.
 - [ ] 7.5 LLM-written semantic mutants with two-model equivalence triage.
 - [ ] 7.6 G10 adaptive red-team agent.
 - [ ] 7.7 G12.
+- [ ] 7.8 (M4 review 6: 1, final M4 review; filed here by decision) A statement deletion that removes a binding of a local name read later in the same function crashes the feature rather than stubbing it: it does not count as a stub, so an `isinstance`-only test is no longer credited. Accept: the reviewer's 4-line reference + `isinstance(..., list)` R1 test fails `every_new_test_function_fails_a_stub` (live scratch package); quoted return annotations give no typed stub (suspicion 1).
+- [ ] 7.9 (M4 review 6: 2) Test repair on the weak-function path receives only the stub check, never survivor diffs (PROMPT section 4: test repair never sees the reference source). Must land before any live `factory generate` (5.2). Accept: unit test that the report passed to repair contains no reference line when the kill-rate check also fails.
+- [ ] 7.10 (M4 review 6: 3, suspicion 2) The funnel counts the weak-test repair as a repair round; a reference with no stub mutant is rejected with that reason instead of being sent to test repair. Accept: unit tests for both.
 
 **M8 Evidence and documents**
 - [ ] 8.1 Quality card per task and a funnel page, generated from the JSON.
@@ -138,3 +141,6 @@ Never start a milestone while an earlier one has an unchecked, unblocked item.
 
 ### M4 review 5 (2026-12-02, fresh-context subagent, hostile-judge brief, fix diff 071e506..c93094e)
 3 verified defects, 4 suspicions. Confirmed here in the code: `mutator._variants` replaces returns only with `None`, so an isinstance-only test counts as failing a stub while `return []` passes it (the 4.23 note overclaims); statement deletion of the assignment that defines the feature counts as a stub and a mutant without JUnit credits every test; git in a root container on a bind-mounted repo refuses ("dubious ownership"), giving `unknown`, which 4.24 makes never fresh. Suspicion 4 accepted: 4.24's wide source hash makes every Makefile or fixture edit invalidate all shipped evidence, which M5/M6 would hit repeatedly. Accepted into 4.26-4.29.
+
+### M4 review 6 (2026-12-02, fresh-context subagent, hostile-judge brief, fix diff daf2043..c1355d0) - final M4 review
+Decision (user, 2026-12-02): this is the last M4 review; its findings are filed in M7 next to the G10 exploit suite instead of reopening M4, so M5-M9 can proceed. 3 verified defects, 2 suspicions. Confirmed here in the code: `mutator.mutants` marks any in-function statement deletion as a stub, so deleting `lines = ...` (a crash, not a stub) credits every caller, including an isinstance-only test (the reviewer showed G7 PASS live); `generate._upper_levels` passes the whole G7 result to `repair.repair`, whose report includes survivor diffs with reference lines (a PROMPT section 4 breach on that path); the funnel logs the weak-test repair as a hardening round. Filed as 7.8-7.10; 7.9 must land before any live generate. Also confirmed sound: golden and scripted-hardening evidence match the Done notes; the 4.28 hash matches in a git-archive copy; nothing click-specific.
