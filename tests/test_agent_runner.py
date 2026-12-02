@@ -305,3 +305,26 @@ def test_two_providers_on_one_endpoint_are_not_called_different_vendors(tmp_path
     cfg["providers"]["secondary"]["base_url"] = cfg["providers"]["primary"]["base_url"]
     route = make(tmp_path, env={"KEY_A": SECRET, "KEY_B": SECRET}, cfg=cfg).route("solver_c")
     assert route.label == "same vendor, different model" and route.model == "model-b"
+
+
+@pytest.mark.parametrize(
+    ("text", "finish", "why"),
+    [("", "stop", "empty"), ("half an ans", "length", "cut off at max_tokens")],
+)
+def test_a_truncated_or_empty_reply_is_logged_but_never_cached(tmp_path, text, finish, why):
+    """First live run: thinking used every output token and the reply was empty; caching it
+    would replay the failure forever."""
+
+    class Cut(FakeTransport):
+        def __call__(self, url, headers, body):
+            self.calls.append((url, headers, body))
+            return {
+                "choices": [{"message": {"content": text}, "finish_reason": finish}],
+                "usage": self.usage,
+            }
+
+    run = make(tmp_path, transport=Cut())
+    with pytest.raises(ar.AgentError, match=why):
+        run.run("propose", MSGS)
+    assert list((tmp_path / "cache" / "llm").glob("*.json")) == []
+    assert (tmp_path / "reports" / "cost.jsonl").read_text().strip()  # the spend still counts

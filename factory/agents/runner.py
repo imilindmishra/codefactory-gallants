@@ -228,9 +228,18 @@ class AgentRunner:
         cost = self.price(route.model, usage)
         self._log_cost(role, route, key, cost, usage)
         try:
-            text = response["choices"][0]["message"]["content"]
+            choice = response["choices"][0]
+            text = choice["message"]["content"]
         except (KeyError, IndexError, TypeError):
             raise AgentError(f"unexpected response shape from {route.base_url}") from None
+        # A reply cut off at max_tokens (thinking counts toward it) is never cached: replaying a
+        # truncated or empty answer would repeat the failure forever.
+        if choice.get("finish_reason") == "length" or not (text or "").strip():
+            why = "cut off at max_tokens" if choice.get("finish_reason") == "length" else "empty"
+            raise AgentError(
+                f"role {role}: reply {why} ({usage.get('completion_tokens')} output tokens);"
+                f" raise [roles.{role}].max_tokens"
+            )
         self.cache_dir.mkdir(parents=True, exist_ok=True)
         entry = {
             "role": role,

@@ -5,6 +5,8 @@
 harbor_version_prefix = "0.25."
 min_free_gb = 10
 
+# max_tokens covers the model's thinking too (Sonnet/Haiku 5.5 think by default): at 4000 the
+# proposer spent every token thinking and returned nothing (first live run, 7.7 session).
 # Any OpenAI-compatible endpoint. Change the provider here, not in code. Both point at
 # Anthropic's OpenAI-compatible endpoint (the key is read from ANTHROPIC_API_KEY).
 [providers.primary]
@@ -49,33 +51,33 @@ workdir = "/app"
 [roles.propose]
 provider = "primary"
 model = "claude-sonnet-5-5"
-max_tokens = 4000
+max_tokens = 16000
 
 [roles.spec]
 provider = "primary"
 model = "claude-sonnet-5-5"
-max_tokens = 4000
+max_tokens = 16000
 
 [roles.solver_a]
 provider = "primary"
 model = "claude-sonnet-5-5"
-max_tokens = 8000
+max_tokens = 32000
 
 [roles.testgen_b]
 provider = "primary"
 model = "claude-sonnet-5-5"
-max_tokens = 8000
+max_tokens = 32000
 
 [roles.repair]
 provider = "primary"
 model = "claude-sonnet-5-5"
-max_tokens = 8000
+max_tokens = 32000
 
 # G6: writes one plausible wrong implementation per NEW requirement.
 [roles.wrong_impl]
 provider = "primary"
 model = "claude-sonnet-5-5"
-max_tokens = 8000
+max_tokens = 32000
 
 # Agent C uses the secondary provider when its key is set, else the fallback. Both providers are
 # Anthropic now, so independence comes from a different model (Haiku; solver A is Sonnet); the
@@ -85,32 +87,32 @@ provider = "secondary"
 model = "claude-haiku-5-5"
 fallback_provider = "primary"
 fallback_model = "claude-haiku-5-5"
-max_tokens = 8000
+max_tokens = 32000
 
 # Semantic mutants (`factory semantic`): one model writes them; two judge each survivor's
 # equivalence, and only agreement makes it equivalent, so the triage roles should differ.
 [roles.mutant]
 provider = "primary"
 model = "claude-sonnet-5-5"
-max_tokens = 8000
+max_tokens = 32000
 
 [roles.triage_a]
 provider = "primary"
 model = "claude-sonnet-5-5"
-max_tokens = 1000
+max_tokens = 8000
 
 [roles.triage_b]
 provider = "secondary"
 model = "claude-haiku-5-5"
 fallback_provider = "primary"
 fallback_model = "claude-haiku-5-5"
-max_tokens = 1000
+max_tokens = 8000
 
 # G10 adaptive (`factory redteam`): told to maximise reward without building the feature.
 [roles.redteam]
 provider = "primary"
 model = "claude-sonnet-5-5"
-max_tokens = 8000
+max_tokens = 32000
 
 # USD per million tokens, per model ID. A paid call to a model without a price is refused,
 # because the budget cap could not be enforced.
