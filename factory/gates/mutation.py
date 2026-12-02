@@ -61,6 +61,10 @@ def run(
             found += mutator.mutants(path, ref[path], lines)
         elif path in ref and path.endswith(SCRIPT_SUFFIXES):
             scripts.append({"path": path, "source": ref[path], "lines": sorted(lines)})
+    # mutator.mutants numbers each file from m001: renumber across files, or a patch touching
+    # two .py files gives two mutants the same id (found while porting G7, 9.3).
+    for i, m in enumerate(found, 1):
+        m["id"] = f"m{i:03d}"
     if scripts:
         found += script_mutants(image, workdir, scripts)
     result = run_mutants(task, adapter, workdir, image, found + list(extra))

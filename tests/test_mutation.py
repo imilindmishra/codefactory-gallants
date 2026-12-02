@@ -331,3 +331,22 @@ def test_check_names_do_not_hard_code_the_threshold():
     names = mutation.judge(result(8, 2), FUNCTIONS)["checks"]
     assert mutation.KILL_RATE_CHECK in names
     assert not any(ch.isdigit() for name in names for ch in name)
+
+
+def test_mutant_ids_are_unique_across_files(monkeypatch, tmp_path):
+    """9.3 finding: ids restarted at m001 in each file, so two touched files collided."""
+    task = tmp_path / "task"
+    (task / "solution").mkdir(parents=True)
+    (task / "solution" / "solution.patch").write_text(
+        "diff --git a/a.py b/a.py\n--- a/a.py\n+++ b/a.py\n@@ -1 +1 @@\n-x = 1\n+x = 2\n"
+        "diff --git a/b.py b/b.py\n--- a/b.py\n+++ b/b.py\n@@ -1 +1 @@\n-y = 1\n+y = 3\n"
+    )
+    seen = []
+    monkeypatch.setattr(
+        mutation, "run_mutants",
+        lambda task, adapter, workdir, image, found: seen.extend(found)
+        or {"baseline": {}, "mutants": []},
+    )  # fmt: skip
+    mutation.run(task, None, "/app", "img", {"a.py": "x = 1\n", "b.py": "y = 1\n"})
+    ids = [m["id"] for m in seen]
+    assert {m["path"] for m in seen} == {"a.py", "b.py"} and len(ids) == len(set(ids))
