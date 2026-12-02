@@ -178,17 +178,15 @@ class AgentRunner:
         return self.price(model, usage)
 
     def spent_usd(self) -> float:
-        """Everything paid so far: the cost log, plus any spend recorded with a manual fix
-        (reports/manual_fixes.jsonl), so a fix never hides real money from the budget."""
-        total = 0.0
-        for log in (self.cost_log, self.cost_log.parent / "manual_fixes.jsonl"):
-            if log.exists():
-                total += sum(
-                    json.loads(line).get("cost_usd", 0.0)
-                    for line in log.read_text().splitlines()
-                    if line.strip()
-                )
-        return total
+        """Everything paid so far (`evidence.spend`): the cost log plus spend recorded with a
+        manual fix. A row that is not a finite, non-negative cost stops the run: the budget
+        cannot be enforced over it."""
+        from factory.evidence import spend
+
+        try:
+            return spend.total(self.cost_log.parent)
+        except spend.SpendError as exc:
+            raise AgentError(f"spend log unreadable, budget not enforceable: {exc}") from None
 
     def price(self, model: str, usage: dict) -> float:
         prices = self.config.get("prices", {}).get(model)

@@ -33,19 +33,6 @@ def _json(path: Path, default=None):
     return data
 
 
-def _json_lines(path: Path) -> list[dict]:
-    rows = []
-    if path.is_file():
-        for line in path.read_text().splitlines():
-            try:
-                row = json.loads(line)
-            except json.JSONDecodeError:
-                continue
-            if isinstance(row, dict):
-                rows.append(row)
-    return rows
-
-
 def _e(value) -> str:
     """Any value, as escaped text: numbers from evidence files are text too."""
     return escape(str(value))
@@ -224,20 +211,21 @@ def funnel_page(reports: Path, cost_file: Path | None = None) -> str:
            if funnel.get("aborted") else "")
         + "</p>"
     )  # fmt: skip
-    cost = cost_file or reports / "cost.jsonl"
-    if cost.is_file():
-        entries = []
-        for line in cost.read_text().splitlines():
-            try:
-                entries.append(float(json.loads(line)["cost_usd"]))
-            except (json.JSONDecodeError, KeyError, TypeError, ValueError):
-                continue
-        fixes = _json_lines(cost.parent / "manual_fixes.jsonl")
-        fixed = sum(float(f.get("cost_usd", 0) or 0) for f in fixes)
-        body += (f"<p>Spent by the factory in all runs so far: ${sum(entries):.2f} in "
-                 f"{len(entries)} entries (reports/cost.jsonl)"
-                 + (f", plus ${fixed:.2f} recorded with {len(fixes)} manual fix(es)"
-                    f" (reports/manual_fixes.jsonl)" if fixes else "") + ".</p>")  # fmt: skip
+    from factory.evidence import spend
+
+    cost_dir = (cost_file or reports / "cost.jsonl").parent
+    try:
+        calls, fixes = spend.logs(cost_dir)
+    except spend.SpendError as exc:
+        body += f'<p class="fail">Spend unknown: {_e(exc)}</p>'
+    else:
+        if calls or fixes:
+            paid = sum(r["cost_usd"] for r in calls)
+            fixed = sum(r["cost_usd"] for r in fixes)
+            body += (f"<p>Spent by the factory in all runs so far: ${paid:.2f} in {len(calls)} "
+                     f"entries (reports/cost.jsonl)"
+                     + (f", plus ${fixed:.2f} recorded with {len(fixes)} manual fix(es)"
+                        f" (reports/manual_fixes.jsonl)" if fixes else "") + ".</p>")  # fmt: skip
     by_stage: dict[str, list[str]] = {}
     for r in _json(reports / "rejections.json", []):
         if not isinstance(r, dict):

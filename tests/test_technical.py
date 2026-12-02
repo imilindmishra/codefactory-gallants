@@ -34,9 +34,10 @@ def table_rows(text: str) -> list[list[str]]:
 
 
 def cost_log():
+    from factory.evidence import spend
+
     entries, usd = defaultdict(int), defaultdict(float)
-    for line in (REPO / "reports" / "cost.jsonl").read_text().splitlines():
-        d = json.loads(line)
+    for d in spend.rows(REPO / "reports" / "cost.jsonl"):  # validated (8.12)
         entries[(d["role"], d["model"])] += 1
         usd[(d["role"], d["model"])] += d["cost_usd"]
     return entries, usd
