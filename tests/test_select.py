@@ -120,10 +120,37 @@ def test_higher_levels_are_taken_first_and_k_caps_the_selection():
     assert out["rejected"]["t2"] == ["selection already has 2 tasks"]
 
 
-def test_jaccard_0_49_is_too_close_but_0_5_is_enough():
+def test_sharing_any_top_level_unit_is_the_same_subsystem_even_when_jaccard_is_far():
+    """5.6: t5 shares f0 with t1 among three functions (distance 0.75 passes the Jaccard rule),
+    yet both edit the same top-level unit, so they are one subsystem in code."""
     tch = touched()
-    tch["t5"] = {"m.py::f4", "m.py::a", "m.py::f0"}  # shares 1 of 4 with t1: distance 0.75
-    assert chosen(tch=tch)["selected"] == NAMES
+    tch["t5"] = {"m.py::f4", "m.py::a", "m.py::f0"}
+    out = chosen(tch=tch)
+    assert out["selected"] == NAMES[:4]
+    assert any("touches ['m.py::f0'] like t1" in r for r in out["rejected"]["t5"])
+
+
+@pytest.mark.parametrize(
+    ("a", "b"),
+    [("termui", "Termui "), ("Off-by-one counting", "off by one counting"), ("a_b", "A B")],
+)
+def test_labels_fold_case_punctuation_and_spacing(a, b):
+    """M5 review 5: free-text labels that mean the same must collide."""
+    cands = candidates()
+    cands[4].update(subsystem=b, target_mistake=b)
+    cands[0].update(subsystem=a, target_mistake=a)
+    out = chosen(cands)
+    assert any("is taken by t1" in r for r in out["rejected"]["t5"])
+
+
+def test_methods_of_one_class_are_one_subsystem():
+    assert select.units({"p.py::Option.__init__", "p.py::Option.get_default", "p.py::helper"}) == {
+        "p.py::Option",
+        "p.py::helper",
+    }
+    tch = touched()
+    tch["t1"], tch["t5"] = {"p.py::Option.__init__"}, {"p.py::Option.get_default"}
+    assert "t5" in chosen(tch=tch)["rejected"]
 
 
 def test_candidate_reads_card_fields_and_certifies_now(tmp_path, monkeypatch):

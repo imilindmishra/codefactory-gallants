@@ -1,8 +1,9 @@
 """Select: five tasks across five subsystems with distinct target mistakes (PROMPT.md 4, 5.1).
 
 A candidate joins the selection only if
-  - its subsystem and its target mistake are not already taken (mistakes compared lower-case,
-    whitespace collapsed),
+  - its subsystem and its target mistake are not already taken: labels compared after folding
+    case, punctuation, hyphens and spaces, and the subsystem also by code (no two selected
+    tasks touch the same top-level class or function),
   - its own reference solution scores 1.0 on its own tests (the cross matrix diagonal),
   - its solution scores 0.0 on every selected task's tests and theirs 0.0 on its tests (tasks
     are independent: solving one does not solve another),
@@ -70,8 +71,16 @@ def jaccard_distance(a: set[str], b: set[str]) -> float:
     return 1.0 - len(a & b) / len(a | b)
 
 
-def _mistake(text: str) -> str:
-    return re.sub(r"\s+", " ", text.strip().lower())
+def label(text: str) -> str:
+    """A card label for comparison: lower case, every run of punctuation, hyphens, underscores
+    and spaces folded to one space ("Off-by-one" == "off by one", "termui" == "Termui ")."""
+    return re.sub(r"[^a-z0-9]+", " ", text.lower()).strip()
+
+
+def units(functions: set[str]) -> set[str]:
+    """The top-level classes and functions a patch touches (`path::Class` for any method of it):
+    the subsystem as the code defines it, whatever the card calls it (M5 review 5)."""
+    return {f"{f.split('::', 1)[0]}::{f.split('::', 1)[1].split('.', 1)[0]}" for f in functions}
 
 
 def choose(
@@ -99,11 +108,12 @@ def choose(
             why.append(f"its solution scores {matrix.get(name, {}).get(name)} on its own tests")
         for s in selected:
             other = s["name"]
-            if c.get("subsystem") and c["subsystem"] == s["subsystem"]:
+            if c.get("subsystem") and label(c["subsystem"]) == label(s["subsystem"]):
                 why.append(f"subsystem {c['subsystem']!r} is taken by {other}")
-            if c.get("target_mistake") and _mistake(c["target_mistake"]) == _mistake(
-                s["target_mistake"]
-            ):
+            shared = units(touched.get(name, set())) & units(touched.get(other, set()))
+            if shared:
+                why.append(f"touches {sorted(shared)} like {other} (same subsystem in code)")
+            if c.get("target_mistake") and label(c["target_mistake"]) == label(s["target_mistake"]):
                 why.append(f"target mistake is taken by {other}")
             for i, j in ((name, other), (other, name)):
                 score = matrix.get(i, {}).get(j)
