@@ -112,15 +112,17 @@ def test_wrong_stage_keeps_only_patches_that_spare_the_repos_own_tests(tmp_path,
         [
             {"ok": True, "patch": "PATCH-R1"},
             {"ok": False, "patch": "p", "regressions_failed": {REG: {}}, "error": ""},
+            {"ok": False, "patch": "p", "regressions_failed": {REG: {}}, "error": ""},  # retry
         ]
     )
     monkeypatch.setattr(wrong.solve, "check_in_container", lambda *a: next(outcomes))
+    monkeypatch.setattr(wrong, "grade", lambda *a: [])
     adapter = SimpleNamespace(
         PACKAGE="pkg", TESTS_DIR="tests", TEST_CONFIG="pyproject.toml", VENV_BIN=".venv/bin"
     )
     config = {"environment": {"workdir": "/app"}}
     out = wrong.make(
-        ScriptedRunner({"wrong_impl": [edit, edit]}),
+        ScriptedRunner({"wrong_impl": [edit, edit, edit]}),
         config,
         adapter,
         task,
@@ -132,7 +134,56 @@ def test_wrong_stage_keeps_only_patches_that_spare_the_repos_own_tests(tmp_path,
     assert set(out) == {"R1", "R2"}  # one per NEW requirement, none for PRESERVED
     assert out["R1"]["ok"] and (tmp_path / "wrong" / "R1.patch").read_text() == "PATCH-R1"
     assert not out["R2"]["ok"] and "breaks the repo's own tests" in out["R2"]["problems"][0]
+    assert len(out["R2"]["attempts"]) == wrong.ATTEMPTS
     assert not (tmp_path / "wrong" / "R2.patch").exists()
+
+
+def test_a_stub_wrong_patch_is_sent_back_once_with_g6s_reason(tmp_path, monkeypatch):
+    """M4 review 3, suspicion 4: the stage enforces the partial-implementation rule itself."""
+    task = tmp_path / "task"
+    (task / "solution").mkdir(parents=True)
+    (task / "instruction.md").write_text("## Requirements\n\n- **R1 (NEW).** a\n")
+    (task / "solution" / "solution.patch").write_text(
+        "diff --git a/src/pkg/m.py b/src/pkg/m.py\n--- a/src/pkg/m.py\n+++ b/src/pkg/m.py\n"
+        "@@ -1 +1 @@\n-x = 1\n+x = 2\n"
+    )
+    stub = "FILE: src/pkg/m.py\n<<<<<<< SEARCH\nx = 2\n=======\nx = None\n>>>>>>> REPLACE\n"
+    partial = "FILE: src/pkg/m.py\n<<<<<<< SEARCH\nx = 2\n=======\nx = 3\n>>>>>>> REPLACE\n"
+    monkeypatch.setattr(
+        wrong.solve, "check_in_container", lambda img, wd, ad, files, st: {
+            "ok": True, "patch": "PATCH " + files["src/pkg/m.py"]}
+    )  # fmt: skip
+    graded = []
+
+    def grade(task_dir, rid, patch):
+        graded.append(patch)
+        return ["each_wrong_patch_partly_implements_its_requirement: {}"] if "None" in patch else []
+
+    monkeypatch.setattr(wrong, "grade", grade)
+    seen = []
+
+    class Recording(ScriptedRunner):
+        def run(self, role, messages):
+            seen.append(messages)
+            return super().run(role, messages)
+
+    adapter = SimpleNamespace(
+        PACKAGE="pkg", TESTS_DIR="tests", TEST_CONFIG="pyproject.toml", VENV_BIN=".venv/bin"
+    )
+    out = wrong.make(
+        Recording({"wrong_impl": [stub, partial]}),
+        {"environment": {"workdir": "/app"}},
+        adapter,
+        task,
+        {"src/pkg/m.py": "x = 1\n"},
+        "img",
+        [REG],
+        tmp_path / "wrong",
+    )
+    assert out["R1"]["ok"] and len(out["R1"]["attempts"]) == 2
+    assert (tmp_path / "wrong" / "R1.patch").read_text() == "PATCH x = 3\n"
+    assert "partly_implements" in seen[1][-1]["content"] and len(seen[1]) == 3
+    assert "partial" in seen[0][0]["content"]  # the prompt states the rule
 
 
 def test_run_replays_each_wrong_patch_and_keeps_full_records(tmp_path, monkeypatch):

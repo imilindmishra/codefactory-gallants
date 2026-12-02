@@ -51,6 +51,32 @@ def messages(adapter, instruction: str, requirement: dict, ref: dict[str, str]) 
     return [{"role": "user", "content": prompt}]
 
 
+ATTEMPTS = 2
+
+
+def grade(task: Path, requirement: str, patch: str) -> list[str]:
+    """G6's verdict on one wrong patch, replayed through the package's test.sh in its image:
+    caught by its requirement's tests, breaks nothing else, and partly implements the
+    requirement (passes a whole test function of it). Empty when it would hold."""
+    from factory.gates import core, determinism, wrong_impl
+
+    rc, tail, image = core.package_image(task)
+    if rc:
+        raise RuntimeError(f"image build failed:\n{tail}")
+    f2p = json.loads((task / "tests" / "fail_to_pass.json").read_text())
+    p2p = json.loads((task / "tests" / "pass_to_pass.json").read_text())
+    graded = determinism._run_test_sh(image, task, patch, {})
+    result = {
+        "present": True,
+        "reward": graded["reward"],
+        "tests": determinism._records(graded["junit"], f2p, p2p)["tests"],
+    }
+    checks = wrong_impl.judge({requirement: result})["checks"]
+    return [
+        f"{name}: {json.dumps(c['detail'])[:600]}" for name, c in checks.items() if not c["pass"]
+    ]
+
+
 def make(
     runner,
     config: dict,
@@ -69,28 +95,29 @@ def make(
     out_dir.mkdir(parents=True, exist_ok=True)
     results = {}
     for req in reqs:
-        reply = runner.run("wrong_impl", messages(adapter, instruction, req, ref))
-        result: dict = {"requirement": req["id"], "cache_key": reply.cache_key}
-        try:
-            edits = solve.parse_edits(reply.text)
-            wrong = {
-                **ref,
-                **solve.apply_edits(
-                    {**base, **ref}, edits, adapter.TESTS_DIR, protected, (adapter.TEST_CONFIG,)
-                ),
-            }
-        except solve.EditError as exc:
-            results[req["id"]] = result | {"ok": False, "problems": [str(exc)]}
-            continue
-        checked = solve.check_in_container(
-            image, config["environment"]["workdir"], adapter, wrong, stable
-        )
-        if not checked["ok"]:
-            failed = sorted(checked.get("regressions_failed", {}))[:10]
-            problems = [checked.get("error") or f"breaks the repo's own tests: {failed}"]
+        msgs = messages(adapter, instruction, req, ref)
+        attempts = []
+        for _ in range(ATTEMPTS):
+            reply = runner.run("wrong_impl", msgs)
+            problems, patch = _attempt(reply.text, base, ref, adapter, protected, image, config,
+                                       stable, task, req["id"])  # fmt: skip
+            attempts.append({"cache_key": reply.cache_key, "problems": problems})
+            if not problems:
+                break
+            msgs = [
+                *msgs,
+                {"role": "assistant", "content": reply.text},
+                {
+                    "role": "user",
+                    "content": "Rejected:\n- " + "\n- ".join(problems)
+                    + "\nReply again with edit blocks against the correct implementation.",
+                },
+            ]  # fmt: skip
+        result: dict = {"requirement": req["id"], "attempts": attempts}
+        if problems:
             results[req["id"]] = result | {"ok": False, "problems": problems}
             continue
-        (out_dir / f"{req['id']}.patch").write_text(checked["patch"])
+        (out_dir / f"{req['id']}.patch").write_text(patch)
         results[req["id"]] = result | {"ok": True, "patch_file": f"{req['id']}.patch"}
     (out_dir / "wrong.json").write_text(
         json.dumps(
@@ -101,3 +128,25 @@ def make(
         + "\n"
     )
     return results
+
+
+def _attempt(text, base, ref, adapter, protected, image, config, stable, task, rid):
+    """(problems, patch) for one wrong_impl reply: it must apply, keep the repo's own tests
+    passing, and hold under G6 when replayed through test.sh (grade)."""
+    try:
+        edits = solve.parse_edits(text)
+        wrong = {
+            **ref,
+            **solve.apply_edits(
+                {**base, **ref}, edits, adapter.TESTS_DIR, protected, (adapter.TEST_CONFIG,)
+            ),
+        }
+    except solve.EditError as exc:
+        return [str(exc)], None
+    checked = solve.check_in_container(
+        image, config["environment"]["workdir"], adapter, wrong, stable
+    )
+    if not checked["ok"]:
+        failed = sorted(checked.get("regressions_failed", {}))[:10]
+        return [checked.get("error") or f"breaks the repo's own tests: {failed}"], None
+    return grade(task, rid, checked["patch"]), checked["patch"]
