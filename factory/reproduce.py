@@ -49,6 +49,10 @@ def tree_hashes(tasks_dir: Path) -> dict[str, str]:
 def safe_scratch(root: Path, scratch: Path, tasks_dir: Path | None = None) -> Path:
     """The scratch dir is deleted first: it must resolve strictly inside root/build, and never
     be (or contain) the tasks dir being reproduced (M6 review 2: 1)."""
+    if (root / "build").is_symlink():
+        # A symlinked build/ resolves outside the repo: deleting "inside build/" would delete
+        # wherever it points (M6 review 2, suspicion 2).
+        raise ValueError("build/ is a symlink; the scratch dir it would delete is outside the repo")
     build = (root / "build").resolve()
     target = (root / scratch).resolve()
     if target == build or not target.is_relative_to(build):

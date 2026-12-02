@@ -42,10 +42,12 @@ verify: $(INSTALLED)
 	$(FACTORY) verify
 
 # The pipeline in a container that drives the host Docker daemon (6.2, 6.5): `make pipeline
-# TARGET=verify`. The repo is mounted at the same path inside and out, and all of the run's state
-# (venv, HOME, TMPDIR) lives in the gitignored .pipeline/ dir, so bind mounts resolve on the host
-# daemon and nothing is written outside the repo. The socket is DOCKER_SOCK, else DOCKER_HOST
-# (unix://...), else /var/run/docker.sock; its group is read inside a container (no host `stat`).
+# TARGET=verify`. The repo is mounted at the same path inside and out, and the container's own
+# state (venv, HOME, TMPDIR) lives in the gitignored .pipeline/ dir, so bind mounts resolve on the
+# host daemon. The host `docker` CLI that builds the image and starts the container keeps its usual
+# ~/.docker state (config, buildx), as any docker command does. The socket is DOCKER_SOCK, else
+# DOCKER_HOST when it is unix://...; any other DOCKER_HOST (tcp://, ssh://) is refused unless
+# DOCKER_SOCK names the socket to mount. Its group is read inside a container (no host `stat`).
 PIPELINE_IMAGE = factory-pipeline:local
 TARGET ?= verify
 DOCKER_SOCK ?= $(or $(patsubst unix://%,%,$(filter unix://%,$(DOCKER_HOST))),/var/run/docker.sock)
@@ -55,6 +57,7 @@ pipeline-image:
 	docker build -q -f docker/pipeline.Dockerfile -t $(PIPELINE_IMAGE) docker
 
 pipeline: pipeline-image
+	$(if $(and $(filter-out unix://%,$(DOCKER_HOST)),$(filter file,$(origin DOCKER_SOCK))),$(error pipeline: DOCKER_HOST=$(DOCKER_HOST) is not a unix socket; set DOCKER_SOCK to the socket to mount))
 	@test -S "$(DOCKER_SOCK)" || { echo "pipeline: no Docker socket at $(DOCKER_SOCK); set DOCKER_SOCK" >&2; exit 1; }
 	@gid=$$(docker run --rm -v "$(DOCKER_SOCK)":/s --entrypoint stat $(PIPELINE_IMAGE) -c %g /s); \
 	test -n "$$gid" || { echo "pipeline: cannot read the group of $(DOCKER_SOCK)" >&2; exit 1; }; \

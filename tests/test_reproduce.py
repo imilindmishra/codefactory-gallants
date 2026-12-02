@@ -168,3 +168,15 @@ def test_a_scratch_dir_that_holds_the_tasks_dir_is_refused(
     ok, line, _ = reproduce.run(tmp_path, other_run, tmp_path / scratch, "runner")
     assert not ok and "contains the tasks dir" in line and calls == []
     assert (other_run / "a" / "task.toml").exists()  # nothing was deleted
+
+
+def test_a_symlinked_build_dir_is_refused(tmp_path):
+    """7.16 (M6 review 2, suspicion 2): build/ pointing elsewhere would delete outside the repo."""
+    elsewhere = tmp_path / "elsewhere"
+    (elsewhere / "r").mkdir(parents=True)
+    root = tmp_path / "repo"
+    root.mkdir()
+    (root / "build").symlink_to(elsewhere)
+    with pytest.raises(ValueError, match="build/ is a symlink"):
+        reproduce.safe_scratch(root, Path("build/r"))
+    assert (elsewhere / "r").exists()
