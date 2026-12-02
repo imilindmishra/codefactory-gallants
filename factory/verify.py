@@ -25,9 +25,12 @@ GATES = ["G1", "G2", "G3", "G4", "G5", "G6", "G7"]
 def _no_api_keys(config: dict) -> None:
     """Verification may not depend on a model: every provider's key variable is removed and
     the runner may only replay."""
-    for provider in config.get("providers", {}).values():
-        if key := provider.get("api_key_env"):
-            os.environ.pop(key, None)
+    # The well-known names too: a provider dropped from factory.toml may still have its key set.
+    names = {"OPENAI_API_KEY", "ANTHROPIC_API_KEY"} | {
+        p["api_key_env"] for p in config.get("providers", {}).values() if p.get("api_key_env")
+    }
+    for key in names:
+        os.environ.pop(key, None)
     os.environ["FACTORY_REPLAY"] = "1"
 
 

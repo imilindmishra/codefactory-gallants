@@ -138,7 +138,12 @@ class AgentRunner:
         if "fallback_provider" in spec:
             key_env = self.config["providers"][provider]["api_key_env"]
             if self.env.get(key_env):
-                label = "different vendor"
+                providers = self.config["providers"]
+                same = (
+                    providers[provider]["base_url"]
+                    == providers[spec["fallback_provider"]]["base_url"]
+                )
+                label = "same vendor, different model" if same else "different vendor"
             else:
                 provider, model = spec["fallback_provider"], spec.get("fallback_model", "")
                 label = "same vendor, different model"
@@ -149,7 +154,9 @@ class AgentRunner:
 
     def params(self, role: str) -> dict:
         spec = self.config["roles"][role]
-        return {"temperature": spec.get("temperature", 0.0), "max_tokens": spec.get("max_tokens")}
+        # Sent only when the role sets it: some models reject any non-default sampling value.
+        sampling = {"temperature": spec["temperature"]} if "temperature" in spec else {}
+        return sampling | {"max_tokens": spec.get("max_tokens")}
 
     def budget_usd(self) -> float:
         raw = self.env.get("FACTORY_BUDGET_USD")

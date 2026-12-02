@@ -286,3 +286,22 @@ def test_connection_refused_is_retried(monkeypatch):
     with pytest.raises(ar.AgentError, match="unreachable"):
         ar.http_transport("https://x.invalid/v1/chat/completions", {}, {})
     assert len(calls) == 3
+
+
+def test_temperature_is_sent_only_when_the_role_sets_it(tmp_path):
+    """Some models reject any non-default sampling value (Dec 2026 config)."""
+    cfg = config()
+    del cfg["roles"]["propose"]["temperature"]
+    t = FakeTransport()
+    make(tmp_path, transport=t, cfg=cfg).run("propose", MSGS)
+    assert "temperature" not in t.calls[0][2]
+    t2 = FakeTransport()
+    make(tmp_path / "b", transport=t2).run("propose", MSGS)
+    assert t2.calls[0][2]["temperature"] == 0.7
+
+
+def test_two_providers_on_one_endpoint_are_not_called_different_vendors(tmp_path):
+    cfg = config()
+    cfg["providers"]["secondary"]["base_url"] = cfg["providers"]["primary"]["base_url"]
+    route = make(tmp_path, env={"KEY_A": SECRET, "KEY_B": SECRET}, cfg=cfg).route("solver_c")
+    assert route.label == "same vendor, different model" and route.model == "model-b"
