@@ -32,8 +32,12 @@ def good():
     }
 
 
-def failed(results):
-    return sorted(n for n, c in wrong_impl.judge(results)["checks"].items() if not c["pass"])
+MISSING = {"outcome": "failed", "kind": "missing_symbol", "type": "AttributeError"}
+NOP = {R1A: MISSING, R1B: MISSING, R2A: MISSING}
+
+
+def failed(results, nop=NOP):
+    return sorted(n for n, c in wrong_impl.judge(results, nop)["checks"].items() if not c["pass"])
 
 
 def test_each_wrong_patch_caught_by_its_own_requirement_passes():
@@ -54,6 +58,12 @@ def plant(rid, **tests):
         (plant("R1", **{R1A: "passed"}), ["each_wrong_patch_is_caught_by_its_requirement"]),
         (plant("R1", **{R2A: "failed"}), ["each_wrong_patch_breaks_only_its_requirement"]),
         (plant("R2", **{REG: "failed"}), ["each_wrong_patch_breaks_only_its_requirement"]),
+        # M4 review 3: an empty patch fails its requirement's tests exactly as no patch does.
+        (plant("R2", **{R2A: MISSING}), ["each_wrong_patch_differs_from_no_patch"]),
+        (
+            plant("R1", **{R1A: MISSING, R1B: dict(MISSING)}),
+            ["each_wrong_patch_differs_from_no_patch"],
+        ),
     ],
     ids=[
         "one-requirement-without-wrong-patch",
@@ -61,6 +71,8 @@ def plant(rid, **tests):
         "wrong-patch-uncaught",
         "breaks-another-requirement",
         "breaks-a-regression",
+        "no-op-patch-same-as-no-patch",
+        "feature-deleting-patch-same-as-no-patch",
     ],
 )
 def test_g6_catches_planted_failure(results, caught_by):
@@ -112,3 +124,70 @@ def test_wrong_stage_keeps_only_patches_that_spare_the_repos_own_tests(tmp_path,
     assert out["R1"]["ok"] and (tmp_path / "wrong" / "R1.patch").read_text() == "PATCH-R1"
     assert not out["R2"]["ok"] and "breaks the repo's own tests" in out["R2"]["problems"][0]
     assert not (tmp_path / "wrong" / "R2.patch").exists()
+
+
+def test_without_g2_nop_evidence_plausibility_is_unproven():
+    assert failed(good(), nop=None) == ["each_wrong_patch_differs_from_no_patch"]
+
+
+def test_run_replays_each_wrong_patch_and_keeps_full_records(tmp_path, monkeypatch):
+    """Covers run() itself: it once called a helper G4 had removed."""
+    import json
+
+    task, evidence = tmp_path / "task", tmp_path / "ev"
+    (task / "tests").mkdir(parents=True)
+    (task / "tests" / "fail_to_pass.json").write_text(json.dumps([R1A]))
+    (task / "tests" / "pass_to_pass.json").write_text(json.dumps([REG]))
+    (task / "instruction.md").write_text("## Requirements\n\n- **R1 (NEW).** Does a thing.\n")
+    (evidence / "wrong").mkdir(parents=True)
+    (evidence / "wrong" / "R1.patch").write_text("diff\n")
+    junit = (
+        '<testsuites><testsuite><testcase classname="tests.t" name="test_r1_a">'
+        '<failure message="AssertionError: x">assert 1 == 2</failure></testcase>'
+        '<testcase classname="tests.test_old" name="test_x"/></testsuite></testsuites>'
+    )
+    monkeypatch.setattr(
+        wrong_impl.determinism, "_run_test_sh", lambda *a: {"reward": 0.5, "junit": junit}
+    )
+    results = wrong_impl.run(task, evidence, "img")
+    assert results["R1"]["tests"][R1A]["outcome"] == "failed"
+    assert results["R1"]["tests"][REG] == {"outcome": "passed"}
+    assert wrong_impl.inputs(task) == ["wrong/R1.patch"]
+
+
+def test_every_determinism_helper_other_modules_use_exists():
+    import re
+    from pathlib import Path
+
+    from factory.gates import determinism
+
+    used = {
+        name
+        for path in (Path(wrong_impl.__file__).parent.parent).rglob("*.py")
+        for name in re.findall(r"\bdeterminism\.(\w+)", path.read_text())
+    }
+    assert used and all(hasattr(determinism, n) for n in used), sorted(used)
+
+
+def test_editing_a_saved_wrong_patch_makes_g6_stale_and_drops_the_level(tmp_path):
+    import json
+
+    from factory.evidence import provenance
+    from factory.gates import levels
+
+    task, evidence = tmp_path / "task", tmp_path / "ev"
+    task.mkdir()
+    (task / "task.toml").write_text("[metadata]\n")
+    (evidence / "wrong").mkdir(parents=True)
+    (evidence / "wrong" / "R1.patch").write_text("wrong patch\n")
+    sha = provenance.tree_sha256(task)
+    for n in range(1, 8):
+        prov = {"package_sha256": sha}
+        if n == 6:
+            prov["inputs"] = provenance.input_hashes(evidence, ["wrong/R1.patch"])
+        (evidence / f"G{n}.json").write_text(json.dumps({"pass": True, "provenance": prov}))
+    assert levels.certify(task, evidence)["level"] == "L4"
+    (evidence / "wrong" / "R1.patch").write_text("a different patch\n")
+    cert = levels.certify(task, evidence)
+    assert cert["level"] == "L3" and cert["gates"]["G6"]["stale"]
+    assert provenance.stale_evidence(task, evidence) == ["G6.json"]

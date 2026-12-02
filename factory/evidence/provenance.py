@@ -55,15 +55,34 @@ def provenance(task: Path) -> dict:
     }
 
 
+def input_hashes(evidence_dir: Path, paths: list[str]) -> dict[str, str | None]:
+    """SHA-256 of evidence inputs that live outside the package (e.g. G6's wrong patches),
+    keyed by path relative to the evidence dir; None for a missing file."""
+    out = {}
+    for rel in paths:
+        path = evidence_dir / rel
+        out[rel] = hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else None
+    return out
+
+
+def fresh(prov: dict, package_sha256: str, evidence_dir: Path) -> bool:
+    """Evidence counts only for this package and only while its recorded inputs are unchanged."""
+    inputs = prov.get("inputs") or {}
+    return (
+        prov.get("package_sha256") == package_sha256
+        and input_hashes(evidence_dir, list(inputs)) == inputs
+    )
+
+
 def stale_evidence(task: Path, evidence_dir: Path) -> list[str]:
-    """Evidence files in evidence_dir that were not produced from this exact package."""
+    """Evidence files in evidence_dir not produced from this exact package and inputs."""
     current = tree_sha256(task)
     stale = []
     for path in sorted(evidence_dir.glob("*.json")):
         try:
-            recorded = json.loads(path.read_text()).get("provenance", {}).get("package_sha256")
+            prov = json.loads(path.read_text()).get("provenance", {})
         except (json.JSONDecodeError, AttributeError):
-            recorded = None
-        if recorded != current:
+            prov = {}
+        if not isinstance(prov, dict) or not fresh(prov, current, evidence_dir):
             stale.append(path.name)
     return stale

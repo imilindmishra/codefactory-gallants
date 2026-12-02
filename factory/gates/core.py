@@ -369,10 +369,13 @@ def g6(task: Path, evidence: Path, prov: dict) -> dict:
     rc, tail, image = package_image(task)
     if rc:
         raise RuntimeError(f"image build failed:\n{tail}")
+    # The wrong patches live outside the package: hash them in, so changing one makes G6 stale.
+    prov = prov | {"inputs": provenance.input_hashes(evidence, wrong_impl.inputs(task))}
     results = wrong_impl.run(task, evidence, image)
-    record = {"provenance": prov, "results": results}
+    nop = wrong_impl.nop_records(evidence)
+    record = {"provenance": prov, "results": results, "nop": nop}
     (evidence / "G6_runs.json").write_text(json.dumps(record, indent=1, sort_keys=True) + "\n")
-    return wrong_impl.judge(results)
+    return wrong_impl.judge(results, nop) | {"provenance": prov}
 
 
 def g7(task: Path, evidence: Path, prov: dict, adapter, workdir: str, root: Path) -> dict:
@@ -414,7 +417,7 @@ def validate(
     }
     results = []
     for gate in gates:
-        result = runners[gate]() | {"provenance": prov}
+        result = {"provenance": prov} | runners[gate]()
         (evidence / f"{gate}.json").write_text(json.dumps(result, indent=1, sort_keys=True) + "\n")
         results.append(result)
     return results, provenance.stale_evidence(task, evidence)

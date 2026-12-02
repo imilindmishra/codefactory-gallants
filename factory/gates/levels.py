@@ -45,7 +45,7 @@ def gate_results(task: Path, evidence: Path) -> dict[str, dict]:
         if not path.exists():
             continue
         data = json.loads(path.read_text())
-        fresh = data.get("provenance", {}).get("package_sha256") == current
+        fresh = provenance.fresh(data.get("provenance", {}), current, evidence)
         results[f"G{n}"] = {
             "pass": bool(data.get("pass")) and fresh,
             "stale": not fresh,

@@ -168,6 +168,11 @@ def _records(junit: str | None, f2p: list[str], p2p: list[str]) -> dict:
     }
 
 
+def _outcomes(junit: str | None, ids: list[str]) -> dict[str, str]:
+    """Just each test's outcome (mutation runs need no more)."""
+    return {n: r["outcome"] for n, r in _records(junit, ids, [])["tests"].items()}
+
+
 # What each knob observably changes, read by the tests' own interpreter in the image.
 EFFECT_PROBE = (
     "import json, locale, shutil, time\n"
