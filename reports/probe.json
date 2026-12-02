@@ -53,7 +53,7 @@
       },
       "env": {
         "COLUMNS": "200",
-        "LANG": "en_US.UTF-8",
+        "LANG": "en_US.ISO-8859-1",
         "PYTHONHASHSEED": "4294967295",
         "TZ": "EST+5"
       },
@@ -62,7 +62,7 @@
   },
   "images": {
     "shipped": "factory-env-click:cf19179e8e2f-b12e38fe",
-    "validation": "factory-validate-click:cf19179e8e2f-3e7f40c8"
+    "validation": "factory-validate-click:cf19179e8e2f-462b27ef"
   },
   "ok": true,
   "quarantined": {
