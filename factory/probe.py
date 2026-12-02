@@ -78,6 +78,8 @@ def quarantine(stable: list[str], alone: dict[str, str]) -> tuple[list[str], dic
 
 
 QUARANTINE_ENV = "passes by default, not under G4 variant"
+# Outcomes that make a variant run again (skips and xfails are the suite's own, not failures).
+RERUN_ON = {"failed", "error", "missing"}
 
 
 def quarantine_env(
@@ -221,7 +223,7 @@ def run(root: Path) -> int:
         # A variant with any non-pass runs again, so one bad run cannot quarantine a test.
         reruns = {}
         for v in determinism.VARIANTS:
-            if any(o != "passed" for o in variants[v["name"]]["tests"].values()):
+            if any(o in RERUN_ON for o in variants[v["name"]]["tests"].values()):
                 order = [a.format(seed=v["seed"]) for a in adapter.RANDOM_ORDER_ARGS]
                 reruns[v["name"]] = run_suite(
                     validation, workdir, [*adapter.TEST_CMD, *order], out, nodeids, env=v["env"]
