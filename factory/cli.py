@@ -317,6 +317,19 @@ def cmd_select(root: Path, task_dirs: list[Path], evidence_dir: Path, report: Pa
     return 0 if result["enough"] else 1
 
 
+def cmd_verify(root: Path, tasks_dir: Path, evidence_dir: Path, expect: int | None) -> int:
+    from factory import verify
+
+    config = environment.load_config(root)
+    expect = expect if expect is not None else config.get("select", {}).get("tasks", 5)
+    try:
+        ok, line = verify.run(root, root / tasks_dir, root / evidence_dir, expect)
+    except Exception as exc:  # one line, always: verify is what a judge runs
+        ok, line = False, f"FACTORY_VERIFY: FAIL {type(exc).__name__}: {exc}"
+    print(" ".join(line.split()))
+    return 0 if ok else 1
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="factory", description="Generates and validates Harbor feature-development tasks."
@@ -383,6 +396,13 @@ def build_parser() -> argparse.ArgumentParser:
     sel.add_argument("--evidence-dir", type=Path, default=Path("output/evidence"))
     sel.add_argument("--report", type=Path, default=Path("reports/selection.json"))
     sel.set_defaults(func=cmd_select)
+    ver = sub.add_parser(
+        "verify", help="re-run every deterministic gate on the shipped packages, no API keys"
+    )
+    ver.add_argument("--tasks-dir", type=Path, default=Path("output/tasks"))
+    ver.add_argument("--evidence-dir", type=Path, default=Path("output/evidence"))
+    ver.add_argument("--expect", type=int, help="number of tasks (default: [select].tasks)")
+    ver.set_defaults(func=cmd_verify)
     val = sub.add_parser("validate", help="run gates on a task package; writes gate evidence")
     val.add_argument("task_dir", type=Path)
     val.add_argument(
