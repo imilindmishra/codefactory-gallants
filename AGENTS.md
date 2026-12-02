@@ -9,7 +9,7 @@ Decisions and their reasons live in IMPLEMENTATION_PLAN.md; this file holds comm
 - Code-only mode (no key): unit-test against `FakeAgentRunner`; live-model items are `needs-key` (no
   attempts, not in BLOCKED.md); Docker/Harbor work is still proven. Deadline 6 Dec 2026, 23:55 IST.
 - Commit only when `make check` is green (`make check && git commit ...`). Commit code BEFORE
-  regenerating evidence, or the evidence records `+dirty`.
+  regenerating evidence: evidence made while CODE_PATHS is dirty never counts (certify, stale).
 
 ## Environment (observed 2026-12-02)
 - Host Python 3.13.7; floor 3.12 (Harbor 0.25.0). Docker 29.1.3 + buildx. Pins in `constraints.txt`.
