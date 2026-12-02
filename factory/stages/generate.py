@@ -6,7 +6,6 @@ Agents are reached through one runner (AgentRunner, FakeAgentRunner or ScriptedR
 
 from __future__ import annotations
 
-import json
 import re
 import shutil
 from pathlib import Path
@@ -45,6 +44,7 @@ def generate(
     evidence_dir: Path,
     reports_dir: Path,
     gates: tuple[str, ...] = ("G1", "G2", "G3"),
+    runner_kind: str = "live",
 ) -> dict:
     config = environment.load_config(root)
     adapter = environment.load_adapter(config)
@@ -73,21 +73,30 @@ def generate(
         ledger.passed("proposal-reply", "proposed")
         ledger.rejected("proposal-reply", "valid_card", [proposal["parse_error"]])
 
-    sources, _ = novelty.upstream_sources(root, config, adapter, files)
-    (reports_dir / "novelty").mkdir(parents=True, exist_ok=True)
+    sources, notes = novelty.upstream_sources(root, config, adapter, files)
+    known_short = novelty.known_names(raw, adapter)
     ranked = []
     for card in proposal["cards"]:
         ledger.passed(card["id"], "proposed")
         ledger.passed(card["id"], "valid_card")
-        verdict = novelty.verdict(card, sources)
-        (reports_dir / "novelty" / f"{card['id']}.json").write_text(
-            json.dumps(verdict, indent=1) + "\n"
+        verdict = novelty.judge(
+            card,
+            sources,
+            notes,
+            config["repo"]["base_commit"],
+            known_short,
+            reports_dir / "novelty",
+            runner_kind,
         )
         if verdict["rejected"]:
             hits = {w: sorted(h) for w, h in verdict["hits"].items() if h}
-            ledger.rejected(card["id"], "novel", [f"upstream hit: {hits}"])
+            ledger.rejected(
+                card["id"], "novel", [f"upstream hit: {hits}"], novelty_file=verdict["file"]
+            )
         else:
-            ledger.passed(card["id"], "novel", verdict=verdict["verdict"])
+            ledger.passed(
+                card["id"], "novel", verdict=verdict["verdict"], novelty_file=verdict["file"]
+            )
             ranked.append((verdict["rank"], card))
     ranked.sort(key=lambda pair: pair[0])
 

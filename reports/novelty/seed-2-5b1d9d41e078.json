@@ -1,0 +1,29 @@
+{
+ "card_id": "seed-2",
+ "new_names": [],
+ "hits": {
+  "base": {},
+  "main": {},
+  "pulls": {},
+  "third": {}
+ },
+ "verdict": "unverified",
+ "rejected": false,
+ "rank": 1,
+ "card": {
+  "id": "seed-2",
+  "title": "Deprecated values warn once on stderr",
+  "subsystem": "types.Choice",
+  "feature": "Deprecated values warn once on stderr",
+  "new_behaviour": "Deprecated values warn once on stderr",
+  "behaviour_today": ""
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "seeds",
+ "file": "seed-2-5b1d9d41e078.json"
+}

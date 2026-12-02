@@ -21,9 +21,9 @@ REPO = Path(__file__).resolve().parent.parent
         (
             {
                 "new_behaviour": "`fn(x=1, max_attempts=2)`",
-                "behaviour_today": "fn(x) takes max_attempts already",
+                "behaviour_today": "fn(x) has no max_attempts today",
             },
-            [],
+            ["max_attempts"],  # mentioning it in today's behaviour must not hide it (3.11)
         ),
         (
             {
@@ -38,7 +38,7 @@ REPO = Path(__file__).resolve().parent.parent
         "kwarg-in-backticks",
         "snake-attribute",
         "bare-kwarg",
-        "already-today",
+        "named-in-behaviour-today",
         "touched",
         "no-names",
     ],
@@ -96,9 +96,60 @@ def test_verdicts(srcs, verdict, rejected, rank):
     assert (out["verdict"], out["rejected"], out["rank"]) == (verdict, rejected, rank)
 
 
-def test_card_naming_nothing_new_is_kept_after_novel_ones():
+def test_card_naming_nothing_new_is_unverified_not_novel():
     out = novelty.verdict({"id": "c2", "new_behaviour": "warn once on stderr"}, sources())
-    assert out["verdict"] == "no_new_names" and not out["rejected"] and out["rank"] == 1
+    assert out["verdict"] == "unverified" and not out["rejected"]
+    assert novelty.RANK["novel"] < out["rank"] < novelty.RANK["third_party"]
+
+
+# -- 3.11: the reviewer's rewordings of seed 5 (terminal_width= exists at the base commit) ----
+BASE_HAS_IT = sources(base="def invoke(self, cli, terminal_width=None): ...")
+
+
+@pytest.mark.parametrize(
+    "card",
+    [
+        {"new_behaviour": "`CliRunner.invoke(..., terminal_width=N)` renders at width N"},
+        {
+            "new_behaviour": "`CliRunner.invoke(..., terminal_width=N)` renders at width N",
+            "behaviour_today": "There is no terminal_width argument today",
+        },
+    ],
+    ids=["as-written", "named-in-behaviour-today"],
+)
+def test_seed_5_rewordings_that_name_the_feature_are_rejected(card):
+    assert novelty.verdict({"id": "s5", **card}, BASE_HAS_IT)["verdict"] == "upstream"
+
+
+def test_prose_only_rewording_is_unverified_not_novel():
+    card = {"id": "s5", "new_behaviour": "let the test runner render at a chosen terminal width"}
+    out = novelty.verdict(card, BASE_HAS_IT)
+    assert out["verdict"] == "unverified" and out["rank"] > novelty.RANK["novel"]
+
+
+def test_new_camelcase_names_are_searched_but_existing_classes_are_not():
+    card = {
+        "id": "c",
+        "title": "OptionGroup class",
+        "new_behaviour": "an OptionGroup holds options shown under one Context heading",
+    }
+    assert novelty.new_names(card, known={"Context", "Option"}) == ["OptionGroup"]
+    out = novelty.verdict(card, sources(third="class OptionGroup: ..."), {"Context"})
+    assert out["verdict"] == "third_party" and out["rank"] == novelty.RANK["third_party"]
+
+
+def test_judge_writes_evidence_keyed_by_card_content(tmp_path):
+    card = {"id": "card-01", "new_behaviour": "add `max_attempts=`"}
+    first = novelty.judge(
+        card, sources(), {"main_commit": "m"}, "b" * 40, set(), tmp_path, "scripted"
+    )
+    saved = json.loads((tmp_path / first["file"]).read_text())
+    assert saved["runner"] == "scripted" and saved["base_commit"] == "b" * 40
+    assert saved["sources"] == {"main_commit": "m"} and saved["card"] == card
+    other = novelty.judge(
+        {**card, "new_behaviour": "add `retries=`"}, sources(), {}, "b" * 40, set(), tmp_path
+    )
+    assert other["file"] != first["file"] and (tmp_path / first["file"]).exists()
 
 
 def tarball(top, files):
@@ -159,11 +210,11 @@ def test_upstream_sources_fetch_once_then_come_from_the_cache(tmp_path):
 
 def test_seed_evidence_rejects_the_seed_that_already_exists():
     """Seed 5 (CliRunner terminal_width=) already exists at the base commit."""
-    seed5 = json.loads((REPO / "reports" / "novelty" / "seed-5.json").read_text())
+    seed5 = json.loads(next((REPO / "reports" / "novelty").glob("seed-5-*.json")).read_text())
     assert seed5["verdict"] == "upstream" and seed5["new_names"] == ["terminal_width"]
     assert any(
         "docs/testing.md" in h and "terminal_width=60" in h
         for h in seed5["hits"]["base"]["terminal_width"]
     )
-    seed1 = json.loads((REPO / "reports" / "novelty" / "seed-1.json").read_text())
+    seed1 = json.loads(next((REPO / "reports" / "novelty").glob("seed-1-*.json")).read_text())
     assert seed1["verdict"] == "novel" and seed1["new_names"] == ["max_attempts"]

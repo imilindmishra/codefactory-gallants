@@ -36,10 +36,20 @@
  "verdict": "upstream",
  "rejected": true,
  "rank": null,
+ "card": {
+  "id": "seed-5",
+  "title": "terminal_width= for rendering inside invoke",
+  "subsystem": "testing.CliRunner",
+  "feature": "terminal_width= for rendering inside invoke",
+  "new_behaviour": "terminal_width= for rendering inside invoke",
+  "behaviour_today": ""
+ },
  "sources": {
   "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
   "open_pulls": 8,
   "third_party_files": 517
  },
- "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "seeds",
+ "file": "seed-5-22b0045f8dbf.json"
 }

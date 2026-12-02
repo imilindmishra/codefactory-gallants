@@ -163,3 +163,21 @@ def test_real_mine_output_covers_the_seed_subsystems():
     assert not any(
         part.startswith("_") and part != "__init__" for n in names for part in n.split(".")
     )
+
+
+@pytest.mark.parametrize(
+    "title",
+    [
+        "OptionGroup class",
+        "option_group support",
+        "Option-Group headings",
+        "Duration Type",
+        "subcommand_alias",
+    ],
+    ids=["camel", "snake", "hyphen", "case", "snake-alias"],
+)
+def test_exclusions_match_after_normalising(title):
+    _, rejected = propose.validate(
+        [card(1, title=title)], {"pkg.core.thing"}, CONFIG["propose"]["excluded"]
+    )
+    assert rejected and rejected[0]["reasons"][0].startswith("excluded idea")

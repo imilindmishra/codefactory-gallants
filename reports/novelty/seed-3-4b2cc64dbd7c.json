@@ -1,0 +1,31 @@
+{
+ "card_id": "seed-3",
+ "new_names": [
+  "suffixes"
+ ],
+ "hits": {
+  "base": {},
+  "main": {},
+  "pulls": {},
+  "third": {}
+ },
+ "verdict": "novel",
+ "rejected": false,
+ "rank": 0,
+ "card": {
+  "id": "seed-3",
+  "title": "suffixes= allow-list with multi-part suffixes",
+  "subsystem": "types.Path",
+  "feature": "suffixes= allow-list with multi-part suffixes",
+  "new_behaviour": "suffixes= allow-list with multi-part suffixes",
+  "behaviour_today": ""
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "seeds",
+ "file": "seed-3-4b2cc64dbd7c.json"
+}

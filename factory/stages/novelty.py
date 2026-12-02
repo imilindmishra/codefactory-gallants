@@ -1,19 +1,23 @@
 """Novelty gate: reject cards whose feature already exists upstream; rank third-party hits last.
 
 A card's "new names" are the keyword arguments and snake_case identifiers its new behaviour
-introduces (in backticks or written `name=`), minus names its current behaviour or its touched
-symbols already use. Each new name is searched for as a whole word in:
+introduces (in backticks or written `name=`), plus CamelCase names in its title or new
+behaviour that the base API does not have, minus the parts of its touched symbols (which exist by
+construction). Names mentioned in its current behaviour are NOT subtracted: saying "there is no
+X today" must not hide X from the search. Each new name is searched for in:
   base     the target repo at the base commit (source, docs, examples, changelog)
   main     the target repo's default branch today
   pulls    titles of the target repo's open pull requests
   third    third-party packages and their organisations' repository names and descriptions
-Verdicts: upstream (base/main/pulls hit: reject), third_party (kept, ranked last), novel,
-no_new_names (a change to existing behaviour that names nothing new: kept, ranked after novel).
+Verdicts: upstream (base/main/pulls hit: reject), novel (rank 0), unverified (names nothing
+the search can check, e.g. pure behaviour changes or prose-only cards: kept but rank 1, never
+treated as a pass on novelty), third_party (rank 2: last, as PROMPT.md asks).
 """
 
 from __future__ import annotations
 
 import gzip
+import hashlib
 import io
 import json
 import re
@@ -24,11 +28,12 @@ from collections.abc import Callable
 from pathlib import Path
 
 Fetch = Callable[[str], bytes]
-RANK = {"novel": 0, "no_new_names": 1, "third_party": 2}
+RANK = {"novel": 0, "unverified": 1, "third_party": 2}
 USER_AGENT = "task-factory-novelty-gate"
 _BACKTICK = re.compile(r"`([^`]+)`")
 _IDENT = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
 _KWARG = re.compile(r"\b([A-Za-z_][A-Za-z0-9_]*)\s*=")
+_CAMEL = re.compile(r"\b[A-Z][a-z0-9]+(?:[A-Z][a-z0-9]*)+\b")
 
 
 def http_fetch(url: str) -> bytes:
@@ -37,13 +42,16 @@ def http_fetch(url: str) -> bytes:
         return resp.read()
 
 
-def new_names(card: dict) -> list[str]:
+def new_names(card: dict, known: set[str] = frozenset()) -> list[str]:
+    """known: last parts of the base API's symbol names (existing classes are not new)."""
     text = card.get("new_behaviour", "") + " " + card.get("feature", "")
     candidates = set(_KWARG.findall(text))
     for chunk in _BACKTICK.findall(text):
         candidates |= set(_KWARG.findall(chunk))
         candidates |= {w for w in _IDENT.findall(chunk) if "_" in w.strip("_")}
-    existing = set(_IDENT.findall(card.get("behaviour_today", "")))
+    camel = set(_CAMEL.findall(text + " " + card.get("title", "")))
+    candidates |= camel - set(known)
+    existing = set()
     for symbol in card.get("touched_symbols", []):
         existing |= set(symbol.split("."))
     return sorted(n for n in candidates - existing if len(n) >= 4 and not n.isupper())
@@ -81,12 +89,12 @@ def search(names: list[str], files: dict[str, str], limit: int = 5) -> dict[str,
     return hits
 
 
-def verdict(card: dict, sources: dict[str, dict[str, str]]) -> dict:
-    names = new_names(card)
+def verdict(card: dict, sources: dict[str, dict[str, str]], known: set[str] = frozenset()) -> dict:
+    names = new_names(card, known)
     hits = {where: search(names, files) for where, files in sources.items()}
     upstream = {w: h for w, h in hits.items() if w != "third" and h}
     if not names:
-        decision = "no_new_names"
+        decision = "unverified"
     elif upstream:
         decision = "upstream"
     elif hits.get("third"):
@@ -208,8 +216,49 @@ def upstream_sources(
     }, notes
 
 
+def card_key(card: dict) -> str:
+    """File name for a card's novelty evidence: its id plus a hash of its content, so a later
+    run's card with the same id never overwrites evidence an earlier rejection points to."""
+    digest = hashlib.sha256(json.dumps(card, sort_keys=True).encode()).hexdigest()[:12]
+    return f"{card.get('id', 'card')}-{digest}"
+
+
+def judge(
+    card: dict,
+    sources: dict,
+    notes: dict,
+    base_commit: str,
+    known: set[str],
+    out_dir: Path,
+    runner_kind: str = "live",
+) -> dict:
+    """The verdict for one card, written with its provenance to out_dir/<card_key>.json."""
+    result = verdict(card, sources, known) | {
+        "card": card,
+        "sources": notes,
+        "base_commit": base_commit,
+        "runner": runner_kind,
+        "file": f"{card_key(card)}.json",
+    }
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / result["file"]).write_text(json.dumps(result, indent=1) + "\n")
+    return result
+
+
+def known_names(raw: dict[str, bytes], adapter) -> set[str]:
+    from factory.stages import mine
+
+    return {
+        s["name"].split(".")[-1] for s in mine.symbols(raw, adapter.SOURCE_DIR, adapter.PACKAGE)
+    }
+
+
 def run_cards(
-    root: Path, cards: list[dict], out_dir: Path, fetch: Fetch = http_fetch
+    root: Path,
+    cards: list[dict],
+    out_dir: Path,
+    fetch: Fetch = http_fetch,
+    runner_kind: str = "live",
 ) -> list[dict]:
     from factory import environment
 
@@ -221,16 +270,11 @@ def run_cards(
     )
     base = {k: v.decode("utf-8", "replace") for k, v in raw.items()}
     sources, notes = upstream_sources(root, config, adapter, base, fetch)
-    out_dir.mkdir(parents=True, exist_ok=True)
-    results = []
-    for card in cards:
-        result = verdict(card, sources) | {
-            "sources": notes,
-            "base_commit": config["repo"]["base_commit"],
-        }
-        (out_dir / f"{card['id']}.json").write_text(json.dumps(result, indent=1) + "\n")
-        results.append(result)
-    return results
+    known = known_names(raw, adapter)
+    return [
+        judge(card, sources, notes, config["repo"]["base_commit"], known, out_dir, runner_kind)
+        for card in cards
+    ]
 
 
 def seed_cards(config: dict) -> list[dict]:

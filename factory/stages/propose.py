@@ -54,6 +54,12 @@ def parse_cards(text: str) -> list:
     return cards
 
 
+def _squash(text: str) -> str:
+    """Lower-case with spaces, underscores and hyphens removed: "OptionGroup", "option_group"
+    and "option group" all become "optiongroup"."""
+    return re.sub(r"[\s_\-]+", "", text.lower())
+
+
 def _normal(title: str) -> str:
     return re.sub(r"[^a-z0-9]+", " ", title.lower()).strip()
 
@@ -77,8 +83,8 @@ def validate(cards: list, symbol_names: set[str], excluded: list[str]) -> tuple[
             unknown = [s for s in touched if s not in symbol_names]
             if unknown:
                 reasons.append(f"unknown symbols: {unknown}")
-        text = " ".join(str(raw.get(f, "")) for f in ("title", "new_behaviour")).lower()
-        hit = [e for e in excluded if e in text]
+        text = _squash(" ".join(str(raw.get(f, "")) for f in ("title", "new_behaviour")))
+        hit = [e for e in excluded if _squash(e) in text]
         if hit:
             reasons.append(f"excluded idea: {hit}")
         key = _normal(str(raw.get("title", "")))

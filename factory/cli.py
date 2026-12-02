@@ -122,7 +122,9 @@ def cmd_novelty(root: Path, seeds: bool) -> int:
                 "reports/cards.json is missing; run `factory propose` (or use --seeds)"
             )
         cards = json.loads(cards_path.read_text())["cards"]
-    results = novelty.run_cards(root, cards, root / "reports" / "novelty")
+    results = novelty.run_cards(
+        root, cards, root / "reports" / "novelty", runner_kind="seeds" if seeds else "live"
+    )
     for r in results:
         hits = {w: sorted(h) for w, h in r["hits"].items() if h}
         print(f"{r['card_id']}: {r['verdict']} new_names={r['new_names']} hits={hits}")

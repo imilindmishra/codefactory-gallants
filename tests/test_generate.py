@@ -34,7 +34,11 @@ def stubbed(tmp_path, monkeypatch):
     monkeypatch.setattr(
         g.environment,
         "load_config",
-        lambda root: {"environment": {"workdir": "/app"}, "solve": {"max_superseded": 10}},
+        lambda root: {
+            "environment": {"workdir": "/app"},
+            "solve": {"max_superseded": 10},
+            "repo": {"base_commit": "a" * 40},
+        },
     )
     monkeypatch.setattr(
         g.environment,
@@ -62,10 +66,11 @@ def stubbed(tmp_path, monkeypatch):
         },
     )
     monkeypatch.setattr(g.novelty, "upstream_sources", lambda *a: ({}, {}))
+    monkeypatch.setattr(g.novelty, "known_names", lambda raw, adapter: set())
     monkeypatch.setattr(
         g.novelty,
         "verdict",
-        lambda card, s: {"rejected": False, "verdict": "novel", "rank": 0, "hits": {}},
+        lambda card, s, known: {"rejected": False, "verdict": "novel", "rank": 0, "hits": {}},
     )
     monkeypatch.setattr(g.spec, "write_spec", lambda *a: SPEC_OK)
     monkeypatch.setattr(
