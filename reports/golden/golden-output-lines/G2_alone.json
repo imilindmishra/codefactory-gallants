@@ -1,10 +1,10 @@
 {
  "provenance": {
-  "factory_commit": "ed60b0a4111c155791bc111bae51bddf9979ab09",
-  "factory_source_sha256": "a9953ae9503425f5bf4fbc144b590e5a4392dd4f37dcdff834c677f8c84844dc",
+  "factory_commit": "582be36845732ccfb866b314252c1babe53b4ee4",
+  "factory_source_sha256": "087f57507aebffc8180f7ab3e89b81f6c5c014ca2e4847619f60c6a2b589fb9c",
   "generated_by": "hand-written fixture",
   "package": "golden-output-lines",
-  "package_sha256": "0544d074ec6f4c012660aa79a6549b6423f5932288ce19f0998e341ba8a88a4c"
+  "package_sha256": "3438a121259f4be8a429dcc08b343b4b7fa45a6425e1e31c8e542f2dd16f8c98"
  },
  "tests": {
   "tests/test_factory_output_lines.py::test_r1_output_lines_includes_stderr_like_output": {

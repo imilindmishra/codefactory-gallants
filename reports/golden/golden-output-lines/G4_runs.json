@@ -1,10 +1,10 @@
 {
  "provenance": {
-  "factory_commit": "ed60b0a4111c155791bc111bae51bddf9979ab09",
-  "factory_source_sha256": "a9953ae9503425f5bf4fbc144b590e5a4392dd4f37dcdff834c677f8c84844dc",
+  "factory_commit": "582be36845732ccfb866b314252c1babe53b4ee4",
+  "factory_source_sha256": "087f57507aebffc8180f7ab3e89b81f6c5c014ca2e4847619f60c6a2b589fb9c",
   "generated_by": "hand-written fixture",
   "package": "golden-output-lines",
-  "package_sha256": "0544d074ec6f4c012660aa79a6549b6423f5932288ce19f0998e341ba8a88a4c"
+  "package_sha256": "3438a121259f4be8a429dcc08b343b4b7fa45a6425e1e31c8e542f2dd16f8c98"
  },
  "runs": [
   {
@@ -281,7 +281,6 @@
     "tests/test_commands.py::test_auto_shorthelp": "passed",
     "tests/test_commands.py::test_command_no_args_is_help": "passed",
     "tests/test_commands.py::test_command_parse_args_collects_option_prefixes": "passed",
-    "tests/test_commands.py::test_custom_parser": "passed",
     "tests/test_commands.py::test_default_maps": "passed",
     "tests/test_commands.py::test_deprecated_empty_help_no_leading_space[-True]": "passed",
     "tests/test_commands.py::test_deprecated_empty_help_no_leading_space[-USE OTHER COMMAND INSTEAD]": "passed",
@@ -2677,7 +2676,6 @@
     "tests/test_commands.py::test_auto_shorthelp": "passed",
     "tests/test_commands.py::test_command_no_args_is_help": "passed",
     "tests/test_commands.py::test_command_parse_args_collects_option_prefixes": "passed",
-    "tests/test_commands.py::test_custom_parser": "passed",
     "tests/test_commands.py::test_default_maps": "passed",
     "tests/test_commands.py::test_deprecated_empty_help_no_leading_space[-True]": "passed",
     "tests/test_commands.py::test_deprecated_empty_help_no_leading_space[-USE OTHER COMMAND INSTEAD]": "passed",
@@ -5073,7 +5071,6 @@
     "tests/test_commands.py::test_auto_shorthelp": "passed",
     "tests/test_commands.py::test_command_no_args_is_help": "passed",
     "tests/test_commands.py::test_command_parse_args_collects_option_prefixes": "passed",
-    "tests/test_commands.py::test_custom_parser": "failed",
     "tests/test_commands.py::test_default_maps": "passed",
     "tests/test_commands.py::test_deprecated_empty_help_no_leading_space[-True]": "passed",
     "tests/test_commands.py::test_deprecated_empty_help_no_leading_space[-USE OTHER COMMAND INSTEAD]": "passed",
@@ -7204,7 +7201,7 @@
     "PYTHONHASHSEED": "1",
     "TZ": "IST-5:30"
    },
-   "reward": 0.0,
+   "reward": 1.0,
    "tests": {
     "tests/test_abort_interrupt.py::test_interrupt_while_exiting_after_success": "passed",
     "tests/test_abort_interrupt.py::test_interrupt_while_reporting_abort[body-1]": "passed",
@@ -7469,7 +7466,6 @@
     "tests/test_commands.py::test_auto_shorthelp": "passed",
     "tests/test_commands.py::test_command_no_args_is_help": "passed",
     "tests/test_commands.py::test_command_parse_args_collects_option_prefixes": "passed",
-    "tests/test_commands.py::test_custom_parser": "failed",
     "tests/test_commands.py::test_default_maps": "passed",
     "tests/test_commands.py::test_deprecated_empty_help_no_leading_space[-True]": "passed",
     "tests/test_commands.py::test_deprecated_empty_help_no_leading_space[-USE OTHER COMMAND INSTEAD]": "passed",
@@ -9865,7 +9861,6 @@
     "tests/test_commands.py::test_auto_shorthelp": "passed",
     "tests/test_commands.py::test_command_no_args_is_help": "passed",
     "tests/test_commands.py::test_command_parse_args_collects_option_prefixes": "passed",
-    "tests/test_commands.py::test_custom_parser": "passed",
     "tests/test_commands.py::test_default_maps": "passed",
     "tests/test_commands.py::test_deprecated_empty_help_no_leading_space[-True]": "passed",
     "tests/test_commands.py::test_deprecated_empty_help_no_leading_space[-USE OTHER COMMAND INSTEAD]": "passed",
@@ -12261,7 +12256,6 @@
     "tests/test_commands.py::test_auto_shorthelp": "passed",
     "tests/test_commands.py::test_command_no_args_is_help": "passed",
     "tests/test_commands.py::test_command_parse_args_collects_option_prefixes": "passed",
-    "tests/test_commands.py::test_custom_parser": "passed",
     "tests/test_commands.py::test_default_maps": "passed",
     "tests/test_commands.py::test_deprecated_empty_help_no_leading_space[-True]": "passed",
     "tests/test_commands.py::test_deprecated_empty_help_no_leading_space[-USE OTHER COMMAND INSTEAD]": "passed",

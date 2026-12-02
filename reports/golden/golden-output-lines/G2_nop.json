@@ -59,15 +59,15 @@
  "junit_found": true,
  "label": "G2 nop",
  "pass_to_pass_counts": {
-  "passed": 2374
+  "passed": 2373
  },
  "pass_to_pass_not_passed": {},
  "provenance": {
-  "factory_commit": "ed60b0a4111c155791bc111bae51bddf9979ab09",
-  "factory_source_sha256": "a9953ae9503425f5bf4fbc144b590e5a4392dd4f37dcdff834c677f8c84844dc",
+  "factory_commit": "582be36845732ccfb866b314252c1babe53b4ee4",
+  "factory_source_sha256": "087f57507aebffc8180f7ab3e89b81f6c5c014ca2e4847619f60c6a2b589fb9c",
   "generated_by": "hand-written fixture",
   "package": "golden-output-lines",
-  "package_sha256": "0544d074ec6f4c012660aa79a6549b6423f5932288ce19f0998e341ba8a88a4c"
+  "package_sha256": "3438a121259f4be8a429dcc08b343b4b7fa45a6425e1e31c8e542f2dd16f8c98"
  },
  "reported_ids_sha256": "41c461a4349a481addce9f9f5b9d33d8a17ef405e48dd5842e0a48f78654e88d",
  "reward": 0.0,

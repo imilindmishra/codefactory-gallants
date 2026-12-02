@@ -59,8 +59,8 @@ Decisions and their reasons live in IMPLEMENTATION_PLAN.md; this file holds comm
   edits must be what tests import). Image Python 3.12.16, uv COPY'd from a pinned image, plus `less`.
 - Image tags are content-addressed (`factory-env-click:<sha12>-<dockerfile sha8>`); the validation
   image `factory-validate-click:...` adds `tests-random`.
-- Base suite: 2459 collected (31000 stress deselected by click's addopts), 2373 stable, 25 skip/xfail,
-  0 flaky, 61 quarantined. Only stable IDs go in pass_to_pass. Probe runs as nobody with `-P`.
+- Base suite: 2459 collected (31000 stress deselected), 2372 stable, 25 skip/xfail, 0 flaky, 62
+  quarantined (61 collection-dependent, 1 fails at COLUMNS=40). Probe also runs the G4 variants.
 - PITFALL: `test_echo_via_pager.py` uses `click._termui_impl` without importing it: it is
   COLLECTION-dependent (fails alone, passes with `test_echo.py`). Random seeds never catch it.
 
