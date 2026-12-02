@@ -16,7 +16,7 @@ from pathlib import Path
 
 from factory import environment, harbor, packager
 from factory.evidence import provenance, trials
-from factory.gates import determinism
+from factory.gates import determinism, trace
 
 # Static scan of feature tests (AST, so API names such as `password_option` or `tokens` are not
 # mistaken for secrets): network modules, network tools run as subprocesses, credential reads.
@@ -398,6 +398,7 @@ def validate(
         "G2": lambda: g2(task, evidence, adapter, workdir, prov),
         "G3": lambda: g3(task, evidence, prov),
         "G4": lambda: g4(task, adapter, workdir, evidence, prov),
+        "G5": lambda: trace.g5(task, evidence),
     }
     results = []
     for gate in gates:
