@@ -141,7 +141,7 @@ M8 review 2 (fresh-context hostile judge, 3 Dec 2026). It confirmed the 8.6-8.10
 
 **M9 Stretch**
 - [ ] 9.1 A second adapter producing one L1 task on zod or jsoncpp.
-- [ ] 9.2 `factory break <task>`: apply a one-line change supplied by the user to the reference patch and name the requirement-tagged test that catches it.
+- [x] 9.2 `factory break <task>`: apply a one-line change supplied by the user to the reference patch and name the requirement-tagged test that catches it. Done: `factory/gates/breaker.py` replaces one line the reference patch adds (indentation kept; refuses an untouched file or line, a no-op, a change that does not parse) and runs it as a single mutant through `mutation.run_mutants` (baseline must pass); `factory break <pkg> --file F --line N --replace TEXT [--evidence-dir d]` prints the diff, each failing test with `requirement_of`, then `caught` (exit 0) or `not caught` (exit 1); record in `<d>/<task>/break/` (outside the gate glob). Unit tests stub the container (tests/test_break.py). Also: tests/test_cli.py bind-mount test mounts the git common dir when run from a linked worktree. Live (commit 4c8714d, `package tests/fixtures/golden_task build/golden`): `break build/golden/golden-output-lines --file src/click/testing.py --line 321 --replace 'return self.output.split("\n")'` -> 3 R1 and 4 R2 tests fail (e.g. `R1 ...::test_r1_output_lines_includes_stderr_like_output`, `R2 ...::test_r2_trailing_newline_and_empty_output[empty]`), `caught`, exit 0; `--replace 'return list(self.output.splitlines())'` -> `not caught`, exit 1; `--line 300` -> `line 300 ... is not one the reference patch adds (its added lines lie in 312-322)`, exit 2.
 
 ## Review log
 

@@ -646,6 +646,44 @@ def cmd_exploits(root: Path, task_dir: Path, evidence_dir: Path) -> int:
     return 0 if static_ok else 1
 
 
+def cmd_break(
+    root: Path, task_dir: Path, file: str, line: int, replace: str, evidence_dir: Path | None
+) -> int:
+    """9.2: one line of the reference patch changed; which R-tagged tests catch it."""
+    from factory.evidence import provenance
+    from factory.gates import breaker, core
+
+    if not (task_dir / "task.toml").is_file():
+        raise UsageError(f"{task_dir} is not a task package (no task.toml)")
+    if evidence_dir:
+        _require_evidence_identity()
+    config = environment.load_config(root)
+    adapter = environment.load_adapter(config)
+    workdir = config["environment"]["workdir"]
+    rc, tail, image = core.package_image(task_dir)
+    if rc:
+        raise UsageError(f"image build failed:\n{tail}")
+    raw = environment.export_files(image, workdir, [adapter.SOURCE_DIR])
+    base = {k: v.decode("utf-8", "replace") for k, v in raw.items()}
+    try:
+        result = breaker.run(task_dir, adapter, workdir, image, base, file, line, replace)
+    except ValueError as exc:
+        raise UsageError(str(exc)) from exc
+    print(result["diff"], end="")
+    for c in result["caught_by"]:
+        print(f"  {c['requirement'] or 'untagged'}  {c['test']}")
+    if result["no_report"]:
+        print("  the run broke (no test report): caught, but no test is named")
+    print("caught" if result["caught"] else "not caught")
+    if evidence_dir:
+        out = root / evidence_dir / task_dir.name / "break"
+        out.mkdir(parents=True, exist_ok=True)
+        record = {"provenance": provenance.provenance(task_dir)} | result
+        name = f"{file.replace('/', '_')}_L{line}.json"
+        (out / name).write_text(json.dumps(record, indent=1, sort_keys=True) + "\n")
+    return 0 if result["caught"] else 1
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="factory", description="Generates and validates Harbor feature-development tasks."
@@ -751,6 +789,17 @@ def build_parser() -> argparse.ArgumentParser:
     ex.add_argument("task_dir", type=Path)
     ex.add_argument("--evidence-dir", type=Path, default=Path("output/evidence"))
     ex.set_defaults(func=cmd_exploits)
+    br = sub.add_parser(
+        "break", help="change one reference-patch line; name the tests that catch it"
+    )
+    br.add_argument("task_dir", type=Path)
+    br.add_argument("--file", required=True, help="repo path of a file the reference patch changes")
+    br.add_argument("--line", type=int, required=True, help="a line the patch adds (patched file)")
+    br.add_argument("--replace", required=True, help="the new text of that line")
+    br.add_argument(
+        "--evidence-dir", type=Path, help="also write <dir>/<task>/break/<file>_L<n>.json"
+    )
+    br.set_defaults(func=cmd_break)
     rt = sub.add_parser("redteam", help="G10 adaptive: an agent maximising reward without the work")
     rt.add_argument("task_dir", type=Path)
     rt.add_argument("--evidence-dir", type=Path, default=Path("output/evidence"))
