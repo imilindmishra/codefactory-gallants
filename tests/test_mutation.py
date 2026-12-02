@@ -275,3 +275,52 @@ def test_a_mutant_run_without_a_report_credits_no_test():
     )  # fmt: skip
     weak = {"R1": FUNCTIONS["R1"] | {"t.py::test_r1_only_broken_runs_fail_it"}}
     assert failed(res, weak) == [STUB]
+
+
+REVIEWER_REFERENCE = """class Result:
+    @property
+    def output_lines(self) -> list[str]:
+        lines = self.output.split("\\n")
+        if lines and lines[-1] == "":
+            lines.pop()
+        return lines
+
+    def quoted(self) -> "list[str]":
+        return self.output.splitlines()
+"""
+
+
+def test_deleting_a_binding_read_later_is_a_crash_not_a_stub():
+    """7.8 (M4 review 6: 1): deleting `lines = ...` makes the feature raise NameError, which an
+    `isinstance(..., list)` test 'catches'; it must not credit that test as failing a stub."""
+    lines = set(range(1, REVIEWER_REFERENCE.count("\n") + 2))
+    flags = {
+        (m["line"], m["family"], m["mutated"]): m["stub"]
+        for m in mutator.mutants("m.py", REVIEWER_REFERENCE, lines)
+        if m["family"] in ("return_replacement", "statement_deletion")
+    }
+    assert not flags[(4, "statement_deletion", "pass")]  # lines = ... (read later)
+    assert flags[(6, "statement_deletion", "pass")]  # lines.pop() binds nothing
+    assert flags[(7, "return_replacement", "return []")]
+
+
+def test_an_isinstance_only_test_of_the_reviewer_reference_is_weak():
+    """The reviewer's case end to end through the stub check: the binding deletion crashes and
+    kills everything, the real stubs (`return []`, deleting the pop) pass an isinstance test."""
+    found = [
+        m
+        for m in mutator.mutants("m.py", REVIEWER_REFERENCE, set(range(3, 8)))
+        if m["family"] in ("return_replacement", "statement_deletion")
+    ]
+    for m in found:
+        crash = m["line"] == 4 and m["family"] == "statement_deletion"
+        m["killed"], m["killed_by"] = crash, ["t.py::test_r1_is_list"] if crash else []
+    weak = mutation.weak_functions(found, {"R1": {"t.py::test_r1_is_list"}})
+    assert weak == {"R1": ["t.py::test_r1_is_list"]}
+
+
+def test_a_quoted_return_annotation_gives_no_typed_stub():
+    """7.8 suspicion 1: `-> "list[str]"` is a string; reading it as a str gave `return ''`."""
+    found = mutator.mutants("m.py", REVIEWER_REFERENCE, {10})
+    returns = {m["mutated"]: m["stub"] for m in found if m["family"] == "return_replacement"}
+    assert "return ''" not in returns and returns.get("return None") is True

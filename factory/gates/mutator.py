@@ -141,6 +141,21 @@ def _empty(node: ast.AST | None) -> ast.AST | None:
     return None
 
 
+def _unbinds_a_later_read(stmt: ast.AST, fn: ast.AST) -> bool:
+    """Deleting `stmt` removes a binding of a local name the function reads after it: the
+    feature then crashes (NameError) instead of returning a stub, so a test that only checks a
+    type would be credited for catching a crash (M4 review 6: 1)."""
+    bound = {
+        n.id for n in ast.walk(stmt) if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Store)
+    }
+    end = (stmt.end_lineno, stmt.end_col_offset)
+    return any(
+        isinstance(n, ast.Name) and isinstance(n.ctx, ast.Load) and n.id in bound
+        and (n.lineno, n.col_offset) > end
+        for n in ast.walk(fn)
+    )  # fmt: skip
+
+
 def _offset(lines: list[str], lineno: int, col: int) -> int:
     return sum(len(line) for line in lines[: lineno - 1]) + len(
         lines[lineno - 1].encode()[:col].decode(errors="ignore")
@@ -184,7 +199,11 @@ def mutants(path: str, source: str, lines: set[int]) -> list[dict]:
         typed = None
         if isinstance(node, ast.Return) and node.value is not None:
             fn = function_of.get(id(node))
-            typed = _empty(getattr(fn, "returns", None)) or _empty(node.value)
+            # A quoted annotation (`-> "list[str]"`) is a string, not a type: no typed stub
+            # from it (M4 review 6, suspicion 1); the returned literal may still give one.
+            returns = getattr(fn, "returns", None)
+            annotated = None if isinstance(returns, ast.Constant) else _empty(returns)
+            typed = annotated or _empty(node.value)
             if typed is not None:
                 variants.append(("return_replacement", node, ast.Return(value=typed)))
         for family, target, replacement in variants:
@@ -214,7 +233,11 @@ def mutants(path: str, source: str, lines: set[int]) -> list[dict]:
                 )
                 stub = family in STUB_FAMILIES and (not is_none or typed is None)
             else:
-                stub = family == "statement_deletion" and id(node) in function_of
+                stub = (
+                    family == "statement_deletion"
+                    and id(node) in function_of
+                    and not _unbinds_a_later_read(node, function_of[id(node)])
+                )
             found.append(
                 {
                     "stub": stub,
