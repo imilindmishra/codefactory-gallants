@@ -42,6 +42,12 @@ CODE_PATHS = (
 # committed cache files still do.
 RUN_WRITES = "cache/llm"
 
+# What a gate's verdict depends on beyond the package and its declared inputs: the factory's code
+# and prompts, its config and the locked dependencies. Not the Makefile, pyproject tool sections
+# or fixtures: they reach evidence through the package hash or not at all, and hashing them made
+# every build or fixture edit void all shipped evidence (M4 review 5).
+SOURCE_PATHS = ("factory", "factory.toml", "constraints.txt")
+
 
 def factory_identity(repo: Path = FACTORY.parent) -> dict:
     """The factory commit (+dirty if anything under CODE_PATHS differs from it, including new
@@ -80,14 +86,13 @@ def evidence_problem(identity: dict) -> str | None:
 
 
 def source_sha256(root: Path = FACTORY.parent) -> str:
-    """Hash of everything under CODE_PATHS (code, prompts, config, Makefile, fixtures) except
-    the replay data a run writes itself and bytecode, read from disk, so it means the same with
-    or without git (M4 review 4)."""
+    """Hash of everything under SOURCE_PATHS (code, prompts, config, locked dependencies) except
+    bytecode, read from disk, so it means the same with or without git."""
     source = hashlib.sha256()
     files = []
-    for rel in CODE_PATHS:
+    for rel in SOURCE_PATHS:
         path = root / rel
-        if rel == RUN_WRITES or not path.exists():
+        if not path.exists():
             continue
         files += [path] if path.is_file() else [p for p in path.rglob("*") if p.is_file()]
     for path in sorted(files):

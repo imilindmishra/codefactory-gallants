@@ -172,22 +172,32 @@ def test_a_live_runs_own_cache_writes_do_not_make_it_dirty(repo):
 
 
 @pytest.mark.parametrize(
-    "rel", ["factory/prompts/wrong.md", "factory.toml", "Makefile", "tests/fixtures/f.txt"]
+    ("rel", "counts"),
+    [
+        ("factory/prompts/wrong.md", True),
+        ("factory/gates/x.py", True),
+        ("factory.toml", True),
+        ("constraints.txt", True),
+        ("Makefile", False),
+        ("pyproject.toml", False),
+        ("tests/fixtures/f.txt", False),
+        ("cache/llm/run.json", False),
+        ("reports/f.txt", False),
+    ],
 )
-def test_source_hash_covers_non_python_code_paths_without_git(repo, rel):
-    """M4 review 4, finding 4 and suspicion 4: prompts, config and fixtures changed nothing."""
+def test_source_hash_is_what_produces_evidence_without_git(repo, rel, counts):
+    """4.24 widened it to every code path; M4 review 5 showed that made every Makefile or fixture
+    edit void all shipped evidence. Code, prompts, config and the lock count; nothing else."""
     path = repo / rel
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("one\n")
     before = provenance.source_sha256(repo)
     path.write_text("two\n")
-    assert provenance.source_sha256(repo) != before
-    (repo / "cache" / "llm" / "run.json").write_text("{}")  # run writes are not code
+    assert (provenance.source_sha256(repo) != before) is counts
     (repo / "factory" / "__pycache__").mkdir(exist_ok=True)
-    (repo / "factory" / "__pycache__" / "m.pyc").write_text("")
+    (repo / "factory" / "__pycache__" / "m.pyc").write_text("x")
     after = provenance.source_sha256(repo)
-    assert after == provenance.source_sha256(repo)
-    (repo / "reports" / "f.txt").write_text("evidence\n")
+    (repo / "factory" / "__pycache__" / "m.pyc").write_text("y")
     assert provenance.source_sha256(repo) == after
 
 

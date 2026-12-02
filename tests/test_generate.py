@@ -579,3 +579,23 @@ def test_hardening_fixture_has_a_reply_for_every_role_and_round():
     assert {k: len(v) for k, v in replies.items()} == {
         "propose": 1, "spec": 1, "solver_a": 1, "testgen_b": 2, "wrong_impl": 4
     }  # fmt: skip
+
+
+def test_a_run_records_every_llm_cache_entry_it_read(tmp_path):
+    """M4 review 5, suspicion 5 (4.28): which replay data the results rest on, with hashes."""
+    from factory.agents import runner as ar
+    from factory.environment import load_config
+
+    config = load_config(Path(__file__).resolve().parent.parent)
+    fixtures = tmp_path / "cache" / "llm"
+    msgs = [{"role": "user", "content": "hello"}]
+    entry = ar.record_fixture(fixtures, config, "testgen_b", msgs, "reply")
+    run = ar.FakeAgentRunner(tmp_path, config, fixtures)
+    assert run.run("testgen_b", msgs).text == "reply"
+    assert run.used == [entry]
+    generate._write_cache_used(tmp_path, run, tmp_path / "reports")
+    used = json.loads((tmp_path / "reports" / "cache_used.json").read_text())
+    assert list(used) == [entry.relative_to(tmp_path).as_posix()]
+    assert len(used[entry.relative_to(tmp_path).as_posix()]) == 64
+    generate._write_cache_used(tmp_path, ScriptedRunner({}), tmp_path / "other")
+    assert not (tmp_path / "other").exists()  # scripted runs use no cache

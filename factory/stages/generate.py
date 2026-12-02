@@ -23,6 +23,23 @@ SUPERSEDED_REASON = (
 )
 
 
+def _write_cache_used(root: Path, runner, reports_dir: Path) -> None:
+    """The LLM cache entries this run read or wrote, with their SHA-256, so a reproduction can
+    check it replays exactly these and that each one is committed (M4 review 5)."""
+    import hashlib
+
+    used = getattr(runner, "used", None)
+    if used is None:  # fake and scripted runners use no cache
+        return
+    entries = {
+        p.relative_to(root).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+        for p in sorted(set(used))
+        if p.exists()
+    }
+    reports_dir.mkdir(parents=True, exist_ok=True)
+    (reports_dir / "cache_used.json").write_text(json.dumps(entries, indent=1) + "\n")
+
+
 def slug(title: str, taken: set[str]) -> str:
     base = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")[:48].strip("-") or "task"
     name, n = base, 2
@@ -336,4 +353,5 @@ def generate(
         raise
     finally:
         ledger.write()
+        _write_cache_used(root, runner, reports_dir)
     return {"shipped": shipped, "funnel": ledger.funnel(), "enough_cards": proposal["enough"]}

@@ -124,6 +124,9 @@ class AgentRunner:
         self.cost_log = root / "reports" / "cost.jsonl"
         # What produced this run's outputs; written into the ledger and every package.
         self.kind = "replay" if self.replay else "live"
+        # Every cache entry this runner read or wrote: the replay data the run's results rest
+        # on (generate records them with their hashes; make verify checks each is committed).
+        self.used: list[Path] = []
 
     # -- configuration -------------------------------------------------------------------
     def route(self, role: str) -> Route:
@@ -188,6 +191,7 @@ class AgentRunner:
         key = cache_key(route, messages, params)
         entry_path = self.cache_dir / f"{key}.json"
         if entry_path.exists():
+            self.used.append(entry_path)
             entry = json.loads(entry_path.read_text())
             return AgentResult(
                 entry["text"], route.model, route.provider, route.label, True, 0.0, key
@@ -230,6 +234,7 @@ class AgentRunner:
             "usage": usage,
         }
         entry_path.write_text(json.dumps(entry, indent=1, sort_keys=True) + "\n")
+        self.used.append(entry_path)
         return AgentResult(text, route.model, route.provider, route.label, False, cost, key)
 
     def _log_cost(self, role: str, route: Route, key: str, cost: float, usage: dict) -> None:
