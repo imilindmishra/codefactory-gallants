@@ -15,6 +15,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+from factory.evidence import provenance
 from factory.stages import solve, spec
 
 PROMPT = Path(__file__).resolve().parent.parent / "prompts" / "wrong.md"
@@ -121,7 +122,11 @@ def make(
         results[req["id"]] = result | {"ok": True, "patch_file": f"{req['id']}.patch"}
     (out_dir / "wrong.json").write_text(
         json.dumps(
-            {"runner": getattr(runner, "kind", "live"), "results": results},
+            {
+                "runner": getattr(runner, "kind", "live"),
+                "results": results,
+                "provenance": provenance.provenance(task),
+            },
             indent=1,
             sort_keys=True,
         )

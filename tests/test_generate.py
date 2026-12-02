@@ -599,3 +599,53 @@ def test_a_run_records_every_llm_cache_entry_it_read(tmp_path):
     assert len(used[entry.relative_to(tmp_path).as_posix()]) == 64
     generate._write_cache_used(tmp_path, ScriptedRunner({}), tmp_path / "other")
     assert not (tmp_path / "other").exists()  # scripted runs use no cache
+
+
+def test_weak_test_functions_go_to_test_repair_not_hardening(upper, monkeypatch, tmp_path):
+    """M4 review 5, suspicion 6 (4.29): hardening only adds tests; a weak function must be
+    rewritten, so a failed stub check sends the tests to test repair."""
+    rounds = {"n": 0}
+    ev = tmp_path / "ev" / upper.task.name
+
+    def make(*a):
+        (ev / "wrong").mkdir(parents=True, exist_ok=True)
+        (ev / "wrong" / "wrong.json").write_text(json.dumps({"round": rounds["n"]}))
+        return {"R1": {"ok": True}}
+
+    def validate(root, task_dir, gates, evidence_dir):
+        weak = rounds["n"] == 0 and "G7" in gates
+        if "G7" in gates:
+            rounds["n"] += 1
+            ev.mkdir(parents=True, exist_ok=True)
+            (ev / "G7_mutants.json").write_text(json.dumps({"mutants": []}))
+        out = []
+        for n in gates:
+            checks = {"c": {"pass": True, "detail": ""}}
+            if n == "G7":
+                checks[generate.STUB_CHECK] = {"pass": not weak, "detail": {"R1": ["t::w"]}}
+            out.append(
+                {"gate": n, "pass": all(c["pass"] for c in checks.values()), "checks": checks}
+            )
+        return out, []
+
+    repaired = []
+
+    def fake_repair(runner, config, adapter, state, results, **k):
+        repaired.append([name for r in results for name, c in r["checks"].items() if not c["pass"]])
+        return {
+            "ok": True,
+            "state": {**state, "tests": {"tests/test_f.py": "rewritten"}},
+            "patch": "p",
+            "fail_to_pass": ["tests/test_f.py::test_r1_strong"],
+            "pass_to_pass": [],
+        }
+
+    monkeypatch.setattr(generate.wrong, "make", make)
+    monkeypatch.setattr(generate.gates_core, "validate", validate)
+    monkeypatch.setattr(generate.repair, "repair", fake_repair)
+    assert upper.call() is True
+    assert repaired == [[generate.STUB_CHECK]] and upper.hardened == []
+    assert upper.packaged[0].fail_to_pass == ["tests/test_f.py::test_r1_strong"]
+    kept = ev / "hardening" / "round-1"
+    assert json.loads((kept / "wrong.json").read_text()) == {"round": 0}
+    assert (kept / "G7_mutants.json").exists()

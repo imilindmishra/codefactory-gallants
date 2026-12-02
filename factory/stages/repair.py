@@ -26,6 +26,8 @@ SOURCE_CHECKS = {("G1", "patch_applies_to_clean_checkout")}
 TEST_CHECKS = {
     ("G1", "every_listed_test_is_collected"),
     ("G1", "no_network_or_credentials_in_tests"),
+    # A test function no stub of the feature fails (M4 review 5): only rewriting it helps.
+    ("G7", "every_new_test_function_fails_a_stub"),
 }
 
 

@@ -56,6 +56,7 @@ def _failed_checks(results: list[dict]) -> list[str]:
 
 
 MAX_HARDEN_ROUNDS = 2
+STUB_CHECK = "every_new_test_function_fails_a_stub"
 LOWER = ["G1", "G2", "G3"]
 
 
@@ -97,30 +98,60 @@ def _upper_levels(
         others_pass = all(r["pass"] for r in upper if r["gate"] != "G7")
         mutants = json.loads((evidence / "G7_mutants.json").read_text())["mutants"]
         survivors = [m for m in mutants if not m["killed"] and not m["equivalent"]]
-        if g7["pass"] or not survivors or not others_pass or hardening_round == MAX_HARDEN_ROUNDS:
+        weak = not g7["checks"].get(STUB_CHECK, {"pass": True})["pass"]
+        last = hardening_round == MAX_HARDEN_ROUNDS
+        if g7["pass"] or not (survivors or weak) or not others_pass or last:
             break
-        # Keep the survivors' evidence: the rerun below overwrites G7.json and G7_mutants.json.
+        # Keep this round's evidence: the rerun below overwrites G7 and the wrong patches.
         kept = evidence / "hardening" / f"round-{hardening_round + 1}"
         kept.mkdir(parents=True, exist_ok=True)
-        for name in ("G7.json", "G7_mutants.json"):
+        for name in ("G7.json", "G7_mutants.json", "wrong/wrong.json"):
             if (evidence / name).exists():
-                shutil.copy(evidence / name, kept / name)
-        hardened = harden.harden(
-            runner,
-            config,
-            adapter,
-            state,
-            survivors,
-            card=card,
-            base_files=files,
-            known=known,
-            image=image,
-        )
-        if not hardened["ok"]:
-            ledger.rejected(
-                cid, "gates", ["hardening failed"] + hardened["problems"], gate_report=upper
+                shutil.copy(evidence / name, kept / Path(name).name)
+        if weak:
+            # Test functions no stub fails: adding tests cannot fix them, rewriting can
+            # (test repair, which never sees the reference source).
+            fixed = repair.repair(
+                runner,
+                config,
+                adapter,
+                state,
+                [g7],
+                round_no=1,
+                card=card,
+                base_files=files,
+                known=known,
+                image=image,
+                stable=regressions,
             )
-            break
+            if not fixed["ok"]:
+                ledger.rejected(
+                    cid, "gates", ["weak test repair failed"] + fixed["problems"], gate_report=upper
+                )
+                break
+            state = fixed["state"]
+            hardened = {
+                "tests": state["tests"],
+                "fail_to_pass": fixed["fail_to_pass"],
+                "pass_to_pass": fixed["pass_to_pass"],
+            }
+        else:
+            hardened = harden.harden(
+                runner,
+                config,
+                adapter,
+                state,
+                survivors,
+                card=card,
+                base_files=files,
+                known=known,
+                image=image,
+            )
+            if not hardened["ok"]:
+                ledger.rejected(
+                    cid, "gates", ["hardening failed"] + hardened["problems"], gate_report=upper
+                )
+                break
         state["tests"] = hardened["tests"]
         task_spec = dataclasses.replace(
             task_spec,
