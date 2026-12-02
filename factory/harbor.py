@@ -44,9 +44,10 @@ def read_trial(job_dir: Path) -> dict:
     }
 
 
-def run_trial(task_dir: Path, agent: str, job_dir: Path) -> dict:
+def run_trial(task_dir: Path, agent: str, job_dir: Path, model: str | None = None) -> dict:
     """The guide's validation command, verbatim, then read_trial plus the exit code."""
     cmd = [harbor_exe(), "run", "-p", str(task_dir), "-a", agent, "-k", "1"]
+    cmd += ["-m", model] if model else []
     cmd += ["-o", str(job_dir), "--no-delete", "-y"]
     p = subprocess.run(cmd, capture_output=True, text=True, timeout=1800)
     trial = read_trial(job_dir)

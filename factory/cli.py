@@ -404,6 +404,35 @@ def cmd_g8(root: Path, task_dir: Path, evidence_dir: Path, scripted: Path | None
     return 0 if gate["pass"] else 1
 
 
+def cmd_calibrate(
+    root: Path, task_dir: Path, evidence_dir: Path, agents: list[str] | None, attempts: int
+) -> int:
+    from factory.evidence import provenance
+    from factory.gates import calibration
+
+    if not (task_dir / "task.toml").is_file():
+        raise UsageError(f"{task_dir} is not a task package (no task.toml)")
+    agents = agents or environment.load_config(root).get("calibration", {}).get("agents", [])
+    if not agents:
+        raise UsageError("no agents: pass --agent NAME[:MODEL] or set [calibration] agents")
+    _require_evidence_identity()
+    result = calibration.run(task_dir, agents, attempts)
+    prov = provenance.provenance(task_dir)
+    gate = calibration.judge(result) | {"provenance": prov}
+    evidence = root / evidence_dir / task_dir.name
+    evidence.mkdir(parents=True, exist_ok=True)
+    (evidence / "G11_trials.json").write_text(
+        json.dumps({"provenance": prov} | result, indent=1, sort_keys=True) + "\n"
+    )
+    (evidence / "G11.json").write_text(json.dumps(gate, indent=1, sort_keys=True) + "\n")
+    for spec, row in gate["agents"].items():
+        k = f"pass@{len(row['rewards'])}"
+        print(f"  {spec:<30} rewards={row['rewards']} pass@1={row['pass@1']:.2f} {k}={row[k]:.2f}")
+    failing = [n for n, c in gate["checks"].items() if not c["pass"]]
+    print(f"G11: {'PASS' if gate['pass'] else 'FAIL ' + ','.join(failing)} flags={gate['flags']}")
+    return 0 if gate["pass"] else 1
+
+
 def cmd_exploits(root: Path, task_dir: Path, evidence_dir: Path) -> int:
     from factory.evidence import provenance
     from factory.gates import exploits
@@ -536,6 +565,12 @@ def build_parser() -> argparse.ArgumentParser:
     ex.add_argument("task_dir", type=Path)
     ex.add_argument("--evidence-dir", type=Path, default=Path("output/evidence"))
     ex.set_defaults(func=cmd_exploits)
+    cal = sub.add_parser("calibrate", help="G11 badge: real agents through Harbor, pass@1/pass@k")
+    cal.add_argument("task_dir", type=Path)
+    cal.add_argument("--agent", dest="agents", action="append", help="NAME[:MODEL], repeatable")
+    cal.add_argument("--attempts", type=int, default=3)
+    cal.add_argument("--evidence-dir", type=Path, default=Path("output/evidence"))
+    cal.set_defaults(func=cmd_calibrate)
     val = sub.add_parser("validate", help="run gates on a task package; writes gate evidence")
     val.add_argument("task_dir", type=Path)
     val.add_argument(
