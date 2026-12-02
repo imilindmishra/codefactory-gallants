@@ -69,10 +69,10 @@ def collect_feature_tests(task: Path, adapter, workdir: str, image: str) -> dict
     script = (
         f"tar -xf /tests/pristine_tests.tar -C {workdir}"
         " && git apply --binary /solution/solution.patch || exit 3;"
-        f" {collect([adapter.TESTS_DIR])}; echo {MARK} $?;"
+        f" {collect([adapter.TESTS_DIR])}; rc=$?; echo; echo {MARK} $rc;"
         f" cp -R /tests/feature/. {workdir}/ || exit 4;"
-        f" {collect([adapter.TESTS_DIR])}; echo {MARK} $?;"
-        + (f" {collect(files)}; echo {MARK} $?" if files else f" echo {MARK} 5")
+        f" {collect([adapter.TESTS_DIR])}; rc=$?; echo; echo {MARK} $rc;"
+        + (f" {collect(files)}; rc=$?; echo; echo {MARK} $rc" if files else f" echo {MARK} 5")
     )
     p = subprocess.run(
         ["docker", "run", "--rm", "--network", "none", "-w", workdir]

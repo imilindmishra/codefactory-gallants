@@ -130,7 +130,19 @@ def test_g5_collects_zod_feature_tests_through_the_collect_hook(tmp_path, monkey
     assert got == {"ids": [f"{FILE}::r1 a"], "error": None, "removed": []}
     script = calls[0][-1]
     assert "vitest list" in script and "--collect-only" not in script
+    # vitest's JSON ends without a newline: each mark must still start its own line.
+    assert script.count(f"; echo; echo {trace.MARK} $rc") == 3
     assert trace.feature_files(task) == [FILE]
+
+
+def test_the_zod_fixture_instruction_parses_into_its_requirements():
+    from factory.stages import spec
+
+    text = (REPO / "tests" / "fixtures" / "zod_task" / "instruction.md").read_text()
+    reqs = [(r["id"], r["tag"]) for r in spec.parse_requirements(text)]
+    assert reqs == [("R1", "NEW"), ("R2", "NEW"), ("R3", "NEW"), ("R4", "NEW"), ("R5", "PRESERVED")]
+    wrong = REPO / "tests" / "fixtures" / "zod_task" / "wrong"
+    assert sorted(p.stem for p in wrong.glob("*.patch")) == ["R1", "R2", "R3", "R4"]
 
 
 def test_g7_runs_mutants_through_the_run_hook_and_lists_ts_feature_files(tmp_path, monkeypatch):
