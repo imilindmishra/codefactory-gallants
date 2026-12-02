@@ -1,0 +1,69 @@
+{
+ "checks": {
+  "every_feature_test_fails_in_its_body": {
+   "detail": {
+    "kinds": {
+     "failed:assertion": 1,
+     "failed:exception": 6
+    },
+    "not_failing": {}
+   },
+   "pass": true
+  },
+  "every_feature_test_fails_on_its_own": {
+   "detail": {},
+   "pass": true
+  },
+  "every_regression_test_passes": {
+   "detail": {
+    "counts": {
+     "passed": 1506
+    },
+    "not_passed": {}
+   },
+   "pass": true
+  },
+  "failure_is_the_missing_feature": {
+   "detail": {
+    "accepted": [
+     "assertion",
+     "exception:TypeError",
+     "missing_symbol"
+    ],
+    "not_passing_alone_with_reference_patch": {},
+    "wrong_kind": {}
+   },
+   "pass": true
+  },
+  "no_collection_errors": {
+   "detail": {
+    "errors": [],
+    "feature_modules": [
+     "packages/zod/src/v4/classic/tests/factory-number-between.test.ts"
+    ]
+   },
+   "pass": true
+  },
+  "reward_is_zero": {
+   "detail": 0.0,
+   "pass": true
+  },
+  "reward_matches_junit": {
+   "detail": 0.0,
+   "pass": true
+  },
+  "trial_ran": {
+   "detail": null,
+   "pass": true
+  }
+ },
+ "gate": "G2",
+ "pass": true,
+ "provenance": {
+  "factory_commit": "a51f61dfa3ac8dff1caff167edf01a041fcdb85e",
+  "factory_source_sha256": "d0e4e9d6aa18e82493abfbe0d7508a6d16147da2894e9a8900991f8fa5dd9488",
+  "generated_by": "hand-written fixture",
+  "package": "zod-number-between",
+  "package_sha256": "372b8989c8762eb10209f0c80439ae97a019176353d0c3a5486c6d33d0417173"
+ }
+}

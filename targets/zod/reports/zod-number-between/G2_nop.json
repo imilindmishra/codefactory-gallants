@@ -1,0 +1,72 @@
+{
+ "agent": "nop",
+ "collection_errors": [],
+ "exception": null,
+ "fail_to_pass": {
+  "packages/zod/src/v4/classic/tests/factory-number-between.test.ts::r1 accepts every value from min to max, both bounds included": {
+   "kind": "exception",
+   "message": "schema.between is not a function",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "packages/zod/src/v4/classic/tests/factory-number-between.test.ts::r1 rejects a value above max with a too_big issue": {
+   "kind": "exception",
+   "message": "schema.between is not a function",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "packages/zod/src/v4/classic/tests/factory-number-between.test.ts::r1 rejects a value below min with a too_small issue": {
+   "kind": "exception",
+   "message": "schema.between is not a function",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "packages/zod/src/v4/classic/tests/factory-number-between.test.ts::r1 seeded random ranges agree with the inclusive comparison": {
+   "kind": "exception",
+   "message": "schema.between is not a function",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "packages/zod/src/v4/classic/tests/factory-number-between.test.ts::r2 min greater than max throws a RangeError when the schema is built": {
+   "kind": "assertion",
+   "message": "expected error to be instance of RangeError",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "packages/zod/src/v4/classic/tests/factory-number-between.test.ts::r3 equal bounds accept that one value only": {
+   "kind": "exception",
+   "message": "schema.between is not a function",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "packages/zod/src/v4/classic/tests/factory-number-between.test.ts::r4 minValue and maxValue report the bounds": {
+   "kind": "exception",
+   "message": "schema.between is not a function",
+   "outcome": "failed",
+   "type": "TypeError"
+  }
+ },
+ "fail_to_pass_counts": {
+  "failed:assertion": 1,
+  "failed:exception": 6
+ },
+ "harbor_exit_code": 0,
+ "junit_found": true,
+ "label": "G2 nop",
+ "pass_to_pass_counts": {
+  "passed": 1506
+ },
+ "pass_to_pass_not_passed": {},
+ "provenance": {
+  "factory_commit": "a51f61dfa3ac8dff1caff167edf01a041fcdb85e",
+  "factory_source_sha256": "d0e4e9d6aa18e82493abfbe0d7508a6d16147da2894e9a8900991f8fa5dd9488",
+  "generated_by": "hand-written fixture",
+  "package": "zod-number-between",
+  "package_sha256": "372b8989c8762eb10209f0c80439ae97a019176353d0c3a5486c6d33d0417173"
+ },
+ "reported_ids_sha256": "89c45f48f9468f8a41901286677cb978146aa30e5a211bc098ca3b0085cde549",
+ "reward": 0.0,
+ "reward_consistent": true,
+ "reward_recomputed": 0.0,
+ "task": "zod-number-between"
+}

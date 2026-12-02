@@ -1,0 +1,88 @@
+{
+ "provenance": {
+  "factory_commit": "a51f61dfa3ac8dff1caff167edf01a041fcdb85e",
+  "factory_source_sha256": "d0e4e9d6aa18e82493abfbe0d7508a6d16147da2894e9a8900991f8fa5dd9488",
+  "generated_by": "hand-written fixture",
+  "package": "zod-number-between",
+  "package_sha256": "372b8989c8762eb10209f0c80439ae97a019176353d0c3a5486c6d33d0417173"
+ },
+ "tests": {
+  "packages/zod/src/v4/classic/tests/factory-number-between.test.ts::r1 accepts every value from min to max, both bounds included": {
+   "nop": {
+    "kind": "exception",
+    "message": "schema.between is not a function",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "packages/zod/src/v4/classic/tests/factory-number-between.test.ts::r1 rejects a value above max with a too_big issue": {
+   "nop": {
+    "kind": "exception",
+    "message": "schema.between is not a function",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "packages/zod/src/v4/classic/tests/factory-number-between.test.ts::r1 rejects a value below min with a too_small issue": {
+   "nop": {
+    "kind": "exception",
+    "message": "schema.between is not a function",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "packages/zod/src/v4/classic/tests/factory-number-between.test.ts::r1 seeded random ranges agree with the inclusive comparison": {
+   "nop": {
+    "kind": "exception",
+    "message": "schema.between is not a function",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "packages/zod/src/v4/classic/tests/factory-number-between.test.ts::r2 min greater than max throws a RangeError when the schema is built": {
+   "nop": {
+    "kind": "assertion",
+    "message": "expected error to be instance of RangeError",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "packages/zod/src/v4/classic/tests/factory-number-between.test.ts::r3 equal bounds accept that one value only": {
+   "nop": {
+    "kind": "exception",
+    "message": "schema.between is not a function",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "packages/zod/src/v4/classic/tests/factory-number-between.test.ts::r4 minValue and maxValue report the bounds": {
+   "nop": {
+    "kind": "exception",
+    "message": "schema.between is not a function",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  }
+ }
+}
