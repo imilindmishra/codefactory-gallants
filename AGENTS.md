@@ -24,8 +24,8 @@ Decisions and their reasons live in IMPLEMENTATION_PLAN.md; this file holds comm
 - `factory image` (~1 min) -> `reports/image.json`; `factory probe` (~1.5 min) -> `reports/probe.json`.
 - `factory package <spec_dir> <out>` (needs probe) -> package. `factory validate <pkg> --gates
   G1,G2,G3 [--evidence-dir d]` (~3 min) -> gate + trial JSON with `provenance`; stale evidence fails.
-- Golden fixture: `tests/fixtures/golden_task` -> `build/golden` -> `reports/golden/`. Hardening
-  demo: `generate --scripted tests/fixtures/pipeline/hardening_replies.json` (~8 min).
+- Golden fixture: `tests/fixtures/golden_task` -> `build/golden` -> `reports/golden/` (G1-G7 ~4 min).
+  Stale after ANY factory code change. Hardening demo: `generate --scripted <hardening_replies>`.
 - `factory mine` (no model, <1 s) -> `reports/mine.json`; `factory propose` -> `reports/cards.json`.
   Prompts live in `factory/prompts/*.md` (package data). Mark live-model items `- [ ] 3.x needs-key: ...`.
 - `factory novelty [--seeds]` -> `reports/novelty/`; remote sources cached (committed) in

@@ -53,8 +53,8 @@
  "gate": "G1",
  "pass": true,
  "provenance": {
-  "factory_commit": "582be36845732ccfb866b314252c1babe53b4ee4",
-  "factory_source_sha256": "087f57507aebffc8180f7ab3e89b81f6c5c014ca2e4847619f60c6a2b589fb9c",
+  "factory_commit": "47b8eeec9cab3a2e83a713fdbacbd7ef1ecd489b",
+  "factory_source_sha256": "96b542c6a6104a66423c4930cb86d7e1386ff8f9a9da43eee82a3e0b35f6a0d1",
   "generated_by": "hand-written fixture",
   "package": "golden-output-lines",
   "package_sha256": "3438a121259f4be8a429dcc08b343b4b7fa45a6425e1e31c8e542f2dd16f8c98"
