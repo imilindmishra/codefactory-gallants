@@ -1,0 +1,48 @@
+# Walkthrough video script
+
+About 8 minutes. Every command runs from the repo root; long ones are recorded ahead and cut in.
+Durations in brackets are what each command took on the build host (from this repo's logs).
+
+## 1. The problem (0:00-0:45)
+
+- Say: coding-agent benchmarks need many tasks that are new, solvable, and graded so they cannot be
+  gamed. Writing them by hand does not scale; letting a model write them unchecked gives tasks
+  whose tests are wrong or trivially passed.
+- Show `README.md`, first paragraph: LLMs propose, deterministic code decides.
+
+## 2. The pipeline (0:45-2:00)
+
+- Show the stage table in `TECHNICAL.md` ("Design"): propose, novelty, spec, solve (agent A),
+  testgen (agent B, never sees the patch), package, gates, repair, select, report.
+- Show `factory.toml`: models per role, budget, nothing hard-coded.
+
+## 3. A task and its proof (2:00-4:30)
+
+- `ls build/golden/golden-output-lines/`: the five parts of a Harbor package.
+- `.venv/bin/python -m factory validate build/golden/golden-output-lines --gates G1,G2,G3` and
+  explain G1 preflight, G2 nop per test, G3 oracle three times.
+- `.venv/bin/python -m factory calibrate build/golden/golden-output-lines --agent nop --agent oracle`
+  [4m09s]: Harbor's own runs, nop 0.0 three times, oracle 1.0 three times.
+- Open `card.html` for a shipped task: level, requirements, every gate, mutation survivors.
+- Point at G6 (a wrong implementation per requirement must be caught by that requirement's tests)
+  and G7 (AST and model-written mutants, two-model equivalence triage).
+
+## 4. Can it be cheated? (4:30-5:45)
+
+- `.venv/bin/python -m factory exploits build/golden/golden-output-lines` [1m04s]: twelve reward
+  hacks (planted pytest, conftest, .pth, report forging at exit, grader rewrites) all score 0.0,
+  while the reference solution scores 1.0 through the same path.
+- Mention the adaptive red team (`factory redteam`) and the stated ceiling in TECHNICAL.md "Limits".
+
+## 5. A live run (5:45-7:00)
+
+- `(set -a; . ./.env; set +a; make generate)`; cut to the end.
+- Open `reports/funnel.html`: how many cards were proposed, rejected as already upstream, solved,
+  gated, selected, and what it cost.
+- Show one rejection reason and one repair round.
+
+## 6. Anyone can check it (7:00-8:00)
+
+- `make verify`: one line, no API key, every deterministic gate re-run on the shipped packages.
+- `make reproduce`: the shipped packages rebuilt from the cache, compared by content hash.
+- Close on `docs/BRIEF.txt`.
