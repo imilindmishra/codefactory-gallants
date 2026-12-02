@@ -9,6 +9,9 @@ A candidate joins the selection only if
     are independent: solving one does not solve another),
   - the Jaccard distance between the functions its patch touches and each selected task's is at
     least [select].min_jaccard_distance (tasks do not edit the same code).
+Which rule decides what: sharing a top-level class or function (`units`) is the same subsystem
+in code and rejects outright; module-level lines (exports, imports) never do, and only lower the
+Jaccard distance, which then decides.
 Candidates are taken by level (highest first), then name. The cross matrix replays solution i
 through task j's own test.sh in task j's image, as an agent's patch is graded.
 """
@@ -124,7 +127,15 @@ def label(text: str) -> str:
 def units(functions: set[str]) -> set[str]:
     """The top-level classes and functions a patch touches (`path::Class` for any method of it):
     the subsystem as the code defines it, whatever the card calls it (M5 review 5)."""
-    return {f"{f.split('::', 1)[0]}::{f.split('::', 1)[1].split('.', 1)[0]}" for f in functions}
+    out = set()
+    for f in functions:
+        path, name = f.split("::", 1)
+        top = name.split(".", 1)[0]
+        # Module-level lines (an export in __init__, an import) are shared plumbing, not a
+        # subsystem: they count in the Jaccard distance only (M5 review 2).
+        if top != "<module>":
+            out.add(f"{path}::{top}")
+    return out
 
 
 def choose(

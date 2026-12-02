@@ -224,3 +224,17 @@ def test_non_python_files_are_skipped_not_fatal():
     patch = changes + HEAD + "@@ -5,2 +5,2 @@\n-        a = 1\n+        a = 2\n         return a\n"
     assert select.touched_functions(patch, SHAPES_BASE) == {"src/pkg/m.py::A.f"}
     assert select.touched_functions(changes, SHAPES_BASE) == set()
+
+
+def test_a_shared_export_line_is_not_a_shared_subsystem():
+    """M5 review 2, finding 2 (5.9): two features each adding one export to the package's
+    __init__ are independent; the shared line only lowers the Jaccard distance."""
+    tch = touched()
+    tch["t1"] = {"m.py::f0", "p/__init__.py::<module>"}
+    tch["t5"] = {"m.py::f4", "p/__init__.py::<module>"}  # distance 1 - 1/3 = 0.67
+    assert select.units(tch["t5"]) == {"m.py::f4"}
+    assert chosen(tch=tch)["selected"] == NAMES
+    tch["t5"] = {"p/__init__.py::<module>"}  # only module lines, shared with t1 below
+    tch["t1"] = {"p/__init__.py::<module>"}  # distance 0.0 -> Jaccard decides: rejected
+    out = chosen(tch=tch)
+    assert any("Jaccard distance to t1 is 0.00" in r for r in out["rejected"]["t5"])
