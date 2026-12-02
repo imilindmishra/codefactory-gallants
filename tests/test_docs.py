@@ -1,5 +1,5 @@
-"""8.4: docs/BRIEF.txt and docs/STACK.txt stay within 1,024 characters and every number in them
-matches the evidence file docs/numbers.json names (scripts/check_docs.py)."""
+"""8.4, 8.10: every number in the docs is tied by phrase to its evidence (scripts/check_docs.py),
+and each bypass the M8 review found is caught."""
 
 import importlib.util
 import json
@@ -20,35 +20,80 @@ def test_the_committed_docs_pass():
 
 @pytest.fixture
 def copy(tmp_path):
-    for rel in ("docs", "reports/probe.json", "reports/harbor_mechanics.json"):
+    for rel in ("docs", "reports", "factory", "tests", "README.md", "TECHNICAL.md", "PROMPT.md",
+                "factory.toml", "pyproject.toml"):  # fmt: skip
         src, dst = REPO / rel, tmp_path / rel
-        dst.parent.mkdir(parents=True, exist_ok=True)
-        (shutil.copytree if src.is_dir() else shutil.copy)(src, dst)
+        if src.is_dir():
+            shutil.copytree(src, dst, ignore=shutil.ignore_patterns("__pycache__", "golden"))
+        else:
+            shutil.copy(src, dst)
     return tmp_path
 
 
 def edit(root, name, old, new):
-    p = root / "docs" / name
-    p.write_text(p.read_text().replace(old, new))
+    p = root / name
+    text = p.read_text()
+    assert old in text, old
+    p.write_text(text.replace(old, new, 1))
+
+
+BRIEF = "docs/BRIEF.txt"
+V = "The verifier resists"
 
 
 @pytest.mark.parametrize(
     ("change", "problem"),
     [
-        (lambda r: edit(r, "BRIEF.txt", "2459 tests", "2460 tests"), "2460 has no evidence"),
-        (lambda r: edit(r, "BRIEF.txt", "make verify", "make verify " + "x" * 30), "characters"),
-        (lambda r: edit(r, "STACK.txt", "Python.", "Python 3.99."), "3.99 has no evidence"),
-        (lambda r: (r / "reports" / "probe.json").write_text(json.dumps(
-            json.loads((REPO / "reports" / "probe.json").read_text()) | {"collected": 7})),
-         "2459 but reports/probe.json#collected is 7"),
+        # M8 review 1, finding 8, one case each.
+        ((BRIEF, V, "Five tasks ship. " + V), "Five has no evidence"),
+        ((BRIEF, V, "Ninety percent ship. " + V), "Ninety"),
+        ((BRIEF, "collects 2459 tests", "collects 2459tests"), "2459tests has no evidence"),
+        ((BRIEF, V, "The 1st verifier resists"), "1st has no evidence"),
+        ((BRIEF, V, "1234567 tests. " + V), "1234567 has no"),
+        ((BRIEF, "gates G1-G12", "gates G1-G13"), "G13 is not a gate"),
+        ((BRIEF, "level L4", "level L9"), "L9 is not a gate or level"),
+        (("docs/STACK.txt", "claude-haiku-5-5", "claude-opus-9-9"), "opus-9-9 is not configured"),
+        ((BRIEF, "score 0.0 and 1.0", "score -1.0 and 1.0"), "-1.0"),
+        ((BRIEF, "score 0.0 and 1.0", "score 1.0 and 0.0"), "1.0 has no evidence"),
+        # And the basics.
+        ((BRIEF, "collects 2459 tests", "collects 2460 tests"), "2460 has no evidence"),
+        (("TECHNICAL.md", "62 quarantined", "63 quarantined"), "63 has no evidence"),
+        (("README.md", "Python ≥ 3.12", "Python ≥ 3.11"), "3.11 has no evidence"),
+        ((BRIEF, "make verify", "make verify " + "x" * 30), "characters (at most 1024)"),
     ],
-    ids=["unbacked-number", "too-long", "new-number", "evidence-changed"],
+    ids=["number-word", "ninety-percent", "unit-attached", "ordinal", "all-digit-not-a-hash",
+         "unknown-gate", "unknown-level", "unknown-model", "lost-sign", "swapped-values",
+         "changed-number", "technical", "readme", "too-long"],
 )  # fmt: skip
 def test_the_checker_catches(copy, change, problem):
-    change(copy)
-    assert any(problem in p for p in check_docs.problems(copy)), check_docs.problems(copy)
+    edit(copy, *change)
+    found = check_docs.problems(copy)
+    assert any(problem in p for p in found), found
 
 
-def test_identifiers_are_not_numbers():
-    text = "G1-G12 at L4, R2, claude-sonnet-5-5, commit cf19179e8e2f, but 42 and 0.5 are."
-    assert check_docs.numbers(text) == {"42", "0.5"}
+def test_a_swap_inside_the_map_fails_on_the_values(copy):
+    """Swapping both the text and numbers.json phrase still fails: the sources stay in order."""
+    edit(copy, BRIEF, "score 0.0 and 1.0", "score 1.0 and 0.0")
+    edit(copy, "docs/numbers.json", "agents score 0.0 and 1.0", "agents score 1.0 and 0.0")
+    found = check_docs.problems(copy)
+    assert any("1.0 but reports/harbor_mechanics.json#nop.reward" in p for p in found), found
+
+
+def test_changed_evidence_fails(copy):
+    probe = json.loads((copy / "reports" / "probe.json").read_text())
+    (copy / "reports" / "probe.json").write_text(json.dumps(probe | {"collected": 7}))
+    assert any("2459 but reports/probe.json#collected is 7" in p for p in check_docs.problems(copy))
+
+
+def test_an_exemption_must_name_a_real_test(copy):
+    edit(copy, "docs/numbers.json", "test_the_model_table_matches_the_cost_log", "test_nope")
+    assert any("names no existing test" in p for p in check_docs.problems(copy))
+
+
+@pytest.mark.parametrize(
+    ("token", "value", "ok"),
+    [("$0.09", 0.0944, True), ("90%", 0.9, True), ("five", 5, True), ("0.25.0", "0.25.0", True),
+     ("3.12", ">=3.12", True), ("2459", 2460, False), ("-1.0", 1.0, False), ("1.0", True, False)],
+)  # fmt: skip
+def test_values_compare(token, value, ok):
+    assert check_docs.matches(token, value) is ok

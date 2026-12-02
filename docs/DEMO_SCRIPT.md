@@ -1,6 +1,6 @@
 # Walkthrough video script
 
-About 8 minutes. Every command runs from the repo root; long ones are recorded ahead and cut in.
+Keep it short. Every command runs from the repo root; long ones are recorded ahead and cut in.
 Nothing here shows a result that was not produced by the command on screen.
 
 ## 1. The problem (0:00-0:45)

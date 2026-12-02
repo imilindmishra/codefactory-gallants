@@ -49,7 +49,7 @@ FACTORY_VERIFY: FAIL <reasons>
 ```
 
 **Current state** (output of `make verify` on 3 Dec 2026): no tasks ship yet, because the full
-five-task generation has not been run. Today it prints, and exits non-zero:
+five-task generation has not been run. Today it prints, and exits with a failing status:
 
 ```
 FACTORY_VERIFY: FAIL found 0 tasks in .../output/tasks, expected 5; output/tasks is not committed; output/evidence is not committed; reports/cache_used.json is not committed
@@ -76,7 +76,7 @@ replays it for free.
 
 | Target | What it does |
 | --- | --- |
-| `make check` | lint, format check and the factory's unit tests (Docker needed, ~2.5 min) |
+| `make check` | lint, format check and the factory's unit tests (Docker needed, a few minutes) |
 | `make status` | milestone table |
 | `make probe` | runs the base suite in the environment image; writes `reports/probe.json` |
 | `make generate` | five tasks with a live model (needs a key) |
@@ -96,4 +96,4 @@ The `factory` CLI (`.venv/bin/python -m factory <command> --help`) also runs sin
 | `calibrate` | G11 badge: real agents through Harbor, pass@1 and pass@k |
 | `g12` | the advisory `harbor check` rubric report |
 | `report` | a quality card per task (`card.html`) and the funnel page (`funnel.html`) |
-| `delta <run_a> <run_b>` | what differs between two generation runs |
+| `delta <run_a> <run_b>` | what differs between generation runs `run_a` and `run_b` |

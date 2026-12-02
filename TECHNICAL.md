@@ -61,8 +61,8 @@ parameters).
 ## Models and agents used (from `reports/cost.jsonl`)
 
 All calls so far went to Anthropic's OpenAI-compatible endpoint (`factory.toml [providers.*]`). Per
-role, log entries and cost. Two earlier `g12` runs that Harbor reported without their cost are
-not in this log; their $0.09 is recorded as a manual fix (below) and the budget counts it.
+role, log entries and cost. Earlier `g12` runs that Harbor reported without their cost are not in
+this log; see "Manual fixes" below, which the budget also counts.
 
 | Role | Model | Entries | USD |
 | --- | --- | --- | --- |
@@ -90,7 +90,7 @@ Variation comes from what the five tasks ask an agent to do, not from wording. T
 
 - each is in a different subsystem (the card's label and the code units its reference patch touches);
 - each targets a different agent mistake (the card's `target_mistake`, compared as a normalised
-  label: two paraphrases of one mistake would both pass);
+  label: paraphrases of one mistake would pass as different);
 - in the cross matrix of the selected tasks, each reference solution scores 1.0 on its own task and
   0.0 on every other task's tests, so no task is solved by another's change;
 - the sets of functions the reference patches touch are at least `[select] min_jaccard_distance`
