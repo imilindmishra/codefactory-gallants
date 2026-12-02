@@ -318,16 +318,25 @@ def test_thin_requirements_counts_collected_tests_per_new_requirement():
         {"id": "R2", "tag": "NEW"},
         {"id": "R3", "tag": "PRESERVED"},
     ]
-    ids = ["t.py::test_r1_a[x]", "t.py::test_r1_a[y]", "t.py::test_r2_only", "t.py::test_r3_keep"]
+    ids = [
+        "t.py::test_r1_a",
+        "t.py::TestK::test_r1_b[1]",
+        "t.py::test_r2_only[x]",  # two cases of one function: still one function (4.17)
+        "t.py::test_r2_only[y]",
+        "t.py::test_r3_keep",
+    ]
     problems = testgen.thin_requirements(ids, reqs)
-    assert len(problems) == 1 and problems[0].startswith("R2 (NEW) has 1 collected test")
+    assert len(problems) == 1 and problems[0].startswith("R2 (NEW) has 1 test function(s)")
 
 
 def test_a_new_requirement_with_one_test_is_sent_back(tmp_path, image_and_files):
     start = GOLDEN_TESTS.index("@pytest.mark.parametrize(")
     end = GOLDEN_TESTS.index("def test_r1_output_lines_includes_stderr_like_output")
     thin = GOLDEN_TESTS[:start] + GOLDEN_TESTS[end:]  # R1 keeps one test
-    problem = "R1 (NEW) has 1 collected test(s); it needs at least 2 (parametrised cases count)"
+    problem = (
+        "R1 (NEW) has 1 test function(s); it needs at least 2 (parametrised cases of one"
+        " function count once)"
+    )
     tag, files = image_and_files
     fixtures = tmp_path / "fixtures"
     first = testgen.messages(CONFIG, ADAPTER, INSTRUCTION, CARD, files)

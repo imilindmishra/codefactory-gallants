@@ -5,9 +5,10 @@ The wrong patches are evidence (<evidence>/wrong/<R>.patch, written by stages/wr
 replayed here through the package's own test.sh in the package's own image, as an agent's patch
 would be graded. Their SHA-256 go into G6's provenance, so editing one makes G6 stale.
 
-"Plausible" means a partial implementation: the wrong patch passes at least one test of its own
-requirement and fails at least one. A no-op, a deleted feature or a stub (`raise
-NotImplementedError`, `return []`) fails all of them, so it cannot count (M4 review 2).
+"Plausible" means a partial implementation: the wrong patch passes every case of at least one
+test function of its own requirement and fails at least one test of it. A no-op, a deleted
+feature or a stub (`raise NotImplementedError`, `return []`) passes no whole function, even when
+its constant matches one parametrised case, so it cannot count (M4 reviews 2 and 3).
 """
 
 from __future__ import annotations
@@ -48,6 +49,11 @@ def run(task: Path, evidence: Path, image: str) -> dict[str, dict]:
     return results
 
 
+def test_function(nodeid: str) -> str:
+    """The test function a node ID runs: the ID without its parametrisation."""
+    return nodeid.split("[", 1)[0]
+
+
 def _outcome(record) -> str:
     return record["outcome"] if isinstance(record, dict) else record
 
@@ -64,8 +70,13 @@ def judge(results: dict[str, dict]) -> dict:
         own_records = {n: r for n, r in res["tests"].items() if requirement_of(n) == rid}
         own = {n: _outcome(r) for n, r in own_records.items()}
         others = {n: _outcome(r) for n, r in res["tests"].items() if requirement_of(n) != rid}
-        if own and all(o != "passed" for o in own.values()):
-            stubs[rid] = own
+        # Whole test functions, not parametrised cases: a stub's constant return value can
+        # match one case (e.g. `[]` for an empty input) without implementing anything.
+        functions: dict[str, list[str]] = {}
+        for nodeid, outcome in own.items():
+            functions.setdefault(test_function(nodeid), []).append(outcome)
+        if not any(all(o == "passed" for o in cases) for cases in functions.values()):
+            stubs[rid] = {f: cases for f, cases in functions.items()}
         if not any(o != "passed" for o in own.values()):
             uncaught[rid] = {"its_tests": own, "reward": res["reward"]}
         broken = {n: o for n, o in others.items() if o != "passed"}
@@ -77,7 +88,8 @@ def judge(results: dict[str, dict]) -> dict:
         ),
         "each_wrong_patch_is_caught_by_its_requirement": check(not uncaught, uncaught),
         "each_wrong_patch_breaks_only_its_requirement": check(not collateral, collateral),
-        # A partial implementation: some of its requirement's tests pass (not a stub or no-op).
+        # A partial implementation: every case of at least one of its requirement's test
+        # functions passes (not a stub or no-op), while another case fails (caught above).
         "each_wrong_patch_partly_implements_its_requirement": check(not stubs, stubs),
     }
     return {"gate": "G6", "pass": all(c["pass"] for c in checks.values()), "checks": checks}

@@ -58,6 +58,19 @@ def plant(rid, **tests):
         (plant("R2", **{R2A: MISSING, R2B: dict(MISSING)}), PARTLY),
         (plant("R1", **{R1A: STUB, R1B: dict(STUB)}), PARTLY),
         (plant("R1", **{R1A: "failed", R1B: "failed"}), PARTLY),
+        # M4 review 3: a `return []` stub passes one parametrised case ([empty]) of a function.
+        (
+            {
+                **good(),
+                "R2": {
+                    "present": True,
+                    "reward": 0.5,
+                    "tests": {R1A: "passed", R1B: "passed", REG: "passed"}
+                    | {f"{R2A}[empty]": "passed", f"{R2A}[two-lines]": "failed", R2B: "failed"},
+                },
+            },
+            PARTLY,
+        ),
     ],
     ids=[
         "one-requirement-without-wrong-patch",
@@ -68,6 +81,7 @@ def plant(rid, **tests):
         "no-op-or-deleted-feature",
         "not-implemented-stub",
         "return-empty-stub",
+        "stub-matching-one-parametrised-case",
     ],
 )
 def test_g6_catches_planted_failure(results, caught_by):

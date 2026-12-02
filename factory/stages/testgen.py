@@ -270,17 +270,20 @@ MIN_TESTS_PER_NEW = 2
 
 
 def thin_requirements(nodeids: list[str], requirements: list[dict]) -> list[str]:
-    """Problems for NEW requirements with fewer than MIN_TESTS_PER_NEW collected tests."""
-    counts: dict[str, int] = {}
+    """Problems for NEW requirements with fewer than MIN_TESTS_PER_NEW collected test functions
+    (parametrised cases of one function count once; R-ids parsed as G5 and G6 parse them)."""
+    from factory.gates.trace import requirement_of
+    from factory.gates.wrong_impl import test_function
+
+    functions: dict[str, set[str]] = {}
     for nodeid in nodeids:
-        match = _TEST_NAME.match(nodeid.split("::")[-1].split("[")[0])
-        if match:
-            counts[f"R{match[1]}"] = counts.get(f"R{match[1]}", 0) + 1
+        if rid := requirement_of(nodeid):
+            functions.setdefault(rid, set()).add(test_function(nodeid))
     return [
-        f"{r['id']} (NEW) has {counts.get(r['id'], 0)} collected test(s); it needs at least"
-        f" {MIN_TESTS_PER_NEW} (parametrised cases count)"
+        f"{r['id']} (NEW) has {len(functions.get(r['id'], ()))} test function(s); it needs at"
+        f" least {MIN_TESTS_PER_NEW} (parametrised cases of one function count once)"
         for r in requirements
-        if r["tag"] == "NEW" and counts.get(r["id"], 0) < MIN_TESTS_PER_NEW
+        if r["tag"] == "NEW" and len(functions.get(r["id"], ())) < MIN_TESTS_PER_NEW
     ]
 
 
