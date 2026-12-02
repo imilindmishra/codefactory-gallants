@@ -22,22 +22,31 @@ def tree_sha256(root: Path) -> str:
     return digest.hexdigest()
 
 
-CODE_PATHS = ("factory", "factory.toml", "pyproject.toml", "constraints.txt")
+# What produces evidence: the code, its config, the fixtures and recorded replies it replays
+# (golden task, scripted runs, the LLM cache) and the build entry points. Evidence under reports/
+# is not here: rewriting it does not make the factory that writes it dirty.
+CODE_PATHS = (
+    "factory",
+    "factory.toml",
+    "pyproject.toml",
+    "constraints.txt",
+    "Makefile",
+    "tests/fixtures",
+    "cache/llm",
+)
 
 
-def factory_identity() -> dict:
-    """The factory commit (with +dirty if the tree has uncommitted changes) and a hash of the
-    factory's own Python source, which stays meaningful even without git."""
-    repo = FACTORY.parent
+def factory_identity(repo: Path = FACTORY.parent) -> dict:
+    """The factory commit (+dirty if anything under CODE_PATHS differs from it, including new
+    untracked files there) and a hash of the factory's own Python source, which stays
+    meaningful even without git."""
 
     def git(*args: str) -> str:
         p = subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True)
         return p.stdout.strip() if p.returncode == 0 else ""
 
     commit = git("rev-parse", "HEAD") or "unknown"
-    # Dirty means the code or config differs from the commit; evidence files being rewritten
-    # (reports/) do not make the factory that writes them dirty.
-    if git("status", "--porcelain", "--untracked-files=no", "--", *CODE_PATHS):
+    if git("status", "--porcelain", "--untracked-files=all", "--", *CODE_PATHS):
         commit += "+dirty"
     return {"factory_commit": commit, "factory_source_sha256": source_sha256()}
 

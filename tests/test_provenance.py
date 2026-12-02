@@ -1,5 +1,6 @@
 import json
 import re
+from pathlib import Path
 
 import pytest
 
@@ -83,19 +84,69 @@ def test_provenance_names_what_generated_the_package(package):
     assert provenance.provenance(package)["generated_by"] == "unknown"
 
 
-def test_dirty_means_code_or_config_changed_not_evidence(monkeypatch):
-    """Rewriting reports/ while gates run must not label the factory +dirty."""
-    from types import SimpleNamespace
+@pytest.fixture
+def repo(tmp_path):
+    """A committed git repo with a file in every CODE_PATHS entry and in reports/."""
+    import subprocess
 
-    asked = []
+    root = tmp_path / "repo"
+    for rel in [*MUST_COUNT, "reports"]:
+        path = root / rel
+        if "." in Path(rel).name and rel != "cache/llm":  # a file entry (factory.toml)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text("x\n")
+        else:
+            path.mkdir(parents=True, exist_ok=True)
+            (path / "f.txt").write_text("x\n")
+    (root / ".gitignore").write_text("__pycache__/\n")
 
-    def fake_git(cmd, **kw):
-        asked.append(cmd)
-        if "rev-parse" in cmd:
-            return SimpleNamespace(returncode=0, stdout="a" * 40 + "\n")
-        scoped = "--" in cmd and set(cmd[cmd.index("--") + 1 :]) == set(provenance.CODE_PATHS)
-        return SimpleNamespace(returncode=0, stdout="" if scoped else " M reports/x.json\n")
+    def git(*args):
+        subprocess.run(
+            ["git", "-C", str(root), "-c", "user.name=t", "-c", "user.email=t@t", *args],
+            check=True,
+            capture_output=True,
+        )
 
-    monkeypatch.setattr(provenance.subprocess, "run", fake_git)
-    assert provenance.factory_identity()["factory_commit"] == "a" * 40
-    assert {"factory", "factory.toml"} <= set(provenance.CODE_PATHS)
+    git("init", "-q")
+    git("add", "-A")
+    git("commit", "-qm", "base")
+    return root
+
+
+def edited(root, rel):
+    path = root / rel
+    target = path if path.is_file() else path / "f.txt"
+    target.write_text("changed\n")
+
+
+def test_clean_repo_is_not_dirty(repo):
+    assert not provenance.factory_identity(repo)["factory_commit"].endswith("+dirty")
+
+
+# Everything that produces evidence (spelled out here, not read from CODE_PATHS).
+MUST_COUNT = (
+    "factory",
+    "factory.toml",
+    "pyproject.toml",
+    "constraints.txt",
+    "Makefile",
+    "tests/fixtures",
+    "cache/llm",
+)
+
+
+@pytest.mark.parametrize("rel", MUST_COUNT)
+def test_a_change_under_each_code_path_is_dirty(repo, rel):
+    """M4 review 2, finding 6: fixtures, the LLM cache and the Makefile produce evidence too."""
+    edited(repo, rel)
+    assert provenance.factory_identity(repo)["factory_commit"].endswith("+dirty")
+
+
+def test_untracked_files_in_code_paths_are_dirty_but_ignored_ones_and_evidence_are_not(repo):
+    (repo / "reports" / "f.txt").write_text("rewritten evidence\n")
+    (repo / "reports" / "new.json").write_text("{}")
+    (repo / "factory" / "__pycache__").mkdir()
+    (repo / "factory" / "__pycache__" / "m.pyc").write_text("")
+    assert not provenance.factory_identity(repo)["factory_commit"].endswith("+dirty")
+    (repo / "factory" / "new_module.py").write_text("x = 1\n")  # changes source_sha256 too
+    assert provenance.factory_identity(repo)["factory_commit"].endswith("+dirty")
