@@ -1,0 +1,74 @@
+"""Levels and certificate.json (PROMPT.md section 5).
+
+A task earns the highest level whose gates, and every lower level's gates, all pass. Only
+gate results produced for this exact package count: a missing or stale gate file is "not
+passed". Shipped tasks need SHIP_LEVEL or higher. G11 is a badge and G12 advisory; neither
+changes the level.
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from factory.evidence import provenance
+
+LEVELS = (
+    (0, ("G1",)),
+    (1, ("G2", "G3")),
+    (2, ("G4",)),
+    (3, ("G5",)),
+    (4, ("G6", "G7")),
+    (5, ("G8",)),
+    (6, ("G9", "G10")),
+)
+BADGE, ADVISORY = "G11", "G12"
+SHIP_LEVEL = 4
+
+
+def level(passed: dict[str, bool]) -> int | None:
+    """Highest level whose gates and all lower levels' gates passed; None below L0."""
+    earned = None
+    for lvl, gates in LEVELS:
+        if not all(passed.get(g) for g in gates):
+            break
+        earned = lvl
+    return earned
+
+
+def gate_results(task: Path, evidence: Path) -> dict[str, dict]:
+    """Each gate's result file for this package; stale files are reported, never counted."""
+    current = provenance.tree_sha256(task)
+    results = {}
+    for n in range(1, 13):
+        path = evidence / f"G{n}.json"
+        if not path.exists():
+            continue
+        data = json.loads(path.read_text())
+        fresh = data.get("provenance", {}).get("package_sha256") == current
+        results[f"G{n}"] = {
+            "pass": bool(data.get("pass")) and fresh,
+            "stale": not fresh,
+            "file": path.name,
+        }
+    return results
+
+
+def certify(task: Path, evidence: Path) -> dict:
+    results = gate_results(task, evidence)
+    passed = {g: r["pass"] for g, r in results.items()}
+    earned = level(passed)
+    g7 = json.loads((evidence / "G7.json").read_text()) if (evidence / "G7.json").exists() else {}
+    cert = {
+        "task": task.name,
+        "level": f"L{earned}" if earned is not None else None,
+        "ships": earned is not None and earned >= SHIP_LEVEL,
+        "gates": results,
+        "badge": results.get(BADGE, {}).get("pass", False),
+        "advisory": results.get(ADVISORY),
+        "mutation_scores": g7.get("scores"),
+        "provenance": provenance.provenance(task),
+    }
+    evidence.mkdir(parents=True, exist_ok=True)
+    (evidence / "certificate.json").write_text(json.dumps(cert, indent=1, sort_keys=True) + "\n")
+    return cert

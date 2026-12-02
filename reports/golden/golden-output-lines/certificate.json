@@ -1,0 +1,55 @@
+{
+ "advisory": null,
+ "badge": false,
+ "gates": {
+  "G1": {
+   "file": "G1.json",
+   "pass": true,
+   "stale": false
+  },
+  "G2": {
+   "file": "G2.json",
+   "pass": true,
+   "stale": false
+  },
+  "G3": {
+   "file": "G3.json",
+   "pass": true,
+   "stale": false
+  },
+  "G4": {
+   "file": "G4.json",
+   "pass": true,
+   "stale": false
+  },
+  "G5": {
+   "file": "G5.json",
+   "pass": true,
+   "stale": false
+  },
+  "G6": {
+   "file": "G6.json",
+   "pass": true,
+   "stale": false
+  },
+  "G7": {
+   "file": "G7.json",
+   "pass": true,
+   "stale": false
+  }
+ },
+ "level": "L4",
+ "mutation_scores": {
+  "raw": 0.5,
+  "triaged": 1.0
+ },
+ "provenance": {
+  "factory_commit": "cced4cdf2ed569765eb3999df67ca7f4a1ee049f+dirty",
+  "factory_source_sha256": "b0a9665731f9984e9fb0bfd86bdd48e791a52484a1825f943c7bd3ea19c2c79d",
+  "generated_by": "hand-written fixture",
+  "package": "golden-output-lines",
+  "package_sha256": "3438a121259f4be8a429dcc08b343b4b7fa45a6425e1e31c8e542f2dd16f8c98"
+ },
+ "ships": true,
+ "task": "golden-output-lines"
+}

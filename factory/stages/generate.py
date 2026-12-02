@@ -6,6 +6,8 @@ Agents are reached through one runner (AgentRunner, FakeAgentRunner or ScriptedR
 
 from __future__ import annotations
 
+import dataclasses
+import json
 import re
 import shutil
 from pathlib import Path
@@ -13,7 +15,8 @@ from pathlib import Path
 from factory import environment, packager
 from factory.evidence.ledger import Ledger
 from factory.gates import core as gates_core
-from factory.stages import mine, novelty, propose, repair, solve, spec, testgen
+from factory.gates import levels
+from factory.stages import harden, mine, novelty, propose, repair, solve, spec, testgen, wrong
 
 SUPERSEDED_REASON = (
     "asserts behaviour that a CHANGED requirement replaces (fails with the reference patch)"
@@ -33,6 +36,92 @@ def _failed_checks(results: list[dict]) -> list[str]:
     return [
         f"{r['gate']} {name}" for r in results for name, c in r["checks"].items() if not c["pass"]
     ]
+
+
+MAX_HARDEN_ROUNDS = 2
+
+
+def _upper_levels(
+    root,
+    runner,
+    config,
+    adapter,
+    card,
+    state,
+    task_spec,
+    task,
+    out_dir,
+    evidence_dir,
+    files,
+    known,
+    image,
+    regressions,
+    tar,
+    test_config,
+    ledger,
+) -> bool:
+    """After G1-G3: wrong implementations, G4-G7, the G7 hardening loop (new tests from agent B,
+    then G1-G3 and G4-G7 again), then the level. Ships only at SHIP_LEVEL or higher."""
+    cid = card["id"]
+    evidence = evidence_dir / task.name
+    wrong.make(runner, config, adapter, task, files, image, regressions, evidence / "wrong")
+    for hardening_round in range(MAX_HARDEN_ROUNDS + 1):
+        upper, _ = gates_core.validate(root, task, ["G4", "G5", "G6", "G7"], evidence_dir)
+        g7 = next(r for r in upper if r["gate"] == "G7")
+        others_pass = all(r["pass"] for r in upper if r["gate"] != "G7")
+        mutants = json.loads((evidence / "G7_mutants.json").read_text())["mutants"]
+        survivors = [m for m in mutants if not m["killed"] and not m["equivalent"]]
+        if g7["pass"] or not survivors or not others_pass or hardening_round == MAX_HARDEN_ROUNDS:
+            break
+        hardened = harden.harden(
+            runner,
+            config,
+            adapter,
+            state,
+            survivors,
+            card=card,
+            base_files=files,
+            known=known,
+            image=image,
+        )
+        if not hardened["ok"]:
+            ledger.rejected(
+                cid, "gates", ["hardening failed"] + hardened["problems"], gate_report=upper
+            )
+            break
+        state["tests"] = hardened["tests"]
+        task_spec = dataclasses.replace(
+            task_spec,
+            feature_tests=hardened["tests"],
+            fail_to_pass=hardened["fail_to_pass"],
+            pass_to_pass=regressions + hardened["pass_to_pass"],
+        )
+        task = packager.package(
+            task_spec,
+            out_dir,
+            config=config,
+            adapter=adapter,
+            pristine_tests_tar=tar,
+            test_config=test_config,
+        )
+        ledger.passed(cid, "packaged", hardening_round=hardening_round + 1)
+        lower, stale = gates_core.validate(root, task, ["G1", "G2", "G3"], evidence_dir)
+        if _failed_checks(lower) or stale:
+            upper = lower
+            break
+    cert = levels.certify(task, evidence)
+    if cert["ships"]:
+        ledger.passed(cid, "gates", task=task.name, level=cert["level"])
+        return True
+    ledger.rejected(
+        cid,
+        "gates",
+        [f"level {cert['level']} is below L{levels.SHIP_LEVEL}"] + _failed_checks(upper),
+        gate_report=upper,
+        certificate=cert,
+    )
+    shutil.rmtree(task)
+    return False
 
 
 def generate(
@@ -181,8 +270,27 @@ def generate(
                 results, stale = gates_core.validate(root, task, list(gates), evidence_dir)
                 failed = _failed_checks(results) + [f"stale evidence: {s}" for s in stale]
                 if not failed:
-                    ledger.passed(cid, "gates", task=task_id, repair_round=round_no)
-                    shipped.append(task_id)
+                    regressions = [t for t in stable if t not in superseded]
+                    if _upper_levels(
+                        root,
+                        runner,
+                        config,
+                        adapter,
+                        card,
+                        state,
+                        task_spec,
+                        task,
+                        out_dir,
+                        evidence_dir,
+                        files,
+                        known,
+                        image,
+                        regressions,
+                        tar,
+                        test_config,
+                        ledger,
+                    ):
+                        shipped.append(task_id)
                     break
                 if round_no == repair.MAX_ROUNDS:
                     ledger.rejected(cid, "gates", failed, gate_report=results)

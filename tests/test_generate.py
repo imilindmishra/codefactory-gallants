@@ -104,6 +104,13 @@ def stubbed(tmp_path, monkeypatch):
         return task
 
     monkeypatch.setattr(g.packager, "package", package)
+
+    def ships(*args):
+        card, task, ledger = args[4], args[7], args[-1]
+        ledger.passed(card["id"], "gates", task=task.name, level="L4")
+        return True
+
+    monkeypatch.setattr(g, "_upper_levels", ships)  # tested on its own below
     reports = tmp_path / "reports"
 
     def run(**kw):
@@ -284,7 +291,7 @@ def test_golden_replies_fixture_is_complete():
     replies = json.loads(
         (Path(__file__).parent / "fixtures" / "pipeline" / "golden_replies.json").read_text()
     )
-    assert set(replies) == {"propose", "spec", "solver_a", "testgen_b"}
+    assert set(replies) == {"propose", "spec", "solver_a", "testgen_b", "wrong_impl"}
 
 
 def test_aborted_run_still_writes_its_ledger_with_the_reason(stubbed):
@@ -362,3 +369,144 @@ def test_scripted_runs_write_only_under_build(tmp_path, given, result):
             _scripted_paths(tmp_path, *given)
     else:
         assert _scripted_paths(tmp_path, *given) == result
+
+
+# -- after G1-G3: wrong patches, G4-G7, hardening, certificate -------------------------------
+@pytest.fixture
+def upper(tmp_path, monkeypatch):
+    """Arguments for generate._upper_levels with every external step stubbed."""
+    from factory.evidence.ledger import Ledger
+    from factory.packager import TaskSpec
+
+    g = generate
+    evidence = tmp_path / "ev"
+    task = tmp_path / "out" / "widget-borders"
+    task.mkdir(parents=True)
+    monkeypatch.setattr(g.wrong, "make", lambda *a: {"R1": {"ok": True}})
+    survivors = {"n": 1}
+
+    def validate(root, task_dir, gates, evidence_dir):
+        survivor = survivors["n"] > 0 and "G7" in gates
+        if survivor:
+            mutants = [
+                {
+                    "killed": False,
+                    "equivalent": None,
+                    "family": "constant_swap",
+                    "path": "src/m.py",
+                    "line": 1,
+                    "original": "1",
+                    "mutated": "2",
+                }
+            ]
+        else:
+            mutants = [{"killed": True, "equivalent": None}]
+        (evidence / task_dir.name).mkdir(parents=True, exist_ok=True)
+        (evidence / task_dir.name / "G7_mutants.json").write_text(json.dumps({"mutants": mutants}))
+        ok = {n: not (n == "G7" and survivor) for n in gates}
+        return [
+            {"gate": n, "pass": ok[n], "checks": {"c": {"pass": ok[n], "detail": ""}}}
+            for n in gates
+        ], []
+
+    monkeypatch.setattr(g.gates_core, "validate", validate)
+    hardened = []
+
+    def harden(*a, **k):
+        hardened.append(a[4])
+        survivors["n"] = 0
+        return {
+            "ok": True,
+            "tests": {"tests/test_f.py": "x", "tests/test_h.py": "y"},
+            "fail_to_pass": ["tests/test_f.py::t", "tests/test_h.py::t"],
+            "pass_to_pass": [],
+        }
+
+    monkeypatch.setattr(g.harden, "harden", harden)
+    packaged = []
+
+    def package(spec, out_dir, **k):
+        packaged.append(spec)
+        return task
+
+    monkeypatch.setattr(g.packager, "package", package)
+    level = {"value": "L4", "ships": True}
+    monkeypatch.setattr(
+        g.levels, "certify", lambda t, e: {"level": level["value"], "ships": level["ships"]}
+    )
+    ledger = Ledger(tmp_path / "reports")
+    spec = TaskSpec(
+        task_id="widget-borders",
+        description="d",
+        instruction="i",
+        solution_patch="p",
+        feature_tests={},
+        fail_to_pass=[],
+        pass_to_pass=[],
+    )
+
+    def call():
+        return g._upper_levels(
+            tmp_path,
+            None,
+            {},
+            None,
+            {"id": "card-01"},
+            {"tests": {}, "instruction": "i", "requirements": []},
+            spec,
+            task,
+            tmp_path / "out",
+            evidence,
+            {},
+            set(),
+            "img",
+            ["tests/test_a.py::test_old"],
+            b"",
+            b"",
+            ledger,
+        )
+
+    return SimpleNamespace(
+        call=call,
+        survivors=survivors,
+        hardened=hardened,
+        packaged=packaged,
+        level=level,
+        ledger=ledger,
+        task=task,
+    )
+
+
+def test_survivors_are_hardened_then_the_task_ships_at_l4(upper):
+    assert upper.call() is True
+    assert len(upper.hardened) == 1 and upper.hardened[0][0]["original"] == "1"
+    spec = upper.packaged[0]
+    assert spec.fail_to_pass == ["tests/test_f.py::t", "tests/test_h.py::t"]
+    assert spec.pass_to_pass == ["tests/test_a.py::test_old"]
+    assert upper.ledger.funnel()["passed"]["gates"] == 1
+
+
+def test_no_survivors_ships_without_hardening(upper):
+    upper.survivors["n"] = 0
+    assert upper.call() is True and upper.hardened == [] and upper.packaged == []
+
+
+def test_below_l4_is_rejected_and_the_package_removed(upper):
+    upper.survivors["n"] = 0
+    upper.level.update(value="L3", ships=False)
+    assert upper.call() is False
+    rejection = upper.ledger.rejections()[0]
+    assert rejection["reasons"][0] == "level L3 is below L4"
+    assert not upper.task.exists()
+
+
+def test_failed_hardening_is_recorded(upper, monkeypatch):
+    monkeypatch.setattr(
+        generate.harden,
+        "harden",
+        lambda *a, **k: {"ok": False, "problems": ["no FILE blocks found"]},
+    )
+    upper.level.update(value="L3", ships=False)
+    assert upper.call() is False
+    reasons = [r for e in upper.ledger.rejections() for r in e["reasons"]]
+    assert "hardening failed" in reasons and "no FILE blocks found" in reasons

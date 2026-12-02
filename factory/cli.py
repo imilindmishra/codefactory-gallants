@@ -260,6 +260,19 @@ def cmd_wrong(root: Path, task_dir: Path, evidence_dir: Path, scripted: Path | N
     return 0 if ok else 1
 
 
+def cmd_certify(root: Path, task_dir: Path, evidence_dir: Path) -> int:
+    from factory.gates import levels
+
+    if not (task_dir / "task.toml").is_file():
+        raise UsageError(f"{task_dir} is not a task package (no task.toml)")
+    cert = levels.certify(task_dir, root / evidence_dir / task_dir.name)
+    for gate, result in sorted(cert["gates"].items(), key=lambda kv: int(kv[0][1:])):
+        state = "PASS" if result["pass"] else ("STALE" if result["stale"] else "FAIL")
+        print(f"{gate}: {state}")
+    print(f"CERTIFY: task={cert['task']} level={cert['level']} ships={cert['ships']}")
+    return 0 if cert["ships"] else 1
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="factory", description="Generates and validates Harbor feature-development tasks."
@@ -315,6 +328,10 @@ def build_parser() -> argparse.ArgumentParser:
     wr.add_argument("--evidence-dir", type=Path, default=Path("output/evidence"))
     wr.add_argument("--scripted", type=Path, help="hand-written replies per role (no model)")
     wr.set_defaults(func=cmd_wrong)
+    cert = sub.add_parser("certify", help="compute the level; writes certificate.json")
+    cert.add_argument("task_dir", type=Path)
+    cert.add_argument("--evidence-dir", type=Path, default=Path("output/evidence"))
+    cert.set_defaults(func=cmd_certify)
     val = sub.add_parser("validate", help="run gates on a task package; writes gate evidence")
     val.add_argument("task_dir", type=Path)
     val.add_argument(
