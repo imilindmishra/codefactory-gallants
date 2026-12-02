@@ -242,3 +242,19 @@ def record_fixture(
     }
     path.write_text(json.dumps(entry, indent=1, sort_keys=True) + "\n")
     return path
+
+
+class ScriptedRunner:
+    """Plays back hand-written replies per role, in order. For demonstrating the pipeline
+    without a model only: everything it produces is labelled `scripted` and is never shipped."""
+
+    def __init__(self, replies: dict[str, list[str]]):
+        self.replies = {role: list(texts) for role, texts in replies.items()}
+
+    def run(self, role: str, messages: list[dict]) -> AgentResult:
+        queue = self.replies.get(role) or []
+        if not queue:
+            raise CacheMiss(f"scripted run has no reply left for role {role}")
+        text = queue.pop(0)
+        key = hashlib.sha256(json.dumps([role, messages]).encode()).hexdigest()
+        return AgentResult(text, "scripted", "scripted", "scripted", False, 0.0, key)

@@ -5,14 +5,15 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import subprocess
 import sys
 from collections.abc import Sequence
 from pathlib import Path
 
 from factory import __version__, doctor, environment, mechanics, packager, probe
-from factory.agents.runner import AgentError
+from factory.agents.runner import AgentError, AgentRunner, ScriptedRunner
 from factory.gates import core as gates_core
-from factory.stages import mine, novelty, propose
+from factory.stages import generate, mine, novelty, propose
 
 CONFIG = "factory.toml"
 PLAN = "IMPLEMENTATION_PLAN.md"
@@ -130,6 +131,71 @@ def cmd_novelty(root: Path, seeds: bool) -> int:
     return 0
 
 
+def _check_repo(repo: Path, url: str, commit: str) -> None:
+    """--repo must be a checkout of exactly the base commit; a missing path is fetched."""
+    if not repo.exists():
+        repo.mkdir(parents=True)
+        for args in (
+            ["init", "-q"],
+            ["fetch", "-q", "--depth", "1", url, commit],
+            ["-c", "advice.detachedHead=false", "checkout", "-q", "FETCH_HEAD"],
+        ):
+            if subprocess.run(["git", "-C", str(repo), *args]).returncode:
+                raise UsageError(f"could not fetch {commit} from {url} into {repo}")
+    head = subprocess.run(
+        ["git", "-C", str(repo), "rev-parse", "HEAD"], capture_output=True, text=True
+    ).stdout.strip()
+    if head != commit:
+        raise UsageError(f"{repo} is at {head or 'no commit'}, not the base commit {commit}")
+
+
+def cmd_generate(
+    root: Path,
+    repo: Path | None,
+    commit: str | None,
+    tasks: int,
+    out: Path,
+    evidence_dir: Path,
+    reports_dir: Path,
+    scripted: Path | None,
+) -> int:
+    config = environment.load_config(root)
+    base = config["repo"]["base_commit"]
+    if commit and commit != base:
+        raise UsageError(f"--commit {commit} differs from [repo].base_commit {base}")
+    if repo is not None:
+        _check_repo(root / repo, config["repo"]["url"], base)
+    if scripted:
+        runner = ScriptedRunner(json.loads(scripted.read_text()))
+        if out == Path("output/tasks"):  # never let scripted output land where tasks ship
+            out, evidence_dir, reports_dir = (
+                Path("build/scripted/tasks"),
+                Path("build/scripted/evidence"),
+                Path("build/scripted/reports"),
+            )
+    else:
+        runner = AgentRunner(root, config)
+    try:
+        result = generate.generate(
+            root,
+            runner,
+            tasks=tasks,
+            out_dir=root / out,
+            evidence_dir=root / evidence_dir,
+            reports_dir=root / reports_dir,
+        )
+    except (AgentError, FileNotFoundError) as exc:
+        raise UsageError(str(exc)) from exc
+    print(f"funnel: {json.dumps(result['funnel']['passed'])}")
+    print(f"rejected: {json.dumps(result['funnel']['rejected'])}")
+    ok = len(result["shipped"]) >= tasks
+    print(
+        f"GENERATE: {'OK' if ok else 'SHORT'} {len(result['shipped'])}/{tasks} tasks "
+        f"{result['shipped']} -> {out}"
+    )
+    return 0 if ok else 1
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="factory", description="Generates and validates Harbor feature-development tasks."
@@ -166,6 +232,20 @@ def build_parser() -> argparse.ArgumentParser:
     nov = sub.add_parser("novelty", help="novelty gate; writes reports/novelty/<card>.json")
     nov.add_argument("--seeds", action="store_true", help="judge the brief's seed features")
     nov.set_defaults(func=cmd_novelty)
+    gen = sub.add_parser("generate", help="generate tasks end to end (cards to gated packages)")
+    gen.add_argument("--repo", type=Path, help="checkout to cross-check (fetched if missing)")
+    gen.add_argument("--commit", help="must equal [repo].base_commit in factory.toml")
+    gen.add_argument("--tasks", type=int, default=1)
+    gen.add_argument("--out", type=Path, default=Path("output/tasks"))
+    gen.add_argument("--evidence-dir", type=Path, default=Path("output/evidence"))
+    gen.add_argument("--reports-dir", type=Path, default=Path("reports"))
+    gen.add_argument(
+        "--scripted",
+        type=Path,
+        help="JSON of hand-written replies per role; demonstrates the pipeline "
+        "without a model; output defaults to build/scripted/ and is never shipped",
+    )
+    gen.set_defaults(func=cmd_generate)
     val = sub.add_parser("validate", help="run gates on a task package; writes gate evidence")
     val.add_argument("task_dir", type=Path)
     val.add_argument("--gates", default="G1,G2,G3", help="comma-separated, from G1,G2,G3")

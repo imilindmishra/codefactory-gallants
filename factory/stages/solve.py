@@ -181,7 +181,11 @@ def solve(
     files: dict[str, str],
     image: str,
     stable: list[str],
+    max_superseded: int = 0,
 ) -> dict:
+    """max_superseded > 0 only for specs with a CHANGED requirement: up to that many existing
+    stable tests may fail with the patch (they assert the old behaviour) and are returned as
+    `superseded`; any more, a collection error or an empty patch still fails the attempt."""
     msgs = messages(config, adapter, instruction, card, files)
     protected = (adapter.VENV_BIN.split("/", 1)[0],)
     attempts = []
@@ -196,9 +200,24 @@ def solve(
             attempt |= {"files": sorted(changed)} | check_in_container(
                 image, config["environment"]["workdir"], adapter, changed, stable
             )
+        failed = attempt.get("regressions_failed") or {}
+        superseded = sorted(failed)
+        tolerated = (
+            not attempt["ok"]
+            and attempt.get("patch")
+            and not attempt.get("error")
+            and not attempt.get("collection_errors")
+            and 0 < len(failed) <= max_superseded
+        )
         attempts.append({k: v for k, v in attempt.items() if k != "patch"})
-        if attempt["ok"]:
-            return {"ok": True, "patch": attempt["patch"], "attempts": attempts}
+        if attempt["ok"] or tolerated:
+            return {
+                "ok": True,
+                "patch": attempt["patch"],
+                "changed": changed,
+                "superseded": superseded if tolerated else [],
+                "attempts": attempts,
+            }
         msgs = [
             *msgs,
             {"role": "assistant", "content": reply.text},

@@ -51,7 +51,14 @@ class Ledger:
         for event in self.events:
             if not event["ok"]:
                 rejected[event["stage"]] += 1
-        repaired = sum(1 for e in self.events if e.get("repair_round"))
+        # One repair round = one re-packaging of a candidate after a repair.
+        repaired = len(
+            {
+                (e["card_id"], e["repair_round"])
+                for e in self.events
+                if e["stage"] == "packaged" and e.get("repair_round")
+            }
+        )
         return {"passed": counts, "rejected": rejected, "repair_rounds": repaired}
 
     def rejections(self) -> list[dict]:

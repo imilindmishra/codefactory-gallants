@@ -129,6 +129,9 @@ third_party_orgs = ["click-contrib"]
 # Solver A: attempts per card (each failed attempt is sent back with its errors).
 [solve]
 attempts = 3
+# Only for specs with a CHANGED requirement: how many existing tests may fail with the reference
+# patch (they assert the old behaviour) and move to superseded.json instead of pass_to_pass.
+max_superseded = 10
 
 # Test writer B: attempts per card (each rejected attempt is sent back with its problems).
 [testgen]

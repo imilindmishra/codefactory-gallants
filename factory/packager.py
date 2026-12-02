@@ -349,12 +349,18 @@ def build_from_spec_dir(root: Path, spec_dir: Path, out_dir: Path) -> Path:
     exported = environment.export_files(
         tag, config["environment"]["workdir"], [adapter.TESTS_DIR, adapter.TEST_CONFIG]
     )
-    tests = {k: v for k, v in exported.items() if k.startswith(adapter.TESTS_DIR + "/")}
+    tar, test_config = pristine_inputs(exported, adapter)
     return package(
         spec,
         out_dir,
         config=config,
         adapter=adapter,
-        pristine_tests_tar=deterministic_tar(tests),
-        test_config=exported[adapter.TEST_CONFIG],
+        pristine_tests_tar=tar,
+        test_config=test_config,
     )
+
+
+def pristine_inputs(exported: dict[str, bytes], adapter) -> tuple[bytes, bytes]:
+    """The pristine tests tarball and pytest config from files exported from the image."""
+    tests = {k: v for k, v in exported.items() if k.startswith(adapter.TESTS_DIR + "/")}
+    return deterministic_tar(tests), exported[adapter.TEST_CONFIG]

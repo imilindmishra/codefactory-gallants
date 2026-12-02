@@ -35,7 +35,7 @@ probe: $(INSTALLED)
 	$(FACTORY) probe
 
 generate: $(INSTALLED)
-	$(FACTORY) generate
+	$(FACTORY) generate --tasks 5
 
 reproduce: $(INSTALLED)
 	$(FACTORY) reproduce

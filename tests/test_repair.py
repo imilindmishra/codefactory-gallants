@@ -27,6 +27,7 @@ def test_funnel_counts_passes_and_rejections_per_stage(tmp_path):
         ledger.passed(cid, "proposed")
     ledger.passed("c1", "novel")
     ledger.rejected("c2", "novel", ["upstream hit: max_attempts in src/click/termui.py"])
+    ledger.passed("c1", "packaged", repair_round=1)
     ledger.passed("c1", "gates", repair_round=1)
     funnel = ledger.funnel()
     assert funnel["passed"]["proposed"] == 3 and funnel["passed"]["novel"] == 1
