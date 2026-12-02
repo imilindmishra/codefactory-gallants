@@ -175,6 +175,8 @@ def repair(
     nodeids, error = testgen.collect(image, workdir, adapter, tests)
     if error:
         return {"ok": False, "problems": [f"collection failed: {stable_text(error)}"]}
+    if thin := testgen.thin_requirements(nodeids, state["requirements"]):
+        return {"ok": False, "problems": thin}
     f2p, p2p = testgen.split_lists(nodeids, state["requirements"])
     new_state = {**state, "src": src, "tests": tests, "patch": patch}
     return {

@@ -309,3 +309,41 @@ def test_volatile_tool_output_gives_the_same_prompt_on_every_run():
     from factory.stages import solve as solve_stage
 
     assert "0x<addr>" in solve_stage.feedback(attempt)
+
+
+def test_thin_requirements_counts_collected_tests_per_new_requirement():
+    """4.13: G6 needs a wrong patch that passes some of its requirement's tests."""
+    reqs = [
+        {"id": "R1", "tag": "NEW"},
+        {"id": "R2", "tag": "NEW"},
+        {"id": "R3", "tag": "PRESERVED"},
+    ]
+    ids = ["t.py::test_r1_a[x]", "t.py::test_r1_a[y]", "t.py::test_r2_only", "t.py::test_r3_keep"]
+    problems = testgen.thin_requirements(ids, reqs)
+    assert len(problems) == 1 and problems[0].startswith("R2 (NEW) has 1 collected test")
+
+
+def test_a_new_requirement_with_one_test_is_sent_back(tmp_path, image_and_files):
+    start = GOLDEN_TESTS.index("@pytest.mark.parametrize(")
+    end = GOLDEN_TESTS.index("def test_r1_output_lines_includes_stderr_like_output")
+    thin = GOLDEN_TESTS[:start] + GOLDEN_TESTS[end:]  # R1 keeps one test
+    problem = "R1 (NEW) has 1 collected test(s); it needs at least 2 (parametrised cases count)"
+    tag, files = image_and_files
+    fixtures = tmp_path / "fixtures"
+    first = testgen.messages(CONFIG, ADAPTER, INSTRUCTION, CARD, files)
+    ar.record_fixture(fixtures, CONFIG, "testgen_b", first, block(thin))
+    retry = [
+        *first,
+        {"role": "assistant", "content": block(thin)},
+        {
+            "role": "user",
+            "content": f"Rejected:\n- {problem}\nReply again with every file in full.",
+        },
+    ]
+    ar.record_fixture(fixtures, CONFIG, "testgen_b", retry, block(GOLDEN_TESTS))
+    out = testgen.write_tests(
+        ar.FakeAgentRunner(tmp_path, CONFIG, fixtures), CONFIG, ADAPTER, SPEC, CARD, files,
+        KNOWN, tag,
+    )  # fmt: skip
+    assert out["ok"] and len(out["attempts"]) == 2
+    assert out["attempts"][0]["problems"] == [problem]

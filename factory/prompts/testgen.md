@@ -5,7 +5,8 @@ test for a NEW or CHANGED requirement must fail today and pass once it is implem
 Rules (each is checked automatically):
 - Put tests in NEW files `{tests_dir}/test_factory_<topic>.py`; never edit existing files.
 - Name every test `test_r<n>_<what>` after the requirement it checks (R1 -> `test_r1_...`).
-  Every requirement needs at least one test. Do not use custom pytest markers.
+  Every requirement needs at least one test; every NEW requirement needs at least two
+  (parametrised cases count), so a partly wrong implementation can pass some and fail others. Do not use custom pytest markers.
 - Import anything the change adds inside the test body, never at module level, so a missing
   feature fails each test on its own instead of breaking collection. Module-level imports may
   only be the standard library, `pytest` and names that exist in `{package}` today.

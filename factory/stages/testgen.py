@@ -264,6 +264,26 @@ def collect(image: str, workdir: str, adapter, files: dict[str, str]) -> tuple[l
     return ids, "" if p.returncode == 0 and ids else p.stdout[-2000:] + p.stderr[-1000:]
 
 
+# G6 needs a wrong patch that passes some of its requirement's tests and fails others, which a
+# requirement with a single test cannot show (M4 review 2, finding 2).
+MIN_TESTS_PER_NEW = 2
+
+
+def thin_requirements(nodeids: list[str], requirements: list[dict]) -> list[str]:
+    """Problems for NEW requirements with fewer than MIN_TESTS_PER_NEW collected tests."""
+    counts: dict[str, int] = {}
+    for nodeid in nodeids:
+        match = _TEST_NAME.match(nodeid.split("::")[-1].split("[")[0])
+        if match:
+            counts[f"R{match[1]}"] = counts.get(f"R{match[1]}", 0) + 1
+    return [
+        f"{r['id']} (NEW) has {counts.get(r['id'], 0)} collected test(s); it needs at least"
+        f" {MIN_TESTS_PER_NEW} (parametrised cases count)"
+        for r in requirements
+        if r["tag"] == "NEW" and counts.get(r["id"], 0) < MIN_TESTS_PER_NEW
+    ]
+
+
 def split_lists(nodeids: list[str], requirements: list[dict]) -> tuple[list[str], list[str]]:
     tags = {r["id"]: r["tag"] for r in requirements}
     f2p, p2p = [], []
@@ -323,6 +343,8 @@ def write_tests(
             nodeids, error = collect(image, config["environment"]["workdir"], adapter, written)
             if error:
                 problems.append(f"collection failed on the base checkout:\n{stable_text(error)}")
+            else:
+                problems += thin_requirements(nodeids, spec["requirements"])
         attempts.append(
             {"cache_key": reply.cache_key, "files": sorted(written), "problems": problems}
         )

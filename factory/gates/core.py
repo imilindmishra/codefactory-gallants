@@ -379,10 +379,9 @@ def g6(task: Path, evidence: Path, prov: dict) -> dict:
     # The wrong patches live outside the package: hash them in, so changing one makes G6 stale.
     prov = prov | {"inputs": provenance.input_hashes(evidence, wrong_impl.inputs(task))}
     results = wrong_impl.run(task, evidence, image)
-    nop = wrong_impl.nop_records(evidence)
-    record = {"provenance": prov, "results": results, "nop": nop}
+    record = {"provenance": prov, "results": results}
     (evidence / "G6_runs.json").write_text(json.dumps(record, indent=1, sort_keys=True) + "\n")
-    return wrong_impl.judge(results, nop) | {"provenance": prov}
+    return wrong_impl.judge(results) | {"provenance": prov}
 
 
 def g7(task: Path, evidence: Path, prov: dict, adapter, workdir: str, root: Path) -> dict:

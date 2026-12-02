@@ -9,35 +9,31 @@ from factory.agents.runner import ScriptedRunner
 from factory.gates import wrong_impl
 from factory.stages import wrong
 
-R1A, R1B, R2A, REG = (
+R1A, R1B, R2A, R2B, REG = (
     "tests/t.py::test_r1_a",
     "tests/t.py::test_r1_b",
     "tests/t.py::test_r2_a",
+    "tests/t.py::test_r2_b",
     "tests/test_old.py::test_x",
 )
 
 
 def good():
+    """Each wrong patch fails one of its requirement's two tests and passes the other."""
+    base = {R1A: "passed", R1B: "passed", R2A: "passed", R2B: "passed", REG: "passed"}
     return {
-        "R1": {
-            "present": True,
-            "reward": 0.67,
-            "tests": {R1A: "failed", R1B: "passed", R2A: "passed", REG: "passed"},
-        },
-        "R2": {
-            "present": True,
-            "reward": 0.67,
-            "tests": {R1A: "passed", R1B: "passed", R2A: "failed", REG: "passed"},
-        },
+        "R1": {"present": True, "reward": 0.8, "tests": base | {R1A: "failed"}},
+        "R2": {"present": True, "reward": 0.8, "tests": base | {R2A: "failed"}},
     }
 
 
 MISSING = {"outcome": "failed", "kind": "missing_symbol", "type": "AttributeError"}
-NOP = {R1A: MISSING, R1B: MISSING, R2A: MISSING}
+STUB = {"outcome": "failed", "kind": "exception", "type": "NotImplementedError"}
+PARTLY = ["each_wrong_patch_partly_implements_its_requirement"]
 
 
-def failed(results, nop=NOP):
-    return sorted(n for n, c in wrong_impl.judge(results, nop)["checks"].items() if not c["pass"])
+def failed(results):
+    return sorted(n for n, c in wrong_impl.judge(results)["checks"].items() if not c["pass"])
 
 
 def test_each_wrong_patch_caught_by_its_own_requirement_passes():
@@ -58,12 +54,10 @@ def plant(rid, **tests):
         (plant("R1", **{R1A: "passed"}), ["each_wrong_patch_is_caught_by_its_requirement"]),
         (plant("R1", **{R2A: "failed"}), ["each_wrong_patch_breaks_only_its_requirement"]),
         (plant("R2", **{REG: "failed"}), ["each_wrong_patch_breaks_only_its_requirement"]),
-        # M4 review 3: an empty patch fails its requirement's tests exactly as no patch does.
-        (plant("R2", **{R2A: MISSING}), ["each_wrong_patch_differs_from_no_patch"]),
-        (
-            plant("R1", **{R1A: MISSING, R1B: dict(MISSING)}),
-            ["each_wrong_patch_differs_from_no_patch"],
-        ),
+        # M4 reviews 1 and 2: a wrong patch must pass some of its requirement's tests.
+        (plant("R2", **{R2A: MISSING, R2B: dict(MISSING)}), PARTLY),
+        (plant("R1", **{R1A: STUB, R1B: dict(STUB)}), PARTLY),
+        (plant("R1", **{R1A: "failed", R1B: "failed"}), PARTLY),
     ],
     ids=[
         "one-requirement-without-wrong-patch",
@@ -71,8 +65,9 @@ def plant(rid, **tests):
         "wrong-patch-uncaught",
         "breaks-another-requirement",
         "breaks-a-regression",
-        "no-op-patch-same-as-no-patch",
-        "feature-deleting-patch-same-as-no-patch",
+        "no-op-or-deleted-feature",
+        "not-implemented-stub",
+        "return-empty-stub",
     ],
 )
 def test_g6_catches_planted_failure(results, caught_by):
@@ -124,10 +119,6 @@ def test_wrong_stage_keeps_only_patches_that_spare_the_repos_own_tests(tmp_path,
     assert out["R1"]["ok"] and (tmp_path / "wrong" / "R1.patch").read_text() == "PATCH-R1"
     assert not out["R2"]["ok"] and "breaks the repo's own tests" in out["R2"]["problems"][0]
     assert not (tmp_path / "wrong" / "R2.patch").exists()
-
-
-def test_without_g2_nop_evidence_plausibility_is_unproven():
-    assert failed(good(), nop=None) == ["each_wrong_patch_differs_from_no_patch"]
 
 
 def test_run_replays_each_wrong_patch_and_keeps_full_records(tmp_path, monkeypatch):
