@@ -13,7 +13,9 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import os
+import socket
 import time
 import urllib.error
 import urllib.request
@@ -70,16 +72,34 @@ def http_transport(url: str, headers: dict, body: dict, attempts: int = 3) -> di
                 time.sleep(2**attempt * 5)
                 continue
             raise AgentError(f"{url} answered HTTP {exc.code}") from None
+        except TimeoutError:
+            # The request may have reached the provider and been billed: never resend it.
+            raise AgentError(f"{url} timed out; not retried (it may have been billed)") from None
         except urllib.error.URLError as exc:
-            if attempt + 1 < attempts:
+            if isinstance(exc.reason, TimeoutError | socket.timeout):
+                raise AgentError(
+                    f"{url} timed out; not retried (it may have been billed)"
+                ) from None
+            if attempt + 1 < attempts:  # connection never made: safe to retry
                 time.sleep(2**attempt * 5)
                 continue
             raise AgentError(f"{url} unreachable: {exc.reason}") from None
     raise AgentError(f"{url}: no answer after {attempts} attempts")
 
 
-def cache_key(model: str, messages: list[dict], params: dict) -> str:
-    blob = json.dumps({"model": model, "messages": messages, "params": params}, sort_keys=True)
+def cache_key(route: Route, messages: list[dict], params: dict) -> str:
+    """Provider and endpoint are part of the key: the same model name at another endpoint is a
+    different model (agent C's vendor label depends on it)."""
+    blob = json.dumps(
+        {
+            "provider": route.provider,
+            "base_url": route.base_url,
+            "model": route.model,
+            "messages": messages,
+            "params": params,
+        },
+        sort_keys=True,
+    )
     return hashlib.sha256(blob.encode()).hexdigest()
 
 
@@ -127,7 +147,22 @@ class AgentRunner:
 
     def budget_usd(self) -> float:
         raw = self.env.get("FACTORY_BUDGET_USD")
-        return float(raw) if raw else float(self.config.get("budget", {}).get("usd", 0.0))
+        try:
+            value = float(raw) if raw else float(self.config.get("budget", {}).get("usd", 0.0))
+        except ValueError:
+            raise AgentError(f"budget {raw!r} is not a number") from None
+        if not math.isfinite(value) or value < 0:
+            raise AgentError(f"budget must be a finite, non-negative number of USD, not {value}")
+        return value
+
+    def estimate_usd(self, model: str, messages: list[dict], params: dict) -> float:
+        """An upper bound for one call: about 1 token per 2 bytes of request (real tokenizers
+        average 3-4), plus every output token max_tokens allows, at the model's prices."""
+        if not params.get("max_tokens"):
+            raise AgentError("max_tokens must be set for every role so the budget can be enforced")
+        prompt_tokens = math.ceil(len(json.dumps(messages).encode()) / 2)
+        usage = {"prompt_tokens": prompt_tokens, "completion_tokens": params["max_tokens"]}
+        return self.price(model, usage)
 
     def spent_usd(self) -> float:
         if not self.cost_log.exists():
@@ -147,7 +182,7 @@ class AgentRunner:
     def run(self, role: str, messages: list[dict]) -> AgentResult:
         route = self.route(role)
         params = self.params(role)
-        key = cache_key(route.model, messages, params)
+        key = cache_key(route, messages, params)
         entry_path = self.cache_dir / f"{key}.json"
         if entry_path.exists():
             entry = json.loads(entry_path.read_text())
@@ -164,18 +199,24 @@ class AgentRunner:
         api_key = self.env.get(route.api_key_env)
         if not api_key:
             raise AgentError(f"environment variable {route.api_key_env} is not set")
-        if self.spent_usd() >= self.budget_usd():
+        spent, budget = self.spent_usd(), self.budget_usd()
+        estimate = self.estimate_usd(route.model, messages, params)
+        if spent + estimate > budget:
             self._record_budget_stop()
-            raise BudgetExceeded(f"spent {self.spent_usd():.2f} of {self.budget_usd():.2f} USD")
+            raise BudgetExceeded(
+                f"spent {spent:.2f} + this call up to {estimate:.2f} exceeds {budget:.2f} USD"
+            )
         body = {"model": route.model, "messages": messages, **params}
         headers = {"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"}
         response = self.transport(f"{route.base_url}/chat/completions", headers, body)
+        # Log what the provider billed before anything else can fail.
+        usage = response.get("usage", {}) if isinstance(response, dict) else {}
+        cost = self.price(route.model, usage)
+        self._log_cost(role, route, key, cost, usage)
         try:
             text = response["choices"][0]["message"]["content"]
         except (KeyError, IndexError, TypeError):
             raise AgentError(f"unexpected response shape from {route.base_url}") from None
-        usage = response.get("usage", {})
-        cost = self.price(route.model, usage)
         self.cache_dir.mkdir(parents=True, exist_ok=True)
         entry = {
             "role": role,
@@ -186,8 +227,11 @@ class AgentRunner:
             "usage": usage,
         }
         entry_path.write_text(json.dumps(entry, indent=1, sort_keys=True) + "\n")
-        # Only paid calls are logged: cache hits cost nothing, and replaying must not change
-        # the log (make verify replays from cache and must leave the tree clean).
+        return AgentResult(text, route.model, route.provider, route.label, False, cost, key)
+
+    def _log_cost(self, role: str, route: Route, key: str, cost: float, usage: dict) -> None:
+        """Only paid calls are logged: cache hits cost nothing, and replaying must not change
+        the log (make verify replays from cache and must leave the tree clean)."""
         self.cost_log.parent.mkdir(parents=True, exist_ok=True)
         line = {
             "role": role,
@@ -200,7 +244,6 @@ class AgentRunner:
         }
         with self.cost_log.open("a") as f:
             f.write(json.dumps(line, sort_keys=True) + "\n")
-        return AgentResult(text, route.model, route.provider, route.label, False, cost, key)
 
     def _record_budget_stop(self) -> None:
         blocked = self.root / "BLOCKED.md"
@@ -229,7 +272,7 @@ def record_fixture(
     """Write the recorded output FakeAgentRunner will return for exactly this request."""
     runner = AgentRunner(Path("."), config, replay=True, cache_dir=fixtures, env={})
     route, params = runner.route(role), runner.params(role)
-    path = fixtures / f"{cache_key(route.model, messages, params)}.json"
+    path = fixtures / f"{cache_key(route, messages, params)}.json"
     fixtures.mkdir(parents=True, exist_ok=True)
     entry = {
         "role": role,

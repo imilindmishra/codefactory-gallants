@@ -94,7 +94,10 @@ def test_cache_key_covers_model_and_parameters(tmp_path, change):
     base = make(tmp_path).run("propose", MSGS).cache_key
     other = make(tmp_path, cfg=config(**change)).run("propose", MSGS).cache_key
     assert base != other
-    assert ar.cache_key("m", MSGS, {}) != ar.cache_key("m", [{"role": "user", "content": "x"}], {})
+    route = make(tmp_path).route("propose")
+    assert ar.cache_key(route, MSGS, {}) != ar.cache_key(
+        route, [{"role": "user", "content": "x"}], {}
+    )
 
 
 def test_cost_log_records_each_paid_call_without_secrets(tmp_path):
@@ -196,3 +199,90 @@ def test_real_config_has_every_role_and_no_hard_coded_model():
         assert role["provider"] in cfg["providers"]
     source = (REPO / "factory" / "agents" / "runner.py").read_text()
     assert "gpt" not in source.lower() and "claude" not in source.lower()
+
+
+# -- 3.10: budget and cache correctness ------------------------------------------------------
+def test_single_call_that_could_blow_the_budget_is_refused(tmp_path):
+    """M3 review: one call cost 100 USD under a 1 USD budget. The bound uses max_tokens."""
+    cfg = config(max_tokens=10_000_000)  # 10M output tokens at 10 USD/Mtok = 100 USD
+    t = FakeTransport()
+    with pytest.raises(ar.BudgetExceeded, match="this call up to 100"):
+        make(tmp_path, t, cfg=cfg).run("propose", MSGS)
+    assert t.calls == []
+
+
+def test_estimate_is_an_upper_bound_for_the_call(tmp_path):
+    runner = make(tmp_path)
+    params = runner.params("propose")
+    estimate = runner.estimate_usd("model-a", MSGS, params)
+    worst = runner.price(
+        "model-a",
+        {"prompt_tokens": len(json.dumps(MSGS)) // 4, "completion_tokens": params["max_tokens"]},
+    )
+    assert estimate >= worst > 0
+
+
+def test_billed_call_with_a_malformed_reply_is_still_logged(tmp_path):
+    def malformed(url, headers, body):
+        return {"usage": {"prompt_tokens": 1000, "completion_tokens": 1000}, "oops": True}
+
+    runner = make(tmp_path, transport=malformed)
+    with pytest.raises(ar.AgentError, match="unexpected response shape"):
+        runner.run("propose", MSGS)
+    assert runner.spent_usd() == pytest.approx((1000 * 2.0 + 1000 * 10.0) / 1e6)
+
+
+def test_same_model_name_at_another_provider_is_a_cache_miss(tmp_path):
+    cfg = config()
+    cfg["roles"]["other"] = {**cfg["roles"]["propose"], "provider": "secondary"}
+    t = FakeTransport()
+    runner = make(tmp_path, t, env={"KEY_A": SECRET, "KEY_B": "kb"}, cfg=cfg)
+    runner.run("propose", MSGS)
+    second = runner.run("other", MSGS)
+    assert not second.cached and second.provider == "secondary" and len(t.calls) == 2
+
+
+@pytest.mark.parametrize(
+    "budget", ["inf", "nan", "-1", "lots"], ids=["inf", "nan", "negative", "text"]
+)
+def test_budget_must_be_finite_and_non_negative(tmp_path, budget):
+    runner = make(tmp_path, env={"KEY_A": SECRET, "FACTORY_BUDGET_USD": budget})
+    with pytest.raises(ar.AgentError, match="budget"):
+        runner.run("propose", MSGS)
+
+
+def test_role_without_max_tokens_is_refused(tmp_path):
+    with pytest.raises(ar.AgentError, match="max_tokens must be set"):
+        make(tmp_path, cfg=config(max_tokens=None)).run("propose", MSGS)
+
+
+def test_timeout_is_not_retried(monkeypatch):
+    import urllib.request
+
+    calls = []
+
+    def urlopen(req, timeout):
+        calls.append(req)
+        raise TimeoutError("read timed out")
+
+    monkeypatch.setattr(urllib.request, "urlopen", urlopen)
+    with pytest.raises(ar.AgentError, match="not retried"):
+        ar.http_transport("https://x.invalid/v1/chat/completions", {}, {})
+    assert len(calls) == 1
+
+
+def test_connection_refused_is_retried(monkeypatch):
+    import urllib.error
+    import urllib.request
+
+    calls = []
+
+    def urlopen(req, timeout):
+        calls.append(req)
+        raise urllib.error.URLError(ConnectionRefusedError("refused"))
+
+    monkeypatch.setattr(urllib.request, "urlopen", urlopen)
+    monkeypatch.setattr(ar.time, "sleep", lambda s: None)
+    with pytest.raises(ar.AgentError, match="unreachable"):
+        ar.http_transport("https://x.invalid/v1/chat/completions", {}, {})
+    assert len(calls) == 3
