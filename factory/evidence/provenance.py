@@ -36,6 +36,12 @@ CODE_PATHS = (
 )
 
 
+# Replay data a live run adds itself (one file per new model call): new files here do not make
+# the factory dirty, or a live run would discard its own evidence (M4 review 4). Edits to
+# committed cache files still do.
+RUN_WRITES = "cache/llm"
+
+
 def factory_identity(repo: Path = FACTORY.parent) -> dict:
     """The factory commit (+dirty if anything under CODE_PATHS differs from it, including new
     untracked files there) and a hash of the factory's own Python source, which stays
@@ -46,7 +52,8 @@ def factory_identity(repo: Path = FACTORY.parent) -> dict:
         return p.stdout.strip() if p.returncode == 0 else ""
 
     commit = git("rev-parse", "HEAD") or "unknown"
-    if git("status", "--porcelain", "--untracked-files=all", "--", *CODE_PATHS):
+    changes = git("status", "--porcelain", "--untracked-files=all", "--", *CODE_PATHS)
+    if any(not line.startswith(f"?? {RUN_WRITES}/") for line in changes.splitlines()):
         commit += "+dirty"
     return {"factory_commit": commit, "factory_source_sha256": source_sha256()}
 

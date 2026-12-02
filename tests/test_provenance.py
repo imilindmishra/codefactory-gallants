@@ -152,3 +152,13 @@ def test_untracked_files_in_code_paths_are_dirty_but_ignored_ones_and_evidence_a
     assert not provenance.factory_identity(repo)["factory_commit"].endswith("+dirty")
     (repo / "factory" / "new_module.py").write_text("x = 1\n")  # changes source_sha256 too
     assert provenance.factory_identity(repo)["factory_commit"].endswith("+dirty")
+
+
+def test_a_live_runs_own_cache_writes_do_not_make_it_dirty(repo):
+    """M4 review 4, finding 2: AgentRunner writes cache/llm/<key>.json during generate."""
+    (repo / "cache" / "llm" / "new-call.json").write_text("{}")
+    (repo / "cache" / "llm" / "sub").mkdir()
+    (repo / "cache" / "llm" / "sub" / "x.json").write_text("{}")
+    assert not provenance.factory_identity(repo)["factory_commit"].endswith("+dirty")
+    edited(repo, "cache/llm")  # rewriting a committed reply still counts
+    assert provenance.factory_identity(repo)["factory_commit"].endswith("+dirty")
