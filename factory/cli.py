@@ -336,6 +336,25 @@ def cmd_verify(root: Path, tasks_dir: Path, evidence_dir: Path, expect: str | No
     return 0 if ok else 1
 
 
+def cmd_reproduce(root: Path, tasks_dir: Path, scratch: Path, scripted: Path | None) -> int:
+    from factory import reproduce
+
+    if not str(scratch).startswith("build"):
+        raise UsageError(f"--scratch must stay under build/ (it is deleted first), not {scratch}")
+    config = environment.load_config(root)
+    if scripted:
+        runner = ScriptedRunner(json.loads(scripted.read_text()))
+    else:
+        # Cache only: a reproduction never calls a model, and a miss is a failure.
+        runner = AgentRunner(root, config, replay=True)
+    try:
+        ok, line, _ = reproduce.run(root, root / tasks_dir, root / scratch, runner)
+    except AgentError as exc:
+        ok, line = False, f"REPRODUCE: FAIL {type(exc).__name__}: {exc}"
+    print(" ".join(line.split()))
+    return 0 if ok else 1
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="factory", description="Generates and validates Harbor feature-development tasks."
@@ -409,6 +428,13 @@ def build_parser() -> argparse.ArgumentParser:
     ver.add_argument("--evidence-dir", type=Path, default=Path("output/evidence"))
     ver.add_argument("--expect", help="number of tasks (default: [select].tasks)")
     ver.set_defaults(func=cmd_verify)
+    rep = sub.add_parser(
+        "reproduce", help="rebuild the shipped packages from the LLM cache; compare hashes"
+    )
+    rep.add_argument("--tasks-dir", type=Path, default=Path("output/tasks"))
+    rep.add_argument("--scratch", type=Path, default=Path("build/reproduce"))
+    rep.add_argument("--scripted", type=Path, help="hand-written replies instead of the cache")
+    rep.set_defaults(func=cmd_reproduce)
     val = sub.add_parser("validate", help="run gates on a task package; writes gate evidence")
     val.add_argument("task_dir", type=Path)
     val.add_argument(
