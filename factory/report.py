@@ -49,18 +49,58 @@ def _table(head: list[str], rows: list[list[str]]) -> str:
     return f"<table><tr>{th}</tr>{trs}</table>"
 
 
+def standing(task: Path, evidence: Path) -> dict:
+    """What the evidence says about this package today (8.6): every gate's freshness recomputed as
+    certify does it, the level that fresh evidence earns now, and whether the certificate on
+    disk is fresh and agrees. A package changed after certification never shows as shipping."""
+    from factory.evidence import provenance
+    from factory.gates import levels
+
+    gates = levels.gate_results(task, evidence)
+    now = levels.level({g: r["pass"] for g, r in gates.items()})
+    cert = _json(evidence / "certificate.json", {})
+    cert_fresh = bool(cert) and provenance.fresh(
+        cert.get("provenance") or {}, provenance.tree_sha256(task), evidence
+    )
+    level_now = f"L{now}" if now is not None else None
+    agrees = cert_fresh and cert.get("level") == level_now
+    ships = agrees and bool(cert.get("ships")) and now is not None and now >= levels.SHIP_LEVEL
+    return {"gates": gates, "level_now": level_now, "cert": cert, "cert_fresh": cert_fresh,
+            "agrees": agrees, "ships": ships}  # fmt: skip
+
+
+def _level_cell(st: dict) -> str:
+    cert = st["cert"]
+    if not cert:
+        return '<span class="fail">no certificate: does not ship</span>'
+    if not st["cert_fresh"]:
+        return (
+            f'<span class="fail">stale: does not ship</span> (the certificate says '
+            f"{escape(str(cert.get('level')))} for a package or factory that has changed)"
+        )
+    if not st["agrees"]:
+        return (
+            f'<span class="fail">does not ship</span>: the certificate says '
+            f"{escape(str(cert.get('level')))}, fresh evidence now earns "
+            f"{escape(str(st['level_now']))}; rerun certify"
+        )
+    if st["ships"]:
+        return f"{escape(str(cert.get('level')))} (ships)"
+    return f'{escape(str(cert.get("level")))} <span class="fail">(does not ship)</span>'
+
+
 def card(task: Path, evidence: Path) -> str:
     """One task's quality card from its package and its evidence dir."""
     meta = tomllib.loads((task / "task.toml").read_text()).get("metadata", {})
     instruction = (task / "instruction.md").read_text()
     title = instruction.splitlines()[0].lstrip("# ").strip() if instruction else task.name
-    cert = _json(evidence / "certificate.json", {})
+    st = standing(task, evidence)
+    cert = st["cert"]
     f2p = _json(task / "tests" / "fail_to_pass.json", [])
     p2p = _json(task / "tests" / "pass_to_pass.json", [])
     facts = [
         ["Task", f"<code>{escape(task.name)}</code>"],
-        ["Level", escape(str(cert.get("level")))
-         + (" (ships)" if cert.get("ships") else ' <span class="fail">(does not ship)</span>')],
+        ["Level", _level_cell(st)],
         ["Subsystem", escape(str(meta.get("subsystem", "")))],
         ["Target mistake", escape(str(meta.get("target_mistake", "")))],
         ["Made by", escape(str(meta.get("generated_by", "")))],
@@ -74,21 +114,22 @@ def card(task: Path, evidence: Path) -> str:
     gates = []
     for n in range(1, 13):
         name = f"G{n}"
-        g = (cert.get("gates") or {}).get(name)
-        data = _json(evidence / f"{name}.json", {})
-        failing = [c for c, v in (data.get("checks") or {}).items() if not v.get("pass")]
+        g = st["gates"].get(name)
         note = ("badge" if name == "G11" else "advisory") if name in ("G11", "G12") else ""
-        if g is not None and data and bool(data.get("pass")) != g["pass"] and not g.get("stale"):
-            # The certificate is the verdict; a gate rerun after it is shown, never merged in.
-            note += f" {name}.json now says {'pass' if data.get('pass') else 'fail'}: rerun certify"
+        # Failing checks only from a fresh gate file: a stale one describes another package.
+        failing = []
+        if g is not None and not g["stale"]:
+            data = _json(evidence / f"{name}.json", {})
+            failing = [c for c, v in (data.get("checks") or {}).items() if not v.get("pass")]
         gates.append([
             name,
-            _verdict(None if g is None else g["pass"], bool(g and g.get("stale"))),
+            _verdict(None if g is None else g["pass"], bool(g and g["stale"])),
             escape(", ".join(failing)) or '<span class="muted">-</span>',
             note,
         ])  # fmt: skip
     body = _table(["", ""], facts) + "<h2>Requirements</h2>" + _table(["Id", "Tag", "Text"], reqs)
-    body += "<h2>Gates</h2>" + _table(["Gate", "Result", "Failing checks", ""], gates)
+    body += "<h2>Gates (freshness checked now)</h2>"
+    body += _table(["Gate", "Result", "Failing checks", ""], gates)
     body += _mutation(evidence) + _independent(evidence)
     return _page(title, body)
 

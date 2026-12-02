@@ -2,6 +2,8 @@
 
 import json
 
+import pytest
+
 from factory import report
 
 INSTRUCTION = """# Add `widget` to `pkg`
@@ -33,11 +35,6 @@ def make_task(tmp_path, cert, gates):
     return task, ev
 
 
-CERT = {
-    "level": "L4", "ships": True, "provenance": {"factory_commit": "f" * 40},
-    "gates": {"G1": {"pass": True, "stale": False}, "G6": {"pass": True, "stale": True},
-              "G7": {"pass": False, "stale": False}, "G8": {"pass": False, "stale": False}},
-}  # fmt: skip
 G7 = {
     "pass": False, "scores": {"raw": 0.8, "triaged": 0.85},
     "checks": {"triaged_kill_rate_at_least_90_percent": {"pass": False, "detail": {
@@ -46,20 +43,78 @@ G7 = {
 }  # fmt: skip
 
 
-def test_the_card_shows_the_certificate_and_every_gate_from_the_json(tmp_path):
-    task, ev = make_task(tmp_path, CERT, {"G7": G7, "G8": {"pass": True, "checks": {}}})
+@pytest.fixture
+def fresh_by_package(monkeypatch):
+    """Freshness by package hash only: the factory-commit half of `fresh` needs a clean tree,
+    which a test run cannot promise. Package changes are what 8.6 is about."""
+    from factory.evidence import provenance
+
+    monkeypatch.setattr(
+        provenance, "fresh",
+        lambda prov, sha, ev, source=None: prov.get("package_sha256") == sha,
+    )  # fmt: skip
+    monkeypatch.setattr(provenance, "source_sha256", lambda: "src")
+
+
+def certified(tmp_path, gates_pass, level="L4", ships=True):
+    """A package whose gate files and certificate were written for its current content."""
+    from factory.evidence import provenance
+
+    task, ev = make_task(tmp_path, {}, {})
+    prov = {"package_sha256": provenance.tree_sha256(task), "factory_commit": "f" * 40}
+    from factory.gates import levels
+
+    for name, ok in gates_pass.items():
+        data = G7 if name == "G7" else {"pass": ok, "checks": {"c": {"pass": ok}}}
+        # G5 and G6 count only with exactly the inputs they depend on recorded (M4 review 2).
+        needed = levels.required_inputs(task, name) or set()
+        gate_prov = prov | {"inputs": dict.fromkeys(needed)}
+        (ev / f"{name}.json").write_text(json.dumps(data | {"pass": ok, "provenance": gate_prov}))
+    (ev / "certificate.json").write_text(
+        json.dumps({"level": level, "ships": ships, "provenance": prov})
+    )
+    return task, ev
+
+
+L4 = {"G1": True, "G2": True, "G3": True, "G4": True, "G5": True, "G6": True, "G7": True}
+
+
+def test_a_fresh_certificate_that_agrees_ships(tmp_path, fresh_by_package):
+    task, ev = certified(tmp_path, L4)
     html = report.card(task, ev)
+    assert "L4 (ships)" in html and '<td>G9</td><td><span class="muted">not run</span>' in html
     assert "<code>widget</code>" in html and "<code>pkg</code>" in html  # code spans
     assert "&lt;b&gt;1&lt;/b&gt;" in html and "<b>1</b>" not in html  # task text is escaped
-    assert (
-        "L4 (ships)" in html and "off by one" in html and "2 fail-to-pass, 1 pass-to-pass" in html
-    )
-    assert '<td>G6</td><td><span class="fail">stale</span>' in html  # stale is never a pass
-    assert '<td>G9</td><td><span class="muted">not run</span>' in html
-    assert "triaged_kill_rate_at_least_90_percent" in html and "x = &lt;2&gt;" in html
-    assert "raw 0.8, triaged 0.85: 17 of 20 killed" in html
-    # A gate rerun after the certificate is shown as such, never merged into the verdict.
-    assert "G8.json now says pass: rerun certify" in html
+    assert "off by one" in html and "2 fail-to-pass, 1 pass-to-pass" in html
+
+
+def test_a_package_changed_after_certification_does_not_ship(tmp_path, fresh_by_package):
+    """M8 review 1: 1. The reviewer edited solve.sh and added a requirement; the card said
+    "L4 (ships)"."""
+    task, ev = certified(tmp_path, L4)
+    (task / "solution").mkdir()
+    (task / "solution" / "solve.sh").write_text("echo tampered\n")
+    html = report.card(task, ev)
+    assert "(ships)" not in html and "stale: does not ship" in html
+    assert '<td>G1</td><td><span class="fail">stale</span>' in html
+
+
+def test_failing_checks_come_only_from_fresh_gate_files(tmp_path, fresh_by_package):
+    """M8 review 1: 2. The verdict and the failing checks must describe the same evidence."""
+    task, ev = certified(tmp_path, L4 | {"G7": False}, level="L4")
+    html = report.card(task, ev)
+    assert "(ships)" not in html and "fresh evidence now earns L3" in html
+    assert "triaged_kill_rate_at_least_90_percent" in html  # G7 is fresh: its failing check shows
+    assert "raw 0.8, triaged 0.85: 17 of 20 killed" in html and "x = &lt;2&gt;" in html
+    (task / "instruction.md").write_text(INSTRUCTION + "- **R9 (NEW).** Fake.\n")
+    html = report.card(task, ev)  # now every gate file is stale: no failing checks are listed
+    assert "triaged_kill_rate_at_least_90_percent" not in html.split("<h2>Mutation")[0]
+
+
+def test_no_certificate_does_not_ship(tmp_path, fresh_by_package):
+    task, ev = make_task(tmp_path, {}, {})
+    (ev / "certificate.json").unlink()
+    assert "no certificate: does not ship" in report.card(task, ev)
 
 
 def test_the_funnel_page_follows_the_pipeline_order_with_rejections_and_cost(tmp_path):
@@ -84,8 +139,8 @@ def test_the_funnel_page_follows_the_pipeline_order_with_rejections_and_cost(tmp
     assert "$1.75, 2 calls" in html and "upstream hit &lt;x&gt;" in html
 
 
-def test_write_makes_a_card_per_package_and_the_funnel_page(tmp_path):
-    task, ev = make_task(tmp_path, CERT, {})
+def test_write_makes_a_card_per_package_and_the_funnel_page(tmp_path, fresh_by_package):
+    task, ev = make_task(tmp_path, {}, {})
     (tmp_path / "reports").mkdir()
     (tmp_path / "reports" / "funnel.json").write_text('{"passed": {}, "rejected": {}}')
     written = report.write(
