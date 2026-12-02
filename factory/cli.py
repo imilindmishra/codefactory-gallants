@@ -556,6 +556,17 @@ def cmd_g12(root: Path, task_dir: Path, evidence_dir: Path) -> int:
     return 0
 
 
+def cmd_report(root: Path, tasks_dir: Path, evidence_dir: Path, reports_dir: Path) -> int:
+    from factory import report
+
+    written = report.write(root / tasks_dir, root / evidence_dir, root / reports_dir,
+                           root / "reports" / "cost.jsonl")  # fmt: skip
+    for path in written:
+        print(f"  {path.relative_to(root)}")
+    print(f"REPORT: {len(written)} pages")
+    return 0
+
+
 def cmd_calibrate(
     root: Path, task_dir: Path, evidence_dir: Path, agents: list[str] | None, attempts: int
 ) -> int:
@@ -735,6 +746,11 @@ def build_parser() -> argparse.ArgumentParser:
     rt.add_argument("--evidence-dir", type=Path, default=Path("output/evidence"))
     rt.add_argument("--scripted", type=Path, help="hand-written redteam replies (no model)")
     rt.set_defaults(func=cmd_redteam)
+    rp = sub.add_parser("report", help="quality card per task and the funnel page, from JSON")
+    rp.add_argument("--tasks-dir", type=Path, default=Path("output/tasks"))
+    rp.add_argument("--evidence-dir", type=Path, default=Path("output/evidence"))
+    rp.add_argument("--reports-dir", type=Path, default=Path("reports"))
+    rp.set_defaults(func=cmd_report)
     g12 = sub.add_parser("g12", help="G12 advisory: the harbor check rubric report")
     g12.add_argument("task_dir", type=Path)
     g12.add_argument("--evidence-dir", type=Path, default=Path("output/evidence"))

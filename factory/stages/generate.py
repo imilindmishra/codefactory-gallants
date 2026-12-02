@@ -559,6 +559,12 @@ def generate(
             shutil.rmtree(out_dir / name, ignore_errors=True)
         ledger.write()
         _write_cache_used(root, runner, reports_dir)
+        try:  # quality cards and funnel page (8.1); never hides the run's own outcome
+            from factory import report
+
+            report.write(out_dir, evidence_dir, reports_dir, root / "reports" / "cost.jsonl")
+        except Exception as exc:  # noqa: BLE001
+            print(f"report: not written ({type(exc).__name__}: {exc})")
     return {
         "shipped": selected,
         "built": shipped,
