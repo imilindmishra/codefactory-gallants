@@ -435,6 +435,52 @@ def cmd_g9(root: Path, task_dir: Path, evidence_dir: Path, scripted: Path | None
     return 0 if gate["pass"] else 1
 
 
+def cmd_semantic(root: Path, task_dir: Path, evidence_dir: Path, scripted: Path | None) -> int:
+    from factory.evidence import provenance
+    from factory.gates import core, mutation, mutator, semantic
+    from factory.stages import wrong
+
+    if not (task_dir / "task.toml").is_file():
+        raise UsageError(f"{task_dir} is not a task package (no task.toml)")
+    _require_evidence_identity()
+    config = environment.load_config(root)
+    adapter = environment.load_adapter(config)
+    workdir = config["environment"]["workdir"]
+    runner = (
+        ScriptedRunner(json.loads(scripted.read_text())) if scripted else AgentRunner(root, config)
+    )
+    rc, tail, image = core.package_image(task_dir)
+    if rc:
+        raise UsageError(f"image build failed:\n{tail}")
+    raw = environment.export_files(image, workdir, [adapter.SOURCE_DIR])
+    base = {k: v.decode("utf-8", "replace") for k, v in raw.items()}
+    patch = (task_dir / "solution" / "solution.patch").read_text()
+    ref = wrong.patched_files(base, patch)
+    paths = sorted(p for p in mutator.added_lines(patch) if p in ref and p.endswith(".py"))
+    try:
+        result = semantic.run(runner, adapter, task_dir, ref, paths,
+                              lambda found: mutation.run_mutants(task_dir, adapter, workdir,
+                                                                 image, found))  # fmt: skip
+    except AgentError as exc:
+        raise UsageError(str(exc)) from exc
+    prov = provenance.provenance(task_dir) | {"runner": getattr(runner, "kind", "live")}
+    gate = semantic.judge(result) | {"provenance": prov}
+    evidence = root / evidence_dir / task_dir.name
+    evidence.mkdir(parents=True, exist_ok=True)
+    (evidence / "G7_semantic_mutants.json").write_text(
+        json.dumps({"provenance": prov} | result, indent=1, sort_keys=True) + "\n"
+    )
+    (evidence / "G7_semantic.json").write_text(json.dumps(gate, indent=1, sort_keys=True) + "\n")
+    for m in result["mutants"]:
+        state = "killed" if m["killed"] else f"equivalent ({m['equivalent']})" if m[
+            "equivalent"] else "SURVIVED"  # fmt: skip
+        print(f"  {m['id']} {state:<36} {m['description'][:60]}")
+    for d in result["discarded"]:
+        print(f"  {d['id']} discarded: {d['reason'][:70]}")
+    print(f"G7 semantic: {'PASS' if gate['pass'] else 'FAIL'} scores={gate['scores']}")
+    return 0 if gate["pass"] else 1
+
+
 def cmd_calibrate(
     root: Path, task_dir: Path, evidence_dir: Path, agents: list[str] | None, attempts: int
 ) -> int:
@@ -597,6 +643,11 @@ def build_parser() -> argparse.ArgumentParser:
     g9.add_argument("--evidence-dir", type=Path, default=Path("output/evidence"))
     g9.add_argument("--scripted", type=Path, help="hand-written solver_c replies (no model)")
     g9.set_defaults(func=cmd_g9)
+    sm = sub.add_parser("semantic", help="LLM semantic mutants, two-model equivalence triage")
+    sm.add_argument("task_dir", type=Path)
+    sm.add_argument("--evidence-dir", type=Path, default=Path("output/evidence"))
+    sm.add_argument("--scripted", type=Path, help="hand-written replies per role (no model)")
+    sm.set_defaults(func=cmd_semantic)
     ex = sub.add_parser("exploits", help="G10 static suite: reward hacks graded by test.sh")
     ex.add_argument("task_dir", type=Path)
     ex.add_argument("--evidence-dir", type=Path, default=Path("output/evidence"))

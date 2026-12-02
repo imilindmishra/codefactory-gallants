@@ -92,6 +92,28 @@ fallback_model = ""
 temperature = 0.0
 max_tokens = 8000
 
+# Semantic mutants (`factory semantic`): one model writes them; two judge each survivor's
+# equivalence, and only agreement makes it equivalent, so the triage roles should differ.
+[roles.mutant]
+provider = "primary"
+model = ""
+temperature = 0.7
+max_tokens = 8000
+
+[roles.triage_a]
+provider = "primary"
+model = ""
+temperature = 0.0
+max_tokens = 1000
+
+[roles.triage_b]
+provider = "secondary"
+model = ""
+fallback_provider = "primary"
+fallback_model = ""
+temperature = 0.0
+max_tokens = 1000
+
 # USD per million tokens, per model ID. A paid call to a model without a price is refused,
 # because the budget cap could not be enforced.
 [prices]

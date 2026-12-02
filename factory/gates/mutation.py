@@ -44,6 +44,12 @@ def run(task: Path, adapter, workdir: str, image: str, base: dict[str, str]) -> 
     for path, lines in sorted(mutator.added_lines(patch).items()):
         if path in ref:
             found += mutator.mutants(path, ref[path], lines)
+    return run_mutants(task, adapter, workdir, image, found)
+
+
+def run_mutants(task: Path, adapter, workdir: str, image: str, found: list[dict]) -> dict:
+    """Each mutant ({id, path, source}: one whole file over the reference) run against the
+    feature tests in one container; sets killed/killed_by and drops source."""
     ids, files = feature_tests(task)
     uid = packager.RUN_UID
     with tempfile.TemporaryDirectory() as tmp:
