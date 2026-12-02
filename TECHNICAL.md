@@ -38,7 +38,7 @@ the JUnit XML (any regression failure gives 0.0, otherwise the share of feature 
 
 ## Assumptions
 
-- Target: click at `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1` (tag 8.5.1; `factory.toml [repo]`).
+- Target: click at `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1` (`factory.toml [repo]`).
 - Environment image from `python:3.12-slim@sha256:5b5fe805…` (`reports/image.json`), with click's
   test dependencies installed from its own `uv.lock` (`tests` group), editable, so an agent's edits
   are what the tests import. Nothing is downloaded at test time; tasks run with Harbor's
@@ -108,8 +108,8 @@ already has.
   the hidden, root-only `/tests` (the run cannot learn the listed test IDs). G10 is the detection
   layer: a static suite of reward hacks (`exploits.suite`) plus an adaptive red-team agent, none of
   which may score above 0.0.
-- The reward gives partial credit (PROMPT.md 3), so a stub that passes a single parametrised case scores
-  above 0. G7's stub check and G10 are what catch tests that allow this.
+- The reward gives partial credit (PROMPT.md 3), so a stub that passes a single parametrised case
+  earns partial credit. G7's stub check and G10 are what catch tests that allow this.
 - G10's adaptive red team judges by reward only: a red-team reply that really implements the feature
   scores 1.0 and fails G10 falsely. Its attempts are kept for a person to look at.
 - G12 depends on Harbor 0.25.0's `harbor check`, which sometimes reports a finished review as
@@ -125,8 +125,8 @@ already has.
 One, recorded in `reports/manual_fixes.jsonl`; no package, test or instruction has been edited by
 hand.
 
-- 2026-12-02, `reports/cost.jsonl`: two `harbor check` (G12) runs had been logged at $0, because
-  Harbor 0.25.0 drops the cost from its report when a trial errors. Their real cost, read from each
-  trial's `result.json` ($0.0472 each, $0.0944 in all), was first added to the cost log by hand. It
+- 2026-12-02, `reports/cost.jsonl`: a `harbor check` (G12) run had been logged at $0, because
+  Harbor 0.25.0 drops the cost from its report when a trial errors. The cost read from the trials'
+  `result.json`, $0.0944, was first added to the cost log by hand. It
   now lives in `reports/manual_fixes.jsonl`, the budget adds it (`AgentRunner.spent_usd`), and the
   code takes the trial's cost itself since commit 5e7185f.

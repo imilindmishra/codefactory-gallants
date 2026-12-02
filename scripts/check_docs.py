@@ -12,17 +12,21 @@ numbers are matched in order to its sources, and each must equal what its source
                            are indexed: `#0.cost_usd`)
   code:<path>:<NAME>       a module-level constant in the factory's code (`len(NAME)` counts)
   config:<path>:<a.b>      a key in a TOML file (factory.toml, pyproject.toml)
-  spec:PROMPT.md           the number appears in the binding spec itself (rules, formula)
+  spec:PROMPT.md:<phrase>  the binding spec states it: the phrase, number included, is in
+                           PROMPT.md
 
-Numeric values compare after rounding to the decimals shown (`$0.09` matches 0.0944) and `%` reads a
-fraction (90% matches 0.9); a string value must contain the number. Keying by phrase means
-swapping two numbers changes the phrase, so it fails.
+Numeric values compare after rounding to the decimals shown, within 5% (`$0.09` matches 0.0944,
+`$0.` and `$2` do not match 0.0944 and 2.47); `%` reads a fraction (90% matches 0.9); a string
+value must contain the number, and hand-written text (manual-fix descriptions) is never evidence.
+Keying by phrase means swapping two numbers changes the phrase, so it fails.
 
-Not numbers, and checked as what they are: gate and level names (G1-G12 and L0-L6 only), model IDs
-(each must be a model in factory.toml), hex hashes (they contain a letter a-f), dates, clock times,
-SHA-256, pass@k, references (PROMPT.md 3, plan 2.7, section 4), ordered-list and heading numbers.
-Code spans and fenced code blocks quote names, commands and output verbatim and are not read.
-A section's table rows may be exempted only with the name of the test that checks them instead.
+Names are checked, not skipped: gate and level names must be G1-G12 or L0-L6; anything shaped like
+a model ID must be configured in factory.toml; a hex hash must be a git commit or appear in an
+evidence file; `plan X.Y` must be a plan item and `PROMPT.md N` a section of the spec. Dates,
+SHA-256, pass@k and requirement ids (R1) are not numbers. A list or heading number is a marker only
+at the start of a line and in sequence. Code spans and fences are read too: there a digit glued to
+an identifier (G7.json, python3) is part of a name. A section's table rows may be exempted only by
+naming `tests/<file>::<function>`, the test that checks every row instead.
 
 Usage: python scripts/check_docs.py [repo root]; exit 1 with one line per problem.
 """
@@ -37,6 +41,8 @@ import tomllib
 from pathlib import Path
 
 LIMIT = 1024
+HAND_WRITTEN = ("reports/manual_fixes.jsonl",)
+MAX_ROUNDING = 0.05  # a rounded number may differ from its source by at most 5%
 LIMITED = ("docs/BRIEF.txt", "docs/STACK.txt")
 DOCS = ("README.md", "TECHNICAL.md", *LIMITED, "docs/DEMO_SCRIPT.md", "docs/DECK_OUTLINE.md")
 _CARDINALS = (
@@ -162,7 +168,13 @@ def tokens(text: str) -> list[re.Match]:
 
 def lookup(root: Path, ref: str):
     if ref.startswith("spec:"):
-        return (root / ref[5:]).read_text()
+        # spec:PROMPT.md:<phrase>: the phrase, number included, must be in the spec as written.
+        path, _, phrase = ref[5:].partition(":")
+        if not phrase:
+            raise ValueError("a spec source names the phrase it quotes: spec:PROMPT.md:<phrase>")
+        if " ".join(phrase.split()) not in " ".join((root / path).read_text().split()):
+            raise KeyError(f"phrase not in {path}: {phrase!r}")
+        return phrase
     if ref.startswith("code:"):
         _, path, name = ref.split(":", 2)
         count = name.startswith("len(") and name.endswith(")")
@@ -189,6 +201,9 @@ def lookup(root: Path, ref: str):
     inner = field[4:-1] if count else field
     for key in inner.split(".") if inner else []:
         value = value[int(key)] if isinstance(value, list) else value[key]
+    if path in HAND_WRITTEN and isinstance(value, str):
+        # A person wrote this text; only its numbers (cost_usd) are recorded values.
+        raise ValueError(f"{path} text is hand-written, not evidence a command produced")
     return len(value) if count else value
 
 
@@ -213,7 +228,10 @@ def matches(token: str, value) -> bool:
         if number is None:
             return False
         v = value * 100 if percent and value <= 1 else value
-        return round(v, decimals) == number
+        # Rounding to the decimals shown, but never so coarse that it hides the value
+        # ("$0." is not 0.0944; "$2" is not 2.47).
+        close = v == number or (v != 0 and abs(number - v) / abs(v) <= MAX_ROUNDING)
+        return round(v, decimals) == number and close
     if isinstance(value, str):
         bare = token.lstrip("$")
         return re.search(rf"(?<![\w.]){re.escape(bare)}(?![\w])", value, re.I) is not None
@@ -244,7 +262,6 @@ def _models(root: Path) -> set:
 def problems(root: Path) -> list[str]:
     spec = json.loads((root / "docs" / "numbers.json").read_text())
     ctx = Context(root)
-    tests_text = "\n".join(p.read_text() for p in (root / "tests").glob("test_*.py"))
     found = []
     for doc in DOCS:
         path = root / doc
@@ -256,7 +273,10 @@ def problems(root: Path) -> list[str]:
         if doc in LIMITED and len(text) > LIMIT:
             found.append(f"{doc}: {len(text)} characters (at most {LIMIT})")
         for heading, test in entry.get("exempt", {}).items():
-            if f"def {test.split('::')[-1]}(" not in tests_text:
+            file, _, func = test.partition("::")
+            test_file = root / file
+            if not (file.startswith("tests/") and test_file.is_file() and func
+                    and f"def {func}(" in test_file.read_text()):  # fmt: skip
                 found.append(f"{doc}: exempt section {heading!r} names no existing test {test}")
         visible, named = readable(text, list(entry.get("exempt", {})), ctx)
         found += [f"{doc}: {p}" for p in named]

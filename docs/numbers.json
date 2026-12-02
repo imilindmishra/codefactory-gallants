@@ -41,19 +41,13 @@
    {
     "phrase": "a trap writes reward 0",
     "sources": [
-     "spec:PROMPT.md"
+     "spec:PROMPT.md:writes `0`"
     ]
    },
    {
     "phrase": "any regression failure gives 0.0",
     "sources": [
-     "spec:PROMPT.md"
-    ]
-   },
-   {
-    "phrase": "tag 8.5.1",
-    "sources": [
-     "reports/image.json#wrong_commit_builds.release tag name.base_commit"
+     "spec:PROMPT.md:any regression failure gives 0.0"
     ]
    },
    {
@@ -92,46 +86,26 @@
    {
     "phrase": "scores 1.0 on its own task and 0.0 on every other",
     "sources": [
-     "spec:PROMPT.md",
-     "spec:PROMPT.md"
+     "spec:PROMPT.md:solution i scores 1.0 on its own tests",
+     "spec:PROMPT.md:0.0 on every other task's"
     ]
    },
    {
     "phrase": "may score above 0.0",
     "sources": [
-     "spec:PROMPT.md"
-    ]
-   },
-   {
-    "phrase": "scores above 0.",
-    "sources": [
-     "spec:PROMPT.md"
+     "spec:PROMPT.md:none beats 0.0"
     ]
    },
    {
     "phrase": "scores 1.0 and fails G10 falsely",
     "sources": [
-     "spec:PROMPT.md"
+     "spec:PROMPT.md:all feature tests passing gives 1.0"
     ]
    },
    {
     "phrase": "the full five-task run",
     "sources": [
      "config:factory.toml:select.tasks"
-    ]
-   },
-   {
-    "phrase": "two `harbor check` (G12) runs had been logged at $0",
-    "sources": [
-     "reports/manual_fixes.jsonl#0.what",
-     "reports/manual_fixes.jsonl#0.why"
-    ]
-   },
-   {
-    "phrase": "($0.0472 each, $0.0944 in all)",
-    "sources": [
-     "reports/manual_fixes.jsonl#0.what",
-     "reports/manual_fixes.jsonl#0.cost_usd"
     ]
    },
    {
@@ -145,6 +119,18 @@
     "sources": [
      "reports/manual_fixes.jsonl#len()"
     ]
+   },
+   {
+    "phrase": "had been logged at $0",
+    "sources": [
+     "reports/cost.jsonl#1.cost_usd"
+    ]
+   },
+   {
+    "phrase": "`result.json`, $0.0944,",
+    "sources": [
+     "reports/manual_fixes.jsonl#0.cost_usd"
+    ]
    }
   ]
  },
@@ -153,8 +139,8 @@
    {
     "phrase": "the do-nothing agent scores 0.0 and the reference 1.0",
     "sources": [
-     "spec:PROMPT.md",
-     "spec:PROMPT.md"
+     "spec:PROMPT.md:gives reward 0.0",
+     "spec:PROMPT.md:gives reward 1.0"
     ]
    },
    {
@@ -188,7 +174,7 @@
    {
     "phrase": "the five parts of a Harbor package",
     "sources": [
-     "spec:PROMPT.md"
+     "spec:PROMPT.md:Package, five parts"
     ]
    },
    {
@@ -200,8 +186,8 @@
    {
     "phrase": "must each score 0.0, while the reference solution must score 1.0",
     "sources": [
-     "spec:PROMPT.md",
-     "spec:PROMPT.md"
+     "spec:PROMPT.md:none beats 0.0",
+     "spec:PROMPT.md:gives reward 1.0"
     ]
    }
   ]

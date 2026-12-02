@@ -135,3 +135,48 @@ def test_an_exemption_must_name_a_real_test(copy):
 )  # fmt: skip
 def test_values_compare(token, value, ok):
     assert check_docs.matches(token, value) is ok
+
+
+# -- 8.11b: sources must actually back the number -----------------------------------------
+def add_mapped(root, sentence, sources):
+    edit(root, T, LIMITS, LIMITS + sentence + "\n")
+    numbers = json.loads((root / "docs" / "numbers.json").read_text())
+    numbers[T]["phrases"].append({"phrase": sentence, "sources": sources})
+    (root / "docs" / "numbers.json").write_text(json.dumps(numbers))
+
+
+@pytest.mark.parametrize(
+    ("sentence", "sources", "problem"),
+    [
+        # M8 review 2: 3. A bare spec source passed any number found anywhere in PROMPT.md.
+        ("The factory ships 5 tasks.", ["spec:PROMPT.md"], "names the phrase it quotes"),
+        ("90% of mutants die.", ["spec:PROMPT.md:at least 90% of mutants die"], "phrase not in"),
+        # A phrase that is in the spec but does not hold the number.
+        ("Rewards reach 7.0 here.", ["spec:PROMPT.md:gives reward 1.0"], "7.0 but spec"),
+        # M8 review 2: 3. Hand-written manual-fix text is not evidence.
+        ("It took two runs.", ["reports/manual_fixes.jsonl#0.what"], "hand-written"),
+        # M8 review 2: 4. Rounding may not hide the value.
+        ("Spend so far: $0.", ["reports/manual_fixes.jsonl#0.cost_usd"], "$0 but"),
+    ],
+    ids=["bare-spec", "spec-phrase-missing", "spec-phrase-wrong-number", "hand-written-text",
+         "rounded-to-zero"],
+)  # fmt: skip
+def test_a_source_must_really_back_its_number(copy, sentence, sources, problem):
+    add_mapped(copy, sentence, sources)
+    found = check_docs.problems(copy)
+    assert any(problem in p for p in found), found
+
+
+def test_an_exemption_must_name_the_test_in_its_own_file(copy):
+    """M8 review 2: 2. Any test name anywhere used to exempt a section."""
+    edit(copy, "docs/numbers.json", "tests/test_technical.py::", "tests/test_docs.py::")
+    assert any("names no existing test" in p for p in check_docs.problems(copy))
+
+
+@pytest.mark.parametrize(
+    ("token", "value", "ok"),
+    [("$0.09", 0.0944, True), ("$0", 0.0944, False), ("$2", 2.47, False), ("2.47", 2.4714, True),
+     ("0", 0.0, True), ("0.0", 0.0, True)],
+)  # fmt: skip
+def test_rounding_keeps_the_value(token, value, ok):
+    assert check_docs.matches(token, value) is ok
