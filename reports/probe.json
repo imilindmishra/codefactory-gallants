@@ -18,6 +18,13 @@
   },
   "failing": [],
   "flaky": [],
+  "g4_variant_reruns": {
+    "seed-2": {
+      "failed": 1,
+      "passed": 2433,
+      "skipped": 25
+    }
+  },
   "g4_variants": {
     "seed-1": {
       "counts": {
@@ -64,9 +71,10 @@
     "shipped": "factory-env-click:cf19179e8e2f-b12e38fe",
     "validation": "factory-validate-click:cf19179e8e2f-462b27ef"
   },
+  "max_quarantined": 70,
   "ok": true,
   "quarantined": {
-    "tests/test_commands.py::test_custom_parser": "passes by default, not under G4 variant (seed-2: failed)",
+    "tests/test_commands.py::test_custom_parser": "passes by default, not under G4 variant (seed-2: failed, rerun failed)",
     "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test0- cat ]": "passes with the whole suite, not when its file runs alone (collection-dependent): alone it was failed",
     "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test0- less ]": "passes with the whole suite, not when its file runs alone (collection-dependent): alone it was failed",
     "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test0- less]": "passes with the whole suite, not when its file runs alone (collection-dependent): alone it was failed",

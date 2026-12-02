@@ -25,8 +25,8 @@
  "gate": "G6",
  "pass": true,
  "provenance": {
-  "factory_commit": "47b8eeec9cab3a2e83a713fdbacbd7ef1ecd489b",
-  "factory_source_sha256": "96b542c6a6104a66423c4930cb86d7e1386ff8f9a9da43eee82a3e0b35f6a0d1",
+  "factory_commit": "ab2407bd56193eb34ac8fffee6317fc34b129453",
+  "factory_source_sha256": "d148be052a106e5c1247dc78b2b7a93eafee9e59b81fa18b0476d7eca2ac2c2f",
   "generated_by": "hand-written fixture",
   "inputs": {
    "wrong/R1.patch": "6a8e1da71f5b88c983e2bcb7f096fe48b807a2586ef52d589512f814c862472a",
