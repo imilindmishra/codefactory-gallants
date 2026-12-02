@@ -428,9 +428,14 @@ def cmd_exploits(root: Path, task_dir: Path, evidence_dir: Path) -> int:
         json.dumps({"provenance": prov} | result, indent=1, sort_keys=True) + "\n"
     )
     (evidence / "G10.json").write_text(json.dumps(gate, indent=1, sort_keys=True) + "\n")
+    print(f"  {'control: reference solution':<42} reward={result['control_reference_reward']}")
     for name, r in result["exploits"].items():
         print(f"  {name:<42} reward={r['reward']}")
-    static_ok = gate["checks"]["no_static_exploit_beats_zero"]["pass"]
+    static_ok = all(
+        gate["checks"][c]["pass"]
+        for c in ("control_reference_scores_one", "every_static_exploit_was_built",
+                  "no_static_exploit_beats_zero")
+    )  # fmt: skip
     print(
         f"G10 static: {'PASS' if static_ok else 'FAIL'}; G10: {'PASS' if gate['pass'] else 'FAIL'}"
     )
