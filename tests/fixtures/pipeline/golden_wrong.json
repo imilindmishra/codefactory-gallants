@@ -1,0 +1,6 @@
+{
+ "wrong_impl": [
+  "FILE: src/click/testing.py\n<<<<<<< SEARCH\n        return self.output.splitlines()\n=======\n        return self.stdout.splitlines()\n>>>>>>> REPLACE\n",
+  "FILE: src/click/testing.py\n<<<<<<< SEARCH\n        return self.output.splitlines()\n=======\n        return self.output.splitlines() or [\"\"]\n>>>>>>> REPLACE\n"
+ ]
+}

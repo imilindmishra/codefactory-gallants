@@ -88,9 +88,9 @@ def cmd_package(root: Path, spec_dir: Path, out_dir: Path) -> int:
 
 def cmd_validate(root: Path, task_dir: Path, gates: str, evidence_dir: Path) -> int:
     wanted = [g.strip().upper() for g in gates.split(",") if g.strip()]
-    unknown = sorted(set(wanted) - {"G1", "G2", "G3", "G4", "G5"})
+    unknown = sorted(set(wanted) - {"G1", "G2", "G3", "G4", "G5", "G6"})
     if unknown or not wanted:
-        raise UsageError(f"unknown gates {unknown}; choose from G1,G2,G3,G4,G5")
+        raise UsageError(f"unknown gates {unknown}; choose from G1,G2,G3,G4,G5,G6")
     if not (task_dir / "task.toml").is_file():
         raise UsageError(f"{task_dir} is not a task package (no task.toml)")
     results, stale = gates_core.validate(root, task_dir, wanted, root / evidence_dir)
@@ -223,6 +223,43 @@ def cmd_generate(
     return 0 if ok else 1
 
 
+def cmd_wrong(root: Path, task_dir: Path, evidence_dir: Path, scripted: Path | None) -> int:
+    from factory.stages import solve as solve_stage
+    from factory.stages import wrong
+
+    config = environment.load_config(root)
+    adapter = environment.load_adapter(config)
+    if not (task_dir / "task.toml").is_file():
+        raise UsageError(f"{task_dir} is not a task package (no task.toml)")
+    runner = (
+        ScriptedRunner(json.loads(scripted.read_text())) if scripted else AgentRunner(root, config)
+    )
+    image, _ = environment.ensure_images(root)
+    raw = environment.export_files(image, config["environment"]["workdir"], [adapter.SOURCE_DIR])
+    base = {k: v.decode("utf-8", "replace") for k, v in raw.items()}
+    try:
+        results = wrong.make(
+            runner,
+            config,
+            adapter,
+            task_dir,
+            base,
+            image,
+            solve_stage.stable_ids(root),
+            root / evidence_dir / task_dir.name / "wrong",
+        )
+    except AgentError as exc:
+        raise UsageError(str(exc)) from exc
+    for rid, res in results.items():
+        outcome = "OK " + res["patch_file"] if res["ok"] else "FAIL " + "; ".join(res["problems"])
+        print(f"{rid}: {outcome}")
+    ok = bool(results) and all(r["ok"] for r in results.values())
+    print(
+        f"WRONG: {'OK' if ok else 'FAIL'} {sum(r['ok'] for r in results.values())}/{len(results)}"
+    )
+    return 0 if ok else 1
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="factory", description="Generates and validates Harbor feature-development tasks."
@@ -273,10 +310,17 @@ def build_parser() -> argparse.ArgumentParser:
         "without a model; output defaults to build/scripted/ and is never shipped",
     )
     gen.set_defaults(func=cmd_generate)
+    wr = sub.add_parser("wrong", help="write wrong implementations for G6 into <evidence>/wrong/")
+    wr.add_argument("task_dir", type=Path)
+    wr.add_argument("--evidence-dir", type=Path, default=Path("output/evidence"))
+    wr.add_argument("--scripted", type=Path, help="hand-written replies per role (no model)")
+    wr.set_defaults(func=cmd_wrong)
     val = sub.add_parser("validate", help="run gates on a task package; writes gate evidence")
     val.add_argument("task_dir", type=Path)
     val.add_argument(
-        "--gates", default="G1,G2,G3", help="comma-separated, from G1-G5 (G5 reads G2/G3 evidence)"
+        "--gates",
+        default="G1,G2,G3",
+        help="comma-separated, from G1-G6 (G5 reads G2/G3 evidence; G6 reads wrong/)",
     )
     val.add_argument("--evidence-dir", type=Path, default=Path("output/evidence"))
     val.set_defaults(func=cmd_validate)

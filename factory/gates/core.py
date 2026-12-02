@@ -16,7 +16,7 @@ from pathlib import Path
 
 from factory import environment, harbor, packager
 from factory.evidence import provenance, trials
-from factory.gates import determinism, trace
+from factory.gates import determinism, trace, wrong_impl
 
 # Static scan of feature tests (AST, so API names such as `password_option` or `tokens` are not
 # mistaken for secrets): network modules, network tools run as subprocesses, credential reads.
@@ -378,6 +378,16 @@ def g4(task: Path, adapter, workdir: str, evidence: Path, prov: dict) -> dict:
     return determinism.judge(runs, *_lists(task))
 
 
+def g6(task: Path, evidence: Path, prov: dict) -> dict:
+    rc, tail, image = package_image(task)
+    if rc:
+        raise RuntimeError(f"image build failed:\n{tail}")
+    results = wrong_impl.run(task, evidence, image)
+    record = {"provenance": prov, "results": results}
+    (evidence / "G6_runs.json").write_text(json.dumps(record, indent=1, sort_keys=True) + "\n")
+    return wrong_impl.judge(results)
+
+
 def validate(
     root: Path, task: Path, gates: list[str], evidence_root: Path
 ) -> tuple[list[dict], list[str]]:
@@ -399,6 +409,7 @@ def validate(
         "G3": lambda: g3(task, evidence, prov),
         "G4": lambda: g4(task, adapter, workdir, evidence, prov),
         "G5": lambda: trace.g5(task, evidence),
+        "G6": lambda: g6(task, evidence, prov),
     }
     results = []
     for gate in gates:
