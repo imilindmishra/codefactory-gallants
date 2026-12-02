@@ -31,12 +31,25 @@ def modules_for(instruction: str, adapter, files: dict[str, str], limit: int = 4
             if path in files:
                 found.append(path)
                 break
+        else:
+            # `pkg.Group` names a re-exported symbol, not a module: the module that defines it
+            # (first live run: C saw only __init__.py and could not edit core.py).
+            found += defining_modules(parts[0], adapter, files)
     for name in re.findall(r"\b([\w/]+\.py)\b", instruction):
         path = name if name in files else f"{adapter.SOURCE_DIR}/{name}"
         if path in files:
             found.append(path)
     unique = list(dict.fromkeys(found))
     return unique[:limit] or [f"{adapter.SOURCE_DIR}/__init__.py"]
+
+
+def defining_modules(name: str, adapter, files: dict[str, str]) -> list[str]:
+    """Source modules with a top-level `class name` or `def name`."""
+    pattern = re.compile(rf"^(?:class|def|async def)\s+{re.escape(name)}\b", re.M)
+    return sorted(
+        p for p, text in files.items()
+        if p.startswith(f"{adapter.SOURCE_DIR}/") and p.endswith(".py") and pattern.search(text)
+    )  # fmt: skip
 
 
 def messages(adapter, instruction: str, files: dict[str, str]) -> list[dict]:

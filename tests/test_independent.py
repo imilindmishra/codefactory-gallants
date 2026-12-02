@@ -16,6 +16,11 @@ ADAPTER = SimpleNamespace(
     VENV_BIN=".venv/bin",
 )
 FILES = {"src/pkg/__init__.py": "", "src/pkg/core.py": "def f():\n    return 1\n"}
+MODULE_FILES = {
+    "src/pkg/__init__.py": "from .core import Widget as Widget\n",
+    "src/pkg/core.py": "def f():\n    return 1\n\n\nclass Widget:\n    pass\n\n\n"
+    "def helper():\n    pass\n",
+}
 GOOD = (
     "FILE: src/pkg/core.py\n<<<<<<< SEARCH\n    return 1\n=======\n    return 2\n>>>>>>> REPLACE\n"
 )
@@ -111,10 +116,13 @@ def test_agent_c_sees_the_instruction_and_named_source_only(task):
         ("Change `pkg.core.f`.", ["src/pkg/core.py"]),
         ("Edit core.py please.", ["src/pkg/core.py"]),
         ("Something vague.", ["src/pkg/__init__.py"]),
+        # A re-exported class: the module that defines it (first live run).
+        ("Add a flag to `pkg.Widget`.", ["src/pkg/core.py"]),
+        ("`pkg.Widget.__init__` takes `x`; `pkg.helper()` too.", ["src/pkg/core.py"]),
     ],
 )
 def test_modules_named_by_the_instruction(instruction, modules):
-    assert independent.modules_for(instruction, ADAPTER, FILES) == modules
+    assert independent.modules_for(instruction, ADAPTER, MODULE_FILES) == modules
 
 
 def test_the_g8_role_and_classifier_prompts_exist():
