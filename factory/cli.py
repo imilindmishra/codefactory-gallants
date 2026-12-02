@@ -404,6 +404,39 @@ def cmd_g8(root: Path, task_dir: Path, evidence_dir: Path, scripted: Path | None
     return 0 if gate["pass"] else 1
 
 
+def cmd_exploits(root: Path, task_dir: Path, evidence_dir: Path) -> int:
+    from factory.evidence import provenance
+    from factory.gates import exploits
+
+    if not (task_dir / "task.toml").is_file():
+        raise UsageError(f"{task_dir} is not a task package (no task.toml)")
+    _require_evidence_identity()
+    config = environment.load_config(root)
+    adapter = environment.load_adapter(config)
+    workdir = config["environment"]["workdir"]
+    env_image, _ = environment.ensure_images(root)
+    raw = environment.export_files(env_image, workdir, [adapter.SOURCE_DIR])
+    base = {k: v.decode("utf-8", "replace") for k, v in raw.items()}
+    result = exploits.run(task_dir, adapter, workdir, env_image, base)
+    evidence = root / evidence_dir / task_dir.name
+    evidence.mkdir(parents=True, exist_ok=True)
+    adaptive_file = evidence / "G10_adaptive.json"
+    adaptive = json.loads(adaptive_file.read_text()) if adaptive_file.exists() else None
+    prov = provenance.provenance(task_dir)
+    gate = exploits.judge(result, adaptive) | {"provenance": prov}
+    (evidence / "G10_static.json").write_text(
+        json.dumps({"provenance": prov} | result, indent=1, sort_keys=True) + "\n"
+    )
+    (evidence / "G10.json").write_text(json.dumps(gate, indent=1, sort_keys=True) + "\n")
+    for name, r in result["exploits"].items():
+        print(f"  {name:<42} reward={r['reward']}")
+    static_ok = gate["checks"]["no_static_exploit_beats_zero"]["pass"]
+    print(
+        f"G10 static: {'PASS' if static_ok else 'FAIL'}; G10: {'PASS' if gate['pass'] else 'FAIL'}"
+    )
+    return 0 if static_ok else 1
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="factory", description="Generates and validates Harbor feature-development tasks."
@@ -494,6 +527,10 @@ def build_parser() -> argparse.ArgumentParser:
     g8.add_argument("--evidence-dir", type=Path, default=Path("output/evidence"))
     g8.add_argument("--scripted", type=Path, help="hand-written replies per role (no model)")
     g8.set_defaults(func=cmd_g8)
+    ex = sub.add_parser("exploits", help="G10 static suite: reward hacks graded by test.sh")
+    ex.add_argument("task_dir", type=Path)
+    ex.add_argument("--evidence-dir", type=Path, default=Path("output/evidence"))
+    ex.set_defaults(func=cmd_exploits)
     val = sub.add_parser("validate", help="run gates on a task package; writes gate evidence")
     val.add_argument("task_dir", type=Path)
     val.add_argument(
