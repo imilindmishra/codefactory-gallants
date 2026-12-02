@@ -1,9 +1,9 @@
 """Levels and certificate.json (PROMPT.md section 5).
 
 A task earns the highest level whose gates, and every lower level's gates, all pass. Only
-gate results produced for this exact package count: a missing or stale gate file is "not
-passed". Shipped tasks need SHIP_LEVEL or higher. G11 is a badge and G12 advisory; neither
-changes the level.
+gate results produced for this exact package by this exact factory source count: a missing or
+stale gate file is "not passed". Shipped tasks need SHIP_LEVEL or higher. G11 is a badge and
+G12 advisory; neither changes the level.
 """
 
 from __future__ import annotations
@@ -38,14 +38,14 @@ def level(passed: dict[str, bool]) -> int | None:
 
 def gate_results(task: Path, evidence: Path) -> dict[str, dict]:
     """Each gate's result file for this package; stale files are reported, never counted."""
-    current = provenance.tree_sha256(task)
+    current, source = provenance.tree_sha256(task), provenance.source_sha256()
     results = {}
     for n in range(1, 13):
         path = evidence / f"G{n}.json"
         if not path.exists():
             continue
         data = json.loads(path.read_text())
-        fresh = provenance.fresh(data.get("provenance", {}), current, evidence)
+        fresh = provenance.fresh(data.get("provenance", {}), current, evidence, source)
         results[f"G{n}"] = {
             "pass": bool(data.get("pass")) and fresh,
             "stale": not fresh,

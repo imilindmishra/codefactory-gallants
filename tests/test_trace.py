@@ -1,5 +1,6 @@
 """G5 trace: a planted failure for each check, and the real golden evidence."""
 
+import json
 import shutil
 from pathlib import Path
 
@@ -79,9 +80,22 @@ def golden_package(tmp_path):
     return build_from_spec_dir(REPO, REPO / "tests" / "fixtures" / "golden_task", tmp_path)
 
 
+def copy_as_current_code(evidence):
+    """The committed golden G2/G3 records as data for G5's logic: restamped with the current
+    factory source, since G5 is judged here, not the evidence's freshness (test_levels)."""
+    from factory.evidence import provenance
+
+    shutil.copytree(GOLDEN_EVIDENCE, evidence)
+    for path in evidence.glob("*.json"):
+        data = json.loads(path.read_text())
+        if isinstance(data.get("provenance"), dict):
+            data["provenance"]["factory_source_sha256"] = provenance.source_sha256()
+            path.write_text(json.dumps(data))
+
+
 def test_committed_golden_evidence_passes_g5(golden_package, tmp_path):
     evidence = tmp_path / "ev"
-    shutil.copytree(GOLDEN_EVIDENCE, evidence)
+    copy_as_current_code(evidence)
     result = trace.g5(golden_package, evidence)
     assert result["pass"], result["checks"]
     assert result["checks"]["at_least_one_real_new_requirement"]["detail"] == ["R1", "R2"]
@@ -92,7 +106,7 @@ def test_g5_refuses_missing_or_stale_evidence(golden_package, tmp_path):
     empty.mkdir()
     assert not trace.g5(golden_package, empty)["pass"]
     evidence = tmp_path / "ev"
-    shutil.copytree(GOLDEN_EVIDENCE, evidence)
+    copy_as_current_code(evidence)
     (golden_package / "instruction.md").write_text("edited after the gates ran\n")
     detail = trace.g5(golden_package, evidence)["checks"]["g2_g3_evidence_for_this_package"]
     assert not detail["pass"] and "G2_nop.json" in detail["detail"]["stale"]

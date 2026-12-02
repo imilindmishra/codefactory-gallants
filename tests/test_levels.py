@@ -8,6 +8,7 @@ from factory.evidence import provenance
 from factory.gates import levels
 
 ALL = {f"G{n}": True for n in range(1, 13)}
+SOURCE = provenance.source_sha256()
 
 
 @pytest.mark.parametrize(
@@ -41,9 +42,15 @@ def test_level_is_the_highest_unbroken_level(passed, expected):
     assert levels.level(passed) == expected
 
 
-def write_gate(evidence, gate, ok, sha):
+def write_gate(evidence, gate, ok, sha, source=None):
     (evidence / f"{gate}.json").write_text(
-        json.dumps({"gate": gate, "pass": ok, "provenance": {"package_sha256": sha}})
+        json.dumps(
+            {
+                "gate": gate,
+                "pass": ok,
+                "provenance": {"package_sha256": sha, "factory_source_sha256": source or SOURCE},
+            }
+        )
     )
 
 
@@ -76,3 +83,17 @@ def test_a_failed_gate_below_stops_the_level(package, tmp_path):
     for n in range(1, 8):
         write_gate(evidence, f"G{n}", n != 2, sha)
     assert levels.certify(package, evidence)["level"] == "L0"
+
+
+def test_results_from_other_factory_code_are_stale(package, tmp_path):
+    """M4 review 6: golden results came from four commits and one uncommitted source hash."""
+    evidence = tmp_path / "ev"
+    evidence.mkdir()
+    sha = provenance.tree_sha256(package)
+    for n in range(1, 8):
+        write_gate(evidence, f"G{n}", True, sha)
+    assert levels.certify(package, evidence)["level"] == "L4"
+    write_gate(evidence, "G5", True, sha, source="0" * 64)  # older or uncommitted gate code
+    cert = levels.certify(package, evidence)
+    assert cert["level"] == "L2" and cert["gates"]["G5"]["stale"] and not cert["ships"]
+    assert provenance.stale_evidence(package, evidence) == ["G5.json"]

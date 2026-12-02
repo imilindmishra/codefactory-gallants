@@ -526,7 +526,10 @@ def test_hardening_reruns_g4_to_g7_on_the_new_package_with_real_provenance(upper
         runs.append(list(gates))
         ev = evidence_dir / task_dir.name
         ev.mkdir(parents=True, exist_ok=True)
-        prov = {"package_sha256": provenance.tree_sha256(task_dir)}
+        prov = {
+            "package_sha256": provenance.tree_sha256(task_dir),
+            "factory_source_sha256": provenance.source_sha256(),
+        }
         survivor = upper.survivors["n"] > 0
         killed = [{"killed": not survivor, "equivalent": None, "family": "f", "path": "p",
                    "line": 1, "original": "1", "mutated": "2"}]  # fmt: skip

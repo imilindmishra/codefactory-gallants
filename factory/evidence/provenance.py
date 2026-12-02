@@ -34,11 +34,16 @@ def factory_identity() -> dict:
     commit = git("rev-parse", "HEAD") or "unknown"
     if git("status", "--porcelain", "--untracked-files=no"):
         commit += "+dirty"
+    return {"factory_commit": commit, "factory_source_sha256": source_sha256()}
+
+
+def source_sha256() -> str:
+    """Hash of the factory's own Python source: the gate code that produced a result."""
     source = hashlib.sha256()
     for path in sorted(FACTORY.rglob("*.py")):
         source.update(path.relative_to(FACTORY).as_posix().encode() + b"\0")
         source.update(hashlib.sha256(path.read_bytes()).digest())
-    return {"factory_commit": commit, "factory_source_sha256": source.hexdigest()}
+    return source.hexdigest()
 
 
 def provenance(task: Path) -> dict:
@@ -65,24 +70,27 @@ def input_hashes(evidence_dir: Path, paths: list[str]) -> dict[str, str | None]:
     return out
 
 
-def fresh(prov: dict, package_sha256: str, evidence_dir: Path) -> bool:
-    """Evidence counts only for this package and only while its recorded inputs are unchanged."""
+def fresh(prov: dict, package_sha256: str, evidence_dir: Path, source: str | None = None) -> bool:
+    """Evidence counts only for this package, only if this factory code (source: the current
+    source_sha256 by default) produced it, and only while its recorded inputs are unchanged.
+    Results from older, newer or uncommitted gate code never count (M4 review 6)."""
     inputs = prov.get("inputs") or {}
     return (
         prov.get("package_sha256") == package_sha256
+        and prov.get("factory_source_sha256") == (source or source_sha256())
         and input_hashes(evidence_dir, list(inputs)) == inputs
     )
 
 
 def stale_evidence(task: Path, evidence_dir: Path) -> list[str]:
     """Evidence files in evidence_dir not produced from this exact package and inputs."""
-    current = tree_sha256(task)
+    current, source = tree_sha256(task), source_sha256()
     stale = []
     for path in sorted(evidence_dir.glob("*.json")):
         try:
             prov = json.loads(path.read_text()).get("provenance", {})
         except (json.JSONDecodeError, AttributeError):
             prov = {}
-        if not isinstance(prov, dict) or not fresh(prov, current, evidence_dir):
+        if not isinstance(prov, dict) or not fresh(prov, current, evidence_dir, source):
             stale.append(path.name)
     return stale
