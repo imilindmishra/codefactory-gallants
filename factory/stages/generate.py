@@ -348,6 +348,7 @@ def generate(
     runner_kind = runner_kind or getattr(runner, "kind", "live")
     ledger = Ledger(reports_dir, runner_kind)
     shipped: list[str] = []
+    made: set[str] = set()  # every package this run wrote; none outlives the run unshipped
     card_of: dict[str, str] = {}
     selection: dict | None = None
     cells: dict = {}  # cross-matrix cells, graded once per run
@@ -465,6 +466,7 @@ def generate(
                     pristine_tests_tar=tar,
                     test_config=test_config,
                 )
+                made.add(task.name)
                 ledger.passed(cid, "packaged", repair_round=round_no)
                 results, stale = gates_core.validate(root, task, list(gates), evidence_dir)
                 failed = _failed_checks(results) + [f"stale evidence: {s}" for s in stale]
@@ -536,8 +538,13 @@ def generate(
             except Exception as exc:  # selection itself failed: ship nothing
                 ledger.abort(f"selection failed: {type(exc).__name__}: {exc}")
                 for name in shipped:
+                    ledger.rejected(card_of[name], "selected", [f"selection failed: {exc}"])
                     shutil.rmtree(out_dir / name, ignore_errors=True)
                 selected = []
+        # A package still inside G4-G7 (or any other unshipped one) when the run stopped is
+        # removed too (M5 review 3: 2): only what shipped and was selected stays.
+        for name in made - set(shipped):
+            shutil.rmtree(out_dir / name, ignore_errors=True)
         ledger.write()
         _write_cache_used(root, runner, reports_dir)
     return {

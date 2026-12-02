@@ -940,3 +940,37 @@ def test_a_repair_that_breaks_the_task_restores_the_original(g8):
     instructions = [s.instruction for s in g8.calls["packaged"]]
     assert instructions == ["clearer", "orig"]  # repaired, then the original rebuilt
     assert cert["ships"] and cert["level"] == "L4"
+
+
+def test_a_crash_inside_the_upper_gates_leaves_no_package_behind(stubbed):
+    """7.12 (M5 review 3: 2): the reviewer's leftover test. The package being gated when the
+    run crashed is removed, so out/ is empty."""
+
+    def crash(*a):
+        raise RuntimeError("docker died in G6")
+
+    stubbed.monkeypatch.setattr(generate.gates_core, "validate", lambda *a: ([gate(True)], []))
+    stubbed.monkeypatch.setattr(generate, "_upper_levels", crash)
+    with pytest.raises(RuntimeError, match="docker died"):
+        stubbed.run()
+    assert stubbed.packaged and list((stubbed.tmp / "out").iterdir()) == []
+
+
+def test_a_failed_selection_keeps_the_first_abort_reason_and_rejects_what_it_removes(stubbed):
+    """7.12 (M5 review 3: 3): the ledger after a failed selection."""
+
+    def broken(*a, **k):
+        raise RuntimeError("selector broke")
+
+    stubbed.monkeypatch.setattr(generate.gates_core, "validate", lambda *a: ([gate(True)], []))
+    stubbed.monkeypatch.setattr(generate.select, "run", broken)
+    with pytest.raises(RuntimeError, match="selector broke"):
+        stubbed.run()
+    funnel = json.loads((stubbed.reports / "funnel.json").read_text())
+    assert funnel["aborted"].startswith("RuntimeError: selector broke; selection failed:")
+    assert funnel["rejected"]["selected"] == 1 and funnel["passed"]["selected"] == 0
+    rejections = json.loads((stubbed.reports / "rejections.json").read_text())
+    assert any(
+        r["stage"] == "selected" and "selection failed" in r["reasons"][0] for r in rejections
+    )
+    assert list((stubbed.tmp / "out").iterdir()) == []

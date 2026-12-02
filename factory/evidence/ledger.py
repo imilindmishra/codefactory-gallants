@@ -30,8 +30,9 @@ class Ledger:
         self.aborted: str | None = None
 
     def abort(self, reason: str) -> None:
-        """The run stopped early (a budget stop, a cache miss in replay, ...)."""
-        self.aborted = reason
+        """The run stopped early (a budget stop, a cache miss in replay, ...). A later reason
+        (say, the selection failing after a crash) is appended, never replacing the first."""
+        self.aborted = f"{self.aborted}; {reason}" if self.aborted else reason
 
     def passed(self, card_id: str, stage: str, **detail) -> None:
         self._add(card_id, stage, True, [], detail)
