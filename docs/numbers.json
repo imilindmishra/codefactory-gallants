@@ -127,9 +127,15 @@
     ]
    },
    {
-    "phrase": "`result.json`, $0.0944,",
+    "phrase": "A correction row of $0.0944",
     "sources": [
      "reports/manual_fixes.jsonl#0.cost_usd"
+    ]
+   },
+   {
+    "phrase": "a single $0 G12 row",
+    "sources": [
+     "reports/cost.jsonl#1.cost_usd"
     ]
    }
   ]

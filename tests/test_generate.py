@@ -733,7 +733,7 @@ def test_weak_test_repair_never_sees_survivor_diffs(upper, monkeypatch, tmp_path
             if n == "G7":
                 checks[generate.STUB_CHECK] = {"pass": not weak, "detail": {"R1": ["t::w"]}}
                 survivor = {"id": "m1", "diff": f"-    {REFERENCE_LINE}\n+    return []"}
-                checks["triaged_kill_rate_at_least_90_percent"] = {
+                checks["triaged_kill_rate_meets_threshold"] = {
                     "pass": not weak, "detail": {"survivors": [survivor]},
                 }  # fmt: skip
             out.append(

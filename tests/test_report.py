@@ -37,7 +37,7 @@ def make_task(tmp_path, cert, gates):
 
 G7 = {
     "pass": False, "scores": {"raw": 0.8, "triaged": 0.85},
-    "checks": {"triaged_kill_rate_at_least_90_percent": {"pass": False, "detail": {
+    "checks": {"triaged_kill_rate_meets_threshold": {"pass": False, "detail": {
         "killed": 17, "total": 20, "equivalent": 0,
         "survivors": [{"id": "m3", "family": "constant_swap", "diff": "-x = 1\n+x = <2>"}]}}},
 }  # fmt: skip
@@ -104,11 +104,22 @@ def test_failing_checks_come_only_from_fresh_gate_files(tmp_path, fresh_by_packa
     task, ev = certified(tmp_path, L4 | {"G7": False}, level="L4")
     html = report.card(task, ev)
     assert "(ships)" not in html and "fresh evidence now earns L3" in html
-    assert "triaged_kill_rate_at_least_90_percent" in html  # G7 is fresh: its failing check shows
+    assert "triaged_kill_rate_meets_threshold" in html  # G7 is fresh: its failing check shows
     assert "raw 0.8, triaged 0.85: 17 of 20 killed" in html and "x = &lt;2&gt;" in html
     (task / "instruction.md").write_text(INSTRUCTION + "- **R9 (NEW).** Fake.\n")
     html = report.card(task, ev)  # now every gate file is stale: no failing checks are listed
-    assert "triaged_kill_rate_at_least_90_percent" not in html.split("<h2>Mutation")[0]
+    assert "triaged_kill_rate_meets_threshold" not in html.split("<h2>Mutation")[0]
+
+
+def test_g7_evidence_under_the_legacy_check_name_still_reads(tmp_path, fresh_by_package):
+    """Plan 8.15: the check was renamed; G7.json written before that keeps the old name."""
+    from factory.gates import mutation
+
+    task, ev = certified(tmp_path, L4)
+    g7 = json.loads((ev / "G7.json").read_text())
+    g7["checks"] = {mutation.LEGACY_KILL_RATE_CHECK: g7["checks"].pop(mutation.KILL_RATE_CHECK)}
+    (ev / "G7.json").write_text(json.dumps(g7))
+    assert "17 of 20 killed" in report.card(task, ev)
 
 
 def test_no_certificate_does_not_ship(tmp_path, fresh_by_package):
@@ -197,7 +208,7 @@ def test_every_value_from_evidence_is_escaped(tmp_path, fresh_by_package):
     task, ev = certified(tmp_path, L4)
     g7 = json.loads((ev / "G7.json").read_text())
     g7["scores"] = {"raw": INJECT, "triaged": INJECT}
-    g7["checks"]["triaged_kill_rate_at_least_90_percent"]["detail"].update(
+    g7["checks"]["triaged_kill_rate_meets_threshold"]["detail"].update(
         killed=INJECT, total=INJECT, equivalent=INJECT
     )
     (ev / "G7.json").write_text(json.dumps(g7))

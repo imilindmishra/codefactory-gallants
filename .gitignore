@@ -10,3 +10,4 @@ reports/env.json
 build/
 # make pipeline: the container venv, HOME and TMPDIR (6.5)
 .pipeline/
+.claude/worktrees/
