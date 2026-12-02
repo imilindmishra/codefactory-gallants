@@ -1,2 +1,3 @@
 {"cache_key": "62fb37f3db0f9ce4660841446846d463e1c735298f3c8e61a82d0e9af8599297", "cost_usd": 0.08393, "label": "primary", "model": "claude-sonnet-5-5", "provider": "primary", "role": "propose", "usage": {"completion_tokens": 4000, "prompt_tokens": 21965, "total_tokens": 25965}}
 {"cache_key": null, "cost_usd": 0.0, "label": "harbor check", "model": "claude-sonnet-5-5", "provider": "harbor check", "role": "g12", "usage": {}}
+{"cache_key": null, "cost_usd": 0.0944, "label": "correction: two harbor check runs Harbor reported without cost (0.0472 each, from trial result.json)", "model": "claude-sonnet-5-5", "provider": "harbor check", "role": "g12", "usage": {}}

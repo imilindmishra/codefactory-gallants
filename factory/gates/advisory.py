@@ -30,7 +30,48 @@ def run(task: Path, agent: str, model: str, setup_multiplier: float = 1.0) -> di
         if not report.exists():
             tail = (p.stderr or p.stdout)[-1500:]
             return {"results": [], "error": f"no check_report.json (exit {p.returncode}): {tail}"}
-        return json.loads(report.read_text()) | {"error": None}
+        data = json.loads(report.read_text())
+        trials = sorted((Path(tmp) / "g12").glob("*/result.json"))
+        data["results"] = [
+            recover(r, trials[0].parent) if r.get("error") and len(trials) == 1 else r
+            for r in data.get("results", [])
+        ]
+        return data | {"error": None}
+
+
+def recover(result: dict, trial: Path) -> dict:
+    """Harbor 0.25.0's check sometimes never runs its own verifier (it downloads
+    /logs/verifier without uploading or running test.sh: DownloadVerifierDirError), so a
+    finished review is reported as an error. When the agent's check-result.json came back as an
+    artifact, it is validated here against the rubric Harbor used (every criterion once, a valid
+    outcome, an explanation) and used, marked `recovered`; otherwise the error stands. The
+    trial's own cost is taken either way, since Harbor's report drops it on error."""
+    from harbor.cli.quality_checker.models import CheckOutcome, load_rubric
+
+    trial_result = json.loads((trial / "result.json").read_text())
+    cost = (trial_result.get("agent_result") or {}).get("cost_usd")
+    out = result | {"cost_usd": cost}
+    artifact = trial / "artifacts" / "check-result.json"
+    if not artifact.is_file():
+        return out
+    try:
+        checks = json.loads(artifact.read_text())
+        names = {c.name for c in load_rubric().criteria}
+        outcomes = {o.value for o in CheckOutcome}
+        valid = (
+            isinstance(checks, dict)
+            and set(checks) == names
+            and all(
+                isinstance(c, dict) and c.get("outcome") in outcomes
+                and isinstance(c.get("explanation"), str) and c["explanation"].strip()
+                for c in checks.values()
+            )
+        )  # fmt: skip
+    except json.JSONDecodeError:
+        valid = False
+    if not valid:
+        return out | {"error": result["error"] + " (and check-result.json is not valid)"}
+    return out | {"checks": checks, "error": None, "recovered": result["error"][:300]}
 
 
 def judge(report: dict) -> dict:
