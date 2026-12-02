@@ -1,0 +1,46 @@
+{
+ "checks": {
+  "baseline_passes": {
+   "detail": {},
+   "pass": true
+  },
+  "mutants_generated": {
+   "detail": {
+    "equivalent": 2,
+    "total": 11
+   },
+   "pass": true
+  },
+  "triaged_kill_rate_at_least_90_percent": {
+   "detail": {
+    "equivalent": 2,
+    "killed": 8,
+    "raw": 0.7273,
+    "survivors": [
+     {
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -321,3 +321,3 @@\n         lines = self.output.split(\"\\n\")\n-        if self.output.endswith(\"\\n\") or not self.output:\n+        if self.output.endswith('') or not self.output:\n             lines.pop()\n",
+      "family": "constant_swap",
+      "id": "m007",
+      "line": 322
+     }
+    ],
+    "total": 11,
+    "triaged": 0.8889
+   },
+   "pass": false
+  }
+ },
+ "gate": "G7",
+ "pass": false,
+ "provenance": {
+  "factory_commit": "9b514a15259fcf573e6b9993c15e0083dca727ec",
+  "factory_source_sha256": "cfa292961c1f887fca631faee1834459b6de572973be04e3b4195f6bd82e50ea",
+  "generated_by": "scripted",
+  "package": "line-by-line-access-to-clirunner-output",
+  "package_sha256": "361b03741d84f9edc49d36d7b8875479e80bb1f4bac76f3411a30e690bf6c719"
+ },
+ "scores": {
+  "raw": 0.7273,
+  "triaged": 0.8889
+ }
+}

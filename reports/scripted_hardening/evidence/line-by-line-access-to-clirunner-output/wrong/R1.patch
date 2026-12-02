@@ -1,0 +1,25 @@
+diff --git a/src/click/testing.py b/src/click/testing.py
+index 58696e9..9430aae 100644
+--- a/src/click/testing.py
++++ b/src/click/testing.py
+@@ -309,6 +309,20 @@ class Result:
+             "\r\n", "\n"
+         )
+ 
++    @property
++    def output_lines(self) -> list[str]:
++        """The terminal output split into lines, without line endings.
++
++        A trailing newline does not produce an empty last line, and an empty
++        output gives an empty list.
++
++        .. versionadded:: 8.6
++        """
++        lines = self.stdout.split("\n")
++        if self.output.endswith("\n") or not self.output:
++            lines.pop()
++        return lines
++
+     def __repr__(self) -> str:
+         exc_str = repr(self.exception) if self.exception else "okay"
+         return f"<{type(self).__name__} {exc_str}>"

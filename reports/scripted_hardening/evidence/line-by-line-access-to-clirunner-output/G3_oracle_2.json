@@ -1,0 +1,56 @@
+{
+ "agent": "oracle",
+ "collection_errors": [],
+ "exception": null,
+ "fail_to_pass": {
+  "tests/test_factory_output_lines.py::test_r1_output_lines_includes_stderr_like_output": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_output_lines.py::test_r1_output_lines_splits_terminal_output[keeps-inner-whitespace]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_output_lines.py::test_r1_output_lines_splits_terminal_output[two-lines]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_output_lines.py::test_r2_property_matches_the_lines_that_were_echoed": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[blank-line-kept]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[empty]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[single-trailing-newline]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_output_lines_hardening.py::test_r2_no_final_newline_keeps_the_last_line[one-line]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_output_lines_hardening.py::test_r2_no_final_newline_keeps_the_last_line[two-lines]": {
+   "outcome": "passed"
+  }
+ },
+ "fail_to_pass_counts": {
+  "passed": 9
+ },
+ "harbor_exit_code": 0,
+ "junit_found": true,
+ "label": "G3 oracle 2",
+ "pass_to_pass_counts": {
+  "passed": 2373
+ },
+ "pass_to_pass_not_passed": {},
+ "provenance": {
+  "factory_commit": "9b514a15259fcf573e6b9993c15e0083dca727ec",
+  "factory_source_sha256": "cfa292961c1f887fca631faee1834459b6de572973be04e3b4195f6bd82e50ea",
+  "generated_by": "scripted",
+  "package": "line-by-line-access-to-clirunner-output",
+  "package_sha256": "d29c06a8bfe9b30976d0d86b9b0484e42418d63e438dfb94f3261739b818fed3"
+ },
+ "reported_ids_sha256": "8d4b3caf52fa7b899dec6bc23e01509cf87d648ea6677d3197658e8462003846",
+ "reward": 1.0,
+ "reward_consistent": true,
+ "reward_recomputed": 1.0,
+ "task": "line-by-line-access-to-clirunner-output"
+}
