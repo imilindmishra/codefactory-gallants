@@ -1,0 +1,59 @@
+{
+ "checks": {
+  "g2_holds_in_every_variant": {
+   "detail": [
+    {
+     "reward": 0.0,
+     "tests": [
+      "tests/test_commands.py::test_custom_parser"
+     ],
+     "variant": "seed-2"
+    }
+   ],
+   "pass": false
+  },
+  "g3_holds_in_every_variant": {
+   "detail": [
+    {
+     "reward": 0.0,
+     "tests": [
+      "tests/test_commands.py::test_custom_parser"
+     ],
+     "variant": "seed-2"
+    }
+   ],
+   "pass": false
+  },
+  "variants_ran": {
+   "detail": [
+    "feature-files-only",
+    "seed-1",
+    "seed-2",
+    "seed-3"
+   ],
+   "pass": true
+  },
+  "zero_flakes": {
+   "detail": {
+    "nop: tests/test_commands.py::test_custom_parser": [
+     "failed",
+     "passed"
+    ],
+    "oracle: tests/test_commands.py::test_custom_parser": [
+     "failed",
+     "passed"
+    ]
+   },
+   "pass": false
+  }
+ },
+ "gate": "G4",
+ "pass": false,
+ "provenance": {
+  "factory_commit": "ed60b0a4111c155791bc111bae51bddf9979ab09",
+  "factory_source_sha256": "a9953ae9503425f5bf4fbc144b590e5a4392dd4f37dcdff834c677f8c84844dc",
+  "generated_by": "hand-written fixture",
+  "package": "golden-output-lines",
+  "package_sha256": "0544d074ec6f4c012660aa79a6549b6423f5932288ce19f0998e341ba8a88a4c"
+ }
+}

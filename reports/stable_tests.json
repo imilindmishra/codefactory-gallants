@@ -262,7 +262,6 @@
  "tests/test_commands.py::test_auto_shorthelp",
  "tests/test_commands.py::test_command_no_args_is_help",
  "tests/test_commands.py::test_command_parse_args_collects_option_prefixes",
- "tests/test_commands.py::test_custom_parser",
  "tests/test_commands.py::test_default_maps",
  "tests/test_commands.py::test_deprecated_empty_help_no_leading_space[-True]",
  "tests/test_commands.py::test_deprecated_empty_help_no_leading_space[-USE OTHER COMMAND INSTEAD]",

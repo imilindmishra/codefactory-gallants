@@ -68,3 +68,15 @@ def test_quarantine_keeps_only_ids_that_also_pass_alone():
 def test_quarantine_never_promotes_a_test_that_only_passes_alone():
     kept, quarantined = probe.quarantine([], {"f.py::flaky_in_suite": "passed"})
     assert kept == [] and quarantined == {}
+
+
+def test_quarantine_env_removes_tests_that_fail_under_any_variant():
+    stable = ["a.py::ok", "a.py::narrow_width", "a.py::lost"]
+    variants = {
+        "seed-1": {"a.py::ok": "passed", "a.py::narrow_width": "passed", "a.py::lost": "passed"},
+        "seed-2": {"a.py::ok": "passed", "a.py::narrow_width": "failed"},
+    }
+    kept, quarantined = probe.quarantine_env(stable, variants)
+    assert kept == ["a.py::ok"]
+    assert quarantined["a.py::narrow_width"].endswith("(seed-2: failed)")
+    assert quarantined["a.py::lost"].endswith("(seed-2: missing)")

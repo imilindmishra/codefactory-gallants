@@ -4,9 +4,9 @@
   "counts": {
     "failing": 0,
     "flaky": 0,
-    "quarantined": 61,
+    "quarantined": 62,
     "skipped": 25,
-    "stable": 2373
+    "stable": 2372
   },
   "each_file_alone": {
     "counts": {
@@ -18,12 +18,55 @@
   },
   "failing": [],
   "flaky": [],
+  "g4_variants": {
+    "seed-1": {
+      "counts": {
+        "passed": 2434,
+        "skipped": 25
+      },
+      "env": {
+        "COLUMNS": "80",
+        "LANG": "C.UTF-8",
+        "PYTHONHASHSEED": "0",
+        "TZ": "UTC"
+      },
+      "seed": 1
+    },
+    "seed-2": {
+      "counts": {
+        "failed": 1,
+        "passed": 2433,
+        "skipped": 25
+      },
+      "env": {
+        "COLUMNS": "40",
+        "LANG": "C",
+        "PYTHONHASHSEED": "1",
+        "TZ": "IST-5:30"
+      },
+      "seed": 2
+    },
+    "seed-3": {
+      "counts": {
+        "passed": 2434,
+        "skipped": 25
+      },
+      "env": {
+        "COLUMNS": "200",
+        "LANG": "en_US.UTF-8",
+        "PYTHONHASHSEED": "4294967295",
+        "TZ": "EST+5"
+      },
+      "seed": 3
+    }
+  },
   "images": {
     "shipped": "factory-env-click:cf19179e8e2f-b12e38fe",
     "validation": "factory-validate-click:cf19179e8e2f-3e7f40c8"
   },
   "ok": true,
   "quarantined": {
+    "tests/test_commands.py::test_custom_parser": "passes by default, not under G4 variant (seed-2: failed)",
     "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test0- cat ]": "passes with the whole suite, not when its file runs alone (collection-dependent): alone it was failed",
     "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test0- less ]": "passes with the whole suite, not when its file runs alone (collection-dependent): alone it was failed",
     "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test0- less]": "passes with the whole suite, not when its file runs alone (collection-dependent): alone it was failed",

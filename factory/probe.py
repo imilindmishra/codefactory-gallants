@@ -19,6 +19,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 from factory import environment, packager
+from factory.gates import determinism
 from factory.reward import junit_key
 
 RUNS = 3
@@ -76,8 +77,35 @@ def quarantine(stable: list[str], alone: dict[str, str]) -> tuple[list[str], dic
     return kept, quarantined
 
 
+QUARANTINE_ENV = "passes by default, not under G4 variant"
+
+
+def quarantine_env(
+    stable: list[str], variants: dict[str, dict[str, str]]
+) -> tuple[list[str], dict[str, str]]:
+    """Stable IDs that also pass under every G4 variant; the rest quarantined with the variant
+    (environment or order) they failed under."""
+    kept, quarantined = [], {}
+    for nodeid in stable:
+        bad = [
+            f"{name}: {tests.get(nodeid, 'missing')}"
+            for name, tests in variants.items()
+            if tests.get(nodeid) != "passed"
+        ]
+        if bad:
+            quarantined[nodeid] = f"{QUARANTINE_ENV} ({'; '.join(bad)})"
+        else:
+            kept.append(nodeid)
+    return kept, quarantined
+
+
 def _docker(
-    image: str, workdir: str, out: Path, args: list[str], body: str = '"$@"'
+    image: str,
+    workdir: str,
+    out: Path,
+    args: list[str],
+    body: str = '"$@"',
+    env: dict[str, str] | None = None,
 ) -> subprocess.CompletedProcess:
     """Run a bash body with args in a throwaway container with no network; /out is out."""
     # Same user as the verifier's test run (packager.RUN_UID), so stable IDs are measured
@@ -86,6 +114,7 @@ def _docker(
     return subprocess.run(
         ["docker", "run", "--rm", "--network", "none", "-w", workdir, "-v", f"{out}:/out"]
         + ["--user", f"{packager.RUN_UID}:{packager.RUN_UID}", "-e", "HOME=/tmp"]
+        + [arg for k, v in (env or {}).items() for arg in ("-e", f"{k}={v}")]
         + [image, "bash", "-c", body, "probe", *args],
         capture_output=True,
         text=True,
@@ -99,8 +128,15 @@ def collect(image: str, workdir: str, test_cmd: tuple[str, ...], out: Path) -> l
     return [line for line in p.stdout.splitlines() if "::" in line]
 
 
-def run_suite(image: str, workdir: str, cmd: list[str], out: Path, nodeids: list[str]) -> dict:
-    p = _docker(image, workdir, out, [*cmd, "--junitxml=/out/junit.xml", "-q"])
+def run_suite(
+    image: str,
+    workdir: str,
+    cmd: list[str],
+    out: Path,
+    nodeids: list[str],
+    env: dict[str, str] | None = None,
+) -> dict:
+    p = _docker(image, workdir, out, [*cmd, "--junitxml=/out/junit.xml", "-q"], env=env)
     junit = out / "junit.xml"
     if not junit.exists():
         raise RuntimeError(f"no JUnit XML (exit {p.returncode}):\n{p.stdout[-2000:]}")
@@ -153,9 +189,24 @@ def run(root: Path) -> int:
             print(f"{name:<10} exit={runs[name]['exit_code']} {runs[name]['summary']}")
         alone = run_each_file(shipped, workdir, adapter.TEST_CMD, out, nodeids)
         print(f"{'each-file':<10} {_counts(alone)}")
+        # The G4 variants: each with its own order seed and COLUMNS/LANG/TZ/PYTHONHASHSEED.
+        variants = {}
+        for v in determinism.VARIANTS:
+            order = [a.format(seed=v["seed"]) for a in adapter.RANDOM_ORDER_ARGS]
+            variants[v["name"]] = run_suite(
+                validation, workdir, [*adapter.TEST_CMD, *order], out, nodeids, env=v["env"]
+            )
+            print(
+                f"{v['name']:<10} exit={variants[v['name']]['exit_code']} "
+                f"{variants[v['name']]['summary']}"
+            )
 
     groups = classify([r["tests"] for r in runs.values()])
     groups["stable"], quarantined = quarantine(groups["stable"], alone)
+    groups["stable"], env_quarantined = quarantine_env(
+        groups["stable"], {name: r["tests"] for name, r in variants.items()}
+    )
+    quarantined |= env_quarantined
     report = {
         "base_commit": config["repo"]["base_commit"],
         "images": {"shipped": shipped, "validation": validation},
@@ -168,6 +219,14 @@ def run(root: Path) -> int:
         },
         "each_file_alone": {"files": len({n.split("::", 1)[0] for n in nodeids})}
         | {"counts": _counts(alone)},
+        "g4_variants": {
+            v["name"]: {
+                "env": v["env"],
+                "seed": v["seed"],
+                "counts": _counts(variants[v["name"]]["tests"]),
+            }
+            for v in determinism.VARIANTS
+        },
         "counts": {k: len(v) for k, v in groups.items()} | {"quarantined": len(quarantined)},
         "quarantined": quarantined,
         "flaky": groups["flaky"],
