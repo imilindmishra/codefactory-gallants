@@ -1,0 +1,11 @@
+{
+ "BRIEF.txt": {
+  "0.0": "reports/harbor_mechanics.json#nop.reward",
+  "1.0": "reports/harbor_mechanics.json#oracle.reward",
+  "2459": "reports/probe.json#collected",
+  "62": "reports/probe.json#len(quarantined)"
+ },
+ "STACK.txt": {
+  "0.25.0": "reports/harbor_mechanics.json#harbor_version"
+ }
+}

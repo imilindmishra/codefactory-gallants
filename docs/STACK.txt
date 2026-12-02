@@ -1,0 +1,10 @@
+Language: Python. Task format and runner: Harbor 0.25.0 (harbor lint, harbor run with the nop
+and oracle agents, harbor check). Isolation: Docker with buildx; tasks run without network and
+with a separate verifier image. Tests: click's own pytest suite, installed from its lock file,
+plus generated feature tests graded from JUnit XML. Models: Anthropic claude-sonnet-5-5 for most
+roles and claude-haiku-5-5 for the independent solver and the second equivalence judge, through
+one OpenAI-compatible runner. Model IDs live in factory.toml; every reply is cached by content
+hash and replayed by make reproduce and make verify; spend is logged and capped. Own components:
+an AST mutator, a reward-hack exploit suite, a novelty search, a selector with a cross matrix,
+and quality cards with a funnel page. Commands: make check, make generate, make verify,
+make reproduce, make pipeline.
