@@ -153,3 +153,20 @@ def test_packager_writes_the_card_fields_only_when_set():
     assert _card_metadata(spec) == ""
     spec.subsystem, spec.target_mistake = "click.core", 'quotes "x"'
     assert _card_metadata(spec) == 'subsystem = "click.core"\ntarget_mistake = "quotes \\"x\\""\n'
+
+
+def test_blank_and_comment_lines_touch_no_code():
+    patch = (
+        "diff --git a/src/pkg/m.py b/src/pkg/m.py\n--- a/src/pkg/m.py\n+++ b/src/pkg/m.py\n"
+        "@@ -5,3 +5,6 @@\n \n def g():\n     return 2\n+\n+# a comment\n+\n"
+    )
+    assert select.touched_functions(patch, BASE) == set()
+
+
+def test_a_decorator_line_belongs_to_its_function():
+    base = {"src/pkg/m.py": "class A:\n    def f(self):\n        return 1\n"}
+    patch = (
+        "diff --git a/src/pkg/m.py b/src/pkg/m.py\n--- a/src/pkg/m.py\n+++ b/src/pkg/m.py\n"
+        "@@ -1,3 +1,4 @@\n class A:\n+    @property\n     def f(self):\n         return 1\n"
+    )
+    assert select.touched_functions(patch, base) == {"src/pkg/m.py::A.f"}

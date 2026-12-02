@@ -31,7 +31,9 @@ def _function_spans(tree: ast.AST) -> list[tuple[int, int, str]]:
             if isinstance(child, ast.ClassDef):
                 visit(child, f"{prefix}{child.name}.")
             elif isinstance(child, ast.FunctionDef | ast.AsyncFunctionDef):
-                spans.append((child.lineno, child.end_lineno, f"{prefix}{child.name}"))
+                # A function's span starts at its first decorator (`@property` is part of it).
+                start = min([d.lineno for d in child.decorator_list] + [child.lineno])
+                spans.append((start, child.end_lineno, f"{prefix}{child.name}"))
                 visit(child, f"{prefix}{child.name}.")
 
     visit(tree, "")
@@ -47,7 +49,14 @@ def touched_functions(patch: str, base: dict[str, str]) -> set[str]:
         if path not in after:
             continue
         spans = _function_spans(ast.parse(after[path]))
+        text = after[path].splitlines()
         for line in lines:
+            if (
+                line > len(text)
+                or text[line - 1].strip() in ("",)
+                or text[line - 1].lstrip().startswith("#")
+            ):
+                continue  # blank lines and comments touch no code
             inside = [s for s in spans if s[0] <= line <= s[1]]
             # The innermost function (the latest start) owns the line.
             name = max(inside)[2] if inside else "<module>"
