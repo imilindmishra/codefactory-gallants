@@ -11,11 +11,14 @@ import pytest
 from factory import verify
 
 REPO = Path(__file__).resolve().parent.parent
+REAL_ENVIRON = os.environ  # the process environment, held before any fixture swaps it
 
 
 @pytest.fixture
 def shipped(tmp_path, monkeypatch, clean_identity):
-    monkeypatch.delenv("FACTORY_REPLAY", raising=False)  # verify sets it; keep it per test
+    # verify.run edits os.environ (keys removed, replay forced): give it a copy, so nothing leaks
+    # into later tests (M5 review 7).
+    monkeypatch.setattr(os, "environ", dict(os.environ))
     """Two package dirs; gates and certify stubbed (their logic is tested on its own)."""
     tasks = tmp_path / "tasks"
     for name in ("a", "b"):
@@ -238,3 +241,43 @@ def test_a_cache_record_that_never_was_committed_fails(tmp_path, factory_repo):
         check=True,
     )
     assert any("reports/cache_used.json is not committed" in p for p in origin(factory_repo))
+
+
+def test_verify_leaves_the_real_environment_alone(shipped, tmp_path):
+    """M5 review 7: verify's edits (keys removed, replay forced) must not leak out of a test."""
+    before = dict(REAL_ENVIRON)
+    tasks, _, _, _ = shipped
+    verify.run(REPO, tasks, tmp_path / "evidence", expect=2)
+    assert os.environ.get("FACTORY_REPLAY") == "1"  # the copy took the edit
+    assert dict(REAL_ENVIRON) == before  # the process environment did not
+
+
+@pytest.mark.parametrize(
+    ("argv", "where", "reason"),
+    [
+        (["verify", "--expect", "x"], "repo", "--expect must be a whole number"),
+        (["verify", "--no-such-flag"], "repo", "bad arguments: --no-such-flag"),
+        (["verify"], "outside", "factory.toml"),
+    ],
+    ids=["bad-expect", "bad-flag", "outside-a-project"],
+)
+def test_every_verify_failure_path_prints_the_one_line(
+    argv, where, reason, tmp_path, monkeypatch, capsys
+):
+    """M5 review 7 (5.8): exit 1 and exactly one FACTORY_VERIFY FAIL line on stdout."""
+    from factory.cli import main
+
+    monkeypatch.chdir(REPO if where == "repo" else tmp_path)
+    assert main(argv) == 1
+    out = capsys.readouterr()
+    lines = out.out.splitlines()
+    assert len(lines) == 1 and lines[0].startswith("FACTORY_VERIFY: FAIL ") and reason in lines[0]
+
+
+def test_a_broken_factory_toml_still_gives_the_one_line(tmp_path, monkeypatch, capsys):
+    from factory.cli import main
+
+    (tmp_path / "factory.toml").write_text("this is [not toml\n")
+    monkeypatch.chdir(tmp_path)
+    assert main(["verify"]) == 1
+    assert capsys.readouterr().out.startswith("FACTORY_VERIFY: FAIL TOMLDecodeError")

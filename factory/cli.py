@@ -318,13 +318,18 @@ def cmd_select(root: Path, task_dirs: list[Path], evidence_dir: Path, report: Pa
     return 0 if result["enough"] else 1
 
 
-def cmd_verify(root: Path, tasks_dir: Path, evidence_dir: Path, expect: int | None) -> int:
+def cmd_verify(root: Path, tasks_dir: Path, evidence_dir: Path, expect: str | None) -> int:
     from factory import verify
 
     config = environment.load_config(root)
-    expect = expect if expect is not None else config.get("select", {}).get("tasks", 5)
+    if expect is None:
+        expected = config.get("select", {}).get("tasks", 5)
+    elif expect.isdigit():
+        expected = int(expect)
+    else:
+        raise UsageError(f"--expect must be a whole number, not {expect!r}")
     try:
-        ok, line = verify.run(root, root / tasks_dir, root / evidence_dir, expect)
+        ok, line = verify.run(root, root / tasks_dir, root / evidence_dir, expected)
     except Exception as exc:  # one line, always: verify is what a judge runs
         ok, line = False, f"FACTORY_VERIFY: FAIL {type(exc).__name__}: {exc}"
     print(" ".join(line.split()))
@@ -402,7 +407,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     ver.add_argument("--tasks-dir", type=Path, default=Path("output/tasks"))
     ver.add_argument("--evidence-dir", type=Path, default=Path("output/evidence"))
-    ver.add_argument("--expect", type=int, help="number of tasks (default: [select].tasks)")
+    ver.add_argument("--expect", help="number of tasks (default: [select].tasks)")
     ver.set_defaults(func=cmd_verify)
     val = sub.add_parser("validate", help="run gates on a task package; writes gate evidence")
     val.add_argument("task_dir", type=Path)
@@ -416,8 +421,27 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def _verify_fail(reason: str) -> int:
+    """`make verify` prints one line on every path, even before any of its code runs."""
+    print("FACTORY_VERIFY: FAIL " + " ".join(str(reason).split()))
+    return 1
+
+
 def main(argv: Sequence[str] | None = None) -> int:
-    args = build_parser().parse_args(argv)
+    argv = list(sys.argv[1:] if argv is None else argv)
+    verifying = bool(argv) and argv[0] == "verify"
+    try:
+        args = build_parser().parse_args(argv)
+    except SystemExit as exc:
+        if verifying and exc.code:
+            return _verify_fail(f"bad arguments: {' '.join(argv[1:])}")
+        raise
+    if verifying:
+        try:
+            options = {k: v for k, v in vars(args).items() if k not in ("command", "func")}
+            return args.func(find_root(Path.cwd()), **options)
+        except Exception as exc:  # outside a project, bad factory.toml, bad --expect ...
+            return _verify_fail(f"{type(exc).__name__}: {exc}")
     try:
         options = {k: v for k, v in vars(args).items() if k not in ("command", "func")}
         return args.func(find_root(Path.cwd()), **options)
