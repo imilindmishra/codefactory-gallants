@@ -219,6 +219,14 @@ def _upper_levels(
         for name in ("G7.json", "G7_mutants.json", "wrong/wrong.json"):
             if (evidence / name).exists():
                 shutil.copy(evidence / name, kept / Path(name).name)
+        if weak and g7["checks"][STUB_CHECK]["detail"] == {"no_stub_mutants": True}:
+            # No stub mutant of the reference exists, so no test rewrite can meet the check:
+            # reject with that reason rather than spend a repair on it (M4 review 6, susp. 2).
+            ledger.rejected(
+                cid, "gates", ["the reference has no stub mutant; the stub check cannot be met"],
+                gate_report=upper,
+            )  # fmt: skip
+            break
         if weak:
             # Test functions no stub fails: adding tests cannot fix them, rewriting can
             # (test repair, which never sees the reference source: only the stub check goes,
@@ -284,7 +292,9 @@ def _upper_levels(
             pristine_tests_tar=tar,
             test_config=test_config,
         )
-        ledger.passed(cid, "packaged", hardening_round=hardening_round + 1)
+        # The weak-test path is a test repair, and the funnel counts it as one (7.10).
+        repaired = {"repair_round": f"weak-tests-{hardening_round + 1}"} if weak else {}
+        ledger.passed(cid, "packaged", hardening_round=hardening_round + 1, **repaired)
         lower, stale = gates_core.validate(root, task, LOWER, evidence_dir)
         # G4-G7 files are stale here by construction: the next round reruns them.
         if _failed_checks(lower) or _stale_for(stale, LOWER):

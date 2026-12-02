@@ -679,9 +679,39 @@ def test_weak_test_functions_go_to_test_repair_not_hardening(upper, monkeypatch,
     assert upper.call() is True
     assert repaired == [[generate.STUB_CHECK]] and upper.hardened == []
     assert upper.packaged[0].fail_to_pass == ["tests/test_f.py::test_r1_strong"]
+    assert upper.ledger.funnel()["repair_rounds"] == 1  # the weak-test repair counts (7.10)
     kept = ev / "hardening" / "round-1"
     assert json.loads((kept / "wrong.json").read_text()) == {"round": 0}
     assert (kept / "G7_mutants.json").exists()
+
+
+def test_a_reference_with_no_stub_mutant_is_rejected_not_repaired(upper, monkeypatch, tmp_path):
+    """7.10 (M4 review 6, suspicion 2): no test rewrite can meet a stub check that has no stub
+    mutant to fail, so the card is rejected with that reason and repair is never called."""
+    ev = tmp_path / "ev" / upper.task.name
+
+    def validate(root, task_dir, gates, evidence_dir):
+        if "G7" in gates:
+            ev.mkdir(parents=True, exist_ok=True)
+            (ev / "G7_mutants.json").write_text(json.dumps({"mutants": []}))
+        out = []
+        for n in gates:
+            checks = {"c": {"pass": True, "detail": ""}}
+            if n == "G7":
+                checks[generate.STUB_CHECK] = {"pass": False, "detail": {"no_stub_mutants": True}}
+            out.append(
+                {"gate": n, "pass": all(c["pass"] for c in checks.values()), "checks": checks}
+            )
+        return out, []
+
+    called = []
+    monkeypatch.setattr(generate.gates_core, "validate", validate)
+    monkeypatch.setattr(generate.repair, "repair", lambda *a, **k: called.append(1))
+    upper.level.update(value="L3", ships=False)
+    assert upper.call() is False and called == [] and upper.packaged == []
+    reasons = [r for e in upper.ledger.rejections() for r in e["reasons"]]
+    assert "the reference has no stub mutant; the stub check cannot be met" in reasons
+    assert upper.ledger.funnel()["repair_rounds"] == 0
 
 
 def test_weak_test_repair_never_sees_survivor_diffs(upper, monkeypatch, tmp_path):
