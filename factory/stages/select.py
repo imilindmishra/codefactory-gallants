@@ -222,9 +222,14 @@ def cross_matrix(
                 raise RuntimeError(f"image build failed for {j.name}:\n{tail}")
             for i in todo:
                 graded = determinism._run_test_sh(image, j, patches[i.name], {})
-                cells[(shas[i.name], package)] = graded["reward"]
+                matrix[i.name][j.name] = graded["reward"]
+                # A None reward is a crashed environment, not a result: never memoised, so the
+                # next selection grades that pair again (M5 review 3, suspicion 5).
+                if graded["reward"] is not None:
+                    cells[(shas[i.name], package)] = graded["reward"]
         for i in tasks:
-            matrix[i.name][j.name] = cells[(shas[i.name], package)]
+            if j.name not in matrix[i.name]:  # memoised from an earlier call
+                matrix[i.name][j.name] = cells[(shas[i.name], package)]
     return matrix
 
 

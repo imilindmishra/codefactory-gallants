@@ -974,3 +974,22 @@ def test_a_failed_selection_keeps_the_first_abort_reason_and_rejects_what_it_rem
         r["stage"] == "selected" and "selection failed" in r["reasons"][0] for r in rejections
     )
     assert list((stubbed.tmp / "out").iterdir()) == []
+
+
+def test_an_interrupted_run_skips_the_selection_and_ships_nothing(stubbed):
+    """7.13 (M5 review 3, suspicion 4): Ctrl-C must not start a Docker-heavy selection in
+    `finally`, and nothing the run made stays in out/."""
+    calls = []
+
+    def interrupted(*a, **k):
+        calls.append(1)
+        raise KeyboardInterrupt
+
+    stubbed.monkeypatch.setattr(generate.gates_core, "validate", lambda *a: ([gate(True)], []))
+    stubbed.monkeypatch.setattr(generate.select, "run", interrupted)
+    with pytest.raises(KeyboardInterrupt):
+        stubbed.run()
+    assert calls == [1]  # only the selection the run was in; none started in `finally`
+    funnel = json.loads((stubbed.reports / "funnel.json").read_text())
+    assert funnel["aborted"] == "KeyboardInterrupt" and funnel["rejected"]["selected"] == 1
+    assert list((stubbed.tmp / "out").iterdir()) == []

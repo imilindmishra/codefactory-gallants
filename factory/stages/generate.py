@@ -349,6 +349,7 @@ def generate(
     ledger = Ledger(reports_dir, runner_kind)
     shipped: list[str] = []
     made: set[str] = set()  # every package this run wrote; none outlives the run unshipped
+    interrupted = False
     card_of: dict[str, str] = {}
     selection: dict | None = None
     cells: dict = {}  # cross-matrix cells, graded once per run
@@ -521,13 +522,24 @@ def generate(
                     break
                 state, patch = fixed["state"], fixed["patch"]
                 f2p, p2p = fixed["fail_to_pass"], fixed["pass_to_pass"]
+    except KeyboardInterrupt:
+        # A person stopped the run: no selection (it would grade every pair in Docker while
+        # they wait), and nothing it made ships (M5 review 3, suspicion 4).
+        ledger.abort("KeyboardInterrupt")
+        interrupted = True
+        raise
     except Exception as exc:
         ledger.abort(f"{type(exc).__name__}: {exc}")
         raise
     finally:
         # Also when the run stopped early (budget, cache miss, crash): whatever shipped is
         # selected or removed, so no unselected package is left behind (M5 review 2).
-        if shipped:
+        if shipped and interrupted:
+            for name in shipped:
+                ledger.rejected(card_of[name], "selected", ["the run was interrupted"])
+                shutil.rmtree(out_dir / name, ignore_errors=True)
+            selected = []
+        elif shipped:
             try:
                 seen = {c["name"] for c in (selection or {}).get("candidates", [])}
                 if selection is None or seen != set(shipped):

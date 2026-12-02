@@ -270,3 +270,27 @@ def test_cross_matrix_cells_are_graded_once_across_selections(tmp_path, monkeypa
     assert len(graded) == 4  # nothing graded again
     third = select.cross_matrix([a, b, c], cells)
     assert len(graded) == 9 and third["c"] == {"a": 0.0, "b": 0.0, "c": 1.0}  # only c's 5 cells
+
+
+def test_a_crashed_cross_matrix_cell_is_graded_again(tmp_path, monkeypatch):
+    """7.13 (M5 review 3, suspicion 5): a None reward (crashed environment) is not memoised."""
+    from factory.gates import core, determinism
+
+    for name in ("a", "b"):
+        (tmp_path / name / "solution").mkdir(parents=True)
+        (tmp_path / name / "solution" / "solution.patch").write_text("p" + name)
+    a, b = tmp_path / "a", tmp_path / "b"
+    graded, crash = [], {"once": True}
+
+    def run(image, task, patch, env):
+        graded.append((patch, task.name))
+        if (patch, task.name) == ("pa", "b") and crash.pop("once", False):
+            return {"reward": None}
+        return {"reward": 1.0 if patch == "p" + task.name else 0.0}
+
+    monkeypatch.setattr(core, "package_image", lambda task: (0, "", "img"))
+    monkeypatch.setattr(determinism, "_run_test_sh", run)
+    cells = {}
+    assert select.cross_matrix([a, b], cells)["a"]["b"] is None
+    assert select.cross_matrix([a, b], cells)["a"]["b"] == 0.0
+    assert graded.count(("pa", "b")) == 2 and len(graded) == 5  # only the crashed cell again
