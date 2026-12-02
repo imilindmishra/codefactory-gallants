@@ -559,12 +559,18 @@ def cmd_g12(root: Path, task_dir: Path, evidence_dir: Path) -> int:
 def cmd_report(root: Path, tasks_dir: Path, evidence_dir: Path, reports_dir: Path) -> int:
     from factory import report
 
-    written = report.write(root / tasks_dir, root / evidence_dir, root / reports_dir,
-                           root / "reports" / "cost.jsonl")  # fmt: skip
+    errors: list[str] = []
+    try:
+        written = report.write(root / tasks_dir, root / evidence_dir, root / reports_dir,
+                               root / "reports" / "cost.jsonl", errors)  # fmt: skip
+    except ValueError as exc:
+        raise UsageError(str(exc)) from exc
     for path in written:
         print(f"  {path.relative_to(root)}")
-    print(f"REPORT: {len(written)} pages")
-    return 0
+    for problem in errors:
+        print(f"  no card: {problem}")
+    print(f"REPORT: {len(written)} pages" + (f", {len(errors)} unreadable" if errors else ""))
+    return 1 if errors else 0
 
 
 def cmd_calibrate(

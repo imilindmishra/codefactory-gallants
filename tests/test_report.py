@@ -136,7 +136,7 @@ def test_the_funnel_page_follows_the_pipeline_order_with_rejections_and_cost(tmp
         < html.index("<td>gates</td>")
     )
     assert "Aborted: BudgetExceeded" in html and "Repair rounds: 2" in html
-    assert "$1.75, 2 calls" in html and "upstream hit &lt;x&gt;" in html
+    assert "$1.75 in 2 entries" in html and "upstream hit &lt;x&gt;" in html
 
 
 def test_write_makes_a_card_per_package_and_the_funnel_page(tmp_path, fresh_by_package):
@@ -147,3 +147,84 @@ def test_write_makes_a_card_per_package_and_the_funnel_page(tmp_path, fresh_by_p
         tmp_path / "tasks", tmp_path / "ev", tmp_path / "reports", tmp_path / "none"
     )
     assert written == [ev / "card.html", tmp_path / "reports" / "funnel.html"]
+
+
+# -- 8.7: robustness --------------------------------------------------------------------------
+INJECT = "<script>alert(1)</script>"
+
+
+@pytest.mark.parametrize(
+    "breakage",
+    [
+        lambda task, ev: (task / "instruction.md").unlink(),
+        lambda task, ev: (ev / "G5.json").write_text('{"pass": tr'),
+        lambda task, ev: (ev / "G9.json").write_text("[]"),
+    ],
+    ids=["no-instruction", "truncated-gate-json", "gate-json-not-a-dict"],
+)
+def test_one_bad_package_gets_an_error_card_and_the_others_still_get_theirs(
+    tmp_path, fresh_by_package, breakage
+):
+    """M8 review 1: 3. Each of these raised a traceback, and inside generate stopped every page."""
+    task, ev = certified(tmp_path, L4 | {"G9": True})
+    good = tmp_path / "tasks" / "t2"
+    import shutil
+
+    shutil.copytree(task, good)
+    breakage(task, ev)
+    errors = []
+    written = report.write(
+        tmp_path / "tasks", tmp_path / "ev", tmp_path / "r", tmp_path / "c", errors
+    )
+    assert len(written) == 2 and len(errors) == 1 and errors[0].startswith("t1: ")
+    assert "does not ship" in (ev / "card.html").read_text()
+    assert (tmp_path / "ev" / "t2" / "card.html").read_text().startswith("<!doctype html>")
+
+
+def test_a_missing_tasks_dir_is_an_error_not_zero_pages(tmp_path, monkeypatch, capsys):
+    """M8 review 1: 4."""
+    from factory import cli
+
+    with pytest.raises(ValueError, match="no tasks dir"):
+        report.write(tmp_path / "nope", tmp_path, tmp_path, tmp_path / "c")
+    (tmp_path / "factory.toml").write_text("")
+    monkeypatch.chdir(tmp_path)
+    assert cli.main(["report", "--tasks-dir", "nope"]) == 2
+
+
+def test_every_value_from_evidence_is_escaped(tmp_path, fresh_by_package):
+    """M8 review 1: 5. Planted strings in numeric fields used to come out as live markup."""
+    task, ev = certified(tmp_path, L4)
+    g7 = json.loads((ev / "G7.json").read_text())
+    g7["scores"] = {"raw": INJECT, "triaged": INJECT}
+    g7["checks"]["triaged_kill_rate_at_least_90_percent"]["detail"].update(
+        killed=INJECT, total=INJECT, equivalent=INJECT
+    )
+    (ev / "G7.json").write_text(json.dumps(g7))
+    assert "<script>" not in report.card(task, ev)
+    reports = tmp_path / "reports"
+    reports.mkdir()
+    (reports / "funnel.json").write_text(json.dumps({
+        "passed": {"proposed": INJECT}, "rejected": {"novel": INJECT}, "repair_rounds": INJECT,
+        "runner": INJECT,
+    }))  # fmt: skip
+    assert "<script>" not in report.funnel_page(reports)
+
+
+def test_rejection_reasons_are_shown_whole_and_rejected_only_stages_stay(tmp_path):
+    """M8 review 1: 5 (truncation), suspicions 17 and 18."""
+    reports = tmp_path / "reports"
+    reports.mkdir()
+    long_reason = "x" * 500 + " & the end"
+    (reports / "funnel.json").write_text(json.dumps(
+        {"passed": {"proposed": 20, "valid_card": 19, "novel": 6, "spec": 2},
+         "rejected": {"novel": 13, "made_up_stage": 1}}
+    ))  # fmt: skip
+    (reports / "selection.json").write_text('{"k": 1}')
+    (reports / "rejections.json").write_text(
+        json.dumps([{"card_id": "c", "stage": "novel", "reasons": [long_reason]}])
+    )
+    html = report.funnel_page(reports)
+    assert "x" * 500 + " &amp; the end" in html
+    assert "<td>made_up_stage</td>" in html and "Tasks requested: 1" in html
+    assert "<td>spec</td><td>2</td><td>0</td><td>4</td>" in html  # 6 novel, 2 reached spec

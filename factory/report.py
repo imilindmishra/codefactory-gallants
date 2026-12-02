@@ -20,7 +20,22 @@ padding:.25rem .6rem;text-align:left;vertical-align:top}th{background:#f3f3f3}.p
 
 
 def _json(path: Path, default=None):
-    return json.loads(path.read_text()) if path.is_file() else default
+    """The file's JSON, or `default` when it is missing, unreadable or not the default's type
+    (a truncated or hand-edited file must not crash the report; 8.7)."""
+    if not path.is_file():
+        return default
+    try:
+        data = json.loads(path.read_text())
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+        return default
+    if default is not None and not isinstance(data, type(default)):
+        return default
+    return data
+
+
+def _e(value) -> str:
+    """Any value, as escaped text: numbers from evidence files are text too."""
+    return escape(str(value))
 
 
 def _md(text: str) -> str:
@@ -135,84 +150,120 @@ def card(task: Path, evidence: Path) -> str:
 
 
 def _mutation(evidence: Path) -> str:
-    g7 = _json(evidence / "G7.json")
+    g7 = _json(evidence / "G7.json", {})
     if not g7:
         return ""
-    scores = g7.get("scores") or {}
-    detail = (g7.get("checks", {}).get("triaged_kill_rate_at_least_90_percent") or {}).get(
-        "detail"
-    ) or {}
+    scores = g7.get("scores") if isinstance(g7.get("scores"), dict) else {}
+    check = (g7.get("checks") or {}).get("triaged_kill_rate_at_least_90_percent") or {}
+    detail = check.get("detail") if isinstance(check.get("detail"), dict) else {}
     out = (
-        f"<h2>Mutation (G7)</h2><p>raw {scores.get('raw')}, triaged {scores.get('triaged')}: "
-        f"{detail.get('killed')} of {detail.get('total')} killed, "
-        f"{detail.get('equivalent')} equivalent.</p>"
+        f"<h2>Mutation (G7)</h2><p>raw {_e(scores.get('raw'))}, triaged "
+        f"{_e(scores.get('triaged'))}: {_e(detail.get('killed'))} of {_e(detail.get('total'))} "
+        f"killed, {_e(detail.get('equivalent'))} equivalent.</p>"
     )
-    survivors = detail.get("survivors") or []
+    survivors = [s for s in detail.get("survivors") or [] if isinstance(s, dict)]
     if survivors:
         out += _table(
             ["Survivor", "Family", "Diff"],
-            [[escape(s["id"]), escape(s["family"]), f"<pre>{escape(s.get('diff', ''))}</pre>"]
+            [[_e(s.get("id")), _e(s.get("family")), f"<pre>{_e(s.get('diff', ''))}</pre>"]
              for s in survivors],
         )  # fmt: skip
     return out
 
 
 def _independent(evidence: Path) -> str:
-    g8 = _json(evidence / "G8_attempts.json")
+    g8 = _json(evidence / "G8_attempts.json", {})
     if not g8:
         return ""
-    rewards = [a.get("reward") for a in g8.get("attempts", [])]
+    rewards = [a.get("reward") for a in g8.get("attempts") or [] if isinstance(a, dict)]
     cls = (g8.get("classification") or {}).get("class")
     runner = (g8.get("provenance") or {}).get("runner", "")
     return (
         f"<h2>Independent solver (G8)</h2><p>agent C rewards {escape(str(rewards))}"
-        + (f", failure class <code>{escape(cls)}</code>" if cls else "")
-        + (f" ({escape(runner)})" if runner else "")
+        + (f", failure class <code>{_e(cls)}</code>" if cls else "")
+        + (f" ({_e(runner)})" if runner else "")
         + ".</p>"
     )
 
 
 def funnel_page(reports: Path, cost_file: Path | None = None) -> str:
-    funnel = _json(reports / "funnel.json", {})
-    passed, rejected = funnel.get("passed", {}), funnel.get("rejected", {})
     from factory.evidence.ledger import STAGES
 
-    order = [s for s in STAGES if s in passed] + [s for s in passed if s not in STAGES]
-    rows = [[escape(s), str(passed.get(s, 0)), str(rejected.get(s, 0))] for s in order]
-    body = _table(["Stage", "Passed", "Rejected"], rows)
+    funnel = _json(reports / "funnel.json", {})
+    passed = funnel.get("passed") if isinstance(funnel.get("passed"), dict) else {}
+    rejected = funnel.get("rejected") if isinstance(funnel.get("rejected"), dict) else {}
+    named = set(passed) | set(rejected)
+    order = [s for s in STAGES if s in named] + sorted(named - set(STAGES))
+    rows, before = [], None
+    for stage in order:
+        p, r = passed.get(stage, 0), rejected.get(stage, 0)
+        # Passed the stage before, but neither passed nor rejected here: never attempted (the
+        # run stopped once it had its tasks, or was stopped).
+        reached = before is not None and all(isinstance(x, int) for x in (before, p, r))
+        rows.append([_e(stage), _e(p), _e(r), _e(before - p - r) if reached else ""])
+        before = p
+    body = _table(["Stage", "Passed", "Rejected", "Not reached"], rows)
+    selection = _json(reports / "selection.json", {})
     body += (
-        f"<p>Runner: {escape(str(funnel.get('runner')))}. "
-        f"Repair rounds: {funnel.get('repair_rounds', 0)}."
-        + (f' <span class="fail">Aborted: {escape(funnel["aborted"])}</span>'
+        f"<p>Runner: {_e(funnel.get('runner'))}. Tasks requested: {_e(selection.get('k', '?'))}. "
+        f"Repair rounds: {_e(funnel.get('repair_rounds', 0))}."
+        + (f' <span class="fail">Aborted: {_e(funnel["aborted"])}</span>'
            if funnel.get("aborted") else "")
         + "</p>"
     )  # fmt: skip
     cost = cost_file or reports / "cost.jsonl"
     if cost.is_file():
-        lines = [json.loads(line) for line in cost.read_text().splitlines() if line.strip()]
-        spent = sum(c["cost_usd"] for c in lines)
-        body += f"<p>Spent by the factory so far (all runs): ${spent:.2f}, {len(lines)} calls.</p>"
+        entries = []
+        for line in cost.read_text().splitlines():
+            try:
+                entries.append(float(json.loads(line)["cost_usd"]))
+            except (json.JSONDecodeError, KeyError, TypeError, ValueError):
+                continue
+        body += (f"<p>Spent by the factory in all runs so far (reports/cost.jsonl): "
+                 f"${sum(entries):.2f} in {len(entries)} entries.</p>")  # fmt: skip
     by_stage: dict[str, list[str]] = {}
     for r in _json(reports / "rejections.json", []):
-        by_stage.setdefault(r["stage"], []).append(
-            f"<code>{escape(str(r.get('card_id')))}</code>: {escape('; '.join(r['reasons']))[:400]}"
+        if not isinstance(r, dict):
+            continue
+        reasons = r.get("reasons") if isinstance(r.get("reasons"), list) else [r.get("reasons")]
+        by_stage.setdefault(str(r.get("stage")), []).append(
+            f"<code>{_e(r.get('card_id'))}</code>: {_e('; '.join(map(str, reasons)))}"
         )
     if by_stage:
         body += "<h2>Rejections</h2>" + _table(
             ["Stage", "Candidates and reasons"],
-            [[escape(s), "<br>".join(v)] for s, v in by_stage.items()],
+            [[_e(s), "<br>".join(v)] for s, v in by_stage.items()],
         )
     return _page("Generation funnel", body)
 
 
-def write(tasks_dir: Path, evidence_root: Path, reports: Path, cost_file: Path) -> list[Path]:
+def error_card(task: Path, exc: Exception) -> str:
+    return _page(
+        task.name,
+        f'<p class="fail">No card: the evidence could not be read ({_e(type(exc).__name__)}: '
+        f"{_e(exc)}). This package does not ship.</p>",
+    )
+
+
+def write(
+    tasks_dir: Path, evidence_root: Path, reports: Path, cost_file: Path, errors: list | None = None
+) -> list[Path]:
     """card.html for every package in tasks_dir and funnel.html in reports; returns the paths.
-    cost_file: the factory's one cost log (root/reports/cost.jsonl), whatever the reports dir."""
+    cost_file: the factory's one cost log (root/reports/cost.jsonl), whatever the reports dir.
+    errors: collects packages whose card could not be built (each still gets an error card)."""
+    errors = [] if errors is None else errors
+    if not tasks_dir.is_dir():
+        raise ValueError(f"no tasks dir {tasks_dir}")
     written = []
     for task in sorted(p for p in tasks_dir.glob("*") if (p / "task.toml").is_file()):
         ev = evidence_root / task.name
         ev.mkdir(parents=True, exist_ok=True)
-        (ev / "card.html").write_text(card(task, ev))
+        try:
+            page = card(task, ev)
+        except Exception as exc:  # noqa: BLE001 -- one bad package never stops the others
+            page = error_card(task, exc)
+            errors.append(f"{task.name}: {type(exc).__name__}: {exc}")
+        (ev / "card.html").write_text(page)
         written.append(ev / "card.html")
     if (reports / "funnel.json").is_file():
         (reports / "funnel.html").write_text(funnel_page(reports, cost_file))
