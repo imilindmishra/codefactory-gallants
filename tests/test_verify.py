@@ -5,6 +5,7 @@ import json
 import os
 import subprocess
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -129,41 +130,65 @@ def test_a_short_selection_fails(shipped, tmp_path):
     assert not ok and "selection has 2 of 2 tasks" in line
 
 
-@pytest.fixture
-def factory_repo(tmp_path):
-    """A committed repo holding one package, its evidence and the run's cache record, as a
-    live generate run would leave them."""
-    root = tmp_path / "repo"
+BASE = {"src/pkg/m.py": "x = 1\n"}
+ADAPTER = SimpleNamespace(VENV_BIN=".venv/bin", TESTS_DIR="tests", TEST_CONFIG="pyproject.toml")
+SOLUTION = (
+    "diff --git a/src/pkg/m.py b/src/pkg/m.py\n--- a/src/pkg/m.py\n+++ b/src/pkg/m.py\n"
+    "@@ -1 +1 @@\n-x = 1\n+x = 2\n"
+)
+REPLY = "FILE: src/pkg/m.py\n<<<<<<< SEARCH\nx = 2\n=======\nx = 3\n>>>>>>> REPLACE\n"
+WRONG = (
+    "diff --git a/src/pkg/m.py b/src/pkg/m.py\n--- a/src/pkg/m.py\n+++ b/src/pkg/m.py\n"
+    "@@ -1 +1 @@\n-x = 1\n+x = 3\n"
+)
+
+
+def commit(root, message="run"):
+    git = ["git", "-C", str(root), "-c", "user.name=t", "-c", "user.email=t@t"]
+    if not (root / ".git").exists():
+        subprocess.run([*git, "init", "-q"], check=True)
+    subprocess.run([*git, "add", "-A"], check=True)
+    subprocess.run([*git, "commit", "-qm", message, "--allow-empty"], check=True)
+
+
+def write_run(root, *, generated_by="live", wrong=WRONG, reply=REPLY, role="wrong_impl", used=True):
     task = root / "output" / "tasks" / "t1"
-    wrong = root / "output" / "evidence" / "t1" / "wrong"
-    task.mkdir(parents=True)
-    wrong.mkdir(parents=True)
-    (root / "cache" / "llm").mkdir(parents=True)
-    (root / "reports").mkdir()
-    (task / "task.toml").write_text('[metadata]\ngenerated_by = "live"\n')
-    patch = "diff --git a/x b/x\n"
-    (wrong / "R1.patch").write_text(patch)
-    (root / "cache" / "llm" / "k1.json").write_text("{}")
-    (wrong / "wrong.json").write_text(
+    record_dir = root / "output" / "evidence" / "t1" / "wrong"
+    (task / "solution").mkdir(parents=True, exist_ok=True)
+    record_dir.mkdir(parents=True, exist_ok=True)
+    (root / "cache" / "llm").mkdir(parents=True, exist_ok=True)
+    (root / "reports").mkdir(exist_ok=True)
+    (task / "task.toml").write_text(f'[metadata]\ngenerated_by = "{generated_by}"\n')
+    (task / "solution" / "solution.patch").write_text(SOLUTION)
+    (record_dir / "R1.patch").write_text(wrong)
+    entry = json.dumps({"role": role, "text": reply})
+    (root / "cache" / "llm" / "k1.json").write_text(entry)
+    (record_dir / "wrong.json").write_text(
         json.dumps(
             {
-                "runner": "live",
+                "runner": "replay" if generated_by == "replay" else "live",
                 "results": {
                     "R1": {
                         "ok": True,
                         "patch_file": "R1.patch",
-                        "patch_sha256": hashlib.sha256(patch.encode()).hexdigest(),
+                        "patch_sha256": hashlib.sha256(wrong.encode()).hexdigest(),
                         "attempts": [{"cache_key": "k1", "problems": []}],
                     }
                 },
             }
         )
     )
-    (root / "reports" / "cache_used.json").write_text("{}")
-    git = ["git", "-C", str(root), "-c", "user.name=t", "-c", "user.email=t@t"]
-    subprocess.run([*git, "init", "-q"], check=True)
-    subprocess.run([*git, "add", "-A"], check=True)
-    subprocess.run([*git, "commit", "-qm", "run"], check=True)
+    record = {"cache/llm/k1.json": hashlib.sha256(entry.encode()).hexdigest()} if used else {}
+    (root / "reports" / "cache_used.json").write_text(json.dumps(record))
+    commit(root)
+
+
+@pytest.fixture
+def factory_repo(tmp_path):
+    """A committed repo holding one package, its evidence and the run's cache record, as a
+    live generate run would leave them."""
+    root = tmp_path / "repo"
+    write_run(root)
     return root
 
 
@@ -174,6 +199,8 @@ def origin(root):
         root / "output" / "tasks",
         root / "output" / "evidence",
         root / "reports",
+        BASE,
+        ADAPTER,
     )
 
 
@@ -281,3 +308,35 @@ def test_a_broken_factory_toml_still_gives_the_one_line(tmp_path, monkeypatch, c
     monkeypatch.chdir(tmp_path)
     assert main(["verify"]) == 1
     assert capsys.readouterr().out.startswith("FACTORY_VERIFY: FAIL TOMLDecodeError")
+
+
+def test_the_reviewers_forged_repo_fails(tmp_path):
+    """M5 review 2, finding 1: typed-in generated_by, a recomputed hash, an unrelated cache
+    entry and an empty cache record passed the first origin check."""
+    root = tmp_path / "forge"
+    write_run(root, generated_by="replay", wrong=WRONG.replace("x = 3", "x = 9"), role="spec",
+              reply="unrelated", used=False)  # fmt: skip
+    problems = origin(root)
+    assert any("is a 'spec' reply, not wrong_impl" in p for p in problems)
+    assert any("is not in cache_used.json" in p for p in problems)
+
+
+@pytest.mark.parametrize(
+    ("kwargs", "problem"),
+    [
+        ({"wrong": WRONG.replace("x = 3", "x = 9")}, "differs from its cached reply"),
+        ({"role": "spec"}, "is a 'spec' reply, not wrong_impl"),
+        ({"used": False}, "is not in cache_used.json"),
+        ({"reply": "no edit blocks here"}, "cannot be rebuilt from its cached reply"),
+    ],
+    ids=["hand-edited-patch-with-its-hash", "wrong-role", "not-in-cache-record", "garbage-reply"],
+)
+def test_each_wrong_patch_must_be_what_its_cached_reply_makes(tmp_path, kwargs, problem):
+    root = tmp_path / "repo"
+    write_run(root, **kwargs)
+    assert any(problem in p for p in origin(root)), origin(root)
+
+
+def test_a_package_without_a_reference_patch_is_reported_not_a_crash(factory_repo):
+    (factory_repo / "output/tasks/t1/solution/solution.patch").unlink()
+    assert any("has no solution/solution.patch" in p for p in origin(factory_repo))

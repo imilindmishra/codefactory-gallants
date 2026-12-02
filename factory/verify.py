@@ -75,14 +75,64 @@ def _git(root: Path, *args: str) -> str:
     return p.stdout if p.returncode == 0 else ""
 
 
+def base_files(root: Path, config: dict) -> dict[str, str]:
+    """The source files at the base commit, from the environment image."""
+    from factory import environment
+
+    adapter = environment.load_adapter(config)
+    image, _ = environment.ensure_images(root)
+    raw = environment.export_files(image, config["environment"]["workdir"], [adapter.SOURCE_DIR])
+    return {key: value.decode("utf-8", "replace") for key, value in raw.items()}
+
+
+def replay_problem(
+    entry: dict, saved_patch: str, solution_patch: str, base: dict[str, str], adapter
+) -> str | None:
+    """Rebuild a wrong implementation from its cached reply (edits applied to the reference
+    files, as `wrong.make` does) and compare it, file by file, with what the saved patch makes
+    of the base files. None when they are the same."""
+    from factory.stages import solve, wrong
+
+    if entry.get("role") != "wrong_impl":
+        return f"its cache entry is a {entry.get('role')!r} reply, not wrong_impl"
+    try:
+        ref = wrong.patched_files(base, solution_patch)
+        protected = (adapter.VENV_BIN.split("/", 1)[0],)
+        changed = solve.apply_edits(
+            {**base, **ref},
+            solve.parse_edits(entry.get("text", "")),
+            adapter.TESTS_DIR,
+            protected,
+            (adapter.TEST_CONFIG,),
+        )
+        rebuilt = {**ref, **changed}
+        saved = wrong.patched_files(base, saved_patch)
+    except Exception as exc:  # an unparsable reply or a patch that does not apply
+        return f"cannot be rebuilt from its cached reply ({type(exc).__name__})"
+    differing = sorted(
+        p
+        for p in set(saved) | set(rebuilt)
+        if saved.get(p, base.get(p)) != rebuilt.get(p, base.get(p))
+    )
+    return f"differs from its cached reply in {differing}" if differing else None
+
+
 def origin_problems(
-    root: Path, tasks: list[Path], tasks_dir: Path, evidence_root: Path, reports_dir: Path
+    root: Path,
+    tasks: list[Path],
+    tasks_dir: Path,
+    evidence_root: Path,
+    reports_dir: Path,
+    base: dict[str, str],
+    adapter,
 ) -> list[str]:
     """Only committed factory output counts (M5 review 3): the packages and their evidence are
     committed and unchanged, each package was made by a live or replayed model run, each wrong
     patch is the one its run recorded from a cached reply, and the run's cache record exists."""
     problems = []
-    for where in (tasks_dir, evidence_root, reports_dir / "cache_used.json"):
+    record_path = reports_dir / "cache_used.json"
+    used = json.loads(record_path.read_text()) if record_path.exists() else {}
+    for where in (tasks_dir, evidence_root, record_path):
         rel = where.relative_to(root) if where.is_relative_to(root) else where
         if not _git(root, "ls-files", "--", str(rel)).strip():
             problems.append(f"{rel} is not committed")
@@ -101,6 +151,11 @@ def origin_problems(
         wrong = json.loads(record.read_text())
         if wrong.get("runner") not in FACTORY_MADE:
             problems.append(f"{task.name} wrong patches were made by {wrong.get('runner')!r}")
+        solution_path = task / "solution" / "solution.patch"
+        if not solution_path.exists():
+            problems.append(f"{task.name} has no solution/solution.patch")
+            continue
+        solution = solution_path.read_text()
         for rid, res in wrong.get("results", {}).items():
             if not res.get("ok"):
                 continue
@@ -109,8 +164,24 @@ def origin_problems(
             if sha != res.get("patch_sha256"):
                 problems.append(f"{task.name} {rid}.patch is not the patch its run recorded")
             key = (res.get("attempts") or [{}])[-1].get("cache_key")
-            if not key or not (root / "cache" / "llm" / f"{key}.json").exists():
+            entry_rel = f"cache/llm/{key}.json"
+            if not key or not (root / entry_rel).exists():
                 problems.append(f"{task.name} {rid}.patch has no cached wrong_impl reply")
+                continue
+            if entry_rel not in used:
+                problems.append(
+                    f"{task.name} {rid}.patch reply {entry_rel} is not in cache_used.json"
+                )
+            # The patch must be what the cached reply makes, not merely sit beside it (5.5).
+            why = replay_problem(
+                json.loads((root / entry_rel).read_text()),
+                patch.read_text() if patch.exists() else "",
+                solution,
+                base,
+                adapter,
+            )
+            if why:
+                problems.append(f"{task.name} {rid}.patch {why}")
     return problems
 
 
@@ -135,7 +206,13 @@ def run(
         reasons.append(f"found {len(tasks)} tasks in {tasks_dir}, expected {expect}")
     # Cheap and decisive: no gate runs on output the factory did not commit.
     if origin := origin_problems(
-        root, tasks, tasks_dir, evidence_root, reports_dir or root / "reports"
+        root,
+        tasks,
+        tasks_dir,
+        evidence_root,
+        reports_dir or root / "reports",
+        base_files(root, config) if tasks else {},
+        environment.load_adapter(config),
     ):
         return False, "FACTORY_VERIFY: FAIL " + "; ".join(reasons + origin)
     found_levels: list[int] = []
