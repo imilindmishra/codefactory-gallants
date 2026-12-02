@@ -239,7 +239,11 @@ def test_editing_a_saved_wrong_patch_makes_g6_stale_and_drops_the_level(tmp_path
     (evidence / "wrong" / "R1.patch").write_text("wrong patch\n")
     sha = provenance.tree_sha256(task)
     for n in range(1, 8):
-        prov = {"package_sha256": sha, "factory_source_sha256": provenance.source_sha256()}
+        prov = {
+            "package_sha256": sha,
+            "factory_source_sha256": provenance.source_sha256(),
+            "factory_commit": "c" * 40,
+        }
         if n == 6:
             prov["inputs"] = provenance.input_hashes(evidence, ["wrong/R1.patch"])
         if n == 5:

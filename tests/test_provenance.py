@@ -8,6 +8,8 @@ from factory import cli
 from factory.evidence import provenance
 from factory.gates import core
 
+REPO = Path(__file__).resolve().parent.parent
+
 
 @pytest.fixture
 def package(tmp_path):
@@ -38,7 +40,10 @@ def test_tree_hash_changes_with_any_edit(package, edit):
 
 def test_factory_identity_names_commit_and_source():
     ident = provenance.factory_identity()
-    assert re.fullmatch(r"[0-9a-f]{40}(\+dirty)?", ident["factory_commit"])
+    if (REPO / ".git").exists():
+        assert re.fullmatch(r"[0-9a-f]{40}(\+dirty)?", ident["factory_commit"])
+    else:  # a copy without git (tarball, clean export): the commit cannot be known
+        assert ident["factory_commit"] == "unknown"
     assert re.fullmatch(r"[0-9a-f]{64}", ident["factory_source_sha256"])
 
 
@@ -94,7 +99,7 @@ def repo(tmp_path):
     root = tmp_path / "repo"
     for rel in [*MUST_COUNT, "reports"]:
         path = root / rel
-        if "." in Path(rel).name and rel != "cache/llm":  # a file entry (factory.toml)
+        if ("." in Path(rel).name and rel != "cache/llm") or rel == "Makefile":  # a file
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text("x\n")
         else:
@@ -162,3 +167,32 @@ def test_a_live_runs_own_cache_writes_do_not_make_it_dirty(repo):
     assert not provenance.factory_identity(repo)["factory_commit"].endswith("+dirty")
     edited(repo, "cache/llm")  # rewriting a committed reply still counts
     assert provenance.factory_identity(repo)["factory_commit"].endswith("+dirty")
+
+
+@pytest.mark.parametrize(
+    "rel", ["factory/prompts/wrong.md", "factory.toml", "Makefile", "tests/fixtures/f.txt"]
+)
+def test_source_hash_covers_non_python_code_paths_without_git(repo, rel):
+    """M4 review 4, finding 4 and suspicion 4: prompts, config and fixtures changed nothing."""
+    path = repo / rel
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("one\n")
+    before = provenance.source_sha256(repo)
+    path.write_text("two\n")
+    assert provenance.source_sha256(repo) != before
+    (repo / "cache" / "llm" / "run.json").write_text("{}")  # run writes are not code
+    (repo / "factory" / "__pycache__").mkdir(exist_ok=True)
+    (repo / "factory" / "__pycache__" / "m.pyc").write_text("")
+    after = provenance.source_sha256(repo)
+    assert after == provenance.source_sha256(repo)
+    (repo / "reports" / "f.txt").write_text("evidence\n")
+    assert provenance.source_sha256(repo) == after
+
+
+@pytest.mark.parametrize("commit", [None, "unknown", "c" * 40 + "+dirty", "not-a-sha"])
+def test_evidence_without_a_real_clean_commit_is_not_fresh(tmp_path, commit):
+    prov = {"package_sha256": "p", "factory_source_sha256": "s"}
+    if commit is not None:
+        prov["factory_commit"] = commit
+    assert not provenance.fresh(prov, "p", tmp_path, "s")
+    assert provenance.fresh(prov | {"factory_commit": "c" * 40}, "p", tmp_path, "s")

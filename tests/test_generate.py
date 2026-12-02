@@ -530,6 +530,7 @@ def test_hardening_reruns_g4_to_g7_on_the_new_package_with_real_provenance(upper
         prov = {
             "package_sha256": provenance.tree_sha256(task_dir),
             "factory_source_sha256": provenance.source_sha256(),
+            "factory_commit": "c" * 40,
         }
         survivor = upper.survivors["n"] > 0
         killed = [{"killed": not survivor, "equivalent": None, "family": "f", "path": "p",

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import subprocess
 import tomllib
 from pathlib import Path
@@ -44,8 +45,8 @@ RUN_WRITES = "cache/llm"
 
 def factory_identity(repo: Path = FACTORY.parent) -> dict:
     """The factory commit (+dirty if anything under CODE_PATHS differs from it, including new
-    untracked files there) and a hash of the factory's own Python source, which stays
-    meaningful even without git."""
+    untracked files there; `unknown` without git) and source_sha256, the hash of everything
+    under CODE_PATHS, which stays meaningful even without git."""
 
     def git(*args: str) -> str:
         p = subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True)
@@ -58,11 +59,22 @@ def factory_identity(repo: Path = FACTORY.parent) -> dict:
     return {"factory_commit": commit, "factory_source_sha256": source_sha256()}
 
 
-def source_sha256() -> str:
-    """Hash of the factory's own Python source: the gate code that produced a result."""
+def source_sha256(root: Path = FACTORY.parent) -> str:
+    """Hash of everything under CODE_PATHS (code, prompts, config, Makefile, fixtures) except
+    the replay data a run writes itself and bytecode, read from disk, so it means the same with
+    or without git (M4 review 4)."""
     source = hashlib.sha256()
-    for path in sorted(FACTORY.rglob("*.py")):
-        source.update(path.relative_to(FACTORY).as_posix().encode() + b"\0")
+    files = []
+    for rel in CODE_PATHS:
+        path = root / rel
+        if rel == RUN_WRITES or not path.exists():
+            continue
+        files += [path] if path.is_file() else [p for p in path.rglob("*") if p.is_file()]
+    for path in sorted(files):
+        name = path.relative_to(root).as_posix()
+        if "__pycache__" in path.parts or name.endswith(".pyc"):
+            continue
+        source.update(name.encode() + b"\0")
         source.update(hashlib.sha256(path.read_bytes()).digest())
     return source.hexdigest()
 
@@ -95,12 +107,13 @@ def fresh(prov: dict, package_sha256: str, evidence_dir: Path, source: str | Non
     """Evidence counts only for this package, only if this factory code (source: the current
     source_sha256 by default) produced it, and only while its recorded inputs are unchanged.
     Results from older, newer or uncommitted gate code never count (M4 review 6), nor results
-    made while anything under CODE_PATHS was uncommitted (`+dirty`)."""
+    made while anything under CODE_PATHS was uncommitted (`+dirty`) or without git."""
     inputs = prov.get("inputs") or {}
     return (
         # Uncommitted code, config, fixtures or recorded replies made it (M4 review 3): such
         # evidence names a commit that did not produce it, so it never counts.
-        not str(prov.get("factory_commit", "")).endswith("+dirty")
+        # A missing or `unknown` commit (no git) names nothing that can be checked out.
+        re.fullmatch(r"[0-9a-f]{40}", str(prov.get("factory_commit", ""))) is not None
         and prov.get("package_sha256") == package_sha256
         and prov.get("factory_source_sha256") == (source or source_sha256())
         and input_hashes(evidence_dir, list(inputs)) == inputs

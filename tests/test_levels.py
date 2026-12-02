@@ -43,7 +43,11 @@ def test_level_is_the_highest_unbroken_level(passed, expected):
 
 
 def write_gate(evidence, gate, ok, sha, source=None):
-    prov = {"package_sha256": sha, "factory_source_sha256": source or SOURCE}
+    prov = {
+        "package_sha256": sha,
+        "factory_source_sha256": source or SOURCE,
+        "factory_commit": "c" * 40,
+    }
     if gate == "G5":  # G5 records the G2/G3 evidence it judged from
         prov["inputs"] = provenance.input_hashes(evidence, trace.INPUTS)
     (evidence / f"{gate}.json").write_text(
