@@ -88,7 +88,7 @@ def test_a_failed_gate_below_stops_the_level(package, tmp_path):
     assert levels.certify(package, evidence)["level"] == "L0"
 
 
-def test_results_from_other_factory_code_are_stale(package, tmp_path):
+def test_results_from_other_factory_code_are_stale(package, tmp_path, clean_identity):
     """M4 review 6: golden results came from four commits and one uncommitted source hash."""
     evidence = tmp_path / "ev"
     evidence.mkdir()
@@ -138,3 +138,17 @@ def test_rerunning_g2_after_g5_makes_g5_stale(package, tmp_path):
     (evidence / "G2_nop.json").write_text('{"run": 2}')
     cert = levels.certify(package, evidence)
     assert cert["level"] == "L2" and cert["gates"]["G5"]["stale"]
+
+
+def test_results_made_by_a_dirty_factory_never_count(package, tmp_path, clean_identity):
+    """M4 review 3, finding 3: `+dirty` was a label nothing read."""
+    evidence = tmp_path / "ev"
+    full_evidence(package, evidence)
+    assert levels.certify(package, evidence)["level"] == "L4"
+    for n in range(1, 8):
+        path = evidence / f"G{n}.json"
+        data = json.loads(path.read_text())
+        data["provenance"]["factory_commit"] = "a" * 40 + "+dirty"
+        path.write_text(json.dumps(data))
+    cert = levels.certify(package, evidence)
+    assert cert["level"] is None and all(g["stale"] for g in cert["gates"].values())

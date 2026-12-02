@@ -87,10 +87,14 @@ def input_hashes(evidence_dir: Path, paths: list[str]) -> dict[str, str | None]:
 def fresh(prov: dict, package_sha256: str, evidence_dir: Path, source: str | None = None) -> bool:
     """Evidence counts only for this package, only if this factory code (source: the current
     source_sha256 by default) produced it, and only while its recorded inputs are unchanged.
-    Results from older, newer or uncommitted gate code never count (M4 review 6)."""
+    Results from older, newer or uncommitted gate code never count (M4 review 6), nor results
+    made while anything under CODE_PATHS was uncommitted (`+dirty`)."""
     inputs = prov.get("inputs") or {}
     return (
-        prov.get("package_sha256") == package_sha256
+        # Uncommitted code, config, fixtures or recorded replies made it (M4 review 3): such
+        # evidence names a commit that did not produce it, so it never counts.
+        not str(prov.get("factory_commit", "")).endswith("+dirty")
+        and prov.get("package_sha256") == package_sha256
         and prov.get("factory_source_sha256") == (source or source_sha256())
         and input_hashes(evidence_dir, list(inputs)) == inputs
     )

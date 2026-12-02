@@ -46,7 +46,9 @@ def write_evidence(evidence, name, task):
     (evidence / name).write_text(json.dumps({"provenance": provenance.provenance(task)}))
 
 
-def test_package_edited_after_its_evidence_makes_that_evidence_stale(package, tmp_path):
+def test_package_edited_after_its_evidence_makes_that_evidence_stale(
+    package, tmp_path, clean_identity
+):
     evidence = tmp_path / "evidence"
     evidence.mkdir()
     write_evidence(evidence, "G2_nop.json", package)

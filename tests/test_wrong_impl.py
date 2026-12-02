@@ -174,7 +174,7 @@ def test_every_determinism_helper_other_modules_use_exists():
     assert used and all(hasattr(determinism, n) for n in used), sorted(used)
 
 
-def test_editing_a_saved_wrong_patch_makes_g6_stale_and_drops_the_level(tmp_path):
+def test_editing_a_saved_wrong_patch_makes_g6_stale_and_drops_the_level(tmp_path, clean_identity):
     import json
 
     from factory.evidence import provenance
