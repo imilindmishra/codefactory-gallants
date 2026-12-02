@@ -97,6 +97,14 @@ def _failed_checks(results: list[dict]) -> list[str]:
 
 MAX_HARDEN_ROUNDS = 2
 STUB_CHECK = "every_new_test_function_fails_a_stub"
+
+
+def generation_paths(adapter) -> list[str]:
+    """The repo paths every stage of a run sees (source, tests, test config, docs). verify
+    rebuilds wrong patches over exactly these, or a reference that also edits docs fails (7.11)."""
+    return [adapter.SOURCE_DIR, adapter.TESTS_DIR, adapter.TEST_CONFIG, *adapter.DOC_PATHS]
+
+
 LOWER = ["G1", "G2", "G3"]
 
 
@@ -213,13 +221,19 @@ def _upper_levels(
                 shutil.copy(evidence / name, kept / Path(name).name)
         if weak:
             # Test functions no stub fails: adding tests cannot fix them, rewriting can
-            # (test repair, which never sees the reference source).
+            # (test repair, which never sees the reference source: only the stub check goes,
+            # never the kill-rate check, whose survivors carry reference lines; 7.9).
+            stub_only = {
+                "gate": "G7",
+                "pass": False,
+                "checks": {STUB_CHECK: g7["checks"][STUB_CHECK]},
+            }
             fixed = repair.repair(
                 runner,
                 config,
                 adapter,
                 state,
-                [g7],
+                [stub_only],
                 round_no=1,
                 card=card,
                 base_files=files,
@@ -310,11 +324,7 @@ def generate(
     adapter = environment.load_adapter(config)
     workdir = config["environment"]["workdir"]
     image, _ = environment.ensure_images(root)
-    raw = environment.export_files(
-        image,
-        workdir,
-        [adapter.SOURCE_DIR, adapter.TESTS_DIR, adapter.TEST_CONFIG, *adapter.DOC_PATHS],
-    )
+    raw = environment.export_files(image, workdir, generation_paths(adapter))
     files = {k: v.decode("utf-8", "replace") for k, v in raw.items()}
     mined = {
         "symbols": mine.symbols(raw, adapter.SOURCE_DIR, adapter.PACKAGE),

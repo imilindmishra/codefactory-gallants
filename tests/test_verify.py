@@ -397,3 +397,67 @@ def test_each_wrong_patch_must_be_what_its_cached_reply_makes(tmp_path, kwargs, 
 def test_a_package_without_a_reference_patch_is_reported_not_a_crash(factory_repo):
     (factory_repo / "output/tasks/t1/solution/solution.patch").unlink()
     assert any("has no solution/solution.patch" in p for p in origin(factory_repo))
+
+
+# -- 7.11: wrong patches replay over the files generate gave wrong.make -----------------------
+DOC_BASE = {**BASE, "CHANGES.md": "# Changes\n"}
+SOLUTION_WITH_DOCS = SOLUTION + (
+    "diff --git a/CHANGES.md b/CHANGES.md\n--- a/CHANGES.md\n+++ b/CHANGES.md\n"
+    "@@ -1 +1,2 @@\n # Changes\n+- x is 2\n"
+)
+WRONG_WITH_DOCS = WRONG + (
+    "diff --git a/CHANGES.md b/CHANGES.md\n--- a/CHANGES.md\n+++ b/CHANGES.md\n"
+    "@@ -1 +1,2 @@\n # Changes\n+- x is 2\n"
+)
+
+
+def test_a_reference_that_also_edits_docs_replays():
+    """M5 review 3: 1. The reviewer's case: solution plus CHANGES.md; the wrong patch keeps the
+    doc edit. Over the generation files it rebuilds; over the source dir alone it cannot."""
+    entry = {"role": "wrong_impl", "text": REPLY}
+    assert (
+        verify.replay_problem(entry, WRONG_WITH_DOCS, SOLUTION_WITH_DOCS, DOC_BASE, ADAPTER) is None
+    )
+    assert "cannot be rebuilt" in verify.replay_problem(
+        entry, WRONG_WITH_DOCS, SOLUTION_WITH_DOCS, BASE, ADAPTER
+    )
+
+
+def test_verify_exports_the_files_generate_gave_wrong_make(monkeypatch):
+    from factory import environment
+    from factory.stages import generate
+
+    asked = []
+    adapter = SimpleNamespace(
+        SOURCE_DIR="src/pkg", TESTS_DIR="tests", TEST_CONFIG="pyproject.toml", DOC_PATHS=("docs",)
+    )
+    monkeypatch.setattr(environment, "load_adapter", lambda config: adapter)
+    monkeypatch.setattr(environment, "ensure_images", lambda root: ("img", None))
+    monkeypatch.setattr(
+        environment, "export_files", lambda image, workdir, paths: asked.append(paths) or {}
+    )
+    verify.base_files(REPO, {"environment": {"workdir": "/app"}})
+    assert asked == [generate.generation_paths(adapter)]
+    assert asked[0] == ["src/pkg", "tests", "pyproject.toml", "docs"]
+
+
+def test_a_wrong_patch_accepted_on_its_second_attempt_replays_from_that_attempt(tmp_path):
+    """The record's last attempt is the accepted one; the rejected first reply is not used."""
+    root = tmp_path / "repo"
+    write_run(root)
+    record_path = root / "output/evidence/t1/wrong/wrong.json"
+    record = json.loads(record_path.read_text())
+    entry = json.dumps({"role": "wrong_impl", "text": "an unappliable first reply"})
+    (root / "cache/llm/k0.json").write_text(entry)
+    used = json.loads((root / "reports/cache_used.json").read_text())
+    used["cache/llm/k0.json"] = hashlib.sha256(entry.encode()).hexdigest()
+    (root / "reports/cache_used.json").write_text(json.dumps(used))
+    record["results"]["R1"]["attempts"].insert(0, {"cache_key": "k0", "problems": ["no edits"]})
+    record_path.write_text(json.dumps(record))
+    commit(root, "attempt 2")
+    assert origin(root) == []
+    # And the attempt that counts is the last: swap them and replay fails.
+    record["results"]["R1"]["attempts"].reverse()
+    record_path.write_text(json.dumps(record))
+    commit(root, "swapped")
+    assert any("cannot be rebuilt" in p for p in origin(root))

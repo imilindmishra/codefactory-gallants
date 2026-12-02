@@ -79,12 +79,15 @@ def _git(root: Path, *args: str) -> str:
 
 
 def base_files(root: Path, config: dict) -> dict[str, str]:
-    """The source files at the base commit, from the environment image."""
+    """The files at the base commit that generate gave wrong.make (7.11), from the image."""
     from factory import environment
+    from factory.stages.generate import generation_paths
 
     adapter = environment.load_adapter(config)
     image, _ = environment.ensure_images(root)
-    raw = environment.export_files(image, config["environment"]["workdir"], [adapter.SOURCE_DIR])
+    raw = environment.export_files(
+        image, config["environment"]["workdir"], generation_paths(adapter)
+    )
     return {key: value.decode("utf-8", "replace") for key, value in raw.items()}
 
 

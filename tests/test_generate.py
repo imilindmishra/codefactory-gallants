@@ -684,6 +684,52 @@ def test_weak_test_functions_go_to_test_repair_not_hardening(upper, monkeypatch,
     assert (kept / "G7_mutants.json").exists()
 
 
+def test_weak_test_repair_never_sees_survivor_diffs(upper, monkeypatch, tmp_path):
+    """7.9 (M4 review 6: 2): test repair never sees the reference source, so when the kill-rate
+    check fails alongside the stub check, only the stub check reaches it."""
+    ev = tmp_path / "ev" / upper.task.name
+    rounds = {"n": 0}
+    REFERENCE_LINE = "return self.output.splitlines()"
+
+    def validate(root, task_dir, gates, evidence_dir):
+        weak = rounds["n"] == 0 and "G7" in gates
+        if "G7" in gates:
+            rounds["n"] += 1
+            ev.mkdir(parents=True, exist_ok=True)
+            (ev / "G7_mutants.json").write_text(json.dumps({"mutants": []}))
+        out = []
+        for n in gates:
+            checks = {"c": {"pass": True, "detail": ""}}
+            if n == "G7":
+                checks[generate.STUB_CHECK] = {"pass": not weak, "detail": {"R1": ["t::w"]}}
+                survivor = {"id": "m1", "diff": f"-    {REFERENCE_LINE}\n+    return []"}
+                checks["triaged_kill_rate_at_least_90_percent"] = {
+                    "pass": not weak, "detail": {"survivors": [survivor]},
+                }  # fmt: skip
+            out.append(
+                {"gate": n, "pass": all(c["pass"] for c in checks.values()), "checks": checks}
+            )
+        return out, []
+
+    seen = []
+
+    def fake_repair(runner, config, adapter, state, results, **k):
+        seen.append(json.dumps(results))
+        return {
+            "ok": True,
+            "state": {**state, "tests": {"tests/test_f.py": "rewritten"}},
+            "patch": "p",
+            "fail_to_pass": ["tests/test_f.py::test_r1_strong"],
+            "pass_to_pass": [],
+        }
+
+    monkeypatch.setattr(generate.gates_core, "validate", validate)
+    monkeypatch.setattr(generate.repair, "repair", fake_repair)
+    assert upper.call() is True
+    assert len(seen) == 1 and generate.STUB_CHECK in seen[0]
+    assert REFERENCE_LINE not in seen[0] and "survivors" not in seen[0]
+
+
 def test_a_short_selection_is_not_ok_and_unselected_packages_are_removed(stubbed):
     """M5 review 1 (5.4): only a selection ships; generate is OK only when it is full."""
     stubbed.monkeypatch.setattr(generate.gates_core, "validate", lambda *a: ([gate(True)], []))
