@@ -1,0 +1,27 @@
+{
+  "base_commit": "e8e206fa33ac5fe7ce20a2beb12d57b1cb3df653",
+  "base_image": "node:24-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f",
+  "build_exit_code": 0,
+  "dockerfile": "reports/environment.Dockerfile",
+  "dockerfile_sha256": "a0d0c9f7c0bd0dfcc0fd74485219a275ee0b51085af6f966044685ee209316c1",
+  "image": {
+    "commits": 1,
+    "head": "e8e206fa33ac5fe7ce20a2beb12d57b1cb3df653",
+    "refs": 0,
+    "remotes": 0
+  },
+  "image_id": "sha256:9ce7da56a0543f6e5c03276e3a5ce4cfa49ece17da9272b45cc258273b79a410",
+  "no_cache": false,
+  "ok": true,
+  "tag": "factory-env-zod:e8e206fa33ac-a0d0c9f7",
+  "wrong_commit_builds": {
+    "release tag name": {
+      "base_commit": "v4.5.4",
+      "exit_code": 1
+    },
+    "short sha": {
+      "base_commit": "e8e206fa33ac",
+      "exit_code": 1
+    }
+  }
+}

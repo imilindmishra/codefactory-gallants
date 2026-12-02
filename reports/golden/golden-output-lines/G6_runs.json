@@ -1,14 +1,14 @@
 {
  "provenance": {
-  "factory_commit": "87493a7c3f3954c391742cd73056dd72f407c5fc",
-  "factory_source_sha256": "94356f31c5afc3f67e18fa2e3dead4ee53c20d3d62a8d669c869b117e9fbfc3c",
+  "factory_commit": "a51f61dfa3ac8dff1caff167edf01a041fcdb85e",
+  "factory_source_sha256": "d0e4e9d6aa18e82493abfbe0d7508a6d16147da2894e9a8900991f8fa5dd9488",
   "generated_by": "hand-written fixture",
   "inputs": {
    "wrong/R1.patch": "6a8e1da71f5b88c983e2bcb7f096fe48b807a2586ef52d589512f814c862472a",
    "wrong/R2.patch": "5cb3ee9bd26422aae4b9a7a324b25213b1ad62c713ce88d18d088c50af0d696c"
   },
   "package": "golden-output-lines",
-  "package_sha256": "3438a121259f4be8a429dcc08b343b4b7fa45a6425e1e31c8e542f2dd16f8c98"
+  "package_sha256": "be819a38e1af9a3c6ce32b005b1aed2ba9e680fa615c71b7dfcbb2c98a3ffe8c"
  },
  "results": {
   "R1": {

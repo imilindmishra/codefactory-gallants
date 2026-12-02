@@ -1,0 +1,64 @@
+{
+ "checks": {
+  "every_run_rewards_one": {
+   "detail": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "pass": true
+  },
+  "everything_passes": {
+   "detail": [
+    [
+     {
+      "passed": 7
+     },
+     {
+      "passed": 1506
+     }
+    ],
+    [
+     {
+      "passed": 7
+     },
+     {
+      "passed": 1506
+     }
+    ],
+    [
+     {
+      "passed": 7
+     },
+     {
+      "passed": 1506
+     }
+    ]
+   ],
+   "pass": true
+  },
+  "identical_test_id_sets": {
+   "detail": [
+    "89c45f48f9468f8a41901286677cb978146aa30e5a211bc098ca3b0085cde549"
+   ],
+   "pass": true
+  },
+  "rewards_match_junit": {
+   "detail": null,
+   "pass": true
+  },
+  "three_runs": {
+   "detail": 3,
+   "pass": true
+  }
+ },
+ "gate": "G3",
+ "pass": true,
+ "provenance": {
+  "factory_commit": "a51f61dfa3ac8dff1caff167edf01a041fcdb85e",
+  "factory_source_sha256": "d0e4e9d6aa18e82493abfbe0d7508a6d16147da2894e9a8900991f8fa5dd9488",
+  "generated_by": "hand-written fixture",
+  "package": "zod-number-between",
+  "package_sha256": "372b8989c8762eb10209f0c80439ae97a019176353d0c3a5486c6d33d0417173"
+ }
+}

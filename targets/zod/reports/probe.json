@@ -1,0 +1,107 @@
+{
+  "base_commit": "e8e206fa33ac5fe7ce20a2beb12d57b1cb3df653",
+  "collected": 1505,
+  "counts": {
+    "failing": 0,
+    "flaky": 0,
+    "quarantined": 0,
+    "skipped": 0,
+    "stable": 1505
+  },
+  "each_file_alone": {
+    "counts": {
+      "passed": 1505
+    },
+    "files": 89
+  },
+  "failing": [],
+  "flaky": [],
+  "g4_variant_reruns": {},
+  "g4_variants": {
+    "seed-1": {
+      "counts": {
+        "passed": 1505
+      },
+      "env": {
+        "COLUMNS": "80",
+        "LANG": "C.UTF-8",
+        "PYTHONHASHSEED": "0",
+        "TZ": "UTC"
+      },
+      "seed": 1
+    },
+    "seed-2": {
+      "counts": {
+        "passed": 1505
+      },
+      "env": {
+        "COLUMNS": "40",
+        "LANG": "en_US.ISO-8859-15",
+        "PYTHONHASHSEED": "1",
+        "TZ": "IST-5:30"
+      },
+      "seed": 2
+    },
+    "seed-3": {
+      "counts": {
+        "passed": 1505
+      },
+      "env": {
+        "COLUMNS": "200",
+        "LANG": "en_US.ISO-8859-1",
+        "PYTHONHASHSEED": "4294967295",
+        "TZ": "EST+5"
+      },
+      "seed": 3
+    }
+  },
+  "images": {
+    "shipped": "factory-env-zod:e8e206fa33ac-a0d0c9f7",
+    "validation": "factory-validate-zod:e8e206fa33ac-262a979c"
+  },
+  "max_quarantined": 70,
+  "ok": true,
+  "quarantined": {},
+  "random_order": {
+    "args": [
+      "--sequence.shuffle.files",
+      "--sequence.seed=3907127034"
+    ],
+    "seed": 3907127034
+  },
+  "runs": {
+    "default-1": {
+      "counts": {
+        "passed": 1505
+      },
+      "exit_code": 1
+    },
+    "default-2": {
+      "counts": {
+        "passed": 1505
+      },
+      "exit_code": 1
+    },
+    "default-3": {
+      "counts": {
+        "passed": 1505
+      },
+      "exit_code": 1
+    },
+    "random": {
+      "counts": {
+        "passed": 1505
+      },
+      "exit_code": 1
+    }
+  },
+  "skipped": [],
+  "test_cmd": [
+    "vitest",
+    "run",
+    "--configLoader",
+    "runner",
+    "--project",
+    "zod"
+  ]
+}

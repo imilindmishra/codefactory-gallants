@@ -17,7 +17,7 @@ Commands and pitfalls, under 80 lines (a test enforces it); decisions live in IM
 ## Commands
 - `make install [PYTHON=python3.12]` creates `.venv` (stamp `.venv/.installed`); `make lock` after
   changing pyproject dependencies. `make check` = ruff, ruff format --check, pytest (~110 s, Docker).
-- `factory` walks up to `factory.toml`; user errors raise `cli.UsageError` (one line, exit 2).
+- `factory` walks up to `factory.toml` (zod, plan 9.1: run in `targets/zod/`); `cli.UsageError` = exit 2.
 - `factory doctor` -> `reports/env.json` (gitignored). `factory mechanics` (~2 min) regenerates the
   Harbor facts below -> `reports/harbor_mechanics.json`.
 - `factory image` (~1 min) -> `reports/image.json`; `factory probe` (~1.5 min) -> `reports/probe.json`.
@@ -40,7 +40,7 @@ Commands and pitfalls, under 80 lines (a test enforces it); decisions live in IM
 ## Config
 - `factory.toml`: `[providers.*]` base URLs, API key env-var NAMES (never values), `[roles.*]` models;
   `[repo]`, `[environment]` repo, base commit, image digest. Repo specifics: `factory/adapters/click.py`.
-- A unit test fails if pipeline code outside `factory/adapters/` names the target repo.
+- A unit test fails if pipeline code outside `factory/adapters/` names the target. Runner hooks: `testrun.py`.
 
 ## Harbor 0.25.0 (R = live run, S = read in installed source)
 - R: guide commands work as written (`-p -a -k -o --no-delete -y`; agents `nop`, `oracle`).

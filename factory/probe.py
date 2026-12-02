@@ -18,7 +18,7 @@ import tempfile
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from factory import environment, packager
+from factory import environment, packager, testrun
 from factory.gates import determinism
 from factory.reward import junit_key
 
@@ -26,7 +26,10 @@ RUNS = 3
 
 
 def outcomes(junit_xml: str, nodeids: list[str]) -> dict[str, str]:
-    """Map every collected node ID to passed/failed/error/skipped, or missing if not reported."""
+    """Map every collected node ID to passed/failed/error/skipped, or missing if not reported.
+
+    A runner may report one ID more than once (vitest: the run and its type check); the first
+    outcome that is not a pass is the ID's outcome."""
     by_key = {junit_key(n): n for n in nodeids}
     result = dict.fromkeys(nodeids, "missing")
     for case in ET.fromstring(junit_xml).iter("testcase"):
@@ -36,6 +39,8 @@ def outcomes(junit_xml: str, nodeids: list[str]) -> dict[str, str]:
                 f"JUnit case not in collection: {case.get('classname')}::{case.get('name')}"
             )
         tags = {child.tag for child in case}
+        if result[nodeid] not in ("missing", "passed"):
+            continue
         if "error" in tags:
             result[nodeid] = "error"
         elif "failure" in tags:
@@ -141,11 +146,11 @@ def _docker(
     )
 
 
-def collect(image: str, workdir: str, test_cmd: tuple[str, ...], out: Path) -> list[str]:
-    p = _docker(image, workdir, out, [*test_cmd, "--collect-only", "-q"])
+def collect(image: str, workdir: str, adapter, out: Path) -> list[str]:
+    p = _docker(image, workdir, out, testrun.collect_cmd(adapter, [adapter.TESTS_DIR]))
     if p.returncode:
         raise RuntimeError(f"collection failed (exit {p.returncode}):\n{p.stdout[-2000:]}")
-    return [line for line in p.stdout.splitlines() if "::" in line]
+    return sorted(set(testrun.parse_collected(adapter, p.stdout, workdir)))
 
 
 def run_suite(
@@ -155,8 +160,11 @@ def run_suite(
     out: Path,
     nodeids: list[str],
     env: dict[str, str] | None = None,
+    adapter=None,
 ) -> dict:
-    p = _docker(image, workdir, out, [*cmd, "--junitxml=/out/junit.xml", "-q"], env=env)
+    """cmd: the test command (plus ordering words); the suite is the adapter's TESTS_DIR."""
+    args = testrun.run_args(adapter, "/out/junit.xml", [adapter.TESTS_DIR])
+    p = _docker(image, workdir, out, [*cmd, *args], env=env)
     junit = out / "junit.xml"
     if not junit.exists():
         raise RuntimeError(f"no JUnit XML (exit {p.returncode}):\n{p.stdout[-2000:]}")
@@ -170,14 +178,17 @@ def run_suite(
 
 
 def run_each_file(
-    image: str, workdir: str, test_cmd: tuple[str, ...], out: Path, nodeids: list[str]
+    image: str, workdir: str, adapter, out: Path, nodeids: list[str]
 ) -> dict[str, str]:
     """Outcome of every test when its file is the only one collected (one container)."""
     files = sorted({n.split("::", 1)[0] for n in nodeids})
+    words = testrun.run_args(adapter, "/out/alone_$n.xml", ['"$f"'])
     body = (
         'n=0; for f in "$@"; do n=$((n+1)); '
-        + shlex.join(test_cmd)
-        + ' -q "$f" --junitxml=/out/alone_$n.xml > /dev/null; done'
+        + shlex.join(adapter.TEST_CMD)
+        + " "
+        + " ".join(words)
+        + " > /dev/null; done"
     )
     _docker(image, workdir, out, files, body)
     result: dict[str, str] = {}
@@ -200,21 +211,27 @@ def run(root: Path) -> int:
 
     with tempfile.TemporaryDirectory() as tmp:
         out = Path(tmp)
-        nodeids = collect(shipped, workdir, adapter.TEST_CMD, out)
+        nodeids = collect(shipped, workdir, adapter, out)
         plan = [(f"default-{i + 1}", shipped, list(adapter.TEST_CMD)) for i in range(RUNS)]
         plan.append(("random", validation, [*adapter.TEST_CMD, *random_args]))
         runs = {}
         for name, image, cmd in plan:
-            runs[name] = run_suite(image, workdir, cmd, out, nodeids)
+            runs[name] = run_suite(image, workdir, cmd, out, nodeids, adapter=adapter)
             print(f"{name:<10} exit={runs[name]['exit_code']} {runs[name]['summary']}")
-        alone = run_each_file(shipped, workdir, adapter.TEST_CMD, out, nodeids)
+        alone = run_each_file(shipped, workdir, adapter, out, nodeids)
         print(f"{'each-file':<10} {_counts(alone)}")
         # The G4 variants: each with its own order seed and COLUMNS/LANG/TZ/PYTHONHASHSEED.
         variants = {}
         for v in determinism.VARIANTS:
             order = [a.format(seed=v["seed"]) for a in adapter.RANDOM_ORDER_ARGS]
             variants[v["name"]] = run_suite(
-                validation, workdir, [*adapter.TEST_CMD, *order], out, nodeids, env=v["env"]
+                validation,
+                workdir,
+                [*adapter.TEST_CMD, *order],
+                out,
+                nodeids,
+                env=v["env"],
+                adapter=adapter,
             )
             print(
                 f"{v['name']:<10} exit={variants[v['name']]['exit_code']} "
@@ -226,7 +243,13 @@ def run(root: Path) -> int:
             if any(o in RERUN_ON for o in variants[v["name"]]["tests"].values()):
                 order = [a.format(seed=v["seed"]) for a in adapter.RANDOM_ORDER_ARGS]
                 reruns[v["name"]] = run_suite(
-                    validation, workdir, [*adapter.TEST_CMD, *order], out, nodeids, env=v["env"]
+                    validation,
+                    workdir,
+                    [*adapter.TEST_CMD, *order],
+                    out,
+                    nodeids,
+                    env=v["env"],
+                    adapter=adapter,
                 )
                 print(f"{v['name'] + '*':<10} rerun {reruns[v['name']]['summary']}")
 
