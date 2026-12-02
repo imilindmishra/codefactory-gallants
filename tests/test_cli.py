@@ -82,7 +82,8 @@ def test_pipeline_code_uses_no_repo_api_names_the_adapter_declares():
         n
         for group in ("BANNED_TEST_CALLS", "WRAPPING_CALLS", "WIDTH_SETTINGS")
         for n in getattr(adapter, group)
-        if len(n) > 6
+        # ALL-CAPS names are OS environment variables (COLUMNS), not repo API: G4 must set them.
+        if len(n) > 6 and not n.isupper()
     ]
     offenders = [
         f"{p.relative_to(REPO)}: {n}"

@@ -88,9 +88,9 @@ def cmd_package(root: Path, spec_dir: Path, out_dir: Path) -> int:
 
 def cmd_validate(root: Path, task_dir: Path, gates: str, evidence_dir: Path) -> int:
     wanted = [g.strip().upper() for g in gates.split(",") if g.strip()]
-    unknown = sorted(set(wanted) - {"G1", "G2", "G3"})
+    unknown = sorted(set(wanted) - {"G1", "G2", "G3", "G4"})
     if unknown or not wanted:
-        raise UsageError(f"unknown gates {unknown}; choose from G1,G2,G3")
+        raise UsageError(f"unknown gates {unknown}; choose from G1,G2,G3,G4")
     if not (task_dir / "task.toml").is_file():
         raise UsageError(f"{task_dir} is not a task package (no task.toml)")
     results, stale = gates_core.validate(root, task_dir, wanted, root / evidence_dir)
@@ -275,7 +275,7 @@ def build_parser() -> argparse.ArgumentParser:
     gen.set_defaults(func=cmd_generate)
     val = sub.add_parser("validate", help="run gates on a task package; writes gate evidence")
     val.add_argument("task_dir", type=Path)
-    val.add_argument("--gates", default="G1,G2,G3", help="comma-separated, from G1,G2,G3")
+    val.add_argument("--gates", default="G1,G2,G3", help="comma-separated, from G1,G2,G3,G4")
     val.add_argument("--evidence-dir", type=Path, default=Path("output/evidence"))
     val.set_defaults(func=cmd_validate)
     return parser

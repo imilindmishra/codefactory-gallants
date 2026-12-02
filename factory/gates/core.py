@@ -16,6 +16,7 @@ from pathlib import Path
 
 from factory import environment, harbor, packager
 from factory.evidence import provenance, trials
+from factory.gates import determinism
 
 # Static scan of feature tests (AST, so API names such as `password_option` or `tokens` are not
 # mistaken for secrets): network modules, network tools run as subprocesses, credential reads.
@@ -370,6 +371,13 @@ def g3(task: Path, evidence: Path, prov: dict) -> dict:
     return judge_g3(runs, *_lists(task))
 
 
+def g4(task: Path, adapter, workdir: str, evidence: Path, prov: dict) -> dict:
+    runs = determinism.run(task, adapter, workdir)
+    record = {"provenance": prov, "runs": runs}
+    (evidence / "G4_runs.json").write_text(json.dumps(record, indent=1, sort_keys=True) + "\n")
+    return determinism.judge(runs, *_lists(task))
+
+
 def validate(
     root: Path, task: Path, gates: list[str], evidence_root: Path
 ) -> tuple[list[dict], list[str]]:
@@ -389,6 +397,7 @@ def validate(
         "G1": lambda: g1(task, adapter, workdir),
         "G2": lambda: g2(task, evidence, adapter, workdir, prov),
         "G3": lambda: g3(task, evidence, prov),
+        "G4": lambda: g4(task, adapter, workdir, evidence, prov),
     }
     results = []
     for gate in gates:
