@@ -6,13 +6,17 @@ package's instruction.md. Behaviour is what G2 and G3 observed, read from their 
 this exact package (never re-run, never assumed):
   without the patch  fail_to_pass tests run alone (G2_alone.json); feature tests in
                      pass_to_pass from the nop trial (G2_nop.json)
-  with the patch     every feature test in all three oracle trials (G3_oracle_*.json)
+  with the patch     every feature test in all three oracle trials (G3_oracle_1..3.json,
+                     all required)
+Every test function in the feature files (read from the source, so a test left out of both
+lists is seen too) must be in a list and carry an R-id.
 NEW and CHANGED tests must fail without the patch and pass with it; PRESERVED tests must pass
 both ways. A NEW requirement is "real" when it has such a test.
 """
 
 from __future__ import annotations
 
+import ast
 import json
 import re
 from pathlib import Path
@@ -27,6 +31,37 @@ def requirement_of(nodeid: str) -> str | None:
     name = nodeid.split("::")[-1].split("[")[0]
     match = _TEST.match(name)
     return f"R{match[1]}" if match else None
+
+
+ORACLE_RUNS = 3
+
+
+def test_functions(feature_dir: Path) -> dict[str, list[str]]:
+    """Every test function name in the feature test files (module level and in Test classes),
+    read from the source: what pytest collects, listed or not."""
+    found: dict[str, list[str]] = {}
+    for path in sorted(feature_dir.rglob("test_*.py")):
+        tree = ast.parse(path.read_text())
+        nodes = list(tree.body) + [
+            n for c in tree.body if isinstance(c, ast.ClassDef) for n in c.body
+        ]
+        names = [
+            n.name
+            for n in nodes
+            if isinstance(n, ast.FunctionDef | ast.AsyncFunctionDef) and n.name.startswith("test")
+        ]
+        found[path.relative_to(feature_dir).as_posix()] = names
+    return found
+
+
+def unlisted(functions: dict[str, list[str]], listed: list[str]) -> dict[str, list[str]]:
+    """Feature test functions that no listed node ID runs, and ones without an R-id."""
+    in_lists = {(n.split("::", 1)[0], n.split("::")[-1].split("[")[0]) for n in listed}
+    not_listed = [f"{f}::{name}" for f, names in functions.items() for name in names
+                  if (f, name) not in in_lists]  # fmt: skip
+    no_rid = [f"{f}::{name}" for f, names in functions.items() for name in names
+              if requirement_of(f"{f}::{name}") is None]  # fmt: skip
+    return {"not_in_any_list": not_listed, "no_r_id": no_rid}
 
 
 def observed(evidence: Path, f2p: list[str], p2p_feature: list[str]) -> tuple[dict, dict]:
@@ -98,7 +133,9 @@ def judge(
 
 
 def g5(task: Path, evidence: Path) -> dict:
-    needed = ["G2_alone.json", "G2_nop.json", "G3_oracle_1.json"]
+    needed = ["G2_alone.json", "G2_nop.json"] + [
+        f"G3_oracle_{i}.json" for i in range(1, ORACLE_RUNS + 1)
+    ]
     missing = [n for n in needed if not (evidence / n).exists()]
     stale = [n for n in provenance.stale_evidence(task, evidence) if n.startswith(("G2", "G3"))]
     if missing or stale:
@@ -125,4 +162,11 @@ def g5(task: Path, evidence: Path) -> dict:
     p2p_feature = [n for n in p2p if n.split("::", 1)[0] in feature_files]
     requirements = spec.parse_requirements((task / "instruction.md").read_text())
     without, with_patch = observed(evidence, f2p, p2p_feature)
-    return judge(requirements, f2p + p2p_feature, without, with_patch)
+    result = judge(requirements, f2p + p2p_feature, without, with_patch)
+    stray = unlisted(test_functions(task / "tests" / "feature"), f2p + p2p_feature)
+    result["checks"]["every_collected_feature_test_is_listed_and_tagged"] = {
+        "pass": not any(stray.values()),
+        "detail": stray,
+    }
+    result["pass"] = all(c["pass"] for c in result["checks"].values())
+    return result

@@ -80,7 +80,7 @@ def golden_package(tmp_path):
     return build_from_spec_dir(REPO, REPO / "tests" / "fixtures" / "golden_task", tmp_path)
 
 
-def copy_as_current_code(evidence):
+def copy_as_current_code(evidence, package=None):
     """The committed golden G2/G3 records as data for G5's logic: restamped with the current
     factory source, since G5 is judged here, not the evidence's freshness (test_levels)."""
     from factory.evidence import provenance
@@ -90,6 +90,8 @@ def copy_as_current_code(evidence):
         data = json.loads(path.read_text())
         if isinstance(data.get("provenance"), dict):
             data["provenance"]["factory_source_sha256"] = provenance.source_sha256()
+            if package is not None:
+                data["provenance"]["package_sha256"] = provenance.tree_sha256(package)
             path.write_text(json.dumps(data))
 
 
@@ -110,3 +112,42 @@ def test_g5_refuses_missing_or_stale_evidence(golden_package, tmp_path):
     (golden_package / "instruction.md").write_text("edited after the gates ran\n")
     detail = trace.g5(golden_package, evidence)["checks"]["g2_g3_evidence_for_this_package"]
     assert not detail["pass"] and "G2_nop.json" in detail["detail"]["stale"]
+
+
+def test_g5_needs_every_oracle_run(golden_package, tmp_path):
+    """M4 suspicion 3: G5 once read only G3_oracle_1.json."""
+    evidence = tmp_path / "ev"
+    copy_as_current_code(evidence)
+    (evidence / "G3_oracle_2.json").unlink()
+    detail = trace.g5(golden_package, evidence)["checks"]["g2_g3_evidence_for_this_package"]
+    assert not detail["pass"] and detail["detail"]["missing"] == ["G3_oracle_2.json"]
+
+
+@pytest.mark.parametrize(
+    ("extra", "where"),
+    [
+        ("def test_r1_never_listed():\n    assert True\n", "not_in_any_list"),
+        ("class TestX:\n    def test_no_requirement(self):\n        assert True\n", "no_r_id"),
+    ],
+    ids=["collected-but-in-no-list", "no-r-id-in-a-class"],
+)
+def test_g5_sees_feature_tests_outside_the_lists(golden_package, tmp_path, extra, where):
+    feature = next((golden_package / "tests" / "feature").rglob("test_*.py"))
+    functions = trace.test_functions(golden_package / "tests" / "feature")
+    f2p = [
+        n
+        for name in ("fail_to_pass.json", "pass_to_pass.json")
+        for n in json.loads((golden_package / "tests" / name).read_text())
+        if "factory_output_lines" in n
+    ]
+    assert trace.unlisted(functions, f2p) == {"not_in_any_list": [], "no_r_id": []}
+    feature.write_text(feature.read_text() + "\n\n" + extra)
+    stray = trace.unlisted(trace.test_functions(golden_package / "tests" / "feature"), f2p)
+    assert len(stray[where]) == 1
+    # And g5 itself fails on it (evidence restamped for this edited package, so only this check
+    # can fail it).
+    evidence = tmp_path / "ev"
+    copy_as_current_code(evidence, golden_package)
+    result = trace.g5(golden_package, evidence)
+    failing = [n for n, c in result["checks"].items() if not c["pass"]]
+    assert failing == ["every_collected_feature_test_is_listed_and_tagged"]

@@ -24,6 +24,12 @@ base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
 release_tag = "8.5.1"
 license = "BSD-3-Clause"
 
+[probe]
+# Most base tests the probe may quarantine (collection- or environment-dependent) before it
+# fails. 62 today (61 pager tests that need test_echo.py collected, 1 at COLUMNS=40); raising
+# this is a decision to record in IMPLEMENTATION_PLAN.md, never a way to make a probe pass.
+max_quarantined = 70
+
 [environment]
 # Pinned by digest (docker buildx imagetools inspect python:3.12-slim, 2026-12-02).
 base_image = "python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016"

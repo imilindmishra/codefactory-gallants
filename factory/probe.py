@@ -81,22 +81,40 @@ QUARANTINE_ENV = "passes by default, not under G4 variant"
 
 
 def quarantine_env(
-    stable: list[str], variants: dict[str, dict[str, str]]
-) -> tuple[list[str], dict[str, str]]:
+    stable: list[str],
+    variants: dict[str, dict[str, str]],
+    reruns: dict[str, dict[str, str]] | None = None,
+) -> tuple[list[str], dict[str, str], list[str]]:
     """Stable IDs that also pass under every G4 variant; the rest quarantined with the variant
-    (environment or order) they failed under."""
-    kept, quarantined = [], {}
+    (environment or order) they failed under. A variant with failures is run a second time
+    (reruns): only a test that fails the same way both times is environment-dependent; one whose
+    outcome changes between the two runs is flaky (third value) and fails the probe instead of
+    being quarantined quietly."""
+    reruns = reruns or {}
+    kept, quarantined, flaky = [], {}, []
     for nodeid in stable:
-        bad = [
-            f"{name}: {tests.get(nodeid, 'missing')}"
-            for name, tests in variants.items()
-            if tests.get(nodeid) != "passed"
-        ]
-        if bad:
+        bad, unsteady = [], False
+        for name, tests in variants.items():
+            first = tests.get(nodeid, "missing")
+            if first == "passed":
+                continue
+            second = reruns.get(name, {}).get(nodeid, "not rerun")
+            unsteady |= second != first
+            bad.append(f"{name}: {first}, rerun {second}")
+        if unsteady:
+            flaky.append(nodeid)
+        elif bad:
             quarantined[nodeid] = f"{QUARANTINE_ENV} ({'; '.join(bad)})"
         else:
             kept.append(nodeid)
-    return kept, quarantined
+    return kept, quarantined, flaky
+
+
+def verdict(nodeids: list[str], groups: dict, quarantined: dict, cap: int) -> bool:
+    """The base is usable: tests collected, none failing or flaky, quarantine within the cap."""
+    return (
+        bool(nodeids) and not groups["failing"] and not groups["flaky"] and len(quarantined) <= cap
+    )
 
 
 def _docker(
@@ -200,13 +218,26 @@ def run(root: Path) -> int:
                 f"{v['name']:<10} exit={variants[v['name']]['exit_code']} "
                 f"{variants[v['name']]['summary']}"
             )
+        # A variant with any non-pass runs again, so one bad run cannot quarantine a test.
+        reruns = {}
+        for v in determinism.VARIANTS:
+            if any(o != "passed" for o in variants[v["name"]]["tests"].values()):
+                order = [a.format(seed=v["seed"]) for a in adapter.RANDOM_ORDER_ARGS]
+                reruns[v["name"]] = run_suite(
+                    validation, workdir, [*adapter.TEST_CMD, *order], out, nodeids, env=v["env"]
+                )
+                print(f"{v['name'] + '*':<10} rerun {reruns[v['name']]['summary']}")
 
     groups = classify([r["tests"] for r in runs.values()])
     groups["stable"], quarantined = quarantine(groups["stable"], alone)
-    groups["stable"], env_quarantined = quarantine_env(
-        groups["stable"], {name: r["tests"] for name, r in variants.items()}
+    groups["stable"], env_quarantined, env_flaky = quarantine_env(
+        groups["stable"],
+        {name: r["tests"] for name, r in variants.items()},
+        {name: r["tests"] for name, r in reruns.items()},
     )
     quarantined |= env_quarantined
+    groups["flaky"] += env_flaky
+    cap = config["probe"]["max_quarantined"]
     report = {
         "base_commit": config["repo"]["base_commit"],
         "images": {"shipped": shipped, "validation": validation},
@@ -227,13 +258,15 @@ def run(root: Path) -> int:
             }
             for v in determinism.VARIANTS
         },
+        "g4_variant_reruns": {name: _counts(r["tests"]) for name, r in reruns.items()},
         "counts": {k: len(v) for k, v in groups.items()} | {"quarantined": len(quarantined)},
         "quarantined": quarantined,
         "flaky": groups["flaky"],
         "failing": groups["failing"],
         "skipped": groups["skipped"],
     }
-    report["ok"] = bool(nodeids) and not groups["failing"] and not groups["flaky"]
+    report["max_quarantined"] = cap
+    report["ok"] = verdict(nodeids, groups, quarantined, cap)
     reports = root / "reports"
     reports.mkdir(exist_ok=True)
     (reports / "probe.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")

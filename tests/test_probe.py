@@ -76,7 +76,39 @@ def test_quarantine_env_removes_tests_that_fail_under_any_variant():
         "seed-1": {"a.py::ok": "passed", "a.py::narrow_width": "passed", "a.py::lost": "passed"},
         "seed-2": {"a.py::ok": "passed", "a.py::narrow_width": "failed"},
     }
-    kept, quarantined = probe.quarantine_env(stable, variants)
-    assert kept == ["a.py::ok"]
-    assert quarantined["a.py::narrow_width"].endswith("(seed-2: failed)")
-    assert quarantined["a.py::lost"].endswith("(seed-2: missing)")
+    reruns = {
+        "seed-2": {"a.py::ok": "passed", "a.py::narrow_width": "failed", "a.py::lost": "missing"}
+    }
+    kept, quarantined, flaky = probe.quarantine_env(stable, variants, reruns)
+    assert kept == ["a.py::ok"] and flaky == []
+    assert quarantined["a.py::narrow_width"].endswith("(seed-2: failed, rerun failed)")
+    assert quarantined["a.py::lost"].endswith("(seed-2: missing, rerun missing)")
+
+
+def test_a_variant_failure_that_does_not_repeat_is_flaky_not_quarantined():
+    """M4 suspicion 1: one bad run must not quietly drop a test from every task's regressions."""
+    stable = ["a.py::ok", "a.py::once"]
+    variants = {"seed-1": {"a.py::ok": "passed", "a.py::once": "failed"}}
+    for reruns in ({"seed-1": {"a.py::ok": "passed", "a.py::once": "passed"}}, {}):
+        kept, quarantined, flaky = probe.quarantine_env(stable, variants, reruns)
+        assert (kept, quarantined, flaky) == (["a.py::ok"], {}, ["a.py::once"])
+
+
+@pytest.mark.parametrize(
+    ("quarantined", "flaky", "ok"),
+    [(2, [], True), (3, [], False), (0, ["a.py::x"], False)],
+    ids=["at-cap", "over-cap", "flaky"],
+)
+def test_probe_fails_over_the_quarantine_cap_or_with_a_flake(quarantined, flaky, ok):
+    groups = {"failing": [], "flaky": flaky}
+    q = {f"a.py::t{i}": "reason" for i in range(quarantined)}
+    assert probe.verdict(["a.py::t0"], groups, q, cap=2) is ok
+
+
+def test_the_real_quarantine_cap_is_configured():
+    from pathlib import Path
+
+    from factory import environment
+
+    repo = Path(__file__).resolve().parent.parent
+    assert environment.load_config(repo)["probe"]["max_quarantined"] >= 62
