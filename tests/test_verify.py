@@ -294,7 +294,7 @@ def test_every_verify_failure_path_prints_the_one_line(
     """M5 review 7 (5.8): exit 1 and exactly one FACTORY_VERIFY FAIL line on stdout."""
     from factory.cli import main
 
-    monkeypatch.chdir(REPO if where == "repo" else tmp_path)
+    monkeypatch.chdir(REPO if where == "repo" else "/")  # tmp_path may be inside the repo
     assert main(argv) == 1
     out = capsys.readouterr()
     lines = out.out.splitlines()

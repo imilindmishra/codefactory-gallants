@@ -40,8 +40,9 @@ def test_unknown_command_is_rejected():
     assert exc.value.code == 2
 
 
-def test_outside_a_project_is_one_line_exit_2(tmp_path, monkeypatch, capsys):
-    monkeypatch.chdir(tmp_path)
+def test_outside_a_project_is_one_line_exit_2(monkeypatch, capsys):
+    # "/" rather than tmp_path: the pipeline container puts TMPDIR inside the repo (6.5).
+    monkeypatch.chdir("/")
     assert main(["status"]) == 2
     err = capsys.readouterr().err
     assert err.count("\n") == 1 and "factory.toml" in err and "Traceback" not in err
