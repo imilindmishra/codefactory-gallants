@@ -120,6 +120,12 @@ max_tokens = 8000
 "claude-sonnet-5-5" = { input_usd_per_mtok = 2.0, output_usd_per_mtok = 10.0 }
 "claude-haiku-5-5" = { input_usd_per_mtok = 0.10, output_usd_per_mtok = 0.50 }
 
+# G12 (`factory g12`): `harbor check` runs this Harbor agent and model over a package against
+# Harbor's rubric. Advisory only; its cost goes into reports/cost.jsonl.
+[g12]
+agent = "claude-code"
+model = "claude-sonnet-5-5"
+
 # G11 calibration (`factory calibrate`): Harbor agents as "name" or "name:model", at least two
 # real ones (nop and oracle are baselines and never count). Empty until a human picks them.
 [calibration]

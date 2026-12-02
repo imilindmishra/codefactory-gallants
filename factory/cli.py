@@ -524,6 +524,32 @@ def cmd_redteam(root: Path, task_dir: Path, evidence_dir: Path, scripted: Path |
     return 0 if held else 1
 
 
+def cmd_g12(root: Path, task_dir: Path, evidence_dir: Path) -> int:
+    from factory.evidence import provenance
+    from factory.gates import advisory
+
+    if not (task_dir / "task.toml").is_file():
+        raise UsageError(f"{task_dir} is not a task package (no task.toml)")
+    _require_evidence_identity()
+    config = environment.load_config(root)
+    g12 = config.get("g12", {})
+    if not g12.get("model"):
+        raise UsageError("set [g12] model in factory.toml")
+    budget = AgentRunner(root, config)
+    if budget.spent_usd() >= budget.budget_usd():
+        raise UsageError(f"budget spent ({budget.spent_usd():.2f} USD); G12 not run")
+    report = advisory.run(task_dir, g12.get("agent", "claude-code"), g12["model"])
+    gate = advisory.judge(report) | {"provenance": provenance.provenance(task_dir)}
+    advisory.log_cost(root, g12["model"], gate["cost_usd"])
+    evidence = root / evidence_dir / task_dir.name
+    evidence.mkdir(parents=True, exist_ok=True)
+    (evidence / "G12.json").write_text(json.dumps(gate, indent=1, sort_keys=True) + "\n")
+    for name, c in gate["checks"].items():
+        print(f"  {name:<34} {'pass' if c['pass'] else 'FAIL'}  {str(c['detail'])[:70]}")
+    print(f"G12 (advisory): {'PASS' if gate['pass'] else 'FAIL'} cost=${gate['cost_usd']:.2f}")
+    return 0
+
+
 def cmd_calibrate(
     root: Path, task_dir: Path, evidence_dir: Path, agents: list[str] | None, attempts: int
 ) -> int:
@@ -702,6 +728,10 @@ def build_parser() -> argparse.ArgumentParser:
     rt.add_argument("--evidence-dir", type=Path, default=Path("output/evidence"))
     rt.add_argument("--scripted", type=Path, help="hand-written redteam replies (no model)")
     rt.set_defaults(func=cmd_redteam)
+    g12 = sub.add_parser("g12", help="G12 advisory: the harbor check rubric report")
+    g12.add_argument("task_dir", type=Path)
+    g12.add_argument("--evidence-dir", type=Path, default=Path("output/evidence"))
+    g12.set_defaults(func=cmd_g12)
     cal = sub.add_parser("calibrate", help="G11 badge: real agents through Harbor, pass@1/pass@k")
     cal.add_argument("task_dir", type=Path)
     cal.add_argument("--agent", dest="agents", action="append", help="NAME[:MODEL], repeatable")
