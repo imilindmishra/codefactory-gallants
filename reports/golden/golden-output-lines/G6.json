@@ -1,0 +1,27 @@
+{
+ "checks": {
+  "each_wrong_patch_breaks_only_its_requirement": {
+   "detail": {},
+   "pass": true
+  },
+  "each_wrong_patch_is_caught_by_its_requirement": {
+   "detail": {},
+   "pass": true
+  },
+  "every_new_requirement_has_a_wrong_patch": {
+   "detail": {
+    "missing": []
+   },
+   "pass": true
+  }
+ },
+ "gate": "G6",
+ "pass": true,
+ "provenance": {
+  "factory_commit": "64d95f36b348281ba9e3221f4a2120d7076a357a",
+  "factory_source_sha256": "8b14402854355f89544c7f28e215a5d28c406b59aa20965d00319ef16b990fb3",
+  "generated_by": "hand-written fixture",
+  "package": "golden-output-lines",
+  "package_sha256": "3438a121259f4be8a429dcc08b343b4b7fa45a6425e1e31c8e542f2dd16f8c98"
+ }
+}

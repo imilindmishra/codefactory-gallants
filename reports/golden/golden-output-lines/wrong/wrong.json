@@ -1,0 +1,17 @@
+{
+ "results": {
+  "R1": {
+   "cache_key": "1150006d8ed904e0e70a84c32b01e687fcb95e49ca2aaca300835a5d0459547e",
+   "ok": true,
+   "patch_file": "R1.patch",
+   "requirement": "R1"
+  },
+  "R2": {
+   "cache_key": "1922c39c4deab2c65a1093440392eba25e1a48e26425012675bd8644fe0ca615",
+   "ok": true,
+   "patch_file": "R2.patch",
+   "requirement": "R2"
+  }
+ },
+ "runner": "scripted"
+}
