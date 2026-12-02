@@ -81,3 +81,21 @@ def test_provenance_names_what_generated_the_package(package):
     assert provenance.provenance(package)["generated_by"] == "scripted"
     (package / "task.toml").write_text("[metadata]\n")
     assert provenance.provenance(package)["generated_by"] == "unknown"
+
+
+def test_dirty_means_code_or_config_changed_not_evidence(monkeypatch):
+    """Rewriting reports/ while gates run must not label the factory +dirty."""
+    from types import SimpleNamespace
+
+    asked = []
+
+    def fake_git(cmd, **kw):
+        asked.append(cmd)
+        if "rev-parse" in cmd:
+            return SimpleNamespace(returncode=0, stdout="a" * 40 + "\n")
+        scoped = "--" in cmd and set(cmd[cmd.index("--") + 1 :]) == set(provenance.CODE_PATHS)
+        return SimpleNamespace(returncode=0, stdout="" if scoped else " M reports/x.json\n")
+
+    monkeypatch.setattr(provenance.subprocess, "run", fake_git)
+    assert provenance.factory_identity()["factory_commit"] == "a" * 40
+    assert {"factory", "factory.toml"} <= set(provenance.CODE_PATHS)

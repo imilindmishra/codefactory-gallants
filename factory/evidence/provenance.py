@@ -22,6 +22,9 @@ def tree_sha256(root: Path) -> str:
     return digest.hexdigest()
 
 
+CODE_PATHS = ("factory", "factory.toml", "pyproject.toml", "constraints.txt")
+
+
 def factory_identity() -> dict:
     """The factory commit (with +dirty if the tree has uncommitted changes) and a hash of the
     factory's own Python source, which stays meaningful even without git."""
@@ -32,7 +35,9 @@ def factory_identity() -> dict:
         return p.stdout.strip() if p.returncode == 0 else ""
 
     commit = git("rev-parse", "HEAD") or "unknown"
-    if git("status", "--porcelain", "--untracked-files=no"):
+    # Dirty means the code or config differs from the commit; evidence files being rewritten
+    # (reports/) do not make the factory that writes them dirty.
+    if git("status", "--porcelain", "--untracked-files=no", "--", *CODE_PATHS):
         commit += "+dirty"
     return {"factory_commit": commit, "factory_source_sha256": source_sha256()}
 
