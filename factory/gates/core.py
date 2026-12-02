@@ -16,7 +16,7 @@ from pathlib import Path
 
 from factory import environment, harbor, packager
 from factory.evidence import provenance, trials
-from factory.gates import determinism, trace, wrong_impl
+from factory.gates import determinism, mutation, trace, wrong_impl
 
 # Static scan of feature tests (AST, so API names such as `password_option` or `tokens` are not
 # mistaken for secrets): network modules, network tools run as subprocesses, credential reads.
@@ -388,6 +388,19 @@ def g6(task: Path, evidence: Path, prov: dict) -> dict:
     return wrong_impl.judge(results)
 
 
+def g7(task: Path, evidence: Path, prov: dict, adapter, workdir: str, root: Path) -> dict:
+    rc, tail, image = package_image(task)
+    if rc:
+        raise RuntimeError(f"image build failed:\n{tail}")
+    config = environment.load_config(root)
+    raw = environment.export_files(image, config["environment"]["workdir"], [adapter.SOURCE_DIR])
+    base = {k: v.decode("utf-8", "replace") for k, v in raw.items()}
+    result = mutation.run(task, adapter, workdir, image, base)
+    record = {"provenance": prov} | result
+    (evidence / "G7_mutants.json").write_text(json.dumps(record, indent=1, sort_keys=True) + "\n")
+    return mutation.judge(result)
+
+
 def validate(
     root: Path, task: Path, gates: list[str], evidence_root: Path
 ) -> tuple[list[dict], list[str]]:
@@ -410,6 +423,7 @@ def validate(
         "G4": lambda: g4(task, adapter, workdir, evidence, prov),
         "G5": lambda: trace.g5(task, evidence),
         "G6": lambda: g6(task, evidence, prov),
+        "G7": lambda: g7(task, evidence, prov, adapter, workdir, root),
     }
     results = []
     for gate in gates:

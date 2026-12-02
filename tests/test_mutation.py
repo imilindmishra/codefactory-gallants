@@ -1,0 +1,199 @@
+"""G7: the mutator, the verdict (planted failures) and the hardening stage."""
+
+import ast
+from pathlib import Path
+from types import SimpleNamespace
+
+import pytest
+
+from factory.agents.runner import ScriptedRunner
+from factory.gates import mutation, mutator
+from factory.stages import harden, spec
+
+REPO = Path(__file__).resolve().parent.parent
+GOLDEN_PATCH = (REPO / "tests" / "fixtures" / "golden_task" / "solution.patch").read_text()
+SAMPLE = '''def f(x, items):
+    """Doc."""
+    if x < 3 and not items:
+        raise ValueError("bad")
+    y = x + 1
+    return y == 2
+'''
+
+
+def test_added_lines_follow_the_hunk_headers():
+    assert mutator.added_lines(GOLDEN_PATCH) == {"src/click/testing.py": set(range(312, 323))}
+
+
+def test_every_family_appears_and_each_mutant_changes_one_span():
+    found = mutator.mutants("m.py", SAMPLE, {2, 3, 4, 5, 6})
+    assert {m["family"] for m in found} == {
+        "comparison_flip",
+        "boundary_shift",
+        "boolean_negation",
+        "constant_swap",
+        "return_replacement",
+        "statement_deletion",
+        "exception_swap",
+    }
+    for m in found:
+        ast.parse(m["source"])
+        changed = [
+            line
+            for line in m["diff"].splitlines()
+            if line.startswith(("-", "+")) and not line.startswith(("---", "+++"))
+        ]
+        assert len(changed) == 2, m["diff"]
+
+
+def test_only_added_lines_are_mutated_and_docstrings_are_equivalent():
+    found = mutator.mutants("m.py", SAMPLE, {2})
+    assert found and all(m["line"] == 2 and m["equivalent"] == "docstring" for m in found)
+    negation = next(
+        m for m in mutator.mutants("m.py", SAMPLE, {3}) if m["mutated"].startswith("not (")
+    )
+    assert negation["original"] == "x < 3 and not items"  # the condition, not the if statement
+
+
+def result(killed, survivors=0, equivalent=0, baseline="passed"):
+    mutants = (
+        [{"killed": True, "equivalent": None}] * killed
+        + [
+            {
+                "id": f"s{i}",
+                "family": "constant_swap",
+                "line": 1,
+                "diff": "-a\n+b\n",
+                "killed": False,
+                "equivalent": None,
+            }
+            for i in range(survivors)
+        ]
+        + [{"killed": False, "equivalent": "docstring"}] * equivalent
+    )
+    return {"baseline": {"t": baseline}, "mutants": mutants}
+
+
+def failed(res):
+    return sorted(n for n, c in mutation.judge(res)["checks"].items() if not c["pass"])
+
+
+@pytest.mark.parametrize(
+    ("res", "caught_by"),
+    [
+        (result(9, 1), []),
+        (result(9, 1, equivalent=5), []),
+        (result(8, 2), ["triaged_kill_rate_at_least_90_percent"]),
+        (
+            result(0, 0, equivalent=3),
+            ["mutants_generated", "triaged_kill_rate_at_least_90_percent"],
+        ),
+        (result(10, 0, baseline="failed"), ["baseline_passes"]),
+        (result(0, 0), ["mutants_generated", "triaged_kill_rate_at_least_90_percent"]),
+    ],
+    ids=[
+        "exactly-90-percent",
+        "equivalent-survivors-excluded",
+        "below-90-percent",
+        "only-equivalent-mutants",
+        "baseline-fails",
+        "no-mutants",
+    ],
+)
+def test_g7_verdict(res, caught_by):
+    assert failed(res) == caught_by
+
+
+def test_scores_and_survivor_diffs_are_reported():
+    out = mutation.judge(result(8, 2, equivalent=2))
+    assert out["scores"] == {"raw": 0.6667, "triaged": 0.8}
+    detail = out["checks"]["triaged_kill_rate_at_least_90_percent"]["detail"]
+    assert [s["diff"] for s in detail["survivors"]] == ["-a\n+b\n", "-a\n+b\n"]
+
+
+# -- hardening -------------------------------------------------------------------------------
+INSTRUCTION = "## Requirements\n\n- **R1 (NEW).** x\n"
+ADAPTER = SimpleNamespace(
+    PACKAGE="pkg",
+    TESTS_DIR="tests",
+    SOURCE_DIR="src/pkg",
+    TEST_CMD=("python",),
+    BANNED_TEST_CALLS=(),
+    WRAPPING_CALLS=(),
+    WIDTH_SETTINGS=(),
+)
+CONFIG = {"repo": {"base_commit": "a" * 40}, "environment": {"workdir": "/app"}}
+OLD = "import random\n\ndef test_r1_a():\n    r = random.Random(1)\n    assert r.random()\n"
+STATE = {
+    "instruction": INSTRUCTION,
+    "requirements": spec.parse_requirements(INSTRUCTION),
+    "tests": {"tests/test_factory_x.py": OLD},
+}
+SURVIVOR = [
+    {"family": "constant_swap", "path": "src/pkg/m.py", "line": 3, "original": "1", "mutated": "2"}
+]
+
+
+def run_harden(monkeypatch, reply):
+    monkeypatch.setattr(
+        harden.testgen,
+        "collect",
+        lambda image, workdir, adapter, files: (
+            sorted(f"{p}::test_r1_{i}" for i, p in enumerate(files)),
+            "",
+        ),
+    )
+    return harden.harden(
+        ScriptedRunner({"testgen_b": [reply]}),
+        CONFIG,
+        ADAPTER,
+        STATE,
+        SURVIVOR,
+        card={"touched_symbols": []},
+        base_files={},
+        known=set(),
+        image="img",
+    )
+
+
+def block(path, text):
+    return f"FILE: {path}\n<<<<<<< CONTENT\n{text}>>>>>>> END\n"
+
+
+def test_hardening_adds_new_test_files(monkeypatch):
+    new = "def test_r1_kills_it():\n    assert 1 + 1 == 2\n"
+    out = run_harden(monkeypatch, block("tests/test_factory_x_hardening.py", new))
+    assert out["ok"] and out["added"] == ["tests/test_factory_x_hardening.py"]
+    assert len(out["fail_to_pass"]) == 2
+
+
+def test_hardening_may_not_edit_existing_test_files(monkeypatch):
+    out = run_harden(monkeypatch, block("tests/test_factory_x.py", OLD + "\n"))
+    assert not out["ok"] and "must add new files" in out["problems"][0]
+
+
+def test_hardening_tests_follow_every_rule(monkeypatch):
+    out = run_harden(
+        monkeypatch, block("tests/test_factory_x_hardening.py", "def test_untagged():\n    pass\n")
+    )
+    assert not out["ok"] and any("not named test_r<n>_" in p for p in out["problems"])
+
+
+def test_no_survivors_means_no_change():
+    out = harden.harden(
+        ScriptedRunner({}),
+        CONFIG,
+        ADAPTER,
+        STATE,
+        [],
+        card={},
+        base_files={},
+        known=set(),
+        image="img",
+    )
+    assert out["ok"] and out["unchanged"]
+
+
+def test_hardening_prompt_shows_the_mutated_line(monkeypatch):
+    text = harden.messages(CONFIG, ADAPTER, STATE, {"touched_symbols": []}, {}, SURVIVOR)
+    assert "constant_swap at src/pkg/m.py:3: `1` became `2`" in text[0]["content"]
