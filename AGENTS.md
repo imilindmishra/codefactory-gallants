@@ -1,7 +1,6 @@
 # AGENTS.md
 
-Operational notes for the build loop. Keep under 80 lines (a unit test enforces it); not a diary.
-Decisions and their reasons live in IMPLEMENTATION_PLAN.md; this file holds commands and pitfalls.
+Commands and pitfalls, under 80 lines (a test enforces it); decisions live in IMPLEMENTATION_PLAN.md.
 
 ## Loop
 - Re-read `PROMPT.md` every iteration. Memory: this file, `IMPLEMENTATION_PLAN.md`, `BLOCKED.md`,
@@ -24,8 +23,9 @@ Decisions and their reasons live in IMPLEMENTATION_PLAN.md; this file holds comm
 - `factory image` (~1 min) -> `reports/image.json`; `factory probe` (~1.5 min) -> `reports/probe.json`.
 - `factory package <spec_dir> <out>` (needs probe) -> package. `factory validate <pkg> --gates
   G1,G2,G3 [--evidence-dir d]` (~3 min) -> gate + trial JSON with `provenance`; stale evidence fails.
-- Golden fixture: `tests/fixtures/golden_task` -> `build/golden` -> `reports/golden/` (G1-G7 ~4 min).
-  Stale after ANY factory code change. Hardening demo: `generate --scripted <hardening_replies>`.
+- Golden: `tests/fixtures/golden_task` -> `build/golden` -> `reports/golden/` (G1-G7 ~4 min).
+  Stale after ANY code change. Hardening demo: `generate --scripted <hardening_replies>`.
+  `factory calibrate <pkg> --agent nop --agent oracle` (~4 min): Harbor proof; G11 needs real agents.
 - `factory mine` (no model, <1 s) -> `reports/mine.json`; `factory propose` -> `reports/cards.json`.
   Prompts live in `factory/prompts/*.md` (package data). Mark live-model items `- [ ] 3.x needs-key: ...`.
 - `factory novelty [--seeds]` -> `reports/novelty/`; remote sources cached (committed) in
