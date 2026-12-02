@@ -2,13 +2,13 @@
 
 pytest unless the adapter overrides a hook (plan 9.1: a second ecosystem). Every hook returns
 argv words; callers that build shell text pass values already quoted for the shell (`"$OUT"`).
-Gates G4-G7 and the generation stages still call pytest directly; only the image, probe,
-packager and G1-G3 go through here.
+The image, probe, packager, gates G1-G7, testgen and solve go through here (plan 9.3).
 """
 
 from __future__ import annotations
 
 from collections.abc import Sequence
+from fnmatch import fnmatch
 from types import ModuleType
 
 
@@ -71,3 +71,21 @@ def protected(adapter: ModuleType) -> tuple[str, ...]:
     """Paths the agent's patch never carries (installed dependencies): a directory, or a
     pattern ending in /* for directories at any depth."""
     return tuple(getattr(adapter, "PROTECTED", (adapter.VENV_BIN.split("/", 1)[0],)))
+
+
+def is_protected(protected: Sequence[str], path: str) -> bool:
+    """path (relative to the workdir) lies under one of protected()'s entries."""
+    return any(
+        fnmatch(path, p) if p.endswith("/*") else path == p or path.startswith(p + "/")
+        for p in protected
+    )
+
+
+def order_env(adapter: ModuleType, seed: int) -> dict[str, str]:
+    """Environment that makes the graded run (the package's own test.sh, unchanged) use random
+    order with this seed and record the G4 effects; only the validation image honours it.
+    pytest: the order flags and the effects plugin through PYTEST_ADDOPTS."""
+    if hasattr(adapter, "order_env"):
+        return adapter.order_env(seed)
+    order = " ".join(a.format(seed=seed) for a in adapter.RANDOM_ORDER_ARGS)
+    return {"PYTEST_ADDOPTS": f"{order} -p factory_g4_effects"}

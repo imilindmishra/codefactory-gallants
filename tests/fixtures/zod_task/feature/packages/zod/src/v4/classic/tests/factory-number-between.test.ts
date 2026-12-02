@@ -59,16 +59,27 @@ test("r2 min greater than max throws a RangeError when the schema is built", () 
   expect(() => between(z.number(), 10, 9.5)).toThrow(RangeError);
 });
 
-test("r3 equal bounds accept that one value only", () => {
-  const schema = between(z.number(), 4.5, 4.5);
-  expect(schema.safeParse(4.5).success).toBe(true);
-  expect(schema.safeParse(4.4).success).toBe(false);
-  expect(schema.safeParse(4.6).success).toBe(false);
+test("r2 min below max builds a working schema", () => {
+  const schema = between(z.number(), 9.5, 10);
+  expect(schema.parse(9.75)).toBe(9.75);
 });
 
-test("r4 minValue and maxValue report the bounds", () => {
-  const schema = between(z.number(), -12, 30);
-  expect([schema.minValue, schema.maxValue]).toEqual([-12, 30]);
+test("r3 equal bounds accept that one value", () => {
+  expect(between(z.number(), 4, 4).parse(4)).toBe(4);
+});
+
+test("r3 equal bounds reject the values on either side", () => {
+  const schema = between(z.number(), 4, 4);
+  expect(schema.safeParse(3.9).success).toBe(false);
+  expect(schema.safeParse(4.1).success).toBe(false);
+});
+
+test("r4 minValue reports min", () => {
+  expect(between(z.number(), -12, 30).minValue).toBe(-12);
+});
+
+test("r4 maxValue reports max", () => {
+  expect(between(z.number(), -12, 30).maxValue).toBe(30);
 });
 
 test("r5 gte and lte without between are unchanged", () => {

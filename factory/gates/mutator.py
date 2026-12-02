@@ -29,8 +29,9 @@ STUB_FAMILIES = ("return_replacement", "statement_deletion")
 BOUNDARY = {ast.Lt: ast.LtE, ast.LtE: ast.Lt, ast.Gt: ast.GtE, ast.GtE: ast.Gt}
 
 
-def added_lines(patch: str) -> dict[str, set[int]]:
-    """Line numbers (in the patched file) of every line the patch adds, per file."""
+def added_lines(patch: str, suffixes: tuple[str, ...] | None = (".py",)) -> dict[str, set[int]]:
+    """Line numbers (in the patched file) of every line the patch adds, per file with one of
+    suffixes (None: every file)."""
     added: dict[str, set[int]] = {}
     path, line = None, 0
     for text in patch.splitlines():
@@ -44,7 +45,7 @@ def added_lines(patch: str) -> dict[str, set[int]]:
             line += 1
         elif path and text.startswith(" "):
             line += 1
-    return {p: lines for p, lines in added.items() if p.endswith(".py")}
+    return {p: lines for p, lines in added.items() if suffixes is None or p.endswith(suffixes)}
 
 
 def _variants(node: ast.AST) -> list[tuple[str, ast.AST, ast.AST]]:

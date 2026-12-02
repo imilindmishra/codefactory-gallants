@@ -19,6 +19,8 @@ import tempfile
 import tomllib
 from pathlib import Path
 
+from factory import testrun
+
 GATES = ["G1", "G2", "G3", "G4", "G5", "G6", "G7"]
 
 
@@ -103,7 +105,7 @@ def replay_problem(
         return f"its cache entry is a {entry.get('role')!r} reply, not wrong_impl"
     try:
         ref = wrong.patched_files(base, solution_patch)
-        protected = (adapter.VENV_BIN.split("/", 1)[0],)
+        protected = testrun.protected(adapter)
         changed = solve.apply_edits(
             {**base, **ref},
             solve.parse_edits(entry.get("text", "")),

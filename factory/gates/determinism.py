@@ -13,7 +13,8 @@ accepted reason, no collection errors, reward 0 and equal to the reward recomput
 every oracle run as G3. A pytest plugin (gates/g4_effects.py, validation image only) records
 from inside each real test run what the variant changed, normalised to its effect (text
 encoding, time zone, terminal width, str hash): a knob with fewer distinct effects than
-variants fails the gate.
+variants fails the gate. Node runners get the same from gates/g4_effects.cjs (plan 9.3), with
+the adapter's own knobs (G4_VARIANT_ENV) and order flags (testrun.order_env).
 """
 
 from __future__ import annotations
@@ -27,7 +28,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-from factory import environment, packager
+from factory import environment, packager, testrun
 from factory import reward as reward_mod
 from factory.evidence import trials
 
@@ -59,6 +60,15 @@ VARIANTS = (
         },
     },
 )
+
+
+def variants(adapter) -> tuple[dict, ...]:
+    """VARIANTS with the adapter's own environment per variant (G4_VARIANT_ENV), for runtimes
+    where a Python knob has no effect: the knobs judged are that environment's keys."""
+    envs = getattr(adapter, "G4_VARIANT_ENV", None)
+    if envs is None:
+        return VARIANTS
+    return tuple({**v, "env": dict(env)} for v, env in zip(VARIANTS, envs, strict=True))
 
 
 def validation_image(task: Path, adapter) -> str:
@@ -126,11 +136,13 @@ def _run_feature_files(
         out.chmod(0o777)
         (Path(tmp) / "agent.patch").write_text(patch)
         apply = "git apply --binary /work/agent.patch && " if patch else ""
+        run_args = testrun.run_args(
+            adapter, "/out/junit.xml", files, f"/tests/config/{adapter.TEST_CONFIG}", workdir
+        )
         script = (
             f"{apply}cp -R /tests/feature/. {workdir}/ && setpriv --reuid={uid} --regid={uid}"
-            f" --clear-groups -- env HOME=/tmp {shlex.join(adapter.TEST_CMD)}"
-            f" -c /tests/config/{adapter.TEST_CONFIG} --rootdir {workdir}"
-            f" --junitxml=/out/junit.xml {shlex.join(files)} > /dev/null 2>&1; chmod a+r /out/*"
+            f" --clear-groups -- env HOME=/tmp {shlex.join([*adapter.TEST_CMD, *run_args])}"
+            " > /dev/null 2>&1; chmod a+r /out/*"
         )
         subprocess.run(
             [
@@ -181,9 +193,9 @@ def _outcomes(junit: str | None, ids: list[str]) -> dict[str, str]:
     return {n: r["outcome"] for n, r in _records(junit, ids, [])["tests"].items()}
 
 
-# The plugin (gates/g4_effects.py, in the validation image) writes here from inside the run.
+# The effects recorder (gates/g4_effects.py or .cjs, in the validation image) writes here from
+# inside the run.
 EFFECTS_FILE = "/logs/verifier/g4_effects.json"
-EFFECTS_ARGS = "-p factory_g4_effects"
 
 
 def run(task: Path, adapter, workdir: str) -> tuple[list[dict], dict[str, dict]]:
@@ -192,11 +204,10 @@ def run(task: Path, adapter, workdir: str) -> tuple[list[dict], dict[str, dict]]
     image = validation_image(task, adapter)
     patch = (task / "solution" / "solution.patch").read_text()
     runs, observed = [], {}
-    for variant in VARIANTS:
-        order = " ".join(a.format(seed=variant["seed"]) for a in adapter.RANDOM_ORDER_ARGS)
+    for variant in variants(adapter):
         env = {
             **variant["env"],
-            "PYTEST_ADDOPTS": f"{order} {EFFECTS_ARGS}",
+            **testrun.order_env(adapter, variant["seed"]),
             "FACTORY_G4_EFFECTS": EFFECTS_FILE,
         }
         for agent, agent_patch in (("nop", ""), ("oracle", patch)):
@@ -262,27 +273,32 @@ def _bad_run(run: dict, f2p: list[str], p2p: list[str]) -> list[str]:
     return problems[:20]
 
 
-def ineffective(observed: dict[str, dict] | None) -> dict:
+def ineffective(observed: dict[str, dict] | None, variants: tuple[dict, ...] = VARIANTS) -> dict:
     """Knobs whose variants did not produce as many distinct observed values as requested."""
-    if not observed or set(observed) != {v["name"] for v in VARIANTS}:
-        return {"missing": sorted({v["name"] for v in VARIANTS} - set(observed or {}))}
+    names = {v["name"] for v in variants}
+    if not observed or set(observed) != names:
+        return {"missing": sorted(names - set(observed or {}))}
     errors = {name: o["error"] for name, o in observed.items() if "error" in o}
     if errors:
         return {"errors": errors}
     out = {}
-    for knob in VARIANTS[0]["env"]:
-        asked = {v["env"][knob] for v in VARIANTS}
-        seen = {json.dumps(observed[v["name"]].get(knob)) for v in VARIANTS}
+    for knob in variants[0]["env"]:
+        asked = {v["env"][knob] for v in variants}
+        seen = {json.dumps(observed[v["name"]].get(knob)) for v in variants}
         if len(seen) < len(asked):
-            out[knob] = {v["name"]: observed[v["name"]].get(knob) for v in VARIANTS}
+            out[knob] = {v["name"]: observed[v["name"]].get(knob) for v in variants}
     return out
 
 
 def judge(
-    runs: list[dict], f2p: list[str], p2p: list[str], observed: dict[str, dict] | None = None
+    runs: list[dict],
+    f2p: list[str],
+    p2p: list[str],
+    observed: dict[str, dict] | None = None,
+    variants: tuple[dict, ...] = VARIANTS,
 ) -> dict:
     """G2 and G3 must hold in every variant, each variant must take effect, and no test may
-    change outcome between variants."""
+    change outcome between variants. variants: what run() ran (variants(adapter))."""
 
     def check(passed: bool, detail) -> dict:
         return {"pass": bool(passed), "detail": detail}
@@ -299,10 +315,10 @@ def judge(
             for nodeid, record in run["tests"].items():
                 seen.setdefault(nodeid, set()).add(_outcome(record))
         flakes |= {f"{agent}: {n}": sorted(o) for n, o in seen.items() if len(o) > 1}
-    variants = sorted({r["variant"] for r in runs})
-    no_effect = ineffective(observed)
+    ran = sorted({r["variant"] for r in runs})
+    no_effect = ineffective(observed, variants)
     checks = {
-        "variants_ran": check(len(variants) == len(VARIANTS) + 1, variants),
+        "variants_ran": check(len(ran) == len(variants) + 1, ran),
         "every_variant_takes_effect": check(not no_effect, no_effect),
         "g2_holds_in_every_variant": check(not bad["nop"], bad["nop"]),
         "g3_holds_in_every_variant": check(not bad["oracle"], bad["oracle"]),

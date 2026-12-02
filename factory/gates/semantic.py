@@ -25,6 +25,8 @@ import re
 import shutil
 from pathlib import Path
 
+from factory import testrun
+
 PROMPTS = Path(__file__).resolve().parent.parent / "prompts"
 COUNT = 8
 TRIAGE_ROLES = ("triage_a", "triage_b")
@@ -48,7 +50,7 @@ def parse(text: str, adapter, ref: dict[str, str], paths: list[str]) -> tuple[li
     from factory.stages import solve
 
     heads = list(_HEADER.finditer(text))
-    protected = (adapter.VENV_BIN.split("/", 1)[0],)
+    protected = testrun.protected(adapter)
     found, discarded = [], []
     for i, head in enumerate(heads):
         body = text[head.end() : heads[i + 1].start() if i + 1 < len(heads) else None]

@@ -391,7 +391,7 @@ def g4(task: Path, adapter, workdir: str, evidence: Path, prov: dict) -> dict:
     runs, observed = determinism.run(task, adapter, workdir)
     record = {"provenance": prov, "runs": runs, "effects": observed}
     (evidence / "G4_runs.json").write_text(json.dumps(record, indent=1, sort_keys=True) + "\n")
-    return determinism.judge(runs, *_lists(task), observed)
+    return determinism.judge(runs, *_lists(task), observed, determinism.variants(adapter))
 
 
 def g5(task: Path, evidence: Path, adapter, workdir: str, prov: dict) -> dict:

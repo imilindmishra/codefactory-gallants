@@ -11,6 +11,8 @@ import re
 from collections.abc import Sequence
 from pathlib import PurePosixPath
 
+from factory import environment
+
 # The grader (reward.py, patch_guard.py) is Python, standard library only. Debian's python3 runs
 # it; nothing in zod's test run uses it. DECISION: an addition the repo does not declare, needed
 # by the factory's verifier, not by zod's tests.
@@ -34,10 +36,21 @@ INSTALL = (
     " pnpm install --frozen-lockfile --ignore-scripts",
 )
 
-# Shuffling is built into vitest; the validation image adds nothing.
+# Shuffling is built into vitest; the validation image adds only G4's Node preload
+# (gates/g4_effects.cjs), which records the variant's effects and passes on the order flags.
 VALIDATION_INSTALL = ()
-# G4's effects plugin is a pytest plugin (gates/g4_effects.py); not for vitest.
-G4_EFFECTS = False
+G4_EFFECTS = "node"
+
+# G4's knobs for Node (plan 9.3), observed from inside the run by g4_effects.cjs. DECISION:
+# LANG varies the Intl locale (Node reads only the language from it, never the encoding: the
+# Python variants' en_US.ISO-8859-1/-15 both mean en-US); TZ uses zone names (ICU ignores POSIX
+# strings such as IST-5:30, which read as UTC); PYTHONHASHSEED has no Node counterpart (object,
+# Map and Set iterate in insertion order by spec; Math.random is already unseeded per process).
+G4_VARIANT_ENV = (
+    {"COLUMNS": "80", "LANG": "C.UTF-8", "TZ": "UTC"},
+    {"COLUMNS": "40", "LANG": "de_DE.UTF-8", "TZ": "Asia/Kolkata"},
+    {"COLUMNS": "200", "LANG": "ja_JP.UTF-8", "TZ": "America/New_York"},
+)
 
 # The repo's own test command (`pnpm test` = `vitest run`) narrowed to the zod package's
 # project. DEPARTURE: --configLoader runner. Tests run as an unprivileged user on a checkout it
@@ -112,7 +125,8 @@ def collect_cmd(
     return [
         "bash",
         "-c",
-        'vitest list "$@" > /dev/null 2>&1; cat /tmp/factory_collect.json',
+        'rm -f /tmp/factory_collect.json; vitest list "$@" > /dev/null 2>&1;'
+        " cat /tmp/factory_collect.json",
         "collect",
         *listing,
     ]
@@ -141,3 +155,9 @@ def select_args(nodeid: str) -> list[str]:
     path, _, name = nodeid.partition("::")
     literal = re.sub(r"[.*+?^${}()|[\]\\]", r"\\\g<0>", name.replace(" > ", " "))  # JS-safe
     return [path, "-t", r"^(\S+\.test\.ts )?" + literal + "$"]
+
+
+def order_env(seed: int) -> dict[str, str]:
+    """G4's random order reaches the unchanged test.sh through the validation image's preload."""
+    order = " ".join(a.format(seed=seed) for a in RANDOM_ORDER_ARGS)
+    return {"FACTORY_G4_ARGS": order, "NODE_OPTIONS": f"--require={environment.NODE_EFFECTS_PATH}"}

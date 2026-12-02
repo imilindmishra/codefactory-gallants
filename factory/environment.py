@@ -111,11 +111,24 @@ def effects_plugin_step() -> str:
     )
 
 
+NODE_EFFECTS = Path(__file__).parent / "gates" / "g4_effects.cjs"
+NODE_EFFECTS_PATH = "/opt/factory_g4_effects.cjs"
+
+
+def node_effects_step() -> str:
+    """Installs gates/g4_effects.cjs where NODE_OPTIONS=--require can preload it (plan 9.3)."""
+    blob = base64.b64encode(NODE_EFFECTS.read_bytes()).decode()
+    return (
+        f"printf %s '{blob}' | base64 -d > {NODE_EFFECTS_PATH}"
+        f" && node -e 'require(\"{NODE_EFFECTS_PATH}\")'"
+    )
+
+
 def validation_steps(adapter: ModuleType) -> str:
-    """Dockerfile steps that turn a shipped image into the gates' validation image. The G4
-    effects plugin is a pytest plugin: an adapter whose runner is not pytest sets
-    G4_EFFECTS = False and leaves it out."""
-    plugin = (effects_plugin_step(),) if getattr(adapter, "G4_EFFECTS", True) else ()
+    """Dockerfile steps that turn a shipped image into the gates' validation image. G4_EFFECTS:
+    True (default) installs the pytest plugin, "node" the Node preload, False neither."""
+    kind = getattr(adapter, "G4_EFFECTS", True)
+    plugin = {True: (effects_plugin_step(),), "node": (node_effects_step(),)}.get(kind, ())
     steps = (*adapter.VALIDATION_INSTALL, LOCALE_STEP, *plugin)
     return "".join(f"RUN {cmd}\n" for cmd in steps)
 

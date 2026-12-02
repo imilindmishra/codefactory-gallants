@@ -17,6 +17,7 @@ import sys
 import tempfile
 from pathlib import Path, PurePosixPath
 
+from factory import testrun
 from factory.agents.runner import stable_text
 from factory.packager import hook_problems
 from factory.stages import solve
@@ -239,10 +240,8 @@ def collect(image: str, workdir: str, adapter, files: dict[str, str]) -> tuple[l
         for rel, text in files.items():
             (root / rel).parent.mkdir(parents=True, exist_ok=True)
             (root / rel).write_text(text)
-        paths = " ".join(shlex.quote(p) for p in sorted(files))
-        script = (
-            f"cp -R /new/. {workdir}/ && {shlex.join(adapter.TEST_CMD)} --collect-only -q {paths}"
-        )
+        cmd = testrun.collect_cmd(adapter, sorted(files))
+        script = f"cp -R /new/. {workdir}/ && {shlex.join(cmd)}"
         p = subprocess.run(
             [
                 "docker",
@@ -262,7 +261,7 @@ def collect(image: str, workdir: str, adapter, files: dict[str, str]) -> tuple[l
             capture_output=True,
             text=True,
         )
-    ids = [line for line in p.stdout.splitlines() if "::" in line]
+    ids = testrun.parse_collected(adapter, p.stdout, workdir)
     return ids, "" if p.returncode == 0 and ids else p.stdout[-2000:] + p.stderr[-1000:]
 
 

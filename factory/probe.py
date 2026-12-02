@@ -222,7 +222,7 @@ def run(root: Path) -> int:
         print(f"{'each-file':<10} {_counts(alone)}")
         # The G4 variants: each with its own order seed and COLUMNS/LANG/TZ/PYTHONHASHSEED.
         variants = {}
-        for v in determinism.VARIANTS:
+        for v in determinism.variants(adapter):
             order = [a.format(seed=v["seed"]) for a in adapter.RANDOM_ORDER_ARGS]
             variants[v["name"]] = run_suite(
                 validation,
@@ -239,7 +239,7 @@ def run(root: Path) -> int:
             )
         # A variant with any non-pass runs again, so one bad run cannot quarantine a test.
         reruns = {}
-        for v in determinism.VARIANTS:
+        for v in determinism.variants(adapter):
             if any(o in RERUN_ON for o in variants[v["name"]]["tests"].values()):
                 order = [a.format(seed=v["seed"]) for a in adapter.RANDOM_ORDER_ARGS]
                 reruns[v["name"]] = run_suite(
@@ -281,7 +281,7 @@ def run(root: Path) -> int:
                 "seed": v["seed"],
                 "counts": _counts(variants[v["name"]]["tests"]),
             }
-            for v in determinism.VARIANTS
+            for v in determinism.variants(adapter)
         },
         "g4_variant_reruns": {name: _counts(r["tests"]) for name, r in reruns.items()},
         "counts": {k: len(v) for k, v in groups.items()} | {"quarantined": len(quarantined)},

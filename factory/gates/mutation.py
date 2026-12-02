@@ -8,17 +8,22 @@ the feature tests run as the verifier's unprivileged user. A mutant is killed wh
 test does not pass, or when the run crashes or times out. Triage is deterministic: a mutant
 inside a docstring, or one that leaves the AST unchanged, is equivalent (model-based triage of
 semantic equivalence is plan item 7.5).
+
+Python files go through mutator.py; TypeScript and JavaScript files through ts_mutator.cjs, run
+with Node and the repository's own `typescript` in the package image (plan 9.3), with the same
+operator families and no equivalence triage (no docstrings; textual no-ops are never emitted).
 """
 
 from __future__ import annotations
 
+import difflib
 import json
 import shlex
 import subprocess
 import tempfile
 from pathlib import Path
 
-from factory import packager
+from factory import packager, testrun
 from factory.gates import determinism, mutator
 from factory.stages import wrong
 
@@ -28,17 +33,18 @@ THRESHOLD = 0.9
 KILL_RATE_CHECK = "triaged_kill_rate_meets_threshold"
 LEGACY_KILL_RATE_CHECK = "triaged_kill_rate_at_least_90_percent"
 PER_MUTANT_TIMEOUT = 120  # seconds; a mutant that hangs is killed
+SCRIPT_SUFFIXES = (".ts", ".tsx", ".mts", ".cts", ".js", ".jsx", ".mjs", ".cjs")
+TS_MUTATOR = Path(__file__).with_name("ts_mutator.cjs")
 
 
 def feature_tests(task: Path) -> tuple[list[str], list[str]]:
     f2p = json.loads((task / "tests" / "fail_to_pass.json").read_text())
     p2p = json.loads((task / "tests" / "pass_to_pass.json").read_text())
-    files = {
-        str(p.relative_to(task / "tests" / "feature"))
-        for p in (task / "tests" / "feature").rglob("*.py")
-    }
-    ids = f2p + [n for n in p2p if n.split("::", 1)[0] in files]
-    return ids, sorted(files)
+    from factory.gates.trace import feature_files
+
+    files = feature_files(task)
+    ids = f2p + [n for n in p2p if n.split("::", 1)[0] in set(files)]
+    return ids, files
 
 
 def run(
@@ -49,13 +55,48 @@ def run(
 
     patch = (task / "solution" / "solution.patch").read_text()
     ref = wrong.patched_files(base, patch)
-    found = []
-    for path, lines in sorted(mutator.added_lines(patch).items()):
-        if path in ref:
+    found, scripts = [], []
+    for path, lines in sorted(mutator.added_lines(patch, suffixes=None).items()):
+        if path in ref and path.endswith(".py"):
             found += mutator.mutants(path, ref[path], lines)
+        elif path in ref and path.endswith(SCRIPT_SUFFIXES):
+            scripts.append({"path": path, "source": ref[path], "lines": sorted(lines)})
+    if scripts:
+        found += script_mutants(image, workdir, scripts)
     result = run_mutants(task, adapter, workdir, image, found + list(extra))
     semantic.settle(result["mutants"])
     return result
+
+
+def script_mutants(image: str, workdir: str, files: list[dict]) -> list[dict]:
+    """ts_mutator.cjs over files ([{path, source, lines}]) in the package image; the mutants in
+    mutator.py's shape (ids s001..., kept apart from the Python mutants' m001...)."""
+    p = subprocess.run(
+        ["docker", "run", "--rm", "-i", "--network", "none", "-w", workdir]
+        + ["-v", f"{TS_MUTATOR}:/factory/ts_mutator.cjs:ro", image]
+        + ["node", "/factory/ts_mutator.cjs"],
+        input=json.dumps(files),
+        capture_output=True,
+        text=True,
+    )
+    if p.returncode:
+        raise RuntimeError(f"ts_mutator failed (exit {p.returncode}): {p.stderr[-2000:]}")
+    sources = {f["path"]: f["source"] for f in files}
+    found = json.loads(p.stdout)
+    found.sort(key=lambda m: (m["path"], m["line"], m["col"], m["family"], m["mutated"]))
+    for i, m in enumerate(found, 1):
+        m["id"] = f"t{i:03d}"
+        m["equivalent"] = None
+        m["diff"] = "".join(
+            difflib.unified_diff(
+                sources[m["path"]].splitlines(keepends=True),
+                m["source"].splitlines(keepends=True),
+                f"a/{m['path']}",
+                f"b/{m['path']}",
+                n=1,
+            )
+        )
+    return found
 
 
 def run_mutants(task: Path, adapter, workdir: str, image: str, found: list[dict]) -> dict:
@@ -72,11 +113,17 @@ def run_mutants(task: Path, adapter, workdir: str, image: str, found: list[dict]
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(m["source"])
         mut.mkdir(exist_ok=True)
+        run_args = testrun.run_args(
+            adapter,
+            '"/out/$1.xml"',
+            [shlex.join(files)],
+            f"/tests/config/{adapter.TEST_CONFIG}",
+            workdir,
+        )
         pytest = (
             f"timeout {PER_MUTANT_TIMEOUT} setpriv --reuid={uid} --regid={uid}"
             f" --clear-groups -- env HOME=/tmp {shlex.join(adapter.TEST_CMD)}"
-            f" -c /tests/config/{adapter.TEST_CONFIG} --rootdir {workdir}"
-            f' --junitxml="/out/$1.xml" {shlex.join(files)} > /dev/null 2>&1'
+            f" {' '.join(run_args)} > /dev/null 2>&1"
         )
         script = (
             f"git apply --binary /solution/solution.patch && cp -R /tests/feature/. {workdir}/"

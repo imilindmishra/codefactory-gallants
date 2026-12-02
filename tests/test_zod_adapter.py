@@ -108,7 +108,7 @@ def test_runner_hooks_default_to_pytest_and_dispatch_to_the_adapter():
     assert "*/node_modules/*" in testrun.protected(zod)
 
 
-def test_zod_config_renders_its_dockerfile_and_a_validation_image_without_the_pytest_plugin():
+def test_zod_config_renders_its_dockerfile_and_a_validation_image_with_the_node_preload():
     config = zod_config()
     assert environment.load_adapter(config) is zod
     dockerfile = environment.render_dockerfile(config, zod)
@@ -117,7 +117,8 @@ def test_zod_config_renders_its_dockerfile_and_a_validation_image_without_the_py
     assert "ENV PATH=/app/node_modules/.bin:$PATH" in dockerfile
     assert environment.image_tag(config, zod).startswith("factory-env-zod:e8e206fa33ac-")
     steps = environment.validation_steps(zod)
-    assert "factory_g4_effects" not in steps and "locale-gen" in steps
+    assert "factory_g4_effects.py" not in steps and "locale-gen" in steps
+    assert environment.NODE_EFFECTS_PATH in steps and "site.getsitepackages" not in steps
 
 
 def test_zod_test_sh_runs_vitest_with_python3_grading_and_protects_nested_node_modules():

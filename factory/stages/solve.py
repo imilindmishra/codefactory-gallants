@@ -17,7 +17,7 @@ import subprocess
 import tempfile
 from pathlib import Path, PurePosixPath
 
-from factory import packager, patch_guard
+from factory import packager, patch_guard, testrun
 from factory.agents.runner import stable_text
 from factory.evidence import trials
 
@@ -53,7 +53,7 @@ def _check_path(
     if pure.is_absolute() or ".." in pure.parts or not pure.parts:
         raise EditError(f"{path}: path must be relative and inside the repository")
     top = pure.parts[0]
-    if top == tests_dir or top in protected or top == ".git":
+    if top == tests_dir or top == ".git" or testrun.is_protected(protected, pure.as_posix()):
         raise EditError(f"{path}: edits under {top}/ are not allowed")
     if pure.as_posix() in forbidden:
         raise EditError(f"{path}: the test configuration is not editable")
@@ -108,7 +108,8 @@ def check_in_container(
             f"cp -R /edits/. {workdir}/ && git add -A && git diff --cached --binary"
             f" --no-ext-diff --no-textconv > /out/solution.patch || exit 3;"
             f" setpriv --reuid={uid} --regid={uid} --clear-groups -- env HOME=/tmp"
-            f" {shlex.join(adapter.TEST_CMD)} --junitxml=/out/junit.xml -q > /out/pytest.txt 2>&1;"
+            f" {shlex.join([*adapter.TEST_CMD, *testrun.run_args(adapter, '/out/junit.xml')])}"
+            " > /out/pytest.txt 2>&1;"
             f" chmod -R a+rwX /out"
         )
         p = subprocess.run(
@@ -209,7 +210,7 @@ def solve(
     message}), but only if every one is an assertion failure in a test that exercises a touched
     symbol (see `supersedable`). Anything else still fails the attempt."""
     msgs = messages(config, adapter, instruction, card, files)
-    protected = (adapter.VENV_BIN.split("/", 1)[0],)
+    protected = testrun.protected(adapter)
     attempts = []
     for _ in range(config["solve"]["attempts"]):
         reply = runner.run("solver_a", msgs)

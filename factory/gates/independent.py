@@ -16,6 +16,8 @@ import json
 import re
 from pathlib import Path
 
+from factory import testrun
+
 PROMPTS = Path(__file__).resolve().parent.parent / "prompts"
 ATTEMPTS = 3
 CLASSES = ("ambiguous_spec", "over_strict_test", "solver_error")
@@ -100,7 +102,7 @@ def one_attempt(runner, adapter, files, msgs, grade, make_patch):
     per-test records). An edit that cannot be applied gives reward None and an `error`."""
     from factory.stages import solve
 
-    protected = (adapter.VENV_BIN.split("/", 1)[0],)
+    protected = testrun.protected(adapter)
     reply = runner.run("solver_c", msgs)
     attempt: dict = {"cache_key": reply.cache_key}
     records: dict = {}
