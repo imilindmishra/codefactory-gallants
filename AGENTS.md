@@ -21,12 +21,11 @@ Decisions and their reasons live in IMPLEMENTATION_PLAN.md; this file holds comm
 - `factory` walks up to `factory.toml`; user errors raise `cli.UsageError` (one line, exit 2).
 - `factory doctor` -> `reports/env.json` (gitignored). `factory mechanics` (~2 min) regenerates the
   Harbor facts below -> `reports/harbor_mechanics.json`.
-- `factory image [--no-cache]` (~1 min) -> `reports/image.json`, `reports/*.Dockerfile`.
-- `factory probe` (~1 min) -> `reports/probe.json`, `reports/stable_tests.json`.
+- `factory image` (~1 min) -> `reports/image.json`; `factory probe` (~1.5 min) -> `reports/probe.json`.
 - `factory package <spec_dir> <out>` (needs probe) -> package. `factory validate <pkg> --gates
   G1,G2,G3 [--evidence-dir d]` (~3 min) -> gate + trial JSON with `provenance`; stale evidence fails.
-- Golden fixture: `tests/fixtures/golden_task` -> `build/golden` (gitignored) -> `reports/golden/`.
-- Scripted hardening: `generate --scripted tests/fixtures/pipeline/hardening_replies.json` (~8 min).
+- Golden fixture: `tests/fixtures/golden_task` -> `build/golden` -> `reports/golden/`. Hardening
+  demo: `generate --scripted tests/fixtures/pipeline/hardening_replies.json` (~8 min).
 - `factory mine` (no model, <1 s) -> `reports/mine.json`; `factory propose` -> `reports/cards.json`.
   Prompts live in `factory/prompts/*.md` (package data). Mark live-model items `- [ ] 3.x needs-key: ...`.
 - `factory novelty [--seeds]` -> `reports/novelty/`; remote sources cached (committed) in
@@ -62,6 +61,7 @@ Decisions and their reasons live in IMPLEMENTATION_PLAN.md; this file holds comm
   image `factory-validate-click:...` adds `tests-random`.
 - Base suite: 2459 collected (31000 stress deselected), 2372 stable, 25 skip/xfail, 0 flaky, 62
   quarantined (61 collection-dependent, 1 fails at COLUMNS=40). Probe also runs the G4 variants.
+- PITFALL: slim images have only C/POSIX locales; LANG variants need `environment.LOCALE_STEP`.
 - PITFALL: `test_echo_via_pager.py` uses `click._termui_impl` without importing it: it is
   COLLECTION-dependent (fails alone, passes with `test_echo.py`). Random seeds never catch it.
 
