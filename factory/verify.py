@@ -16,6 +16,7 @@ import os
 import shutil
 import subprocess
 import tempfile
+import tomllib
 from pathlib import Path
 
 GATES = ["G1", "G2", "G3", "G4", "G5", "G6", "G7"]
@@ -62,7 +63,64 @@ def selection(root: Path, tasks: list[Path], evidence: Path, k: int, config: dic
     return select.run(tasks, base, evidence, k=k, min_distance=min_distance)
 
 
-def run(root: Path, tasks_dir: Path, evidence_root: Path, expect: int) -> tuple[bool, str]:
+FACTORY_MADE = ("live", "replay")
+
+
+def _git(root: Path, *args: str) -> str:
+    p = subprocess.run(
+        ["git", "-c", f"safe.directory={root}", "-C", str(root), *args],
+        capture_output=True,
+        text=True,
+    )
+    return p.stdout if p.returncode == 0 else ""
+
+
+def origin_problems(
+    root: Path, tasks: list[Path], tasks_dir: Path, evidence_root: Path, reports_dir: Path
+) -> list[str]:
+    """Only committed factory output counts (M5 review 3): the packages and their evidence are
+    committed and unchanged, each package was made by a live or replayed model run, each wrong
+    patch is the one its run recorded from a cached reply, and the run's cache record exists."""
+    problems = []
+    for where in (tasks_dir, evidence_root, reports_dir / "cache_used.json"):
+        rel = where.relative_to(root) if where.is_relative_to(root) else where
+        if not _git(root, "ls-files", "--", str(rel)).strip():
+            problems.append(f"{rel} is not committed")
+        elif _git(root, "status", "--porcelain", "--untracked-files=all", "--", str(rel)).strip():
+            problems.append(f"{rel} has uncommitted changes")
+    for task in tasks:
+        meta = tomllib.loads((task / "task.toml").read_text()).get("metadata", {})
+        if meta.get("generated_by") not in FACTORY_MADE:
+            problems.append(
+                f"{task.name} was made by {meta.get('generated_by')!r}, not a model run"
+            )
+        record = evidence_root / task.name / "wrong" / "wrong.json"
+        if not record.exists():
+            problems.append(f"{task.name} has no wrong.json")
+            continue
+        wrong = json.loads(record.read_text())
+        if wrong.get("runner") not in FACTORY_MADE:
+            problems.append(f"{task.name} wrong patches were made by {wrong.get('runner')!r}")
+        for rid, res in wrong.get("results", {}).items():
+            if not res.get("ok"):
+                continue
+            patch = record.parent / res["patch_file"]
+            sha = hashlib.sha256(patch.read_bytes()).hexdigest() if patch.exists() else None
+            if sha != res.get("patch_sha256"):
+                problems.append(f"{task.name} {rid}.patch is not the patch its run recorded")
+            key = (res.get("attempts") or [{}])[-1].get("cache_key")
+            if not key or not (root / "cache" / "llm" / f"{key}.json").exists():
+                problems.append(f"{task.name} {rid}.patch has no cached wrong_impl reply")
+    return problems
+
+
+def run(
+    root: Path,
+    tasks_dir: Path,
+    evidence_root: Path,
+    expect: int,
+    reports_dir: Path | None = None,
+) -> tuple[bool, str]:
     from factory import environment
     from factory.evidence import provenance
     from factory.gates import core, levels
@@ -75,6 +133,11 @@ def run(root: Path, tasks_dir: Path, evidence_root: Path, expect: int) -> tuple[
     tasks = sorted(p for p in tasks_dir.glob("*") if (p / "task.toml").is_file())
     if len(tasks) != expect:
         reasons.append(f"found {len(tasks)} tasks in {tasks_dir}, expected {expect}")
+    # Cheap and decisive: no gate runs on output the factory did not commit.
+    if origin := origin_problems(
+        root, tasks, tasks_dir, evidence_root, reports_dir or root / "reports"
+    ):
+        return False, "FACTORY_VERIFY: FAIL " + "; ".join(reasons + origin)
     found_levels: list[int] = []
     with tempfile.TemporaryDirectory() as tmp:
         scratch = Path(tmp) / "evidence"

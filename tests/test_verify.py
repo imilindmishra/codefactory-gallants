@@ -39,6 +39,7 @@ def shipped(tmp_path, monkeypatch, clean_identity):
     monkeypatch.setattr(levels_mod, "certify", certify)
     chosen = {"selected": ["a", "b"], "rejected": {}, "enough": True}
     monkeypatch.setattr(verify, "selection", lambda root, tasks, ev, k, config: chosen)
+    monkeypatch.setattr(verify, "origin_problems", lambda *a: [])  # tested on its own below
     return tasks, levels, ran, chosen
 
 
@@ -123,3 +124,117 @@ def test_a_short_selection_fails(shipped, tmp_path):
     chosen.update(enough=False)
     ok, line = verify.run(REPO, tasks, tmp_path / "evidence", expect=2)
     assert not ok and "selection has 2 of 2 tasks" in line
+
+
+@pytest.fixture
+def factory_repo(tmp_path):
+    """A committed repo holding one package, its evidence and the run's cache record, as a
+    live generate run would leave them."""
+    root = tmp_path / "repo"
+    task = root / "output" / "tasks" / "t1"
+    wrong = root / "output" / "evidence" / "t1" / "wrong"
+    task.mkdir(parents=True)
+    wrong.mkdir(parents=True)
+    (root / "cache" / "llm").mkdir(parents=True)
+    (root / "reports").mkdir()
+    (task / "task.toml").write_text('[metadata]\ngenerated_by = "live"\n')
+    patch = "diff --git a/x b/x\n"
+    (wrong / "R1.patch").write_text(patch)
+    (root / "cache" / "llm" / "k1.json").write_text("{}")
+    (wrong / "wrong.json").write_text(
+        json.dumps(
+            {
+                "runner": "live",
+                "results": {
+                    "R1": {
+                        "ok": True,
+                        "patch_file": "R1.patch",
+                        "patch_sha256": hashlib.sha256(patch.encode()).hexdigest(),
+                        "attempts": [{"cache_key": "k1", "problems": []}],
+                    }
+                },
+            }
+        )
+    )
+    (root / "reports" / "cache_used.json").write_text("{}")
+    git = ["git", "-C", str(root), "-c", "user.name=t", "-c", "user.email=t@t"]
+    subprocess.run([*git, "init", "-q"], check=True)
+    subprocess.run([*git, "add", "-A"], check=True)
+    subprocess.run([*git, "commit", "-qm", "run"], check=True)
+    return root
+
+
+def origin(root):
+    return verify.origin_problems(
+        root,
+        [root / "output" / "tasks" / "t1"],
+        root / "output" / "tasks",
+        root / "output" / "evidence",
+        root / "reports",
+    )
+
+
+def test_committed_factory_output_passes_the_origin_check(factory_repo):
+    assert origin(factory_repo) == []
+
+
+@pytest.mark.parametrize(
+    ("change", "problem"),
+    [
+        (
+            lambda r: (r / "output/tasks/t1/task.toml").write_text(
+                '[metadata]\ngenerated_by = "hand-written fixture"\n'
+            ),
+            "t1 was made by 'hand-written fixture'",
+        ),
+        (
+            lambda r: (r / "output/evidence/t1/wrong/R1.patch").write_text("edited\n"),
+            "R1.patch is not the patch its run recorded",
+        ),
+        (
+            lambda r: (r / "output/evidence/t1/wrong/R1.patch").write_text("edited\n"),
+            "output/evidence has uncommitted changes",
+        ),
+        (lambda r: (r / "reports/cache_used.json").unlink(), "cache_used.json has uncommitted"),
+        (lambda r: (r / "cache/llm/k1.json").unlink(), "has no cached wrong_impl reply"),
+        (
+            lambda r: (r / "output/evidence/t1/wrong/wrong.json").unlink(),
+            "t1 has no wrong.json",
+        ),
+    ],
+    ids=[
+        "hand-written-package",
+        "edited-wrong-patch",
+        "uncommitted-evidence",
+        "no-cache-record",
+        "no-cached-reply",
+        "no-wrong-record",
+    ],
+)
+def test_origin_check_rejects_output_the_factory_did_not_commit(factory_repo, change, problem):
+    """M5 review 3, 4 (5.5)."""
+    change(factory_repo)
+    assert any(problem in p for p in origin(factory_repo)), origin(factory_repo)
+
+
+def test_a_cache_record_that_never_was_committed_fails(tmp_path, factory_repo):
+    subprocess.run(
+        ["git", "-C", str(factory_repo), "rm", "-q", "--cached", "reports/cache_used.json"],
+        check=True,
+    )
+    subprocess.run(
+        [
+            "git",
+            "-C",
+            str(factory_repo),
+            "-c",
+            "user.name=t",
+            "-c",
+            "user.email=t@t",
+            "commit",
+            "-qm",
+            "x",
+        ],
+        check=True,
+    )
+    assert any("reports/cache_used.json is not committed" in p for p in origin(factory_repo))

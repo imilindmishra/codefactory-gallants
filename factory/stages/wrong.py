@@ -9,6 +9,7 @@ the shipped package, so `make verify` can replay them without a model.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import subprocess
@@ -119,7 +120,12 @@ def make(
             results[req["id"]] = result | {"ok": False, "problems": problems}
             continue
         (out_dir / f"{req['id']}.patch").write_text(patch)
-        results[req["id"]] = result | {"ok": True, "patch_file": f"{req['id']}.patch"}
+        results[req["id"]] = result | {
+            "ok": True,
+            "patch_file": f"{req['id']}.patch",
+            # verify ties the saved patch to this record and its cached reply (M5 review 3).
+            "patch_sha256": hashlib.sha256(patch.encode()).hexdigest(),
+        }
     (out_dir / "wrong.json").write_text(
         json.dumps(
             {
