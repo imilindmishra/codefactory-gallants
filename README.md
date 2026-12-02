@@ -1,8 +1,11 @@
 # Click Task Factory
 
 Generates Harbor task packages from [pallets/click](https://github.com/pallets/click) at a pinned
-commit and proves each package with executable gates (G1–G7). Rules: `PROMPT.md`; progress:
+commit and proves each package with executable gates (G1–G12). Rules: `PROMPT.md`; progress:
 `IMPLEMENTATION_PLAN.md`.
+
+LLMs propose, deterministic code decides: every model output is a candidate that must pass the
+gates, and every gate writes JSON evidence. A task ships at level L4 or higher.
 
 ## Requirements
 
@@ -13,9 +16,10 @@ Both routes need, on the host:
 - `make`, `git`, `id` and a POSIX shell;
 - network access the first time (base images, Python packages, click at the pinned commit).
 
-Route B also needs Python ≥ 3.12 on the host. A model API key is needed only for `make generate`
-(provider and key variable names in `factory.toml`); `make check`, `make verify` and
-`make reproduce` need no key.
+Route B also needs Python ≥ 3.12 on the host.
+
+A model API key is needed only to generate tasks (and for the live-model gates: G8–G11 agents, G12).
+`make check`, `make verify` and `make reproduce` never call a model.
 
 ## Setup and the one command
 
@@ -23,8 +27,10 @@ From a fresh clone, either way works:
 
 ```bash
 # A. Pipeline container: the factory runs in a container that drives the host Docker daemon
-#    through its socket. All of its state (venv, HOME, TMPDIR) stays in .pipeline/ in the repo.
-#    The socket is DOCKER_SOCK, else a unix:// DOCKER_HOST, else /var/run/docker.sock.
+#    through its socket. The container's state (venv, HOME, TMPDIR) stays in .pipeline/ in the
+#    repo; the host docker CLI keeps its usual ~/.docker state. The socket is DOCKER_SOCK, else a
+#    unix:// DOCKER_HOST, else /var/run/docker.sock; a tcp:// or ssh:// DOCKER_HOST is refused
+#    unless DOCKER_SOCK names the socket to mount.
 make pipeline TARGET=verify
 
 # B. Fallback: a virtualenv on the host.
@@ -32,21 +38,41 @@ make install          # creates .venv (PYTHON=python3.12 if python3 is older)
 make verify
 ```
 
-`make verify` prints exactly one line and exits accordingly:
+`make verify` re-runs every deterministic gate on the shipped packages in `output/tasks` with no
+API keys (wrong implementations and semantic mutants are replayed from the committed cache). It
+fails unless the packages are committed factory output, all at a shipping level, and a full
+selection. It prints exactly one line and exits accordingly:
 
 ```
 FACTORY_VERIFY: PASS tasks=5 min_level=L4
 FACTORY_VERIFY: FAIL <reasons>
 ```
 
-It re-runs every deterministic gate on the shipped packages in `output/tasks` with no API keys and
-fails unless they are committed factory output, all at a shipping level and a full selection.
+**Current state** (output of `make verify` on 3 Dec 2026): no tasks ship yet, because the full
+five-task generation has not been run. Today it prints, and exits non-zero:
 
-**Current state:** no tasks ship yet (generating them needs a model key, plan item 5.2), so today
-both routes print `FACTORY_VERIFY: FAIL found 0 tasks in .../output/tasks, expected 5; ...` and
-exit non-zero. That is the expected result until `make generate` has been run with a key.
+```
+FACTORY_VERIFY: FAIL found 0 tasks in .../output/tasks, expected 5; output/tasks is not committed; output/evidence is not committed; reports/cache_used.json is not committed
+```
 
-## Other targets
+That is the expected result until `make generate` has been run with a key and its output committed.
+
+## Generating tasks
+
+Every model role, its model ID, its provider and its token limit are in `factory.toml`
+(`[providers.*]`, `[roles.*]`, `[prices]`); the code names no model. The key is read from the
+environment variable each provider names (`ANTHROPIC_API_KEY` today), never from a file the
+factory reads. If you keep it in a git-ignored `.env`, export it for the one command:
+
+```bash
+(set -a; . ./.env; set +a; make generate)
+```
+
+Paid calls are logged to `reports/cost.jsonl` and stop at `[budget] usd` (override with
+`FACTORY_BUDGET_USD`). Every reply is cached under `cache/llm/`, so a rerun or `make reproduce`
+replays it for free.
+
+## Commands
 
 | Target | What it does |
 | --- | --- |
@@ -54,5 +80,20 @@ exit non-zero. That is the expected result until `make generate` has been run wi
 | `make status` | milestone table |
 | `make probe` | runs the base suite in the environment image; writes `reports/probe.json` |
 | `make generate` | five tasks with a live model (needs a key) |
-| `make reproduce` | rebuilds the shipped packages from the LLM cache and compares tree hashes |
+| `make verify` | the one-line verdict above (no key) |
+| `make reproduce` | rebuilds the shipped packages from the LLM cache and compares content hashes |
 | `make pipeline TARGET=<t>` | runs `make install <t>` inside the pipeline container |
+
+The `factory` CLI (`.venv/bin/python -m factory <command> --help`) also runs single steps:
+
+| Command | What it does |
+| --- | --- |
+| `validate <pkg> --gates G1,...,G7` | the deterministic gates on one package |
+| `certify <pkg>` | level and `certificate.json` from fresh gate evidence |
+| `g8`, `g9` | independent solver (agent C) and spec ablation |
+| `exploits`, `redteam` | G10: the static reward-hack suite and the adaptive red team |
+| `semantic` | model-written semantic mutants with two-model equivalence triage |
+| `calibrate` | G11 badge: real agents through Harbor, pass@1 and pass@k |
+| `g12` | the advisory `harbor check` rubric report |
+| `report` | a quality card per task (`card.html`) and the funnel page (`funnel.html`) |
+| `delta <run_a> <run_b>` | what differs between two generation runs |
