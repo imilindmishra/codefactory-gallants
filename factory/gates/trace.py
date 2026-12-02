@@ -45,34 +45,60 @@ INPUTS = ["G2_alone.json", "G2_nop.json"] + [
 ]
 
 
+MARK = "@@factory-g5-collection@@"
+
+
 def collect_feature_tests(task: Path, adapter, workdir: str, image: str) -> dict:
-    """What pytest collects from the package's feature files, as the tests' user in the package
-    image (full node IDs: any file name, nested classes, aliases, conditional definitions,
-    duplicates). A collection error is returned, never raised."""
+    """What the feature files add to the graded collection, as the tests' user in the package
+    image, on the tree test.sh grades: pristine tests plus the reference patch.
+
+    Collected three ways and joined: the whole tests dir without the feature files (base) and
+    with them (anything they add: tests that exist only once the patch is applied, items a
+    feature conftest makes), plus the feature .py files named explicitly (tests under file names
+    the config does not collect). Full node IDs; a collection error is returned, never raised."""
     feature = task / "tests" / "feature"
     files = sorted(
         p.relative_to(feature).as_posix()
         for p in feature.rglob("*.py")
         if p.name not in ("conftest.py", "__init__.py")
     )
-    if not files:
-        return {"ids": [], "error": None}
     uid = packager.RUN_UID
+    pytest = (
+        f"setpriv --reuid={uid} --regid={uid} --clear-groups -- env HOME=/tmp"
+        f" {shlex.join(adapter.TEST_CMD)} -c /tests/config/{adapter.TEST_CONFIG}"
+        f" --rootdir {workdir} --collect-only -q"
+    )
     script = (
-        f"cp -R /tests/feature/. {workdir}/ && setpriv --reuid={uid} --regid={uid}"
-        f" --clear-groups -- env HOME=/tmp {shlex.join(adapter.TEST_CMD)}"
-        f" -c /tests/config/{adapter.TEST_CONFIG} --rootdir {workdir}"
-        f" --collect-only -q {shlex.join(files)}"
+        f"tar -xf /tests/pristine_tests.tar -C {workdir}"
+        " && git apply --binary /solution/solution.patch || exit 3;"
+        f" {pytest} {adapter.TESTS_DIR}; echo {MARK} $?;"
+        f" cp -R /tests/feature/. {workdir}/ || exit 4;"
+        f" {pytest} {adapter.TESTS_DIR}; echo {MARK} $?;"
+        + (f" {pytest} {shlex.join(files)}; echo {MARK} $?" if files else f" echo {MARK} 5")
     )
     p = subprocess.run(
         ["docker", "run", "--rm", "--network", "none", "-w", workdir]
-        + ["-v", f"{(task / 'tests').resolve()}:/tests:ro", image, "bash", "-c", script],
+        + ["-v", f"{(task / 'tests').resolve()}:/tests:ro"]
+        + ["-v", f"{(task / 'solution').resolve()}:/solution:ro", image, "bash", "-c", script],
         capture_output=True,
         text=True,
     )
-    ids = [line for line in p.stdout.splitlines() if line.split("::", 1)[0] in files]
+    parts, codes, current = [], [], []
+    for line in p.stdout.splitlines():
+        if line.startswith(MARK):
+            parts.append(current)
+            codes.append(int(line.split()[-1]))
+            current = []
+        elif "::" in line:
+            current.append(line)
+    if p.returncode or len(parts) != 3:
+        return {"ids": [], "error": f"exit {p.returncode}: {(p.stderr or p.stdout)[-1500:]}"}
     # pytest exit 5: nothing collected; anything else non-zero is a collection problem.
-    error = None if p.returncode in (0, 5) else f"exit {p.returncode}: {p.stdout[-1500:]}"
+    bad = [c for c in codes if c not in (0, 5)]
+    base, with_feature, named = parts
+    added = [n for n in with_feature if n not in set(base)]
+    ids = added + [n for n in named if n not in set(added)]
+    error = f"collection exit codes {codes}: {p.stdout[-1500:]}" if bad else None
     return {"ids": ids, "error": error}
 
 

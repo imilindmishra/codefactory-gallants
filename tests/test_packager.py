@@ -411,3 +411,32 @@ VALUE = 2 if os.access(_lists, os.R_OK) else 1
 def test_code_under_test_cannot_see_the_grader(world):
     """Only the hidden /tests stops this: it sets the value only when it can see the lists."""
     assert world.run(world.agent({"mod.py": BEHAVE_WHEN_GRADED})) == "0.0"
+
+
+@pytest.mark.parametrize("rel", ["tests/conftest.py", "tests/sub/conftest.py", "tests/data.case"])
+def test_packager_refuses_hook_and_non_python_feature_files(tmp_path, rel):
+    """M4 review 3, finding 2: feature files are plain test modules (4.18)."""
+    import dataclasses
+
+    from factory import environment
+    from factory.packager import TaskSpec, package
+
+    spec = TaskSpec(
+        task_id="t",
+        description="d",
+        instruction="i",
+        solution_patch="p",
+        feature_tests={"tests/test_ok.py": "def test_r1_a():\n    pass\n", rel: "x\n"},
+        fail_to_pass=["tests/test_ok.py::test_r1_a"],
+        pass_to_pass=[],
+    )
+    config = environment.load_config(REPO)
+    with pytest.raises(ValueError, match="feature test files are plain test modules"):
+        package(
+            dataclasses.replace(spec),
+            tmp_path,
+            config=config,
+            adapter=environment.load_adapter(config),
+            pristine_tests_tar=b"",
+            test_config=b"",
+        )

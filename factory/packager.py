@@ -13,7 +13,7 @@ import shlex
 import shutil
 import tarfile
 from dataclasses import dataclass, field
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from types import ModuleType
 
 from factory import environment, patch_guard, reward
@@ -255,6 +255,10 @@ os = "linux"
 """
 
 
+# Never accepted among feature test files (4.18): pytest hook files.
+NEVER_FEATURE = {"conftest.py", "sitecustomize.py", "usercustomize.py", "__init__.py"}
+
+
 def package(
     spec: TaskSpec,
     out_dir: Path,
@@ -265,6 +269,13 @@ def package(
     test_config: bytes,
 ) -> Path:
     """Write the package for spec into out_dir/<task_id>; returns that directory."""
+    for rel in spec.feature_tests:
+        name = PurePosixPath(rel).name
+        if name in NEVER_FEATURE or not name.endswith(".py"):
+            raise ValueError(
+                f"feature test files are plain test modules; refusing {rel} (hook files and"
+                " non-Python files change collection outside the graded lists)"
+            )
     for nodeid in spec.fail_to_pass:
         if nodeid.split("::", 1)[0] not in spec.feature_tests:
             raise ValueError(f"fail_to_pass test is not in a feature test file: {nodeid}")

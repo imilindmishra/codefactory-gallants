@@ -203,3 +203,40 @@ def test_a_feature_file_that_does_not_collect_fails_g5(golden_package, tmp_path)
     ]
     assert not check["pass"] and check["detail"]["collection_error"]
     assert not trace.g5(golden_package, evidence, None)["pass"]
+
+
+def test_g5_collects_on_the_graded_tree_with_the_patch_applied(golden_package):
+    """M4 review 3, finding 2a: a test defined only once the feature exists."""
+    feature = golden_package / "tests" / "feature" / "tests" / "test_factory_output_lines.py"
+    feature.write_text(
+        feature.read_text()
+        + "\n\nimport click.testing as _ct\n\nif hasattr(_ct.Result, 'output_lines'):\n\n"
+        "    def test_hidden_only_when_feature_exists():\n        assert True\n"
+    )
+    found = collect(golden_package)
+    stray = trace.unlisted(found["ids"], listed(golden_package))
+    assert found["error"] is None
+    assert [n.split("::")[-1] for n in stray["not_in_any_list"]] == [
+        "test_hidden_only_when_feature_exists"
+    ]
+
+
+def test_g5_sees_items_a_feature_conftest_makes(golden_package):
+    """M4 review 3, finding 2b: a conftest collector for non-.py files."""
+    extra = golden_package / "tests" / "feature" / "tests" / "extra"
+    extra.mkdir()
+    (extra / "conftest.py").write_text(
+        "import pytest\n\n\nclass Case(pytest.Item):\n    def runtest(self):\n        pass\n\n\n"
+        "class CaseFile(pytest.File):\n    def collect(self):\n"
+        "        yield Case.from_parent(self, name='test_from_data_file')\n\n\n"
+        "def pytest_collect_file(parent, file_path):\n"
+        "    if file_path.suffix == '.case':\n"
+        "        return CaseFile.from_parent(parent, path=file_path)\n"
+    )
+    (extra / "hidden.case").write_text("data\n")
+    found = collect(golden_package)
+    assert found["error"] is None
+    assert (
+        "tests/extra/hidden.case::test_from_data_file"
+        in trace.unlisted(found["ids"], listed(golden_package))["not_in_any_list"]
+    )
