@@ -254,3 +254,20 @@ def test_editing_a_saved_wrong_patch_makes_g6_stale_and_drops_the_level(tmp_path
     cert = levels.certify(task, evidence)
     assert cert["level"] == "L3" and cert["gates"]["G6"]["stale"]
     assert provenance.stale_evidence(task, evidence) == ["G6.json"]
+
+
+def test_grade_replays_through_the_golden_package(tmp_path):
+    """M4 review 4, suspicion 2: `grade` itself, in Docker, on the real golden package."""
+    from pathlib import Path
+
+    from factory.packager import build_from_spec_dir
+
+    repo = Path(__file__).resolve().parent.parent
+    task = build_from_spec_dir(repo, repo / "tests" / "fixtures" / "golden_task", tmp_path)
+    reference = (task / "solution" / "solution.patch").read_text()
+    stub = reference.replace("        return self.output.splitlines()", "        return []")
+    assert stub != reference
+    problems = wrong.grade(task, "R2", stub)
+    assert any(p.startswith("each_wrong_patch_partly_implements_its_requirement") for p in problems)
+    kept = repo / "reports" / "golden" / "golden-output-lines" / "wrong" / "R1.patch"
+    assert wrong.grade(task, "R1", kept.read_text()) == []

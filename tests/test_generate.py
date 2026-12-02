@@ -384,7 +384,10 @@ def upper(tmp_path, monkeypatch):
     evidence = tmp_path / "ev"
     task = tmp_path / "out" / "widget-borders"
     task.mkdir(parents=True)
-    monkeypatch.setattr(g.wrong, "make", lambda *a: {"R1": {"ok": True}})
+    wrong_rounds = []
+    monkeypatch.setattr(
+        g.wrong, "make", lambda *a: wrong_rounds.append(a[3]) or {"R1": {"ok": True}}
+    )
     survivors = {"n": 1}
 
     def validate(root, task_dir, gates, evidence_dir):
@@ -469,6 +472,7 @@ def upper(tmp_path, monkeypatch):
         )
 
     return SimpleNamespace(
+        wrong_rounds=wrong_rounds,
         call=call,
         survivors=survivors,
         hardened=hardened,
@@ -481,6 +485,7 @@ def upper(tmp_path, monkeypatch):
 
 def test_survivors_are_hardened_then_the_task_ships_at_l4(upper):
     assert upper.call() is True
+    assert len(upper.wrong_rounds) == 2  # wrong patches made again after hardening (4.25)
     assert len(upper.hardened) == 1 and upper.hardened[0][0]["original"] == "1"
     spec = upper.packaged[0]
     assert spec.fail_to_pass == ["tests/test_f.py::t", "tests/test_h.py::t"]
@@ -491,6 +496,7 @@ def test_survivors_are_hardened_then_the_task_ships_at_l4(upper):
 def test_no_survivors_ships_without_hardening(upper):
     upper.survivors["n"] = 0
     assert upper.call() is True and upper.hardened == [] and upper.packaged == []
+    assert len(upper.wrong_rounds) == 1
 
 
 def test_below_l4_is_rejected_and_the_package_removed(upper):
@@ -571,5 +577,5 @@ def test_hardening_fixture_has_a_reply_for_every_role_and_round():
         (Path(__file__).parent / "fixtures" / "pipeline" / "hardening_replies.json").read_text()
     )
     assert {k: len(v) for k, v in replies.items()} == {
-        "propose": 1, "spec": 1, "solver_a": 1, "testgen_b": 2, "wrong_impl": 2
+        "propose": 1, "spec": 1, "solver_a": 1, "testgen_b": 2, "wrong_impl": 4
     }  # fmt: skip

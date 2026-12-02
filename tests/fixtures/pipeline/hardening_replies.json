@@ -14,6 +14,8 @@
  ],
  "wrong_impl": [
   "FILE: src/click/testing.py\n<<<<<<< SEARCH\n        lines = self.output.split(\"\\n\")\n=======\n        lines = self.stdout.split(\"\\n\")\n>>>>>>> REPLACE\n",
+  "FILE: src/click/testing.py\n<<<<<<< SEARCH\n        if self.output.endswith(\"\\n\") or not self.output:\n=======\n        if self.output.endswith(\"\\n\"):\n>>>>>>> REPLACE\n",
+  "FILE: src/click/testing.py\n<<<<<<< SEARCH\n        lines = self.output.split(\"\\n\")\n=======\n        lines = self.stdout.split(\"\\n\")\n>>>>>>> REPLACE\n",
   "FILE: src/click/testing.py\n<<<<<<< SEARCH\n        if self.output.endswith(\"\\n\") or not self.output:\n=======\n        if self.output.endswith(\"\\n\"):\n>>>>>>> REPLACE\n"
  ]
 }

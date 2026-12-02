@@ -67,11 +67,14 @@ def _upper_levels(
     ledger,
 ) -> bool:
     """After G1-G3: wrong implementations, G4-G7, the G7 hardening loop (new tests from agent B,
-    then G1-G3 and G4-G7 again), then the level. Ships only at SHIP_LEVEL or higher."""
+    then G1-G3, wrong implementations and G4-G7 again), then the level. Ships only at
+    SHIP_LEVEL or higher."""
     cid = card["id"]
     evidence = evidence_dir / task.name
-    wrong.make(runner, config, adapter, task, files, image, regressions, evidence / "wrong")
     for hardening_round in range(MAX_HARDEN_ROUNDS + 1):
+        # Every round: hardening adds tests, so wrong patches graded against the old tests may
+        # no longer hold (M4 review 4); they are made and graded again for this package.
+        wrong.make(runner, config, adapter, task, files, image, regressions, evidence / "wrong")
         upper, _ = gates_core.validate(root, task, ["G4", "G5", "G6", "G7"], evidence_dir)
         g7 = next(r for r in upper if r["gate"] == "G7")
         others_pass = all(r["pass"] for r in upper if r["gate"] != "G7")
