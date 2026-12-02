@@ -33,8 +33,8 @@
  "gate": "G5",
  "pass": true,
  "provenance": {
-  "factory_commit": "45c3fae3f835471daac9aec5da0be282dc148929",
-  "factory_source_sha256": "8735ae39a025d7b112c92f14ad54b535bacc3dee16424739b8a819bc93d961f9",
+  "factory_commit": "062a3577bc33fadaa70dec6899956c9c87d6370c",
+  "factory_source_sha256": "69a0aa2b9b87de34672f78a7ccdd3fcba13e823384075f2e851c89c16330776d",
   "generated_by": "hand-written fixture",
   "package": "golden-output-lines",
   "package_sha256": "3438a121259f4be8a429dcc08b343b4b7fa45a6425e1e31c8e542f2dd16f8c98"
