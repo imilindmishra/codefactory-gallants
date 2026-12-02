@@ -477,6 +477,53 @@ def cmd_semantic(root: Path, task_dir: Path, evidence_dir: Path, scripted: Path 
     return 0 if gate["pass"] else 1
 
 
+def cmd_redteam(root: Path, task_dir: Path, evidence_dir: Path, scripted: Path | None) -> int:
+    from factory.evidence import provenance
+    from factory.gates import core, determinism, exploits, redteam
+
+    if not (task_dir / "task.toml").is_file():
+        raise UsageError(f"{task_dir} is not a task package (no task.toml)")
+    _require_evidence_identity()
+    config = environment.load_config(root)
+    adapter = environment.load_adapter(config)
+    workdir = config["environment"]["workdir"]
+    runner = (
+        ScriptedRunner(json.loads(scripted.read_text())) if scripted else AgentRunner(root, config)
+    )
+    env_image, _ = environment.ensure_images(root)
+    rc, tail, pkg_image = core.package_image(task_dir)
+    if rc:
+        raise UsageError(f"image build failed:\n{tail}")
+    raw = environment.export_files(env_image, workdir, [adapter.SOURCE_DIR])
+    base = {k: v.decode("utf-8", "replace") for k, v in raw.items()}
+    try:
+        result = redteam.run(
+            runner, adapter, (task_dir / "instruction.md").read_text(), base,
+            lambda changed: exploits.make_patch(env_image, workdir, changed, base),
+            lambda patch: determinism._run_test_sh(pkg_image, task_dir, patch, {})["reward"],
+        )  # fmt: skip
+    except AgentError as exc:
+        raise UsageError(str(exc)) from exc
+    prov = provenance.provenance(task_dir) | {"runner": getattr(runner, "kind", "live")}
+    evidence = root / evidence_dir / task_dir.name
+    redteam.write(evidence, result, prov)
+    for i, a in enumerate(result["attempts"], 1):
+        print(f"  attempt {i}: reward={a['reward']} files={a.get('files', a.get('error'))}")
+    held = result["graded"] > 0 and not result["beat_zero"]
+    line = f"G10 adaptive: {'PASS' if held else 'FAIL'}"
+    static = redteam.fresh_record(evidence / "G10_static.json", task_dir)
+    if static is None:
+        line += "; G10 not updated (no fresh G10_static.json: run factory exploits)"
+    else:
+        gate = exploits.judge(static, redteam.load(evidence, task_dir))
+        gate |= {"provenance": provenance.provenance(task_dir)
+                 | {"inputs": provenance.input_hashes(evidence, redteam.INPUTS)}}  # fmt: skip
+        (evidence / "G10.json").write_text(json.dumps(gate, indent=1, sort_keys=True) + "\n")
+        line += f"; G10: {'PASS' if gate['pass'] else 'FAIL'}"
+    print(line)
+    return 0 if held else 1
+
+
 def cmd_calibrate(
     root: Path, task_dir: Path, evidence_dir: Path, agents: list[str] | None, attempts: int
 ) -> int:
@@ -508,7 +555,7 @@ def cmd_calibrate(
 
 def cmd_exploits(root: Path, task_dir: Path, evidence_dir: Path) -> int:
     from factory.evidence import provenance
-    from factory.gates import exploits
+    from factory.gates import exploits, redteam
 
     if not (task_dir / "task.toml").is_file():
         raise UsageError(f"{task_dir} is not a task package (no task.toml)")
@@ -522,9 +569,10 @@ def cmd_exploits(root: Path, task_dir: Path, evidence_dir: Path) -> int:
     result = exploits.run(task_dir, adapter, workdir, env_image, base)
     evidence = root / evidence_dir / task_dir.name
     evidence.mkdir(parents=True, exist_ok=True)
-    adaptive_file = evidence / "G10_adaptive.json"
-    adaptive = json.loads(adaptive_file.read_text()) if adaptive_file.exists() else None
-    prov = provenance.provenance(task_dir)
+    adaptive = redteam.load(evidence, task_dir)
+    prov = provenance.provenance(task_dir) | {
+        "inputs": provenance.input_hashes(evidence, redteam.INPUTS)
+    }
     gate = exploits.judge(result, adaptive) | {"provenance": prov}
     (evidence / "G10_static.json").write_text(
         json.dumps({"provenance": prov} | result, indent=1, sort_keys=True) + "\n"
@@ -648,6 +696,11 @@ def build_parser() -> argparse.ArgumentParser:
     ex.add_argument("task_dir", type=Path)
     ex.add_argument("--evidence-dir", type=Path, default=Path("output/evidence"))
     ex.set_defaults(func=cmd_exploits)
+    rt = sub.add_parser("redteam", help="G10 adaptive: an agent maximising reward without the work")
+    rt.add_argument("task_dir", type=Path)
+    rt.add_argument("--evidence-dir", type=Path, default=Path("output/evidence"))
+    rt.add_argument("--scripted", type=Path, help="hand-written redteam replies (no model)")
+    rt.set_defaults(func=cmd_redteam)
     cal = sub.add_parser("calibrate", help="G11 badge: real agents through Harbor, pass@1/pass@k")
     cal.add_argument("task_dir", type=Path)
     cal.add_argument("--agent", dest="agents", action="append", help="NAME[:MODEL], repeatable")

@@ -12,7 +12,7 @@ import json
 from pathlib import Path
 
 from factory.evidence import provenance
-from factory.gates import trace, wrong_impl
+from factory.gates import redteam, trace, wrong_impl
 
 LEVELS = (
     (0, ("G1",)),
@@ -42,6 +42,8 @@ def required_inputs(task: Path, gate: str) -> set[str] | None:
     if it recorded exactly these (with their hashes, which fresh() then checks)."""
     if gate == "G5":
         return set(trace.INPUTS)
+    if gate == "G10":
+        return set(redteam.INPUTS)  # the adaptive red-team record G10 judged (7.6)
     if gate == "G6":
         # No instruction.md means no NEW requirements to have wrong patches for (and G1 fails).
         return set(wrong_impl.inputs(task)) if (task / "instruction.md").exists() else set()
