@@ -538,7 +538,8 @@ def cmd_g12(root: Path, task_dir: Path, evidence_dir: Path) -> int:
     budget = AgentRunner(root, config)
     if budget.spent_usd() >= budget.budget_usd():
         raise UsageError(f"budget spent ({budget.spent_usd():.2f} USD); G12 not run")
-    report = advisory.run(task_dir, g12.get("agent", "claude-code"), g12["model"])
+    report = advisory.run(task_dir, g12.get("agent", "claude-code"), g12["model"],
+                          float(g12.get("setup_timeout_multiplier", 1.0)))  # fmt: skip
     gate = advisory.judge(report) | {"provenance": provenance.provenance(task_dir)}
     advisory.log_cost(root, g12["model"], gate["cost_usd"])
     evidence = root / evidence_dir / task_dir.name

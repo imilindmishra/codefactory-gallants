@@ -125,6 +125,8 @@ max_tokens = 8000
 [g12]
 agent = "claude-code"
 model = "claude-sonnet-5-5"
+# Harbor allows 360 s to install the agent; on this host claude-code took longer (7.7).
+setup_timeout_multiplier = 4.0
 
 # G11 calibration (`factory calibrate`): Harbor agents as "name" or "name:model", at least two
 # real ones (nop and oracle are baselines and never count). Empty until a human picks them.

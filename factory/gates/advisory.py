@@ -15,13 +15,16 @@ import tempfile
 from pathlib import Path
 
 
-def run(task: Path, agent: str, model: str) -> dict:
-    """{"results": [...], "error": str | None} from `harbor check`."""
+def run(task: Path, agent: str, model: str, setup_multiplier: float = 1.0) -> dict:
+    """{"results": [...], "error": str | None} from `harbor check`. setup_multiplier scales
+    Harbor's 360 s agent-setup limit (installing the agent in its image can take longer)."""
     from factory import harbor
 
     with tempfile.TemporaryDirectory() as tmp:
+        job_config = Path(tmp) / "job.json"
+        job_config.write_text(json.dumps({"agent_setup_timeout_multiplier": setup_multiplier}))
         cmd = [harbor.harbor_exe(), "check", str(task), "-a", agent, "-m", model,
-               "-o", tmp, "--job-name", "g12", "-q"]  # fmt: skip
+               "-o", tmp, "--job-name", "g12", "-c", str(job_config), "-q"]  # fmt: skip
         p = subprocess.run(cmd, capture_output=True, text=True, timeout=3600)
         report = Path(tmp) / "g12" / "check_report.json"
         if not report.exists():
