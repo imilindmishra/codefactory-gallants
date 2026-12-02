@@ -1,0 +1,26 @@
+diff --git a/packages/zod/src/v4/classic/schemas.ts b/packages/zod/src/v4/classic/schemas.ts
+index 90a05df..7baac23 100644
+--- a/packages/zod/src/v4/classic/schemas.ts
++++ b/packages/zod/src/v4/classic/schemas.ts
+@@ -1089,6 +1089,8 @@ export interface _ZodNumber<Internals extends core.$ZodNumberInternals = core.$Z
+   /** Identical to .max() */
+   lte(value: number, params?: string | core.$ZodCheckLessThanParams): this;
+   max(value: number, params?: string | core.$ZodCheckLessThanParams): this;
++  /** Inclusive range: identical to `.gte(min).lte(max)`. Throws a RangeError when `min > max`. */
++  between(min: number, max: number): this;
+   /** Consider `z.int()` instead. This API is considered *legacy*; it will never be removed but a better alternative exists. */
+   int(params?: string | core.$ZodCheckNumberFormatParams): this;
+   /** @deprecated This is now identical to `.int()`. Only numbers in the safe integer range are accepted. */
+@@ -1152,6 +1154,12 @@ export const ZodNumber: core.$constructor<ZodNumber> = /*@__PURE__*/ core.$const
+     max(value, params) {
+       return this.check(checks.lte(value, params));
+     },
++    between(min, max) {
++      if (min > max) {
++        throw new Error(`between(): min (${min}) is greater than max (${max})`);
++      }
++      return this.check(checks.gte(min), checks.lte(max));
++    },
+     int(params) {
+       return this.check(int(params));
+     },

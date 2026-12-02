@@ -1,0 +1,46 @@
+{
+ "checks": {
+  "baseline_passes": {
+   "detail": {},
+   "pass": true
+  },
+  "every_new_test_function_fails_a_stub": {
+   "detail": {},
+   "pass": true
+  },
+  "mutants_generated": {
+   "detail": {
+    "equivalent": 0,
+    "total": 7
+   },
+   "pass": true
+  },
+  "triaged_kill_rate_meets_threshold": {
+   "detail": {
+    "equivalent": 0,
+    "killed": 7,
+    "raw": 1.0,
+    "survivors": [],
+    "total": 7,
+    "triaged": 1.0
+   },
+   "pass": true
+  }
+ },
+ "gate": "G7",
+ "pass": true,
+ "provenance": {
+  "factory_commit": "5f00bdc56fe6d799cae5965a369a277b351d2e8f",
+  "factory_source_sha256": "1006093b929410d659d5f53895ba47ee97c0fbedabda116c1a2a1295253e3c0c",
+  "generated_by": "hand-written fixture",
+  "inputs": {
+   "semantic/semantic.json": null
+  },
+  "package": "zod-number-between",
+  "package_sha256": "5f8de96d80b44e64e230866bf75a8888e96c667ff5c105c7e81811c2b327b3cf"
+ },
+ "scores": {
+  "raw": 1.0,
+  "triaged": 1.0
+ }
+}

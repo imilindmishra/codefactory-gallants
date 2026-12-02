@@ -25,7 +25,6 @@
       "env": {
         "COLUMNS": "80",
         "LANG": "C.UTF-8",
-        "PYTHONHASHSEED": "0",
         "TZ": "UTC"
       },
       "seed": 1
@@ -36,9 +35,8 @@
       },
       "env": {
         "COLUMNS": "40",
-        "LANG": "en_US.ISO-8859-15",
-        "PYTHONHASHSEED": "1",
-        "TZ": "IST-5:30"
+        "LANG": "de_DE.UTF-8",
+        "TZ": "Asia/Kolkata"
       },
       "seed": 2
     },
@@ -48,16 +46,15 @@
       },
       "env": {
         "COLUMNS": "200",
-        "LANG": "en_US.ISO-8859-1",
-        "PYTHONHASHSEED": "4294967295",
-        "TZ": "EST+5"
+        "LANG": "ja_JP.UTF-8",
+        "TZ": "America/New_York"
       },
       "seed": 3
     }
   },
   "images": {
     "shipped": "factory-env-zod:e8e206fa33ac-a0d0c9f7",
-    "validation": "factory-validate-zod:e8e206fa33ac-262a979c"
+    "validation": "factory-validate-zod:e8e206fa33ac-3225cf81"
   },
   "max_quarantined": 70,
   "ok": true,
