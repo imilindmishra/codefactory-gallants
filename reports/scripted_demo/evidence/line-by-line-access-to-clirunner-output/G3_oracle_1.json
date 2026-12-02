@@ -35,15 +35,15 @@
  "junit_found": true,
  "label": "G3 oracle 1",
  "pass_to_pass_counts": {
-  "passed": 2374
+  "passed": 2373
  },
  "pass_to_pass_not_passed": {},
  "provenance": {
-  "factory_commit": "d890cf3818479ef101fc01775c2f55fb8fd9aedf+dirty",
-  "factory_source_sha256": "9e1df6b2f5eb6266cfe4cb4add8fa3692aa952a0ec545ae36ea75c593a3169f2",
+  "factory_commit": "940c572aeb773e948b4dd6473c6d1cbada258b7f+dirty",
+  "factory_source_sha256": "b2a0d6b3358b635a871f3a737743584ad3d1631e3fe03786ffeee8c2a2bd51ec",
   "generated_by": "scripted",
   "package": "line-by-line-access-to-clirunner-output",
-  "package_sha256": "a2856f2e81940714842a121ce84067dded772128e4b17954b2e809fcfb998e5c"
+  "package_sha256": "e129a921a9f3a1b9a5d995175b22719fe0808691710ab03a6247301329b3c9c8"
  },
  "reported_ids_sha256": "41c461a4349a481addce9f9f5b9d33d8a17ef405e48dd5842e0a48f78654e88d",
  "reward": 1.0,

@@ -1,0 +1,86 @@
+{
+ "baseline": {
+  "tests/test_factory_output_lines.py::test_r1_output_lines_includes_stderr_like_output": "passed",
+  "tests/test_factory_output_lines.py::test_r1_output_lines_splits_terminal_output[keeps-inner-whitespace]": "passed",
+  "tests/test_factory_output_lines.py::test_r1_output_lines_splits_terminal_output[no-final-newline]": "passed",
+  "tests/test_factory_output_lines.py::test_r1_output_lines_splits_terminal_output[two-lines]": "passed",
+  "tests/test_factory_output_lines.py::test_r2_property_matches_the_lines_that_were_echoed": "passed",
+  "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[blank-line-kept]": "passed",
+  "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[empty]": "passed",
+  "tests/test_factory_output_lines.py::test_r2_trailing_newline_and_empty_output[single-trailing-newline]": "passed",
+  "tests/test_factory_output_lines.py::test_r3_output_is_unchanged": "passed"
+ },
+ "mutants": [
+  {
+   "col": 8,
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -313,9 +313,3 @@\n     def output_lines(self) -> list[str]:\n-        \"\"\"The terminal output split into lines, without line endings.\n-\n-        A trailing newline does not produce an empty last line, and an empty\n-        output gives an empty list.\n-\n-        .. versionadded:: 8.6\n-        \"\"\"\n+        ''\n         return self.output.splitlines()\n",
+   "equivalent": "docstring",
+   "family": "constant_swap",
+   "id": "m001",
+   "killed": false,
+   "killed_by": [],
+   "line": 314,
+   "mutated": "''",
+   "original": "\"\"\"The terminal output split into lines, without line endings.\n\n        A trailing newline does not produce an empty last line, and an empty\n        output gives an empty list.\n\n        .. versionadded:: 8.6\n        \"\"\"",
+   "path": "src/click/testing.py"
+  },
+  {
+   "col": 8,
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -313,9 +313,3 @@\n     def output_lines(self) -> list[str]:\n-        \"\"\"The terminal output split into lines, without line endings.\n-\n-        A trailing newline does not produce an empty last line, and an empty\n-        output gives an empty list.\n-\n-        .. versionadded:: 8.6\n-        \"\"\"\n+        pass\n         return self.output.splitlines()\n",
+   "equivalent": "docstring",
+   "family": "statement_deletion",
+   "id": "m002",
+   "killed": false,
+   "killed_by": [],
+   "line": 314,
+   "mutated": "pass",
+   "original": "\"\"\"The terminal output split into lines, without line endings.\n\n        A trailing newline does not produce an empty last line, and an empty\n        output gives an empty list.\n\n        .. versionadded:: 8.6\n        \"\"\"",
+   "path": "src/click/testing.py"
+  },
+  {
+   "col": 8,
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -320,3 +320,3 @@\n         \"\"\"\n-        return self.output.splitlines()\n+        return None\n \n",
+   "equivalent": null,
+   "family": "return_replacement",
+   "id": "m003",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_output_lines.py::test_r1_output_lines_includes_stderr_like_output",
+    "tests/test_factory_output_lines.py::test_r1_output_lines_splits_terminal_output[keeps-inner-whitespace]",
+    "tests/test_factory_output_lines.py::test_r1_output_lines_splits_terminal_output[no-final-newline]",
+    "tests/test_factory_output_lines.py::test_r1_output_lines_splits_terminal_output[two-lines]",
+    "tests/test_factory_output_lines.py::test_r2_property_matches_the_lines_that_were_echoed"
+   ],
+   "line": 321,
+   "mutated": "return None",
+   "original": "return self.output.splitlines()",
+   "path": "src/click/testing.py"
+  },
+  {
+   "col": 8,
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -320,3 +320,3 @@\n         \"\"\"\n-        return self.output.splitlines()\n+        pass\n \n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m004",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_output_lines.py::test_r1_output_lines_includes_stderr_like_output",
+    "tests/test_factory_output_lines.py::test_r1_output_lines_splits_terminal_output[keeps-inner-whitespace]",
+    "tests/test_factory_output_lines.py::test_r1_output_lines_splits_terminal_output[no-final-newline]",
+    "tests/test_factory_output_lines.py::test_r1_output_lines_splits_terminal_output[two-lines]",
+    "tests/test_factory_output_lines.py::test_r2_property_matches_the_lines_that_were_echoed"
+   ],
+   "line": 321,
+   "mutated": "pass",
+   "original": "return self.output.splitlines()",
+   "path": "src/click/testing.py"
+  }
+ ],
+ "provenance": {
+  "factory_commit": "940c572aeb773e948b4dd6473c6d1cbada258b7f+dirty",
+  "factory_source_sha256": "b2a0d6b3358b635a871f3a737743584ad3d1631e3fe03786ffeee8c2a2bd51ec",
+  "generated_by": "scripted",
+  "package": "line-by-line-access-to-clirunner-output",
+  "package_sha256": "e129a921a9f3a1b9a5d995175b22719fe0808691710ab03a6247301329b3c9c8"
+ }
+}
