@@ -1,0 +1,19 @@
+{
+ "messages": [
+  {
+   "content": "A change to the Python library `click` was implemented, then mutated. The mutant below\npassed every test of the task. Decide whether it is EQUIVALENT: no caller following the\ninstruction could ever observe a difference from the original (same results, same exceptions,\nsame output, for every input the instruction allows). If any such input behaves differently,\nit is NOT equivalent; say which input.\n\nReply with one JSON object only: {\"equivalent\": true or false, \"reason\": \"<one sentence; for\nfalse, the input that tells them apart>\"}\n\n## Instruction\n# Help sections for subcommands\n\nToday `Group.format_commands` collects every visible subcommand of a group into a single `Commands:` section in `--help` output. There is no way for a command author to group related subcommands under their own headings.\n\nAdd an optional `help_section` argument to `Command` so that a group's help page can show several sections of subcommands.\n\n## Requirements\n\n- **R1 (NEW).** `Command.__init__` accepts a keyword parameter `help_section: str | None = None`. The value is stored on the instance as the attribute `help_section`. When it is omitted, the attribute is `None`.\n\n- **R2 (NEW).** `Group.format_commands` renders each visible command that has a non-`None` `help_section` under a heading `<Section>:`, using the section string exactly as given. For example, `help_section=\"Admin\"` produces a section headed `Admin:`, listing that command with its short help.\n\n- **R3 (NEW).** Commands that share the same `help_section` value are listed together in one section, with one heading per distinct value. Sections appear in order of first appearance, following the order returned by `Group.list_commands`. Within a section, commands keep the `list_commands` order.\n\n- **R4 (NEW).** If any visible commands have no `help_section`, they stay under the `Commands:` heading, and that section is printed before all named sections. If there are no such commands, no `Commands:` heading is printed.\n\n- **R5 (NEW).** Hidden commands (`hidden=True`) are never listed in any section. A named section whose commands are all hidden is not printed at all, and neither is its heading.\n\n- **R6 (PRESERVED).** Within each section, each command's help text is produced by `get_short_help_str`, so short-help truncation works as before, with the limit computed from the formatter width and the longest command name. Rows within each section are written with `formatter.write_dl`, which aligns the columns.\n\n- **R7 (PRESERVED).** A group in which no command sets `help_section` renders the same `Commands:` section as before. Entries for which `get_command` returns `None` are still skipped. A group with no visible commands prints no commands section.\n\n\n## The mutation (unified diff against the correct implementation)\n--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -2010,7 +2010,7 @@\n             if cmd.help_section is None:\n                 default.append((subcommand, cmd))\n             else:\n-                named.setdefault(cmd.help_section, []).append((subcommand, cmd))\n+                named[cmd.help_section] = [(subcommand, cmd)]\n \n         sections = [(_(\"Commands\"), default), *named.items()]\n \n\n",
+   "role": "user"
+  }
+ ],
+ "model": "claude-haiku-5-5",
+ "params": {
+  "max_tokens": 8000
+ },
+ "role": "triage_b",
+ "text": "{\"equivalent\": false, \"reason\": \"Two visible subcommands `a` and `b` both with `help_section=\\\"Admin\\\"`: the original lists both under `Admin:`, but the mutant overwrites the list each time, so only `b` appears under `Admin:`.\"}",
+ "usage": {
+  "completion_tokens": 256,
+  "prompt_tokens": 1048,
+  "total_tokens": 1304
+ }
+}
