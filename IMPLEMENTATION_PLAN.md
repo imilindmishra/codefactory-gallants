@@ -45,7 +45,7 @@ Never start a milestone while an earlier one has an unchecked, unblocked item.
 
 **M4 Gates**
 - [x] 4.1 G4. (M1 review: some click tests depend on which files are collected, not on order; 5 random seeds and xdist all pass the whole suite. G4 must vary the collected set as well as the seed and order, and quarantine with the reason, never drop silently. See 1.3.) Done (`factory/gates/determinism.py`, `factory validate --gates G4`): the package's test.sh runs in a validation image derived from the package image plus click's `tests-random` group, under 3 variants (own random-order seed, different COLUMNS/LANG/TZ/PYTHONHASHSEED), without and with the reference patch, plus a feature-files-only collection pair; G2 and G3 must hold everywhere with zero flakes. Its first live run caught click's `test_custom_parser` failing at COLUMNS=40, so the probe now runs the same variants and quarantines such tests (stable 2372). Planted-failure unit tests; pass shown on the golden fixture, since the M3.8 task needs a model (evidence `reports/golden/`, commit 582be36).
-- [ ] 4.2 G5.
+- [x] 4.2 G5. Done (`factory/gates/trace.py`, `factory validate --gates G5`): R-ids from test names, requirements from instruction.md, behaviour from this package's G2/G3 evidence (missing or stale evidence fails); NEW/CHANGED tests fail without the patch and pass with it in every oracle run, PRESERVED tests pass both ways, at least one real NEW. Planted-failure unit tests; pass on the golden fixture (real NEW: R1, R2), since the M3.8 task needs a model.
 - [ ] 4.3 G6.
 - [ ] 4.4 G7 with the hardening loop.
 - [ ] 4.5 Level computation and `certificate.json`.

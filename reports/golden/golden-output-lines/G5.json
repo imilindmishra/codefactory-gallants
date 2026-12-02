@@ -1,0 +1,35 @@
+{
+ "checks": {
+  "at_least_one_real_new_requirement": {
+   "detail": [
+    "R1",
+    "R2"
+   ],
+   "pass": true
+  },
+  "every_requirement_has_a_test": {
+   "detail": [],
+   "pass": true
+  },
+  "every_test_carries_an_r_id": {
+   "detail": {
+    "unknown": [],
+    "untagged": []
+   },
+   "pass": true
+  },
+  "tags_match_observed_behaviour": {
+   "detail": {},
+   "pass": true
+  }
+ },
+ "gate": "G5",
+ "pass": true,
+ "provenance": {
+  "factory_commit": "1cb9c7b1ee0ff8561fc866a36e684eb71fac8523",
+  "factory_source_sha256": "4ffb7d686e589eb11039f2d931369d05aa96bdc568f52f40c71f71e03a782494",
+  "generated_by": "hand-written fixture",
+  "package": "golden-output-lines",
+  "package_sha256": "3438a121259f4be8a429dcc08b343b4b7fa45a6425e1e31c8e542f2dd16f8c98"
+ }
+}
