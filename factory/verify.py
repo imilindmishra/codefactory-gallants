@@ -50,6 +50,18 @@ def cache_problems(root: Path, reports_dir: Path) -> list[str]:
     return problems
 
 
+def selection(root: Path, tasks: list[Path], evidence: Path, k: int, config: dict) -> dict:
+    from factory import environment
+    from factory.stages import select
+
+    adapter = environment.load_adapter(config)
+    image, _ = environment.ensure_images(root)
+    raw = environment.export_files(image, config["environment"]["workdir"], [adapter.SOURCE_DIR])
+    base = {key: value.decode("utf-8", "replace") for key, value in raw.items()}
+    min_distance = config.get("select", {}).get("min_jaccard_distance", 0.5)
+    return select.run(tasks, base, evidence, k=k, min_distance=min_distance)
+
+
 def run(root: Path, tasks_dir: Path, evidence_root: Path, expect: int) -> tuple[bool, str]:
     from factory import environment
     from factory.evidence import provenance
@@ -76,6 +88,16 @@ def run(root: Path, tasks_dir: Path, evidence_root: Path, expect: int) -> tuple[
             found_levels.append(int(cert["level"][1:]) if cert["level"] else -1)
             if not cert["ships"]:
                 reasons.append(f"{task.name} level {cert['level']} (failed {','.join(failed)})")
+        # Only a selection ships (M5 review 1): every shipped package must be selected, and
+        # together they must make a full selection of `expect` independent tasks.
+        if tasks and not reasons:
+            chosen = selection(root, tasks, scratch, expect, config)
+            unselected = [t.name for t in tasks if t.name not in chosen["selected"]]
+            for name in unselected:
+                why = "; ".join(chosen["rejected"].get(name, ["not selected"]))
+                reasons.append(f"{name} is not selected ({why})")
+            if not chosen["enough"] and not unselected:
+                reasons.append(f"selection has {len(chosen['selected'])} of {expect} tasks")
     reasons += cache_problems(root, root / "reports")
     min_level = min(found_levels) if found_levels else None
     if reasons:

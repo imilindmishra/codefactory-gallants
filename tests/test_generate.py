@@ -116,7 +116,11 @@ def stubbed(tmp_path, monkeypatch):
     monkeypatch.setattr(
         g.select,
         "run",
-        lambda tasks, *a, **k: {"selected": [t.name for t in tasks], "rejected": {}},
+        lambda tasks, *a, **k: {
+            "selected": [t.name for t in tasks],
+            "rejected": {},
+            "enough": len(tasks) >= k["k"],
+        },
     )  # the selector is tested on its own (test_select.py)
     reports = tmp_path / "reports"
 
@@ -654,3 +658,24 @@ def test_weak_test_functions_go_to_test_repair_not_hardening(upper, monkeypatch,
     kept = ev / "hardening" / "round-1"
     assert json.loads((kept / "wrong.json").read_text()) == {"round": 0}
     assert (kept / "G7_mutants.json").exists()
+
+
+def test_a_short_selection_is_not_ok_and_unselected_packages_are_removed(stubbed):
+    """M5 review 1 (5.4): only a selection ships; generate is OK only when it is full."""
+    stubbed.monkeypatch.setattr(generate.gates_core, "validate", lambda *a: ([gate(True)], []))
+    stubbed.monkeypatch.setattr(
+        generate.select,
+        "run",
+        lambda tasks, *a, **k: {
+            "selected": [],
+            "rejected": {t.name: ["subsystem 'x' is taken by y"] for t in tasks},
+            "enough": False,
+        },
+    )
+    out = stubbed.run()
+    assert out["shipped"] == [] and not out["enough"] and out["built"]
+    assert not (stubbed.tmp / "out" / out["built"][0]).exists()
+    rejected = [e for e in json.loads((stubbed.reports / "rejections.json").read_text())
+                if e["stage"] == "selected"]  # fmt: skip
+    assert rejected and "subsystem 'x' is taken by y" in rejected[0]["reasons"]
+    assert json.loads((stubbed.reports / "selection.json").read_text())["enough"] is False

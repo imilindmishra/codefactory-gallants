@@ -224,7 +224,8 @@ def cmd_generate(
         raise UsageError(str(exc)) from exc
     print(f"funnel: {json.dumps(result['funnel']['passed'])}")
     print(f"rejected: {json.dumps(result['funnel']['rejected'])}")
-    ok = len(result["shipped"]) >= tasks
+    # OK only when the selector holds `tasks` independent tasks; unselected packages are gone.
+    ok = result["enough"] and len(result["shipped"]) >= tasks
     print(
         f"GENERATE: {'OK' if ok else 'SHORT'} {len(result['shipped'])}/{tasks} tasks "
         f"{result['shipped']} -> {out}"

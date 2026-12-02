@@ -34,25 +34,30 @@ SUPERSEDED_REASON = (
 )
 
 
-def _select(config, files, tasks, card_of, evidence_dir, reports_dir, ledger) -> dict:
-    """The selection over the shipped packages; every candidate's outcome goes in the ledger."""
-    cfg = config.get("select", {})
-    result = select.run(
-        tasks,
+def _selection(config, files, out_dir, shipped, evidence_dir, k) -> dict:
+    """The selector over every package shipped so far (PROMPT.md 4 select stage)."""
+    return select.run(
+        [out_dir / t for t in shipped],
         files,
         evidence_dir,
-        k=cfg.get("tasks", 5),
-        min_distance=cfg.get("min_jaccard_distance", 0.5),
+        k=k,
+        min_distance=config.get("select", {}).get("min_jaccard_distance", 0.5),
     )
+
+
+def _keep_selected(selection, shipped, card_of, out_dir, reports_dir, ledger) -> list[str]:
+    """Record the final selection, put every outcome in the ledger, and remove every package
+    that was not selected: only selected tasks ship (M5 review 1)."""
     reports_dir.mkdir(parents=True, exist_ok=True)
-    (reports_dir / "selection.json").write_text(json.dumps(result, indent=1) + "\n")
-    for task in tasks:
-        cid = card_of[task.name]
-        if task.name in result["selected"]:
-            ledger.passed(cid, "selected", task=task.name)
+    (reports_dir / "selection.json").write_text(json.dumps(selection, indent=1) + "\n")
+    for name in shipped:
+        if name in selection["selected"]:
+            ledger.passed(card_of[name], "selected", task=name)
         else:
-            ledger.rejected(cid, "selected", result["rejected"].get(task.name, ["not selected"]))
-    return result
+            reasons = selection["rejected"].get(name, ["not selected"])
+            ledger.rejected(card_of[name], "selected", reasons)
+            shutil.rmtree(out_dir / name, ignore_errors=True)
+    return [n for n in shipped if n in selection["selected"]]
 
 
 def _write_cache_used(root: Path, runner, reports_dir: Path) -> None:
@@ -254,6 +259,8 @@ def generate(
     ledger = Ledger(reports_dir, runner_kind)
     shipped: list[str] = []
     card_of: dict[str, str] = {}
+    selection: dict | None = None
+    selected: list[str] = []
     proposal = {"enough": False}
 
     try:
@@ -294,7 +301,9 @@ def generate(
 
         taken: set[str] = set()
         for _, card in ranked:
-            if len(shipped) >= tasks:
+            # Generate until the selector holds `tasks` mutually independent tasks, not merely
+            # until `tasks` packages ship (M5 review 1).
+            if selection and selection["enough"]:
                 break
             cid = card["id"]
             written = spec.write_spec(runner, config, adapter, card, files)
@@ -391,6 +400,10 @@ def generate(
                     ):
                         shipped.append(task_id)
                         card_of[task_id] = cid
+                        if len(shipped) >= tasks:
+                            selection = _selection(
+                                config, files, out_dir, shipped, evidence_dir, tasks
+                            )
                     break
                 if round_no == repair.MAX_ROUNDS:
                     ledger.rejected(cid, "gates", failed, gate_report=results)
@@ -416,12 +429,19 @@ def generate(
                 state, patch = fixed["state"], fixed["patch"]
                 f2p, p2p = fixed["fail_to_pass"], fixed["pass_to_pass"]
         if shipped:
-            _select(config, files, [out_dir / t for t in shipped], card_of, evidence_dir,
-                    reports_dir, ledger)  # fmt: skip
+            if selection is None:  # fewer than `tasks` shipped: still record why
+                selection = _selection(config, files, out_dir, shipped, evidence_dir, tasks)
+            selected = _keep_selected(selection, shipped, card_of, out_dir, reports_dir, ledger)
     except Exception as exc:
         ledger.abort(f"{type(exc).__name__}: {exc}")
         raise
     finally:
         ledger.write()
         _write_cache_used(root, runner, reports_dir)
-    return {"shipped": shipped, "funnel": ledger.funnel(), "enough_cards": proposal["enough"]}
+    return {
+        "shipped": selected,
+        "built": shipped,
+        "enough": bool(selection and selection["enough"]),
+        "funnel": ledger.funnel(),
+        "enough_cards": proposal["enough"],
+    }

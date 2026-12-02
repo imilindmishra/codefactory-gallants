@@ -15,6 +15,7 @@ REPO = Path(__file__).resolve().parent.parent
 
 @pytest.fixture
 def shipped(tmp_path, monkeypatch, clean_identity):
+    monkeypatch.delenv("FACTORY_REPLAY", raising=False)  # verify sets it; keep it per test
     """Two package dirs; gates and certify stubbed (their logic is tested on its own)."""
     tasks = tmp_path / "tasks"
     for name in ("a", "b"):
@@ -36,11 +37,13 @@ def shipped(tmp_path, monkeypatch, clean_identity):
 
     monkeypatch.setattr(core, "validate", validate)
     monkeypatch.setattr(levels_mod, "certify", certify)
-    return tasks, levels, ran
+    chosen = {"selected": ["a", "b"], "rejected": {}, "enough": True}
+    monkeypatch.setattr(verify, "selection", lambda root, tasks, ev, k, config: chosen)
+    return tasks, levels, ran, chosen
 
 
 def test_pass_line_with_count_and_minimum_level(shipped, tmp_path):
-    tasks, levels, ran = shipped
+    tasks, levels, ran, chosen = shipped
     ok, line = verify.run(REPO, tasks, tmp_path / "evidence", expect=2)
     assert ok and line == "FACTORY_VERIFY: PASS tasks=2 min_level=L4"
     assert [(t, g) for t, g, _ in ran] == [("a", tuple(verify.GATES)), ("b", tuple(verify.GATES))]
@@ -57,7 +60,7 @@ def test_pass_line_with_count_and_minimum_level(shipped, tmp_path):
     ids=["wrong-count", "below-l4", "no-level"],
 )
 def test_fail_line_names_the_reason(shipped, tmp_path, change, reason):
-    tasks, levels, _ = shipped
+    tasks, levels, _, chosen = shipped
     change(levels)
     expect = 5 if reason.startswith("found") else 2
     ok, line = verify.run(REPO, tasks, tmp_path / "evidence", expect=expect)
@@ -68,7 +71,7 @@ def test_api_keys_are_removed_and_only_replay_is_allowed(shipped, tmp_path, monk
     monkeypatch.setenv("OPENAI_API_KEY", "sk-test-not-real")
     monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-test-not-real")
     monkeypatch.delenv("FACTORY_REPLAY", raising=False)
-    tasks, _, _ = shipped
+    tasks, _, _, chosen = shipped
     verify.run(REPO, tasks, tmp_path / "evidence", expect=2)
     assert "OPENAI_API_KEY" not in os.environ and "ANTHROPIC_API_KEY" not in os.environ
     assert os.environ["FACTORY_REPLAY"] == "1"
@@ -80,7 +83,7 @@ def test_a_void_identity_fails_before_any_gate(shipped, tmp_path, monkeypatch):
     monkeypatch.setattr(
         provenance, "factory_identity", lambda repo=None: {"factory_commit": "unknown"}
     )
-    tasks, _, ran = shipped
+    tasks, _, ran, chosen = shipped
     ok, line = verify.run(REPO, tasks, tmp_path / "evidence", expect=2)
     assert not ok and "would never count" in line and ran == []
 
@@ -105,3 +108,18 @@ def test_recorded_cache_entries_must_be_committed_unchanged(tmp_path):
     assert verify.cache_problems(root, root / "reports") == [
         "cache entry cache/llm/k.json differs from the run that used it"
     ]
+
+
+def test_every_shipped_package_must_be_selected(shipped, tmp_path):
+    """M5 review 1 (5.4): two packages of one subsystem cannot both ship."""
+    tasks, _, _, chosen = shipped
+    chosen.update(selected=["a"], enough=False, rejected={"b": ["subsystem 'x' is taken by a"]})
+    ok, line = verify.run(REPO, tasks, tmp_path / "evidence", expect=2)
+    assert not ok and "b is not selected (subsystem 'x' is taken by a)" in line
+
+
+def test_a_short_selection_fails(shipped, tmp_path):
+    tasks, _, _, chosen = shipped
+    chosen.update(enough=False)
+    ok, line = verify.run(REPO, tasks, tmp_path / "evidence", expect=2)
+    assert not ok and "selection has 2 of 2 tasks" in line
