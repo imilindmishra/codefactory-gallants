@@ -1039,3 +1039,66 @@ def test_more_proposal_rounds_run_only_while_the_selection_is_short(stubbed):
     assert len(calls) == 2  # enough after round 2: no third round
     assert calls[0] == ["duration"] and calls[1] == ["duration", "Idea 1"]
     assert len(result["shipped"]) == 2 and len(set(result["shipped"])) == 2
+
+
+def test_a_g6_failure_goes_to_test_repair_with_test_outcomes_only(upper, monkeypatch, tmp_path):
+    """Live five-task runs: most rejections were G6 (a requirement's tests coupled to another's,
+    or a wrong patch not caught). Test repair gets G6's checks and the wrong patches' test
+    outcomes per requirement, never a patch."""
+    ev = tmp_path / "ev" / upper.task.name
+    rounds = {"n": 0}
+
+    def make(*a):
+        (ev / "wrong").mkdir(parents=True, exist_ok=True)
+        (ev / "wrong" / "R2.patch").write_text("+    return SECRET_REFERENCE_EDIT\n")
+        (ev / "wrong" / "wrong.json").write_text(json.dumps({"results": {
+            "R1": {"ok": True, "patch_file": "R1.patch"},
+            "R2": {"ok": False, "problems": ["each_wrong_patch_breaks_only_its_requirement: "
+                                             "{'R2': {'t.py::test_r3_property': 'failed'}}"]},
+        }}))  # fmt: skip
+        return {}
+
+    def validate(root, task_dir, gates, evidence_dir):
+        coupled = rounds["n"] == 0 and "G6" in gates
+        if "G7" in gates:
+            rounds["n"] += 1
+            ev.mkdir(parents=True, exist_ok=True)
+            (ev / "G7_mutants.json").write_text(json.dumps({"mutants": []}))
+        out = []
+        for n in gates:
+            checks = {"c": {"pass": True, "detail": ""}}
+            if n == "G6":
+                checks["every_new_requirement_has_a_wrong_patch"] = {"pass": not coupled,
+                                                                     "detail": ["R2"]}  # fmt: skip
+            out.append(
+                {"gate": n, "pass": all(c["pass"] for c in checks.values()), "checks": checks}
+            )
+        return out, []
+
+    seen = []
+
+    def fake_repair(runner, config, adapter, state, results, **k):
+        seen.append(json.dumps(results))
+        return {
+            "ok": True,
+            "state": {**state, "tests": {"tests/test_f.py": "rewritten"}},
+            "patch": "p",
+            "fail_to_pass": ["tests/test_f.py::test_r1_strong"],
+            "pass_to_pass": [],
+        }
+
+    monkeypatch.setattr(generate.wrong, "make", make)
+    monkeypatch.setattr(generate.gates_core, "validate", validate)
+    monkeypatch.setattr(generate.repair, "repair", fake_repair)
+    assert upper.call() is True
+    assert len(seen) == 1 and "every_new_requirement_has_a_wrong_patch" in seen[0]
+    assert "test_r3_property" in seen[0] and "SECRET_REFERENCE_EDIT" not in seen[0]
+    assert upper.hardened == [] and upper.packaged  # rewritten, re-packaged, re-gated
+
+
+def test_g6_checks_route_to_test_repair_only():
+    from factory.stages import repair
+
+    g6 = {"gate": "G6", "pass": False,
+          "checks": {"each_wrong_patch_breaks_only_its_requirement": {"pass": False}}}  # fmt: skip
+    assert repair.needs([g6]) == (False, True)

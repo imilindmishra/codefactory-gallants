@@ -99,6 +99,20 @@ MAX_HARDEN_ROUNDS = 2
 STUB_CHECK = "every_new_test_function_fails_a_stub"
 
 
+def _g6_test_report(g6: dict, evidence: Path) -> dict:
+    """G6's failed checks for test repair, with each requirement's wrong-patch problems: test
+    ids and outcomes only, never a patch (the wrong patches are edits of the reference)."""
+    record = json.loads((evidence / "wrong" / "wrong.json").read_text())
+    problems = {
+        rid: [p[:600] for p in r.get("problems", [])]
+        for rid, r in record.get("results", {}).items()
+        if not r.get("ok")
+    }
+    failed = {n: c for n, c in g6["checks"].items() if not c["pass"]}
+    failed["wrong_patch_problems_by_requirement"] = {"pass": False, "detail": problems}
+    return {"gate": "G6", "pass": False, "checks": failed}
+
+
 def generation_paths(adapter) -> list[str]:
     """The repo paths every stage of a run sees (source, tests, test config, docs). verify
     rebuilds wrong patches over exactly these, or a reference that also edits docs fails (7.11)."""
@@ -206,12 +220,18 @@ def _upper_levels(
         wrong.make(runner, config, adapter, task, files, image, regressions, evidence / "wrong")
         upper, _ = gates_core.validate(root, task, ["G4", "G5", "G6", "G7"], evidence_dir)
         g7 = next(r for r in upper if r["gate"] == "G7")
-        others_pass = all(r["pass"] for r in upper if r["gate"] != "G7")
+        g6 = next(r for r in upper if r["gate"] == "G6")
+        # G6 failing means the tests couple requirements or miss a wrong implementation: test
+        # repair can fix that (first live five-task runs: most rejections were G6).
+        others_pass = all(r["pass"] for r in upper if r["gate"] not in ("G6", "G7"))
         mutants = json.loads((evidence / "G7_mutants.json").read_text())["mutants"]
         survivors = [m for m in mutants if not m["killed"] and not m["equivalent"]]
         weak = not g7["checks"].get(STUB_CHECK, {"pass": True})["pass"]
+        coupled = not g6["pass"]
         last = hardening_round == MAX_HARDEN_ROUNDS
-        if g7["pass"] or not (survivors or weak) or not others_pass or last:
+        if (g7["pass"] and not coupled) or not (survivors or weak or coupled):
+            break
+        if not others_pass or last:
             break
         # Keep this round's evidence: the rerun below overwrites G7 and the wrong patches.
         kept = evidence / "hardening" / f"round-{hardening_round + 1}"
@@ -227,21 +247,24 @@ def _upper_levels(
                 gate_report=upper,
             )  # fmt: skip
             break
-        if weak:
-            # Test functions no stub fails: adding tests cannot fix them, rewriting can
-            # (test repair, which never sees the reference source: only the stub check goes,
+        if weak or coupled:
+            # Test functions no stub fails, or tests that couple requirements or miss a wrong
+            # implementation: adding tests cannot fix them, rewriting can (test repair, which
+            # never sees the reference source: only the stub check and G6's test outcomes go,
             # never the kill-rate check, whose survivors carry reference lines; 7.9).
-            stub_only = {
-                "gate": "G7",
-                "pass": False,
-                "checks": {STUB_CHECK: g7["checks"][STUB_CHECK]},
-            }
+            report = []
+            if weak:
+                report.append(
+                    {"gate": "G7", "pass": False, "checks": {STUB_CHECK: g7["checks"][STUB_CHECK]}}
+                )
+            if coupled:
+                report.append(_g6_test_report(g6, evidence))
             fixed = repair.repair(
                 runner,
                 config,
                 adapter,
                 state,
-                [stub_only],
+                report,
                 round_no=1,
                 card=card,
                 base_files=files,

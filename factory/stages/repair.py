@@ -31,6 +31,11 @@ TEST_CHECKS = {
     ("G7", "every_new_test_function_fails_a_stub"),
     # G8: tests that check what the instruction does not ask for (7.1b).
     ("G8", "over_strict_test"),
+    # G6: tests that couple requirements or let a wrong implementation through.
+    ("G6", "each_wrong_patch_breaks_only_its_requirement"),
+    ("G6", "each_wrong_patch_is_caught_by_its_requirement"),
+    ("G6", "every_new_requirement_has_a_wrong_patch"),
+    ("G6", "wrong_patch_problems_by_requirement"),
 }
 
 
