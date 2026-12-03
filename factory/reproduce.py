@@ -13,6 +13,8 @@ import json
 import shutil
 from pathlib import Path
 
+from factory.agents.runner import CacheMiss
+
 
 def content_sha256(task: Path) -> str:
     """The package's tree hash with task.toml's `generated_by` line left out: that line names the
@@ -91,6 +93,26 @@ def compare(shipped: dict[str, str], rebuilt: dict[str, str]) -> list[str]:
     return problems
 
 
+def budget_stop_problems(shipped_reports: Path, replay_reports: Path, exc: Exception) -> list:
+    """[] when the shipped run stopped at its budget and the replay, ending in `exc` (a cache
+    miss), used the same cache entries and made the same funnel; else what differs."""
+
+    def read(d: Path, name: str):
+        f = d / name
+        return json.loads(f.read_text()) if f.is_file() else None
+
+    live = read(shipped_reports, "funnel.json") or {}
+    if not str(live.get("aborted", "")).startswith("BudgetExceeded"):
+        return [f"CacheMiss: {exc}"]
+    problems = []
+    if read(shipped_reports, "cache_used.json") != read(replay_reports, "cache_used.json"):
+        problems.append(f"CacheMiss: {exc}; the replay did not use the shipped run's replies")
+    replay = read(replay_reports, "funnel.json") or {}
+    if any(live.get(k) != replay.get(k) for k in ("passed", "rejected", "repair_rounds")):
+        problems.append("the replay's funnel is not the shipped run's")
+    return problems
+
+
 def run(
     root: Path, tasks_dir: Path, scratch: Path, runner, reports_dir: Path | None = None
 ) -> tuple[bool, str, dict]:
@@ -111,16 +133,24 @@ def run(
     if not isinstance(asked, int) or asked < 1:
         return False, f"REPRODUCE: FAIL {selection} records no task count (k)", {}
     shutil.rmtree(scratch, ignore_errors=True)
-    result = generate.generate(
-        root,
-        runner,
-        tasks=asked,
-        out_dir=scratch / "tasks",
-        evidence_dir=scratch / "evidence",
-        reports_dir=scratch / "reports",
-    )
+    try:
+        result = generate.generate(
+            root,
+            runner,
+            tasks=asked,
+            out_dir=scratch / "tasks",
+            evidence_dir=scratch / "evidence",
+            reports_dir=scratch / "reports",
+        )
+        stopped = []
+    except CacheMiss as exc:
+        # A run the budget stopped made no reply for its last call, so its replay ends there
+        # with a cache miss. That is the same run only if it used exactly the replies the
+        # shipped run used and its funnel is the shipped one; anything else is a failure.
+        stopped = budget_stop_problems(selection.parent, scratch / "reports", exc)
+        result = {"funnel": json.loads((scratch / "reports" / "funnel.json").read_text())}
     rebuilt = tree_hashes(scratch / "tasks")
-    problems = compare(shipped, rebuilt)
+    problems = stopped + compare(shipped, rebuilt)
     detail = {
         "runner": getattr(runner, "kind", "replay"),
         "shipped": shipped,

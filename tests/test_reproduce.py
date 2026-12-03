@@ -180,3 +180,44 @@ def test_a_symlinked_build_dir_is_refused(tmp_path):
     with pytest.raises(ValueError, match="build/ is a symlink"):
         reproduce.safe_scratch(root, Path("build/r"))
     assert (elsewhere / "r").exists()
+
+
+def stop_at_budget(monkeypatch, packages, used, funnel):
+    """Stub generate: write packages and reports like a replay of a budget-stopped run, then
+    end in the cache miss at the call the budget never made."""
+    from factory.agents.runner import CacheMiss
+    from factory.stages import generate
+
+    def fake_generate(root, runner, *, tasks, out_dir, evidence_dir, reports_dir):
+        for name, content in packages.items():
+            write_pkg(out_dir, name, content)
+        reports_dir.mkdir(parents=True, exist_ok=True)
+        (reports_dir / "cache_used.json").write_text(json.dumps(used))
+        (reports_dir / "funnel.json").write_text(json.dumps(funnel | {"aborted": "CacheMiss"}))
+        raise CacheMiss("replay mode: no cached answer for role wrong_impl (key 89f8)")
+
+    monkeypatch.setattr(generate, "generate", fake_generate)
+
+
+LIVE_FUNNEL = {"passed": {"gates": 2}, "rejected": {"gates": 6}, "repair_rounds": 3}
+
+
+@pytest.mark.parametrize(
+    ("aborted", "used", "funnel", "ok"),
+    [
+        ("BudgetExceeded: spent 24.68", {"x": "1"}, LIVE_FUNNEL, True),
+        ("BudgetExceeded: spent 24.68", {"x": "1", "y": "2"}, LIVE_FUNNEL, False),  # other replies
+        ("BudgetExceeded: spent 24.68", {"x": "1"}, LIVE_FUNNEL | {"repair_rounds": 2}, False),
+        (None, {"x": "1"}, LIVE_FUNNEL, False),  # the shipped run was not stopped by its budget
+    ],
+)
+def test_a_budget_stopped_run_replays_to_the_same_stop(
+    shipped, tmp_path, monkeypatch, aborted, used, funnel, ok
+):
+    reports = tmp_path / "reports"
+    (reports / "cache_used.json").write_text(json.dumps({"x": "1"}))
+    (reports / "funnel.json").write_text(json.dumps(LIVE_FUNNEL | {"aborted": aborted}))
+    stop_at_budget(monkeypatch, {"a": "A", "b": "B"}, used, funnel)
+    got, line, _ = reproduce.run(tmp_path, shipped, tmp_path / "build" / "r", "runner")
+    assert got is ok, line
+    assert line.startswith("REPRODUCE: OK 2 packages identical" if ok else "REPRODUCE: FAIL")
