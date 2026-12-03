@@ -98,3 +98,17 @@ def test_a_live_run_and_its_replay_are_compared_package_by_package(tmp_path):
     assert data["identical"], data
     c = make_run(tmp_path / "c", cards=["X"], shipped={"t": "other"}, runner="replay")
     assert not delta.report(a, c)[0]["identical"]  # real content still differs
+
+
+def test_a_real_generate_layout_is_read_from_output(tmp_path):
+    """`generate` writes output/tasks and output/evidence beside reports/: the delta must see
+    those packages (it read <run>/tasks and listed nothing shipped for two live runs)."""
+    a = make_run(tmp_path / "a", cards=["X"], shipped={"t": "one"})
+    b = make_run(tmp_path / "b", cards=["X"], shipped={})
+    (b / "output").mkdir()
+    make_run(tmp_path / "tmp", cards=[], shipped={"u": "two"})
+    for d in ("tasks", "evidence"):
+        (tmp_path / "tmp" / d).rename(b / "output" / d)
+    data, _ = delta.report(a, b)
+    assert list(delta.summary(b)["shipped"]) == ["u"]
+    assert not data["identical"]

@@ -37,10 +37,13 @@ def summary(run: Path) -> dict:
 
     # Content hashes as reproduce compares them: the runner line (`generated_by = "live"` vs
     # "replay") is not the package's content, so a live run and its replay match (M6 review 2).
-    shipped = reproduce.tree_hashes(run / "tasks")
+    # A real `generate` writes output/tasks and output/evidence; scripted runs write them at the
+    # run's top level.
+    out = run / "output" if (run / "output" / "tasks").is_dir() else run
+    shipped = reproduce.tree_hashes(out / "tasks")
     gates = {}
     for name in shipped:
-        ev = run / "evidence" / name
+        ev = out / "evidence" / name
         cert = _json(ev / "certificate.json", {})
         gates[name] = {
             "level": cert.get("level"),
