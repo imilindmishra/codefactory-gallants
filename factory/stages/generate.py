@@ -14,7 +14,8 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from factory import environment, packager
-from factory.evidence.ledger import Ledger
+from factory.agents.runner import AgentTimeout
+from factory.evidence.ledger import STAGES, Ledger
 from factory.gates import core as gates_core
 from factory.gates import levels, semantic
 from factory.stages import (
@@ -520,6 +521,8 @@ def generate(
                     made.add(task.name)
                     card_ledger.passed(cid, "packaged", repair_round=round_no)
                     results, stale = gates_core.validate(root, task, list(gates), evidence_dir)
+                    # Only these gates' files: G4-G8 files from an earlier run are rerun later.
+                    stale = _stale_for(stale, list(gates))
                     failed = _failed_checks(results) + [f"stale evidence: {s}" for s in stale]
                     if not failed:
                         regressions = [t for t in stable if t not in superseded]
@@ -589,7 +592,14 @@ def generate(
                 error = None
                 for (card, task_id, card_ledger), future in zip(batch, futures, strict=True):
                     ledger.events += card_ledger.events
-                    if future.exception() is not None:
+                    if isinstance(future.exception(), AgentTimeout):
+                        # One stalled call rejects its card, not the run.
+                        done = [e["stage"] for e in card_ledger.events if e["ok"]]
+                        stage = STAGES[
+                            max(map(STAGES.index, done), default=STAGES.index("novel")) + 1
+                        ]
+                        ledger.rejected(card["id"], stage, [str(future.exception())])
+                    elif future.exception() is not None:
                         error = error or future.exception()
                     elif future.result():
                         shipped.append(task_id)

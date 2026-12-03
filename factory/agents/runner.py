@@ -40,6 +40,11 @@ class BudgetExceeded(AgentError):
     pass
 
 
+class AgentTimeout(AgentError):
+    """The provider never answered in time. The call is recorded in the cache as timed out, so
+    a replay (and a later live run) fails the same call the same way instead of resending it."""
+
+
 @dataclass(frozen=True)
 class Route:
     role: str
@@ -77,10 +82,10 @@ def http_transport(url: str, headers: dict, body: dict, attempts: int = 3) -> di
             raise AgentError(f"{url} answered HTTP {exc.code}") from None
         except TimeoutError:
             # The request may have reached the provider and been billed: never resend it.
-            raise AgentError(f"{url} timed out; not retried (it may have been billed)") from None
+            raise AgentTimeout(f"{url} timed out; not retried (it may have been billed)") from None
         except urllib.error.URLError as exc:
             if isinstance(exc.reason, TimeoutError | socket.timeout):
-                raise AgentError(
+                raise AgentTimeout(
                     f"{url} timed out; not retried (it may have been billed)"
                 ) from None
             if attempt + 1 < attempts:  # connection never made: safe to retry
@@ -220,6 +225,10 @@ class AgentRunner:
         if entry_path.exists():
             self.used.append(entry_path)
             entry = json.loads(entry_path.read_text())
+            if entry.get("timed_out"):
+                raise AgentTimeout(
+                    f"role {role}: this call timed out when it was made (key {key[:12]})"
+                )
             return AgentResult(
                 entry["text"], route.model, route.provider, route.label, True, 0.0, key
             )
@@ -245,7 +254,15 @@ class AgentRunner:
         try:
             body = {"model": route.model, "messages": messages, **params}
             headers = {"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"}
-            response = self.transport(f"{route.base_url}/chat/completions", headers, body)
+            try:
+                response = self.transport(f"{route.base_url}/chat/completions", headers, body)
+            except AgentTimeout:
+                self.cache_dir.mkdir(parents=True, exist_ok=True)
+                marker = {"role": role, "model": route.model, "messages": messages}
+                marker |= {"params": params, "timed_out": True}
+                entry_path.write_text(json.dumps(marker, indent=1, sort_keys=True) + "\n")
+                self.used.append(entry_path)
+                raise
             # Log what the provider billed before anything else can fail.
             usage = response.get("usage", {}) if isinstance(response, dict) else {}
             cost = self.price(route.model, usage)

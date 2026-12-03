@@ -1,0 +1,19 @@
+{
+ "messages": [
+  {
+   "content": "A change to the Python library `click` was implemented, then mutated. The mutant below\npassed every test of the task. Decide whether it is EQUIVALENT: no caller following the\ninstruction could ever observe a difference from the original (same results, same exceptions,\nsame output, for every input the instruction allows). If any such input behaves differently,\nit is NOT equivalent; say which input.\n\nReply with one JSON object only: {\"equivalent\": true or false, \"reason\": \"<one sentence; for\nfalse, the input that tells them apart>\"}\n\n## Instruction\n# Accept hex colour strings in `click.style()`\n\n`click.style(text, fg=..., bg=...)` currently accepts colour names, integers 0-255 (256-colour mode) and `(r, g, b)` tuples (24-bit mode). A hex string such as `fg='#ff8800'` is treated as an unknown colour and raises `TypeError`. Hex strings are the usual way to write colours, so `fg` and `bg` should accept them and produce the same output as the equivalent RGB tuple.\n\nThe change belongs in the colour handling used by `click.termui.style`. Also update the `style()` docstring to list the new accepted form, with a `versionchanged` note.\n\n## Requirements\n\n- **R1 (NEW).** `style()` accepts a six-digit hex string `'#rrggbb'` for both `fg` and `bg`. The result is identical to passing the equivalent `(r, g, b)` tuple to the same parameter.\n  Example: `style('x', fg='#ff8800') == style('x', fg=(255, 136, 0))`, and `style('x', bg='#ff8800') == style('x', bg=(255, 136, 0))`.\n- **R2 (NEW).** `style()` accepts a three-digit hex string `'#rgb'` for `fg` and `bg`. Each digit is doubled, so the result equals the six-digit form.\n  Example: `style('x', fg='#f80') == style('x', fg=(255, 136, 0))`.\n- **R3 (NEW).** Hex colour strings are case-insensitive, and mixed case is allowed.\n  Example: `style('x', fg='#FF8800') == style('x', fg='#ff8800') == style('x', fg='#Ff8800')`.\n- **R4 (NEW).** A malformed hex string passed as `fg` or `bg` raises `TypeError`, with the same \"Unknown color\" message style that `style()` already uses for unrecognised colours. Malformed means a string starting with `#` that is not exactly 3 or 6 hex digits, for example `'#12'`, `'#gggggg'` or `'#1234567'`. Nothing is written to stdout or stderr; the error surfaces only as the exception.\n- **R5 (PRESERVED).** Existing colour inputs behave exactly as before. This covers named colours (including `bright_*` and `reset`), integers 0-255, and `(r, g, b)` tuples. It also covers the other styling parameters (`bold`, `reset`, and so on) and the order of the escape sequences in the output.\n\n\n## The mutation (unified diff against the correct implementation)\n--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -625,7 +625,7 @@\n         digits = match.group(1)\n \n         if len(digits) == 3:\n-            digits = \"\".join(d * 2 for d in digits)\n+            digits = \"\".join(d + \"0\" for d in digits)\n \n         color = (int(digits[0:2], 16), int(digits[2:4], 16), int(digits[4:6], 16))\n \n\n",
+   "role": "user"
+  }
+ ],
+ "model": "claude-haiku-5-5",
+ "params": {
+  "max_tokens": 8000
+ },
+ "role": "triage_b",
+ "text": "{\"equivalent\": false, \"reason\": \"The mutant expands 3-digit hex by appending '0' to each digit instead of doubling it, so style('x', fg='#f80') yields colour (240, 128, 0) instead of (255, 136, 0), which differs from the original output.\"}",
+ "usage": {
+  "completion_tokens": 352,
+  "prompt_tokens": 1191,
+  "total_tokens": 1543
+ }
+}

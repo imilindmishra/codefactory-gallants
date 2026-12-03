@@ -372,3 +372,20 @@ def test_a_call_in_flight_reserves_its_estimate_against_the_budget(tmp_path):
     runner.run("propose", MSGS)
     assert "exceeds" in inner["error"]
     assert runner._reserved == 0  # released once the call is logged
+
+
+def test_a_timed_out_call_is_cached_as_timed_out_and_replays_the_same_way(tmp_path):
+    """A stalled call is never resent (it may have been billed); its cache marker makes a replay,
+    and a later live run, fail that call the same way, so a card it rejects is rejected again."""
+
+    def stall(url, headers, body):
+        raise ar.AgentTimeout("timed out")
+
+    with pytest.raises(ar.AgentTimeout):
+        make(tmp_path, stall).run("propose", MSGS)
+    t = FakeTransport()
+    for runner in (make(tmp_path, t), make(tmp_path, t, env={}, replay=True)):
+        with pytest.raises(ar.AgentTimeout, match="timed out when it was made"):
+            runner.run("propose", MSGS)
+        assert len(runner.used) == 1
+    assert t.calls == []

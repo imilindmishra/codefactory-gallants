@@ -1151,3 +1151,40 @@ def test_parallel_workers_ship_and_log_in_rank_order(stubbed, workers):
     assert result["built"] == ["widget-1", "widget-3"]
     events = json.loads((stubbed.reports / "rejections.json").read_text())
     assert [e["card_id"] for e in events] == ["card-02"]
+
+
+def test_a_timed_out_call_rejects_its_card_and_the_run_goes_on(stubbed):
+    from factory.agents.runner import AgentTimeout
+
+    cards = [{**CARD, "id": f"card-0{i}", "title": f"Widget {i}"} for i in (1, 2)]
+    stubbed.monkeypatch.setattr(
+        generate.propose,
+        "propose",
+        lambda *a: {"cards": cards, "rejected": [], "parse_error": None, "enough": True},
+    )
+    solve = generate.solve.solve
+
+    def stalls_once(runner, config, adapter, instruction, card, *a, **k):
+        if card["id"] == "card-01":
+            raise AgentTimeout("api timed out; not retried")
+        return solve(runner, config, adapter, instruction, card, *a, **k)
+
+    stubbed.monkeypatch.setattr(generate.solve, "solve", stalls_once)
+    stubbed.monkeypatch.setattr(generate.gates_core, "validate", lambda *a: ([gate(True)], []))
+    result = stubbed.run()
+    assert result["built"] == ["widget-2"]
+    rejected = json.loads((stubbed.reports / "rejections.json").read_text())
+    assert [(e["card_id"], e["stage"]) for e in rejected] == [("card-01", "solved")]
+    assert "timed out" in rejected[0]["reasons"][0]
+
+
+def test_stale_files_of_later_gates_do_not_fail_the_first_gates(stubbed):
+    """G4-G8 files left by an earlier run are rerun after G1-G3; counting them as G1-G3 failures
+    rejected tasks that had shipped before (second live five-task run)."""
+    stale = ["G4.json", "G7_mutants.json", "G8.json"]
+    stubbed.monkeypatch.setattr(generate.gates_core, "validate", lambda *a: ([gate(True)], stale))
+    assert stubbed.run()["built"] == ["widget-borders"]
+    stubbed.monkeypatch.setattr(
+        generate.gates_core, "validate", lambda *a: ([gate(True)], ["G2_alone.json"])
+    )
+    assert stubbed.run()["built"] == []
