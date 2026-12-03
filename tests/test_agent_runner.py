@@ -348,3 +348,27 @@ def test_replay_without_keys_finds_a_reply_cached_under_the_roles_own_provider(t
     replayed = make(tmp_path, t, env={}, replay=True).run("solver_c", MSGS)
     assert replayed.cached and replayed.text == live.text and t.calls == []
     assert replayed.cache_key == live.cache_key and replayed.provider == "secondary"
+
+
+def test_a_call_in_flight_reserves_its_estimate_against_the_budget(tmp_path):
+    """Parallel card workers share one runner: a second call made while the first is still in
+    flight sees the first's estimate as spent, so together they cannot overspend."""
+    probe = make(tmp_path / "probe")
+    params = probe.params("propose")
+    one = probe.estimate_usd("model-a", MSGS, params)
+    other = [{"role": "user", "content": "propose another"}]
+    budget = str(one + probe.estimate_usd("model-a", other, params) * 0.5)
+    inner = {}
+
+    class Reentrant(FakeTransport):
+        def __call__(self, url, headers, body):
+            if not inner:  # the second worker's call starts while this one is in flight
+                with pytest.raises(ar.BudgetExceeded) as exc:
+                    runner.run("propose", other)
+                inner["error"] = str(exc.value)
+            return super().__call__(url, headers, body)
+
+    runner = make(tmp_path, Reentrant(), env={"KEY_A": SECRET, "FACTORY_BUDGET_USD": budget})
+    runner.run("propose", MSGS)
+    assert "exceeds" in inner["error"]
+    assert runner._reserved == 0  # released once the call is logged

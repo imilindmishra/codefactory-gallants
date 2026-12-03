@@ -33,6 +33,11 @@ license = "BSD-3-Clause"
 tasks = 5
 min_jaccard_distance = 0.5
 
+[generate]
+# Cards built at the same time, in rank-order batches (each runs its own containers; 2 fits a
+# 7 GB host). A replay must use the same count to make the same calls.
+workers = 2
+
 [probe]
 # Most base tests the probe may quarantine (collection- or environment-dependent) before it
 # fails. 62 today (61 pager tests that need test_echo.py collected, 1 at COLUMNS=40); raising

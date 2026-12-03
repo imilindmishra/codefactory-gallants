@@ -17,6 +17,7 @@ import math
 import os
 import re
 import socket
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -127,6 +128,10 @@ class AgentRunner:
         # Every cache entry this runner read or wrote: the replay data the run's results rest
         # on (generate records them with their hashes; make verify checks each is committed).
         self.used: list[Path] = []
+        # Parallel card workers (`[generate] workers`) share this runner: the budget check reserves
+        # each call's estimate under a lock, so calls in flight together cannot overspend.
+        self._lock = threading.Lock()
+        self._reserved = 0.0
 
     # -- configuration -------------------------------------------------------------------
     def route(self, role: str, keyed: bool | None = None) -> Route:
@@ -227,20 +232,27 @@ class AgentRunner:
         api_key = self.env.get(route.api_key_env)
         if not api_key:
             raise AgentError(f"environment variable {route.api_key_env} is not set")
-        spent, budget = self.spent_usd(), self.budget_usd()
         estimate = self.estimate_usd(route.model, messages, params)
-        if spent + estimate > budget:
-            self._record_budget_stop()
-            raise BudgetExceeded(
-                f"spent {spent:.2f} + this call up to {estimate:.2f} exceeds {budget:.2f} USD"
-            )
-        body = {"model": route.model, "messages": messages, **params}
-        headers = {"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"}
-        response = self.transport(f"{route.base_url}/chat/completions", headers, body)
-        # Log what the provider billed before anything else can fail.
-        usage = response.get("usage", {}) if isinstance(response, dict) else {}
-        cost = self.price(route.model, usage)
-        self._log_cost(role, route, key, cost, usage)
+        with self._lock:
+            spent, budget = self.spent_usd() + self._reserved, self.budget_usd()
+            if spent + estimate > budget:
+                self._record_budget_stop()
+                raise BudgetExceeded(
+                    f"spent {spent:.2f} + this call up to {estimate:.2f} exceeds {budget:.2f} USD"
+                )
+            self._reserved += estimate
+        try:
+            body = {"model": route.model, "messages": messages, **params}
+            headers = {"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"}
+            response = self.transport(f"{route.base_url}/chat/completions", headers, body)
+            # Log what the provider billed before anything else can fail.
+            usage = response.get("usage", {}) if isinstance(response, dict) else {}
+            cost = self.price(route.model, usage)
+            with self._lock:
+                self._log_cost(role, route, key, cost, usage)
+        finally:
+            with self._lock:
+                self._reserved -= estimate
         try:
             choice = response["choices"][0]
             text = choice["message"]["content"]

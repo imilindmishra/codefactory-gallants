@@ -1102,3 +1102,52 @@ def test_g6_checks_route_to_test_repair_only():
     g6 = {"gate": "G6", "pass": False,
           "checks": {"each_wrong_patch_breaks_only_its_requirement": {"pass": False}}}  # fmt: skip
     assert repair.needs([g6]) == (False, True)
+
+
+@pytest.mark.parametrize("workers", [1, 2])
+def test_parallel_workers_ship_and_log_in_rank_order(stubbed, workers):
+    """`[generate] workers` runs cards in rank-order batches at the same time; the ledger and
+    the shipped list come out in rank order, as a serial run writes them (a replay with the
+    same worker count must make the same calls)."""
+    import threading
+    import time
+
+    cards = [{**CARD, "id": f"card-0{i}", "title": f"Widget {i}"} for i in (1, 2, 3)]
+    config = generate.environment.load_config(None)
+    stubbed.monkeypatch.setattr(
+        generate.environment,
+        "load_config",
+        lambda root: {**config, "generate": {"workers": workers}},
+    )
+    stubbed.monkeypatch.setattr(
+        generate.propose,
+        "propose",
+        lambda *a: {"cards": cards, "rejected": [], "parse_error": None, "enough": True},
+    )
+    live, peak, lock = [0], [0], threading.Lock()
+
+    def spec(runner, config, adapter, card, files):
+        with lock:
+            live[0] += 1
+            peak[0] = max(peak[0], live[0])
+        time.sleep(0.2 if card["id"] == "card-01" else 0.05)  # card-01 finishes last
+        with lock:
+            live[0] -= 1
+        if card["id"] == "card-02":
+            return {**SPEC_OK, "ok": False, "problems": ["no R-ids"]}
+        return SPEC_OK
+
+    stubbed.monkeypatch.setattr(generate.spec, "write_spec", spec)
+    stubbed.monkeypatch.setattr(generate.gates_core, "validate", lambda *a: ([gate(True)], []))
+    result = generate.generate(
+        stubbed.tmp,
+        None,
+        tasks=3,
+        out_dir=stubbed.tmp / "out",
+        evidence_dir=stubbed.tmp / "ev",
+        reports_dir=stubbed.reports,
+    )
+    assert peak[0] == workers
+    assert result["built"] == ["widget-1", "widget-3"]
+    events = json.loads((stubbed.reports / "rejections.json").read_text())
+    assert [e["card_id"] for e in events] == ["card-02"]

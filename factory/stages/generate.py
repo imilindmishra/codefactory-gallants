@@ -10,6 +10,7 @@ import dataclasses
 import json
 import re
 import shutil
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from factory import environment, packager
@@ -441,17 +442,15 @@ def generate(
                     ranked.append((verdict["rank"], card))
             ranked.sort(key=lambda pair: pair[0])
 
-            for _, card in ranked:
-                # Generate until the selector holds `tasks` mutually independent tasks, not merely
-                # until `tasks` packages ship (M5 review 1).
-                if selection and selection["enough"]:
-                    break
+            def build(card, task_id, card_ledger) -> bool:
+                """One card from spec to shipped (True) or rejected (False); its ledger events
+                go to `card_ledger`, which the caller merges in rank order."""
                 cid = card["id"]
                 written = spec.write_spec(runner, config, adapter, card, files)
                 if not written["ok"]:
-                    ledger.rejected(cid, "spec", written["problems"])
-                    continue
-                ledger.passed(cid, "spec")
+                    card_ledger.rejected(cid, "spec", written["problems"])
+                    return False
+                card_ledger.passed(cid, "spec")
                 changed = any(r["tag"] == "CHANGED" for r in written["requirements"])
                 solved = solve.solve(
                     runner,
@@ -473,16 +472,16 @@ def generate(
                             f"regressions failed: {sorted(last.get('regressions_failed', {}))[:10]}"
                         )
                     )
-                    ledger.rejected(cid, "solved", [reason])
-                    continue
-                ledger.passed(cid, "solved", superseded=len(solved["superseded"]))
+                    card_ledger.rejected(cid, "solved", [reason])
+                    return False
+                card_ledger.passed(cid, "solved", superseded=len(solved["superseded"]))
                 tests = testgen.write_tests(
                     runner, config, adapter, written, card, files, known, image
                 )
                 if not tests["ok"]:
-                    ledger.rejected(cid, "tests", tests["attempts"][-1]["problems"])
-                    continue
-                ledger.passed(cid, "tests")
+                    card_ledger.rejected(cid, "tests", tests["attempts"][-1]["problems"])
+                    return False
+                card_ledger.passed(cid, "tests")
 
                 state = {
                     "instruction": written["instruction"],
@@ -496,7 +495,6 @@ def generate(
                     test: f"{SUPERSEDED_REASON}: {message}"[:500]
                     for test, message in solved["superseded"].items()
                 }
-                task_id = slug(card["title"], taken)
                 for round_no in range(repair.MAX_ROUNDS + 1):
                     task_spec = packager.TaskSpec(
                         task_id=task_id,
@@ -520,7 +518,7 @@ def generate(
                         test_config=test_config,
                     )
                     made.add(task.name)
-                    ledger.passed(cid, "packaged", repair_round=round_no)
+                    card_ledger.passed(cid, "packaged", repair_round=round_no)
                     results, stale = gates_core.validate(root, task, list(gates), evidence_dir)
                     failed = _failed_checks(results) + [f"stale evidence: {s}" for s in stale]
                     if not failed:
@@ -542,19 +540,14 @@ def generate(
                             regressions,
                             tar,
                             test_config,
-                            ledger,
+                            card_ledger,
                         ):
-                            shipped.append(task_id)
-                            card_of[task_id] = cid
-                            if len(shipped) >= tasks:
-                                selection = _selection(
-                                    config, files, out_dir, shipped, evidence_dir, tasks, cells
-                                )
-                        break
+                            return True
+                        return False
                     if round_no == repair.MAX_ROUNDS:
-                        ledger.rejected(cid, "gates", failed, gate_report=results)
+                        card_ledger.rejected(cid, "gates", failed, gate_report=results)
                         shutil.rmtree(task)
-                        break
+                        return False
                     fixed = repair.repair(
                         runner,
                         config,
@@ -569,13 +562,44 @@ def generate(
                         stable=[s for s in stable if s not in superseded],
                     )
                     if not fixed["ok"]:
-                        ledger.rejected(
+                        card_ledger.rejected(
                             cid, "gates", failed + fixed["problems"], gate_report=results
                         )
                         shutil.rmtree(task)
-                        break
+                        return False
                     state, patch = fixed["state"], fixed["patch"]
                     f2p, p2p = fixed["fail_to_pass"], fixed["pass_to_pass"]
+                return False  # not reached: every repair round returns
+
+            # Cards run `[generate] workers` at a time, in rank-order batches whose results merge
+            # in rank order, so a replay with the same worker count makes the same calls and
+            # ships the same packages.
+            workers = int(config.get("generate", {}).get("workers", 1))
+            for start in range(0, len(ranked), workers):
+                # Generate until the selector holds `tasks` mutually independent tasks, not merely
+                # until `tasks` packages ship (M5 review 1).
+                if selection and selection["enough"]:
+                    break
+                batch = [
+                    (card, slug(card["title"], taken), Ledger(reports_dir, runner_kind))
+                    for _, card in ranked[start : start + workers]
+                ]
+                with ThreadPoolExecutor(max_workers=workers) as pool:
+                    futures = [pool.submit(build, *job) for job in batch]
+                error = None
+                for (card, task_id, card_ledger), future in zip(batch, futures, strict=True):
+                    ledger.events += card_ledger.events
+                    if future.exception() is not None:
+                        error = error or future.exception()
+                    elif future.result():
+                        shipped.append(task_id)
+                        card_of[task_id] = card["id"]
+                        if len(shipped) >= tasks:
+                            selection = _selection(
+                                config, files, out_dir, shipped, evidence_dir, tasks, cells
+                            )
+                if error is not None:
+                    raise error
     except KeyboardInterrupt:
         # A person stopped the run: no selection (it would grade every pair in Docker while
         # they wait), and nothing it made ships (M5 review 3, suspicion 4).
