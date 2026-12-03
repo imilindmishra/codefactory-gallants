@@ -117,8 +117,9 @@ already has.
   result file against Harbor's rubric itself and marks it `recovered`.
 - Novelty is a name search: a card is rejected when a name it introduces already appears upstream.
   That keeps existing features out, but it can also reject a new idea that reuses a common name.
-- Not yet done: the full five-task run, so no task ships in `output/tasks`, and `make verify` fails
-  (README, "Current state").
+- Not yet done: the full five-task run. The live run shipped the tasks in `output/tasks` before the
+  budget (`FACTORY_BUDGET_USD`) stopped paid calls (BLOCKED.md); `make verify` passes on them and
+  `make reproduce` rebuilds them from the cache.
 
 ## Manual fixes
 

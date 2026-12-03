@@ -49,11 +49,11 @@ FACTORY_VERIFY: PASS tasks=5 min_level=L4
 FACTORY_VERIFY: FAIL <reasons>
 ```
 
-**Current state** (`make verify` on 3 Dec 2026): no tasks ship yet, because the full five-task
-generation has not been run. Today it prints the FAIL line, naming the missing tasks and the
-uncommitted output, and exits with a failing status.
-
-That is the expected result until `make generate` has been run with a key and its output committed.
+**Current state** (3 Dec 2026): the live five-task generation shipped the tasks in `output/tasks`
+(group-command-listing-order, strict-default-map-validation-by-dotted-path) before the budget
+(`FACTORY_BUDGET_USD`) stopped paid calls; BLOCKED.md says what a human must provide for the rest.
+With no API key set, `make verify` prints its PASS line for them and `make reproduce` rebuilds them
+identically from the cache.
 
 ## Generating tasks
 
