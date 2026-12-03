@@ -129,7 +129,8 @@ class AgentRunner:
         self.used: list[Path] = []
 
     # -- configuration -------------------------------------------------------------------
-    def route(self, role: str) -> Route:
+    def route(self, role: str, keyed: bool | None = None) -> Route:
+        """keyed: whether the role's own provider has its key (None: read the environment)."""
         roles = self.config.get("roles", {})
         if role not in roles:
             raise AgentError(f"no [roles.{role}] in factory.toml")
@@ -137,7 +138,7 @@ class AgentRunner:
         provider, model, label = spec["provider"], spec.get("model", ""), spec["provider"]
         if "fallback_provider" in spec:
             key_env = self.config["providers"][provider]["api_key_env"]
-            if self.env.get(key_env):
+            if self.env.get(key_env) if keyed is None else keyed:
                 providers = self.config["providers"]
                 same = (
                     providers[provider]["base_url"]
@@ -199,10 +200,17 @@ class AgentRunner:
 
     # -- calls ---------------------------------------------------------------------------
     def run(self, role: str, messages: list[dict]) -> AgentResult:
-        route = self.route(role)
         params = self.params(role)
+        route = self.route(role)
         key = cache_key(route, messages, params)
         entry_path = self.cache_dir / f"{key}.json"
+        if self.replay and not entry_path.exists():
+            # The live run's route depended on which keys it had; replay runs with none, so
+            # look under the role's own provider too (the fallback is what route() picks).
+            own = self.route(role, keyed=True)
+            own_key = cache_key(own, messages, params)
+            if (self.cache_dir / f"{own_key}.json").exists():
+                route, key, entry_path = own, own_key, self.cache_dir / f"{own_key}.json"
         if entry_path.exists():
             self.used.append(entry_path)
             entry = json.loads(entry_path.read_text())

@@ -338,3 +338,13 @@ def test_spend_recorded_with_a_manual_fix_counts_toward_the_budget(tmp_path):
     assert logged["source"] == "runner"
     (tmp_path / "reports" / "manual_fixes.jsonl").write_text('{"cost_usd": 0.5, "file": "x"}\n')
     assert run.spent_usd() == pytest.approx(logged["cost_usd"] + 0.5)
+
+
+def test_replay_without_keys_finds_a_reply_cached_under_the_roles_own_provider(tmp_path):
+    """The live run had both keys, so solver_c was cached under `secondary`; replay runs with no
+    keys and route() then picks the fallback. Replay must still find it (reproduce missed it)."""
+    live = make(tmp_path, env={"KEY_A": SECRET, "KEY_B": "kb"}).run("solver_c", MSGS)
+    t = FakeTransport()
+    replayed = make(tmp_path, t, env={}, replay=True).run("solver_c", MSGS)
+    assert replayed.cached and replayed.text == live.text and t.calls == []
+    assert replayed.cache_key == live.cache_key and replayed.provider == "secondary"
