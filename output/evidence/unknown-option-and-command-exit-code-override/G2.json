@@ -1,0 +1,136 @@
+{
+ "checks": {
+  "every_feature_test_fails_in_its_body": {
+   "detail": {
+    "kinds": {
+     "failed:exception": 22
+    },
+    "not_failing": {}
+   },
+   "pass": true
+  },
+  "every_feature_test_fails_on_its_own": {
+   "detail": {},
+   "pass": true
+  },
+  "every_regression_test_passes": {
+   "detail": {
+    "counts": {
+     "failed:exception": 11,
+     "passed": 2374
+    },
+    "not_passed": {
+     "tests/test_factory_usage_exit_code.py::test_r4_abort_exits_1_and_prints_aborted": {
+      "kind": "exception",
+      "message": "TypeError: Context.__init__() got an unexpected keyword argument 'usage_exit_code'",
+      "outcome": "failed",
+      "type": "TypeError"
+     },
+     "tests/test_factory_usage_exit_code.py::test_r4_keyboard_interrupt_exits_1": {
+      "kind": "exception",
+      "message": "TypeError: Context.__init__() got an unexpected keyword argument 'usage_exit_code'",
+      "outcome": "failed",
+      "type": "TypeError"
+     },
+     "tests/test_factory_usage_exit_code.py::test_r4_non_usage_click_exceptions_exit_1[click_exception]": {
+      "kind": "exception",
+      "message": "TypeError: Context.__init__() got an unexpected keyword argument 'usage_exit_code'",
+      "outcome": "failed",
+      "type": "TypeError"
+     },
+     "tests/test_factory_usage_exit_code.py::test_r4_non_usage_click_exceptions_exit_1[file_error]": {
+      "kind": "exception",
+      "message": "TypeError: Context.__init__() got an unexpected keyword argument 'usage_exit_code'",
+      "outcome": "failed",
+      "type": "TypeError"
+     },
+     "tests/test_factory_usage_exit_code.py::test_r4_non_usage_exception_exit_1_with_context_settings": {
+      "kind": "exception",
+      "message": "TypeError: Context.__init__() got an unexpected keyword argument 'usage_exit_code'",
+      "outcome": "failed",
+      "type": "TypeError"
+     },
+     "tests/test_factory_usage_exit_code.py::test_r5_class_attributes_not_modified": {
+      "kind": "exception",
+      "message": "TypeError: Context.__init__() got an unexpected keyword argument 'usage_exit_code'",
+      "outcome": "failed",
+      "type": "TypeError"
+     },
+     "tests/test_factory_usage_exit_code.py::test_r5_context_settings_do_not_leak_to_other_commands": {
+      "kind": "exception",
+      "message": "TypeError: Context.__init__() got an unexpected keyword argument 'usage_exit_code'",
+      "outcome": "failed",
+      "type": "TypeError"
+     },
+     "tests/test_factory_usage_exit_code.py::test_r5_later_call_without_option_exits_2": {
+      "kind": "exception",
+      "message": "TypeError: Context.__init__() got an unexpected keyword argument 'usage_exit_code'",
+      "outcome": "failed",
+      "type": "TypeError"
+     },
+     "tests/test_factory_usage_exit_code.py::test_r6_standalone_false_context_settings_keeps_exit_code_attribute": {
+      "kind": "exception",
+      "message": "TypeError: Context.__init__() got an unexpected keyword argument 'usage_exit_code'",
+      "outcome": "failed",
+      "type": "TypeError"
+     },
+     "tests/test_factory_usage_exit_code.py::test_r6_standalone_false_other_click_exception_unchanged": {
+      "kind": "exception",
+      "message": "TypeError: Context.__init__() got an unexpected keyword argument 'usage_exit_code'",
+      "outcome": "failed",
+      "type": "TypeError"
+     },
+     "tests/test_factory_usage_exit_code.py::test_r6_standalone_false_with_option_keeps_exit_code_attribute": {
+      "kind": "exception",
+      "message": "TypeError: Context.__init__() got an unexpected keyword argument 'usage_exit_code'",
+      "outcome": "failed",
+      "type": "TypeError"
+     }
+    }
+   },
+   "pass": false
+  },
+  "failure_is_the_missing_feature": {
+   "detail": {
+    "accepted": [
+     "assertion",
+     "exception:TypeError",
+     "missing_symbol"
+    ],
+    "not_passing_alone_with_reference_patch": {},
+    "wrong_kind": {}
+   },
+   "pass": true
+  },
+  "no_collection_errors": {
+   "detail": {
+    "errors": [],
+    "feature_modules": [
+     "tests/test_factory_usage_exit_code.py"
+    ]
+   },
+   "pass": true
+  },
+  "reward_is_zero": {
+   "detail": 0.0,
+   "pass": true
+  },
+  "reward_matches_junit": {
+   "detail": 0.0,
+   "pass": true
+  },
+  "trial_ran": {
+   "detail": null,
+   "pass": true
+  }
+ },
+ "gate": "G2",
+ "pass": false,
+ "provenance": {
+  "factory_commit": "f981b44829a8f1df9d654751640d956ea3731feb",
+  "factory_source_sha256": "5506fa5cf4de5503747b061966a507c8dcdb1d30632539521664cdaae220769f",
+  "generated_by": "live",
+  "package": "unknown-option-and-command-exit-code-override",
+  "package_sha256": "fe2c9063b387540213afe31cb9f3cf329ec059a8a4097c22c0a4183410f95db5"
+ }
+}

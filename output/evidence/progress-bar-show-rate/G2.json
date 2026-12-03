@@ -1,0 +1,90 @@
+{
+ "checks": {
+  "every_feature_test_fails_in_its_body": {
+   "detail": {
+    "kinds": {
+     "failed:assertion": 1,
+     "failed:exception": 23
+    },
+    "not_failing": {}
+   },
+   "pass": true
+  },
+  "every_feature_test_fails_on_its_own": {
+   "detail": {},
+   "pass": true
+  },
+  "every_regression_test_passes": {
+   "detail": {
+    "counts": {
+     "failed:exception": 2,
+     "passed": 2375
+    },
+    "not_passed": {
+     "tests/test_factory_progress_show_rate.py::test_r8_hidden_prints_nothing": {
+      "kind": "exception",
+      "message": "TypeError: progressbar() got an unexpected keyword argument 'show_rate'",
+      "outcome": "failed",
+      "type": "TypeError"
+     },
+     "tests/test_factory_progress_show_rate.py::test_r8_non_tty_no_rate_output": {
+      "kind": "exception",
+      "message": "TypeError: progressbar() got an unexpected keyword argument 'show_rate'",
+      "outcome": "failed",
+      "type": "TypeError"
+     }
+    }
+   },
+   "pass": false
+  },
+  "failure_is_the_missing_feature": {
+   "detail": {
+    "accepted": [
+     "assertion",
+     "exception:TypeError",
+     "missing_symbol"
+    ],
+    "not_passing_alone_with_reference_patch": {
+     "tests/test_factory_progress_show_rate.py::test_r6_rate_field_in_template": {
+      "kind": "assertion",
+      "message": "AssertionError: assert 3 == 12",
+      "outcome": "failed",
+      "type": "AssertionError"
+     }
+    },
+    "wrong_kind": {}
+   },
+   "pass": false
+  },
+  "no_collection_errors": {
+   "detail": {
+    "errors": [],
+    "feature_modules": [
+     "tests/test_factory_progress_show_rate.py"
+    ]
+   },
+   "pass": true
+  },
+  "reward_is_zero": {
+   "detail": 0.0,
+   "pass": true
+  },
+  "reward_matches_junit": {
+   "detail": 0.0,
+   "pass": true
+  },
+  "trial_ran": {
+   "detail": null,
+   "pass": true
+  }
+ },
+ "gate": "G2",
+ "pass": false,
+ "provenance": {
+  "factory_commit": "f981b44829a8f1df9d654751640d956ea3731feb",
+  "factory_source_sha256": "5506fa5cf4de5503747b061966a507c8dcdb1d30632539521664cdaae220769f",
+  "generated_by": "live",
+  "package": "progress-bar-show-rate",
+  "package_sha256": "f99b4bda5c29b62e846518fc12ec57877d81ac4f46773dd32de2c1f7e3e84af8"
+ }
+}

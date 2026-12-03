@@ -1,0 +1,101 @@
+{
+ "agent": "oracle",
+ "collection_errors": [],
+ "exception": null,
+ "fail_to_pass": {
+  "tests/test_factory_sort_options.py::test_r1_decorator_forwards_keyword": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_sort_options.py::test_r1_default_is_false": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_sort_options.py::test_r1_group_accepts_keyword": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_sort_options.py::test_r1_init_accepts_and_stores_keyword": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_sort_options.py::test_r2_decorator_sorted_help_via_runner": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_sort_options.py::test_r2_equal_keys_keep_declaration_order[lower-first]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_sort_options.py::test_r2_equal_keys_keep_declaration_order[upper-first]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_sort_options.py::test_r2_group_help_options_sorted": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_sort_options.py::test_r2_options_sorted_by_longest_name[case-insensitive]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_sort_options.py::test_r2_options_sorted_by_longest_name[dashes]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_sort_options.py::test_r2_options_sorted_by_longest_name[longest-name]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_sort_options.py::test_r2_options_sorted_by_longest_name[mixed-case]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_sort_options.py::test_r2_options_sorted_by_longest_name[secondary]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_sort_options.py::test_r2_property_random_sorting": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_sort_options.py::test_r3_custom_help_names_last": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_sort_options.py::test_r3_help_alone": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_sort_options.py::test_r3_help_option_is_last": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_sort_options.py::test_r3_no_help_option_when_disabled": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_sort_options.py::test_r4_everything_before_options_identical": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_sort_options.py::test_r4_usage_line_unchanged": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_sort_options.py::test_r5_callback_order_unchanged[defaults]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_sort_options.py::test_r5_callback_order_unchanged[invocation-order]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_sort_options.py::test_r5_params_order_preserved": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_sort_options.py::test_r5_to_info_dict_params_in_declaration_order": {
+   "outcome": "passed"
+  }
+ },
+ "fail_to_pass_counts": {
+  "passed": 24
+ },
+ "harbor_exit_code": 0,
+ "junit_found": true,
+ "label": "G3 oracle 2",
+ "pass_to_pass_counts": {
+  "passed": 2375
+ },
+ "pass_to_pass_not_passed": {},
+ "provenance": {
+  "factory_commit": "f981b44829a8f1df9d654751640d956ea3731feb",
+  "factory_source_sha256": "5506fa5cf4de5503747b061966a507c8dcdb1d30632539521664cdaae220769f",
+  "generated_by": "live",
+  "package": "alphabetical-option-help-ordering",
+  "package_sha256": "73ea20c327efa549de62088d1f8ba10779b8b8467d82122102e1f0dcee2ac1c0"
+ },
+ "reported_ids_sha256": "31268ccacd5e4f8b1e8e89863d352f522a3bb240d980821dcce6249df431c222",
+ "reward": 1.0,
+ "reward_consistent": true,
+ "reward_recomputed": 1.0,
+ "task": "alphabetical-option-help-ordering"
+}

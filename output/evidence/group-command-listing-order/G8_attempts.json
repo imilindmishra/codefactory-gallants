@@ -1,0 +1,19 @@
+{
+ "attempts": [
+  {
+   "cache_key": "92a9d496b9e6d55b601fdffedddfa7d00ffe7d141269ae35765056603e15d139",
+   "failing": [],
+   "patch": "diff --git a/src/click/core.py b/src/click/core.py\nindex e4b6b57..e09aa1e 100644\n--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1689,8 +1689,14 @@ class Group(Command):\n         all the commands. If ``invoke_without_command`` is enabled, the value\n         will be the value returned by the group's callback, or an empty list if\n         ``chain`` is enabled.\n+    :param sort_commands: If ``True`` (the default), subcommands are listed\n+        and completed in alphabetical order. If ``False``, they keep the order\n+        in which they were registered.\n     :param kwargs: Other arguments passed to :class:`Command`.\n \n+    .. versionadded:: 8.5.0\n+        The ``sort_commands`` parameter.\n+\n     .. versionchanged:: 8.0\n         The ``commands`` argument can be a list of command objects.\n \n@@ -1725,6 +1731,7 @@ class Group(Command):\n     invoke_without_command: bool\n     subcommand_metavar: str\n     chain: bool\n+    sort_commands: bool\n     _result_callback: t.Callable[..., t.Any] | None\n \n     def __init__(\n@@ -1738,9 +1745,11 @@ class Group(Command):\n         subcommand_metavar: str | None = None,\n         chain: bool = False,\n         result_callback: t.Callable[..., t.Any] | None = None,\n+        sort_commands: bool = True,\n         **kwargs: t.Any,\n     ) -> None:\n         super().__init__(name, **kwargs)\n+        self.sort_commands = sort_commands\n \n         if commands is None:\n             commands = {}\n@@ -1963,8 +1972,15 @@ class Group(Command):\n         return self.commands.get(cmd_name)\n \n     def list_commands(self, ctx: Context) -> list[str]:\n-        \"\"\"Returns a list of subcommand names in the order they should appear.\"\"\"\n-        return sorted(self.commands)\n+        \"\"\"Returns a list of subcommand names in the order they should appear.\n+\n+        If :attr:`sort_commands` is ``True``, names are sorted. Otherwise they\n+        are returned in registration order.\n+        \"\"\"\n+        if self.sort_commands:\n+            return sorted(self.commands)\n+\n+        return list(self.commands)\n \n     def collect_usage_pieces(self, ctx: Context) -> list[str]:\n         rv = super().collect_usage_pieces(ctx)\n@@ -2188,12 +2204,22 @@ class CommandCollection(Group):\n         return None\n \n     def list_commands(self, ctx: Context) -> list[str]:\n-        rv: set[str] = set(super().list_commands(ctx))\n+        if self.sort_commands:\n+            rv: set[str] = set(super().list_commands(ctx))\n+\n+            for source in self.sources:\n+                rv.update(source.list_commands(ctx))\n+\n+            return sorted(rv)\n+\n+        # Keep first-seen order: own commands first, then each source in turn.\n+        seen: dict[str, None] = dict.fromkeys(super().list_commands(ctx))\n \n         for source in self.sources:\n-            rv.update(source.list_commands(ctx))\n+            for name in source.list_commands(ctx):\n+                seen.setdefault(name, None)\n \n-        return sorted(rv)\n+        return list(seen)\n \n \n def _check_iter(value: cabc.Iterable[V]) -> cabc.Iterator[V]:\n",
+   "reward": 1.0
+  }
+ ],
+ "passed": true,
+ "provenance": {
+  "factory_commit": "f981b44829a8f1df9d654751640d956ea3731feb",
+  "factory_source_sha256": "5506fa5cf4de5503747b061966a507c8dcdb1d30632539521664cdaae220769f",
+  "generated_by": "live",
+  "package": "group-command-listing-order",
+  "package_sha256": "40d33d9592a660a00e13cd4f15b3d1e4f093bd8da64e21b923bca1efa13bb7fe",
+  "runner": "live"
+ }
+}

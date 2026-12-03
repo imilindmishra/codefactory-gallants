@@ -1,0 +1,297 @@
+{
+ "provenance": {
+  "factory_commit": "f981b44829a8f1df9d654751640d956ea3731feb",
+  "factory_source_sha256": "5506fa5cf4de5503747b061966a507c8dcdb1d30632539521664cdaae220769f",
+  "generated_by": "live",
+  "package": "configurable-help-column-width",
+  "package_sha256": "a64d9d2a9d6b8eb96af52eabbc00a1d546f052ec67641c90864a104a9bd3e6ab"
+ },
+ "tests": {
+  "tests/test_factory_help_col_max.py::test_r1_context_ctor_stores_value": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'help_col_max'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_help_col_max.py::test_r1_context_settings_supply_value[large]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'help_col_max'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_help_col_max.py::test_r1_context_settings_supply_value[medium]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'help_col_max'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_help_col_max.py::test_r1_context_settings_supply_value[small]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'help_col_max'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_help_col_max.py::test_r1_ctor_kwarg_with_none_is_accepted": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'help_col_max'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_help_col_max.py::test_r2_formatter_ctor_kwarg": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: HelpFormatter.__init__() got an unexpected keyword argument 'help_col_max'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_help_col_max.py::test_r2_make_formatter_carries_value": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'help_col_max'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_help_col_max.py::test_r2_make_formatter_default_value": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'HelpFormatter' object has no attribute 'help_col_max'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_help_col_max.py::test_r2_make_formatter_uses_inherited_value": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'help_col_max'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_help_col_max.py::test_r2_property_context_value_reaches_formatter": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'help_col_max'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_help_col_max.py::test_r3_attribute_change_after_construction_is_used": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: HelpFormatter.__init__() got an unexpected keyword argument 'help_col_max'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_help_col_max.py::test_r3_dl_same_line_with_large_cap": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: HelpFormatter.__init__() got an unexpected keyword argument 'help_col_max'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_help_col_max.py::test_r3_dl_wraps_with_small_cap[none]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: HelpFormatter.__init__() got an unexpected keyword argument 'help_col_max'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_help_col_max.py::test_r3_dl_wraps_with_small_cap[omitted]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: HelpFormatter.__init__() got an unexpected keyword argument 'help_col_max'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_help_col_max.py::test_r3_property_random_caps_and_lengths": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: HelpFormatter.__init__() got an unexpected keyword argument 'help_col_max'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_help_col_max.py::test_r3_signature_default_is_none": {
+   "nop": {
+    "kind": "assertion",
+    "message": "assert 30 is None",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_help_col_max.py::test_r4_command_help_context_arg_via_make_context": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'help_col_max'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_help_col_max.py::test_r4_command_help_same_line_with_large_cap": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: ",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_help_col_max.py::test_r4_command_help_wraps_with_small_cap": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: ",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_help_col_max.py::test_r4_format_methods_pass_no_explicit_cap": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: ",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_help_col_max.py::test_r4_group_help_same_line_with_large_cap": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: ",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_help_col_max.py::test_r4_group_help_wraps_commands_with_small_cap": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: ",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_help_col_max.py::test_r5_child_explicit_value_overrides": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'help_col_max'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_help_col_max.py::test_r5_child_inherits_parent_value": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'help_col_max'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_help_col_max.py::test_r5_subcommand_context_settings_override_group": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: ",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_help_col_max.py::test_r5_subcommand_help_inherits_group_setting": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: ",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  }
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "messages": [
+  {
+   "content": "A change to the Python library `click` was implemented, then mutated. The mutant below\npassed every test of the task. Decide whether it is EQUIVALENT: no caller following the\ninstruction could ever observe a difference from the original (same results, same exceptions,\nsame output, for every input the instruction allows). If any such input behaves differently,\nit is NOT equivalent; say which input.\n\nReply with one JSON object only: {\"equivalent\": true or false, \"reason\": \"<one sentence; for\nfalse, the input that tells them apart>\"}\n\n## Instruction\n# Add `sort_options` to `Command` for alphabetical option help\n\nToday `click.Command.format_options` lists options in `--help` in declaration order, followed by the automatically added help option. There is no way to get an alphabetical option listing without reordering the declarations.\n\nThis change adds an opt-in boolean keyword argument, `sort_options`, to `click.Command` that sorts the option listing in the help page. `Group` and the `@click.command` decorator forward extra keyword arguments to the command class, so they should accept it too.\n\n## Requirements\n\n- **R1 (NEW).** `click.Command.__init__` accepts a keyword parameter `sort_options: bool = False`. It is also usable as `@click.command(sort_options=True)`, and the value is stored on the instance as `sort_options`.\n\n- **R2 (NEW).** When `sort_options=True`, the \"Options\" section of `--help` lists options sorted case-insensitively by each option's longest name. The longest name is the longest string among the option's primary and secondary names, measured with its leading dashes. Options whose sort keys compare equal keep their declaration order.\n  Example: options declared as `--zeta`, `--Alpha`, `-m/--mid` appear in the order `--Alpha`, `-m, --mid`, `--zeta`.\n\n- **R3 (NEW).** When `sort_options=True` and the help option is enabled, the help option is always the last entry in the \"Options\" section, even though `--help` would otherwise sort before names such as `--mid` or `--zeta`.\n\n- **R4 (NEW).** When `sort_options=True`, arguments and the usage line (`Usage: ... [OPTIONS] ARGS`) are rendered exactly as they are without sorting. Only the order of entries in the options listing changes.\n\n- **R5 (NEW).** When `sort_options=True`, the order of `command.params`, the order in which parameters are processed and their callbacks invoked, and the order of `params` in `to_info_dict()` all remain declaration order. Sorting affects only the help text.\n\n- **R6 (PRESERVED).** When `sort_options` is not passed (or is `False`), options are listed in `--help` in declaration order, followed by the help option, exactly as before.\n\n\n## The mutation (unified diff against the correct implementation)\n--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1317,7 +1317,7 @@\n             regular = [p for p in params if p is not help_option]\n             regular.sort(\n                 key=lambda p: max(\n-                    [*p.opts, *p.secondary_opts], key=len, default=\"\"\n+                    [*p.opts], key=len, default=\"\"\n                 ).lower()\n             )\n             params = regular + [p for p in params if p is help_option]\n\n",
+   "role": "user"
+  }
+ ],
+ "model": "claude-haiku-5-5",
+ "params": {
+  "max_tokens": 8000
+ },
+ "role": "triage_b",
+ "text": "{\"equivalent\": false, \"reason\": \"The mutant drops `secondary_opts` from the sort key, so for `--beta/--no-beta` plus `--alpha` the original sorts by `--no-beta` (after `--alpha`) while the mutant sorts by `--beta` (before `--alpha`), changing the Options listing in `--help`.\"}",
+ "usage": {
+  "completion_tokens": 450,
+  "prompt_tokens": 1090,
+  "total_tokens": 1540
+ }
+}

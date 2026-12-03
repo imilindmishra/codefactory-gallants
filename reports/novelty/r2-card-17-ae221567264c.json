@@ -1,0 +1,62 @@
+{
+ "card_id": "r2-card-17",
+ "new_names": [
+  "formats"
+ ],
+ "hits": {
+  "base": {
+   "formats": [
+    "src/click/types.py:519: formats: cabc.Sequence[str]",
+    "src/click/types.py:537: :param formats: A list or tuple of date format strings, in the order in",
+    "src/click/types.py:545: formats: cabc.Sequence[str]",
+    "src/click/types.py:547: def __init__(self, formats: cabc.Sequence[str] | None = None):",
+    "src/click/types.py:548: self.formats = formats or ["
+   ]
+  },
+  "main": {
+   "formats": [
+    "src/click/types.py:501: formats: cabc.Sequence[str]",
+    "src/click/types.py:519: :param formats: A list or tuple of date format strings, in the order in",
+    "src/click/types.py:527: formats: cabc.Sequence[str]",
+    "src/click/types.py:529: def __init__(self, formats: cabc.Sequence[str] | None = None):",
+    "src/click/types.py:530: self.formats = formats or ["
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "formats": [
+    "kdeldycke/click-extra/changelog.md:2140: - Add new table rendering formats: `asciidoc`, `fancy_outline`, `heavy_grid`, `heavy_outline`, `latex_longtable`, `latex_raw`, `mixed_grid`, `mixed_outline`, `p",
+    "kdeldycke/click-extra/changelog.md:2442: - Extend `cli-helper.TabularOutputFormatter` with new formats: `simple_grid`, `rounded_grid`, `double_grid`, `outline`, `simple_outline`, `rounded_outline` and ",
+    "kdeldycke/click-extra/click_extra/cli_wrapper.py:1025: formats = \", \".join(sorted(INSTALLABLE_FORMATS))",
+    "kdeldycke/click-extra/click_extra/config/__init__.py:24: - {mod}`~click_extra.config.formats`: the supported file formats and the",
+    "kdeldycke/click-extra/click_extra/config/__init__.py:46: - from {mod}`~click_extra.config.formats`, the `ConfigFormat` enumeration, the"
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "DateTime min/max bounds",
+  "kind": "new",
+  "subsystem": "click.types.DateTime",
+  "behaviour_today": "DateTime parses strings with the given formats but cannot bound the result, so range checks must live in callbacks.",
+  "new_behaviour": "DateTime(formats=None, min=None, max=None) with datetime bounds (inclusive). After parsing, a value below min or above max fails with \"{value} is not in the range {min} to {max}.\", or the one-sided \"... is before/after ...\" variant. Defaults that are datetimes are also checked. If the parsed value is naive and the bound is aware, or vice versa, a TypeError is not leaked: convert fails with a clear BadParameter explaining the naive/aware mismatch. to_info_dict includes ISO strings for min and max.",
+  "demo_command": "python -c \"import click\nfrom datetime import datetime\nfrom click.testing import CliRunner\n@click.command()\n@click.option('--d', type=click.DateTime(['%Y-%m-%d'], min=datetime(2020,1,1), max=datetime(2020,12,31)))\ndef f(d): click.echo(d)\nr=CliRunner()\nfor v in ('2020-06-01','2019-12-31','2021-01-01'): print(r.invoke(f,['--d',v]).output)\"",
+  "target_mistake": "Comparing naive with aware datetimes without handling TypeError, using exclusive bounds, or forgetting to serialise the bounds in to_info_dict. Also checking the range before the first successful format parse.",
+  "touched_symbols": [
+   "click.types.DateTime.__init__",
+   "click.types.DateTime.convert",
+   "click.types.DateTime.to_info_dict"
+  ],
+  "id": "r2-card-17"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r2-card-17-ae221567264c.json"
+}

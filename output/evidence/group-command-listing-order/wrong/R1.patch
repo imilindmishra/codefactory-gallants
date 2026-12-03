@@ -1,0 +1,68 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..5cb1dc4 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1738,10 +1738,16 @@ class Group(Command):
+         subcommand_metavar: str | None = None,
+         chain: bool = False,
+         result_callback: t.Callable[..., t.Any] | None = None,
++        sort_commands: bool = True,
+         **kwargs: t.Any,
+     ) -> None:
+         super().__init__(name, **kwargs)
+ 
++        #: Whether :meth:`list_commands` returns the subcommand names
++        #: sorted alphabetically (the default) or in the order they were
++        #: registered. This affects the help page and shell completion.
++        self.sort_commands: bool = sort_commands
++
+         if commands is None:
+             commands = {}
+         elif isinstance(commands, abc.Sequence):
+@@ -1902,7 +1908,10 @@ class Group(Command):
+                 kwargs["cls"] = self.group_class
+ 
+         def decorator(f: t.Callable[..., t.Any]) -> Group:
+-            cmd: Group = group(*args, **kwargs)(f)
++            # Ordering is managed by the parent group, so a per-subgroup
++            # ``sort_commands`` is not forwarded to the created group.
++            sub_kwargs = {k: v for k, v in kwargs.items() if k != "sort_commands"}
++            cmd: Group = group(*args, **sub_kwargs)(f)
+             self.add_command(cmd)
+             return cmd
+ 
+@@ -1964,7 +1973,10 @@ class Group(Command):
+ 
+     def list_commands(self, ctx: Context) -> list[str]:
+         """Returns a list of subcommand names in the order they should appear."""
+-        return sorted(self.commands)
++        if self.sort_commands:
++            return sorted(self.commands)
++
++        return list(self.commands)
+ 
+     def collect_usage_pieces(self, ctx: Context) -> list[str]:
+         rv = super().collect_usage_pieces(ctx)
+@@ -2188,12 +2200,19 @@ class CommandCollection(Group):
+         return None
+ 
+     def list_commands(self, ctx: Context) -> list[str]:
+-        rv: set[str] = set(super().list_commands(ctx))
++        # A dict de-duplicates while keeping first-seen order. The
++        # collection's own commands come first, then each source in order.
++        rv: dict[str, None] = dict.fromkeys(super().list_commands(ctx))
+ 
+         for source in self.sources:
+-            rv.update(source.list_commands(ctx))
++            rv.update(dict.fromkeys(source.list_commands(ctx)))
++
++        # The collection's own setting decides the order of the merged
++        # result, whatever the sources use.
++        if self.sort_commands:
++            return sorted(rv)
+ 
+-        return sorted(rv)
++        return list(rv)
+ 
+ 
+ def _check_iter(value: cabc.Iterable[V]) -> cabc.Iterator[V]:

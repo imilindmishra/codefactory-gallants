@@ -1,0 +1,54 @@
+{
+ "card_id": "card-13",
+ "new_names": [
+  "kind"
+ ],
+ "hits": {
+  "base": {
+   "kind": [
+    "src/click/shell_completion.py:260: $kind = 'ProviderItem'",
+    "src/click/shell_completion.py:261: if ($_.PSIsContainer) { $kind = 'ProviderContainer' }"
+   ]
+  },
+  "main": {
+   "kind": [
+    "src/click/shell_completion.py:260: $kind = 'ProviderItem'",
+    "src/click/shell_completion.py:261: if ($_.PSIsContainer) { $kind = 'ProviderContainer' }"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "kind": [
+    "janluke/cloup/tests/constraints/conftest.py:22: Parameters have names that should make easy to remember their \"kind\"",
+    "janluke/cloup/tests/test_styling.py:40: return [name for name, param in params.items() if param.kind != param.VAR_KEYWORD]",
+    "kdeldycke/click-extra/click_extra/capture/svg.py:1088: if gradient[\"kind\"] == \"radial\":",
+    "kdeldycke/click-extra/click_extra/capture/terminal.py:357: kind = match.lastgroup",
+    "kdeldycke/click-extra/click_extra/carapace.py:575: kind = option_value_kind(param)"
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "get_app_dir kind selector",
+  "kind": "new",
+  "subsystem": "click.utils.get_app_dir",
+  "behaviour_today": "get_app_dir only returns the config folder, using APPDATA / XDG_CONFIG_HOME / ~/Library/Application Support depending on the platform.",
+  "new_behaviour": "get_app_dir(app_name, kind='config'|'data'|'cache'|'state') selects the directory type. On POSIX it uses XDG_DATA_HOME (~/.local/share), XDG_CACHE_HOME (~/.cache) and XDG_STATE_HOME (~/.local/state). On Windows, data is %LOCALAPPDATA% (or %APPDATA% when roaming) and cache is %LOCALAPPDATA%. On macOS, data is ~/Library/Application Support and cache is ~/Library/Caches. force_posix uses ~/.<app> for config and ~/.<app>/<kind> for other kinds. An unknown kind raises ValueError. The default 'config' is unchanged. The app name is slugified as before on POSIX.",
+  "demo_command": "XDG_CACHE_HOME=/tmp/c python -c \"import click; print(click.get_app_dir('My App', kind='cache'))\"",
+  "target_mistake": "Handles only the Linux branch. Or ignores the env var overrides, or changes the default config path by reordering the platform branches, or fails to slugify the name consistently.",
+  "touched_symbols": [
+   "click.utils.get_app_dir"
+  ],
+  "id": "card-13"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "card-13-21151d8eb958.json"
+}

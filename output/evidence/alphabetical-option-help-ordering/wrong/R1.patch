@@ -1,0 +1,71 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..d61a985 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -984,6 +984,13 @@ class Command:
+                         indicating that the command is deprecated and highlights
+                         its deprecation in --help. The message can be customized
+                         by using a string as the value.
++    :param sort_options: sort the options in the help page alphabetically
++        (case-insensitive) by their longest name. The help option is always
++        listed last. Only the help text is affected, not the order of
++        :attr:`params` or the order in which they are processed.
++
++    .. versionchanged:: 8.5.0
++        Added the ``sort_options`` parameter.
+ 
+     .. versionchanged:: 8.2
+         This is the base class for all commands, not ``BaseCommand``.
+@@ -1032,6 +1039,7 @@ class Command:
+     no_args_is_help: bool
+     hidden: bool
+     deprecated: bool | str
++    sort_options: bool
+ 
+     def __init__(
+         self,
+@@ -1047,6 +1055,7 @@ class Command:
+         no_args_is_help: bool = False,
+         hidden: bool = False,
+         deprecated: bool | str = False,
++        sort_options: bool | None = None,
+     ) -> None:
+         #: the name the command thinks it has.  Upon registering a command
+         #: on a :class:`Group` the group will default the command name
+@@ -1076,6 +1085,8 @@ class Command:
+         self.no_args_is_help = no_args_is_help
+         self.hidden = hidden
+         self.deprecated = deprecated
++        #: whether the options are sorted in the help page.
++        self.sort_options = sort_options
+ 
+     def to_info_dict(self, ctx: Context) -> dict[str, t.Any]:
+         return {
+@@ -1294,9 +1305,25 @@ class Command:
+                 formatter.write_text(text)
+ 
+     def format_options(self, ctx: Context, formatter: HelpFormatter) -> None:
+-        """Writes all the options into the formatter if they exist."""
++        """Writes all the options into the formatter if they exist.
++
++        If :attr:`sort_options` is enabled, options are sorted
++        case-insensitively by their longest name, with the help option last.
++        """
++        params = [p for p in self.get_params(ctx) if not isinstance(p, Argument)]
++
++        if self.sort_options:
++            help_option = self.get_help_option(ctx)
++            regular = [p for p in params if p is not help_option]
++            regular.sort(
++                key=lambda p: max(
++                    [*p.opts, *p.secondary_opts], key=len, default=""
++                ).lower()
++            )
++            params = regular + [p for p in params if p is help_option]
++
+         opts = []
+-        for param in self.get_params(ctx):
++        for param in params:
+             rv = param.get_help_record(ctx)
+             if rv is not None and not isinstance(param, Argument):
+                 opts.append(rv)

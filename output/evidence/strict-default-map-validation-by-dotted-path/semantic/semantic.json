@@ -1,0 +1,254 @@
+{
+ "cache_key": "5fd97c18c45864324979bd1bd2d373e108ab8bd21267ff18ac74a392beab3638",
+ "discarded": [],
+ "mutants": [
+  {
+   "description": "Strictness is not inherited from the parent context, so child contexts default to False",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -409,9 +409,7 @@\n         self.default_map = default_map\n \n         if strict_default_map is None:\n-            strict_default_map = (\n-                parent.strict_default_map if parent is not None else False\n-            )\n+            strict_default_map = False\n \n         #: If enabled, unknown keys in :attr:`default_map` raise a\n         #: :exc:`UsageError` once the parameters have been processed.\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s001",
+   "line": 412,
+   "mutated": "strict_default_map = False",
+   "original": "strict_default_map = ( / parent.strict_default_map if parent is not None else False / )",
+   "path": "src/click/core.py",
+   "source_file": "s001.py",
+   "source_sha256": "4c8d051accb641483d83ef2963b6c659343d5a3b84213acf6d0acffd44d7e93b",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "61789ccbb629ee2ee939503a936aa1b66bb0f0fdfbb72dcc80a2415f38fb8455",
+     "triage_b": "e42608b3af1e28f567bed2292eca6ef42f893a414ce90173bfc4cc89807e9c0c"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": null,
+      "reason": "unparsable: The mutant removes inheritance of `strict_default_map` from the parent context, so a child context now defaults to False. R4 requires that a child inherits the parent's setting when it is not given ex"
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutation stops child contexts from inheriting strictness, so with `default_map={'sub': {'colour': 'x'}}` and `strict_default_map=True` on the root group, invoking `['sub']` exits 0 instead of 2 with `Unknown default_map key 'sub.colour'`."
+     }
+    }
+   }
+  },
+  {
+   "description": "The dotted path includes the root command's own name",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -824,9 +824,12 @@\n             parts: list[str] = []\n             node: Context = self\n \n-            while node.parent is not None:\n+            while True:\n                 if node.info_name is not None:\n                     parts.append(node.info_name)\n+\n+                if node.parent is None:\n+                    break\n \n                 node = node.parent\n \n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s002",
+   "line": 827,
+   "mutated": "while True: /  / if node.parent is None: / break",
+   "original": "while node.parent is not None:",
+   "path": "src/click/core.py",
+   "source_file": "s002.py",
+   "source_sha256": "7b840915f56ac9dd739ed8ec5ba72d3e8d3a0d3111657a8cde1ca50d64104e1c",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "45dddde7a58914283c90fdfcdd7c03d969b31f8b279703f64c7b95e829746057",
+     "triage_b": "bbe955fb0b016ebc8dc238a127593a457946b35c0f558e1c4072c519f97a669f"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "The original loop stops before the root context, so the root's info_name is never added to the path, while the mutant also appends the root's info_name. With default_map={'sub': {'colour': 'x'}} and strict_default_map=True, invoked via CliRunner with root name 'cli', the original says \"Unknown default_map key 'sub.colour'\" and the mutant says \"'cli.sub.colour'\", which violates R3."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant includes the root context's `info_name` in the dotted path, so with a root group named `cli` and `default_map={'colour': 'x'}`, strict mode invoked with `[]` gives `Unknown default_map key 'cli.colour'` instead of the required `Unknown default_map key 'colour'`."
+     }
+    }
+   }
+  },
+  {
+   "description": "The dotted path is not reversed, so nested paths come out in the wrong order",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -830,7 +830,6 @@\n \n                 node = node.parent\n \n-            parts.reverse()\n             parts.append(str(key))\n             path = \".\".join(parts)\n             raise UsageError(f\"Unknown default_map key {path!r}\", self)\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s003",
+   "line": 833,
+   "mutated": "",
+   "original": "parts.reverse()",
+   "path": "src/click/core.py",
+   "source_file": "s003.py",
+   "source_sha256": "8513b573ce64f11cd7c5cb34714edf6fc31890fff4c85b4324975ff2716f2063",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "5caf801cb957cdf7de60eeafce2330fa5a94060a01f4387902092e38074e347a",
+     "triage_b": "4cd21f7529d32c979a8905ba595e11b8a1c4d0771eef72752200de54ef3b9225"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "The diff removes `parts.reverse()`, so for nesting two or more levels deep the path order flips. With root group -> group `a` -> command `b`, `default_map={'a': {'b': {'colour': 'x'}}}`, strict mode and invocation `['a','b']`, the original reports 'a.b.colour' but the mutant reports 'b.a.colour'. Single-level paths are unaffected."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant drops the reverse, so for a context two or more subcommand levels deep the dotted path is reversed. With root group `cli`, subgroup `a`, and sub-subcommand `b`, `default_map={'a': {'b': {'bad': 1}}}` and `strict_default_map=True`, invoking `['a', 'b']` gives `Unknown default_map key 'a.b.bad'` originally but `'b.a.bad'` under the mutant, a different stderr message."
+     }
+    }
+   }
+  },
+  {
+   "description": "Subcommand names are not accepted as valid keys for a group",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -814,7 +814,7 @@\n             if key in valid:\n                 continue\n \n-            if isinstance(command, Group):\n+            if False:\n                 if subcommands is None:\n                     subcommands = set(command.list_commands(self))\n \n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s004",
+   "line": 817,
+   "mutated": "if False:",
+   "original": "if isinstance(command, Group):",
+   "path": "src/click/core.py",
+   "source_file": "s004.py",
+   "source_sha256": "4468d86f283db1aa369a3b36737d85710651e855c8a93326d2a0cb9d167d1812",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "7a25dabd7b512fbbc09783051b6d48bac4e8f8997eae360fbabe99242a772cb1",
+     "triage_b": "08f73d5c9422fa8e0ce0295a8e1312cc16179c659cf2d0f490a0bfcd208ae543"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "With the mutation, a Group never treats its subcommand names as valid keys, so a strict-mode call with `default_map={'sub': {}}` and `['sub']` raises `Unknown default_map key 'sub'` and exits 2, where the original runs normally."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "With `strict_default_map=True`, a Group whose `default_map` contains a key naming one of its subcommands (e.g. root group with subcommand `sub`, `default_map={'sub': {}}`, invoked with `['sub']`) exits 0 in the original, but the mutant skips the subcommand-name check and raises a usage error (exit 2) or crashes on the `None` subcommand set."
+     }
+    }
+   }
+  },
+  {
+   "description": "Validation also runs in resilient parsing mode",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1443,8 +1443,7 @@\n             if value is UNSET:\n                 ctx.params[name] = None\n \n-        if not ctx.resilient_parsing:\n-            ctx._validate_default_map()\n+        ctx._validate_default_map()\n \n         if args and not ctx.allow_extra_args and not ctx.resilient_parsing:\n             ctx.fail(\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s005",
+   "line": 1446,
+   "mutated": "ctx._validate_default_map()",
+   "original": "if not ctx.resilient_parsing: / ctx._validate_default_map()",
+   "path": "src/click/core.py",
+   "source_file": "s005.py",
+   "source_sha256": "0580c6bfd4ef8f230f4d31916f87ad3675399109d3a6035b7cc8ef94b7fab921",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "7e990d923ded8b47730b497b7fd9eef35db8f0b94e134895fc90f0b6606f0796",
+     "triage_b": "5fb1f86ef3dc1bba30b05ea3a394c3b0a86acbf9353a4b516f872b8aebc446a1"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "The original skips `_validate_default_map()` when `ctx.resilient_parsing` is true, but the mutant always runs it. So `cmd.make_context('x', [], resilient_parsing=True, strict_default_map=True, default_map={'colour': 'x'})` returns normally in the original and raises UsageError in the mutant."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "Removing the `resilient_parsing` guard means a context created with `resilient_parsing=True` (as shell completion does) and `strict_default_map=True` now raises UsageError for an unknown key such as `colour`, whereas the original returns normally."
+     }
+    }
+   }
+  },
+  {
+   "description": "Valid parameter names exclude the help option, because get_params is replaced with the raw params list",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -807,7 +807,7 @@\n             return\n \n         command = self.command\n-        valid = {param.name for param in command.get_params(self)}\n+        valid = {param.name for param in command.params}\n         subcommands: set[str] | None = None\n \n         for key in self.default_map:\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s006",
+   "line": 810,
+   "mutated": "valid = {param.name for param in command.params}",
+   "original": "valid = {param.name for param in command.get_params(self)}",
+   "path": "src/click/core.py",
+   "source_file": "s006.py",
+   "source_sha256": "40b3fd49fe654d6d1c3afa03a94747bb4a12944932bea1e41c7243302a8ff629",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "8705339457ae6ed137715445d03728017a51d480d5033e93ca74fc4997dd7aa8",
+     "triage_b": "e05a76e5839f61a0cb257479e2e1bc5fc1962d24219afde974ef2ca73044d991"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "The original builds the valid set from `command.get_params(ctx)`, which includes the auto-added `--help` option named `help`, while the mutant uses only `command.params`; with `strict_default_map=True` and `default_map={'help': ...}`, the original accepts the key and the mutant raises `UsageError: Unknown default_map key 'help'` (exit code 2)."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "`get_params(self)` also returns the auto-generated `--help` option, whose name `help` is valid, while `command.params` omits it. So with `strict_default_map=True` and `default_map={'help': False}`, the original exits 0 but the mutant raises `UsageError` (exit 2) for the unknown key `help`."
+     }
+    }
+   }
+  },
+  {
+   "description": "A strict child created with an explicit False still inherits True from the parent (falsy check instead of None check)",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -408,7 +408,7 @@\n \n         self.default_map = default_map\n \n-        if strict_default_map is None:\n+        if not strict_default_map:\n             strict_default_map = (\n                 parent.strict_default_map if parent is not None else False\n             )\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s007",
+   "line": 411,
+   "mutated": "if not strict_default_map:",
+   "original": "if strict_default_map is None:",
+   "path": "src/click/core.py",
+   "source_file": "s007.py",
+   "source_sha256": "ff09bda87f4795300b52df523f909a0e52008ed493519ce9d0456212621ba723",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "6b58d00ef49b8737b044b30c1f0dbe30fcb6e981a2d95ac9770965d904ea7b73",
+     "triage_b": "b3fb8b34904eb74581b7571efb8e7b1e044e449cefb472d9f6c36ea4d3af48c2"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "An explicit `strict_default_map=False` on a child context under a strict parent is overridden by the mutant, which inherits True; the original keeps False. For example, with a strict root group, `default_map={'sub': {'colour': 'x'}}`, and `sub` having `context_settings={'strict_default_map': False}`, the original runs normally while the mutant exits with code 2."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutation makes an explicit `strict_default_map=False` be overridden by the parent's value. Take a root group with `strict_default_map=True`, `default_map={'sub': {'colour': 'x'}}`, and a subcommand `sub` whose `context_settings` sets `strict_default_map=False`. Invoking with `['sub']` exits 0 in the original (the child stays non-strict and ignores `colour`) but exits 2 with `Unknown default_map key 'sub.colour'` in the mutant."
+     }
+    }
+   }
+  },
+  {
+   "description": "Validation runs before the parameters are processed, ahead of the loop, so it is skipped when args fail early; here it moves after the extra-args check",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1443,9 +1443,6 @@\n             if value is UNSET:\n                 ctx.params[name] = None\n \n-        if not ctx.resilient_parsing:\n-            ctx._validate_default_map()\n-\n         if args and not ctx.allow_extra_args and not ctx.resilient_parsing:\n             ctx.fail(\n                 ngettext(\n@@ -1454,6 +1451,9 @@\n                     len(args),\n                 ).format(args=\" \".join(map(str, args)))\n             )\n+\n+        if not ctx.resilient_parsing:\n+            ctx._validate_default_map()\n \n         ctx.args = args\n         ctx._opt_prefixes.update(parser._opt_prefixes)\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s008",
+   "line": 1446,
+   "mutated": " / if not ctx.resilient_parsing: / ctx._validate_default_map()",
+   "original": "if not ctx.resilient_parsing: / ctx._validate_default_map() / ",
+   "path": "src/click/core.py",
+   "source_file": "s008.py",
+   "source_sha256": "79b10f9a181d138e52c36f692fbbe571e0dbb6fd1f92e1143d3a82cd720058e4",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "f5102dad0bdd48bd9af6fc6862224b09cd15fef5213eaafd28080c09acc85155",
+     "triage_b": "ee01859e0bd601cd5077b12241ee4ec0b96d6b0b06472b29462b9f98c8371960"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "The mutant moves `_validate_default_map()` after the extra-args check, so a plain command invoked with an unexpected extra argument and a bad key (e.g. `default_map={'colour': 'x'}`, `strict_default_map=True`, args `['extra']`) reports \"Got unexpected extra argument\" instead of \"Unknown default_map key 'colour'\"; both exit with code 2, but the stderr message differs."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant moves the default_map validation after the extra-arguments check, so for a command with `strict_default_map=True`, `default_map={'colour': 'x'}`, and invoked with `['extra']`, the original reports \"Unknown default_map key 'colour'\" while the mutant reports \"Got unexpected extra argument (extra)\", both with exit code 2 but different stderr."
+     }
+    }
+   }
+  }
+ ],
+ "provenance": {
+  "factory_commit": "f981b44829a8f1df9d654751640d956ea3731feb",
+  "factory_source_sha256": "5506fa5cf4de5503747b061966a507c8dcdb1d30632539521664cdaae220769f",
+  "generated_by": "live",
+  "package": "strict-default-map-validation-by-dotted-path",
+  "package_sha256": "18a56cbf8140c26b50d96a0fb2b10b86fd359ef1f2aed566e6a0d2b15c85fafb"
+ },
+ "runner": "live"
+}

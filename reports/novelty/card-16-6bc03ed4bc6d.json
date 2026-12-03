@@ -1,0 +1,62 @@
+{
+ "card_id": "card-16",
+ "new_names": [
+  "requires"
+ ],
+ "hits": {
+  "base": {
+   "requires": [
+    "docs/entry-points.md:62: requires = [\"flit_core<4\"]",
+    "docs/standalone-apps-briefcase.md:80: requires = [",
+    "docs/standalone-apps-nuitka.md:83: requires = [\"flit_core<4\"]",
+    "examples/aliases/pyproject.toml:14: requires = [\"flit_core<4\"]",
+    "examples/colors/pyproject.toml:14: requires = [\"flit_core<4\"]"
+   ]
+  },
+  "main": {
+   "requires": [
+    "docs/entry-points.md:62: requires = [\"flit_core<4\"]",
+    "docs/standalone-apps-briefcase.md:80: requires = [",
+    "docs/standalone-apps-nuitka.md:83: requires = [\"flit_core<4\"]",
+    "examples/aliases/pyproject.toml:14: requires = [\"flit_core<4\"]",
+    "examples/colors/pyproject.toml:14: requires = [\"flit_core<4\"]"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "requires": [
+    "click-contrib/click-option-group/pyproject.toml:2: requires = [\"hatchling\", \"hatch-vcs\"]",
+    "janluke/cloup/pyproject.toml:2: requires = [",
+    "janluke/cloup/src/cloup/_commands.py:916: requires: type[Any]",
+    "janluke/cloup/src/cloup/_commands.py:949: via `{info.requires.__name__}`.",
+    "kdeldycke/click-extra/click_extra/markdown/blocks.py:260: `mdformat-footnote` requires: it strips an HTML comment sitting on its"
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "Option requires (dependent options)",
+  "kind": "new",
+  "subsystem": "click.core.Option",
+  "behaviour_today": "There is no declarative way to say that one option needs another. Users write a callback to enforce it.",
+  "new_behaviour": "Option(requires=['other']) fails with UsageError \"Option '--x' requires '--other'.\" when this option was explicitly provided and 'other' was not. Provided means its parameter source is COMMANDLINE or ENVIRONMENT, so a default or default_map value does not trigger the check. The error is raised after all parameters are processed, so evaluation order does not matter. If the required option has a default but wasn't passed, the check still fails. An unknown name in requires raises a TypeError or a clear error at invoke time.",
+  "demo_command": "python -c \"import click\nfrom click.testing import CliRunner\n@click.command()\n@click.option('--user', requires=['password'])\n@click.option('--password', default='x')\ndef f(user,password): click.echo('ok')\nprint(CliRunner().invoke(f,['--user','a']).output)\"",
+  "target_mistake": "Validates inside the option's own callback during processing, so order-dependent lookups see the dependency as unprocessed. Or treats a default value or default_map value as 'provided' and fires the error wrongly.",
+  "touched_symbols": [
+   "click.core.Option.__init__",
+   "click.core.Parameter.handle_parse_result",
+   "click.core.Command.parse_args"
+  ],
+  "id": "card-16"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "card-16-6bc03ed4bc6d.json"
+}

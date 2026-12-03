@@ -1,0 +1,72 @@
+{
+ "checks": {
+  "baseline_passes": {
+   "detail": {},
+   "pass": true
+  },
+  "every_new_test_function_fails_a_stub": {
+   "detail": {},
+   "pass": true
+  },
+  "mutants_generated": {
+   "detail": {
+    "equivalent": 2,
+    "total": 22
+   },
+   "pass": true
+  },
+  "triaged_kill_rate_meets_threshold": {
+   "detail": {
+    "equivalent": 2,
+    "killed": 17,
+    "raw": 0.7727,
+    "survivors": [
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1041,3 +1041,3 @@\n     deprecated: bool | str\n-    sort_options: bool\n+    pass\n \n",
+      "family": "statement_deletion",
+      "id": "m001",
+      "line": 1042
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1319,3 +1319,3 @@\n                 key=lambda p: max(\n-                    [*p.opts, *p.secondary_opts], key=len, default=\"\"\n+                    [*p.opts, *p.secondary_opts], key=len, default='x'\n                 ).lower()\n",
+      "family": "constant_swap",
+      "id": "m013",
+      "line": 1320
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1317,7 +1317,7 @@\n             regular = [p for p in params if p is not help_option]\n             regular.sort(\n                 key=lambda p: max(\n-                    [*p.opts, *p.secondary_opts], key=len, default=\"\"\n+                    [*p.secondary_opts, *p.opts], key=len, default=\"\"\n                 ).lower()\n             )\n             params = regular + [p for p in params if p is help_option]\n",
+      "family": "semantic",
+      "id": "s007",
+      "line": 1320
+     }
+    ],
+    "total": 22,
+    "triaged": 0.85
+   },
+   "pass": false
+  }
+ },
+ "gate": "G7",
+ "pass": false,
+ "provenance": {
+  "factory_commit": "f981b44829a8f1df9d654751640d956ea3731feb",
+  "factory_source_sha256": "5506fa5cf4de5503747b061966a507c8dcdb1d30632539521664cdaae220769f",
+  "generated_by": "live",
+  "inputs": {
+   "semantic/s001.py": "7a7df797af168587c8e0080e345f26d1f53e884f09f248df1aea1324834f1d9e",
+   "semantic/s002.py": "f53b508056a73021923ac6d5cd3eb151a0a4365f2490d0aaeceffdd04801173d",
+   "semantic/s003.py": "c54ba2786790267c2856f7fbfe55d10fd53950d5c608a2f37c8a6e30dc12b13f",
+   "semantic/s004.py": "0b7c7c4e604df85370b24fd06cb30e79c3d96b614d60a3f079f41b45a18e67e6",
+   "semantic/s005.py": "d3b7570cb778a6ce756e11f0f83ad505e61d04cf19ebf049f3fbf4e0015f1448",
+   "semantic/s006.py": "4f82e8efe425c0c648be892bd4ad0763a415035c44b2d6f8de3959304fb31c87",
+   "semantic/s007.py": "f2e4b071b712372bbbc260cd3fcf9005c2edc3bf1b3976a31aa241bbf2a067f3",
+   "semantic/semantic.json": "73d7cead3bac19e097b65e0d83aeef4e0c3d1987c6520cea8588eada79c11200"
+  },
+  "package": "alphabetical-option-help-ordering",
+  "package_sha256": "73ea20c327efa549de62088d1f8ba10779b8b8467d82122102e1f0dcee2ac1c0"
+ },
+ "scores": {
+  "raw": 0.7727,
+  "triaged": 0.85
+ }
+}

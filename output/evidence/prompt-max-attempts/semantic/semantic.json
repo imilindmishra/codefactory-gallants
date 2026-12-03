@@ -1,0 +1,230 @@
+{
+ "cache_key": "04f0b8858719b512071dc222e5e709df913c360abe17d427996d742e65b44dd4",
+ "discarded": [
+  {
+   "description": "prompt() skips the ValueError check for max_attempts=0 because the guard is truthiness-based",
+   "id": "s001",
+   "reason": "src/click/termui.py: SEARCH text matches 0 times (must match once)"
+  }
+ ],
+ "mutants": [
+  {
+   "description": "off-by-one, Abort is raised only after N+1 invalid answers",
+   "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -254,7 +254,7 @@\n         nonlocal failed_attempts\n         failed_attempts += 1\n \n-        if max_attempts is not None and failed_attempts >= max_attempts:\n+        if max_attempts is not None and failed_attempts > max_attempts:\n             raise Abort()\n \n     def prompt_func(text: str) -> str:\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s002",
+   "line": 257,
+   "mutated": "if max_attempts is not None and failed_attempts > max_attempts:",
+   "original": "if max_attempts is not None and failed_attempts >= max_attempts:",
+   "path": "src/click/termui.py",
+   "source_file": "s002.py",
+   "source_sha256": "4e87b2a1450dfddb1df028ad0e95d6b528961510e12cf77b905c133a14237e62",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "b5d5c7b7c5d2385e66a926b9b9b06e7687322bbc32222aafb87d6fe57ce618b7",
+     "triage_b": "9b5a30a9040aa87b0126f7f20d6b8d6891a711d05857a2a98ec3973416945b96"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "The mutant tolerates N+1 invalid answers instead of N: with `max_attempts=2` and an int prompt fed `a\\nb\\n5\\n`, the original raises Abort after `b`, while the mutant goes on to read `5` and returns it."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "With max_attempts=2 and input `a\nb\n5\n` for an int prompt, the original raises Abort after the second bad answer, but the mutant (`>` instead of `>=`) allows a third attempt and returns 5."
+     }
+    }
+   }
+  },
+  {
+   "description": "error messages still follow the err flag when max_attempts is set, so they go to stdout with err=False",
+   "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -247,7 +247,7 @@\n         raise ValueError(\"'max_attempts' must be at least 1 or None.\")\n \n     # With a cap on attempts, errors always go to stderr.\n-    error_err = True if max_attempts is not None else err\n+    error_err = err\n     failed_attempts = 0\n \n     def register_failure() -> None:\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s003",
+   "line": 250,
+   "mutated": "error_err = err",
+   "original": "error_err = True if max_attempts is not None else err",
+   "path": "src/click/termui.py",
+   "source_file": "s003.py",
+   "source_sha256": "f6a0c1d3fad38f3f7ac67367159c1eccddd177945e31e13753b9d97f64357ce4",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "f51449b2298ace1954166d060ce7260fc2a06b78c9cd6e911c26dea683a55dd2",
+     "triage_b": "1a4376ae57f0024475aef13014667af580316f764086bd4bf220466abbdddc75"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "With max_attempts set and err=False (the default), an invalid answer such as 'a' for an int prompt now prints 'Error: ...' to stdout instead of stderr, which violates R3."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "With max_attempts set and err=False, the original writes each 'Error: ...' line to stderr (R3) but the mutant writes it to stdout; e.g. click.prompt('x', type=int, max_attempts=2) with input 'a\\nb\\n' sends the error messages to stdout under the mutant, which a caller can observe via result.stdout versus result.stderr."
+     }
+    }
+   }
+  },
+  {
+   "description": "the Abort is raised before the Error message is echoed, so the last error message is lost",
+   "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -297,8 +297,8 @@\n             result = value_proc(value)\n         except UsageError as e:\n             message = _mask_hidden_input(e.message, value) if hide_input else e.message\n+            register_failure()\n             echo(_(\"Error: {message}\").format(message=message), err=error_err)\n-            register_failure()\n             continue\n         if not confirmation_prompt:\n             return result\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s004",
+   "line": 300,
+   "mutated": "register_failure()",
+   "original": "register_failure()",
+   "path": "src/click/termui.py",
+   "source_file": "s004.py",
+   "source_sha256": "2a819e43c1cee58bac944b7524ff97f44cab5444d2e46e41e3b10f5118aec0ab",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "50b934a70129a1e57edca12a3a858221a9f42dffa270bb3c23b02fd662b1b84d",
+     "triage_b": "db39dd5d17fd0c7ba433fa4eb6ced219f5abfcd45ac358b8759e0771ed339474"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "Assuming `register_failure()` raises `Abort` once the cap is reached (its body is not shown in the diff), the mutant calls it before `echo`, so the last `Error: ...` message is never written. With `max_attempts=2` and input `a\\nb\\n` on an int prompt, the original prints two error messages to stderr before aborting and the mutant prints only one, which violates R3."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "If `register_failure()` raises `Abort` once the limit is reached, the mutant skips the `Error:` echo for the final bad answer. With `max_attempts=2` and input `a\nb\n` for an int prompt, the original writes two `Error:` lines to stderr before aborting, while the mutant writes only one."
+     }
+    }
+   }
+  },
+  {
+   "description": "a confirmation mismatch is not counted as a failed attempt",
+   "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -310,7 +310,6 @@\n         if value == value2:\n             return result\n         echo(_(\"Error: The two entered values do not match.\"), err=error_err)\n-        register_failure()\n \n \n def confirm(\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s005",
+   "line": 313,
+   "mutated": "",
+   "original": "register_failure()",
+   "path": "src/click/termui.py",
+   "source_file": "s005.py",
+   "source_sha256": "8c035c43724603f9f22fe9c7897802ecb9b71651635b1798dc4e31b1b925b602",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "972132a6883ece667b1ee02a95944e97e4a1525dc9af8c2b8c85f6cc22f710d2",
+     "triage_b": "5ac01d07b9507538181526036566b819b5ae6de780f435dbac85f99232eb67b9"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "The mutant stops counting a confirmation-prompt mismatch as a failed attempt, so `prompt(confirmation_prompt=True, max_attempts=1)` with input `a\\nb\\nc\\nc\\n` aborts after the first mismatch in the original but returns `'c'` in the mutant. The instruction does not say outright that a mismatch is an invalid answer, so this rests on the likely original implementation, which I inferred rather than saw."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant drops the `register_failure()` call on a confirmation mismatch, so mismatches no longer count toward `max_attempts`. With `click.prompt('x', confirmation_prompt=True, max_attempts=1)` and input `a\nb\nc\nc\n`, the original raises `Abort` after the first mismatch, while the mutant keeps asking and returns `'c'`."
+     }
+    }
+   }
+  },
+  {
+   "description": "error output is redirected to stderr only when max_attempts is None, which inverts the condition",
+   "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -247,7 +247,7 @@\n         raise ValueError(\"'max_attempts' must be at least 1 or None.\")\n \n     # With a cap on attempts, errors always go to stderr.\n-    error_err = True if max_attempts is not None else err\n+    error_err = True if max_attempts is None else err\n     failed_attempts = 0\n \n     def register_failure() -> None:\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s006",
+   "line": 250,
+   "mutated": "error_err = True if max_attempts is None else err",
+   "original": "error_err = True if max_attempts is not None else err",
+   "path": "src/click/termui.py",
+   "source_file": "s006.py",
+   "source_sha256": "66ef1e5e67704e55cbaf3a3f3bda14e49038a516d4c873ded875c7cb3b78ff46",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "7552e7266a5286e3a06970a508cd0147a157057482b48000c0e30f2b67930dc8",
+     "triage_b": "3ef9e4a14395eba431947b3f6df5332a5d290f95a8f3a78dee1062d8d5675c75"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "The condition is inverted: with max_attempts=None and err=False the original prints 'Error: ...' to stdout but the mutant prints it to stderr; with max_attempts=2 and err=False the original uses stderr but the mutant uses stdout."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "With max_attempts omitted (None) and err=False, the original writes the 'Error: ...' message to stdout but the mutant sends it to stderr; for example, `click.prompt('x', type=int)` with input `a\n5\n` puts the error on a different stream, violating R6."
+     }
+    }
+   }
+  },
+  {
+   "description": "Option accepts max_attempts=0 because the validation threshold is wrong",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3027,7 +3027,7 @@\n         self.confirmation_prompt = confirmation_prompt\n         self.prompt_required = prompt_required\n \n-        if max_attempts is not None and max_attempts < 1:\n+        if max_attempts is not None and max_attempts < 0:\n             raise ValueError(\"'max_attempts' must be at least 1 or None.\")\n \n         #: Maximum number of consecutive invalid answers when prompting.\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s007",
+   "line": 3030,
+   "mutated": "if max_attempts is not None and max_attempts < 0:",
+   "original": "if max_attempts is not None and max_attempts < 1:",
+   "path": "src/click/core.py",
+   "source_file": "s007.py",
+   "source_sha256": "3e867398c5a9506311fe9b42d4c52981aefb847302145e4566826790022bb804",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "a97659c61ee7126b7cbeec0c0804c7fab47cc631757b46e9fe76608185727e44",
+     "triage_b": "6a5de7e43cb29aaf6ef22be0680a1ee4a28ef5851d7c76bb742e3fe14356e5fd"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "`click.Option('--n', prompt=True, max_attempts=0)` raises ValueError at construction in the original, but the mutant's `< 0` check lets it through; if `--n` is supplied on the command line, `prompt()` never runs and no error ever appears."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "`click.Option(['--n'], prompt=True, type=int, max_attempts=0)` raises `ValueError` at construction in the original, but with the mutant it constructs silently and only fails later when `prompt()` runs its own `max_attempts < 1` check, so the exception timing differs."
+     }
+    }
+   }
+  },
+  {
+   "description": "prompt_for_value does not pass max_attempts through to prompt()",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3556,7 +3556,7 @@\n             show_choices=self.show_choices,\n             confirmation_prompt=self.confirmation_prompt,\n             value_proc=lambda x: self.process_value(ctx, x),\n-            max_attempts=self.max_attempts,\n+            max_attempts=None,\n             **prompt_kwargs,\n         )\n \n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s008",
+   "line": 3559,
+   "mutated": "max_attempts=None,",
+   "original": "max_attempts=self.max_attempts,",
+   "path": "src/click/core.py",
+   "source_file": "s008.py",
+   "source_sha256": "28368fb740f7b8cbeaa936851621111b354df4fdea5ac512ad65dbfb108790ea",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "5db2ea432a371762536c2ee9e9b07d30b1cb6453ef96d731689c2d683c11a5e7",
+     "triage_b": "872ea2648ac4315b77766c0744dc9bbf007ebac06ee37c086f15958a10052c74"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "With @click.option('--n', prompt=True, type=int, max_attempts=2) and input 'a\\nb\\n5\\n', the original aborts after the second bad answer, but the mutant ignores the cap and accepts 5."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "With `@click.option('--n', prompt=True, type=int, max_attempts=2)` and input `a\nb\n5\n`, the original aborts after the second bad answer (exit code 1, `Aborted!`), but the mutant ignores the option's cap, re-asks, reads `5`, and the command succeeds."
+     }
+    }
+   }
+  }
+ ],
+ "provenance": {
+  "factory_commit": "f981b44829a8f1df9d654751640d956ea3731feb",
+  "factory_source_sha256": "5506fa5cf4de5503747b061966a507c8dcdb1d30632539521664cdaae220769f",
+  "generated_by": "live",
+  "package": "prompt-max-attempts",
+  "package_sha256": "8dbeb7fd0f5c9103448c264fb2793474b59094a0bd8bb9c00af192c01edd194d"
+ },
+ "runner": "live"
+}

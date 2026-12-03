@@ -1,0 +1,806 @@
+{
+ "baseline": {
+  "tests/test_factory_sort_commands.py::test_r1_decorator_forwards_keyword": "passed",
+  "tests/test_factory_sort_commands.py::test_r1_explicit_true_sorted": "passed",
+  "tests/test_factory_sort_commands.py::test_r1_group_method_forwards_keyword": "passed",
+  "tests/test_factory_sort_commands.py::test_r1_init_stores_attribute": "passed",
+  "tests/test_factory_sort_commands.py::test_r2_add_command_keeps_order": "passed",
+  "tests/test_factory_sort_commands.py::test_r2_constructor_commands_keep_order": "passed",
+  "tests/test_factory_sort_commands.py::test_r2_decorators_keep_call_order": "passed",
+  "tests/test_factory_sort_commands.py::test_r2_mixed_registration_styles": "passed",
+  "tests/test_factory_sort_commands.py::test_r2_property_random_group_orders": "passed",
+  "tests/test_factory_sort_commands.py::test_r3_help_hidden_omitted": "passed",
+  "tests/test_factory_sort_commands.py::test_r3_help_registration_order": "passed",
+  "tests/test_factory_sort_commands.py::test_r4_completion_prefix_filter_keeps_order": "passed",
+  "tests/test_factory_sort_commands.py::test_r4_completion_registration_order": "passed",
+  "tests/test_factory_sort_commands.py::test_r5_accepts_option_and_attribute": "passed",
+  "tests/test_factory_sort_commands.py::test_r5_duplicate_listed_once_at_first_position": "passed",
+  "tests/test_factory_sort_commands.py::test_r5_own_commands_first": "passed",
+  "tests/test_factory_sort_commands.py::test_r5_property_random_collection_union": "passed",
+  "tests/test_factory_sort_commands.py::test_r5_union_first_seen_order": "passed",
+  "tests/test_factory_sort_commands.py::test_r6_collection_default_sorts_unsorted_sources": "passed",
+  "tests/test_factory_sort_commands.py::test_r6_collection_unsorted_overrides_sorted_sources": "passed",
+  "tests/test_factory_sort_commands.py::test_r6_collection_unsorted_with_unsorted_source_and_own": "passed",
+  "tests/test_factory_sort_commands.py::test_r7_completion_alphabetical": "passed",
+  "tests/test_factory_sort_commands.py::test_r7_default_list_commands_sorted": "passed",
+  "tests/test_factory_sort_commands.py::test_r7_help_alphabetical": "passed",
+  "tests/test_factory_sort_commands.py::test_r8_collection_default_sorted_union": "passed",
+  "tests/test_factory_sort_commands.py::test_r8_collection_default_with_sorted_sources": "passed"
+ },
+ "mutants": [
+  {
+   "col": 30,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1740,3 +1740,3 @@\n         result_callback: t.Callable[..., t.Any] | None = None,\n-        sort_commands: bool = True,\n+        sort_commands: bool = False,\n         **kwargs: t.Any,\n",
+   "equivalent": null,
+   "family": "constant_swap",
+   "id": "m001",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_sort_commands.py::test_r1_decorator_forwards_keyword",
+    "tests/test_factory_sort_commands.py::test_r1_group_method_forwards_keyword",
+    "tests/test_factory_sort_commands.py::test_r2_property_random_group_orders",
+    "tests/test_factory_sort_commands.py::test_r5_property_random_collection_union",
+    "tests/test_factory_sort_commands.py::test_r6_collection_default_sorts_unsorted_sources",
+    "tests/test_factory_sort_commands.py::test_r7_completion_alphabetical",
+    "tests/test_factory_sort_commands.py::test_r7_default_list_commands_sorted",
+    "tests/test_factory_sort_commands.py::test_r7_help_alphabetical",
+    "tests/test_factory_sort_commands.py::test_r8_collection_default_sorted_union",
+    "tests/test_factory_sort_commands.py::test_r8_collection_default_with_sorted_sources"
+   ],
+   "line": 1741,
+   "mutated": "False",
+   "original": "True",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 8,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1748,3 +1748,3 @@\n         #: registered. This affects the help page and shell completion.\n-        self.sort_commands: bool = sort_commands\n+        pass\n \n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m002",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_sort_commands.py::test_r1_decorator_forwards_keyword",
+    "tests/test_factory_sort_commands.py::test_r1_explicit_true_sorted",
+    "tests/test_factory_sort_commands.py::test_r1_group_method_forwards_keyword",
+    "tests/test_factory_sort_commands.py::test_r1_init_stores_attribute",
+    "tests/test_factory_sort_commands.py::test_r2_add_command_keeps_order",
+    "tests/test_factory_sort_commands.py::test_r2_constructor_commands_keep_order",
+    "tests/test_factory_sort_commands.py::test_r2_decorators_keep_call_order",
+    "tests/test_factory_sort_commands.py::test_r2_mixed_registration_styles",
+    "tests/test_factory_sort_commands.py::test_r2_property_random_group_orders",
+    "tests/test_factory_sort_commands.py::test_r3_help_hidden_omitted",
+    "tests/test_factory_sort_commands.py::test_r3_help_registration_order",
+    "tests/test_factory_sort_commands.py::test_r4_completion_prefix_filter_keeps_order",
+    "tests/test_factory_sort_commands.py::test_r4_completion_registration_order",
+    "tests/test_factory_sort_commands.py::test_r5_accepts_option_and_attribute",
+    "tests/test_factory_sort_commands.py::test_r5_duplicate_listed_once_at_first_position",
+    "tests/test_factory_sort_commands.py::test_r5_own_commands_first",
+    "tests/test_factory_sort_commands.py::test_r5_property_random_collection_union",
+    "tests/test_factory_sort_commands.py::test_r5_union_first_seen_order",
+    "tests/test_factory_sort_commands.py::test_r6_collection_default_sorts_unsorted_sources",
+    "tests/test_factory_sort_commands.py::test_r6_collection_unsorted_overrides_sorted_sources",
+    "tests/test_factory_sort_commands.py::test_r6_collection_unsorted_with_unsorted_source_and_own",
+    "tests/test_factory_sort_commands.py::test_r7_completion_alphabetical",
+    "tests/test_factory_sort_commands.py::test_r7_default_list_commands_sorted",
+    "tests/test_factory_sort_commands.py::test_r7_help_alphabetical",
+    "tests/test_factory_sort_commands.py::test_r8_collection_default_sorted_union",
+    "tests/test_factory_sort_commands.py::test_r8_collection_default_with_sorted_sources"
+   ],
+   "line": 1749,
+   "mutated": "pass",
+   "original": "self.sort_commands: bool = sort_commands",
+   "path": "src/click/core.py",
+   "stub": true
+  },
+  {
+   "col": 8,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1972,3 +1972,3 @@\n         \"\"\"Returns a list of subcommand names in the order they should appear.\"\"\"\n-        if self.sort_commands:\n+        if not self.sort_commands:\n             return sorted(self.commands)\n",
+   "equivalent": null,
+   "family": "boolean_negation",
+   "id": "m003",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_sort_commands.py::test_r1_explicit_true_sorted",
+    "tests/test_factory_sort_commands.py::test_r2_add_command_keeps_order",
+    "tests/test_factory_sort_commands.py::test_r2_constructor_commands_keep_order",
+    "tests/test_factory_sort_commands.py::test_r2_decorators_keep_call_order",
+    "tests/test_factory_sort_commands.py::test_r2_mixed_registration_styles",
+    "tests/test_factory_sort_commands.py::test_r2_property_random_group_orders",
+    "tests/test_factory_sort_commands.py::test_r3_help_hidden_omitted",
+    "tests/test_factory_sort_commands.py::test_r3_help_registration_order",
+    "tests/test_factory_sort_commands.py::test_r4_completion_prefix_filter_keeps_order",
+    "tests/test_factory_sort_commands.py::test_r4_completion_registration_order",
+    "tests/test_factory_sort_commands.py::test_r5_duplicate_listed_once_at_first_position",
+    "tests/test_factory_sort_commands.py::test_r5_own_commands_first",
+    "tests/test_factory_sort_commands.py::test_r5_property_random_collection_union",
+    "tests/test_factory_sort_commands.py::test_r5_union_first_seen_order",
+    "tests/test_factory_sort_commands.py::test_r6_collection_unsorted_overrides_sorted_sources",
+    "tests/test_factory_sort_commands.py::test_r6_collection_unsorted_with_unsorted_source_and_own",
+    "tests/test_factory_sort_commands.py::test_r7_completion_alphabetical",
+    "tests/test_factory_sort_commands.py::test_r7_default_list_commands_sorted",
+    "tests/test_factory_sort_commands.py::test_r7_help_alphabetical"
+   ],
+   "line": 1973,
+   "mutated": "not self.sort_commands",
+   "original": "self.sort_commands",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 12,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1973,3 +1973,3 @@\n         if self.sort_commands:\n-            return sorted(self.commands)\n+            return None\n \n",
+   "equivalent": null,
+   "family": "return_replacement",
+   "id": "m004",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_sort_commands.py::test_r1_explicit_true_sorted",
+    "tests/test_factory_sort_commands.py::test_r2_property_random_group_orders",
+    "tests/test_factory_sort_commands.py::test_r5_property_random_collection_union",
+    "tests/test_factory_sort_commands.py::test_r6_collection_default_sorts_unsorted_sources",
+    "tests/test_factory_sort_commands.py::test_r6_collection_unsorted_overrides_sorted_sources",
+    "tests/test_factory_sort_commands.py::test_r7_completion_alphabetical",
+    "tests/test_factory_sort_commands.py::test_r7_default_list_commands_sorted",
+    "tests/test_factory_sort_commands.py::test_r7_help_alphabetical",
+    "tests/test_factory_sort_commands.py::test_r8_collection_default_sorted_union",
+    "tests/test_factory_sort_commands.py::test_r8_collection_default_with_sorted_sources"
+   ],
+   "line": 1974,
+   "mutated": "return None",
+   "original": "return sorted(self.commands)",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 12,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1973,3 +1973,3 @@\n         if self.sort_commands:\n-            return sorted(self.commands)\n+            return []\n \n",
+   "equivalent": null,
+   "family": "return_replacement",
+   "id": "m005",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_sort_commands.py::test_r1_explicit_true_sorted",
+    "tests/test_factory_sort_commands.py::test_r2_property_random_group_orders",
+    "tests/test_factory_sort_commands.py::test_r5_property_random_collection_union",
+    "tests/test_factory_sort_commands.py::test_r6_collection_unsorted_overrides_sorted_sources",
+    "tests/test_factory_sort_commands.py::test_r7_completion_alphabetical",
+    "tests/test_factory_sort_commands.py::test_r7_default_list_commands_sorted",
+    "tests/test_factory_sort_commands.py::test_r7_help_alphabetical",
+    "tests/test_factory_sort_commands.py::test_r8_collection_default_sorted_union",
+    "tests/test_factory_sort_commands.py::test_r8_collection_default_with_sorted_sources"
+   ],
+   "line": 1974,
+   "mutated": "return []",
+   "original": "return sorted(self.commands)",
+   "path": "src/click/core.py",
+   "stub": true
+  },
+  {
+   "col": 12,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1973,3 +1973,3 @@\n         if self.sort_commands:\n-            return sorted(self.commands)\n+            pass\n \n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m006",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_sort_commands.py::test_r1_explicit_true_sorted",
+    "tests/test_factory_sort_commands.py::test_r2_property_random_group_orders",
+    "tests/test_factory_sort_commands.py::test_r6_collection_unsorted_overrides_sorted_sources",
+    "tests/test_factory_sort_commands.py::test_r7_completion_alphabetical",
+    "tests/test_factory_sort_commands.py::test_r7_default_list_commands_sorted",
+    "tests/test_factory_sort_commands.py::test_r7_help_alphabetical"
+   ],
+   "line": 1974,
+   "mutated": "pass",
+   "original": "return sorted(self.commands)",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 8,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1975,3 +1975,3 @@\n \n-        return list(self.commands)\n+        return None\n \n",
+   "equivalent": null,
+   "family": "return_replacement",
+   "id": "m007",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_sort_commands.py::test_r2_add_command_keeps_order",
+    "tests/test_factory_sort_commands.py::test_r2_constructor_commands_keep_order",
+    "tests/test_factory_sort_commands.py::test_r2_decorators_keep_call_order",
+    "tests/test_factory_sort_commands.py::test_r2_mixed_registration_styles",
+    "tests/test_factory_sort_commands.py::test_r2_property_random_group_orders",
+    "tests/test_factory_sort_commands.py::test_r3_help_hidden_omitted",
+    "tests/test_factory_sort_commands.py::test_r3_help_registration_order",
+    "tests/test_factory_sort_commands.py::test_r4_completion_prefix_filter_keeps_order",
+    "tests/test_factory_sort_commands.py::test_r4_completion_registration_order",
+    "tests/test_factory_sort_commands.py::test_r5_duplicate_listed_once_at_first_position",
+    "tests/test_factory_sort_commands.py::test_r5_own_commands_first",
+    "tests/test_factory_sort_commands.py::test_r5_property_random_collection_union",
+    "tests/test_factory_sort_commands.py::test_r5_union_first_seen_order",
+    "tests/test_factory_sort_commands.py::test_r6_collection_default_sorts_unsorted_sources",
+    "tests/test_factory_sort_commands.py::test_r6_collection_unsorted_overrides_sorted_sources",
+    "tests/test_factory_sort_commands.py::test_r6_collection_unsorted_with_unsorted_source_and_own"
+   ],
+   "line": 1976,
+   "mutated": "return None",
+   "original": "return list(self.commands)",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 8,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1975,3 +1975,3 @@\n \n-        return list(self.commands)\n+        return []\n \n",
+   "equivalent": null,
+   "family": "return_replacement",
+   "id": "m008",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_sort_commands.py::test_r2_add_command_keeps_order",
+    "tests/test_factory_sort_commands.py::test_r2_constructor_commands_keep_order",
+    "tests/test_factory_sort_commands.py::test_r2_decorators_keep_call_order",
+    "tests/test_factory_sort_commands.py::test_r2_mixed_registration_styles",
+    "tests/test_factory_sort_commands.py::test_r2_property_random_group_orders",
+    "tests/test_factory_sort_commands.py::test_r3_help_hidden_omitted",
+    "tests/test_factory_sort_commands.py::test_r3_help_registration_order",
+    "tests/test_factory_sort_commands.py::test_r4_completion_prefix_filter_keeps_order",
+    "tests/test_factory_sort_commands.py::test_r4_completion_registration_order",
+    "tests/test_factory_sort_commands.py::test_r5_duplicate_listed_once_at_first_position",
+    "tests/test_factory_sort_commands.py::test_r5_own_commands_first",
+    "tests/test_factory_sort_commands.py::test_r5_property_random_collection_union",
+    "tests/test_factory_sort_commands.py::test_r5_union_first_seen_order",
+    "tests/test_factory_sort_commands.py::test_r6_collection_default_sorts_unsorted_sources",
+    "tests/test_factory_sort_commands.py::test_r6_collection_unsorted_with_unsorted_source_and_own"
+   ],
+   "line": 1976,
+   "mutated": "return []",
+   "original": "return list(self.commands)",
+   "path": "src/click/core.py",
+   "stub": true
+  },
+  {
+   "col": 8,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1975,3 +1975,3 @@\n \n-        return list(self.commands)\n+        pass\n \n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m009",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_sort_commands.py::test_r2_add_command_keeps_order",
+    "tests/test_factory_sort_commands.py::test_r2_constructor_commands_keep_order",
+    "tests/test_factory_sort_commands.py::test_r2_decorators_keep_call_order",
+    "tests/test_factory_sort_commands.py::test_r2_mixed_registration_styles",
+    "tests/test_factory_sort_commands.py::test_r2_property_random_group_orders",
+    "tests/test_factory_sort_commands.py::test_r3_help_hidden_omitted",
+    "tests/test_factory_sort_commands.py::test_r3_help_registration_order",
+    "tests/test_factory_sort_commands.py::test_r4_completion_prefix_filter_keeps_order",
+    "tests/test_factory_sort_commands.py::test_r4_completion_registration_order",
+    "tests/test_factory_sort_commands.py::test_r5_duplicate_listed_once_at_first_position",
+    "tests/test_factory_sort_commands.py::test_r5_own_commands_first",
+    "tests/test_factory_sort_commands.py::test_r5_property_random_collection_union",
+    "tests/test_factory_sort_commands.py::test_r5_union_first_seen_order",
+    "tests/test_factory_sort_commands.py::test_r6_collection_default_sorts_unsorted_sources",
+    "tests/test_factory_sort_commands.py::test_r6_collection_unsorted_overrides_sorted_sources",
+    "tests/test_factory_sort_commands.py::test_r6_collection_unsorted_with_unsorted_source_and_own"
+   ],
+   "line": 1976,
+   "mutated": "pass",
+   "original": "return list(self.commands)",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 8,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -2201,3 +2201,3 @@\n         # collection's own commands come first, then each source in order.\n-        rv: dict[str, None] = dict.fromkeys(super().list_commands(ctx))\n+        pass\n \n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m010",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_sort_commands.py::test_r5_duplicate_listed_once_at_first_position",
+    "tests/test_factory_sort_commands.py::test_r5_own_commands_first",
+    "tests/test_factory_sort_commands.py::test_r5_property_random_collection_union",
+    "tests/test_factory_sort_commands.py::test_r5_union_first_seen_order",
+    "tests/test_factory_sort_commands.py::test_r6_collection_default_sorts_unsorted_sources",
+    "tests/test_factory_sort_commands.py::test_r6_collection_unsorted_overrides_sorted_sources",
+    "tests/test_factory_sort_commands.py::test_r6_collection_unsorted_with_unsorted_source_and_own",
+    "tests/test_factory_sort_commands.py::test_r8_collection_default_sorted_union",
+    "tests/test_factory_sort_commands.py::test_r8_collection_default_with_sorted_sources"
+   ],
+   "line": 2202,
+   "mutated": "pass",
+   "original": "rv: dict[str, None] = dict.fromkeys(super().list_commands(ctx))",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 12,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -2204,3 +2204,3 @@\n         for source in self.sources:\n-            rv.update(dict.fromkeys(source.list_commands(ctx)))\n+            pass\n \n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m011",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_sort_commands.py::test_r5_duplicate_listed_once_at_first_position",
+    "tests/test_factory_sort_commands.py::test_r5_own_commands_first",
+    "tests/test_factory_sort_commands.py::test_r5_property_random_collection_union",
+    "tests/test_factory_sort_commands.py::test_r5_union_first_seen_order",
+    "tests/test_factory_sort_commands.py::test_r6_collection_default_sorts_unsorted_sources",
+    "tests/test_factory_sort_commands.py::test_r6_collection_unsorted_overrides_sorted_sources",
+    "tests/test_factory_sort_commands.py::test_r6_collection_unsorted_with_unsorted_source_and_own",
+    "tests/test_factory_sort_commands.py::test_r8_collection_default_sorted_union",
+    "tests/test_factory_sort_commands.py::test_r8_collection_default_with_sorted_sources"
+   ],
+   "line": 2205,
+   "mutated": "pass",
+   "original": "rv.update(dict.fromkeys(source.list_commands(ctx)))",
+   "path": "src/click/core.py",
+   "stub": true
+  },
+  {
+   "col": 8,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -2208,3 +2208,3 @@\n         # result, whatever the sources use.\n-        if self.sort_commands:\n+        if not self.sort_commands:\n             return sorted(rv)\n",
+   "equivalent": null,
+   "family": "boolean_negation",
+   "id": "m012",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_sort_commands.py::test_r5_duplicate_listed_once_at_first_position",
+    "tests/test_factory_sort_commands.py::test_r5_own_commands_first",
+    "tests/test_factory_sort_commands.py::test_r5_property_random_collection_union",
+    "tests/test_factory_sort_commands.py::test_r5_union_first_seen_order",
+    "tests/test_factory_sort_commands.py::test_r6_collection_default_sorts_unsorted_sources",
+    "tests/test_factory_sort_commands.py::test_r6_collection_unsorted_overrides_sorted_sources",
+    "tests/test_factory_sort_commands.py::test_r6_collection_unsorted_with_unsorted_source_and_own",
+    "tests/test_factory_sort_commands.py::test_r8_collection_default_sorted_union",
+    "tests/test_factory_sort_commands.py::test_r8_collection_default_with_sorted_sources"
+   ],
+   "line": 2209,
+   "mutated": "not self.sort_commands",
+   "original": "self.sort_commands",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 12,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -2209,3 +2209,3 @@\n         if self.sort_commands:\n-            return sorted(rv)\n+            return None\n \n",
+   "equivalent": null,
+   "family": "return_replacement",
+   "id": "m013",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_sort_commands.py::test_r5_property_random_collection_union",
+    "tests/test_factory_sort_commands.py::test_r6_collection_default_sorts_unsorted_sources",
+    "tests/test_factory_sort_commands.py::test_r8_collection_default_sorted_union",
+    "tests/test_factory_sort_commands.py::test_r8_collection_default_with_sorted_sources"
+   ],
+   "line": 2210,
+   "mutated": "return None",
+   "original": "return sorted(rv)",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 12,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -2209,3 +2209,3 @@\n         if self.sort_commands:\n-            return sorted(rv)\n+            return []\n \n",
+   "equivalent": null,
+   "family": "return_replacement",
+   "id": "m014",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_sort_commands.py::test_r5_property_random_collection_union",
+    "tests/test_factory_sort_commands.py::test_r6_collection_default_sorts_unsorted_sources",
+    "tests/test_factory_sort_commands.py::test_r8_collection_default_sorted_union",
+    "tests/test_factory_sort_commands.py::test_r8_collection_default_with_sorted_sources"
+   ],
+   "line": 2210,
+   "mutated": "return []",
+   "original": "return sorted(rv)",
+   "path": "src/click/core.py",
+   "stub": true
+  },
+  {
+   "col": 12,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -2209,3 +2209,3 @@\n         if self.sort_commands:\n-            return sorted(rv)\n+            pass\n \n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m015",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_sort_commands.py::test_r5_property_random_collection_union",
+    "tests/test_factory_sort_commands.py::test_r6_collection_default_sorts_unsorted_sources",
+    "tests/test_factory_sort_commands.py::test_r8_collection_default_sorted_union",
+    "tests/test_factory_sort_commands.py::test_r8_collection_default_with_sorted_sources"
+   ],
+   "line": 2210,
+   "mutated": "pass",
+   "original": "return sorted(rv)",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 8,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -2211,3 +2211,3 @@\n \n-        return list(rv)\n+        return None\n \n",
+   "equivalent": null,
+   "family": "return_replacement",
+   "id": "m016",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_sort_commands.py::test_r5_duplicate_listed_once_at_first_position",
+    "tests/test_factory_sort_commands.py::test_r5_own_commands_first",
+    "tests/test_factory_sort_commands.py::test_r5_property_random_collection_union",
+    "tests/test_factory_sort_commands.py::test_r5_union_first_seen_order",
+    "tests/test_factory_sort_commands.py::test_r6_collection_unsorted_overrides_sorted_sources",
+    "tests/test_factory_sort_commands.py::test_r6_collection_unsorted_with_unsorted_source_and_own"
+   ],
+   "line": 2212,
+   "mutated": "return None",
+   "original": "return list(rv)",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 8,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -2211,3 +2211,3 @@\n \n-        return list(rv)\n+        return []\n \n",
+   "equivalent": null,
+   "family": "return_replacement",
+   "id": "m017",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_sort_commands.py::test_r5_duplicate_listed_once_at_first_position",
+    "tests/test_factory_sort_commands.py::test_r5_own_commands_first",
+    "tests/test_factory_sort_commands.py::test_r5_property_random_collection_union",
+    "tests/test_factory_sort_commands.py::test_r5_union_first_seen_order",
+    "tests/test_factory_sort_commands.py::test_r6_collection_unsorted_overrides_sorted_sources",
+    "tests/test_factory_sort_commands.py::test_r6_collection_unsorted_with_unsorted_source_and_own"
+   ],
+   "line": 2212,
+   "mutated": "return []",
+   "original": "return list(rv)",
+   "path": "src/click/core.py",
+   "stub": true
+  },
+  {
+   "col": 8,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -2211,3 +2211,3 @@\n \n-        return list(rv)\n+        pass\n \n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m018",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_sort_commands.py::test_r5_duplicate_listed_once_at_first_position",
+    "tests/test_factory_sort_commands.py::test_r5_own_commands_first",
+    "tests/test_factory_sort_commands.py::test_r5_property_random_collection_union",
+    "tests/test_factory_sort_commands.py::test_r5_union_first_seen_order",
+    "tests/test_factory_sort_commands.py::test_r6_collection_unsorted_overrides_sorted_sources",
+    "tests/test_factory_sort_commands.py::test_r6_collection_unsorted_with_unsorted_source_and_own"
+   ],
+   "line": 2212,
+   "mutated": "pass",
+   "original": "return list(rv)",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "description": "Group.list_commands sorts when sort_commands is False (inverted condition)",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1970,7 +1970,7 @@\n \n     def list_commands(self, ctx: Context) -> list[str]:\n         \"\"\"Returns a list of subcommand names in the order they should appear.\"\"\"\n-        if self.sort_commands:\n+        if not self.sort_commands:\n             return sorted(self.commands)\n \n         return list(self.commands)\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s001",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_sort_commands.py::test_r1_explicit_true_sorted",
+    "tests/test_factory_sort_commands.py::test_r2_add_command_keeps_order",
+    "tests/test_factory_sort_commands.py::test_r2_constructor_commands_keep_order",
+    "tests/test_factory_sort_commands.py::test_r2_decorators_keep_call_order",
+    "tests/test_factory_sort_commands.py::test_r2_mixed_registration_styles",
+    "tests/test_factory_sort_commands.py::test_r2_property_random_group_orders",
+    "tests/test_factory_sort_commands.py::test_r3_help_hidden_omitted",
+    "tests/test_factory_sort_commands.py::test_r3_help_registration_order",
+    "tests/test_factory_sort_commands.py::test_r4_completion_prefix_filter_keeps_order",
+    "tests/test_factory_sort_commands.py::test_r4_completion_registration_order",
+    "tests/test_factory_sort_commands.py::test_r5_duplicate_listed_once_at_first_position",
+    "tests/test_factory_sort_commands.py::test_r5_own_commands_first",
+    "tests/test_factory_sort_commands.py::test_r5_property_random_collection_union",
+    "tests/test_factory_sort_commands.py::test_r5_union_first_seen_order",
+    "tests/test_factory_sort_commands.py::test_r6_collection_unsorted_overrides_sorted_sources",
+    "tests/test_factory_sort_commands.py::test_r6_collection_unsorted_with_unsorted_source_and_own",
+    "tests/test_factory_sort_commands.py::test_r7_completion_alphabetical",
+    "tests/test_factory_sort_commands.py::test_r7_default_list_commands_sorted",
+    "tests/test_factory_sort_commands.py::test_r7_help_alphabetical"
+   ],
+   "line": 1973,
+   "mutated": "if not self.sort_commands:",
+   "original": "if self.sort_commands:",
+   "path": "src/click/core.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "cf98e9a65a34badd875eca27ae5c334a01d965d1d5040cc13aa59c2f7f07bc3d",
+     "triage_b": "33246fccb76680f2fa23d8f489596777a2cfbfb10a00d9cd59c322a9c5c5707f"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "The condition is inverted: a default Group with commands registered as 'zebra' then 'apple' returns ['zebra','apple'] instead of ['apple','zebra'], and sort_commands=False returns sorted names instead of registration order."
+     },
+     "triage_b": {
+      "equivalent": null,
+      "reason": "unparsable: {\"equivalent\": false, \"reason\": \"The mutant inverts the branch in `Group.list_commands`, so a default group (`sort_commands=True`) with commands registered as `zebra` then `apple` returns `[\"zebra\", \""
+     }
+    }
+   }
+  },
+  {
+   "description": "Group.list_commands returns commands in reverse registration order when unsorted",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1973,7 +1973,7 @@\n         if self.sort_commands:\n             return sorted(self.commands)\n \n-        return list(self.commands)\n+        return list(reversed(self.commands))\n \n     def collect_usage_pieces(self, ctx: Context) -> list[str]:\n         rv = super().collect_usage_pieces(ctx)\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s002",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_sort_commands.py::test_r2_add_command_keeps_order",
+    "tests/test_factory_sort_commands.py::test_r2_constructor_commands_keep_order",
+    "tests/test_factory_sort_commands.py::test_r2_decorators_keep_call_order",
+    "tests/test_factory_sort_commands.py::test_r2_mixed_registration_styles",
+    "tests/test_factory_sort_commands.py::test_r2_property_random_group_orders",
+    "tests/test_factory_sort_commands.py::test_r3_help_hidden_omitted",
+    "tests/test_factory_sort_commands.py::test_r3_help_registration_order",
+    "tests/test_factory_sort_commands.py::test_r4_completion_prefix_filter_keeps_order",
+    "tests/test_factory_sort_commands.py::test_r4_completion_registration_order",
+    "tests/test_factory_sort_commands.py::test_r5_duplicate_listed_once_at_first_position",
+    "tests/test_factory_sort_commands.py::test_r5_own_commands_first",
+    "tests/test_factory_sort_commands.py::test_r5_property_random_collection_union",
+    "tests/test_factory_sort_commands.py::test_r5_union_first_seen_order",
+    "tests/test_factory_sort_commands.py::test_r6_collection_unsorted_with_unsorted_source_and_own"
+   ],
+   "line": 1976,
+   "mutated": "return list(reversed(self.commands))",
+   "original": "return list(self.commands)",
+   "path": "src/click/core.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "bb1458cc8c255c4fcf4dd1cd1104108be1c51f2fef28814dd67b0c689e66e231",
+     "triage_b": "b21d4a58922d62d1633a6785528754e1db7410d0eaca59a76aab4850b8703db3"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "With sort_commands=False, registering 'zebra' then 'apple' makes the original return ['zebra','apple'] but the mutant returns ['apple','zebra'] (reversed registration order)."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "With sort_commands=False, registering `zebra` then `apple` makes the mutant return `[\"apple\", \"zebra\"]` (reversed registration order) instead of the required `[\"zebra\", \"apple\"]`."
+     }
+    }
+   }
+  },
+  {
+   "description": "Group constructor stores the inverted sort_commands value",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1746,7 +1746,7 @@\n         #: Whether :meth:`list_commands` returns the subcommand names\n         #: sorted alphabetically (the default) or in the order they were\n         #: registered. This affects the help page and shell completion.\n-        self.sort_commands: bool = sort_commands\n+        self.sort_commands: bool = not sort_commands\n \n         if commands is None:\n             commands = {}\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s003",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_sort_commands.py::test_r1_decorator_forwards_keyword",
+    "tests/test_factory_sort_commands.py::test_r1_explicit_true_sorted",
+    "tests/test_factory_sort_commands.py::test_r1_group_method_forwards_keyword",
+    "tests/test_factory_sort_commands.py::test_r1_init_stores_attribute",
+    "tests/test_factory_sort_commands.py::test_r2_add_command_keeps_order",
+    "tests/test_factory_sort_commands.py::test_r2_constructor_commands_keep_order",
+    "tests/test_factory_sort_commands.py::test_r2_decorators_keep_call_order",
+    "tests/test_factory_sort_commands.py::test_r2_mixed_registration_styles",
+    "tests/test_factory_sort_commands.py::test_r2_property_random_group_orders",
+    "tests/test_factory_sort_commands.py::test_r3_help_hidden_omitted",
+    "tests/test_factory_sort_commands.py::test_r3_help_registration_order",
+    "tests/test_factory_sort_commands.py::test_r4_completion_prefix_filter_keeps_order",
+    "tests/test_factory_sort_commands.py::test_r4_completion_registration_order",
+    "tests/test_factory_sort_commands.py::test_r5_accepts_option_and_attribute",
+    "tests/test_factory_sort_commands.py::test_r5_duplicate_listed_once_at_first_position",
+    "tests/test_factory_sort_commands.py::test_r5_own_commands_first",
+    "tests/test_factory_sort_commands.py::test_r5_property_random_collection_union",
+    "tests/test_factory_sort_commands.py::test_r5_union_first_seen_order",
+    "tests/test_factory_sort_commands.py::test_r6_collection_unsorted_overrides_sorted_sources",
+    "tests/test_factory_sort_commands.py::test_r6_collection_unsorted_with_unsorted_source_and_own",
+    "tests/test_factory_sort_commands.py::test_r7_completion_alphabetical",
+    "tests/test_factory_sort_commands.py::test_r7_default_list_commands_sorted",
+    "tests/test_factory_sort_commands.py::test_r7_help_alphabetical",
+    "tests/test_factory_sort_commands.py::test_r8_collection_default_sorted_union",
+    "tests/test_factory_sort_commands.py::test_r8_collection_default_with_sorted_sources"
+   ],
+   "line": 1749,
+   "mutated": "self.sort_commands: bool = not sort_commands",
+   "original": "self.sort_commands: bool = sort_commands",
+   "path": "src/click/core.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "c13a21af8ab58bb08b9be2b2ed3e046a961cb54b8dd0301c01356c3f36a668bd",
+     "triage_b": "cd9d49889a27078880dbfb0b604eed151fa7b9df48f463c64b12b8b09fe61db5"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "The mutant inverts the stored attribute: Group(sort_commands=False).sort_commands is True, and registering zebra then apple gives ['apple','zebra'] instead of ['zebra','apple']."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutation inverts the stored `sort_commands` attribute, so `Group(sort_commands=False)` is treated as sorted: registering `zebra` then `apple` gives `[\"apple\", \"zebra\"]` instead of `[\"zebra\", \"apple\"]`."
+     }
+    }
+   }
+  },
+  {
+   "description": "CommandCollection ignores its own setting and always returns sorted merge",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -2206,10 +2206,7 @@\n \n         # The collection's own setting decides the order of the merged\n         # result, whatever the sources use.\n-        if self.sort_commands:\n-            return sorted(rv)\n-\n-        return list(rv)\n+        return sorted(rv)\n \n \n def _check_iter(value: cabc.Iterable[V]) -> cabc.Iterator[V]:\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s004",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_sort_commands.py::test_r5_duplicate_listed_once_at_first_position",
+    "tests/test_factory_sort_commands.py::test_r5_own_commands_first",
+    "tests/test_factory_sort_commands.py::test_r5_property_random_collection_union",
+    "tests/test_factory_sort_commands.py::test_r5_union_first_seen_order",
+    "tests/test_factory_sort_commands.py::test_r6_collection_unsorted_overrides_sorted_sources",
+    "tests/test_factory_sort_commands.py::test_r6_collection_unsorted_with_unsorted_source_and_own"
+   ],
+   "line": 2209,
+   "mutated": "return sorted(rv)",
+   "original": "if self.sort_commands: / return sorted(rv) /  / return list(rv)",
+   "path": "src/click/core.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "234e2b44a6445b7f9adeeb3dbadcb6ee4b4bc118f4bd2e3122b91732ffcc0e79",
+     "triage_b": "cbb5819bc9c8437d265395d40fa4b39af6fa295787534f6095accf330eef25c7"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "The mutant always returns sorted(rv), so a CommandCollection with sort_commands=False and sources listing [\"b\",\"a\"] and [\"c\",\"a\"] returns [\"a\",\"b\",\"c\"] instead of the required first-seen [\"b\",\"a\",\"c\"]."
+     },
+     "triage_b": {
+      "equivalent": null,
+      "reason": "unparsable: {\"equivalent\": false, \"reason\": \"With `CommandCollection(sort_commands=False)` and own commands registered as `zebra` then `apple`, the original `list_commands` returns `[\"zebra\", \"apple\"]` (first-see"
+     }
+    }
+   }
+  },
+  {
+   "description": "CommandCollection decides ordering by the sources' settings instead of its own",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -2206,7 +2206,7 @@\n \n         # The collection's own setting decides the order of the merged\n         # result, whatever the sources use.\n-        if self.sort_commands:\n+        if self.sort_commands and all(s.sort_commands for s in self.sources):\n             return sorted(rv)\n \n         return list(rv)\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s005",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_sort_commands.py::test_r5_property_random_collection_union",
+    "tests/test_factory_sort_commands.py::test_r6_collection_default_sorts_unsorted_sources"
+   ],
+   "line": 2209,
+   "mutated": "if self.sort_commands and all(s.sort_commands for s in self.sources):",
+   "original": "if self.sort_commands:",
+   "path": "src/click/core.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "e5058154369cfe609e86342491d2c81fe7bf34efad7bfb034548efd6455551a3",
+     "triage_b": "2cee96ff96349be751bae5c2ffc2b3ed04df7a86ea22a217e7e5398bc5ecdc1d"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "With a default (sorted) CommandCollection and a source Group built with sort_commands=False that registers 'zebra' then 'apple', the original returns ['apple','zebra'] but the mutant skips sorting and returns ['zebra','apple'], violating R6."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "A CommandCollection with the default sort_commands=True and a source group built with sort_commands=False holding commands registered as \"zebra\" then \"apple\" (no own commands): the original returns sorted [\"apple\", \"zebra\"] as R6 requires, but the mutant returns first-seen [\"zebra\", \"apple\"]."
+     }
+    }
+   }
+  },
+  {
+   "description": "CommandCollection puts sources' commands before its own commands in first-seen order",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -2199,10 +2199,12 @@\n     def list_commands(self, ctx: Context) -> list[str]:\n         # A dict de-duplicates while keeping first-seen order. The\n         # collection's own commands come first, then each source in order.\n-        rv: dict[str, None] = dict.fromkeys(super().list_commands(ctx))\n+        rv: dict[str, None] = {}\n \n         for source in self.sources:\n             rv.update(dict.fromkeys(source.list_commands(ctx)))\n+\n+        rv.update(dict.fromkeys(super().list_commands(ctx)))\n \n         # The collection's own setting decides the order of the merged\n         # result, whatever the sources use.\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s006",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_sort_commands.py::test_r5_own_commands_first",
+    "tests/test_factory_sort_commands.py::test_r5_property_random_collection_union",
+    "tests/test_factory_sort_commands.py::test_r6_collection_unsorted_with_unsorted_source_and_own"
+   ],
+   "line": 2202,
+   "mutated": "rv: dict[str, None] = {} /  / rv.update(dict.fromkeys(super().list_commands(ctx)))",
+   "original": "rv: dict[str, None] = dict.fromkeys(super().list_commands(ctx))",
+   "path": "src/click/core.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "f859ff296b8b31e382cf525f402976acce7248dcfef2ea533a6aba419d099f00",
+     "triage_b": "5c84fd32c658357ac453754b8f8c92370c7d596a95d3081f85ff409ba31d2a0d"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "With sort_commands=False, the mutant puts the collection's own commands after the sources' commands, but R5 requires them first. For example, a collection with own command 'x' and a source listing ['a'] returns ['x','a'] originally and ['a','x'] in the mutant."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "With `sort_commands=False`, a CommandCollection with own command `x` and a source with command `a` returns `[\"x\", \"a\"]` in the original but `[\"a\", \"x\"]` in the mutant, because the mutant adds the sources' names before the collection's own commands, violating R5."
+     }
+    }
+   }
+  },
+  {
+   "description": "Group default for sort_commands is False instead of True",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1738,7 +1738,7 @@\n         subcommand_metavar: str | None = None,\n         chain: bool = False,\n         result_callback: t.Callable[..., t.Any] | None = None,\n-        sort_commands: bool = True,\n+        sort_commands: bool = False,\n         **kwargs: t.Any,\n     ) -> None:\n         super().__init__(name, **kwargs)\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s008",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_sort_commands.py::test_r1_decorator_forwards_keyword",
+    "tests/test_factory_sort_commands.py::test_r1_group_method_forwards_keyword",
+    "tests/test_factory_sort_commands.py::test_r2_property_random_group_orders",
+    "tests/test_factory_sort_commands.py::test_r5_property_random_collection_union",
+    "tests/test_factory_sort_commands.py::test_r6_collection_default_sorts_unsorted_sources",
+    "tests/test_factory_sort_commands.py::test_r7_completion_alphabetical",
+    "tests/test_factory_sort_commands.py::test_r7_default_list_commands_sorted",
+    "tests/test_factory_sort_commands.py::test_r7_help_alphabetical",
+    "tests/test_factory_sort_commands.py::test_r8_collection_default_sorted_union",
+    "tests/test_factory_sort_commands.py::test_r8_collection_default_with_sorted_sources"
+   ],
+   "line": 1741,
+   "mutated": "sort_commands: bool = False,",
+   "original": "sort_commands: bool = True,",
+   "path": "src/click/core.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "994314afcb062088f274f221a40bdf9a195bb506738adecc441598592e25bdf5",
+     "triage_b": "d22e42c0f5dfdf40a60b0e8eb1ace412fbfa57bc00eb213215977bedbf384ff3"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "A Group created without sort_commands, with 'zebra' registered before 'apple', gives list_commands == ['apple','zebra'] in the original but ['zebra','apple'] in the mutant (also .sort_commands is True vs False)."
+     },
+     "triage_b": {
+      "equivalent": null,
+      "reason": "unparsable: {\"equivalent\": false, \"reason\": \"The mutation flips the default of `Group.__init__`'s `sort_commands` from True to False, so a plain `click.Group()` (or `@click.group()` with no option) registered wit"
+     }
+    }
+   }
+  }
+ ],
+ "provenance": {
+  "factory_commit": "f981b44829a8f1df9d654751640d956ea3731feb",
+  "factory_source_sha256": "5506fa5cf4de5503747b061966a507c8dcdb1d30632539521664cdaae220769f",
+  "generated_by": "live",
+  "inputs": {
+   "semantic/s001.py": "0f8ceaa5b6b08bd10a32acef2f3c47e4d4ca1904bc8a6bde8951d2d4ab49f456",
+   "semantic/s002.py": "e0aa7910cbdff676e6151b90ae356974331da73801fe2f6e053727b22e7ab021",
+   "semantic/s003.py": "7d357959e1d475c9306210039315212ba1e52ba63951748c5ddaf2628b89a255",
+   "semantic/s004.py": "a84ce60599779aaf42e04fc8cd842e58d7e4302a4b1cac69ecd0d0ef6a15311c",
+   "semantic/s005.py": "67f5653ba9644e47a0e578ee5f0588b633dbb1e6ee3135dca4a508d6b294eb08",
+   "semantic/s006.py": "1486fa2d02562ab4719c6a5ff00c097f7ffc9e8347eb8779bc32f8a7aacdef09",
+   "semantic/s008.py": "f1350e7e91d291679a61968e2891547040425667ba18cd9881a2b3ac4d5a7903",
+   "semantic/semantic.json": "14fbf706b0ecaed6b18dc510ac75db6e5c14bae6cd0ce3b2aff76c78a995165f"
+  },
+  "package": "group-command-listing-order",
+  "package_sha256": "42e7ab774149fb44ab98ad011f08dce9f2a4d235e3b9f28a213252eb8d9af955"
+ }
+}

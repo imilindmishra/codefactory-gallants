@@ -1,0 +1,39 @@
+{
+ "card_id": "card-04",
+ "new_names": [
+  "strict_default_map"
+ ],
+ "hits": {
+  "base": {},
+  "main": {},
+  "pulls": {},
+  "third": {}
+ },
+ "verdict": "novel",
+ "rejected": false,
+ "rank": 0,
+ "card": {
+  "title": "Strict default_map validation by dotted path",
+  "kind": "new",
+  "subsystem": "click.core.Context",
+  "behaviour_today": "Keys in Context.default_map that match no parameter or subcommand are silently ignored. A typo in a config-derived default_map never surfaces.",
+  "new_behaviour": "Context accepts strict_default_map=True (also via context_settings). When a command's context is finished being built, i.e. after its parameters are processed, any key in its default_map that is neither a parameter name nor, for a Group, a subcommand name raises a UsageError. The message names the offending key by its dotted path, e.g. \"Unknown default_map key 'sub.colour'\". Nested subcommand maps are validated when that subcommand's context is created, not eagerly at the root, so lazily loaded groups still work. Default is False.",
+  "demo_command": "python -c \"import click\nfrom click.testing import CliRunner\n@click.group()\ndef g(): pass\n@g.command()\n@click.option('--color')\ndef sub(color): pass\nr=CliRunner().invoke(g,['sub'],default_map={'sub':{'colour':'x'}},strict_default_map=True); print(r.exit_code, r.output)\"",
+  "target_mistake": "Validates the whole nested map at the root, which forces lazy subcommands to load and wrongly rejects keys for commands not invoked. Or reports the path without the parent prefix.",
+  "touched_symbols": [
+   "click.core.Context.__init__",
+   "click.core.Context.lookup_default",
+   "click.core.Command.parse_args",
+   "click.core.Group.resolve_command"
+  ],
+  "id": "card-04"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "card-04-f0802920e0a3.json"
+}

@@ -1,0 +1,187 @@
+{
+ "agent": "nop",
+ "collection_errors": [],
+ "exception": null,
+ "fail_to_pass": {
+  "tests/test_factory_help_col_max.py::test_r1_context_ctor_stores_value": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'help_col_max'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_help_col_max.py::test_r1_context_settings_supply_value[large]": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'help_col_max'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_help_col_max.py::test_r1_context_settings_supply_value[medium]": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'help_col_max'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_help_col_max.py::test_r1_context_settings_supply_value[small]": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'help_col_max'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_help_col_max.py::test_r1_ctor_kwarg_with_none_is_accepted": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'help_col_max'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_help_col_max.py::test_r2_formatter_ctor_kwarg": {
+   "kind": "exception",
+   "message": "TypeError: HelpFormatter.__init__() got an unexpected keyword argument 'help_col_max'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_help_col_max.py::test_r2_make_formatter_carries_value": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'help_col_max'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_help_col_max.py::test_r2_make_formatter_default_value": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'HelpFormatter' object has no attribute 'help_col_max'",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_help_col_max.py::test_r2_make_formatter_uses_inherited_value": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'help_col_max'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_help_col_max.py::test_r2_property_context_value_reaches_formatter": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'help_col_max'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_help_col_max.py::test_r3_attribute_change_after_construction_is_used": {
+   "kind": "exception",
+   "message": "TypeError: HelpFormatter.__init__() got an unexpected keyword argument 'help_col_max'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_help_col_max.py::test_r3_dl_same_line_with_large_cap": {
+   "kind": "exception",
+   "message": "TypeError: HelpFormatter.__init__() got an unexpected keyword argument 'help_col_max'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_help_col_max.py::test_r3_dl_wraps_with_small_cap[none]": {
+   "kind": "exception",
+   "message": "TypeError: HelpFormatter.__init__() got an unexpected keyword argument 'help_col_max'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_help_col_max.py::test_r3_dl_wraps_with_small_cap[omitted]": {
+   "kind": "exception",
+   "message": "TypeError: HelpFormatter.__init__() got an unexpected keyword argument 'help_col_max'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_help_col_max.py::test_r3_property_random_caps_and_lengths": {
+   "kind": "exception",
+   "message": "TypeError: HelpFormatter.__init__() got an unexpected keyword argument 'help_col_max'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_help_col_max.py::test_r3_signature_default_is_none": {
+   "kind": "assertion",
+   "message": "assert 30 is None",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_help_col_max.py::test_r4_command_help_context_arg_via_make_context": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'help_col_max'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_help_col_max.py::test_r4_command_help_same_line_with_large_cap": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_help_col_max.py::test_r4_command_help_wraps_with_small_cap": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_help_col_max.py::test_r4_format_methods_pass_no_explicit_cap": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_help_col_max.py::test_r4_group_help_same_line_with_large_cap": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_help_col_max.py::test_r4_group_help_wraps_commands_with_small_cap": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_help_col_max.py::test_r5_child_explicit_value_overrides": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'help_col_max'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_help_col_max.py::test_r5_child_inherits_parent_value": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'help_col_max'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_help_col_max.py::test_r5_subcommand_context_settings_override_group": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_help_col_max.py::test_r5_subcommand_help_inherits_group_setting": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  }
+ },
+ "fail_to_pass_counts": {
+  "failed:assertion": 8,
+  "failed:exception": 17,
+  "failed:missing_symbol": 1
+ },
+ "harbor_exit_code": 0,
+ "junit_found": true,
+ "label": "G2 nop",
+ "pass_to_pass_counts": {
+  "passed": 2379
+ },
+ "pass_to_pass_not_passed": {},
+ "provenance": {
+  "factory_commit": "f981b44829a8f1df9d654751640d956ea3731feb",
+  "factory_source_sha256": "5506fa5cf4de5503747b061966a507c8dcdb1d30632539521664cdaae220769f",
+  "generated_by": "live",
+  "package": "configurable-help-column-width",
+  "package_sha256": "a64d9d2a9d6b8eb96af52eabbc00a1d546f052ec67641c90864a104a9bd3e6ab"
+ },
+ "reported_ids_sha256": "0f502b61aaf8c83bd1c9fa0e4c8929d02caf9bfbbc4f2e7242bbdb7946fc48fa",
+ "reward": 0.0,
+ "reward_consistent": true,
+ "reward_recomputed": 0.0,
+ "task": "configurable-help-column-width"
+}

@@ -1,0 +1,113 @@
+{
+ "agent": "oracle",
+ "collection_errors": [],
+ "exception": null,
+ "fail_to_pass": {
+  "tests/test_factory_max_attempts.py::test_r1_abort_after_n_invalid_even_if_valid_follows": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_max_attempts.py::test_r1_abort_after_single_attempt": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_max_attempts.py::test_r1_abort_does_not_leak_state_between_calls": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_max_attempts.py::test_r1_abort_for_value_proc_failure": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_max_attempts.py::test_r1_abort_with_choice_and_err_true": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_max_attempts.py::test_r1_abort_with_confirmation_prompt": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_max_attempts.py::test_r1_abort_with_default_set": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_max_attempts.py::test_r1_abort_with_hidden_input": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_max_attempts.py::test_r1_explicit_none_is_unlimited": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_max_attempts.py::test_r1_single_attempt_valid_then_fresh_budget_abort": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_max_attempts.py::test_r2_default_with_limit": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_max_attempts.py::test_r2_property_abort_iff_invalid_count_reaches_limit": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_max_attempts.py::test_r2_valid_before_limit": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_max_attempts.py::test_r2_valid_on_first_attempt": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_max_attempts.py::test_r2_valid_on_last_allowed_attempt": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_max_attempts.py::test_r3_errors_go_to_stderr_with_err_false": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_max_attempts.py::test_r3_errors_on_stderr_when_eventually_valid": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_max_attempts.py::test_r3_errors_on_stderr_with_err_true": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_max_attempts.py::test_r4_check_runs_before_reading_even_with_default": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_max_attempts.py::test_r4_invalid_max_attempts_raises_value_error[minus-one]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_max_attempts.py::test_r4_invalid_max_attempts_raises_value_error[minus-ten]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_max_attempts.py::test_r4_invalid_max_attempts_raises_value_error[zero]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_max_attempts.py::test_r4_option_rejects_invalid_max_attempts": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_max_attempts.py::test_r5_option_abort_is_not_usage_error": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_max_attempts.py::test_r5_option_aborts_after_n_invalid": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_max_attempts.py::test_r5_option_errors_on_stderr": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_max_attempts.py::test_r5_option_limit_passed_through_to_prompt_function": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_max_attempts.py::test_r5_option_succeeds_within_limit": {
+   "outcome": "passed"
+  }
+ },
+ "fail_to_pass_counts": {
+  "passed": 28
+ },
+ "harbor_exit_code": 0,
+ "junit_found": true,
+ "label": "G3 oracle 1",
+ "pass_to_pass_counts": {
+  "passed": 2382
+ },
+ "pass_to_pass_not_passed": {},
+ "provenance": {
+  "factory_commit": "f981b44829a8f1df9d654751640d956ea3731feb",
+  "factory_source_sha256": "5506fa5cf4de5503747b061966a507c8dcdb1d30632539521664cdaae220769f",
+  "generated_by": "live",
+  "package": "prompt-max-attempts",
+  "package_sha256": "270dd2d1604d813b9cf487ed882378887ddf49660699429fa531ce751bcd8835"
+ },
+ "reported_ids_sha256": "9608fb8daf7a3cf15dfb53ce2d7d951dfdb04ac6d16b01c07b1d9040afb8d1d8",
+ "reward": 1.0,
+ "reward_consistent": true,
+ "reward_recomputed": 1.0,
+ "task": "prompt-max-attempts"
+}

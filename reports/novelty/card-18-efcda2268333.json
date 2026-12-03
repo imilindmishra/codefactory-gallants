@@ -1,0 +1,39 @@
+{
+ "card_id": "card-18",
+ "new_names": [
+  "help_col_max"
+ ],
+ "hits": {
+  "base": {},
+  "main": {},
+  "pulls": {},
+  "third": {}
+ },
+ "verdict": "novel",
+ "rejected": false,
+ "rank": 0,
+ "card": {
+  "title": "Configurable help column width",
+  "kind": "new",
+  "subsystem": "click.formatting.HelpFormatter",
+  "behaviour_today": "HelpFormatter.write_dl has col_max=30. Command.format_options and Group.format_commands do not pass a value, so the first column is capped at 30 characters and there is no per-context setting.",
+  "new_behaviour": "Context(help_col_max=N) (also via context_settings) sets the cap for the first column of option and command listings. Context.make_formatter stores it on the formatter, and write_dl uses it when col_max is not passed explicitly. An explicit col_max argument still wins. The default of 30 is unchanged, and it is inherited by child contexts.",
+  "demo_command": "python -c \"import click\n@click.command(context_settings={'help_col_max': 12})\n@click.option('--a-very-long-option-name', help='some help text')\ndef f(**k): pass\nf(['--help'])\"",
+  "target_mistake": "Changes the default in the write_dl signature globally instead of per context. Or forgets inheritance by child contexts, or overrides an explicit col_max argument.",
+  "touched_symbols": [
+   "click.formatting.HelpFormatter.write_dl",
+   "click.formatting.HelpFormatter.__init__",
+   "click.core.Context.__init__",
+   "click.core.Context.make_formatter"
+  ],
+  "id": "card-18"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "card-18-efcda2268333.json"
+}

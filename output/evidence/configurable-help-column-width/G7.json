@@ -1,0 +1,73 @@
+{
+ "checks": {
+  "baseline_passes": {
+   "detail": {},
+   "pass": true
+  },
+  "every_new_test_function_fails_a_stub": {
+   "detail": {},
+   "pass": true
+  },
+  "mutants_generated": {
+   "detail": {
+    "equivalent": 0,
+    "total": 23
+   },
+   "pass": true
+  },
+  "triaged_kill_rate_meets_threshold": {
+   "detail": {
+    "equivalent": 0,
+    "killed": 20,
+    "raw": 0.8696,
+    "survivors": [
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -344,3 +344,3 @@\n     show_default: bool | None\n-    help_col_max: int\n+    pass\n     _close_callbacks: list[t.Callable[[], t.Any]]\n",
+      "family": "statement_deletion",
+      "id": "m001",
+      "line": 345
+     },
+     {
+      "diff": "--- a/src/click/formatting.py\n+++ b/src/click/formatting.py\n@@ -129,3 +129,3 @@\n     width: int\n-    help_col_max: int\n+    pass\n     current_indent: int\n",
+      "family": "statement_deletion",
+      "id": "m010",
+      "line": 130
+     },
+     {
+      "diff": "--- a/src/click/formatting.py\n+++ b/src/click/formatting.py\n@@ -253,7 +253,7 @@\n         .. versionchanged:: 8.5.0\n             ``col_max`` defaults to the formatter's ``help_col_max``.\n         \"\"\"\n-        if col_max is None:\n+        if not col_max:\n             col_max = self.help_col_max\n \n         rows = list(rows)\n",
+      "family": "semantic",
+      "id": "s003",
+      "line": 256
+     }
+    ],
+    "total": 23,
+    "triaged": 0.8696
+   },
+   "pass": false
+  }
+ },
+ "gate": "G7",
+ "pass": false,
+ "provenance": {
+  "factory_commit": "f981b44829a8f1df9d654751640d956ea3731feb",
+  "factory_source_sha256": "5506fa5cf4de5503747b061966a507c8dcdb1d30632539521664cdaae220769f",
+  "generated_by": "live",
+  "inputs": {
+   "semantic/s001.py": "9f321863eff562b3e193bed39bd40e01916627a9e7533179a8cce338bca1aceb",
+   "semantic/s002.py": "8d811224640511d005648f5b8fa1758e097e09ba119ef6cdbf88a5a0d6604b3c",
+   "semantic/s003.py": "105b1c463310c49388f01f6201138741ceefaa3989914c249f480bc910942737",
+   "semantic/s004.py": "725621d7cc2a89f75af203fb15456bbc5ff916d54a1ba09b0d27267499fc84ff",
+   "semantic/s005.py": "900720dc8ebc68b8ac8ba335af48dfc991ab61b887c0ba4f8a853142f5d42d7e",
+   "semantic/s006.py": "e078c164c9ef9ad24e3fe3bd445c5b8b27c0a0e26d4a2c6cc26e9182653f4aa6",
+   "semantic/s007.py": "120dfeb7a83e57167443da957bec259c28b21ef63531f8e9fd7892af6f739e93",
+   "semantic/s008.py": "6fb35addaafb63bf6ef777424326d6e852f84a250616d3c0875cb7b2231c381c",
+   "semantic/semantic.json": "39668bac348dddd5bf358b8d9d552a9d363e444f9991cd5e24ea936268b40bfa"
+  },
+  "package": "configurable-help-column-width",
+  "package_sha256": "a64d9d2a9d6b8eb96af52eabbc00a1d546f052ec67641c90864a104a9bd3e6ab"
+ },
+ "scores": {
+  "raw": 0.8696,
+  "triaged": 0.8696
+ }
+}

@@ -1,0 +1,96 @@
+{
+ "provenance": {
+  "factory_commit": "f981b44829a8f1df9d654751640d956ea3731feb",
+  "factory_source_sha256": "5506fa5cf4de5503747b061966a507c8dcdb1d30632539521664cdaae220769f",
+  "generated_by": "live",
+  "package": "configurable-help-column-width",
+  "package_sha256": "a64d9d2a9d6b8eb96af52eabbc00a1d546f052ec67641c90864a104a9bd3e6ab"
+ },
+ "results": {
+  "R1": {
+   "attempts": [
+    {
+     "cache_key": "7b163a6a880d1b3c84941ee8e008e20436205819a7275cc988f66470a3e83b67",
+     "problems": [
+      "each_wrong_patch_is_caught_by_its_requirement: {\"R1\": {\"its_tests\": {\"tests/test_factory_help_col_max.py::test_r1_context_ctor_stores_value\": \"passed\", \"tests/test_factory_help_col_max.py::test_r1_context_settings_supply_value[large]\": \"passed\", \"tests/test_factory_help_col_max.py::test_r1_context_settings_supply_value[medium]\": \"passed\", \"tests/test_factory_help_col_max.py::test_r1_context_settings_supply_value[small]\": \"passed\", \"tests/test_factory_help_col_max.py::test_r1_ctor_kwarg_with_none_is_accepted\": \"passed\"}, \"reward\": 1.0}}"
+     ]
+    },
+    {
+     "cache_key": "0ad66f87ab35f48630623757c4be9f1f2321a30d08af5b5bf7ee7224115785f1",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R1\": {\"tests/test_factory_help_col_max.py::test_r4_command_help_same_line_with_large_cap\": \"failed\", \"tests/test_factory_help_col_max.py::test_r4_command_help_wraps_with_small_cap\": \"failed\", \"tests/test_factory_help_col_max.py::test_r4_format_methods_pass_no_explicit_cap\": \"failed\", \"tests/test_factory_help_col_max.py::test_r4_group_help_same_line_with_large_cap\": \"failed\", \"tests/test_factory_help_col_max.py::test_r4_group_help_wraps_commands_with_small_cap\": \"failed\", \"tests/test_factory_help_col_max.py::test_r5_subcommand_help_inherits_group_setting\": \"failed\"}}"
+     ]
+    },
+    {
+     "cache_key": "dce828b343fcffdaab5bb85119b5fa9cfd794ad8323d409f8e03e8d6d7a7b042",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R1.patch",
+   "patch_sha256": "fc49541284db5a4f12c427e2bb2ce56cfe8d1e742763e7c181b81220fea59bc9",
+   "requirement": "R1"
+  },
+  "R2": {
+   "attempts": [
+    {
+     "cache_key": "60d70bcb5ac60a287ec95998ce765ed5bd676aaeb64099015b917fcb4b061bfb",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R2.patch",
+   "patch_sha256": "144ac37fadc118aa67a98494920a74a482ad768adb5ac908e42c5bd851081fb3",
+   "requirement": "R2"
+  },
+  "R3": {
+   "attempts": [
+    {
+     "cache_key": "a560ef65c0a72d7dfee0c82870c16cb78cf69b482b7d047b57c7d8caf89b3c76",
+     "problems": [
+      "each_wrong_patch_partly_implements_its_requirement: {\"R3\": {\"tests/test_factory_help_col_max.py::test_r3_attribute_change_after_construction_is_used\": [\"failed\"], \"tests/test_factory_help_col_max.py::test_r3_dl_same_line_with_large_cap\": [\"failed\"], \"tests/test_factory_help_col_max.py::test_r3_dl_wraps_with_small_cap\": [\"failed\", \"failed\"], \"tests/test_factory_help_col_max.py::test_r3_property_random_caps_and_lengths\": [\"failed\"], \"tests/test_factory_help_col_max.py::test_r3_signature_default_is_none\": [\"failed\"]}}"
+     ]
+    },
+    {
+     "cache_key": "cdc3d5f844d5ef4abe605c5af5b5a19a0da5ed3a1275fb1675bdaf88a573ea49",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R3.patch",
+   "patch_sha256": "f17351d60300c5eedad10fcf243c8379fa784a4a3eaecff2b56dfe780a925658",
+   "requirement": "R3"
+  },
+  "R4": {
+   "attempts": [
+    {
+     "cache_key": "45eab4e74896c8fd4e67d8c161061df2812ee6e4e4e226ad62e0047f28e2dcc3",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R4.patch",
+   "patch_sha256": "89453a40f64f6c272b27fb9b35b3cae88e4da5559f4e74c85f24fab440526b33",
+   "requirement": "R4"
+  },
+  "R5": {
+   "attempts": [
+    {
+     "cache_key": "fe30501bc486da5636eb2b797c0cb8452a089925a1f2295dc121e18697f394dc",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R5\": {\"tests/test_factory_help_col_max.py::test_r2_make_formatter_uses_inherited_value\": \"failed\"}}"
+     ]
+    },
+    {
+     "cache_key": "23c56ab2d63a075cab7c5d6fad7fb94d3c7f5de704912183349971c365b7d5d9",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R5.patch",
+   "patch_sha256": "a8b67a0838a928551ee1f10c54e7b88475f3f7a230f6bac286229cf0a0176aa7",
+   "requirement": "R5"
+  }
+ },
+ "runner": "live"
+}

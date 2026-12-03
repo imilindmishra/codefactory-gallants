@@ -1,0 +1,137 @@
+{
+ "agent": "oracle",
+ "collection_errors": [],
+ "exception": null,
+ "fail_to_pass": {
+  "tests/test_factory_strict_default_map.py::test_r1_attribute_default_false": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_strict_default_map.py::test_r1_constructor_stores_true": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_strict_default_map.py::test_r1_context_settings_accepted": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_strict_default_map.py::test_r1_explicit_false_ignores_unknown": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_strict_default_map.py::test_r1_main_kwarg_raises_usage_error": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_strict_default_map.py::test_r1_make_context_kwarg": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_strict_default_map.py::test_r1_runner_invoke_kwarg_reaches_context": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_strict_default_map.py::test_r2_argument_name_is_valid_key": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_strict_default_map.py::test_r2_defaults_applied_in_strict_mode": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_strict_default_map.py::test_r2_exit_code_and_stderr": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_strict_default_map.py::test_r2_group_param_name_not_valid_in_subcommand_map": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_strict_default_map.py::test_r2_group_subcommand_name_is_valid_key": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_strict_default_map.py::test_r2_group_unknown_key_rejected_even_if_subcommand_runs": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_strict_default_map.py::test_r2_key_is_param_name_not_option_flag": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_strict_default_map.py::test_r2_known_param_key_ok": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_strict_default_map.py::test_r2_non_exposed_param_name_is_valid_key": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_strict_default_map.py::test_r2_plain_command_own_name_not_valid_key": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_strict_default_map.py::test_r2_property_valid_maps_pass_in_strict_mode": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_strict_default_map.py::test_r2_subcommand_map_looked_up_by_info_name_in_strict_mode": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_strict_default_map.py::test_r2_subcommand_name_not_valid_in_leaf_map": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_strict_default_map.py::test_r2_subcommand_param_name_not_valid_in_group_map": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_strict_default_map.py::test_r2_unknown_key_raises_usage_error": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_strict_default_map.py::test_r3_property_random_dotted_paths": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_strict_default_map.py::test_r3_root_level_path": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_strict_default_map.py::test_r3_subcommand_level_path": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_strict_default_map.py::test_r3_three_level_path_excludes_root": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_strict_default_map.py::test_r3_usage_error_message_via_exception": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_strict_default_map.py::test_r4_child_default_without_strict_parent": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_strict_default_map.py::test_r4_child_inherits_from_parent": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_strict_default_map.py::test_r4_explicit_child_false_overrides": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_strict_default_map.py::test_r4_invocation_inherits_and_fails": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_strict_default_map.py::test_r4_subcommand_context_settings_can_opt_out": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_strict_default_map.py::test_r5_invoked_subcommand_inner_keys_checked": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_strict_default_map.py::test_r5_root_context_does_not_validate_nested_eagerly": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_strict_default_map.py::test_r5_sub_key_valid_without_invoking_it": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_strict_default_map.py::test_r5_uninvoked_subcommand_inner_keys_not_checked": {
+   "outcome": "passed"
+  }
+ },
+ "fail_to_pass_counts": {
+  "passed": 36
+ },
+ "harbor_exit_code": 0,
+ "junit_found": true,
+ "label": "G3 oracle 3",
+ "pass_to_pass_counts": {
+  "passed": 2377
+ },
+ "pass_to_pass_not_passed": {},
+ "provenance": {
+  "factory_commit": "f981b44829a8f1df9d654751640d956ea3731feb",
+  "factory_source_sha256": "5506fa5cf4de5503747b061966a507c8dcdb1d30632539521664cdaae220769f",
+  "generated_by": "live",
+  "package": "strict-default-map-validation-by-dotted-path",
+  "package_sha256": "c60a2943cdf20398541dd967a2f1dd2f29af3a06bdf98ffe2d34f14b0354e569"
+ },
+ "reported_ids_sha256": "16fffb9fe2e560bce6609aaed489934fb6a14ddede8697aa022f569d630300bb",
+ "reward": 1.0,
+ "reward_consistent": true,
+ "reward_recomputed": 1.0,
+ "task": "strict-default-map-validation-by-dotted-path"
+}

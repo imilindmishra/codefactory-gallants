@@ -1,0 +1,27 @@
+{
+ "aborted": "BudgetExceeded: spent 24.68 + this call up to 0.36 exceeds 25.00 USD",
+ "passed": {
+  "gates": 2,
+  "novel": 18,
+  "packaged": 9,
+  "proposed": 43,
+  "selected": 2,
+  "solved": 9,
+  "spec": 10,
+  "tests": 9,
+  "valid_card": 41
+ },
+ "rejected": {
+  "gates": 6,
+  "novel": 23,
+  "packaged": 0,
+  "proposed": 0,
+  "selected": 0,
+  "solved": 1,
+  "spec": 0,
+  "tests": 0,
+  "valid_card": 2
+ },
+ "repair_rounds": 10,
+ "runner": "live"
+}

@@ -1,0 +1,253 @@
+{
+ "provenance": {
+  "factory_commit": "f981b44829a8f1df9d654751640d956ea3731feb",
+  "factory_source_sha256": "5506fa5cf4de5503747b061966a507c8dcdb1d30632539521664cdaae220769f",
+  "generated_by": "live",
+  "package": "unknown-option-and-command-exit-code-override",
+  "package_sha256": "fe2c9063b387540213afe31cb9f3cf329ec059a8a4097c22c0a4183410f95db5"
+ },
+ "tests": {
+  "tests/test_factory_usage_exit_code.py::test_r1_default_none_means_no_override": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'usage_exit_code'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_usage_exit_code.py::test_r1_error_raised_in_callback_uses_override": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'usage_exit_code'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_usage_exit_code.py::test_r1_main_override_exit_code[seventy_seven]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'usage_exit_code'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_usage_exit_code.py::test_r1_main_override_exit_code[tempfail]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'usage_exit_code'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_usage_exit_code.py::test_r1_main_override_exit_code[three]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'usage_exit_code'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_usage_exit_code.py::test_r1_message_and_usage_still_on_stderr": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'usage_exit_code'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_usage_exit_code.py::test_r1_success_is_unaffected": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'usage_exit_code'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_usage_exit_code.py::test_r2_context_settings_on_command": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'usage_exit_code'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_usage_exit_code.py::test_r2_context_settings_via_command_class": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'usage_exit_code'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_usage_exit_code.py::test_r2_context_settings_via_decorator_missing_option": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'usage_exit_code'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_usage_exit_code.py::test_r2_main_argument_wins_over_context_settings": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'usage_exit_code'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_usage_exit_code.py::test_r3_override_applies_to_usage_error_subclasses[bad_parameter]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'usage_exit_code'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_usage_exit_code.py::test_r3_override_applies_to_usage_error_subclasses[extra_argument]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'usage_exit_code'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_usage_exit_code.py::test_r3_override_applies_to_usage_error_subclasses[missing_parameter]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'usage_exit_code'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_usage_exit_code.py::test_r3_override_applies_to_usage_error_subclasses[no_such_option]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'usage_exit_code'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_usage_exit_code.py::test_r3_override_applies_to_usage_error_subclasses[raised_bad_parameter]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'usage_exit_code'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_usage_exit_code.py::test_r3_override_applies_to_usage_error_subclasses[unknown_subcommand]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'usage_exit_code'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_usage_exit_code.py::test_r3_override_via_context_settings[missing_parameter]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'usage_exit_code'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_usage_exit_code.py::test_r3_override_via_context_settings[no_such_option]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'usage_exit_code'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_usage_exit_code.py::test_r3_override_via_context_settings[unknown_subcommand]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'usage_exit_code'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_usage_exit_code.py::test_r3_property_random_codes_and_errors": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'usage_exit_code'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_usage_exit_code.py::test_r3_unknown_option_error_message_is_kept": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'usage_exit_code'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  }
+ }
+}

@@ -1,0 +1,254 @@
+{
+ "cache_key": "b36e165f088935c4bd2d33e16f03ee501e81112676ed7a45709dc29343811df5",
+ "discarded": [],
+ "mutants": [
+  {
+   "description": "Comment lines are matched only at column 0, so indented comment lines are no longer stripped",
+   "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -940,7 +940,7 @@\n         kept = []\n \n         for i, line in enumerate(pieces):\n-            if line.lstrip().startswith(strip_comments):\n+            if line.startswith(strip_comments):\n                 continue\n \n             kept.append(line + \"\\n\" if i < last else line)\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s001",
+   "line": 943,
+   "mutated": "if line.startswith(strip_comments):",
+   "original": "if line.lstrip().startswith(strip_comments):",
+   "path": "src/click/termui.py",
+   "source_file": "s001.py",
+   "source_sha256": "4160065afabe602824c1038348cbf91e068fd3e7c2d0546c84def4448b4fb987",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "aab5c6377f32cbfa9e5359c95f88b286aa728ff448a021d607e352f7d463eef4",
+     "triage_b": "c472e21e00029d5f1331d10cdd12820ae41e734e1eb43e891ba19ed09a19bc61"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "With strip_comments='#' and editor text '# note\\nfoo\\n  # indented\\n', the original strips the indented comment and returns 'foo\\n', while the mutant keeps '  # indented' because it no longer strips leading whitespace before matching."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "Without `lstrip()`, indented comment lines are not stripped, which violates R1: for `edit(..., strip_comments='#')` on the editor output `'# note\\nfoo\\n  # indented\\n'`, the original returns `'foo\\n'` but the mutant returns `'foo\\n  # indented\\n'`."
+     }
+    }
+   }
+  },
+  {
+   "description": "The prefix is matched anywhere in the line, so inline comments drop the whole line",
+   "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -940,7 +940,7 @@\n         kept = []\n \n         for i, line in enumerate(pieces):\n-            if line.lstrip().startswith(strip_comments):\n+            if strip_comments in line:\n                 continue\n \n             kept.append(line + \"\\n\" if i < last else line)\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s002",
+   "line": 943,
+   "mutated": "if strip_comments in line:",
+   "original": "if line.lstrip().startswith(strip_comments):",
+   "path": "src/click/termui.py",
+   "source_file": "s002.py",
+   "source_sha256": "d1775124b32ebe02bcf1f4547976957ba175d62fb0b79dc166470eb33eb8e17a",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "27a5ce7a0d57976bd2a080603284a8a54759481b975399370a7d814976d9ff9b",
+     "triage_b": "56eec9e9aff760bd77f560b0ac66c9e18e572954189455e00232c3372407003c"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "With text 'a\\n# c\\nb # keep\\n' and strip_comments='#', the original returns 'a\\nb # keep\\n' but the mutant also drops the inline-comment line and returns 'a\\n'."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant removes any line containing the prefix anywhere, not just lines starting with it. For text 'a\\nb # keep\\n' with strip_comments='#', the original returns 'a\\nb # keep\\n' (R2 keeps inline-comment lines), but the mutant drops the 'b # keep' line and returns 'a\\n'."
+     }
+    }
+   }
+  },
+  {
+   "description": "Kept lines have their leading whitespace stripped",
+   "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -943,6 +943,7 @@\n             if line.lstrip().startswith(strip_comments):\n                 continue\n \n+            line = line.lstrip()\n             kept.append(line + \"\\n\" if i < last else line)\n \n         stripped = \"\".join(kept)\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s003",
+   "line": 946,
+   "mutated": "line = line.lstrip()",
+   "original": "",
+   "path": "src/click/termui.py",
+   "source_file": "s003.py",
+   "source_sha256": "ef5f6faa0fedb7944050a7415d093389cda72fa5a2683d0bf9108b9eca01633e",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "7e5ac33f6b8f6656ae53181acc0257ab1285a392b237dd32ccfa9a0d9ebd6d61",
+     "triage_b": "feb4899e52e50d1cecd8b1127871d98b5e4c6b409d1b5ed07fb504b4b0b6c024"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "The mutant adds `line = line.lstrip()` before appending kept lines, so with `strip_comments='#'` an edited text of `'  foo\\n'` returns `'foo\\n'` instead of the original `'  foo\\n'`, which violates R2's requirement that kept lines retain their leading whitespace."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant calls `line.lstrip()` on every kept line, which violates R2's requirement to keep non-comment lines verbatim including leading whitespace: if the editor saves `'  foo\\n# c\\n'` with `strip_comments='#'`, the original returns `'  foo\\n'` but the mutant returns `'foo\\n'`."
+     }
+    }
+   }
+  },
+  {
+   "description": "The final line always gets a newline appended, even if the original had none",
+   "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -943,7 +943,7 @@\n             if line.lstrip().startswith(strip_comments):\n                 continue\n \n-            kept.append(line + \"\\n\" if i < last else line)\n+            kept.append(line + \"\\n\")\n \n         stripped = \"\".join(kept)\n \n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s004",
+   "line": 946,
+   "mutated": "kept.append(line + \"\\n\")",
+   "original": "kept.append(line + \"\\n\" if i < last else line)",
+   "path": "src/click/termui.py",
+   "source_file": "s004.py",
+   "source_sha256": "d8f926b85cf6d9f11eb84829b7c1640a5d30dd666bb5f02d69aa0f7e63bd8859",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "34315a15e49e6f451d6733d533382136e19dcd7e83cceb9853512e7a003158cc",
+     "triage_b": "a70439aaf0e91e934431f367ac1ed79dc560503e993abd03ac4e0061fd3ecc89"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "The mutant appends '\\n' to the last split element too, so 'foo\\n' (split into ['foo','']) becomes 'foo\\n\\n' instead of 'foo\\n', and text without a trailing newline such as 'foo' gets one added, which breaks R2's requirement that line endings be preserved."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "For the input text 'a\\n# c\\nb' with strip_comments='#', the original keeps the final line without a newline and returns 'a\\nb', while the mutant appends '\\n' to every kept line and returns 'a\\nb\\n'."
+     }
+    }
+   }
+  },
+  {
+   "description": "Whitespace-only remainder is not turned into None; only the fully empty string is",
+   "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -947,7 +947,7 @@\n \n         stripped = \"\".join(kept)\n \n-        if not stripped.strip():\n+        if not stripped:\n             return None\n \n         return stripped\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s005",
+   "line": 950,
+   "mutated": "if not stripped:",
+   "original": "if not stripped.strip():",
+   "path": "src/click/termui.py",
+   "source_file": "s005.py",
+   "source_sha256": "b1a728b152b472690c097dce8c7e69b15d46131d248135a6c219252d855873bb",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "7ae46eada1242d197e97cd523e2f693e5c5984d0f43216adeb2139ed2738dd39",
+     "triage_b": "2635c4d6a63ab151fe862a9057282fb7a8e5ecb0523e4e079c95ef0b5fd33afc"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "With strip_comments='#' and edited text '# c\\n   \\n' (or just '\\n'), the remainder is whitespace-only: the original returns None per R3, the mutant returns the whitespace string."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "With strip_comments='#' and an editor result of '# note\\n   \\n', the kept text is '   \\n', which is whitespace-only: the original returns None (R3), but the mutant returns '   \\n'."
+     }
+    }
+   }
+  },
+  {
+   "description": "The TypeError is raised only for bytes, not for bytearray",
+   "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -924,7 +924,7 @@\n     \"\"\"\n     from ._termui_impl import Editor\n \n-    if strip_comments is not None and isinstance(text, (bytes, bytearray)):\n+    if strip_comments is not None and isinstance(text, bytes):\n         raise TypeError(\"'strip_comments' cannot be used with bytes text.\")\n \n     ed = Editor(editor=editor, env=env, require_save=require_save, extension=extension)\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s006",
+   "line": 927,
+   "mutated": "if strip_comments is not None and isinstance(text, bytes):",
+   "original": "if strip_comments is not None and isinstance(text, (bytes, bytearray)):",
+   "path": "src/click/termui.py",
+   "source_file": "s006.py",
+   "source_sha256": "63df9e3c50098b4ceb4c1ad7bac0d08c773f073e3ebbc15bbb31eb895a8355d2",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "347377d19493f2806ad8751517c81cbe4066098c81fcda46f9e81b2942333d90",
+     "triage_b": "06253729824f701925cd69d832bb15b2b38266262f277c2073ebd2396f6bf926"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "With `strip_comments='#'` and a `bytearray` text, the original raises `TypeError` before the editor starts, but the mutant skips that check, launches the editor, and then either fails differently or returns `None` (e.g. empty/whitespace-only result or an unsaved file), violating R4."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "With `text=bytearray(b'x')` and `strip_comments='#'`, the original raises `TypeError` before any editor starts, but the mutant skips that check, launches the editor, and then either returns a value or fails differently (for example, returning `None` when `require_save` is set and the file is unsaved)."
+     }
+    }
+   }
+  },
+  {
+   "description": "The empty-remainder check is skipped when the default (empty string) prefix is used, and None is returned for empty strip_comments",
+   "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -932,7 +932,7 @@\n     if filename is None:\n         result = ed.edit(text)\n \n-        if strip_comments is None or result is None:\n+        if not strip_comments or result is None:\n             return result\n \n         pieces = result.split(\"\\n\")\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s007",
+   "line": 935,
+   "mutated": "if not strip_comments or result is None:",
+   "original": "if strip_comments is None or result is None:",
+   "path": "src/click/termui.py",
+   "source_file": "s007.py",
+   "source_sha256": "86547cc8e6513505c5d44d5ca34cb2ced42633c7f171b8f3db1751427d4cd462",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "bf8e9d737b70a476567072e0a264e958ee4437a51e5d3e8f806d27a13fde662b",
+     "triage_b": "2ca6ab4856d58232466fa35cd6fb795360e91ad70a6ac3dd9139215a7d3e3acb"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "With strip_comments='' (a str, so allowed), the original takes the stripping path, where every line starts with the empty prefix. All lines are removed and edit() returns None under R3. The mutant's `not strip_comments` treats '' like None and returns the edited text unchanged, e.g. for an editor that saves 'foo\\n'."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant changes `strip_comments is None` to `not strip_comments`, so an empty-string prefix behaves differently: with strip_comments='' and the editor saving 'foo\\n', the original strips every line (every line starts with '') and returns None per R3, while the mutant returns 'foo\\n' unchanged."
+     }
+    }
+   }
+  },
+  {
+   "description": "The last line loses its trailing newline handling, so the first line is treated as the final one (off-by-one on the newline boundary)",
+   "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -943,7 +943,7 @@\n             if line.lstrip().startswith(strip_comments):\n                 continue\n \n-            kept.append(line + \"\\n\" if i < last else line)\n+            kept.append(line + \"\\n\" if i < last - 1 else line)\n \n         stripped = \"\".join(kept)\n \n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s008",
+   "line": 946,
+   "mutated": "kept.append(line + \"\\n\" if i < last - 1 else line)",
+   "original": "kept.append(line + \"\\n\" if i < last else line)",
+   "path": "src/click/termui.py",
+   "source_file": "s008.py",
+   "source_sha256": "07e4c9446b6ad2afb51629f16939a3d583e5ee8ae277c8803dc2da376ada31ed",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "4377cfa75e0136f00ff69de33c52d50f89f30f2b396e9a4f19be72c9402cc299",
+     "triage_b": "b9e93df3ae33951580dd71dc1c01af2825f778e2f0867a0a63fcf9c81e1dd889"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "Assuming the code splits the text on '\\n' and sets last to the final index, the mutant drops the newline after the second-to-last piece, so an editor result of 'a\\nb\\n' with strip_comments='#' returns 'a\\nb' instead of 'a\\nb\\n'."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "For text 'foo\nbar' with strip_comments='#', nothing is stripped, so the correct result is 'foo\nbar', but the mutant's `i < last - 1` check drops the newline after 'foo' and returns 'foobar'."
+     }
+    }
+   }
+  }
+ ],
+ "provenance": {
+  "factory_commit": "f981b44829a8f1df9d654751640d956ea3731feb",
+  "factory_source_sha256": "5506fa5cf4de5503747b061966a507c8dcdb1d30632539521664cdaae220769f",
+  "generated_by": "live",
+  "package": "edit-strip-comments",
+  "package_sha256": "62df2113f58ad3e74124844338e5bfb761b831f5f44d306d624783fbac43f4a0"
+ },
+ "runner": "live"
+}

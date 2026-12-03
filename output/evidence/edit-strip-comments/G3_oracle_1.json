@@ -1,0 +1,98 @@
+{
+ "agent": "oracle",
+ "collection_errors": [],
+ "exception": null,
+ "fail_to_pass": {
+  "tests/test_factory_edit_strip_comments.py::test_r1_multichar_prefix_requires_full_match": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_edit_strip_comments.py::test_r1_new_parameter_is_last_with_default_none": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_edit_strip_comments.py::test_r1_positional_call_still_works": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_edit_strip_comments.py::test_r1_r2_r3_random_documents_match_model": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_edit_strip_comments.py::test_r1_strip_comment_lines[double-slash]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_edit_strip_comments.py::test_r1_strip_comment_lines[no-final-newline]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_edit_strip_comments.py::test_r1_strip_comment_lines[semicolon]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_edit_strip_comments.py::test_r1_strip_comment_lines[tab-indent]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_edit_strip_comments.py::test_r2_no_trailing_newline_preserved": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_edit_strip_comments.py::test_r2_other_lines_kept_verbatim[all-inline]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_edit_strip_comments.py::test_r2_other_lines_kept_verbatim[blank-lines-kept]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_edit_strip_comments.py::test_r2_other_lines_kept_verbatim[inline-kept]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_edit_strip_comments.py::test_r2_other_lines_kept_verbatim[leading-ws-kept]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_edit_strip_comments.py::test_r3_empty_after_strip_returns_none[blank]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_edit_strip_comments.py::test_r3_empty_after_strip_returns_none[comments-and-blank]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_edit_strip_comments.py::test_r3_empty_after_strip_returns_none[empty]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_edit_strip_comments.py::test_r3_empty_after_strip_returns_none[indented-comment]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_edit_strip_comments.py::test_r3_empty_after_strip_returns_none[only-comments]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_edit_strip_comments.py::test_r3_none_even_without_require_save": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_edit_strip_comments.py::test_r3_nonempty_not_none": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_edit_strip_comments.py::test_r4_binary_text_with_prefix_raises[immutable-raw]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_edit_strip_comments.py::test_r4_binary_text_with_prefix_raises[mutable-raw]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_edit_strip_comments.py::test_r4_str_text_does_not_raise": {
+   "outcome": "passed"
+  }
+ },
+ "fail_to_pass_counts": {
+  "passed": 23
+ },
+ "harbor_exit_code": 0,
+ "junit_found": true,
+ "label": "G3 oracle 1",
+ "pass_to_pass_counts": {
+  "passed": 2380
+ },
+ "pass_to_pass_not_passed": {},
+ "provenance": {
+  "factory_commit": "f981b44829a8f1df9d654751640d956ea3731feb",
+  "factory_source_sha256": "5506fa5cf4de5503747b061966a507c8dcdb1d30632539521664cdaae220769f",
+  "generated_by": "live",
+  "package": "edit-strip-comments",
+  "package_sha256": "62df2113f58ad3e74124844338e5bfb761b831f5f44d306d624783fbac43f4a0"
+ },
+ "reported_ids_sha256": "9aae3a782ef2253843d1e53fd29d7140da9ee655b9b9f64401258e24d5aff5d6",
+ "reward": 1.0,
+ "reward_consistent": true,
+ "reward_recomputed": 1.0,
+ "task": "edit-strip-comments"
+}

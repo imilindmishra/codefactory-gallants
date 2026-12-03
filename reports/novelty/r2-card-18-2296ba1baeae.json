@@ -1,0 +1,63 @@
+{
+ "card_id": "r2-card-18",
+ "new_names": [
+  "false_values",
+  "strict",
+  "true_values"
+ ],
+ "hits": {
+  "base": {
+   "strict": [
+    "docs/faqs.md:92: This is not a bug in Click. When `<stdout>` is a console, Click relies on the Windows console API, which supports full Unicode rendering. But when `<stdout>` is",
+    "pyproject.toml:112: strict = true",
+    "src/click/_compat.py:378: errors: str | None = \"strict\",",
+    "src/click/_winconsole.py:226: \"strict\",",
+    "src/click/_winconsole.py:236: \"strict\","
+   ]
+  },
+  "main": {
+   "strict": [
+    "docs/faqs.md:106: This is not a bug in Click. When `<stdout>` is a console, Click relies on the Windows console API, which supports full Unicode rendering. But when `<stdout>` is",
+    "src/click/_compat.py:378: errors: str | None = \"strict\",",
+    "src/click/_winconsole.py:226: \"strict\",",
+    "src/click/_winconsole.py:236: \"strict\",",
+    "src/click/_winconsole.py:246: \"strict\","
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "strict": [
+    "kdeldycke/click-extra/changelog.md:1062: - **Breaking:** Unify configuration-loading errors under `ValidationError`. Unknown CLI-parameter keys (`strict=True`) and unknown schema fields (`schema_strict",
+    "kdeldycke/click-extra/click_extra/capture/screenshot.py:708: for number, (row, measured) in enumerate(zip(rows, widths, strict=True), 1):",
+    "kdeldycke/click-extra/click_extra/capture/svg.py:2332: for layer, pieces in zip(showing, row, strict=True):",
+    "kdeldycke/click-extra/click_extra/capture/svg.py:2342: for groups, layer in zip(passes, showing, strict=True):",
+    "kdeldycke/click-extra/click_extra/config/option.py:383: strict: bool = False,"
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "Configurable boolean words for BoolParamType",
+  "kind": "new",
+  "subsystem": "click.types.BoolParamType",
+  "behaviour_today": "click.BOOL accepts a fixed set of words ('1','true','t','yes','y','on' and their false counterparts). The sets cannot be extended or restricted, so localised or strict values need a custom type.",
+  "new_behaviour": "BoolParamType(true_values=None, false_values=None, strict=False). Given collections, the type uses them (case-insensitively, whitespace-stripped) in addition to the defaults, or instead of them when strict=True. The invalid-value message lists the accepted words when strict. The module-level click.BOOL singleton is unchanged. str_to_bool stays usable as a static helper with defaults. Passing overlapping true/false values raises ValueError at construction.",
+  "demo_command": "python -c \"import click\nt=click.types.BoolParamType(true_values=['oui'], false_values=['non'], strict=True)\nprint(t.convert('OUI',None,None), t.convert(' non ',None,None))\ntry: t.convert('yes',None,None)\nexcept click.BadParameter as e: print(e.message)\"",
+  "target_mistake": "Mutating a class-level word set shared by all instances (and thus BOOL), not lower-casing the extra words, or failing to validate overlap. Also breaking the staticmethod str_to_bool call signature.",
+  "touched_symbols": [
+   "click.types.BoolParamType.convert",
+   "click.types.BoolParamType.str_to_bool"
+  ],
+  "id": "r2-card-18"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r2-card-18-2296ba1baeae.json"
+}

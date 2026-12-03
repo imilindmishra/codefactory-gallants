@@ -1,0 +1,71 @@
+{
+ "card_id": "r2-card-06",
+ "new_names": [
+  "expanduser",
+  "expandvars"
+ ],
+ "hits": {
+  "base": {
+   "expanduser": [
+    "src/click/utils.py:507: folder = os.path.expanduser(\"~\")",
+    "src/click/utils.py:510: return os.path.join(os.path.expanduser(f\"~/.{_posixify(app_name)}\"))",
+    "src/click/utils.py:513: os.path.expanduser(\"~/Library/Application Support\"), app_name",
+    "src/click/utils.py:516: os.environ.get(\"XDG_CONFIG_HOME\", os.path.expanduser(\"~/.config\")),",
+    "src/click/utils.py:614: See :func:`glob.glob`, :func:`os.path.expanduser`, and"
+   ],
+   "expandvars": [
+    "src/click/utils.py:615: :func:`os.path.expandvars`.",
+    "src/click/utils.py:642: arg = os.path.expandvars(arg)"
+   ]
+  },
+  "main": {
+   "expanduser": [
+    "src/click/utils.py:503: folder = os.path.expanduser(\"~\")",
+    "src/click/utils.py:506: return os.path.join(os.path.expanduser(f\"~/.{_posixify(app_name)}\"))",
+    "src/click/utils.py:509: os.path.expanduser(\"~/Library/Application Support\"), app_name",
+    "src/click/utils.py:512: os.environ.get(\"XDG_CONFIG_HOME\", os.path.expanduser(\"~/.config\")),",
+    "src/click/utils.py:610: See :func:`glob.glob`, :func:`os.path.expanduser`, and"
+   ],
+   "expandvars": [
+    "src/click/utils.py:611: :func:`os.path.expandvars`.",
+    "src/click/utils.py:638: arg = os.path.expandvars(arg)"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "expanduser": [
+    "kdeldycke/click-extra/click_extra/_utils.py:234: user_home = os.path.expanduser(\"~\")",
+    "kdeldycke/click-extra/click_extra/carapace.py:129: return Path(base).expanduser().joinpath(*parts)",
+    "kdeldycke/click-extra/click_extra/carapace.py:130: return Path(fallback).expanduser()",
+    "kdeldycke/click-extra/docs/conf.py:534: return os.path.expanduser(f\"~/.{folder}\")",
+    "kdeldycke/click-extra/docs/conf.py:535: return os.path.join(os.path.expanduser(\"~/.config\"), folder)"
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "Path expanduser and expandvars",
+  "kind": "new",
+  "subsystem": "click.types.Path",
+  "behaviour_today": "Path leaves '~/x' and '$HOME/x' as literal text, so exists=True fails on them when the shell did not expand them (quoted args, env vars, prompts, config files).",
+  "new_behaviour": "Path(expanduser=True, expandvars=True), both default False. Before any other check or resolution, convert() applies os.path.expanduser and/or os.path.expandvars to the string. The value returned to the callback is the expanded path. Both flags are no-ops for '-' under allow_dash and for bytes input is left untouched. to_info_dict reports both flags.",
+  "demo_command": "HOME=/tmp python -c \"import click\nfrom click.testing import CliRunner\n@click.command()\n@click.argument('p', type=click.Path(expanduser=True, expandvars=True))\ndef f(p): click.echo(p)\nprint(CliRunner().invoke(f,['~/a/$USER']).output)\"",
+  "target_mistake": "Expanding after the exists/resolve checks, so validation sees the unexpanded path. Also expanding the '-' dash path or mishandling os.PathLike / path_type coercion.",
+  "touched_symbols": [
+   "click.types.Path.__init__",
+   "click.types.Path.convert",
+   "click.types.Path.to_info_dict"
+  ],
+  "id": "r2-card-06"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r2-card-06-92db1814c90d.json"
+}

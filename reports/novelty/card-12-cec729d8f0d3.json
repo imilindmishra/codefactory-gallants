@@ -1,0 +1,85 @@
+{
+ "card_id": "card-12",
+ "new_names": [
+  "allow_dash",
+  "exists",
+  "must_not_exist"
+ ],
+ "hits": {
+  "base": {
+   "allow_dash": [
+    "CHANGES.md:52: - {class}`Path` with `allow_dash=True` no longer triggers a `BytesWarning`,",
+    "src/click/types.py:1056: allow_dash: bool",
+    "src/click/types.py:1075: :param allow_dash: Allow a single dash as a value, which indicates",
+    "src/click/types.py:1092: Added the ``allow_dash`` parameter.",
+    "src/click/types.py:1104: allow_dash: bool"
+   ],
+   "exists": [
+    "docs/faqs.md:170: source = click.prompt(\"File to convert\", type=click.Path(exists=True))",
+    "docs/faqs.md:207: @click.argument(\"source\", type=click.Path(exists=True))",
+    "docs/handling-files.md:64: @click.argument('filename', type=click.Path(exists=True))",
+    "examples/aliases/aliases.py:92: type=click.Path(exists=True, dir_okay=False),",
+    "examples/aliases/aliases.py:137: \"--config_file\", type=click.Path(exists=True, dir_okay=False), default=\"aliases.ini\""
+   ]
+  },
+  "main": {
+   "allow_dash": [
+    "CHANGES.md:83: - {class}`Path` with `allow_dash=True` no longer triggers a `BytesWarning`,",
+    "src/click/types.py:1027: allow_dash: bool",
+    "src/click/types.py:1046: :param allow_dash: Allow a single dash as a value, which indicates",
+    "src/click/types.py:1063: Added the ``allow_dash`` parameter.",
+    "src/click/types.py:1075: allow_dash: bool"
+   ],
+   "exists": [
+    "docs/faqs.md:184: source = click.prompt(\"File to convert\", type=click.Path(exists=True))",
+    "docs/faqs.md:221: @click.argument(\"source\", type=click.Path(exists=True))",
+    "docs/handling-files.md:67: @click.argument('filename', type=click.Path(exists=True))",
+    "examples/aliases/aliases.py:92: type=click.Path(exists=True, dir_okay=False),",
+    "examples/aliases/aliases.py:137: \"--config_file\", type=click.Path(exists=True, dir_okay=False), default=\"aliases.ini\""
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "allow_dash": [
+    "janluke/cloup/src/cloup/types.py:21: allow_dash: bool = False,",
+    "janluke/cloup/src/cloup/types.py:35: allow_dash: bool = False,",
+    "janluke/cloup/src/cloup/types.py:50: allow_dash: bool = False,",
+    "kdeldycke/click-extra/click_extra/cli_capture.py:255: type=file_path(writable=True, resolve_path=True, allow_dash=True),",
+    "kdeldycke/click-extra/click_extra/cli_capture.py:874: type=file_path(exists=True, readable=True, allow_dash=True),"
+   ],
+   "exists": [
+    "janluke/cloup/src/cloup/types.py:14: exists: bool = False,",
+    "janluke/cloup/src/cloup/types.py:30: exists: bool = False,",
+    "janluke/cloup/src/cloup/types.py:45: exists: bool = False,",
+    "kdeldycke/click-extra/click_extra/cli.py:287: type=file_path(exists=True, readable=True, resolve_path=True),",
+    "kdeldycke/click-extra/click_extra/cli.py:338: type=dir_path(exists=True, readable=True, resolve_path=True),"
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "Path must_not_exist",
+  "kind": "new",
+  "subsystem": "click.types.Path",
+  "behaviour_today": "click.Path(exists=False) means 'may or may not exist'. There is no way to require that an output path does not already exist.",
+  "new_behaviour": "Path(must_not_exist=True) fails with BadParameter \"... already exists\" when the path exists, whether it is a file, a directory or a symlink (a broken symlink counts as existing). The '-' value with allow_dash=True is exempt. Combining must_not_exist=True with exists=True raises TypeError at construction. Other checks such as file_okay and writable are skipped for the non-existent path as they are today.",
+  "demo_command": "python -c \"import click, os\nfrom click.testing import CliRunner\n@click.command()\n@click.argument('p', type=click.Path(must_not_exist=True, allow_dash=True))\ndef f(p): click.echo(p)\nr=CliRunner()\nwith r.isolated_filesystem():\n    open('a','w').close(); os.symlink('nowhere','ln')\n    for v in ['a','b','ln','-']: print(v, r.invoke(f,[v]).exit_code)\"",
+  "target_mistake": "Uses os.path.exists, which is False for a broken symlink, so it is wrongly accepted (should use lexists). Or forgets the dash exemption, or doesn't reject the exists conflict.",
+  "touched_symbols": [
+   "click.types.Path.__init__",
+   "click.types.Path.convert",
+   "click.types.Path.to_info_dict"
+  ],
+  "id": "card-12"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "card-12-cec729d8f0d3.json"
+}

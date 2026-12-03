@@ -1,0 +1,59 @@
+{
+ "selected": [
+  "group-command-listing-order",
+  "strict-default-map-validation-by-dotted-path"
+ ],
+ "rejected": {},
+ "enough": false,
+ "jaccard_distance": {
+  "strict-default-map-validation-by-dotted-path": {
+   "strict-default-map-validation-by-dotted-path": 0.0,
+   "group-command-listing-order": 1.0
+  },
+  "group-command-listing-order": {
+   "strict-default-map-validation-by-dotted-path": 1.0,
+   "group-command-listing-order": 0.0
+  }
+ },
+ "candidates": [
+  {
+   "name": "strict-default-map-validation-by-dotted-path",
+   "subsystem": "click.core.Context",
+   "target_mistake": "Validates the whole nested map at the root, which forces lazy subcommands to load and wrongly rejects keys for commands not invoked. Or reports the path without the parent prefix.",
+   "level": 5,
+   "ships": true
+  },
+  {
+   "name": "group-command-listing-order",
+   "subsystem": "click.core.Group",
+   "target_mistake": "Changes only format_commands, so shell completion and list_commands still sort. Or breaks CommandCollection, which re-sorts the union of its sources, or deduplicates unstably.",
+   "level": 5,
+   "ships": true
+  }
+ ],
+ "cross_matrix": {
+  "strict-default-map-validation-by-dotted-path": {
+   "strict-default-map-validation-by-dotted-path": 1.0,
+   "group-command-listing-order": 0.0
+  },
+  "group-command-listing-order": {
+   "strict-default-map-validation-by-dotted-path": 0.0,
+   "group-command-listing-order": 1.0
+  }
+ },
+ "touched_functions": {
+  "strict-default-map-validation-by-dotted-path": [
+   "src/click/core.py::Command.parse_args",
+   "src/click/core.py::Context",
+   "src/click/core.py::Context.__init__",
+   "src/click/core.py::Context._validate_default_map"
+  ],
+  "group-command-listing-order": [
+   "src/click/core.py::CommandCollection.list_commands",
+   "src/click/core.py::Group.__init__",
+   "src/click/core.py::Group.list_commands"
+  ]
+ },
+ "k": 5,
+ "min_jaccard_distance": 0.5
+}

@@ -1,0 +1,107 @@
+{
+ "agent": "oracle",
+ "collection_errors": [],
+ "exception": null,
+ "fail_to_pass": {
+  "tests/test_factory_help_col_max.py::test_r1_context_ctor_stores_value": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_help_col_max.py::test_r1_context_settings_supply_value[large]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_help_col_max.py::test_r1_context_settings_supply_value[medium]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_help_col_max.py::test_r1_context_settings_supply_value[small]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_help_col_max.py::test_r1_ctor_kwarg_with_none_is_accepted": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_help_col_max.py::test_r2_formatter_ctor_kwarg": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_help_col_max.py::test_r2_make_formatter_carries_value": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_help_col_max.py::test_r2_make_formatter_default_value": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_help_col_max.py::test_r2_make_formatter_uses_inherited_value": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_help_col_max.py::test_r2_property_context_value_reaches_formatter": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_help_col_max.py::test_r3_attribute_change_after_construction_is_used": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_help_col_max.py::test_r3_dl_same_line_with_large_cap": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_help_col_max.py::test_r3_dl_wraps_with_small_cap[none]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_help_col_max.py::test_r3_dl_wraps_with_small_cap[omitted]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_help_col_max.py::test_r3_property_random_caps_and_lengths": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_help_col_max.py::test_r3_signature_default_is_none": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_help_col_max.py::test_r4_command_help_context_arg_via_make_context": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_help_col_max.py::test_r4_command_help_same_line_with_large_cap": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_help_col_max.py::test_r4_command_help_wraps_with_small_cap": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_help_col_max.py::test_r4_format_methods_pass_no_explicit_cap": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_help_col_max.py::test_r4_group_help_same_line_with_large_cap": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_help_col_max.py::test_r4_group_help_wraps_commands_with_small_cap": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_help_col_max.py::test_r5_child_explicit_value_overrides": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_help_col_max.py::test_r5_child_inherits_parent_value": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_help_col_max.py::test_r5_subcommand_context_settings_override_group": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_help_col_max.py::test_r5_subcommand_help_inherits_group_setting": {
+   "outcome": "passed"
+  }
+ },
+ "fail_to_pass_counts": {
+  "passed": 26
+ },
+ "harbor_exit_code": 0,
+ "junit_found": true,
+ "label": "G3 oracle 2",
+ "pass_to_pass_counts": {
+  "passed": 2379
+ },
+ "pass_to_pass_not_passed": {},
+ "provenance": {
+  "factory_commit": "f981b44829a8f1df9d654751640d956ea3731feb",
+  "factory_source_sha256": "5506fa5cf4de5503747b061966a507c8dcdb1d30632539521664cdaae220769f",
+  "generated_by": "live",
+  "package": "configurable-help-column-width",
+  "package_sha256": "a64d9d2a9d6b8eb96af52eabbc00a1d546f052ec67641c90864a104a9bd3e6ab"
+ },
+ "reported_ids_sha256": "0f502b61aaf8c83bd1c9fa0e4c8929d02caf9bfbbc4f2e7242bbdb7946fc48fa",
+ "reward": 1.0,
+ "reward_consistent": true,
+ "reward_recomputed": 1.0,
+ "task": "configurable-help-column-width"
+}

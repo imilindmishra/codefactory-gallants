@@ -1,0 +1,175 @@
+{
+ "agent": "nop",
+ "collection_errors": [],
+ "exception": null,
+ "fail_to_pass": {
+  "tests/test_factory_datetime_tz.py::test_r1_accepts_tzinfo_by_keyword[named-minus-8]": {
+   "kind": "exception",
+   "message": "TypeError: DateTime.__init__() got an unexpected keyword argument 'tz'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_datetime_tz.py::test_r1_accepts_tzinfo_by_keyword[plus-530]": {
+   "kind": "exception",
+   "message": "TypeError: DateTime.__init__() got an unexpected keyword argument 'tz'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_datetime_tz.py::test_r1_accepts_tzinfo_by_keyword[zero-offset]": {
+   "kind": "exception",
+   "message": "TypeError: DateTime.__init__() got an unexpected keyword argument 'tz'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_datetime_tz.py::test_r1_signature_has_tz_second_param_default_none": {
+   "kind": "assertion",
+   "message": "AssertionError: assert ['formats'] == ['formats', 'tz']",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_datetime_tz.py::test_r1_tz_can_be_passed_positionally_and_omitted": {
+   "kind": "exception",
+   "message": "TypeError: DateTime.__init__() takes from 1 to 2 positional arguments but 3 were given",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_datetime_tz.py::test_r1_zoneinfo_accepted": {
+   "kind": "exception",
+   "message": "TypeError: DateTime.__init__() got an unexpected keyword argument 'tz'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_datetime_tz.py::test_r2_default_formats_with_tz": {
+   "kind": "exception",
+   "message": "TypeError: DateTime.__init__() got an unexpected keyword argument 'tz'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_datetime_tz.py::test_r2_naive_gets_tz_without_shift[date-only]": {
+   "kind": "exception",
+   "message": "TypeError: DateTime.__init__() got an unexpected keyword argument 'tz'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_datetime_tz.py::test_r2_naive_gets_tz_without_shift[day-first]": {
+   "kind": "exception",
+   "message": "TypeError: DateTime.__init__() got an unexpected keyword argument 'tz'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_datetime_tz.py::test_r2_naive_gets_tz_without_shift[dotted-time]": {
+   "kind": "exception",
+   "message": "TypeError: DateTime.__init__() got an unexpected keyword argument 'tz'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_datetime_tz.py::test_r2_property_naive_replace_random": {
+   "kind": "exception",
+   "message": "TypeError: DateTime.__init__() got an unexpected keyword argument 'tz'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_datetime_tz.py::test_r2_through_option": {
+   "kind": "exception",
+   "message": "TypeError: DateTime.__init__() got an unexpected keyword argument 'tz'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_datetime_tz.py::test_r3_aware_converted_with_astimezone[crosses-year]": {
+   "kind": "exception",
+   "message": "TypeError: DateTime.__init__() got an unexpected keyword argument 'tz'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_datetime_tz.py::test_r3_aware_converted_with_astimezone[negative-source]": {
+   "kind": "exception",
+   "message": "TypeError: DateTime.__init__() got an unexpected keyword argument 'tz'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_datetime_tz.py::test_r3_aware_converted_with_astimezone[west]": {
+   "kind": "exception",
+   "message": "TypeError: DateTime.__init__() got an unexpected keyword argument 'tz'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_datetime_tz.py::test_r3_mixed_formats_naive_and_aware": {
+   "kind": "exception",
+   "message": "TypeError: DateTime.__init__() got an unexpected keyword argument 'tz'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_datetime_tz.py::test_r3_property_instant_preserved_random": {
+   "kind": "exception",
+   "message": "TypeError: DateTime.__init__() got an unexpected keyword argument 'tz'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_datetime_tz.py::test_r4_non_tzinfo_raises_typeerror[int]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_datetime_tz.py::test_r4_non_tzinfo_raises_typeerror[str-letter]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_datetime_tz.py::test_r4_non_tzinfo_raises_typeerror[str-zone-name]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_datetime_tz.py::test_r4_non_tzinfo_raises_typeerror[timedelta]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_datetime_tz.py::test_r4_non_tzinfo_raises_typeerror[timezone-class]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_datetime_tz.py::test_r4_none_and_tzinfo_do_not_raise": {
+   "kind": "exception",
+   "message": "TypeError: DateTime.__init__() got an unexpected keyword argument 'tz'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_datetime_tz.py::test_r4_typeerror_with_formats_given": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_datetime_tz.py::test_r5_info_dict_keeps_existing_keys": {
+   "kind": "exception",
+   "message": "TypeError: DateTime.__init__() got an unexpected keyword argument 'tz'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_datetime_tz.py::test_r5_info_dict_reports_str_of_tz": {
+   "kind": "exception",
+   "message": "TypeError: DateTime.__init__() got an unexpected keyword argument 'tz'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_datetime_tz.py::test_r5_info_dict_tz_none_when_unset": {
+   "kind": "assertion",
+   "message": "AssertionError: assert 'tz' in {'formats': ['%Y'], 'name': 'datetime', 'param_type': 'DateTime'}",
+   "outcome": "failed",
+   "type": "AssertionError"
+  }
+ },
+ "fail_to_pass_counts": {
+  "failed:assertion": 2,
+  "failed:exception": 19,
+  "passed": 6
+ },
+ "harbor_exit_code": 0,
+ "junit_found": true,
+ "label": "G2 nop",
+ "pass_to_pass_counts": {
+  "passed": 2377
+ },
+ "pass_to_pass_not_passed": {},
+ "provenance": {
+  "factory_commit": "f981b44829a8f1df9d654751640d956ea3731feb",
+  "factory_source_sha256": "5506fa5cf4de5503747b061966a507c8dcdb1d30632539521664cdaae220769f",
+  "generated_by": "live",
+  "package": "datetime-timezone-attachment",
+  "package_sha256": "e1bc13c2d0c1b7f44203d04342fb26f1403e82b3c665992b561851c32956aa56"
+ },
+ "reported_ids_sha256": "3cf92fae474c6367ffa84bb0a07ca5156b666e34fee2639a073567fba1254d78",
+ "reward": 0.2222222222222222,
+ "reward_consistent": true,
+ "reward_recomputed": 0.2222222222222222,
+ "task": "datetime-timezone-attachment"
+}

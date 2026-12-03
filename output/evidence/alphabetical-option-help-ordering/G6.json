@@ -1,0 +1,38 @@
+{
+ "checks": {
+  "each_wrong_patch_breaks_only_its_requirement": {
+   "detail": {},
+   "pass": true
+  },
+  "each_wrong_patch_is_caught_by_its_requirement": {
+   "detail": {},
+   "pass": true
+  },
+  "each_wrong_patch_partly_implements_its_requirement": {
+   "detail": {},
+   "pass": true
+  },
+  "every_new_requirement_has_a_wrong_patch": {
+   "detail": {
+    "missing": []
+   },
+   "pass": true
+  }
+ },
+ "gate": "G6",
+ "pass": true,
+ "provenance": {
+  "factory_commit": "f981b44829a8f1df9d654751640d956ea3731feb",
+  "factory_source_sha256": "5506fa5cf4de5503747b061966a507c8dcdb1d30632539521664cdaae220769f",
+  "generated_by": "live",
+  "inputs": {
+   "wrong/R1.patch": "2e081ec52fcf42d519f9c7dd48721a12f88f6496989ccdf9df220bd0e1324217",
+   "wrong/R2.patch": "58b9821470d0b07c6cc82c56fbe69b895e9f40bb4d73a21aec401bf123918a58",
+   "wrong/R3.patch": "fc514053213cd9a74376435c69204b22e8fd5342fbfe7f671a7d609584ba8e4e",
+   "wrong/R4.patch": "7e45291cef6d8797ebe0d2d68ba70800e34e43ce4600b11c5894eb7770725e37",
+   "wrong/R5.patch": "19048e71d803650a3961c0984566d7d65b7fd5865b83fa994e0d7bab326d4c83"
+  },
+  "package": "alphabetical-option-help-ordering",
+  "package_sha256": "73ea20c327efa549de62088d1f8ba10779b8b8467d82122102e1f0dcee2ac1c0"
+ }
+}

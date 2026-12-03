@@ -1,0 +1,105 @@
+{
+ "agent": "oracle",
+ "collection_errors": [],
+ "exception": null,
+ "fail_to_pass": {
+  "tests/test_factory_progress_show_rate.py::test_r1_defaults_are_false": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_progress_show_rate.py::test_r1_progressbar_accepts_keyword": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_progress_show_rate.py::test_r1_progressbar_class_accepts_keyword": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_progress_show_rate.py::test_r2_rate_format[double-digit]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_progress_show_rate.py::test_r2_rate_format[exactly-one]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_progress_show_rate.py::test_r2_rate_format[fast]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_progress_show_rate.py::test_r2_rate_format[slow-exact]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_progress_show_rate.py::test_r2_rate_format[slow-round]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_progress_show_rate.py::test_r2_rate_format[very-slow]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_progress_show_rate.py::test_r2_rate_in_real_iteration": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_progress_show_rate.py::test_r3_rate_is_pos_over_elapsed_random": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_progress_show_rate.py::test_r3_uses_total_position_not_last_step": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_progress_show_rate.py::test_r4_empty_segment_no_stray_sep[neither]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_progress_show_rate.py::test_r4_empty_segment_no_stray_sep[no-items]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_progress_show_rate.py::test_r4_empty_segment_no_stray_sep[no-time]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_progress_show_rate.py::test_r4_info_alone_is_empty": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_progress_show_rate.py::test_r4_rate_field_empty[neither]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_progress_show_rate.py::test_r4_rate_field_empty[no-items]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_progress_show_rate.py::test_r4_rate_field_empty[no-time]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_progress_show_rate.py::test_r5_order_pos_rate_eta": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_progress_show_rate.py::test_r5_pos_then_rate": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_progress_show_rate.py::test_r5_rate_then_eta": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_progress_show_rate.py::test_r6_rate_field_in_template": {
+   "kind": "assertion",
+   "message": "AssertionError: assert 3 == 12",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_progress_show_rate.py::test_r6_rate_field_with_label_and_info": {
+   "outcome": "passed"
+  }
+ },
+ "fail_to_pass_counts": {
+  "failed:assertion": 1,
+  "passed": 23
+ },
+ "harbor_exit_code": 0,
+ "junit_found": true,
+ "label": "G3 oracle 1",
+ "pass_to_pass_counts": {
+  "passed": 2377
+ },
+ "pass_to_pass_not_passed": {},
+ "provenance": {
+  "factory_commit": "f981b44829a8f1df9d654751640d956ea3731feb",
+  "factory_source_sha256": "5506fa5cf4de5503747b061966a507c8dcdb1d30632539521664cdaae220769f",
+  "generated_by": "live",
+  "package": "progress-bar-show-rate",
+  "package_sha256": "f99b4bda5c29b62e846518fc12ec57877d81ac4f46773dd32de2c1f7e3e84af8"
+ },
+ "reported_ids_sha256": "03a06fe9018c22a6af777014e057dd21aea3a50a62d52155ad8a254477993a75",
+ "reward": 0.9583333333333334,
+ "reward_consistent": true,
+ "reward_recomputed": 0.9583333333333334,
+ "task": "progress-bar-show-rate"
+}

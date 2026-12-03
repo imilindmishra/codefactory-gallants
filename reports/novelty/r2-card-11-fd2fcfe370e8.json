@@ -1,0 +1,35 @@
+{
+ "card_id": "r2-card-11",
+ "new_names": [],
+ "hits": {
+  "base": {},
+  "main": {},
+  "pulls": {},
+  "third": {}
+ },
+ "verdict": "unverified",
+ "rejected": false,
+ "rank": 1,
+ "card": {
+  "title": "Unique-prefix abbreviation of long options",
+  "kind": "new",
+  "subsystem": "click.core.Context",
+  "behaviour_today": "Long options must be spelled exactly. '--verb' gives 'No such option', possibly with a suggestion.",
+  "new_behaviour": "A new context setting allow_abbrev (Context.__init__ kwarg and context_settings key, default False). When True, an unknown '--xyz' that is a prefix of exactly one declared long option (of that command) is treated as that option, including '--xyz=value'. If the prefix matches more than one option, a UsageError 'Option '--ve' is ambiguous: could be --verbose, --version' is raised. Exact matches always win over prefixes (so '--ver' stays valid if declared). Short options and single-dash multi-char options are never abbreviated. Hidden options are not matched.",
+  "demo_command": "python -c \"import click\nfrom click.testing import CliRunner\n@click.command(context_settings={'allow_abbrev':True})\n@click.option('--verbose', is_flag=True)\n@click.option('--version-info', is_flag=True)\n@click.option('--output')\ndef f(verbose, version_info, output): click.echo((verbose, version_info, output))\nr=CliRunner()\nfor a in (['--out=x'],['--verb'],['--ver']): print(r.invoke(f,a).output)\"",
+  "target_mistake": "Not detecting ambiguity (taking the first match), letting an exact match lose to a longer option, applying abbreviations to short options, or leaking the setting to child contexts of the wrong command so it affects another command's options.",
+  "touched_symbols": [
+   "click.core.Context.__init__",
+   "click.core.Command.make_parser"
+  ],
+  "id": "r2-card-11"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r2-card-11-fd2fcfe370e8.json"
+}

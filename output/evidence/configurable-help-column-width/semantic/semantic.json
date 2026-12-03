@@ -1,0 +1,254 @@
+{
+ "cache_key": "0694a7b4bfe781d43501acdb1c0676439b50a268dd85b13bfb32f0e91b18c2d9",
+ "discarded": [],
+ "mutants": [
+  {
+   "description": "Child context does not inherit parent's help_col_max (always falls back to 30)",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -516,10 +516,7 @@\n         self.show_default = show_default\n \n         if help_col_max is None:\n-            if parent is not None:\n-                help_col_max = parent.help_col_max\n-            else:\n-                help_col_max = 30\n+            help_col_max = 30\n \n         #: The maximum width of the first column in help listings.\n         #:\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s001",
+   "line": 519,
+   "mutated": "help_col_max = 30",
+   "original": "if parent is not None: / help_col_max = parent.help_col_max / else: / help_col_max = 30",
+   "path": "src/click/core.py",
+   "source_file": "s001.py",
+   "source_sha256": "9f321863eff562b3e193bed39bd40e01916627a9e7533179a8cce338bca1aceb",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "f5950d7997d523cfdb462f97e02e650a8ef21838dab62c5ebf0db28a6b4bd9df",
+     "triage_b": "d4a43b261cb6e00625dfe35d114423225b41c85f60c75f4c094cd3fe36829fd9"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "A child Context created with parent=Context(cmd, help_col_max=12) and no explicit help_col_max has help_col_max 12 in the original but 30 in the mutant, so inheritance (R5) is lost; subcommand --help output also differs."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "A child context created with `parent=` and no explicit `help_col_max` gets 12 from the parent in the original but 30 under the mutant, so `Context(cmd, help_col_max=12)` followed by `Context(cmd, parent=that_ctx).help_col_max` differs. Likewise, a group with `context_settings={'help_col_max': 12}` and a subcommand with a long option name produce different `sub --help` wrapping."
+     }
+    }
+   }
+  },
+  {
+   "description": "make_formatter does not pass help_col_max to the formatter",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -670,7 +670,6 @@\n         return self.formatter_class(\n             width=self.terminal_width,\n             max_width=self.max_content_width,\n-            help_col_max=self.help_col_max,\n         )\n \n     def with_resource(self, context_manager: AbstractContextManager[V]) -> V:\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s002",
+   "line": 673,
+   "mutated": "",
+   "original": "help_col_max=self.help_col_max,",
+   "path": "src/click/core.py",
+   "source_file": "s002.py",
+   "source_sha256": "8d811224640511d005648f5b8fa1758e097e09ba119ef6cdbf88a5a0d6604b3c",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "42188a653f99d0056b49989acbffb7987620cedd8986c53ac2f60ed095f9a93e",
+     "triage_b": "4eb80306051a389049731ed5721023072684888f796916d6cf30b455a53b5e6a"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "With the mutant, `Context(cmd, help_col_max=12).make_formatter().help_col_max` returns the default 30 instead of 12, which violates R2, and `--help` output for a command with `context_settings={'help_col_max': 12}` no longer wraps at 12."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "Without passing `help_col_max` to the formatter, `make_formatter` gives it the default 30, so `f --help` with `context_settings={'help_col_max': 12}` and the `--a-very-long-option-name` option wraps differently than the original (which wraps after the name, since it exceeds 12)."
+     }
+    }
+   }
+  },
+  {
+   "description": "Falsy col_max (0) is treated as unset, so explicit 0 is overridden by help_col_max",
+   "diff": "--- a/src/click/formatting.py\n+++ b/src/click/formatting.py\n@@ -253,7 +253,7 @@\n         .. versionchanged:: 8.5.0\n             ``col_max`` defaults to the formatter's ``help_col_max``.\n         \"\"\"\n-        if col_max is None:\n+        if not col_max:\n             col_max = self.help_col_max\n \n         rows = list(rows)\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s003",
+   "line": 256,
+   "mutated": "if not col_max:",
+   "original": "if col_max is None:",
+   "path": "src/click/formatting.py",
+   "source_file": "s003.py",
+   "source_sha256": "105b1c463310c49388f01f6201138741ceefaa3989914c249f480bc910942737",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "85978de3756c7b47bcc8dd027a779926acd2879d9b8c8dcb9de6d835ebfc3776",
+     "triage_b": "675ffa9ebf14a957596785adbdab8805f270d99393a8040118173fb5abd8b3a9"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "write_dl(rows, col_max=0) uses a cap of 0 in the original (explicit integer, R6), so descriptions wrap onto the next line, but the mutant treats 0 as falsy and falls back to help_col_max (30), keeping them on the same line."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant changes `col_max is None` to `not col_max`, so an explicit `col_max=0` (a valid int under R3/R6) is replaced by `help_col_max`; for example, `write_dl([('--a', 'help')], col_max=0)` on a default formatter caps the first column at 0 in the original but at 30 in the mutant, producing different output."
+     }
+    }
+   }
+  },
+  {
+   "description": "Formatter's help_col_max overrides an explicit col_max",
+   "diff": "--- a/src/click/formatting.py\n+++ b/src/click/formatting.py\n@@ -253,8 +253,7 @@\n         .. versionchanged:: 8.5.0\n             ``col_max`` defaults to the formatter's ``help_col_max``.\n         \"\"\"\n-        if col_max is None:\n-            col_max = self.help_col_max\n+        col_max = self.help_col_max\n \n         rows = list(rows)\n         widths = measure_table(rows)\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s004",
+   "line": 256,
+   "mutated": "col_max = self.help_col_max",
+   "original": "if col_max is None: / col_max = self.help_col_max",
+   "path": "src/click/formatting.py",
+   "source_file": "s004.py",
+   "source_sha256": "725621d7cc2a89f75af203fb15456bbc5ff916d54a1ba09b0d27267499fc84ff",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "2b5ea83f61ee67fa157e6a7880ad48820127ac58987e4e9b09fbc2951adedb14",
+     "triage_b": "e7e4ef04e6c8ef28f74d8bbc66ccf1bafdbe34ce0a5047f5c4e7e59e7c256264"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "write_dl(rows, col_max=50) on a formatter with help_col_max=10 (or the default 30) and a term of ~25 characters: the original uses 50 and keeps the description on the same line, while the mutant ignores the explicit col_max and wraps."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant ignores an explicit `col_max`: on a formatter with `help_col_max=10`, `write_dl([('a'*25, 'help')], col_max=50)` keeps the 25-character term on the same line in the original (cap 50) but wraps it in the mutant (cap 10), violating R6."
+     }
+    }
+   }
+  },
+  {
+   "description": "Context default help_col_max is 31 instead of 30 for root contexts",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -519,7 +519,7 @@\n             if parent is not None:\n                 help_col_max = parent.help_col_max\n             else:\n-                help_col_max = 30\n+                help_col_max = 31\n \n         #: The maximum width of the first column in help listings.\n         #:\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s005",
+   "line": 522,
+   "mutated": "help_col_max = 31",
+   "original": "help_col_max = 30",
+   "path": "src/click/core.py",
+   "source_file": "s005.py",
+   "source_sha256": "900720dc8ebc68b8ac8ba335af48dfc991ab61b887c0ba4f8a853142f5d42d7e",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "fc677b51094b3fbd739ebbdb92007ebe5f5e749da05298c08873f391b52e89b4",
+     "triage_b": "e8823bdfeebbfdd7120d77c4ac6503e96e0b4e75052b389073ca1603fa53ffb4"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "Context(cmd).help_col_max is 31 instead of 30 by default, and help output differs, e.g. an option whose name column is 31 characters wide wraps its help text in the original but not in the mutant."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "With no explicit value and no parent, `Context(cmd).help_col_max` becomes 31 instead of 30, violating R7; the formatter then caps the first column at 31, so an option whose name is exactly 31 characters wraps differently from the original's output."
+     }
+    }
+   }
+  },
+  {
+   "description": "HelpFormatter default help_col_max changed to 31",
+   "diff": "--- a/src/click/formatting.py\n+++ b/src/click/formatting.py\n@@ -136,7 +136,7 @@\n         indent_increment: int = 2,\n         width: int | None = None,\n         max_width: int | None = None,\n-        help_col_max: int = 30,\n+        help_col_max: int = 31,\n     ) -> None:\n         self.indent_increment = indent_increment\n         self.help_col_max = help_col_max\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s006",
+   "line": 139,
+   "mutated": "help_col_max: int = 31,",
+   "original": "help_col_max: int = 30,",
+   "path": "src/click/formatting.py",
+   "source_file": "s006.py",
+   "source_sha256": "e078c164c9ef9ad24e3fe3bd445c5b8b27c0a0e26d4a2c6cc26e9182653f4aa6",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "5c6e9a08a93fc8ca06102649da48b4eed26e85aaadec60695ba21be73fdce003",
+     "triage_b": "c89094f14c50ea2748a50ef0973197e51297a40a942f85e984775ec170015f1c"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "R2 specifies `HelpFormatter.__init__` defaults to `help_col_max=30`, so `HelpFormatter().help_col_max` is 30 originally but 31 in the mutant. Also, `write_dl` on a bare `HelpFormatter()` with a first-column term of about 31 characters wraps differently, because the cap is 31 instead of 30. Output through `Context.make_formatter` is unchanged, since it passes the value explicitly."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutation changes the default of `HelpFormatter(help_col_max=...)` from 30 to 31, which the spec fixes at 30. A direct caller such as `HelpFormatter()` followed by `write_dl([('x'*31, 'help')])` gets the description on the same line in the mutant but on the next line in the original."
+     }
+    }
+   }
+  },
+  {
+   "description": "Formatter ignores help_col_max argument and always stores 30",
+   "diff": "--- a/src/click/formatting.py\n+++ b/src/click/formatting.py\n@@ -139,7 +139,7 @@\n         help_col_max: int = 30,\n     ) -> None:\n         self.indent_increment = indent_increment\n-        self.help_col_max = help_col_max\n+        self.help_col_max = 30\n         if max_width is None:\n             max_width = 80\n         if width is None:\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s007",
+   "line": 142,
+   "mutated": "self.help_col_max = 30",
+   "original": "self.help_col_max = help_col_max",
+   "path": "src/click/formatting.py",
+   "source_file": "s007.py",
+   "source_sha256": "120dfeb7a83e57167443da957bec259c28b21ef63531f8e9fd7892af6f739e93",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "0876efc5469ea0af9c514ad7c079ce183ea33b36823cca6b277e2a0a24dae229",
+     "triage_b": "f5425f521bf3ad5f1a5aafdc1a4e697540c986e39f21cf1c8706fc622ea51b29"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "HelpFormatter(help_col_max=12) has help_col_max == 12 in the original but 30 in the mutant, so write_dl with a 25-character term wraps in the original and does not in the mutant."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "With `context_settings={'help_col_max': 12}` on a command whose option name is longer than 12 characters, the original wraps the help text onto the next line (as the spec example describes), but the mutant ignores the constructor argument and keeps the cap at 30, so the help output differs."
+     }
+    }
+   }
+  },
+  {
+   "description": "Group commands listing passes an explicit col_max of 30, ignoring help_col_max",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -2025,7 +2025,7 @@\n \n             if rows:\n                 with formatter.section(_(\"Commands\")):\n-                    formatter.write_dl(rows)\n+                    formatter.write_dl(rows, col_max=30)\n \n     def parse_args(self, ctx: Context, args: list[str]) -> list[str]:\n         if not args and self.no_args_is_help and not ctx.resilient_parsing:\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s008",
+   "line": 2028,
+   "mutated": "formatter.write_dl(rows, col_max=30)",
+   "original": "formatter.write_dl(rows)",
+   "path": "src/click/core.py",
+   "source_file": "s008.py",
+   "source_sha256": "6fb35addaafb63bf6ef777424326d6e852f84a250616d3c0875cb7b2231c381c",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "5e9b0d3d06847cc52701fd27b2732987258cdccb917ae894606473e5ee8dca4f",
+     "triage_b": "3563f298830fbf444865d4ceed086944f6873be025abc16e1baf730155598576"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": null,
+      "reason": "unparsable: The mutation changes `Group.format_commands` so it passes `col_max=30` explicitly. The original passes nothing, so `write_dl` falls back to the formatter's `help_col_max`.\n\nWith `help_col_max` unset, "
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "A group with `context_settings={'help_col_max': 12}` and a subcommand named e.g. `a-very-long-subcommand` (more than 12 characters) gives different `--help` output: the mutant hard-codes `col_max=30`, so the command name stays on the same line as its help text, while the original wraps it onto the next line."
+     }
+    }
+   }
+  }
+ ],
+ "provenance": {
+  "factory_commit": "f981b44829a8f1df9d654751640d956ea3731feb",
+  "factory_source_sha256": "5506fa5cf4de5503747b061966a507c8dcdb1d30632539521664cdaae220769f",
+  "generated_by": "live",
+  "package": "configurable-help-column-width",
+  "package_sha256": "475263112b8c2254c1b6cc765c1d623cfb387b9c57500de3a7e3774b693f1f15"
+ },
+ "runner": "live"
+}

@@ -1,0 +1,77 @@
+{
+ "card_id": "card-19",
+ "new_names": [
+  "multiple",
+  "names"
+ ],
+ "hits": {
+  "base": {
+   "multiple": [
+    "CHANGES.md:617: - `multiple=True` is allowed for flag options again and does not require",
+    "CHANGES.md:636: `multiple=True, is_flag=True`. Use `count` instead.",
+    "CHANGES.md:764: - Empty `default` value is not shown for `multiple=True`.",
+    "CHANGES.md:972: `multiple=True` must be a list of tuples. {issue}`1649`",
+    "CHANGES.md:989: parameters with `multiple=True` or `nargs=-1` default to an"
+   ],
+   "names": [
+    "src/click/termui.py:667: Supported color names:",
+    "tests/test_options.py:547: # Same for random and reverse environment variable names: they are not"
+   ]
+  },
+  "main": {
+   "multiple": [
+    "CHANGES.md:648: - `multiple=True` is allowed for flag options again and does not require",
+    "CHANGES.md:667: `multiple=True, is_flag=True`. Use `count` instead.",
+    "CHANGES.md:795: - Empty `default` value is not shown for `multiple=True`.",
+    "CHANGES.md:1003: `multiple=True` must be a list of tuples. {issue}`1649`",
+    "CHANGES.md:1020: parameters with `multiple=True` or `nargs=-1` default to an"
+   ],
+   "names": [
+    "src/click/termui.py:667: Supported color names:"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "multiple": [
+    "click-contrib/click-option-group/tests/test_click_option_group.py:390: @optgroup.option(\"--foo\", multiple=True, envvar=\"COG_FOO\")",
+    "janluke/cloup/examples/manim/render.py:52: multiple=True,",
+    "janluke/cloup/src/cloup/_params.py:82: multiple: bool",
+    "janluke/cloup/src/cloup/constraints/common.py:26: elif param.nargs != 1 or param.multiple:",
+    "janluke/cloup/tests/constraints/conftest.py:42: @cloup.option(\"--mul1\", type=int, multiple=True)"
+   ],
+   "names": [
+    "janluke/cloup/scripts/expand-hatch-envs.py:51: names = select_environment_names(result.stdout, patterns)",
+    "janluke/cloup/src/cloup/constraints/_support.py:210: def get_params_by_name(self, names: Iterable[str]) -> Sequence[click.Parameter]:",
+    "janluke/cloup/tests/util.py:62: def make_options(names: Iterable[str], **common_kwargs) -> list[click.Option]:",
+    "kdeldycke/click-extra/AGENTS.md:40: That root `click_extra/__init__.py` is also the deliberate exception to \u00a7 `__init__.py` files: it re-exports Click and Cloup symbols to serve as a drop-in repla",
+    "kdeldycke/click-extra/click_extra/__init__.py:847: Nuitka bundles what a live import statement names: it drops the"
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "Named tuples from click.Tuple",
+  "kind": "new",
+  "subsystem": "click.types.Tuple",
+  "behaviour_today": "click.Tuple (and nargs=N with a tuple type) returns a plain tuple, so values are accessible only by index.",
+  "new_behaviour": "Tuple(types, names=['x','y']) returns a collections.namedtuple instance with those field names. The names must be valid identifiers and have the same length as types, otherwise ValueError. With multiple=True each element is a named tuple. A default given as a plain tuple is converted as well. The names appear in to_info_dict and in the metavar-free name property is unchanged.",
+  "demo_command": "python -c \"import click\nfrom click.testing import CliRunner\n@click.command()\n@click.option('--pt', type=click.Tuple([int,int], names=['x','y']), nargs=2, multiple=True, default=[(0,0)])\ndef f(pt): click.echo([p.x for p in pt])\nprint(CliRunner().invoke(f,['--pt','1','2','--pt','3','4']).output)\nprint(CliRunner().invoke(f,[]).output)\"",
+  "target_mistake": "Builds the namedtuple class on every convert call, so equality and pickling break. Or forgets the converted default path so it stays a plain tuple, or skips the length check.",
+  "touched_symbols": [
+   "click.types.Tuple.__init__",
+   "click.types.Tuple.convert",
+   "click.types.Tuple.to_info_dict"
+  ],
+  "id": "card-19"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "card-19-6ac0a0cb3fa5.json"
+}

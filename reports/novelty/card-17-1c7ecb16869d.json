@@ -1,0 +1,62 @@
+{
+ "card_id": "card-17",
+ "new_names": [
+  "context_settings"
+ ],
+ "hits": {
+  "base": {
+   "context_settings": [
+    "docs/advanced.md:200: @click.command(context_settings=CONTEXT_SETTINGS)",
+    "docs/advanced.md:269: changed through the `context_settings` dictionary on the command.",
+    "docs/advanced.md:295: @click.command(context_settings={'ignore_unknown_options': True})",
+    "docs/arguments.md:130: @click.command(context_settings={\"ignore_unknown_options\": True})",
+    "docs/commands.md:404: @click.group(context_settings=CONTEXT_SETTINGS)"
+   ]
+  },
+  "main": {
+   "context_settings": [
+    "CHANGES.md:26: - {meth}`CliRunner.invoke` accepts a new `context_settings` argument, to allow",
+    "docs/advanced.md:200: @click.command(context_settings=CONTEXT_SETTINGS)",
+    "docs/advanced.md:269: changed through the `context_settings` dictionary on the command.",
+    "docs/advanced.md:295: @click.command(context_settings={'ignore_unknown_options': True})",
+    "docs/arguments.md:130: @click.command(context_settings={\"ignore_unknown_options\": True})"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "context_settings": [
+    "click-contrib/click-option-group/tests/test_click_option_group.py:360: @click.command(context_settings={\"auto_envvar_prefix\": \"COG\"})",
+    "janluke/cloup/CHANGELOG.rst:337: ``context_settings`` dictionary (you get the help of your IDE).",
+    "janluke/cloup/README.rst:129: # of your context_settings so that they are propagated to subcommands.",
+    "janluke/cloup/docs/pages/constraints.rst:274: Note that ``show_constraint`` can also be set in the ``context_settings`` of",
+    "janluke/cloup/docs/pages/constraints.rst:563: ``check_constraints_consistency=False`` as part of your ``context_settings``."
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "Report all missing required parameters at once",
+  "kind": "change",
+  "subsystem": "click.core.Command",
+  "behaviour_today": "On the first missing required parameter, MissingParameter is raised, so the user fixes one error per run.",
+  "new_behaviour": "With context_settings={'collect_errors': True}, parse_args processes all parameters. It gathers MissingParameter errors for every missing required option and argument and raises a single UsageError. The message is \"Missing parameters: '--a', 'B'\" in declaration-processing order. Other errors, such as BadParameter, keep the immediate fail behaviour. Eager parameters (--help, --version) still short-circuit first. The default of False is unchanged.",
+  "demo_command": "python -c \"import click\nfrom click.testing import CliRunner\n@click.command(context_settings={'collect_errors': True})\n@click.option('--a', required=True)\n@click.option('--b', required=True)\n@click.argument('c')\ndef f(a,b,c): pass\nprint(CliRunner().invoke(f,[]).output)\"",
+  "target_mistake": "Swallows non-missing errors too, or lets --help be pre-empted by the aggregated error. Or reports in invocation order rather than processing order, or loses the usage and help hint lines in the output.",
+  "touched_symbols": [
+   "click.core.Command.parse_args",
+   "click.core.Parameter.handle_parse_result",
+   "click.exceptions.MissingParameter.format_message"
+  ],
+  "id": "card-17"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "card-17-1c7ecb16869d.json"
+}

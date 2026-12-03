@@ -1,0 +1,92 @@
+{
+ "agent": "oracle",
+ "collection_errors": [],
+ "exception": null,
+ "fail_to_pass": {
+  "tests/test_factory_sort_commands.py::test_r1_decorator_forwards_keyword": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_sort_commands.py::test_r1_explicit_true_sorted": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_sort_commands.py::test_r1_group_method_forwards_keyword": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_sort_commands.py::test_r1_init_stores_attribute": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_sort_commands.py::test_r2_add_command_keeps_order": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_sort_commands.py::test_r2_constructor_commands_keep_order": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_sort_commands.py::test_r2_decorators_keep_call_order": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_sort_commands.py::test_r2_mixed_registration_styles": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_sort_commands.py::test_r2_property_random_group_orders": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_sort_commands.py::test_r3_help_hidden_omitted": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_sort_commands.py::test_r3_help_registration_order": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_sort_commands.py::test_r4_completion_prefix_filter_keeps_order": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_sort_commands.py::test_r4_completion_registration_order": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_sort_commands.py::test_r5_accepts_option_and_attribute": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_sort_commands.py::test_r5_collection_unsorted_uses_source_list_commands_order": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_sort_commands.py::test_r5_duplicate_listed_once_at_first_position": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_sort_commands.py::test_r5_union_first_seen_order": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_sort_commands.py::test_r6_collection_default_sorts_unsorted_sources": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_sort_commands.py::test_r6_collection_unsorted_with_unsorted_source_and_own": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_sort_commands.py::test_r6_own_commands_first_in_collection_order": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_sort_commands.py::test_r6_property_random_collection_union": {
+   "outcome": "passed"
+  }
+ },
+ "fail_to_pass_counts": {
+  "passed": 21
+ },
+ "harbor_exit_code": 0,
+ "junit_found": true,
+ "label": "G3 oracle 1",
+ "pass_to_pass_counts": {
+  "passed": 2377
+ },
+ "pass_to_pass_not_passed": {},
+ "provenance": {
+  "factory_commit": "f981b44829a8f1df9d654751640d956ea3731feb",
+  "factory_source_sha256": "5506fa5cf4de5503747b061966a507c8dcdb1d30632539521664cdaae220769f",
+  "generated_by": "live",
+  "package": "group-command-listing-order",
+  "package_sha256": "40d33d9592a660a00e13cd4f15b3d1e4f093bd8da64e21b923bca1efa13bb7fe"
+ },
+ "reported_ids_sha256": "a71c4824f9fbc2eb456fa812756ef0290b7162c96bb0cb60e26e2e2058fd83c6",
+ "reward": 1.0,
+ "reward_consistent": true,
+ "reward_recomputed": 1.0,
+ "task": "group-command-listing-order"
+}

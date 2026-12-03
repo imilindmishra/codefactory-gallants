@@ -1,0 +1,63 @@
+{
+ "card_id": "card-07",
+ "new_names": [
+  "max_count",
+  "multiple"
+ ],
+ "hits": {
+  "base": {
+   "multiple": [
+    "CHANGES.md:617: - `multiple=True` is allowed for flag options again and does not require",
+    "CHANGES.md:636: `multiple=True, is_flag=True`. Use `count` instead.",
+    "CHANGES.md:764: - Empty `default` value is not shown for `multiple=True`.",
+    "CHANGES.md:972: `multiple=True` must be a list of tuples. {issue}`1649`",
+    "CHANGES.md:989: parameters with `multiple=True` or `nargs=-1` default to an"
+   ]
+  },
+  "main": {
+   "multiple": [
+    "CHANGES.md:648: - `multiple=True` is allowed for flag options again and does not require",
+    "CHANGES.md:667: `multiple=True, is_flag=True`. Use `count` instead.",
+    "CHANGES.md:795: - Empty `default` value is not shown for `multiple=True`.",
+    "CHANGES.md:1003: `multiple=True` must be a list of tuples. {issue}`1649`",
+    "CHANGES.md:1020: parameters with `multiple=True` or `nargs=-1` default to an"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "multiple": [
+    "click-contrib/click-option-group/tests/test_click_option_group.py:390: @optgroup.option(\"--foo\", multiple=True, envvar=\"COG_FOO\")",
+    "janluke/cloup/examples/manim/render.py:52: multiple=True,",
+    "janluke/cloup/src/cloup/_params.py:82: multiple: bool",
+    "janluke/cloup/src/cloup/constraints/common.py:26: elif param.nargs != 1 or param.multiple:",
+    "janluke/cloup/tests/constraints/conftest.py:42: @cloup.option(\"--mul1\", type=int, multiple=True)"
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "Option max_count for multiple options",
+  "kind": "new",
+  "subsystem": "click.core.Option",
+  "behaviour_today": "An Option with multiple=True collects any number of repetitions. There is no upper bound.",
+  "new_behaviour": "Option(multiple=True, max_count=N) raises BadParameter after processing if more than N values were supplied. The message is like \"Takes at most 2 values but 3 were given.\" With nargs>1 each tuple counts as one value. Defaults and env var values are checked as well. Passing max_count without multiple=True raises TypeError at declaration. It appears in to_info_dict.",
+  "demo_command": "python -c \"import click\nfrom click.testing import CliRunner\n@click.command()\n@click.option('-t', multiple=True, max_count=2)\ndef f(t): click.echo(t)\nprint(CliRunner().invoke(f,['-t','a','-t','b','-t','c']).output)\"",
+  "target_mistake": "Counts flattened items for nargs>1 tuples, or only checks values from the command line and skips env var or default sources. Or checks before type conversion so the message loses the parameter context.",
+  "touched_symbols": [
+   "click.core.Option.__init__",
+   "click.core.Option.process_value",
+   "click.core.Option.to_info_dict"
+  ],
+  "id": "card-07"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "card-07-dcc387d1c728.json"
+}

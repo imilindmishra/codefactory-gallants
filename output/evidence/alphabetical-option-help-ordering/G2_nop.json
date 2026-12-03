@@ -1,0 +1,174 @@
+{
+ "agent": "nop",
+ "collection_errors": [],
+ "exception": null,
+ "fail_to_pass": {
+  "tests/test_factory_sort_options.py::test_r1_decorator_forwards_keyword": {
+   "kind": "exception",
+   "message": "TypeError: Command.__init__() got an unexpected keyword argument 'sort_options'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_sort_options.py::test_r1_default_is_false": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Command' object has no attribute 'sort_options'. Did you mean: 'format_options'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_sort_options.py::test_r1_group_accepts_keyword": {
+   "kind": "exception",
+   "message": "TypeError: Command.__init__() got an unexpected keyword argument 'sort_options'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_sort_options.py::test_r1_init_accepts_and_stores_keyword": {
+   "kind": "exception",
+   "message": "TypeError: Command.__init__() got an unexpected keyword argument 'sort_options'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_sort_options.py::test_r2_decorator_sorted_help_via_runner": {
+   "kind": "exception",
+   "message": "TypeError: Command.__init__() got an unexpected keyword argument 'sort_options'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_sort_options.py::test_r2_equal_keys_keep_declaration_order[lower-first]": {
+   "kind": "exception",
+   "message": "TypeError: Command.__init__() got an unexpected keyword argument 'sort_options'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_sort_options.py::test_r2_equal_keys_keep_declaration_order[upper-first]": {
+   "kind": "exception",
+   "message": "TypeError: Command.__init__() got an unexpected keyword argument 'sort_options'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_sort_options.py::test_r2_group_help_options_sorted": {
+   "kind": "exception",
+   "message": "TypeError: Command.__init__() got an unexpected keyword argument 'sort_options'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_sort_options.py::test_r2_options_sorted_by_longest_name[case-insensitive]": {
+   "kind": "exception",
+   "message": "TypeError: Command.__init__() got an unexpected keyword argument 'sort_options'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_sort_options.py::test_r2_options_sorted_by_longest_name[dashes]": {
+   "kind": "exception",
+   "message": "TypeError: Command.__init__() got an unexpected keyword argument 'sort_options'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_sort_options.py::test_r2_options_sorted_by_longest_name[longest-name]": {
+   "kind": "exception",
+   "message": "TypeError: Command.__init__() got an unexpected keyword argument 'sort_options'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_sort_options.py::test_r2_options_sorted_by_longest_name[mixed-case]": {
+   "kind": "exception",
+   "message": "TypeError: Command.__init__() got an unexpected keyword argument 'sort_options'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_sort_options.py::test_r2_options_sorted_by_longest_name[secondary]": {
+   "kind": "exception",
+   "message": "TypeError: Command.__init__() got an unexpected keyword argument 'sort_options'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_sort_options.py::test_r2_property_random_sorting": {
+   "kind": "exception",
+   "message": "TypeError: Command.__init__() got an unexpected keyword argument 'sort_options'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_sort_options.py::test_r3_custom_help_names_last": {
+   "kind": "exception",
+   "message": "TypeError: Command.__init__() got an unexpected keyword argument 'sort_options'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_sort_options.py::test_r3_help_alone": {
+   "kind": "exception",
+   "message": "TypeError: Command.__init__() got an unexpected keyword argument 'sort_options'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_sort_options.py::test_r3_help_option_is_last": {
+   "kind": "exception",
+   "message": "TypeError: Command.__init__() got an unexpected keyword argument 'sort_options'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_sort_options.py::test_r3_no_help_option_when_disabled": {
+   "kind": "exception",
+   "message": "TypeError: Command.__init__() got an unexpected keyword argument 'sort_options'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_sort_options.py::test_r4_everything_before_options_identical": {
+   "kind": "exception",
+   "message": "TypeError: Command.__init__() got an unexpected keyword argument 'sort_options'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_sort_options.py::test_r4_usage_line_unchanged": {
+   "kind": "exception",
+   "message": "TypeError: Command.__init__() got an unexpected keyword argument 'sort_options'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_sort_options.py::test_r5_callback_order_unchanged[defaults]": {
+   "kind": "exception",
+   "message": "TypeError: Command.__init__() got an unexpected keyword argument 'sort_options'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_sort_options.py::test_r5_callback_order_unchanged[invocation-order]": {
+   "kind": "exception",
+   "message": "TypeError: Command.__init__() got an unexpected keyword argument 'sort_options'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_sort_options.py::test_r5_params_order_preserved": {
+   "kind": "exception",
+   "message": "TypeError: Command.__init__() got an unexpected keyword argument 'sort_options'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_sort_options.py::test_r5_to_info_dict_params_in_declaration_order": {
+   "kind": "exception",
+   "message": "TypeError: Command.__init__() got an unexpected keyword argument 'sort_options'",
+   "outcome": "failed",
+   "type": "TypeError"
+  }
+ },
+ "fail_to_pass_counts": {
+  "failed:exception": 23,
+  "failed:missing_symbol": 1
+ },
+ "harbor_exit_code": 0,
+ "junit_found": true,
+ "label": "G2 nop",
+ "pass_to_pass_counts": {
+  "passed": 2375
+ },
+ "pass_to_pass_not_passed": {},
+ "provenance": {
+  "factory_commit": "f981b44829a8f1df9d654751640d956ea3731feb",
+  "factory_source_sha256": "5506fa5cf4de5503747b061966a507c8dcdb1d30632539521664cdaae220769f",
+  "generated_by": "live",
+  "package": "alphabetical-option-help-ordering",
+  "package_sha256": "73ea20c327efa549de62088d1f8ba10779b8b8467d82122102e1f0dcee2ac1c0"
+ },
+ "reported_ids_sha256": "31268ccacd5e4f8b1e8e89863d352f522a3bb240d980821dcce6249df431c222",
+ "reward": 0.0,
+ "reward_consistent": true,
+ "reward_recomputed": 0.0,
+ "task": "alphabetical-option-help-ordering"
+}

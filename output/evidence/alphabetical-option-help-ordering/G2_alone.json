@@ -1,0 +1,275 @@
+{
+ "provenance": {
+  "factory_commit": "f981b44829a8f1df9d654751640d956ea3731feb",
+  "factory_source_sha256": "5506fa5cf4de5503747b061966a507c8dcdb1d30632539521664cdaae220769f",
+  "generated_by": "live",
+  "package": "alphabetical-option-help-ordering",
+  "package_sha256": "73ea20c327efa549de62088d1f8ba10779b8b8467d82122102e1f0dcee2ac1c0"
+ },
+ "tests": {
+  "tests/test_factory_sort_options.py::test_r1_decorator_forwards_keyword": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'sort_options'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_sort_options.py::test_r1_default_is_false": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'Command' object has no attribute 'sort_options'. Did you mean: 'format_options'?",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_sort_options.py::test_r1_group_accepts_keyword": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'sort_options'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_sort_options.py::test_r1_init_accepts_and_stores_keyword": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'sort_options'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_sort_options.py::test_r2_decorator_sorted_help_via_runner": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'sort_options'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_sort_options.py::test_r2_equal_keys_keep_declaration_order[lower-first]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'sort_options'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_sort_options.py::test_r2_equal_keys_keep_declaration_order[upper-first]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'sort_options'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_sort_options.py::test_r2_group_help_options_sorted": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'sort_options'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_sort_options.py::test_r2_options_sorted_by_longest_name[case-insensitive]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'sort_options'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_sort_options.py::test_r2_options_sorted_by_longest_name[dashes]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'sort_options'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_sort_options.py::test_r2_options_sorted_by_longest_name[longest-name]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'sort_options'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_sort_options.py::test_r2_options_sorted_by_longest_name[mixed-case]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'sort_options'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_sort_options.py::test_r2_options_sorted_by_longest_name[secondary]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'sort_options'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_sort_options.py::test_r2_property_random_sorting": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'sort_options'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_sort_options.py::test_r3_custom_help_names_last": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'sort_options'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_sort_options.py::test_r3_help_alone": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'sort_options'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_sort_options.py::test_r3_help_option_is_last": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'sort_options'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_sort_options.py::test_r3_no_help_option_when_disabled": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'sort_options'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_sort_options.py::test_r4_everything_before_options_identical": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'sort_options'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_sort_options.py::test_r4_usage_line_unchanged": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'sort_options'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_sort_options.py::test_r5_callback_order_unchanged[defaults]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'sort_options'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_sort_options.py::test_r5_callback_order_unchanged[invocation-order]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'sort_options'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_sort_options.py::test_r5_params_order_preserved": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'sort_options'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_sort_options.py::test_r5_to_info_dict_params_in_declaration_order": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'sort_options'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  }
+ }
+}

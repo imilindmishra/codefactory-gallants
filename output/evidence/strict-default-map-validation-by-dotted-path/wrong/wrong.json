@@ -1,0 +1,115 @@
+{
+ "provenance": {
+  "factory_commit": "f981b44829a8f1df9d654751640d956ea3731feb",
+  "factory_source_sha256": "5506fa5cf4de5503747b061966a507c8dcdb1d30632539521664cdaae220769f",
+  "generated_by": "live",
+  "package": "strict-default-map-validation-by-dotted-path",
+  "package_sha256": "c60a2943cdf20398541dd967a2f1dd2f29af3a06bdf98ffe2d34f14b0354e569"
+ },
+ "results": {
+  "R1": {
+   "attempts": [
+    {
+     "cache_key": "fcac3de8fa965dce00fab39f37d08aaf8c40463945ceb6faf0be8a40982594df",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R1\": {\"tests/test_factory_strict_default_map.py::test_r4_subcommand_context_settings_can_opt_out\": \"failed\"}}"
+     ]
+    },
+    {
+     "cache_key": "b79e8760a648ba1a555909aca4d9a278e3d6d0eaeb4356c96721258cb827e52c",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R1\": {\"tests/test_factory_strict_default_map.py::test_r4_child_default_without_strict_parent\": \"failed\"}}"
+     ]
+    },
+    {
+     "cache_key": "f00d798a98d988c2b0fe299264ef354004fc6d709fc1554e41a07ff3c7df8d75",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R1.patch",
+   "patch_sha256": "823edf29fc66208a1d134ec43a11e14b59fe33eb4cc99ce84f3e5e02f9ff450f",
+   "requirement": "R1"
+  },
+  "R2": {
+   "attempts": [
+    {
+     "cache_key": "487d3db14b744edffd9e1364637575ddf02a626ed3b3c61b4587f462306b7db6",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R2\": {\"tests/test_factory_strict_default_map.py::test_r3_property_random_dotted_paths\": \"failed\", \"tests/test_factory_strict_default_map.py::test_r3_root_level_path\": \"failed\"}}"
+     ]
+    },
+    {
+     "cache_key": "ccc716da4d54839cccdbc593a37a56c0fb5b7bed4a655b46ba971f320d4e873d",
+     "problems": [
+      "each_wrong_patch_is_caught_by_its_requirement: {\"R2\": {\"its_tests\": {\"tests/test_factory_strict_default_map.py::test_r2_argument_name_is_valid_key\": \"passed\", \"tests/test_factory_strict_default_map.py::test_r2_defaults_applied_in_strict_mode\": \"passed\", \"tests/test_factory_strict_default_map.py::test_r2_exit_code_and_stderr\": \"passed\", \"tests/test_factory_strict_default_map.py::test_r2_group_param_name_not_valid_in_subcommand_map\": \"passed\", \"tests/test_factory_strict_default_map.py::test_r2_group_subcommand_name_is_valid_key\": \"passed\", \"tests/test_factory_strict_default_map.py::test_r2_group_unknown_key_rejected_even_if_subcommand_runs\":"
+     ]
+    },
+    {
+     "cache_key": "e336bda17742006653a3810bbf63ccdeb5e00be2b7f00881c79a15bc4386de8a",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R2.patch",
+   "patch_sha256": "28cffc22906fd3df641c8e2f18649b6828fa0b91421d29a3d723912ab4a1d346",
+   "requirement": "R2"
+  },
+  "R3": {
+   "attempts": [
+    {
+     "cache_key": "4aec3285f290edbd0fd2efb59ada8f269c9944698c6205448c0611b22fa64029",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R3\": {\"tests/test_factory_strict_default_map.py::test_r2_group_param_name_not_valid_in_subcommand_map\": \"failed\", \"tests/test_factory_strict_default_map.py::test_r2_subcommand_name_not_valid_in_leaf_map\": \"failed\", \"tests/test_factory_strict_default_map.py::test_r4_invocation_inherits_and_fails\": \"failed\", \"tests/test_factory_strict_default_map.py::test_r5_invoked_subcommand_inner_keys_checked\": \"failed\"}}"
+     ]
+    },
+    {
+     "cache_key": "a83abcd745c3dd9c5cb9aeb0835b671040f216bd5e6b485a4fe573b3c1f5aca2",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R3.patch",
+   "patch_sha256": "c8cd742a7eccf67a81b64b35f759c66eaf016664d2cb2031d88c07e596b6d92f",
+   "requirement": "R3"
+  },
+  "R4": {
+   "attempts": [
+    {
+     "cache_key": "c99ba56a79541c55a86764a79be6701cd3f9da03ad03eb55de04c24e03d12a6b",
+     "problems": [
+      "each_wrong_patch_is_caught_by_its_requirement: {\"R4\": {\"its_tests\": {\"tests/test_factory_strict_default_map.py::test_r4_child_default_without_strict_parent\": \"passed\", \"tests/test_factory_strict_default_map.py::test_r4_child_inherits_from_parent\": \"passed\", \"tests/test_factory_strict_default_map.py::test_r4_explicit_child_false_overrides\": \"passed\", \"tests/test_factory_strict_default_map.py::test_r4_invocation_inherits_and_fails\": \"passed\", \"tests/test_factory_strict_default_map.py::test_r4_subcommand_context_settings_can_opt_out\": \"passed\"}, \"reward\": 0.9444444444444444}}",
+      "each_wrong_patch_breaks_only_its_requirement: {\"R4\": {\"tests/test_factory_strict_default_map.py::test_r3_property_random_dotted_paths\": \"failed\", \"tests/test_factory_strict_default_map.py::test_r3_three_level_path_excludes_root\": \"failed\"}}"
+     ]
+    },
+    {
+     "cache_key": "262a844f2ae36de3f3f2ba665d80533d26b2f31f042fc2eebbd93b688f583ffb",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R4.patch",
+   "patch_sha256": "8a1568a015ae5a7d7380d6be4d7bcecefc4c443433a4e6bc0415efc105f951c0",
+   "requirement": "R4"
+  },
+  "R5": {
+   "attempts": [
+    {
+     "cache_key": "a054f8c5e160c99c7f2f795909d9d1bbc40acf2292e9702293ea86da33ce1530",
+     "problems": [
+      "each_wrong_patch_partly_implements_its_requirement: {\"R5\": {\"tests/test_factory_strict_default_map.py::test_r5_invoked_subcommand_inner_keys_checked\": [\"failed\"], \"tests/test_factory_strict_default_map.py::test_r5_root_context_does_not_validate_nested_eagerly\": [\"failed\"], \"tests/test_factory_strict_default_map.py::test_r5_sub_key_valid_without_invoking_it\": [\"failed\"], \"tests/test_factory_strict_default_map.py::test_r5_uninvoked_subcommand_inner_keys_not_checked\": [\"failed\"]}}"
+     ]
+    },
+    {
+     "cache_key": "2b4996c93f7fa1f74ae412570ef3d4f414c66b23588012beaecb647afb94e80a",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R5.patch",
+   "patch_sha256": "9967d19d2a20feb153e2f9642def997f02ace238164c535df7ea33ef4d83dfac",
+   "requirement": "R5"
+  }
+ },
+ "runner": "live"
+}

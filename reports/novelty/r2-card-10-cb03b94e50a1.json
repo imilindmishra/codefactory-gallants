@@ -1,0 +1,85 @@
+{
+ "card_id": "r2-card-10",
+ "new_names": [
+  "case_sensitive",
+  "multiple",
+  "unique"
+ ],
+ "hits": {
+  "base": {
+   "case_sensitive": [
+    "CHANGES.md:1023: - Respect `case_sensitive=False` when doing shell completion for",
+    "CHANGES.md:1236: - Add `case_sensitive=False` as an option to Choice. {issue}`569`",
+    "CHANGES.md:1305: - Add `case_sensitive=False` as an option to `Choice` types.",
+    "docs/parameter-types.md:26: the command line. Token normalization functions and `case_sensitive=False` can cause the two to be different but still",
+    "docs/parameter-types.md:43: type=click.Choice(HashType, case_sensitive=False))"
+   ],
+   "multiple": [
+    "CHANGES.md:617: - `multiple=True` is allowed for flag options again and does not require",
+    "CHANGES.md:636: `multiple=True, is_flag=True`. Use `count` instead.",
+    "CHANGES.md:764: - Empty `default` value is not shown for `multiple=True`.",
+    "CHANGES.md:972: `multiple=True` must be a list of tuples. {issue}`1649`",
+    "CHANGES.md:989: parameters with `multiple=True` or `nargs=-1` default to an"
+   ]
+  },
+  "main": {
+   "case_sensitive": [
+    "CHANGES.md:1054: - Respect `case_sensitive=False` when doing shell completion for",
+    "CHANGES.md:1267: - Add `case_sensitive=False` as an option to Choice. {issue}`569`",
+    "CHANGES.md:1336: - Add `case_sensitive=False` as an option to `Choice` types.",
+    "docs/parameter-types.md:26: the command line. Token normalization functions and `case_sensitive=False` can cause the two to be different but still",
+    "docs/parameter-types.md:43: type=click.Choice(HashType, case_sensitive=False))"
+   ],
+   "multiple": [
+    "CHANGES.md:648: - `multiple=True` is allowed for flag options again and does not require",
+    "CHANGES.md:667: `multiple=True, is_flag=True`. Use `count` instead.",
+    "CHANGES.md:795: - Empty `default` value is not shown for `multiple=True`.",
+    "CHANGES.md:1003: `multiple=True` must be a list of tuples. {issue}`1649`",
+    "CHANGES.md:1020: parameters with `multiple=True` or `nargs=-1` default to an"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "case_sensitive": [
+    "janluke/cloup/examples/manim/config.py:20: type=cloup.Choice([\"user\", \"cwd\"], case_sensitive=False),",
+    "janluke/cloup/examples/manim/render.py:36: case_sensitive=False,",
+    "janluke/cloup/examples/manim/render.py:92: type=cloup.Choice([\"png\", \"gif\", \"mp4\"], case_sensitive=False),",
+    "janluke/cloup/examples/manim/render.py:99: type=cloup.Choice([\"l\", \"m\", \"h\", \"p\", \"k\"], case_sensitive=False),",
+    "janluke/cloup/examples/manim/render.py:124: type=cloup.Choice([\"cairo\", \"opengl\", \"webgl\"], case_sensitive=False),"
+   ],
+   "multiple": [
+    "click-contrib/click-option-group/tests/test_click_option_group.py:390: @optgroup.option(\"--foo\", multiple=True, envvar=\"COG_FOO\")",
+    "janluke/cloup/examples/manim/render.py:52: multiple=True,",
+    "janluke/cloup/src/cloup/_params.py:82: multiple: bool",
+    "janluke/cloup/src/cloup/constraints/common.py:26: elif param.nargs != 1 or param.multiple:",
+    "janluke/cloup/tests/constraints/conftest.py:42: @cloup.option(\"--mul1\", type=int, multiple=True)"
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "Option(multiple=True, unique=True)",
+  "kind": "new",
+  "subsystem": "click.core.Option",
+  "behaviour_today": "A multiple=True option collects every occurrence into a tuple, including repeats, e.g. ('a','b','a').",
+  "new_behaviour": "Option(multiple=True, unique=True) removes duplicates while keeping first-seen order. Deduplication happens after type conversion, so Choice(case_sensitive=False) values 'A' and 'a' that normalise to the same choice collapse, as do ints '1' and '01'. With nargs>1 whole tuples are compared. Unhashable converted values fall back to an equality scan. unique without multiple raises TypeError at declaration. Defaults and envvar values are deduplicated too.",
+  "demo_command": "python -c \"import click\nfrom click.testing import CliRunner\n@click.command()\n@click.option('-t', multiple=True, unique=True, type=int)\ndef f(t): click.echo(repr(t))\nprint(CliRunner().invoke(f,['-t','1','-t','01','-t','2','-t','1']).output)\"",
+  "target_mistake": "Deduplicating the raw strings before conversion, so '1' and '01' both remain. Also using set() and losing the order, or skipping envvar/default sources, or not rejecting unique without multiple.",
+  "touched_symbols": [
+   "click.core.Option.__init__",
+   "click.core.Option.process_value",
+   "click.core.Parameter.type_cast_value"
+  ],
+  "id": "r2-card-10"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r2-card-10-cb03b94e50a1.json"
+}

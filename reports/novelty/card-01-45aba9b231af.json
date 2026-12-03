@@ -1,0 +1,37 @@
+{
+ "card_id": "card-01",
+ "new_names": [
+  "max_attempts"
+ ],
+ "hits": {
+  "base": {},
+  "main": {},
+  "pulls": {},
+  "third": {}
+ },
+ "verdict": "novel",
+ "rejected": false,
+ "rank": 0,
+ "card": {
+  "title": "Prompt max_attempts",
+  "kind": "new",
+  "subsystem": "click.termui.prompt",
+  "behaviour_today": "click.prompt() loops forever while the typed value fails conversion. It prints 'Error: ...' and re-asks until the input is valid or the stream hits EOF, which raises Abort.",
+  "new_behaviour": "prompt() and Option(prompt=...) accept max_attempts=N. After N consecutive invalid answers, prompt raises click.Abort (a UsageError subclass in the option flow is also acceptable, but be consistent). A valid answer on attempt N succeeds. Each of the N failures prints its error message to stderr, not stdout. max_attempts=None keeps the infinite behaviour. max_attempts < 1 raises ValueError.",
+  "demo_command": "python -c \"import click\nfrom click.testing import CliRunner\n@click.command()\n@click.option('--n', prompt=True, type=int)\ndef f(n): click.echo(n)\nr=CliRunner().invoke(f, input='a\\nb\\nc\\n'); print(r.exit_code, repr(r.output))\"",
+  "target_mistake": "Off-by-one: allows N+1 attempts or aborts after N-1. Also writes the repeated validation error to stdout, and does not thread the new argument through Option.prompt_for_value.",
+  "touched_symbols": [
+   "click.termui.prompt",
+   "click.core.Option.prompt_for_value"
+  ],
+  "id": "card-01"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "card-01-45aba9b231af.json"
+}

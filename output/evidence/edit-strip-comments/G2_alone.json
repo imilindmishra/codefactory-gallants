@@ -1,0 +1,264 @@
+{
+ "provenance": {
+  "factory_commit": "f981b44829a8f1df9d654751640d956ea3731feb",
+  "factory_source_sha256": "5506fa5cf4de5503747b061966a507c8dcdb1d30632539521664cdaae220769f",
+  "generated_by": "live",
+  "package": "edit-strip-comments",
+  "package_sha256": "62df2113f58ad3e74124844338e5bfb761b831f5f44d306d624783fbac43f4a0"
+ },
+ "tests": {
+  "tests/test_factory_edit_strip_comments.py::test_r1_multichar_prefix_requires_full_match": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: edit() got an unexpected keyword argument 'strip_comments'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_edit_strip_comments.py::test_r1_new_parameter_is_last_with_default_none": {
+   "nop": {
+    "kind": "assertion",
+    "message": "assert False",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_edit_strip_comments.py::test_r1_positional_call_still_works": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: edit() got an unexpected keyword argument 'strip_comments'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_edit_strip_comments.py::test_r1_r2_r3_random_documents_match_model": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: edit() got an unexpected keyword argument 'strip_comments'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_edit_strip_comments.py::test_r1_strip_comment_lines[double-slash]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: edit() got an unexpected keyword argument 'strip_comments'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_edit_strip_comments.py::test_r1_strip_comment_lines[no-final-newline]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: edit() got an unexpected keyword argument 'strip_comments'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_edit_strip_comments.py::test_r1_strip_comment_lines[semicolon]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: edit() got an unexpected keyword argument 'strip_comments'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_edit_strip_comments.py::test_r1_strip_comment_lines[tab-indent]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: edit() got an unexpected keyword argument 'strip_comments'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_edit_strip_comments.py::test_r2_no_trailing_newline_preserved": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: edit() got an unexpected keyword argument 'strip_comments'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_edit_strip_comments.py::test_r2_other_lines_kept_verbatim[all-inline]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: edit() got an unexpected keyword argument 'strip_comments'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_edit_strip_comments.py::test_r2_other_lines_kept_verbatim[blank-lines-kept]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: edit() got an unexpected keyword argument 'strip_comments'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_edit_strip_comments.py::test_r2_other_lines_kept_verbatim[inline-kept]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: edit() got an unexpected keyword argument 'strip_comments'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_edit_strip_comments.py::test_r2_other_lines_kept_verbatim[leading-ws-kept]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: edit() got an unexpected keyword argument 'strip_comments'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_edit_strip_comments.py::test_r3_empty_after_strip_returns_none[blank]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: edit() got an unexpected keyword argument 'strip_comments'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_edit_strip_comments.py::test_r3_empty_after_strip_returns_none[comments-and-blank]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: edit() got an unexpected keyword argument 'strip_comments'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_edit_strip_comments.py::test_r3_empty_after_strip_returns_none[empty]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: edit() got an unexpected keyword argument 'strip_comments'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_edit_strip_comments.py::test_r3_empty_after_strip_returns_none[indented-comment]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: edit() got an unexpected keyword argument 'strip_comments'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_edit_strip_comments.py::test_r3_empty_after_strip_returns_none[only-comments]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: edit() got an unexpected keyword argument 'strip_comments'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_edit_strip_comments.py::test_r3_none_even_without_require_save": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: edit() got an unexpected keyword argument 'strip_comments'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_edit_strip_comments.py::test_r3_nonempty_not_none": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: edit() got an unexpected keyword argument 'strip_comments'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_edit_strip_comments.py::test_r4_binary_text_with_prefix_raises[immutable-raw]": {
+   "nop": {
+    "kind": "assertion",
+    "message": "assert 'unexpected keyword' not in \"edit() got ...ip_comments'\"",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_edit_strip_comments.py::test_r4_binary_text_with_prefix_raises[mutable-raw]": {
+   "nop": {
+    "kind": "assertion",
+    "message": "assert 'unexpected keyword' not in \"edit() got ...ip_comments'\"",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_edit_strip_comments.py::test_r4_str_text_does_not_raise": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: edit() got an unexpected keyword argument 'strip_comments'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  }
+ }
+}

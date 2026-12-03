@@ -1,0 +1,230 @@
+{
+ "cache_key": "c5b64051cc96c7da10a52272da9328d54d710eddf317d6df49f080b262fd8c29",
+ "discarded": [
+  {
+   "description": "The options are sorted in reverse order",
+   "id": "s008",
+   "reason": "src/click/core.py: SEARCH text matches 0 times (must match once)"
+  }
+ ],
+ "mutants": [
+  {
+   "description": "Sort key is no longer case-insensitive (the `.lower()` is dropped)",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1318,7 +1318,7 @@\n             regular.sort(\n                 key=lambda p: max(\n                     [*p.opts, *p.secondary_opts], key=len, default=\"\"\n-                ).lower()\n+                )\n             )\n             params = regular + [p for p in params if p is help_option]\n \n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s001",
+   "line": 1321,
+   "mutated": ")",
+   "original": ").lower()",
+   "path": "src/click/core.py",
+   "source_file": "s001.py",
+   "source_sha256": "7a7df797af168587c8e0080e345f26d1f53e884f09f248df1aea1324834f1d9e",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "cfca9f82fe56006c828471c42fde044d5f35a96932ba247d62ffebc5a00bc51f",
+     "triage_b": "ce9b2b780251765fcc540c92acb73a812e9e85477de772b2af86621e014dda6c"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "Options `--apple` and `--Banana`: the original sorts case-insensitively (`--apple`, `--Banana`), while the mutant sorts case-sensitively (`--Banana`, `--apple`)."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "Removing `.lower()` breaks the case-insensitive requirement: for options `--Zeta` and `--alpha` declared in that order, the original lists `--alpha` before `--Zeta` in `--help`, while the mutant lists `--Zeta` first because 'Z' (90) sorts before 'a' (97)."
+     }
+    }
+   }
+  },
+  {
+   "description": "Sorts by the shortest name instead of the longest",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1316,7 +1316,7 @@\n             help_option = self.get_help_option(ctx)\n             regular = [p for p in params if p is not help_option]\n             regular.sort(\n-                key=lambda p: max(\n+                key=lambda p: min(\n                     [*p.opts, *p.secondary_opts], key=len, default=\"\"\n                 ).lower()\n             )\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s002",
+   "line": 1319,
+   "mutated": "key=lambda p: min(",
+   "original": "key=lambda p: max(",
+   "path": "src/click/core.py",
+   "source_file": "s002.py",
+   "source_sha256": "f53b508056a73021923ac6d5cd3eb151a0a4365f2490d0aaeceffdd04801173d",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "4e1b72afd47df238cf6332a926debb86806d0cb489eed074120d91ac26da67ba",
+     "triage_b": "e9cee1008636b3462ce465b642e5a05373c0ea1bdcc06f03a3fab7bdf624c851"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "The mutant sorts by each option's shortest name instead of its longest, so declaring `--zeta`, `--Alpha`, `-m/--mid` lists `--Alpha`, `--zeta`, `-m, --mid`, whereas R2 requires `--Alpha`, `-m, --mid`, `--zeta`."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutation changes the sort key from the longest name to the shortest name. For the R2 example (`--zeta`, `--Alpha`, `-m/--mid`), the original gives `--Alpha`, `-m, --mid`, `--zeta`, but the mutant sorts by `--alpha`, `-m`, `--zeta`, giving `--Alpha`, `--zeta`, `-m, --mid`, which is a visible change in the `--help` output."
+     }
+    }
+   }
+  },
+  {
+   "description": "Help option is placed first instead of last",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1320,7 +1320,7 @@\n                     [*p.opts, *p.secondary_opts], key=len, default=\"\"\n                 ).lower()\n             )\n-            params = regular + [p for p in params if p is help_option]\n+            params = [p for p in params if p is help_option] + regular\n \n         opts = []\n         for param in params:\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s003",
+   "line": 1323,
+   "mutated": "params = [p for p in params if p is help_option] + regular",
+   "original": "params = regular + [p for p in params if p is help_option]",
+   "path": "src/click/core.py",
+   "source_file": "s003.py",
+   "source_sha256": "c54ba2786790267c2856f7fbfe55d10fd53950d5c608a2f37c8a6e30dc12b13f",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "da6d39f2d2067ae4d0883c0fbb2a091ed3f3b26b157ca77a39e6fa8129417e1f",
+     "triage_b": "ba47b9a1b4ce5a57e0f53d2f3215810a84f8beded752d8c5353d63f502b42fb5"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "With sort_options=True and the help option enabled, the mutant lists `--help` first in the Options section, but R3 requires it to be last (e.g. options `--zeta`, `--Alpha`, `-m/--mid` would show `--help` before `--Alpha`)."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "With `sort_options=True` and the help option enabled, the mutant places `--help` first in the Options section instead of last, so `Command(..., sort_options=True).get_help(ctx)` for any command without a `--help` clash shows a different order and violates R3."
+     }
+    }
+   }
+  },
+  {
+   "description": "Sort key ignores secondary option names (only primary names are considered)",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1317,7 +1317,7 @@\n             regular = [p for p in params if p is not help_option]\n             regular.sort(\n                 key=lambda p: max(\n-                    [*p.opts, *p.secondary_opts], key=len, default=\"\"\n+                    [*p.opts], key=len, default=\"\"\n                 ).lower()\n             )\n             params = regular + [p for p in params if p is help_option]\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s004",
+   "line": 1320,
+   "mutated": "[*p.opts], key=len, default=\"\"",
+   "original": "[*p.opts, *p.secondary_opts], key=len, default=\"\"",
+   "path": "src/click/core.py",
+   "source_file": "s004.py",
+   "source_sha256": "0b7c7c4e604df85370b24fd06cb30e79c3d96b614d60a3f079f41b45a18e67e6",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "8bc1979973208ebd181f3b6dd504b4062740920efe9591b7010f17b89100f8e2",
+     "triage_b": "5cc5abf2d2b9820044a43f99f2cbbd64ef70017921d459f6641d3509a6d24b15"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "The mutant drops secondary_opts from the sort key, so a boolean flag like `--shout/--no-shout` is keyed as `--shout` instead of `--no-shout`; declared alongside `--parrot`, the original lists the flag first (`--no-shout` < `--parrot`) and the mutant lists it after."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant drops `secondary_opts` from the sort key, so for `--beta/--no-beta` plus `--alpha` the original sorts by `--no-beta` (after `--alpha`) while the mutant sorts by `--beta` (before `--alpha`), changing the Options listing in `--help`."
+     }
+    }
+   }
+  },
+  {
+   "description": "Sort key strips the leading dashes before comparing",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1318,7 +1318,7 @@\n             regular.sort(\n                 key=lambda p: max(\n                     [*p.opts, *p.secondary_opts], key=len, default=\"\"\n-                ).lower()\n+                ).lstrip(\"-\").lower()\n             )\n             params = regular + [p for p in params if p is help_option]\n \n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s005",
+   "line": 1321,
+   "mutated": ").lstrip(\"-\").lower()",
+   "original": ").lower()",
+   "path": "src/click/core.py",
+   "source_file": "s005.py",
+   "source_sha256": "d3b7570cb778a6ce756e11f0f83ad505e61d04cf19ebf049f3fbf4e0015f1448",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "f5298d3ffca8d13482f661404a34d2e9c499cd77469ff1e39fd51bcf1beba779",
+     "triage_b": "34efef12b4fc438226a9c12e411cc87e7dfb3479423e55d1aa9c4d89a51a2e03"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "The mutant strips leading dashes from the sort key, but R2 sorts by the longest name including its dashes; with options `-a` and `--b` and `sort_options=True`, the original lists `--b` before `-a` (since '-' < 'a'), while the mutant lists `-a` before `--b`."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "Take two options, `-a` (single dash, key `-a`) and `--b` (double dash, key `--b`). The original sort key compares `--b` before `-a` because '-' sorts before 'a', so `--b` is listed first. The mutant strips the dashes to get `a` and `b`, so `-a` is listed first, and the help output differs."
+     }
+    }
+   }
+  },
+  {
+   "description": "sort_options defaults to True, so help is sorted unless disabled",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1055,7 +1055,7 @@\n         no_args_is_help: bool = False,\n         hidden: bool = False,\n         deprecated: bool | str = False,\n-        sort_options: bool = False,\n+        sort_options: bool = True,\n     ) -> None:\n         #: the name the command thinks it has.  Upon registering a command\n         #: on a :class:`Group` the group will default the command name\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s006",
+   "line": 1058,
+   "mutated": "sort_options: bool = True,",
+   "original": "sort_options: bool = False,",
+   "path": "src/click/core.py",
+   "source_file": "s006.py",
+   "source_sha256": "4f82e8efe425c0c648be892bd4ad0763a415035c44b2d6f8de3959304fb31c87",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "af71798b8f44cd1fa5195e575d373685d6dd4318e44701b8207b10615b6bffe6",
+     "triage_b": "054ab4340496906cc76e43bcb855d93ec4dfda63012037e6f3b2a01e943053a9"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "The default flipped from False to True, so a command created without sort_options (e.g. options declared --zeta then --alpha) now lists --alpha first in --help and has sort_options == True, violating R6."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutation makes sorting the default, so a plain `@click.command()` with options declared `--zeta` then `--alpha` shows `--alpha` before `--zeta` in `--help`, whereas the original (R6) keeps declaration order."
+     }
+    }
+   }
+  },
+  {
+   "description": "Secondary names come first when picking the longest name, so ties pick the secondary name",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1317,7 +1317,7 @@\n             regular = [p for p in params if p is not help_option]\n             regular.sort(\n                 key=lambda p: max(\n-                    [*p.opts, *p.secondary_opts], key=len, default=\"\"\n+                    [*p.secondary_opts, *p.opts], key=len, default=\"\"\n                 ).lower()\n             )\n             params = regular + [p for p in params if p is help_option]\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s007",
+   "line": 1320,
+   "mutated": "[*p.secondary_opts, *p.opts], key=len, default=\"\"",
+   "original": "[*p.opts, *p.secondary_opts], key=len, default=\"\"",
+   "path": "src/click/core.py",
+   "source_file": "s007.py",
+   "source_sha256": "f2e4b071b712372bbbc260cd3fcf9005c2edc3bf1b3976a31aa241bbf2a067f3",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "7c3e2116f4201873b1d2ed054d49dcecdf91b50b033341a61e51fd770554f5e1",
+     "triage_b": "688cab63ae0827afd9ff0630d1f41cd19eac7c82182e7dce1b9a28b31df503e8"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "When an option's longest primary and secondary names have equal length, `max(..., key=len)` returns the first one in the list, so the mutant sorts by the secondary name where the original sorts by the primary. For example, declare `--zed/--abc` and `--mid`: the original keys are `--zed` and `--mid`, giving the order `--mid`, `--zed/--abc`, while the mutant's keys are `--abc` and `--mid`, giving the opposite order."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "Take a boolean flag `--foo/--bar` declared before an option `--baz` with sort_options=True. The original sort keys are `--foo` and `--baz`, so `--baz` is listed first. The mutant's keys are `--bar` and `--baz`, so `--foo/--bar` is listed first, a visible help-output difference."
+     }
+    }
+   }
+  }
+ ],
+ "provenance": {
+  "factory_commit": "f981b44829a8f1df9d654751640d956ea3731feb",
+  "factory_source_sha256": "5506fa5cf4de5503747b061966a507c8dcdb1d30632539521664cdaae220769f",
+  "generated_by": "live",
+  "package": "alphabetical-option-help-ordering",
+  "package_sha256": "6829813f38ce5a2b718d0855e1cd27ab89b5b345ce1e9334d05f7a540835f425"
+ },
+ "runner": "live"
+}

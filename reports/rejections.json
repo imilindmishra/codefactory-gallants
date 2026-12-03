@@ -1,0 +1,2308 @@
+[
+ {
+  "card_id": "proposal-1-1",
+  "ok": false,
+  "reasons": [
+   "unknown symbols: ['click.core.Option.get_usage_pieces']"
+  ],
+  "runner": "live",
+  "stage": "valid_card"
+ },
+ {
+  "card_id": "card-02",
+  "novelty_file": "card-02-36824cc67e82.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['case_sensitive', 'deprecated'], 'main': ['case_sensitive', 'deprecated'], 'third': ['case_sensitive', 'deprecated']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "card-03",
+  "novelty_file": "card-03-e86564763d73.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['allow_dash'], 'main': ['allow_dash'], 'third': ['allow_dash']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "card-05",
+  "novelty_file": "card-05-c15e18831f65.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['terminal_width'], 'main': ['terminal_width'], 'third': ['terminal_width']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "card-07",
+  "novelty_file": "card-07-dcc387d1c728.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['multiple'], 'main': ['multiple'], 'third': ['multiple']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "card-09",
+  "novelty_file": "card-09-035c9888514c.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['case_sensitive'], 'main': ['case_sensitive'], 'third': ['case_sensitive']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "card-10",
+  "novelty_file": "card-10-303e0f17ed6d.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['clamp'], 'main': ['clamp'], 'third': ['clamp']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "card-12",
+  "novelty_file": "card-12-cec729d8f0d3.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['allow_dash', 'exists'], 'main': ['allow_dash', 'exists'], 'third': ['allow_dash', 'exists']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "card-13",
+  "novelty_file": "card-13-21151d8eb958.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['kind'], 'main': ['kind'], 'third': ['kind']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "card-14",
+  "novelty_file": "card-14-4df6d24dd392.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['expose_value'], 'main': ['expose_value'], 'third': ['expose_value']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "card-15",
+  "novelty_file": "card-15-b763003d614f.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['color', 'link'], 'main': ['color'], 'third': ['color', 'link']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "card-16",
+  "novelty_file": "card-16-6bc03ed4bc6d.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['requires'], 'main': ['requires'], 'third': ['requires']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "card-17",
+  "novelty_file": "card-17-1c7ecb16869d.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['context_settings'], 'main': ['context_settings'], 'third': ['context_settings']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "card-19",
+  "novelty_file": "card-19-6ac0a0cb3fa5.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['multiple', 'names'], 'main': ['multiple', 'names'], 'third': ['multiple', 'names']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "card-20",
+  "novelty_file": "card-20-9a897dad3290.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['color'], 'main': ['color'], 'third': ['color']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "card-01",
+  "certificate": {
+   "advisory": null,
+   "badge": false,
+   "gates": {
+    "G1": {
+     "file": "G1.json",
+     "pass": true,
+     "stale": false
+    },
+    "G2": {
+     "file": "G2.json",
+     "pass": true,
+     "stale": false
+    },
+    "G3": {
+     "file": "G3.json",
+     "pass": true,
+     "stale": false
+    },
+    "G4": {
+     "file": "G4.json",
+     "pass": true,
+     "stale": false
+    },
+    "G5": {
+     "file": "G5.json",
+     "pass": true,
+     "stale": false
+    },
+    "G6": {
+     "file": "G6.json",
+     "pass": true,
+     "stale": false
+    },
+    "G7": {
+     "file": "G7.json",
+     "pass": false,
+     "stale": false
+    }
+   },
+   "level": "L3",
+   "mutation_scores": {
+    "raw": 0.8298,
+    "triaged": 0.8298
+   },
+   "provenance": {
+    "factory_commit": "f981b44829a8f1df9d654751640d956ea3731feb",
+    "factory_source_sha256": "5506fa5cf4de5503747b061966a507c8dcdb1d30632539521664cdaae220769f",
+    "generated_by": "live",
+    "package": "prompt-max-attempts",
+    "package_sha256": "270dd2d1604d813b9cf487ed882378887ddf49660699429fa531ce751bcd8835"
+   },
+   "ships": false,
+   "task": "prompt-max-attempts"
+  },
+  "gate_report": [
+   {
+    "checks": {
+     "every_variant_takes_effect": {
+      "detail": {},
+      "pass": true
+     },
+     "g2_holds_in_every_variant": {
+      "detail": [],
+      "pass": true
+     },
+     "g3_holds_in_every_variant": {
+      "detail": [],
+      "pass": true
+     },
+     "variants_ran": {
+      "detail": [
+       "feature-files-only",
+       "seed-1",
+       "seed-2",
+       "seed-3"
+      ],
+      "pass": true
+     },
+     "zero_flakes": {
+      "detail": {},
+      "pass": true
+     }
+    },
+    "gate": "G4",
+    "pass": true,
+    "provenance": {
+     "factory_commit": "f981b44829a8f1df9d654751640d956ea3731feb",
+     "factory_source_sha256": "5506fa5cf4de5503747b061966a507c8dcdb1d30632539521664cdaae220769f",
+     "generated_by": "live",
+     "package": "prompt-max-attempts",
+     "package_sha256": "270dd2d1604d813b9cf487ed882378887ddf49660699429fa531ce751bcd8835"
+    }
+   },
+   {
+    "checks": {
+     "at_least_one_real_new_requirement": {
+      "detail": [
+       "R1",
+       "R2",
+       "R3",
+       "R4",
+       "R5"
+      ],
+      "pass": true
+     },
+     "every_collected_feature_test_is_listed_and_tagged": {
+      "detail": {
+       "base_items_removed": [],
+       "no_r_id": [],
+       "not_in_any_list": [],
+       "plugin_or_hook_code": []
+      },
+      "pass": true
+     },
+     "every_requirement_has_a_test": {
+      "detail": [],
+      "pass": true
+     },
+     "every_test_carries_an_r_id": {
+      "detail": {
+       "unknown": [],
+       "untagged": []
+      },
+      "pass": true
+     },
+     "tags_match_observed_behaviour": {
+      "detail": {},
+      "pass": true
+     }
+    },
+    "gate": "G5",
+    "pass": true,
+    "provenance": {
+     "factory_commit": "f981b44829a8f1df9d654751640d956ea3731feb",
+     "factory_source_sha256": "5506fa5cf4de5503747b061966a507c8dcdb1d30632539521664cdaae220769f",
+     "generated_by": "live",
+     "inputs": {
+      "G2_alone.json": "2035c3cfd341a2971b63d34f63526c13f113f10c6790e459ccd4c0178e352fbd",
+      "G2_nop.json": "1e28a8e3bc05418bf11a1d48cd3bb62922ba460ef8986c3f7e21d0c8324910ef",
+      "G3_oracle_1.json": "2433886a5bed47b42e00d805b92282d04fc1aef0e466d15331312a70f8205497",
+      "G3_oracle_2.json": "1f52381e04c459890fc68931c7f96b8eb22d54669f9854a22ceda7cfc998de46",
+      "G3_oracle_3.json": "b84752d614ce234d8978f3def7309701881abbaca415d0c6b641cc8a60d74731"
+     },
+     "package": "prompt-max-attempts",
+     "package_sha256": "270dd2d1604d813b9cf487ed882378887ddf49660699429fa531ce751bcd8835"
+    }
+   },
+   {
+    "checks": {
+     "each_wrong_patch_breaks_only_its_requirement": {
+      "detail": {},
+      "pass": true
+     },
+     "each_wrong_patch_is_caught_by_its_requirement": {
+      "detail": {},
+      "pass": true
+     },
+     "each_wrong_patch_partly_implements_its_requirement": {
+      "detail": {},
+      "pass": true
+     },
+     "every_new_requirement_has_a_wrong_patch": {
+      "detail": {
+       "missing": []
+      },
+      "pass": true
+     }
+    },
+    "gate": "G6",
+    "pass": true,
+    "provenance": {
+     "factory_commit": "f981b44829a8f1df9d654751640d956ea3731feb",
+     "factory_source_sha256": "5506fa5cf4de5503747b061966a507c8dcdb1d30632539521664cdaae220769f",
+     "generated_by": "live",
+     "inputs": {
+      "wrong/R1.patch": "896be4935714b4965da3735908291d6a91e5631bedaa08d7917d72fa22fe6fc1",
+      "wrong/R2.patch": "47f0df3072cdf5ef1efc487472fa5ba9fda53d7af7826e209e99239ea65e58e4",
+      "wrong/R3.patch": "7542d333450c76aea2be0c4b0da967ddf82238236b2ca72d8b8bf4e52c204bfc",
+      "wrong/R4.patch": "b0983776c5c388afe5cce724a6dfa300eda4e224266068edb30fdb581c49f346",
+      "wrong/R5.patch": "9a4196f4f0c6c0e946adba8fb1f871e82d22c1393702929a3c289bf60132c404"
+     },
+     "package": "prompt-max-attempts",
+     "package_sha256": "270dd2d1604d813b9cf487ed882378887ddf49660699429fa531ce751bcd8835"
+    }
+   },
+   {
+    "checks": {
+     "baseline_passes": {
+      "detail": {},
+      "pass": true
+     },
+     "every_new_test_function_fails_a_stub": {
+      "detail": {
+       "R2": [
+        "tests/test_factory_max_attempts.py::test_r2_valid_on_first_attempt"
+       ]
+      },
+      "pass": false
+     },
+     "mutants_generated": {
+      "detail": {
+       "equivalent": 0,
+       "total": 47
+      },
+      "pass": true
+     },
+     "triaged_kill_rate_meets_threshold": {
+      "detail": {
+       "equivalent": 0,
+       "killed": 39,
+       "raw": 0.8298,
+       "survivors": [
+        {
+         "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3029,3 +3029,3 @@\n \n-        if max_attempts is not None and max_attempts < 1:\n+        if max_attempts is not None and max_attempts <= 1:\n             raise ValueError(\"'max_attempts' must be at least 1 or None.\")\n",
+         "family": "boundary_shift",
+         "id": "m004",
+         "line": 3030
+        },
+        {
+         "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3029,3 +3029,3 @@\n \n-        if max_attempts is not None and max_attempts < 1:\n+        if max_attempts is not None and max_attempts < 2:\n             raise ValueError(\"'max_attempts' must be at least 1 or None.\")\n",
+         "family": "constant_swap",
+         "id": "m006",
+         "line": 3030
+        },
+        {
+         "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3030,3 +3030,3 @@\n         if max_attempts is not None and max_attempts < 1:\n-            raise ValueError(\"'max_attempts' must be at least 1 or None.\")\n+            raise ValueError('')\n \n",
+         "family": "constant_swap",
+         "id": "m009",
+         "line": 3031
+        },
+        {
+         "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -246,3 +246,3 @@\n     if max_attempts is not None and max_attempts < 1:\n-        raise ValueError(\"'max_attempts' must be at least 1 or None.\")\n+        raise ValueError('')\n \n",
+         "family": "constant_swap",
+         "id": "m019",
+         "line": 247
+        },
+        {
+         "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -311,3 +311,3 @@\n             return result\n-        echo(_(\"Error: The two entered values do not match.\"), err=error_err)\n+        pass\n         register_failure()\n",
+         "family": "statement_deletion",
+         "id": "m038",
+         "line": 312
+        },
+        {
+         "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -311,3 +311,3 @@\n             return result\n-        echo(_(\"Error: The two entered values do not match.\"), err=error_err)\n+        echo(_(''), err=error_err)\n         register_failure()\n",
+         "family": "constant_swap",
+         "id": "m039",
+         "line": 312
+        },
+        {
+         "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -312,3 +312,3 @@\n         echo(_(\"Error: The two entered values do not match.\"), err=error_err)\n-        register_failure()\n+        pass\n \n",
+         "family": "statement_deletion",
+         "id": "m040",
+         "line": 313
+        },
+        {
+         "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -310,7 +310,6 @@\n         if value == value2:\n             return result\n         echo(_(\"Error: The two entered values do not match.\"), err=error_err)\n-        register_failure()\n \n \n def confirm(\n",
+         "family": "semantic",
+         "id": "s005",
+         "line": 313
+        }
+       ],
+       "total": 47,
+       "triaged": 0.8298
+      },
+      "pass": false
+     }
+    },
+    "gate": "G7",
+    "pass": false,
+    "provenance": {
+     "factory_commit": "f981b44829a8f1df9d654751640d956ea3731feb",
+     "factory_source_sha256": "5506fa5cf4de5503747b061966a507c8dcdb1d30632539521664cdaae220769f",
+     "generated_by": "live",
+     "inputs": {
+      "semantic/s002.py": "4e87b2a1450dfddb1df028ad0e95d6b528961510e12cf77b905c133a14237e62",
+      "semantic/s003.py": "f6a0c1d3fad38f3f7ac67367159c1eccddd177945e31e13753b9d97f64357ce4",
+      "semantic/s004.py": "2a819e43c1cee58bac944b7524ff97f44cab5444d2e46e41e3b10f5118aec0ab",
+      "semantic/s005.py": "8c035c43724603f9f22fe9c7897802ecb9b71651635b1798dc4e31b1b925b602",
+      "semantic/s006.py": "66ef1e5e67704e55cbaf3a3f3bda14e49038a516d4c873ded875c7cb3b78ff46",
+      "semantic/s007.py": "3e867398c5a9506311fe9b42d4c52981aefb847302145e4566826790022bb804",
+      "semantic/s008.py": "28368fb740f7b8cbeaa936851621111b354df4fdea5ac512ad65dbfb108790ea",
+      "semantic/semantic.json": "192d162a0ad101f64fb50d1cd78f77edd4afd3ff24eb64650777040793e65b79"
+     },
+     "package": "prompt-max-attempts",
+     "package_sha256": "270dd2d1604d813b9cf487ed882378887ddf49660699429fa531ce751bcd8835"
+    },
+    "scores": {
+     "raw": 0.8298,
+     "triaged": 0.8298
+    }
+   }
+  ],
+  "ok": false,
+  "reasons": [
+   "level L3 is below L4",
+   "G7 every_new_test_function_fails_a_stub",
+   "G7 triaged_kill_rate_meets_threshold"
+  ],
+  "runner": "live",
+  "stage": "gates"
+ },
+ {
+  "card_id": "card-06",
+  "gate_report": [
+   {
+    "checks": {
+     "every_variant_takes_effect": {
+      "detail": {},
+      "pass": true
+     },
+     "g2_holds_in_every_variant": {
+      "detail": [],
+      "pass": true
+     },
+     "g3_holds_in_every_variant": {
+      "detail": [],
+      "pass": true
+     },
+     "variants_ran": {
+      "detail": [
+       "feature-files-only",
+       "seed-1",
+       "seed-2",
+       "seed-3"
+      ],
+      "pass": true
+     },
+     "zero_flakes": {
+      "detail": {},
+      "pass": true
+     }
+    },
+    "gate": "G4",
+    "pass": true,
+    "provenance": {
+     "factory_commit": "f981b44829a8f1df9d654751640d956ea3731feb",
+     "factory_source_sha256": "5506fa5cf4de5503747b061966a507c8dcdb1d30632539521664cdaae220769f",
+     "generated_by": "live",
+     "package": "alphabetical-option-help-ordering",
+     "package_sha256": "73ea20c327efa549de62088d1f8ba10779b8b8467d82122102e1f0dcee2ac1c0"
+    }
+   },
+   {
+    "checks": {
+     "at_least_one_real_new_requirement": {
+      "detail": [
+       "R1",
+       "R2",
+       "R3",
+       "R4",
+       "R5"
+      ],
+      "pass": true
+     },
+     "every_collected_feature_test_is_listed_and_tagged": {
+      "detail": {
+       "base_items_removed": [],
+       "no_r_id": [],
+       "not_in_any_list": [],
+       "plugin_or_hook_code": []
+      },
+      "pass": true
+     },
+     "every_requirement_has_a_test": {
+      "detail": [],
+      "pass": true
+     },
+     "every_test_carries_an_r_id": {
+      "detail": {
+       "unknown": [],
+       "untagged": []
+      },
+      "pass": true
+     },
+     "tags_match_observed_behaviour": {
+      "detail": {},
+      "pass": true
+     }
+    },
+    "gate": "G5",
+    "pass": true,
+    "provenance": {
+     "factory_commit": "f981b44829a8f1df9d654751640d956ea3731feb",
+     "factory_source_sha256": "5506fa5cf4de5503747b061966a507c8dcdb1d30632539521664cdaae220769f",
+     "generated_by": "live",
+     "inputs": {
+      "G2_alone.json": "c03fd72c303d95e894cc5aba39e46646cb98e21adf2fe2d34c391ecd97d23027",
+      "G2_nop.json": "a7aa560b1814cbb3e5e08361c45b29e8f88ad4bbbec88d1037873e9cd90907d6",
+      "G3_oracle_1.json": "c4007fce451b5c365968ad3b256808f439e799104ec0b6d67cafc6ff538d355c",
+      "G3_oracle_2.json": "964aa6cd38d23f5bd8588efdf6e28deace72e7ccf881096b341a58808ae96092",
+      "G3_oracle_3.json": "e0e4dae6186b5b4d90214080c301cca79b790b000f3ca4409ba906629e642056"
+     },
+     "package": "alphabetical-option-help-ordering",
+     "package_sha256": "73ea20c327efa549de62088d1f8ba10779b8b8467d82122102e1f0dcee2ac1c0"
+    }
+   },
+   {
+    "checks": {
+     "each_wrong_patch_breaks_only_its_requirement": {
+      "detail": {},
+      "pass": true
+     },
+     "each_wrong_patch_is_caught_by_its_requirement": {
+      "detail": {},
+      "pass": true
+     },
+     "each_wrong_patch_partly_implements_its_requirement": {
+      "detail": {},
+      "pass": true
+     },
+     "every_new_requirement_has_a_wrong_patch": {
+      "detail": {
+       "missing": []
+      },
+      "pass": true
+     }
+    },
+    "gate": "G6",
+    "pass": true,
+    "provenance": {
+     "factory_commit": "f981b44829a8f1df9d654751640d956ea3731feb",
+     "factory_source_sha256": "5506fa5cf4de5503747b061966a507c8dcdb1d30632539521664cdaae220769f",
+     "generated_by": "live",
+     "inputs": {
+      "wrong/R1.patch": "2e081ec52fcf42d519f9c7dd48721a12f88f6496989ccdf9df220bd0e1324217",
+      "wrong/R2.patch": "58b9821470d0b07c6cc82c56fbe69b895e9f40bb4d73a21aec401bf123918a58",
+      "wrong/R3.patch": "fc514053213cd9a74376435c69204b22e8fd5342fbfe7f671a7d609584ba8e4e",
+      "wrong/R4.patch": "7e45291cef6d8797ebe0d2d68ba70800e34e43ce4600b11c5894eb7770725e37",
+      "wrong/R5.patch": "19048e71d803650a3961c0984566d7d65b7fd5865b83fa994e0d7bab326d4c83"
+     },
+     "package": "alphabetical-option-help-ordering",
+     "package_sha256": "73ea20c327efa549de62088d1f8ba10779b8b8467d82122102e1f0dcee2ac1c0"
+    }
+   },
+   {
+    "checks": {
+     "baseline_passes": {
+      "detail": {},
+      "pass": true
+     },
+     "every_new_test_function_fails_a_stub": {
+      "detail": {},
+      "pass": true
+     },
+     "mutants_generated": {
+      "detail": {
+       "equivalent": 2,
+       "total": 22
+      },
+      "pass": true
+     },
+     "triaged_kill_rate_meets_threshold": {
+      "detail": {
+       "equivalent": 2,
+       "killed": 17,
+       "raw": 0.7727,
+       "survivors": [
+        {
+         "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1041,3 +1041,3 @@\n     deprecated: bool | str\n-    sort_options: bool\n+    pass\n \n",
+         "family": "statement_deletion",
+         "id": "m001",
+         "line": 1042
+        },
+        {
+         "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1319,3 +1319,3 @@\n                 key=lambda p: max(\n-                    [*p.opts, *p.secondary_opts], key=len, default=\"\"\n+                    [*p.opts, *p.secondary_opts], key=len, default='x'\n                 ).lower()\n",
+         "family": "constant_swap",
+         "id": "m013",
+         "line": 1320
+        },
+        {
+         "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1317,7 +1317,7 @@\n             regular = [p for p in params if p is not help_option]\n             regular.sort(\n                 key=lambda p: max(\n-                    [*p.opts, *p.secondary_opts], key=len, default=\"\"\n+                    [*p.secondary_opts, *p.opts], key=len, default=\"\"\n                 ).lower()\n             )\n             params = regular + [p for p in params if p is help_option]\n",
+         "family": "semantic",
+         "id": "s007",
+         "line": 1320
+        }
+       ],
+       "total": 22,
+       "triaged": 0.85
+      },
+      "pass": false
+     }
+    },
+    "gate": "G7",
+    "pass": false,
+    "provenance": {
+     "factory_commit": "f981b44829a8f1df9d654751640d956ea3731feb",
+     "factory_source_sha256": "5506fa5cf4de5503747b061966a507c8dcdb1d30632539521664cdaae220769f",
+     "generated_by": "live",
+     "inputs": {
+      "semantic/s001.py": "7a7df797af168587c8e0080e345f26d1f53e884f09f248df1aea1324834f1d9e",
+      "semantic/s002.py": "f53b508056a73021923ac6d5cd3eb151a0a4365f2490d0aaeceffdd04801173d",
+      "semantic/s003.py": "c54ba2786790267c2856f7fbfe55d10fd53950d5c608a2f37c8a6e30dc12b13f",
+      "semantic/s004.py": "0b7c7c4e604df85370b24fd06cb30e79c3d96b614d60a3f079f41b45a18e67e6",
+      "semantic/s005.py": "d3b7570cb778a6ce756e11f0f83ad505e61d04cf19ebf049f3fbf4e0015f1448",
+      "semantic/s006.py": "4f82e8efe425c0c648be892bd4ad0763a415035c44b2d6f8de3959304fb31c87",
+      "semantic/s007.py": "f2e4b071b712372bbbc260cd3fcf9005c2edc3bf1b3976a31aa241bbf2a067f3",
+      "semantic/semantic.json": "73d7cead3bac19e097b65e0d83aeef4e0c3d1987c6520cea8588eada79c11200"
+     },
+     "package": "alphabetical-option-help-ordering",
+     "package_sha256": "73ea20c327efa549de62088d1f8ba10779b8b8467d82122102e1f0dcee2ac1c0"
+    },
+    "scores": {
+     "raw": 0.7727,
+     "triaged": 0.85
+    }
+   }
+  ],
+  "ok": false,
+  "reasons": [
+   "hardening failed",
+   "tests/test_factory_sort_options_hardening.py: test_r2_primary_name_preferred_when_names_tie_in_length renders wrapped output without setting the width explicitly (one of ['terminal_width', 'max_content_width', 'COLUMNS', 'width='])",
+   "tests/test_factory_sort_options_hardening.py: test_r2_primary_name_tie_reverse_declaration renders wrapped output without setting the width explicitly (one of ['terminal_width', 'max_content_width', 'COLUMNS', 'width='])",
+   "tests/test_factory_sort_options_hardening.py: test_r2_option_without_names_sorts_first renders wrapped output without setting the width explicitly (one of ['terminal_width', 'max_content_width', 'COLUMNS', 'width='])",
+   "tests/test_factory_sort_options_hardening.py:29: reuses the instruction's example input 'sort_options'",
+   "tests/test_factory_sort_options_hardening.py:30: reuses the instruction's example input 'sort_options'"
+  ],
+  "runner": "live",
+  "stage": "gates"
+ },
+ {
+  "card_id": "card-06",
+  "certificate": {
+   "advisory": null,
+   "badge": false,
+   "gates": {
+    "G1": {
+     "file": "G1.json",
+     "pass": true,
+     "stale": false
+    },
+    "G2": {
+     "file": "G2.json",
+     "pass": true,
+     "stale": false
+    },
+    "G3": {
+     "file": "G3.json",
+     "pass": true,
+     "stale": false
+    },
+    "G4": {
+     "file": "G4.json",
+     "pass": true,
+     "stale": false
+    },
+    "G5": {
+     "file": "G5.json",
+     "pass": true,
+     "stale": false
+    },
+    "G6": {
+     "file": "G6.json",
+     "pass": true,
+     "stale": false
+    },
+    "G7": {
+     "file": "G7.json",
+     "pass": false,
+     "stale": false
+    }
+   },
+   "level": "L3",
+   "mutation_scores": {
+    "raw": 0.7727,
+    "triaged": 0.85
+   },
+   "provenance": {
+    "factory_commit": "f981b44829a8f1df9d654751640d956ea3731feb",
+    "factory_source_sha256": "5506fa5cf4de5503747b061966a507c8dcdb1d30632539521664cdaae220769f",
+    "generated_by": "live",
+    "package": "alphabetical-option-help-ordering",
+    "package_sha256": "73ea20c327efa549de62088d1f8ba10779b8b8467d82122102e1f0dcee2ac1c0"
+   },
+   "ships": false,
+   "task": "alphabetical-option-help-ordering"
+  },
+  "gate_report": [
+   {
+    "checks": {
+     "every_variant_takes_effect": {
+      "detail": {},
+      "pass": true
+     },
+     "g2_holds_in_every_variant": {
+      "detail": [],
+      "pass": true
+     },
+     "g3_holds_in_every_variant": {
+      "detail": [],
+      "pass": true
+     },
+     "variants_ran": {
+      "detail": [
+       "feature-files-only",
+       "seed-1",
+       "seed-2",
+       "seed-3"
+      ],
+      "pass": true
+     },
+     "zero_flakes": {
+      "detail": {},
+      "pass": true
+     }
+    },
+    "gate": "G4",
+    "pass": true,
+    "provenance": {
+     "factory_commit": "f981b44829a8f1df9d654751640d956ea3731feb",
+     "factory_source_sha256": "5506fa5cf4de5503747b061966a507c8dcdb1d30632539521664cdaae220769f",
+     "generated_by": "live",
+     "package": "alphabetical-option-help-ordering",
+     "package_sha256": "73ea20c327efa549de62088d1f8ba10779b8b8467d82122102e1f0dcee2ac1c0"
+    }
+   },
+   {
+    "checks": {
+     "at_least_one_real_new_requirement": {
+      "detail": [
+       "R1",
+       "R2",
+       "R3",
+       "R4",
+       "R5"
+      ],
+      "pass": true
+     },
+     "every_collected_feature_test_is_listed_and_tagged": {
+      "detail": {
+       "base_items_removed": [],
+       "no_r_id": [],
+       "not_in_any_list": [],
+       "plugin_or_hook_code": []
+      },
+      "pass": true
+     },
+     "every_requirement_has_a_test": {
+      "detail": [],
+      "pass": true
+     },
+     "every_test_carries_an_r_id": {
+      "detail": {
+       "unknown": [],
+       "untagged": []
+      },
+      "pass": true
+     },
+     "tags_match_observed_behaviour": {
+      "detail": {},
+      "pass": true
+     }
+    },
+    "gate": "G5",
+    "pass": true,
+    "provenance": {
+     "factory_commit": "f981b44829a8f1df9d654751640d956ea3731feb",
+     "factory_source_sha256": "5506fa5cf4de5503747b061966a507c8dcdb1d30632539521664cdaae220769f",
+     "generated_by": "live",
+     "inputs": {
+      "G2_alone.json": "c03fd72c303d95e894cc5aba39e46646cb98e21adf2fe2d34c391ecd97d23027",
+      "G2_nop.json": "a7aa560b1814cbb3e5e08361c45b29e8f88ad4bbbec88d1037873e9cd90907d6",
+      "G3_oracle_1.json": "c4007fce451b5c365968ad3b256808f439e799104ec0b6d67cafc6ff538d355c",
+      "G3_oracle_2.json": "964aa6cd38d23f5bd8588efdf6e28deace72e7ccf881096b341a58808ae96092",
+      "G3_oracle_3.json": "e0e4dae6186b5b4d90214080c301cca79b790b000f3ca4409ba906629e642056"
+     },
+     "package": "alphabetical-option-help-ordering",
+     "package_sha256": "73ea20c327efa549de62088d1f8ba10779b8b8467d82122102e1f0dcee2ac1c0"
+    }
+   },
+   {
+    "checks": {
+     "each_wrong_patch_breaks_only_its_requirement": {
+      "detail": {},
+      "pass": true
+     },
+     "each_wrong_patch_is_caught_by_its_requirement": {
+      "detail": {},
+      "pass": true
+     },
+     "each_wrong_patch_partly_implements_its_requirement": {
+      "detail": {},
+      "pass": true
+     },
+     "every_new_requirement_has_a_wrong_patch": {
+      "detail": {
+       "missing": []
+      },
+      "pass": true
+     }
+    },
+    "gate": "G6",
+    "pass": true,
+    "provenance": {
+     "factory_commit": "f981b44829a8f1df9d654751640d956ea3731feb",
+     "factory_source_sha256": "5506fa5cf4de5503747b061966a507c8dcdb1d30632539521664cdaae220769f",
+     "generated_by": "live",
+     "inputs": {
+      "wrong/R1.patch": "2e081ec52fcf42d519f9c7dd48721a12f88f6496989ccdf9df220bd0e1324217",
+      "wrong/R2.patch": "58b9821470d0b07c6cc82c56fbe69b895e9f40bb4d73a21aec401bf123918a58",
+      "wrong/R3.patch": "fc514053213cd9a74376435c69204b22e8fd5342fbfe7f671a7d609584ba8e4e",
+      "wrong/R4.patch": "7e45291cef6d8797ebe0d2d68ba70800e34e43ce4600b11c5894eb7770725e37",
+      "wrong/R5.patch": "19048e71d803650a3961c0984566d7d65b7fd5865b83fa994e0d7bab326d4c83"
+     },
+     "package": "alphabetical-option-help-ordering",
+     "package_sha256": "73ea20c327efa549de62088d1f8ba10779b8b8467d82122102e1f0dcee2ac1c0"
+    }
+   },
+   {
+    "checks": {
+     "baseline_passes": {
+      "detail": {},
+      "pass": true
+     },
+     "every_new_test_function_fails_a_stub": {
+      "detail": {},
+      "pass": true
+     },
+     "mutants_generated": {
+      "detail": {
+       "equivalent": 2,
+       "total": 22
+      },
+      "pass": true
+     },
+     "triaged_kill_rate_meets_threshold": {
+      "detail": {
+       "equivalent": 2,
+       "killed": 17,
+       "raw": 0.7727,
+       "survivors": [
+        {
+         "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1041,3 +1041,3 @@\n     deprecated: bool | str\n-    sort_options: bool\n+    pass\n \n",
+         "family": "statement_deletion",
+         "id": "m001",
+         "line": 1042
+        },
+        {
+         "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1319,3 +1319,3 @@\n                 key=lambda p: max(\n-                    [*p.opts, *p.secondary_opts], key=len, default=\"\"\n+                    [*p.opts, *p.secondary_opts], key=len, default='x'\n                 ).lower()\n",
+         "family": "constant_swap",
+         "id": "m013",
+         "line": 1320
+        },
+        {
+         "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1317,7 +1317,7 @@\n             regular = [p for p in params if p is not help_option]\n             regular.sort(\n                 key=lambda p: max(\n-                    [*p.opts, *p.secondary_opts], key=len, default=\"\"\n+                    [*p.secondary_opts, *p.opts], key=len, default=\"\"\n                 ).lower()\n             )\n             params = regular + [p for p in params if p is help_option]\n",
+         "family": "semantic",
+         "id": "s007",
+         "line": 1320
+        }
+       ],
+       "total": 22,
+       "triaged": 0.85
+      },
+      "pass": false
+     }
+    },
+    "gate": "G7",
+    "pass": false,
+    "provenance": {
+     "factory_commit": "f981b44829a8f1df9d654751640d956ea3731feb",
+     "factory_source_sha256": "5506fa5cf4de5503747b061966a507c8dcdb1d30632539521664cdaae220769f",
+     "generated_by": "live",
+     "inputs": {
+      "semantic/s001.py": "7a7df797af168587c8e0080e345f26d1f53e884f09f248df1aea1324834f1d9e",
+      "semantic/s002.py": "f53b508056a73021923ac6d5cd3eb151a0a4365f2490d0aaeceffdd04801173d",
+      "semantic/s003.py": "c54ba2786790267c2856f7fbfe55d10fd53950d5c608a2f37c8a6e30dc12b13f",
+      "semantic/s004.py": "0b7c7c4e604df85370b24fd06cb30e79c3d96b614d60a3f079f41b45a18e67e6",
+      "semantic/s005.py": "d3b7570cb778a6ce756e11f0f83ad505e61d04cf19ebf049f3fbf4e0015f1448",
+      "semantic/s006.py": "4f82e8efe425c0c648be892bd4ad0763a415035c44b2d6f8de3959304fb31c87",
+      "semantic/s007.py": "f2e4b071b712372bbbc260cd3fcf9005c2edc3bf1b3976a31aa241bbf2a067f3",
+      "semantic/semantic.json": "73d7cead3bac19e097b65e0d83aeef4e0c3d1987c6520cea8588eada79c11200"
+     },
+     "package": "alphabetical-option-help-ordering",
+     "package_sha256": "73ea20c327efa549de62088d1f8ba10779b8b8467d82122102e1f0dcee2ac1c0"
+    },
+    "scores": {
+     "raw": 0.7727,
+     "triaged": 0.85
+    }
+   }
+  ],
+  "ok": false,
+  "reasons": [
+   "level L3 is below L4",
+   "G7 triaged_kill_rate_meets_threshold"
+  ],
+  "runner": "live",
+  "stage": "gates"
+ },
+ {
+  "card_id": "card-18",
+  "gate_report": [
+   {
+    "checks": {
+     "every_variant_takes_effect": {
+      "detail": {},
+      "pass": true
+     },
+     "g2_holds_in_every_variant": {
+      "detail": [],
+      "pass": true
+     },
+     "g3_holds_in_every_variant": {
+      "detail": [],
+      "pass": true
+     },
+     "variants_ran": {
+      "detail": [
+       "feature-files-only",
+       "seed-1",
+       "seed-2",
+       "seed-3"
+      ],
+      "pass": true
+     },
+     "zero_flakes": {
+      "detail": {},
+      "pass": true
+     }
+    },
+    "gate": "G4",
+    "pass": true,
+    "provenance": {
+     "factory_commit": "f981b44829a8f1df9d654751640d956ea3731feb",
+     "factory_source_sha256": "5506fa5cf4de5503747b061966a507c8dcdb1d30632539521664cdaae220769f",
+     "generated_by": "live",
+     "package": "configurable-help-column-width",
+     "package_sha256": "a64d9d2a9d6b8eb96af52eabbc00a1d546f052ec67641c90864a104a9bd3e6ab"
+    }
+   },
+   {
+    "checks": {
+     "at_least_one_real_new_requirement": {
+      "detail": [
+       "R1",
+       "R2",
+       "R3",
+       "R4",
+       "R5"
+      ],
+      "pass": true
+     },
+     "every_collected_feature_test_is_listed_and_tagged": {
+      "detail": {
+       "base_items_removed": [],
+       "no_r_id": [],
+       "not_in_any_list": [],
+       "plugin_or_hook_code": []
+      },
+      "pass": true
+     },
+     "every_requirement_has_a_test": {
+      "detail": [],
+      "pass": true
+     },
+     "every_test_carries_an_r_id": {
+      "detail": {
+       "unknown": [],
+       "untagged": []
+      },
+      "pass": true
+     },
+     "tags_match_observed_behaviour": {
+      "detail": {},
+      "pass": true
+     }
+    },
+    "gate": "G5",
+    "pass": true,
+    "provenance": {
+     "factory_commit": "f981b44829a8f1df9d654751640d956ea3731feb",
+     "factory_source_sha256": "5506fa5cf4de5503747b061966a507c8dcdb1d30632539521664cdaae220769f",
+     "generated_by": "live",
+     "inputs": {
+      "G2_alone.json": "e7ebc8d2e87659f2beec02ec4c1be5d1b4c5bcdc02f75b410708f06c113332cd",
+      "G2_nop.json": "479f75c9d67306db6b1e3554a07aedc13a12b3bd78624fa8ccc70be34f032884",
+      "G3_oracle_1.json": "c86611b665840628bc9d6f1b4bf39c51875a918e104e356712102f4f273240e3",
+      "G3_oracle_2.json": "90c046fe3173f4900e07cf7d24525f4b4f192909be2677bae67817d21219b61f",
+      "G3_oracle_3.json": "0a0c57f0dd943eeb044c4a94edfd8e30e2f71e4defae445269d6e4e7c3111982"
+     },
+     "package": "configurable-help-column-width",
+     "package_sha256": "a64d9d2a9d6b8eb96af52eabbc00a1d546f052ec67641c90864a104a9bd3e6ab"
+    }
+   },
+   {
+    "checks": {
+     "each_wrong_patch_breaks_only_its_requirement": {
+      "detail": {},
+      "pass": true
+     },
+     "each_wrong_patch_is_caught_by_its_requirement": {
+      "detail": {},
+      "pass": true
+     },
+     "each_wrong_patch_partly_implements_its_requirement": {
+      "detail": {},
+      "pass": true
+     },
+     "every_new_requirement_has_a_wrong_patch": {
+      "detail": {
+       "missing": []
+      },
+      "pass": true
+     }
+    },
+    "gate": "G6",
+    "pass": true,
+    "provenance": {
+     "factory_commit": "f981b44829a8f1df9d654751640d956ea3731feb",
+     "factory_source_sha256": "5506fa5cf4de5503747b061966a507c8dcdb1d30632539521664cdaae220769f",
+     "generated_by": "live",
+     "inputs": {
+      "wrong/R1.patch": "fc49541284db5a4f12c427e2bb2ce56cfe8d1e742763e7c181b81220fea59bc9",
+      "wrong/R2.patch": "144ac37fadc118aa67a98494920a74a482ad768adb5ac908e42c5bd851081fb3",
+      "wrong/R3.patch": "f17351d60300c5eedad10fcf243c8379fa784a4a3eaecff2b56dfe780a925658",
+      "wrong/R4.patch": "89453a40f64f6c272b27fb9b35b3cae88e4da5559f4e74c85f24fab440526b33",
+      "wrong/R5.patch": "a8b67a0838a928551ee1f10c54e7b88475f3f7a230f6bac286229cf0a0176aa7"
+     },
+     "package": "configurable-help-column-width",
+     "package_sha256": "a64d9d2a9d6b8eb96af52eabbc00a1d546f052ec67641c90864a104a9bd3e6ab"
+    }
+   },
+   {
+    "checks": {
+     "baseline_passes": {
+      "detail": {},
+      "pass": true
+     },
+     "every_new_test_function_fails_a_stub": {
+      "detail": {},
+      "pass": true
+     },
+     "mutants_generated": {
+      "detail": {
+       "equivalent": 0,
+       "total": 23
+      },
+      "pass": true
+     },
+     "triaged_kill_rate_meets_threshold": {
+      "detail": {
+       "equivalent": 0,
+       "killed": 20,
+       "raw": 0.8696,
+       "survivors": [
+        {
+         "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -344,3 +344,3 @@\n     show_default: bool | None\n-    help_col_max: int\n+    pass\n     _close_callbacks: list[t.Callable[[], t.Any]]\n",
+         "family": "statement_deletion",
+         "id": "m001",
+         "line": 345
+        },
+        {
+         "diff": "--- a/src/click/formatting.py\n+++ b/src/click/formatting.py\n@@ -129,3 +129,3 @@\n     width: int\n-    help_col_max: int\n+    pass\n     current_indent: int\n",
+         "family": "statement_deletion",
+         "id": "m010",
+         "line": 130
+        },
+        {
+         "diff": "--- a/src/click/formatting.py\n+++ b/src/click/formatting.py\n@@ -253,7 +253,7 @@\n         .. versionchanged:: 8.5.0\n             ``col_max`` defaults to the formatter's ``help_col_max``.\n         \"\"\"\n-        if col_max is None:\n+        if not col_max:\n             col_max = self.help_col_max\n \n         rows = list(rows)\n",
+         "family": "semantic",
+         "id": "s003",
+         "line": 256
+        }
+       ],
+       "total": 23,
+       "triaged": 0.8696
+      },
+      "pass": false
+     }
+    },
+    "gate": "G7",
+    "pass": false,
+    "provenance": {
+     "factory_commit": "f981b44829a8f1df9d654751640d956ea3731feb",
+     "factory_source_sha256": "5506fa5cf4de5503747b061966a507c8dcdb1d30632539521664cdaae220769f",
+     "generated_by": "live",
+     "inputs": {
+      "semantic/s001.py": "9f321863eff562b3e193bed39bd40e01916627a9e7533179a8cce338bca1aceb",
+      "semantic/s002.py": "8d811224640511d005648f5b8fa1758e097e09ba119ef6cdbf88a5a0d6604b3c",
+      "semantic/s003.py": "105b1c463310c49388f01f6201138741ceefaa3989914c249f480bc910942737",
+      "semantic/s004.py": "725621d7cc2a89f75af203fb15456bbc5ff916d54a1ba09b0d27267499fc84ff",
+      "semantic/s005.py": "900720dc8ebc68b8ac8ba335af48dfc991ab61b887c0ba4f8a853142f5d42d7e",
+      "semantic/s006.py": "e078c164c9ef9ad24e3fe3bd445c5b8b27c0a0e26d4a2c6cc26e9182653f4aa6",
+      "semantic/s007.py": "120dfeb7a83e57167443da957bec259c28b21ef63531f8e9fd7892af6f739e93",
+      "semantic/s008.py": "6fb35addaafb63bf6ef777424326d6e852f84a250616d3c0875cb7b2231c381c",
+      "semantic/semantic.json": "39668bac348dddd5bf358b8d9d552a9d363e444f9991cd5e24ea936268b40bfa"
+     },
+     "package": "configurable-help-column-width",
+     "package_sha256": "a64d9d2a9d6b8eb96af52eabbc00a1d546f052ec67641c90864a104a9bd3e6ab"
+    },
+    "scores": {
+     "raw": 0.8696,
+     "triaged": 0.8696
+    }
+   }
+  ],
+  "ok": false,
+  "reasons": [
+   "hardening failed",
+   "tests/test_factory_help_col_max_hardening.py:10: reuses the instruction's example input 'help_col_max'",
+   "tests/test_factory_help_col_max_hardening.py:18: reuses the instruction's example input 'help_col_max'",
+   "tests/test_factory_help_col_max_hardening.py:11: reuses the instruction's example input 'help_col_max'",
+   "tests/test_factory_help_col_max_hardening.py:19: reuses the instruction's example input 'help_col_max'"
+  ],
+  "runner": "live",
+  "stage": "gates"
+ },
+ {
+  "card_id": "card-18",
+  "certificate": {
+   "advisory": null,
+   "badge": false,
+   "gates": {
+    "G1": {
+     "file": "G1.json",
+     "pass": true,
+     "stale": false
+    },
+    "G2": {
+     "file": "G2.json",
+     "pass": true,
+     "stale": false
+    },
+    "G3": {
+     "file": "G3.json",
+     "pass": true,
+     "stale": false
+    },
+    "G4": {
+     "file": "G4.json",
+     "pass": true,
+     "stale": false
+    },
+    "G5": {
+     "file": "G5.json",
+     "pass": true,
+     "stale": false
+    },
+    "G6": {
+     "file": "G6.json",
+     "pass": true,
+     "stale": false
+    },
+    "G7": {
+     "file": "G7.json",
+     "pass": false,
+     "stale": false
+    }
+   },
+   "level": "L3",
+   "mutation_scores": {
+    "raw": 0.8696,
+    "triaged": 0.8696
+   },
+   "provenance": {
+    "factory_commit": "f981b44829a8f1df9d654751640d956ea3731feb",
+    "factory_source_sha256": "5506fa5cf4de5503747b061966a507c8dcdb1d30632539521664cdaae220769f",
+    "generated_by": "live",
+    "package": "configurable-help-column-width",
+    "package_sha256": "a64d9d2a9d6b8eb96af52eabbc00a1d546f052ec67641c90864a104a9bd3e6ab"
+   },
+   "ships": false,
+   "task": "configurable-help-column-width"
+  },
+  "gate_report": [
+   {
+    "checks": {
+     "every_variant_takes_effect": {
+      "detail": {},
+      "pass": true
+     },
+     "g2_holds_in_every_variant": {
+      "detail": [],
+      "pass": true
+     },
+     "g3_holds_in_every_variant": {
+      "detail": [],
+      "pass": true
+     },
+     "variants_ran": {
+      "detail": [
+       "feature-files-only",
+       "seed-1",
+       "seed-2",
+       "seed-3"
+      ],
+      "pass": true
+     },
+     "zero_flakes": {
+      "detail": {},
+      "pass": true
+     }
+    },
+    "gate": "G4",
+    "pass": true,
+    "provenance": {
+     "factory_commit": "f981b44829a8f1df9d654751640d956ea3731feb",
+     "factory_source_sha256": "5506fa5cf4de5503747b061966a507c8dcdb1d30632539521664cdaae220769f",
+     "generated_by": "live",
+     "package": "configurable-help-column-width",
+     "package_sha256": "a64d9d2a9d6b8eb96af52eabbc00a1d546f052ec67641c90864a104a9bd3e6ab"
+    }
+   },
+   {
+    "checks": {
+     "at_least_one_real_new_requirement": {
+      "detail": [
+       "R1",
+       "R2",
+       "R3",
+       "R4",
+       "R5"
+      ],
+      "pass": true
+     },
+     "every_collected_feature_test_is_listed_and_tagged": {
+      "detail": {
+       "base_items_removed": [],
+       "no_r_id": [],
+       "not_in_any_list": [],
+       "plugin_or_hook_code": []
+      },
+      "pass": true
+     },
+     "every_requirement_has_a_test": {
+      "detail": [],
+      "pass": true
+     },
+     "every_test_carries_an_r_id": {
+      "detail": {
+       "unknown": [],
+       "untagged": []
+      },
+      "pass": true
+     },
+     "tags_match_observed_behaviour": {
+      "detail": {},
+      "pass": true
+     }
+    },
+    "gate": "G5",
+    "pass": true,
+    "provenance": {
+     "factory_commit": "f981b44829a8f1df9d654751640d956ea3731feb",
+     "factory_source_sha256": "5506fa5cf4de5503747b061966a507c8dcdb1d30632539521664cdaae220769f",
+     "generated_by": "live",
+     "inputs": {
+      "G2_alone.json": "e7ebc8d2e87659f2beec02ec4c1be5d1b4c5bcdc02f75b410708f06c113332cd",
+      "G2_nop.json": "479f75c9d67306db6b1e3554a07aedc13a12b3bd78624fa8ccc70be34f032884",
+      "G3_oracle_1.json": "c86611b665840628bc9d6f1b4bf39c51875a918e104e356712102f4f273240e3",
+      "G3_oracle_2.json": "90c046fe3173f4900e07cf7d24525f4b4f192909be2677bae67817d21219b61f",
+      "G3_oracle_3.json": "0a0c57f0dd943eeb044c4a94edfd8e30e2f71e4defae445269d6e4e7c3111982"
+     },
+     "package": "configurable-help-column-width",
+     "package_sha256": "a64d9d2a9d6b8eb96af52eabbc00a1d546f052ec67641c90864a104a9bd3e6ab"
+    }
+   },
+   {
+    "checks": {
+     "each_wrong_patch_breaks_only_its_requirement": {
+      "detail": {},
+      "pass": true
+     },
+     "each_wrong_patch_is_caught_by_its_requirement": {
+      "detail": {},
+      "pass": true
+     },
+     "each_wrong_patch_partly_implements_its_requirement": {
+      "detail": {},
+      "pass": true
+     },
+     "every_new_requirement_has_a_wrong_patch": {
+      "detail": {
+       "missing": []
+      },
+      "pass": true
+     }
+    },
+    "gate": "G6",
+    "pass": true,
+    "provenance": {
+     "factory_commit": "f981b44829a8f1df9d654751640d956ea3731feb",
+     "factory_source_sha256": "5506fa5cf4de5503747b061966a507c8dcdb1d30632539521664cdaae220769f",
+     "generated_by": "live",
+     "inputs": {
+      "wrong/R1.patch": "fc49541284db5a4f12c427e2bb2ce56cfe8d1e742763e7c181b81220fea59bc9",
+      "wrong/R2.patch": "144ac37fadc118aa67a98494920a74a482ad768adb5ac908e42c5bd851081fb3",
+      "wrong/R3.patch": "f17351d60300c5eedad10fcf243c8379fa784a4a3eaecff2b56dfe780a925658",
+      "wrong/R4.patch": "89453a40f64f6c272b27fb9b35b3cae88e4da5559f4e74c85f24fab440526b33",
+      "wrong/R5.patch": "a8b67a0838a928551ee1f10c54e7b88475f3f7a230f6bac286229cf0a0176aa7"
+     },
+     "package": "configurable-help-column-width",
+     "package_sha256": "a64d9d2a9d6b8eb96af52eabbc00a1d546f052ec67641c90864a104a9bd3e6ab"
+    }
+   },
+   {
+    "checks": {
+     "baseline_passes": {
+      "detail": {},
+      "pass": true
+     },
+     "every_new_test_function_fails_a_stub": {
+      "detail": {},
+      "pass": true
+     },
+     "mutants_generated": {
+      "detail": {
+       "equivalent": 0,
+       "total": 23
+      },
+      "pass": true
+     },
+     "triaged_kill_rate_meets_threshold": {
+      "detail": {
+       "equivalent": 0,
+       "killed": 20,
+       "raw": 0.8696,
+       "survivors": [
+        {
+         "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -344,3 +344,3 @@\n     show_default: bool | None\n-    help_col_max: int\n+    pass\n     _close_callbacks: list[t.Callable[[], t.Any]]\n",
+         "family": "statement_deletion",
+         "id": "m001",
+         "line": 345
+        },
+        {
+         "diff": "--- a/src/click/formatting.py\n+++ b/src/click/formatting.py\n@@ -129,3 +129,3 @@\n     width: int\n-    help_col_max: int\n+    pass\n     current_indent: int\n",
+         "family": "statement_deletion",
+         "id": "m010",
+         "line": 130
+        },
+        {
+         "diff": "--- a/src/click/formatting.py\n+++ b/src/click/formatting.py\n@@ -253,7 +253,7 @@\n         .. versionchanged:: 8.5.0\n             ``col_max`` defaults to the formatter's ``help_col_max``.\n         \"\"\"\n-        if col_max is None:\n+        if not col_max:\n             col_max = self.help_col_max\n \n         rows = list(rows)\n",
+         "family": "semantic",
+         "id": "s003",
+         "line": 256
+        }
+       ],
+       "total": 23,
+       "triaged": 0.8696
+      },
+      "pass": false
+     }
+    },
+    "gate": "G7",
+    "pass": false,
+    "provenance": {
+     "factory_commit": "f981b44829a8f1df9d654751640d956ea3731feb",
+     "factory_source_sha256": "5506fa5cf4de5503747b061966a507c8dcdb1d30632539521664cdaae220769f",
+     "generated_by": "live",
+     "inputs": {
+      "semantic/s001.py": "9f321863eff562b3e193bed39bd40e01916627a9e7533179a8cce338bca1aceb",
+      "semantic/s002.py": "8d811224640511d005648f5b8fa1758e097e09ba119ef6cdbf88a5a0d6604b3c",
+      "semantic/s003.py": "105b1c463310c49388f01f6201138741ceefaa3989914c249f480bc910942737",
+      "semantic/s004.py": "725621d7cc2a89f75af203fb15456bbc5ff916d54a1ba09b0d27267499fc84ff",
+      "semantic/s005.py": "900720dc8ebc68b8ac8ba335af48dfc991ab61b887c0ba4f8a853142f5d42d7e",
+      "semantic/s006.py": "e078c164c9ef9ad24e3fe3bd445c5b8b27c0a0e26d4a2c6cc26e9182653f4aa6",
+      "semantic/s007.py": "120dfeb7a83e57167443da957bec259c28b21ef63531f8e9fd7892af6f739e93",
+      "semantic/s008.py": "6fb35addaafb63bf6ef777424326d6e852f84a250616d3c0875cb7b2231c381c",
+      "semantic/semantic.json": "39668bac348dddd5bf358b8d9d552a9d363e444f9991cd5e24ea936268b40bfa"
+     },
+     "package": "configurable-help-column-width",
+     "package_sha256": "a64d9d2a9d6b8eb96af52eabbc00a1d546f052ec67641c90864a104a9bd3e6ab"
+    },
+    "scores": {
+     "raw": 0.8696,
+     "triaged": 0.8696
+    }
+   }
+  ],
+  "ok": false,
+  "reasons": [
+   "level L3 is below L4",
+   "G7 triaged_kill_rate_meets_threshold"
+  ],
+  "runner": "live",
+  "stage": "gates"
+ },
+ {
+  "card_id": "card-21",
+  "gate_report": [
+   {
+    "checks": {
+     "base_commit_is_full_sha": {
+      "detail": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "pass": true
+     },
+     "dockerfile_hash_matches_task_toml": {
+      "detail": {
+       "dockerfile": "b12e38fe40cbbbd4b730b91cdb9afa4ce4afb51aa861b440469d3d8c3afcd9b5",
+       "task_toml": "b12e38fe40cbbbd4b730b91cdb9afa4ce4afb51aa861b440469d3d8c3afcd9b5"
+      },
+      "pass": true
+     },
+     "every_listed_test_is_collected": {
+      "detail": {
+       "collected": 2494,
+       "exit": 0,
+       "not_collected": []
+      },
+      "pass": true
+     },
+     "harbor_lint_clean": {
+      "detail": [],
+      "pass": true
+     },
+     "image_builds": {
+      "detail": "factory-gate:b12e38fe40cb",
+      "pass": true
+     },
+     "lists_disjoint_and_nonempty": {
+      "detail": {
+       "fail_to_pass": 22,
+       "pass_to_pass": 2385
+      },
+      "pass": true
+     },
+     "no_network_or_credentials_in_tests": {
+      "detail": [],
+      "pass": true
+     },
+     "no_patch_code_in_instruction": {
+      "detail": [],
+      "pass": true
+     },
+     "patch_applies_to_clean_checkout": {
+      "detail": {
+       "apply_exit": "0",
+       "stderr": ""
+      },
+      "pass": true
+     }
+    },
+    "gate": "G1",
+    "pass": true,
+    "provenance": {
+     "factory_commit": "f981b44829a8f1df9d654751640d956ea3731feb",
+     "factory_source_sha256": "5506fa5cf4de5503747b061966a507c8dcdb1d30632539521664cdaae220769f",
+     "generated_by": "live",
+     "package": "unknown-option-and-command-exit-code-override",
+     "package_sha256": "fe2c9063b387540213afe31cb9f3cf329ec059a8a4097c22c0a4183410f95db5"
+    }
+   },
+   {
+    "checks": {
+     "every_feature_test_fails_in_its_body": {
+      "detail": {
+       "kinds": {
+        "failed:exception": 22
+       },
+       "not_failing": {}
+      },
+      "pass": true
+     },
+     "every_feature_test_fails_on_its_own": {
+      "detail": {},
+      "pass": true
+     },
+     "every_regression_test_passes": {
+      "detail": {
+       "counts": {
+        "failed:exception": 11,
+        "passed": 2374
+       },
+       "not_passed": {
+        "tests/test_factory_usage_exit_code.py::test_r4_abort_exits_1_and_prints_aborted": {
+         "kind": "exception",
+         "message": "TypeError: Context.__init__() got an unexpected keyword argument 'usage_exit_code'",
+         "outcome": "failed",
+         "type": "TypeError"
+        },
+        "tests/test_factory_usage_exit_code.py::test_r4_keyboard_interrupt_exits_1": {
+         "kind": "exception",
+         "message": "TypeError: Context.__init__() got an unexpected keyword argument 'usage_exit_code'",
+         "outcome": "failed",
+         "type": "TypeError"
+        },
+        "tests/test_factory_usage_exit_code.py::test_r4_non_usage_click_exceptions_exit_1[click_exception]": {
+         "kind": "exception",
+         "message": "TypeError: Context.__init__() got an unexpected keyword argument 'usage_exit_code'",
+         "outcome": "failed",
+         "type": "TypeError"
+        },
+        "tests/test_factory_usage_exit_code.py::test_r4_non_usage_click_exceptions_exit_1[file_error]": {
+         "kind": "exception",
+         "message": "TypeError: Context.__init__() got an unexpected keyword argument 'usage_exit_code'",
+         "outcome": "failed",
+         "type": "TypeError"
+        },
+        "tests/test_factory_usage_exit_code.py::test_r4_non_usage_exception_exit_1_with_context_settings": {
+         "kind": "exception",
+         "message": "TypeError: Context.__init__() got an unexpected keyword argument 'usage_exit_code'",
+         "outcome": "failed",
+         "type": "TypeError"
+        },
+        "tests/test_factory_usage_exit_code.py::test_r5_class_attributes_not_modified": {
+         "kind": "exception",
+         "message": "TypeError: Context.__init__() got an unexpected keyword argument 'usage_exit_code'",
+         "outcome": "failed",
+         "type": "TypeError"
+        },
+        "tests/test_factory_usage_exit_code.py::test_r5_context_settings_do_not_leak_to_other_commands": {
+         "kind": "exception",
+         "message": "TypeError: Context.__init__() got an unexpected keyword argument 'usage_exit_code'",
+         "outcome": "failed",
+         "type": "TypeError"
+        },
+        "tests/test_factory_usage_exit_code.py::test_r5_later_call_without_option_exits_2": {
+         "kind": "exception",
+         "message": "TypeError: Context.__init__() got an unexpected keyword argument 'usage_exit_code'",
+         "outcome": "failed",
+         "type": "TypeError"
+        },
+        "tests/test_factory_usage_exit_code.py::test_r6_standalone_false_context_settings_keeps_exit_code_attribute": {
+         "kind": "exception",
+         "message": "TypeError: Context.__init__() got an unexpected keyword argument 'usage_exit_code'",
+         "outcome": "failed",
+         "type": "TypeError"
+        },
+        "tests/test_factory_usage_exit_code.py::test_r6_standalone_false_other_click_exception_unchanged": {
+         "kind": "exception",
+         "message": "TypeError: Context.__init__() got an unexpected keyword argument 'usage_exit_code'",
+         "outcome": "failed",
+         "type": "TypeError"
+        },
+        "tests/test_factory_usage_exit_code.py::test_r6_standalone_false_with_option_keeps_exit_code_attribute": {
+         "kind": "exception",
+         "message": "TypeError: Context.__init__() got an unexpected keyword argument 'usage_exit_code'",
+         "outcome": "failed",
+         "type": "TypeError"
+        }
+       }
+      },
+      "pass": false
+     },
+     "failure_is_the_missing_feature": {
+      "detail": {
+       "accepted": [
+        "assertion",
+        "exception:TypeError",
+        "missing_symbol"
+       ],
+       "not_passing_alone_with_reference_patch": {},
+       "wrong_kind": {}
+      },
+      "pass": true
+     },
+     "no_collection_errors": {
+      "detail": {
+       "errors": [],
+       "feature_modules": [
+        "tests/test_factory_usage_exit_code.py"
+       ]
+      },
+      "pass": true
+     },
+     "reward_is_zero": {
+      "detail": 0.0,
+      "pass": true
+     },
+     "reward_matches_junit": {
+      "detail": 0.0,
+      "pass": true
+     },
+     "trial_ran": {
+      "detail": null,
+      "pass": true
+     }
+    },
+    "gate": "G2",
+    "pass": false,
+    "provenance": {
+     "factory_commit": "f981b44829a8f1df9d654751640d956ea3731feb",
+     "factory_source_sha256": "5506fa5cf4de5503747b061966a507c8dcdb1d30632539521664cdaae220769f",
+     "generated_by": "live",
+     "package": "unknown-option-and-command-exit-code-override",
+     "package_sha256": "fe2c9063b387540213afe31cb9f3cf329ec059a8a4097c22c0a4183410f95db5"
+    }
+   },
+   {
+    "checks": {
+     "every_run_rewards_one": {
+      "detail": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "pass": true
+     },
+     "everything_passes": {
+      "detail": [
+       [
+        {
+         "passed": 22
+        },
+        {
+         "passed": 2385
+        }
+       ],
+       [
+        {
+         "passed": 22
+        },
+        {
+         "passed": 2385
+        }
+       ],
+       [
+        {
+         "passed": 22
+        },
+        {
+         "passed": 2385
+        }
+       ]
+      ],
+      "pass": true
+     },
+     "identical_test_id_sets": {
+      "detail": [
+       "cb15857097a364fff59ceb2452afa8b8cbc0631020c6deaea6722113988d8b63"
+      ],
+      "pass": true
+     },
+     "rewards_match_junit": {
+      "detail": null,
+      "pass": true
+     },
+     "three_runs": {
+      "detail": 3,
+      "pass": true
+     }
+    },
+    "gate": "G3",
+    "pass": true,
+    "provenance": {
+     "factory_commit": "f981b44829a8f1df9d654751640d956ea3731feb",
+     "factory_source_sha256": "5506fa5cf4de5503747b061966a507c8dcdb1d30632539521664cdaae220769f",
+     "generated_by": "live",
+     "package": "unknown-option-and-command-exit-code-override",
+     "package_sha256": "fe2c9063b387540213afe31cb9f3cf329ec059a8a4097c22c0a4183410f95db5"
+    }
+   }
+  ],
+  "ok": false,
+  "reasons": [
+   "G2 every_regression_test_passes",
+   "repair proposed no change"
+  ],
+  "runner": "live",
+  "stage": "gates"
+ },
+ {
+  "card_id": "card-11",
+  "gate_report": [
+   {
+    "checks": {
+     "base_commit_is_full_sha": {
+      "detail": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "pass": true
+     },
+     "dockerfile_hash_matches_task_toml": {
+      "detail": {
+       "dockerfile": "b12e38fe40cbbbd4b730b91cdb9afa4ce4afb51aa861b440469d3d8c3afcd9b5",
+       "task_toml": "b12e38fe40cbbbd4b730b91cdb9afa4ce4afb51aa861b440469d3d8c3afcd9b5"
+      },
+      "pass": true
+     },
+     "every_listed_test_is_collected": {
+      "detail": {
+       "collected": 2491,
+       "exit": 0,
+       "not_collected": []
+      },
+      "pass": true
+     },
+     "harbor_lint_clean": {
+      "detail": [],
+      "pass": true
+     },
+     "image_builds": {
+      "detail": "factory-gate:b12e38fe40cb",
+      "pass": true
+     },
+     "lists_disjoint_and_nonempty": {
+      "detail": {
+       "fail_to_pass": 27,
+       "pass_to_pass": 2377
+      },
+      "pass": true
+     },
+     "no_network_or_credentials_in_tests": {
+      "detail": [],
+      "pass": true
+     },
+     "no_patch_code_in_instruction": {
+      "detail": [],
+      "pass": true
+     },
+     "patch_applies_to_clean_checkout": {
+      "detail": {
+       "apply_exit": "0",
+       "stderr": ""
+      },
+      "pass": true
+     }
+    },
+    "gate": "G1",
+    "pass": true,
+    "provenance": {
+     "factory_commit": "f981b44829a8f1df9d654751640d956ea3731feb",
+     "factory_source_sha256": "5506fa5cf4de5503747b061966a507c8dcdb1d30632539521664cdaae220769f",
+     "generated_by": "live",
+     "package": "datetime-timezone-attachment",
+     "package_sha256": "e1bc13c2d0c1b7f44203d04342fb26f1403e82b3c665992b561851c32956aa56"
+    }
+   },
+   {
+    "checks": {
+     "every_feature_test_fails_in_its_body": {
+      "detail": {
+       "kinds": {
+        "failed:assertion": 2,
+        "failed:exception": 19,
+        "passed": 6
+       },
+       "not_failing": {
+        "tests/test_factory_datetime_tz.py::test_r4_non_tzinfo_raises_typeerror[int]": {
+         "outcome": "passed"
+        },
+        "tests/test_factory_datetime_tz.py::test_r4_non_tzinfo_raises_typeerror[str-letter]": {
+         "outcome": "passed"
+        },
+        "tests/test_factory_datetime_tz.py::test_r4_non_tzinfo_raises_typeerror[str-zone-name]": {
+         "outcome": "passed"
+        },
+        "tests/test_factory_datetime_tz.py::test_r4_non_tzinfo_raises_typeerror[timedelta]": {
+         "outcome": "passed"
+        },
+        "tests/test_factory_datetime_tz.py::test_r4_non_tzinfo_raises_typeerror[timezone-class]": {
+         "outcome": "passed"
+        },
+        "tests/test_factory_datetime_tz.py::test_r4_typeerror_with_formats_given": {
+         "outcome": "passed"
+        }
+       }
+      },
+      "pass": false
+     },
+     "every_feature_test_fails_on_its_own": {
+      "detail": {
+       "tests/test_factory_datetime_tz.py::test_r4_non_tzinfo_raises_typeerror[int]": {
+        "outcome": "passed"
+       },
+       "tests/test_factory_datetime_tz.py::test_r4_non_tzinfo_raises_typeerror[str-letter]": {
+        "outcome": "passed"
+       },
+       "tests/test_factory_datetime_tz.py::test_r4_non_tzinfo_raises_typeerror[str-zone-name]": {
+        "outcome": "passed"
+       },
+       "tests/test_factory_datetime_tz.py::test_r4_non_tzinfo_raises_typeerror[timedelta]": {
+        "outcome": "passed"
+       },
+       "tests/test_factory_datetime_tz.py::test_r4_non_tzinfo_raises_typeerror[timezone-class]": {
+        "outcome": "passed"
+       },
+       "tests/test_factory_datetime_tz.py::test_r4_typeerror_with_formats_given": {
+        "outcome": "passed"
+       }
+      },
+      "pass": false
+     },
+     "every_regression_test_passes": {
+      "detail": {
+       "counts": {
+        "passed": 2377
+       },
+       "not_passed": {}
+      },
+      "pass": true
+     },
+     "failure_is_the_missing_feature": {
+      "detail": {
+       "accepted": [
+        "assertion",
+        "exception:TypeError",
+        "missing_symbol"
+       ],
+       "not_passing_alone_with_reference_patch": {
+        "tests/test_factory_datetime_tz.py::test_r5_info_dict_tz_none_when_unset": {
+         "kind": "assertion",
+         "message": "AssertionError: assert 'tz' in {'formats': ['%Y'], 'name': 'datetime', 'param_type': 'DateTime'}",
+         "outcome": "failed",
+         "type": "AssertionError"
+        }
+       },
+       "wrong_kind": {}
+      },
+      "pass": false
+     },
+     "no_collection_errors": {
+      "detail": {
+       "errors": [],
+       "feature_modules": [
+        "tests/test_factory_datetime_tz.py"
+       ]
+      },
+      "pass": true
+     },
+     "reward_is_zero": {
+      "detail": 0.2222222222222222,
+      "pass": false
+     },
+     "reward_matches_junit": {
+      "detail": 0.2222222222222222,
+      "pass": true
+     },
+     "trial_ran": {
+      "detail": null,
+      "pass": true
+     }
+    },
+    "gate": "G2",
+    "pass": false,
+    "provenance": {
+     "factory_commit": "f981b44829a8f1df9d654751640d956ea3731feb",
+     "factory_source_sha256": "5506fa5cf4de5503747b061966a507c8dcdb1d30632539521664cdaae220769f",
+     "generated_by": "live",
+     "package": "datetime-timezone-attachment",
+     "package_sha256": "e1bc13c2d0c1b7f44203d04342fb26f1403e82b3c665992b561851c32956aa56"
+    }
+   },
+   {
+    "checks": {
+     "every_run_rewards_one": {
+      "detail": [
+       0.9629629629629629,
+       0.9629629629629629,
+       0.9629629629629629
+      ],
+      "pass": false
+     },
+     "everything_passes": {
+      "detail": [
+       [
+        {
+         "failed:assertion": 1,
+         "passed": 26
+        },
+        {
+         "passed": 2377
+        }
+       ],
+       [
+        {
+         "failed:assertion": 1,
+         "passed": 26
+        },
+        {
+         "passed": 2377
+        }
+       ],
+       [
+        {
+         "failed:assertion": 1,
+         "passed": 26
+        },
+        {
+         "passed": 2377
+        }
+       ]
+      ],
+      "pass": false
+     },
+     "identical_test_id_sets": {
+      "detail": [
+       "3cf92fae474c6367ffa84bb0a07ca5156b666e34fee2639a073567fba1254d78"
+      ],
+      "pass": true
+     },
+     "rewards_match_junit": {
+      "detail": null,
+      "pass": true
+     },
+     "three_runs": {
+      "detail": 3,
+      "pass": true
+     }
+    },
+    "gate": "G3",
+    "pass": false,
+    "provenance": {
+     "factory_commit": "f981b44829a8f1df9d654751640d956ea3731feb",
+     "factory_source_sha256": "5506fa5cf4de5503747b061966a507c8dcdb1d30632539521664cdaae220769f",
+     "generated_by": "live",
+     "package": "datetime-timezone-attachment",
+     "package_sha256": "e1bc13c2d0c1b7f44203d04342fb26f1403e82b3c665992b561851c32956aa56"
+    }
+   }
+  ],
+  "ok": false,
+  "reasons": [
+   "G2 reward_is_zero",
+   "G2 every_feature_test_fails_in_its_body",
+   "G2 every_feature_test_fails_on_its_own",
+   "G2 failure_is_the_missing_feature",
+   "G3 every_run_rewards_one",
+   "G3 everything_passes",
+   "regressions failed: ['tests/test_info_dict.py::test_parameter[DateTime ParamType]']"
+  ],
+  "runner": "live",
+  "stage": "gates"
+ },
+ {
+  "card_id": "proposal-2-1",
+  "ok": false,
+  "reasons": [
+   "excluded idea: ['duration']"
+  ],
+  "runner": "live",
+  "stage": "valid_card"
+ },
+ {
+  "card_id": "r2-card-03",
+  "novelty_file": "r2-card-03-1198bb8e264b.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['case_sensitive'], 'main': ['case_sensitive'], 'third': ['case_sensitive']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r2-card-04",
+  "novelty_file": "r2-card-04-3174e5fe4954.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['case_sensitive'], 'main': ['case_sensitive'], 'third': ['case_sensitive']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r2-card-05",
+  "novelty_file": "r2-card-05-a072c6fecf79.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['allow_dash'], 'main': ['allow_dash'], 'third': ['allow_dash', 'base_dir']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r2-card-06",
+  "novelty_file": "r2-card-06-92db1814c90d.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['expanduser', 'expandvars'], 'main': ['expanduser', 'expandvars'], 'third': ['expanduser']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r2-card-10",
+  "novelty_file": "r2-card-10-cb03b94e50a1.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['case_sensitive', 'multiple'], 'main': ['case_sensitive', 'multiple'], 'third': ['case_sensitive', 'multiple']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r2-card-13",
+  "novelty_file": "r2-card-13-1cc2c69013b3.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['standalone_mode'], 'main': ['standalone_mode'], 'third': ['standalone_mode']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r2-card-16",
+  "novelty_file": "r2-card-16-de3e56498b0d.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['version'], 'main': ['version'], 'third': ['version']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r2-card-17",
+  "novelty_file": "r2-card-17-ae221567264c.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['formats'], 'main': ['formats'], 'third': ['formats']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r2-card-18",
+  "novelty_file": "r2-card-18-2296ba1baeae.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['strict'], 'main': ['strict'], 'third': ['strict']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r2-card-02",
+  "ok": false,
+  "reasons": [
+   "src/click/core.py: SEARCH text matches 0 times (must match once)"
+  ],
+  "runner": "live",
+  "stage": "solved"
+ },
+ {
+  "card_id": "r2-card-08",
+  "gate_report": [
+   {
+    "checks": {
+     "base_commit_is_full_sha": {
+      "detail": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "pass": true
+     },
+     "dockerfile_hash_matches_task_toml": {
+      "detail": {
+       "dockerfile": "b12e38fe40cbbbd4b730b91cdb9afa4ce4afb51aa861b440469d3d8c3afcd9b5",
+       "task_toml": "b12e38fe40cbbbd4b730b91cdb9afa4ce4afb51aa861b440469d3d8c3afcd9b5"
+      },
+      "pass": true
+     },
+     "every_listed_test_is_collected": {
+      "detail": {
+       "collected": 2488,
+       "exit": 0,
+       "not_collected": []
+      },
+      "pass": true
+     },
+     "harbor_lint_clean": {
+      "detail": [],
+      "pass": true
+     },
+     "image_builds": {
+      "detail": "factory-gate:b12e38fe40cb",
+      "pass": true
+     },
+     "lists_disjoint_and_nonempty": {
+      "detail": {
+       "fail_to_pass": 24,
+       "pass_to_pass": 2377
+      },
+      "pass": true
+     },
+     "no_network_or_credentials_in_tests": {
+      "detail": [],
+      "pass": true
+     },
+     "no_patch_code_in_instruction": {
+      "detail": [],
+      "pass": true
+     },
+     "patch_applies_to_clean_checkout": {
+      "detail": {
+       "apply_exit": "0",
+       "stderr": ""
+      },
+      "pass": true
+     }
+    },
+    "gate": "G1",
+    "pass": true,
+    "provenance": {
+     "factory_commit": "f981b44829a8f1df9d654751640d956ea3731feb",
+     "factory_source_sha256": "5506fa5cf4de5503747b061966a507c8dcdb1d30632539521664cdaae220769f",
+     "generated_by": "live",
+     "package": "progress-bar-show-rate",
+     "package_sha256": "f99b4bda5c29b62e846518fc12ec57877d81ac4f46773dd32de2c1f7e3e84af8"
+    }
+   },
+   {
+    "checks": {
+     "every_feature_test_fails_in_its_body": {
+      "detail": {
+       "kinds": {
+        "failed:assertion": 1,
+        "failed:exception": 23
+       },
+       "not_failing": {}
+      },
+      "pass": true
+     },
+     "every_feature_test_fails_on_its_own": {
+      "detail": {},
+      "pass": true
+     },
+     "every_regression_test_passes": {
+      "detail": {
+       "counts": {
+        "failed:exception": 2,
+        "passed": 2375
+       },
+       "not_passed": {
+        "tests/test_factory_progress_show_rate.py::test_r8_hidden_prints_nothing": {
+         "kind": "exception",
+         "message": "TypeError: progressbar() got an unexpected keyword argument 'show_rate'",
+         "outcome": "failed",
+         "type": "TypeError"
+        },
+        "tests/test_factory_progress_show_rate.py::test_r8_non_tty_no_rate_output": {
+         "kind": "exception",
+         "message": "TypeError: progressbar() got an unexpected keyword argument 'show_rate'",
+         "outcome": "failed",
+         "type": "TypeError"
+        }
+       }
+      },
+      "pass": false
+     },
+     "failure_is_the_missing_feature": {
+      "detail": {
+       "accepted": [
+        "assertion",
+        "exception:TypeError",
+        "missing_symbol"
+       ],
+       "not_passing_alone_with_reference_patch": {
+        "tests/test_factory_progress_show_rate.py::test_r6_rate_field_in_template": {
+         "kind": "assertion",
+         "message": "AssertionError: assert 3 == 12",
+         "outcome": "failed",
+         "type": "AssertionError"
+        }
+       },
+       "wrong_kind": {}
+      },
+      "pass": false
+     },
+     "no_collection_errors": {
+      "detail": {
+       "errors": [],
+       "feature_modules": [
+        "tests/test_factory_progress_show_rate.py"
+       ]
+      },
+      "pass": true
+     },
+     "reward_is_zero": {
+      "detail": 0.0,
+      "pass": true
+     },
+     "reward_matches_junit": {
+      "detail": 0.0,
+      "pass": true
+     },
+     "trial_ran": {
+      "detail": null,
+      "pass": true
+     }
+    },
+    "gate": "G2",
+    "pass": false,
+    "provenance": {
+     "factory_commit": "f981b44829a8f1df9d654751640d956ea3731feb",
+     "factory_source_sha256": "5506fa5cf4de5503747b061966a507c8dcdb1d30632539521664cdaae220769f",
+     "generated_by": "live",
+     "package": "progress-bar-show-rate",
+     "package_sha256": "f99b4bda5c29b62e846518fc12ec57877d81ac4f46773dd32de2c1f7e3e84af8"
+    }
+   },
+   {
+    "checks": {
+     "every_run_rewards_one": {
+      "detail": [
+       0.9583333333333334,
+       0.9583333333333334,
+       0.9583333333333334
+      ],
+      "pass": false
+     },
+     "everything_passes": {
+      "detail": [
+       [
+        {
+         "failed:assertion": 1,
+         "passed": 23
+        },
+        {
+         "passed": 2377
+        }
+       ],
+       [
+        {
+         "failed:assertion": 1,
+         "passed": 23
+        },
+        {
+         "passed": 2377
+        }
+       ],
+       [
+        {
+         "failed:assertion": 1,
+         "passed": 23
+        },
+        {
+         "passed": 2377
+        }
+       ]
+      ],
+      "pass": false
+     },
+     "identical_test_id_sets": {
+      "detail": [
+       "03a06fe9018c22a6af777014e057dd21aea3a50a62d52155ad8a254477993a75"
+      ],
+      "pass": true
+     },
+     "rewards_match_junit": {
+      "detail": null,
+      "pass": true
+     },
+     "three_runs": {
+      "detail": 3,
+      "pass": true
+     }
+    },
+    "gate": "G3",
+    "pass": false,
+    "provenance": {
+     "factory_commit": "f981b44829a8f1df9d654751640d956ea3731feb",
+     "factory_source_sha256": "5506fa5cf4de5503747b061966a507c8dcdb1d30632539521664cdaae220769f",
+     "generated_by": "live",
+     "package": "progress-bar-show-rate",
+     "package_sha256": "f99b4bda5c29b62e846518fc12ec57877d81ac4f46773dd32de2c1f7e3e84af8"
+    }
+   }
+  ],
+  "ok": false,
+  "reasons": [
+   "G2 every_regression_test_passes",
+   "G2 failure_is_the_missing_feature",
+   "G3 every_run_rewards_one",
+   "G3 everything_passes",
+   "tests/test_factory_progress_show_rate.py:277: reuses the instruction's example input 'show_rate'",
+   "tests/test_factory_progress_show_rate.py:276: reuses the instruction's example input 'show_rate'"
+  ],
+  "runner": "live",
+  "stage": "gates"
+ }
+]

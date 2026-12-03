@@ -1,0 +1,38 @@
+{
+ "checks": {
+  "every_variant_takes_effect": {
+   "detail": {},
+   "pass": true
+  },
+  "g2_holds_in_every_variant": {
+   "detail": [],
+   "pass": true
+  },
+  "g3_holds_in_every_variant": {
+   "detail": [],
+   "pass": true
+  },
+  "variants_ran": {
+   "detail": [
+    "feature-files-only",
+    "seed-1",
+    "seed-2",
+    "seed-3"
+   ],
+   "pass": true
+  },
+  "zero_flakes": {
+   "detail": {},
+   "pass": true
+  }
+ },
+ "gate": "G4",
+ "pass": true,
+ "provenance": {
+  "factory_commit": "f981b44829a8f1df9d654751640d956ea3731feb",
+  "factory_source_sha256": "5506fa5cf4de5503747b061966a507c8dcdb1d30632539521664cdaae220769f",
+  "generated_by": "live",
+  "package": "group-command-listing-order",
+  "package_sha256": "40d33d9592a660a00e13cd4f15b3d1e4f093bd8da64e21b923bca1efa13bb7fe"
+ }
+}

@@ -1,0 +1,130 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..c19d79a 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -280,6 +280,12 @@ class Context:
+         value is not set, it defaults to the value from the parent
+         context. ``Command.show_default`` overrides this default for the
+         specific command.
++    :param help_col_max: the maximum width of the first column in help
++        listings (option and command names). If this value is not set, it
++        defaults to the value from the parent context, or 30.
++
++    .. versionchanged:: 8.5.0
++        Added the ``help_col_max`` parameter.
+ 
+     .. versionchanged:: 8.2
+         The ``protected_args`` attribute is deprecated and will be removed in
+@@ -336,6 +342,7 @@ class Context:
+     auto_envvar_prefix: str | None
+     color: bool | None
+     show_default: bool | None
++    help_col_max: int
+     _close_callbacks: list[t.Callable[[], t.Any]]
+     _depth: int
+     _parameter_source: dict[str, ParameterSource]
+@@ -360,6 +367,7 @@ class Context:
+         token_normalize_func: t.Callable[[str], str] | None = None,
+         color: bool | None = None,
+         show_default: bool | None = None,
++        help_col_max: int | None = None,
+     ) -> None:
+         #: the parent context or `None` if none exists.
+         self.parent = parent
+@@ -507,6 +515,17 @@ class Context:
+         #: Show option default values when formatting help text.
+         self.show_default = show_default
+ 
++        if help_col_max is None:
++            if parent is not None:
++                help_col_max = parent.help_col_max
++            else:
++                help_col_max = 30
++
++        #: The maximum width of the first column in help listings.
++        #:
++        #: .. versionadded:: 8.5.0
++        self.help_col_max = help_col_max
++
+         self._close_callbacks = []
+         self._depth = 0
+         self._parameter_source = {}
+@@ -642,11 +661,16 @@ class Context:
+         To quickly customize the formatter class used without overriding
+         this method, set the :attr:`formatter_class` attribute.
+ 
++        .. versionchanged:: 8.5.0
++            The formatter receives :attr:`help_col_max`.
++
+         .. versionchanged:: 8.0
+             Added the :attr:`formatter_class` attribute.
+         """
+         return self.formatter_class(
+-            width=self.terminal_width, max_width=self.max_content_width
++            width=self.terminal_width,
++            max_width=self.max_content_width,
++            help_col_max=self.help_col_max,
+         )
+ 
+     def with_resource(self, context_manager: AbstractContextManager[V]) -> V:
+diff --git a/src/click/formatting.py b/src/click/formatting.py
+index c4aa2de..92b1153 100644
+--- a/src/click/formatting.py
++++ b/src/click/formatting.py
+@@ -117,10 +117,17 @@ class HelpFormatter:
+     :param indent_increment: the additional increment for each level.
+     :param width: the width for the text.  This defaults to the terminal
+                   width clamped to a maximum of 78.
++    :param help_col_max: the default maximum width of the first column
++                         in definition lists, used by :meth:`write_dl`
++                         when no ``col_max`` is given.
++
++    .. versionchanged:: 8.5.0
++        Added the ``help_col_max`` parameter.
+     """
+ 
+     indent_increment: int
+     width: int
++    help_col_max: int
+     current_indent: int
+     buffer: list[str]
+ 
+@@ -129,8 +136,11 @@ class HelpFormatter:
+         indent_increment: int = 2,
+         width: int | None = None,
+         max_width: int | None = None,
++        help_col_max: int = 30,
+     ) -> None:
+         self.indent_increment = indent_increment
++        self.help_col_max = help_col_max
++        self._initial_help_col_max = help_col_max
+         if max_width is None:
+             max_width = 80
+         if width is None:
+@@ -229,17 +239,24 @@ class HelpFormatter:
+     def write_dl(
+         self,
+         rows: cabc.Iterable[tuple[str, str]],
+-        col_max: int = 30,
++        col_max: int | None = None,
+         col_spacing: int = 2,
+     ) -> None:
+         """Writes a definition list into the buffer.  This is how options
+         and commands are usually formatted.
+ 
+         :param rows: a list of two item tuples for the terms and values.
+-        :param col_max: the maximum width of the first column.
++        :param col_max: the maximum width of the first column. Defaults
++            to :attr:`help_col_max`.
+         :param col_spacing: the number of spaces between the first and
+                             second column.
++
++        .. versionchanged:: 8.5.0
++            ``col_max`` defaults to the formatter's ``help_col_max``.
+         """
++        if col_max is None:
++            col_max = self._initial_help_col_max
++
+         rows = list(rows)
+         widths = measure_table(rows)
+         if len(widths) != 2:

@@ -1,0 +1,97 @@
+{
+ "checks": {
+  "baseline_passes": {
+   "detail": {},
+   "pass": true
+  },
+  "every_new_test_function_fails_a_stub": {
+   "detail": {
+    "R2": [
+     "tests/test_factory_max_attempts.py::test_r2_default_with_limit",
+     "tests/test_factory_max_attempts.py::test_r2_valid_before_limit",
+     "tests/test_factory_max_attempts.py::test_r2_valid_on_first_attempt",
+     "tests/test_factory_max_attempts.py::test_r2_valid_on_last_allowed_attempt"
+    ]
+   },
+   "pass": false
+  },
+  "mutants_generated": {
+   "detail": {
+    "equivalent": 0,
+    "total": 47
+   },
+   "pass": true
+  },
+  "triaged_kill_rate_meets_threshold": {
+   "detail": {
+    "equivalent": 0,
+    "killed": 41,
+    "raw": 0.8723,
+    "survivors": [
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3030,3 +3030,3 @@\n         if max_attempts is not None and max_attempts < 1:\n-            raise ValueError(\"'max_attempts' must be at least 1 or None.\")\n+            raise ValueError('')\n \n",
+      "family": "constant_swap",
+      "id": "m009",
+      "line": 3031
+     },
+     {
+      "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -246,3 +246,3 @@\n     if max_attempts is not None and max_attempts < 1:\n-        raise ValueError(\"'max_attempts' must be at least 1 or None.\")\n+        raise ValueError('')\n \n",
+      "family": "constant_swap",
+      "id": "m019",
+      "line": 247
+     },
+     {
+      "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -311,3 +311,3 @@\n             return result\n-        echo(_(\"Error: The two entered values do not match.\"), err=error_err)\n+        pass\n         register_failure()\n",
+      "family": "statement_deletion",
+      "id": "m038",
+      "line": 312
+     },
+     {
+      "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -311,3 +311,3 @@\n             return result\n-        echo(_(\"Error: The two entered values do not match.\"), err=error_err)\n+        echo(_(''), err=error_err)\n         register_failure()\n",
+      "family": "constant_swap",
+      "id": "m039",
+      "line": 312
+     },
+     {
+      "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -312,3 +312,3 @@\n         echo(_(\"Error: The two entered values do not match.\"), err=error_err)\n-        register_failure()\n+        pass\n \n",
+      "family": "statement_deletion",
+      "id": "m040",
+      "line": 313
+     },
+     {
+      "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -310,7 +310,6 @@\n         if value == value2:\n             return result\n         echo(_(\"Error: The two entered values do not match.\"), err=error_err)\n-        register_failure()\n \n \n def confirm(\n",
+      "family": "semantic",
+      "id": "s005",
+      "line": 313
+     }
+    ],
+    "total": 47,
+    "triaged": 0.8723
+   },
+   "pass": false
+  }
+ },
+ "gate": "G7",
+ "pass": false,
+ "provenance": {
+  "factory_commit": "f981b44829a8f1df9d654751640d956ea3731feb",
+  "factory_source_sha256": "5506fa5cf4de5503747b061966a507c8dcdb1d30632539521664cdaae220769f",
+  "generated_by": "live",
+  "inputs": {
+   "semantic/s002.py": "4e87b2a1450dfddb1df028ad0e95d6b528961510e12cf77b905c133a14237e62",
+   "semantic/s003.py": "f6a0c1d3fad38f3f7ac67367159c1eccddd177945e31e13753b9d97f64357ce4",
+   "semantic/s004.py": "2a819e43c1cee58bac944b7524ff97f44cab5444d2e46e41e3b10f5118aec0ab",
+   "semantic/s005.py": "8c035c43724603f9f22fe9c7897802ecb9b71651635b1798dc4e31b1b925b602",
+   "semantic/s006.py": "66ef1e5e67704e55cbaf3a3f3bda14e49038a516d4c873ded875c7cb3b78ff46",
+   "semantic/s007.py": "3e867398c5a9506311fe9b42d4c52981aefb847302145e4566826790022bb804",
+   "semantic/s008.py": "28368fb740f7b8cbeaa936851621111b354df4fdea5ac512ad65dbfb108790ea",
+   "semantic/semantic.json": "192d162a0ad101f64fb50d1cd78f77edd4afd3ff24eb64650777040793e65b79"
+  },
+  "package": "prompt-max-attempts",
+  "package_sha256": "8dbeb7fd0f5c9103448c264fb2793474b59094a0bd8bb9c00af192c01edd194d"
+ },
+ "scores": {
+  "raw": 0.8723,
+  "triaged": 0.8723
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "card_id": "r2-card-12",
+ "new_names": [],
+ "hits": {
+  "base": {},
+  "main": {},
+  "pulls": {},
+  "third": {}
+ },
+ "verdict": "unverified",
+ "rejected": false,
+ "rank": 1,
+ "card": {
+  "title": "completion_option decorator",
+  "kind": "new",
+  "subsystem": "click.decorators",
+  "behaviour_today": "Users must know to set _PROG_COMPLETE=bash_source prog to get a shell completion script. There is no built-in option to print it.",
+  "new_behaviour": "click.completion_option(*param_decls, **kwargs) adds an eager, value-taking option (default name '--show-completion', metavar SHELL, type Choice of registered completion class names). When given, it prints the completion script from get_completion_class(shell)(cli, {}, prog_name, complete_var).source() with prog_name from ctx.find_root().info_name and the standard '_{PROG}_COMPLETE' variable name (dashes to underscores, uppercased). It then exits with code 0 before other parameters or required arguments are checked. The option does not expose a value to the callback. Under resilient_parsing, as used during completion, it does nothing.",
+  "demo_command": "python -c \"import click\n@click.command()\n@click.completion_option()\n@click.argument('x')\ndef my_cli(x): pass\nmy_cli(['--show-completion','bash'], prog_name='my-cli')\" | head -3",
+  "target_mistake": "Not making it eager, so the missing required argument error fires first. Also computing the complete_var or function name from the wrong prog_name (the subcommand's instead of the root's), leaving the exit code non-zero, or exposing the value as a callback kwarg.",
+  "touched_symbols": [
+   "click.decorators.help_option",
+   "click.shell_completion.get_completion_class",
+   "click.shell_completion.ShellComplete.source"
+  ],
+  "id": "r2-card-12"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r2-card-12-4971f7ed7e46.json"
+}

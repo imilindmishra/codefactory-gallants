@@ -1,0 +1,126 @@
+{
+ "provenance": {
+  "factory_commit": "f981b44829a8f1df9d654751640d956ea3731feb",
+  "factory_source_sha256": "5506fa5cf4de5503747b061966a507c8dcdb1d30632539521664cdaae220769f",
+  "generated_by": "live",
+  "package": "group-command-listing-order",
+  "package_sha256": "42e7ab774149fb44ab98ad011f08dce9f2a4d235e3b9f28a213252eb8d9af955"
+ },
+ "results": {
+  "R1": {
+   "attempts": [
+    {
+     "cache_key": "15b758bac048092f7e5bcc900e329c38d63cb08ea82efeabbb569328967c4898",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R1.patch",
+   "patch_sha256": "c623366eef14426b198dfe7f034e2512e82aa9f522265a0551fe8e6e2dbc28ba",
+   "requirement": "R1"
+  },
+  "R2": {
+   "attempts": [
+    {
+     "cache_key": "0cf9146619b18909a12c893dd61cef4737e790280d88eb362a7e9e74c1fca60f",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R2.patch",
+   "patch_sha256": "2c578331da1015967969d1c2be0df13450e50cd37abc1b33bdb11421aeaec2f5",
+   "requirement": "R2"
+  },
+  "R3": {
+   "attempts": [
+    {
+     "cache_key": "9f096374d72573647fb44e8b03cfb8f842fbc47df1027ab7b1bf988399c3b8ca",
+     "problems": [
+      "each_wrong_patch_partly_implements_its_requirement: {\"R3\": {\"tests/test_factory_sort_commands.py::test_r3_help_hidden_omitted\": [\"failed\"], \"tests/test_factory_sort_commands.py::test_r3_help_registration_order\": [\"failed\"]}}"
+     ]
+    },
+    {
+     "cache_key": "d71a7ef17fca42111a0edd22042feb72b8c7ea47f335346e9f8111d3ce49f451",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R3.patch",
+   "patch_sha256": "0f8a439b789039f28ecb2bf511fa4d6143498cf3f0917c36ebdbccdc1baadd41",
+   "requirement": "R3"
+  },
+  "R4": {
+   "attempts": [
+    {
+     "cache_key": "39b1b2a651bbcbc23476e7288b54649905d1e1929cf518bb2ee484a9cfef8614",
+     "problems": [
+      "each_wrong_patch_partly_implements_its_requirement: {\"R4\": {\"tests/test_factory_sort_commands.py::test_r4_completion_prefix_filter_keeps_order\": [\"failed\"], \"tests/test_factory_sort_commands.py::test_r4_completion_registration_order\": [\"failed\"]}}"
+     ]
+    },
+    {
+     "cache_key": "05265afcdb7ae696d1a671586d476d9fe8c2a8970ba2f278a2063abbd665acbc",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R4.patch",
+   "patch_sha256": "2917b46656a02699ca841a5e4ad0b123ca94c2a9f1a39d2ae78f08224ff46a07",
+   "requirement": "R4"
+  },
+  "R5": {
+   "attempts": [
+    {
+     "cache_key": "2cede82d5bff7a660ba99ef5a3abc7b4411fd86f4ae0c152760ef77077338ec7",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R5\": {\"tests/test_factory_sort_commands.py::test_r6_collection_unsorted_overrides_sorted_sources\": \"failed\"}}"
+     ]
+    },
+    {
+     "cache_key": "8523b8602427322ea135814c9ebec8fdcee5faa38de68f8d4e557ebf171d5e20",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R5\": {\"tests/test_factory_sort_commands.py::test_r6_collection_unsorted_with_unsorted_source_and_own\": \"failed\"}}"
+     ]
+    },
+    {
+     "cache_key": "42a20a7fe439d3322e6197db334f6d80c4672a430585bc8ebc45904762367beb",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R5\": {\"tests/test_factory_sort_commands.py::test_r6_collection_unsorted_overrides_sorted_sources\": \"failed\"}}"
+     ]
+    }
+   ],
+   "ok": false,
+   "problems": [
+    "each_wrong_patch_breaks_only_its_requirement: {\"R5\": {\"tests/test_factory_sort_commands.py::test_r6_collection_unsorted_overrides_sorted_sources\": \"failed\"}}"
+   ],
+   "requirement": "R5"
+  },
+  "R6": {
+   "attempts": [
+    {
+     "cache_key": "707a08e9e05851b3b1390294a0327991086c581e2a39e4fa549ff50fb46bfa4f",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R6\": {\"tests/test_factory_sort_commands.py::test_r5_property_random_collection_union\": \"failed\"}}"
+     ]
+    },
+    {
+     "cache_key": "661a7f66b6d3cd704f8beb7de7844bffebdbbadc6487a62df2a8890840b56639",
+     "problems": [
+      "each_wrong_patch_is_caught_by_its_requirement: {\"R6\": {\"its_tests\": {\"tests/test_factory_sort_commands.py::test_r6_collection_default_sorts_unsorted_sources\": \"passed\", \"tests/test_factory_sort_commands.py::test_r6_collection_unsorted_overrides_sorted_sources\": \"passed\", \"tests/test_factory_sort_commands.py::test_r6_collection_unsorted_with_unsorted_source_and_own\": \"passed\"}, \"reward\": 1.0}}"
+     ]
+    },
+    {
+     "cache_key": "da7f67b342609759e921494756dd861c6d6519e6933b29aea8b2fc1fab70f767",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R6\": {\"tests/test_factory_sort_commands.py::test_r5_own_commands_first\": \"failed\", \"tests/test_factory_sort_commands.py::test_r5_property_random_collection_union\": \"failed\"}}"
+     ]
+    }
+   ],
+   "ok": false,
+   "problems": [
+    "each_wrong_patch_breaks_only_its_requirement: {\"R6\": {\"tests/test_factory_sort_commands.py::test_r5_own_commands_first\": \"failed\", \"tests/test_factory_sort_commands.py::test_r5_property_random_collection_union\": \"failed\"}}"
+   ],
+   "requirement": "R6"
+  }
+ },
+ "runner": "live"
+}

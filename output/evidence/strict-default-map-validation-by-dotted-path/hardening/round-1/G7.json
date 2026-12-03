@@ -1,0 +1,79 @@
+{
+ "checks": {
+  "baseline_passes": {
+   "detail": {},
+   "pass": true
+  },
+  "every_new_test_function_fails_a_stub": {
+   "detail": {},
+   "pass": true
+  },
+  "mutants_generated": {
+   "detail": {
+    "equivalent": 2,
+    "total": 52
+   },
+   "pass": true
+  },
+  "triaged_kill_rate_meets_threshold": {
+   "detail": {
+    "equivalent": 2,
+    "killed": 46,
+    "raw": 0.8846,
+    "survivors": [
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -346,3 +346,3 @@\n     show_default: bool | None\n-    strict_default_map: bool\n+    pass\n     _close_callbacks: list[t.Callable[[], t.Any]]\n",
+      "family": "statement_deletion",
+      "id": "m001",
+      "line": 347
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1443,8 +1443,7 @@\n             if value is UNSET:\n                 ctx.params[name] = None\n \n-        if not ctx.resilient_parsing:\n-            ctx._validate_default_map()\n+        ctx._validate_default_map()\n \n         if args and not ctx.allow_extra_args and not ctx.resilient_parsing:\n             ctx.fail(\n",
+      "family": "semantic",
+      "id": "s005",
+      "line": 1446
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -807,7 +807,7 @@\n             return\n \n         command = self.command\n-        valid = {param.name for param in command.get_params(self)}\n+        valid = {param.name for param in command.params}\n         subcommands: set[str] | None = None\n \n         for key in self.default_map:\n",
+      "family": "semantic",
+      "id": "s006",
+      "line": 810
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1443,9 +1443,6 @@\n             if value is UNSET:\n                 ctx.params[name] = None\n \n-        if not ctx.resilient_parsing:\n-            ctx._validate_default_map()\n-\n         if args and not ctx.allow_extra_args and not ctx.resilient_parsing:\n             ctx.fail(\n                 ngettext(\n@@ -1454,6 +1451,9 @@\n                     len(args),\n                 ).format(args=\" \".join(map(str, args)))\n             )\n+\n+        if not ctx.resilient_parsing:\n+            ctx._validate_default_map()\n \n         ctx.args = args\n         ctx._opt_prefixes.update(parser._opt_prefixes)\n",
+      "family": "semantic",
+      "id": "s008",
+      "line": 1446
+     }
+    ],
+    "total": 52,
+    "triaged": 0.92
+   },
+   "pass": true
+  }
+ },
+ "gate": "G7",
+ "pass": true,
+ "provenance": {
+  "factory_commit": "f981b44829a8f1df9d654751640d956ea3731feb",
+  "factory_source_sha256": "5506fa5cf4de5503747b061966a507c8dcdb1d30632539521664cdaae220769f",
+  "generated_by": "live",
+  "inputs": {
+   "semantic/s001.py": "4c8d051accb641483d83ef2963b6c659343d5a3b84213acf6d0acffd44d7e93b",
+   "semantic/s002.py": "7b840915f56ac9dd739ed8ec5ba72d3e8d3a0d3111657a8cde1ca50d64104e1c",
+   "semantic/s003.py": "8513b573ce64f11cd7c5cb34714edf6fc31890fff4c85b4324975ff2716f2063",
+   "semantic/s004.py": "4468d86f283db1aa369a3b36737d85710651e855c8a93326d2a0cb9d167d1812",
+   "semantic/s005.py": "0580c6bfd4ef8f230f4d31916f87ad3675399109d3a6035b7cc8ef94b7fab921",
+   "semantic/s006.py": "40b3fd49fe654d6d1c3afa03a94747bb4a12944932bea1e41c7243302a8ff629",
+   "semantic/s007.py": "ff09bda87f4795300b52df523f909a0e52008ed493519ce9d0456212621ba723",
+   "semantic/s008.py": "79b10f9a181d138e52c36f692fbbe571e0dbb6fd1f92e1143d3a82cd720058e4",
+   "semantic/semantic.json": "d9582a194df6c68c10d38b71a7bb4dbc509f2788c17ee2c62c51d37340d69b49"
+  },
+  "package": "strict-default-map-validation-by-dotted-path",
+  "package_sha256": "18a56cbf8140c26b50d96a0fb2b10b86fd359ef1f2aed566e6a0d2b15c85fafb"
+ },
+ "scores": {
+  "raw": 0.8846,
+  "triaged": 0.92
+ }
+}

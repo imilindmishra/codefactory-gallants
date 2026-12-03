@@ -1,0 +1,70 @@
+{
+ "card_id": "r2-card-05",
+ "new_names": [
+  "allow_dash",
+  "base_dir"
+ ],
+ "hits": {
+  "base": {
+   "allow_dash": [
+    "CHANGES.md:52: - {class}`Path` with `allow_dash=True` no longer triggers a `BytesWarning`,",
+    "src/click/types.py:1056: allow_dash: bool",
+    "src/click/types.py:1075: :param allow_dash: Allow a single dash as a value, which indicates",
+    "src/click/types.py:1092: Added the ``allow_dash`` parameter.",
+    "src/click/types.py:1104: allow_dash: bool"
+   ]
+  },
+  "main": {
+   "allow_dash": [
+    "CHANGES.md:83: - {class}`Path` with `allow_dash=True` no longer triggers a `BytesWarning`,",
+    "src/click/types.py:1027: allow_dash: bool",
+    "src/click/types.py:1046: :param allow_dash: Allow a single dash as a value, which indicates",
+    "src/click/types.py:1063: Added the ``allow_dash`` parameter.",
+    "src/click/types.py:1075: allow_dash: bool"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "allow_dash": [
+    "janluke/cloup/src/cloup/types.py:21: allow_dash: bool = False,",
+    "janluke/cloup/src/cloup/types.py:35: allow_dash: bool = False,",
+    "janluke/cloup/src/cloup/types.py:50: allow_dash: bool = False,",
+    "kdeldycke/click-extra/click_extra/cli_capture.py:255: type=file_path(writable=True, resolve_path=True, allow_dash=True),",
+    "kdeldycke/click-extra/click_extra/cli_capture.py:874: type=file_path(exists=True, readable=True, allow_dash=True),"
+   ],
+   "base_dir": [
+    "kdeldycke/click-extra/click_extra/cli.py:528: text = rewrite_matrix_blocks(text, base_dir=path.parent)",
+    "kdeldycke/click-extra/click_extra/sphinx/matrix.py:1811: def _resolve_root(path_opt: str | None, base_dir: Path) -> Path:",
+    "kdeldycke/click-extra/click_extra/sphinx/matrix.py:1814: `base_dir` anchors both the git-root search and any relative",
+    "kdeldycke/click-extra/click_extra/sphinx/matrix.py:1819: # Resolve to an absolute path so a relative `base_dir` (like the `docs`",
+    "kdeldycke/click-extra/click_extra/sphinx/matrix.py:1822: # back on `base_dir` itself: the git reads that follow fail there, and the"
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "Path base_dir containment check",
+  "kind": "new",
+  "subsystem": "click.types.Path",
+  "behaviour_today": "click.Path validates existence and permissions but has no way to confine a path to a directory. '../../etc/passwd' is accepted.",
+  "new_behaviour": "Path(base_dir=...) rejects any value whose real location, after normalising '..' and resolving symlinks, is not equal to or inside base_dir (also resolved). The error is \"{path} is outside of {base_dir}.\" via self.fail. A relative value is interpreted relative to base_dir, not the cwd. The '-' value is exempt when allow_dash=True. Containment is checked by path components, so '/srv/data-evil' is not inside '/srv/data'. to_info_dict includes base_dir.",
+  "demo_command": "python -c \"import click,tempfile,os\nfrom click.testing import CliRunner\nd=tempfile.mkdtemp()\n@click.command()\n@click.argument('p', type=click.Path(base_dir=d))\ndef f(p): click.echo(p)\nr=CliRunner()\nprint(r.invoke(f,['a.txt']).output); print(r.invoke(f,['../x']).output); print(r.invoke(f,[d+'-evil/x']).output)\"",
+  "target_mistake": "Using str.startswith on the strings, which accepts sibling prefixes like /srv/data-evil. Also not resolving '..' or symlinks, or checking the value against the cwd instead of base_dir, or forgetting the '-' exemption.",
+  "touched_symbols": [
+   "click.types.Path.__init__",
+   "click.types.Path.convert",
+   "click.types.Path.to_info_dict"
+  ],
+  "id": "r2-card-05"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r2-card-05-a072c6fecf79.json"
+}

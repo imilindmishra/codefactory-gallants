@@ -1,0 +1,59 @@
+{
+ "card_id": "card-10",
+ "new_names": [
+  "clamp",
+  "multiple_of"
+ ],
+ "hits": {
+  "base": {
+   "clamp": [
+    "docs/parameter-types.md:98: @click.option(\"--count\", type=click.IntRange(0, 20, clamp=True))",
+    "src/click/types.py:621: clamp: bool",
+    "src/click/types.py:629: clamp: bool",
+    "src/click/types.py:640: clamp: bool",
+    "src/click/types.py:648: clamp: bool = False,"
+   ]
+  },
+  "main": {
+   "clamp": [
+    "docs/parameter-types.md:98: @click.option(\"--count\", type=click.IntRange(0, 20, clamp=True))",
+    "src/click/types.py:600: clamp: bool",
+    "src/click/types.py:611: clamp: bool",
+    "src/click/types.py:619: clamp: bool = False,",
+    "src/click/types.py:625: self.clamp = clamp"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "clamp": [
+    "kdeldycke/click-extra/click_extra/cli.py:331: type=FloatRange(min=0, clamp=True),",
+    "kdeldycke/click-extra/tests/test_jobs.py:700: \"\"\"0 disables parallelism and negatives clamp: both run 1 job with a warning.\"\"\""
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "IntRange multiple_of constraint",
+  "kind": "new",
+  "subsystem": "click.types.IntRange",
+  "behaviour_today": "IntRange only constrains min and max, with optional open bounds and clamp.",
+  "new_behaviour": "IntRange(min, max, multiple_of=k) additionally requires the value to be divisible by k, so 10 is valid with multiple_of=5 and 12 is not. The divisibility check is applied to the absolute value, and 0 is always allowed. With clamp=True the value is clamped first and then checked. The failure message is \"... is not a multiple of 5\". multiple_of <= 0 raises ValueError. It appears in to_info_dict.",
+  "demo_command": "python -c \"import click\nfrom click.testing import CliRunner\n@click.command()\n@click.option('--n', type=click.IntRange(0, 100, multiple_of=5))\ndef f(n): click.echo(n)\nfor v in ['10','12','-15','0']: print(v, CliRunner().invoke(f,['--n',v]).output)\"",
+  "target_mistake": "Computes divisibility relative to min (so min=1 shifts the valid set). Or checks divisibility before range or clamp, giving wrong results when clamped, or forgets to extend to_info_dict and the repr.",
+  "touched_symbols": [
+   "click.types.IntRange",
+   "click.types.IntParamType"
+  ],
+  "id": "card-10"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "card-10-303e0f17ed6d.json"
+}
