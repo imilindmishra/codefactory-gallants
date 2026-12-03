@@ -67,7 +67,8 @@ def http_transport(url: str, headers: dict, body: dict, attempts: int = 3) -> di
     for attempt in range(attempts):
         req = urllib.request.Request(url, data=data, headers=headers, method="POST")
         try:
-            with urllib.request.urlopen(req, timeout=600) as resp:
+            # A long reply (32k output tokens) can take more than 10 minutes.
+            with urllib.request.urlopen(req, timeout=1200) as resp:
                 return json.loads(resp.read())
         except urllib.error.HTTPError as exc:
             if exc.code in (429, 500, 502, 503, 504) and attempt + 1 < attempts:
