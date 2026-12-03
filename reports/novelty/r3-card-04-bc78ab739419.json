@@ -1,0 +1,38 @@
+{
+ "card_id": "r3-card-04",
+ "new_names": [
+  "usage_error_style"
+ ],
+ "hits": {
+  "base": {},
+  "main": {},
+  "pulls": {},
+  "third": {}
+ },
+ "verdict": "novel",
+ "rejected": false,
+ "rank": 0,
+ "card": {
+  "title": "Suppress usage hint on usage errors",
+  "kind": "new",
+  "subsystem": "click.exceptions.UsageError",
+  "behaviour_today": "`UsageError.show` always prints the usage line and a \"Try 'prog --help' for help.\" hint, followed by 'Error: ...'.",
+  "new_behaviour": "Add a context setting `usage_error_style` with values 'full' (default, unchanged), 'short' (omit the usage line, keep the hint) and 'message' (print only 'Error: msg'). `UsageError.show` reads it from `self.ctx`. If `ctx` is None it falls back to 'full'. Subclasses (BadParameter, MissingParameter, NoSuchOption) honour it too.",
+  "demo_command": "python -c \"import click\n@click.command(context_settings={'usage_error_style':'message'})\n@click.option('--n', type=int)\ndef c(n): pass\nc(['--n','x'])\"",
+  "target_mistake": "Only handling UsageError and forgetting that subclasses override `show` or `format_message`. Also crashing when `ctx` is None, or sending output to stdout instead of stderr.",
+  "touched_symbols": [
+   "click.exceptions.UsageError.show",
+   "click.core.Context.__init__",
+   "click.exceptions.NoArgsIsHelpError.show"
+  ],
+  "id": "r3-card-04"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r3-card-04-bc78ab739419.json"
+}

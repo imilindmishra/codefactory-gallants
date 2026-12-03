@@ -1,0 +1,38 @@
+{
+ "card_id": "r3-card-01",
+ "new_names": [
+  "args_file_prefix"
+ ],
+ "hits": {
+  "base": {},
+  "main": {},
+  "pulls": {},
+  "third": {}
+ },
+ "verdict": "novel",
+ "rejected": false,
+ "rank": 0,
+ "card": {
+  "title": "Argument files via a prefix character",
+  "kind": "new",
+  "subsystem": "click.core.Command",
+  "behaviour_today": "Every command-line token is taken literally. `cli @args.txt` passes the string '@args.txt' to the first argument.",
+  "new_behaviour": "Add a context setting `args_file_prefix` (a str, default None). When it is set, in `Command.parse_args` any token that starts with the prefix is replaced by the whitespace-split (shlex) contents of the named file, one level only. Tokens after a literal `--` are not expanded. A missing file raises `click.FileError`. In a group, expansion happens once for the whole argv and not again for subcommands.",
+  "demo_command": "python -c \"import click\nopen('/tmp/a.txt','w').write('--name bob')\n@click.command(context_settings={'args_file_prefix':'@'})\n@click.option('--name')\ndef c(name): click.echo(name)\nc(['@/tmp/a.txt'], standalone_mode=False)\"",
+  "target_mistake": "Expanding recursively or again in each nested subcommand context, expanding tokens after `--`, or hard-coding '@' instead of reading the context setting.",
+  "touched_symbols": [
+   "click.core.Command.parse_args",
+   "click.core.Group.parse_args",
+   "click.core.Context.__init__"
+  ],
+  "id": "r3-card-01"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r3-card-01-da2e5f1497a3.json"
+}

@@ -1,0 +1,92 @@
+{
+ "card_id": "r4-card-14",
+ "new_names": [
+  "color",
+  "color_option",
+  "param_decls"
+ ],
+ "hits": {
+  "base": {
+   "color": [
+    "CHANGES.md:559: - Fix `click.echo(color=...)` passing `color` to coloroma so it can be",
+    "docs/_static/click-logo.svg:16: <linearGradient id=\"_Linear1\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\" gradientUnits=\"userSpaceOnUse\" gradientTransform=\"matrix(3.06162e-14,500,-500,3.06162e-14,267.59,0)\"><",
+    "docs/_static/click-name.svg:22: <linearGradient id=\"_Linear1\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\" gradientUnits=\"userSpaceOnUse\" gradientTransform=\"matrix(1.83697e-14,300,-300,1.83697e-14,160.554,0)\">",
+    "docs/commands.md:367: \"color\": \"red\",  # passed as-is for nargs=1",
+    "src/click/_compat.py:503: stream: t.IO[t.Any] | None = None, color: bool | None = None"
+   ],
+   "param_decls": [
+    "src/click/core.py:2217: :param param_decls: the parameter declarations for this option or",
+    "src/click/core.py:2330: param_decls: cabc.Sequence[str] | None = None,",
+    "src/click/core.py:2357: param_decls or (), expose_value",
+    "src/click/core.py:2985: param_decls: cabc.Sequence[str] | None = None,",
+    "src/click/core.py:3005: param_decls,"
+   ]
+  },
+  "main": {
+   "color": [
+    "CHANGES.md:590: - Fix `click.echo(color=...)` passing `color` to coloroma so it can be",
+    "docs/commands.md:367: \"color\": \"red\",  # passed as-is for nargs=1",
+    "docs/testing.md:124: passed this way. This is the case of `color`: `invoke(color=True)` tells that the",
+    "docs/testing.md:147: result = runner.invoke(greet, context_settings={'color': True})",
+    "src/click/_compat.py:503: stream: t.IO[t.Any] | None = None, color: bool | None = None"
+   ],
+   "param_decls": [
+    "src/click/core.py:2243: What the developer passes to the constructor as ``param_decls``.",
+    "src/click/core.py:2251: :param param_decls: the parameter declarations for this option or",
+    "src/click/core.py:2399: param_decls: cabc.Sequence[str] | None = None,",
+    "src/click/core.py:2426: param_decls or (), expose_value",
+    "src/click/core.py:3135: param_decls: cabc.Sequence[str] | None = None,"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "color": [
+    "click-contrib/click-option-group/src/click_option_group/_decorators.py:195: click.echo(ctx.get_help(), color=ctx.color)",
+    "janluke/cloup/examples/manim/main.py:24: # color=False,",
+    "janluke/cloup/src/cloup/_context.py:200: color: Possibly[bool] = MISSING,",
+    "janluke/cloup/src/cloup/_context.py:251: :param color:",
+    "janluke/cloup/tests/test_commands.py:144: result = runner.invoke(example, [\"--help\"], color=True)"
+   ],
+   "color_option": [
+    "kdeldycke/click-extra/changelog.md:2011: - Allow `@color_option`, `@command`, `@config_option`, `@extra_command`, `@extra_group`, `@group`, `@help_option`, `@show_params_option`, `@table_format_option`",
+    "kdeldycke/click-extra/click_extra/__init__.py:230: color_option,",
+    "kdeldycke/click-extra/click_extra/__init__.py:526: \"color_option\",",
+    "kdeldycke/click-extra/click_extra/decorators.py:347: color_option = decorator_factory(dec=option, cls=ColorOption)",
+    "kdeldycke/click-extra/docs/colorize.md:361: All Click Extra commands and groups include the `--color` and `--no-color` options by default. Use `color_option` and `no_color_option` as standalone decorators"
+   ],
+   "param_decls": [
+    "click-contrib/click-option-group/docs/api.rst:56: .. py:method:: option(*param_decls, **attrs)",
+    "click-contrib/click-option-group/docs/api.rst:63: :param param_decls: option declaration tuple",
+    "click-contrib/click-option-group/src/click_option_group/_core.py:35: :param param_decls: option declaration tuple",
+    "click-contrib/click-option-group/src/click_option_group/_core.py:42: param_decls: Optional[Sequence[str]] = None,",
+    "click-contrib/click-option-group/src/click_option_group/_core.py:47: super().__init__(param_decls, **attrs)"
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "color_option decorator",
+  "kind": "new",
+  "subsystem": "click.decorators",
+  "behaviour_today": "There is no built-in way to let users toggle color. Apps write their own `--color/--no-color` option and must set `ctx.color` by hand, and they get nested subcommand inheritance wrong.",
+  "new_behaviour": "Add `click.color_option(*param_decls, **kwargs)`. The default declaration is `--color/--no-color`, with type `Choice(['auto','always','never'])` when the user passes `--color=<when>`. Simplest spec: `--color [auto|always|never]`, default 'auto', eager, not exposed. Its callback sets `ctx.color` to True for 'always', False for 'never', and leaves it None for 'auto'. Subcommands inherit it through the existing parent lookup. `echo` and `secho` honour it without extra arguments.",
+  "demo_command": "python -c \"import click\n@click.command()\n@click.color_option()\ndef c(): click.secho('x',fg='red')\nc(['--color','always'])\" | cat -v",
+  "target_mistake": "Setting color on a child context only, or not marking the option eager so the setting lands after subcommands resolve. Leaving `expose_value` True and passing an unexpected kwarg to the callback. Treating 'auto' as False.",
+  "touched_symbols": [
+   "click.decorators.option",
+   "click.decorators.help_option",
+   "click.core.Context.__init__"
+  ],
+  "id": "r4-card-14"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r4-card-14-12341bf2db07.json"
+}

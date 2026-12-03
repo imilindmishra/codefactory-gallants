@@ -1188,3 +1188,19 @@ def test_stale_files_of_later_gates_do_not_fail_the_first_gates(stubbed):
         generate.gates_core, "validate", lambda *a: ([gate(True)], ["G2_alone.json"])
     )
     assert stubbed.run()["built"] == []
+
+
+def test_evidence_an_earlier_run_left_for_the_task_is_removed_first(stubbed):
+    """Leftover wrong patches and G4-G8 files fed the next run (a stale wrong patch failed G6)."""
+    old = stubbed.tmp / "ev" / "widget-borders" / "wrong"
+    old.mkdir(parents=True)
+    (old / "R5.patch").write_text("old")
+    seen = []
+
+    def validate(root, task, gates, evidence_dir):
+        seen.append(sorted(p.name for p in (evidence_dir / task.name).rglob("*")))
+        return [gate(True)], []
+
+    stubbed.monkeypatch.setattr(generate.gates_core, "validate", validate)
+    assert stubbed.run()["built"] == ["widget-borders"]
+    assert seen == [[]]

@@ -1,0 +1,114 @@
+{
+ "card_id": "r3-card-10",
+ "new_names": [
+  "count",
+  "expose_value",
+  "max_level",
+  "param_decls",
+  "verbose_option"
+ ],
+ "hits": {
+  "base": {
+   "count": [
+    "CHANGES.md:776: - An option with `count=True` will not show \"[x>=0]\" in help text.",
+    "README.md:39: $ python hello.py --count=3",
+    "docs/advanced.md:242: ctx.invoke(test, count=42)",
+    "docs/documentation.md:20: def hello(name: str, count: int):",
+    "docs/documentation.md:84: def greet(name: str, count: int, greeting: str) -> None:"
+   ],
+   "expose_value": [
+    "CHANGES.md:197: When `expose_value=False`, the name is set to `\"\"` instead",
+    "CHANGES.md:627: - Argument with `expose_value=False` do not cause completion to fail. {issue}`2336`",
+    "docs/advanced.md:50: expose_value=False, is_eager=True)",
+    "docs/advanced.md:63: The `expose_value` parameter prevents the pretty pointless `version`",
+    "docs/advanced.md:120: to the callback is the `expose_value` argument to a parameter which hides"
+   ],
+   "param_decls": [
+    "src/click/core.py:2217: :param param_decls: the parameter declarations for this option or",
+    "src/click/core.py:2330: param_decls: cabc.Sequence[str] | None = None,",
+    "src/click/core.py:2357: param_decls or (), expose_value",
+    "src/click/core.py:2985: param_decls: cabc.Sequence[str] | None = None,",
+    "src/click/core.py:3005: param_decls,"
+   ]
+  },
+  "main": {
+   "count": [
+    "CHANGES.md:807: - An option with `count=True` will not show \"[x>=0]\" in help text.",
+    "README.md:39: $ python hello.py --count=3",
+    "docs/advanced.md:242: ctx.invoke(test, count=42)",
+    "docs/documentation.md:20: def hello(name: str, count: int):",
+    "docs/documentation.md:84: def greet(name: str, count: int, greeting: str) -> None:"
+   ],
+   "expose_value": [
+    "CHANGES.md:228: When `expose_value=False`, the name is set to `\"\"` instead",
+    "CHANGES.md:658: - Argument with `expose_value=False` do not cause completion to fail. {issue}`2336`",
+    "docs/advanced.md:50: expose_value=False, is_eager=True)",
+    "docs/advanced.md:63: The `expose_value` parameter prevents the pretty pointless `version`",
+    "docs/advanced.md:120: to the callback is the `expose_value` argument to a parameter which hides"
+   ],
+   "param_decls": [
+    "src/click/core.py:2243: What the developer passes to the constructor as ``param_decls``.",
+    "src/click/core.py:2251: :param param_decls: the parameter declarations for this option or",
+    "src/click/core.py:2399: param_decls: cabc.Sequence[str] | None = None,",
+    "src/click/core.py:2426: param_decls or (), expose_value",
+    "src/click/core.py:3135: param_decls: cabc.Sequence[str] | None = None,"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "count": [
+    "janluke/cloup/src/cloup/_params.py:80: count: bool",
+    "janluke/cloup/src/cloup/_util.py:71: count: int,",
+    "janluke/cloup/src/cloup/_util.py:80: return many.format(count=count)",
+    "janluke/cloup/src/cloup/constraints/_core.py:558: count=n,",
+    "janluke/cloup/tests/test_i18n.py:14: count = len(entries)"
+   ],
+   "expose_value": [
+    "click-contrib/click-option-group/src/click_option_group/_core.py:100: super().__init__(param_decls, hidden=True, expose_value=False, help=group.help, **attrs)",
+    "click-contrib/click-option-group/src/click_option_group/_decorators.py:31: super().__init__(param_decls, expose_value=False, hidden=False, is_eager=True, **attrs)",
+    "click-contrib/click-option-group/src/click_option_group/_decorators.py:187: attrs.setdefault(\"expose_value\", False)",
+    "janluke/cloup/src/cloup/_params.py:48: expose_value: bool",
+    "janluke/cloup/src/cloup/constraints/common.py:39: \"Hint: `param.name` is None only when `parameter.expose_value` is False, \""
+   ],
+   "param_decls": [
+    "click-contrib/click-option-group/docs/api.rst:56: .. py:method:: option(*param_decls, **attrs)",
+    "click-contrib/click-option-group/docs/api.rst:63: :param param_decls: option declaration tuple",
+    "click-contrib/click-option-group/src/click_option_group/_core.py:35: :param param_decls: option declaration tuple",
+    "click-contrib/click-option-group/src/click_option_group/_core.py:42: param_decls: Optional[Sequence[str]] = None,",
+    "click-contrib/click-option-group/src/click_option_group/_core.py:47: super().__init__(param_decls, **attrs)"
+   ],
+   "verbose_option": [
+    "kdeldycke/click-extra/changelog.md:1632: - Add new `@verbose_option` pre-configured decorator.",
+    "kdeldycke/click-extra/click_extra/__init__.py:256: verbose_option,",
+    "kdeldycke/click-extra/click_extra/__init__.py:671: \"verbose_option\",",
+    "kdeldycke/click-extra/click_extra/decorators.py:366: verbose_option = decorator_factory(dec=option, cls=VerboseOption)",
+    "kdeldycke/click-extra/docs/commands.md:80: | `@verbose_option`             | `@click_extra.option` | `click_extra.VerboseOption`     |"
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "verbose_option decorator",
+  "kind": "new",
+  "subsystem": "click.decorators",
+  "behaviour_today": "Counting verbosity flags need manual `@option('-v', '--verbose', count=True, ...)` boilerplate. There is no shortcut decorator like `version_option`.",
+  "new_behaviour": "Add `click.verbose_option(*param_decls, max_level=None, **kwargs)`. It defaults to '-v/--verbose', `count=True`, default 0, `expose_value=True`, and a help text 'Increase verbosity (repeatable).'. If `max_level` is set, counts above it are clamped. Custom param_decls and kwargs override the defaults. It is exported from `click`.",
+  "demo_command": "python -c \"import click\n@click.command()\n@click.verbose_option(max_level=2)\ndef c(verbose): click.echo(verbose)\nc(['-vvvv'],standalone_mode=False)\"",
+  "target_mistake": "Forgetting to export it in `click/__init__`, letting user kwargs conflict with defaults (duplicate `count`), or clamping via a callback that never runs for the default.",
+  "touched_symbols": [
+   "click.decorators.option",
+   "click.decorators.version_option"
+  ],
+  "id": "r3-card-10"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r3-card-10-bd55cc9f5c07.json"
+}

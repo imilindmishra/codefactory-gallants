@@ -1,0 +1,48 @@
+{
+ "card_id": "r3-card-21",
+ "new_names": [
+  "output_lines",
+  "stderr_lines",
+  "stdout_lines"
+ ],
+ "hits": {
+  "base": {},
+  "main": {},
+  "pulls": {},
+  "third": {
+   "output_lines": [
+    "kdeldycke/click-extra/click_extra/sphinx/click_runner.py:296: output_lines = _output_lines if _output_lines is not None else []",
+    "kdeldycke/click-extra/click_extra/sphinx/click_runner.py:315: output_lines.append(",
+    "kdeldycke/click-extra/click_extra/sphinx/click_runner.py:347: output_lines.extend(result.output.splitlines())",
+    "kdeldycke/click-extra/tests/test_parameters.py:2044: output_lines = result.stdout.strip().splitlines()",
+    "kdeldycke/click-extra/tests/test_parameters.py:2046: assert len(output_lines) == len(expected_lines)"
+   ]
+  }
+ },
+ "verdict": "third_party",
+ "rejected": false,
+ "rank": 2,
+ "card": {
+  "title": "Result.output_lines and stderr_lines helpers",
+  "kind": "new",
+  "subsystem": "click.testing.Result",
+  "behaviour_today": "`Result` exposes `output`, `stdout` and `stderr` as whole strings. Tests do their own `.splitlines()`, and Windows newline differences leak through.",
+  "new_behaviour": "Add the properties `Result.output_lines`, `Result.stdout_lines` and `Result.stderr_lines`. Each returns a list of the corresponding text split on '\\n', with '\\r\\n' normalised. A single trailing empty element from the final newline is dropped. Empty output gives []. Interior blank lines are kept. `stderr_lines` raises the same ValueError as `stderr` when stderr was not captured.",
+  "demo_command": "python -c \"import click\nfrom click.testing import CliRunner\n@click.command()\ndef c(): click.echo('a\\n\\nb')\nprint(CliRunner().invoke(c).output_lines)\"",
+  "target_mistake": "Using `str.split('\\n')` and keeping a trailing '', or `splitlines()`, which also splits on form-feed and other separators. Or silently returning [] for uncaptured stderr.",
+  "touched_symbols": [
+   "click.testing.Result.output",
+   "click.testing.Result.stdout",
+   "click.testing.Result.stderr"
+  ],
+  "id": "r3-card-21"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r3-card-21-b3a799ab9636.json"
+}

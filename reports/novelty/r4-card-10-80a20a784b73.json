@@ -1,0 +1,36 @@
+{
+ "card_id": "r4-card-10",
+ "new_names": [],
+ "hits": {
+  "base": {},
+  "main": {},
+  "pulls": {},
+  "third": {}
+ },
+ "verdict": "unverified",
+ "rejected": false,
+ "rank": 1,
+ "card": {
+  "title": "CliRunner input accepts a list of lines",
+  "kind": "new",
+  "subsystem": "click.testing.CliRunner",
+  "behaviour_today": "`input` must be a str, bytes, or file-like object. Multi-prompt tests hand-join the answers with '\\n' and forget the trailing newline.",
+  "new_behaviour": "`CliRunner.invoke` and `isolation` also accept a list or tuple of str or bytes items as `input`. Each item becomes one line, terminated by exactly one newline (or CRLF-free '\\n'), and a final newline is always present. Items that already end in a newline do not get a second one. Bytes and str items can be mixed and are encoded with the runner charset. Existing input types behave as before.",
+  "demo_command": "python -c \"import click\nfrom click.testing import CliRunner\n@click.command()\n@click.option('--a',prompt=True)\n@click.option('--b',prompt=True)\ndef c(a,b): click.echo(a+b)\nprint(CliRunner().invoke(c,input=['x','y']).output)\"",
+  "target_mistake": "Using `'\\n'.join` without the final newline, so the last prompt hits EOF. Doubling newlines on items that already end with one. Treating a list of bytes as str.",
+  "touched_symbols": [
+   "click.testing.make_input_stream",
+   "click.testing.CliRunner.invoke",
+   "click.testing.CliRunner.isolation"
+  ],
+  "id": "r4-card-10"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r4-card-10-80a20a784b73.json"
+}

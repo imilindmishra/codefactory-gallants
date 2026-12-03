@@ -1,0 +1,62 @@
+{
+ "card_id": "r4-card-05",
+ "new_names": [
+  "color"
+ ],
+ "hits": {
+  "base": {
+   "color": [
+    "CHANGES.md:559: - Fix `click.echo(color=...)` passing `color` to coloroma so it can be",
+    "docs/_static/click-logo.svg:16: <linearGradient id=\"_Linear1\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\" gradientUnits=\"userSpaceOnUse\" gradientTransform=\"matrix(3.06162e-14,500,-500,3.06162e-14,267.59,0)\"><",
+    "docs/_static/click-name.svg:22: <linearGradient id=\"_Linear1\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\" gradientUnits=\"userSpaceOnUse\" gradientTransform=\"matrix(1.83697e-14,300,-300,1.83697e-14,160.554,0)\">",
+    "docs/commands.md:367: \"color\": \"red\",  # passed as-is for nargs=1",
+    "src/click/_compat.py:503: stream: t.IO[t.Any] | None = None, color: bool | None = None"
+   ]
+  },
+  "main": {
+   "color": [
+    "CHANGES.md:590: - Fix `click.echo(color=...)` passing `color` to coloroma so it can be",
+    "docs/commands.md:367: \"color\": \"red\",  # passed as-is for nargs=1",
+    "docs/testing.md:124: passed this way. This is the case of `color`: `invoke(color=True)` tells that the",
+    "docs/testing.md:147: result = runner.invoke(greet, context_settings={'color': True})",
+    "src/click/_compat.py:503: stream: t.IO[t.Any] | None = None, color: bool | None = None"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "color": [
+    "click-contrib/click-option-group/src/click_option_group/_decorators.py:195: click.echo(ctx.get_help(), color=ctx.color)",
+    "janluke/cloup/examples/manim/main.py:24: # color=False,",
+    "janluke/cloup/src/cloup/_context.py:200: color: Possibly[bool] = MISSING,",
+    "janluke/cloup/src/cloup/_context.py:251: :param color:",
+    "janluke/cloup/tests/test_commands.py:144: result = runner.invoke(example, [\"--help\"], color=True)"
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "Honor NO_COLOR and FORCE_COLOR",
+  "kind": "change",
+  "subsystem": "click.globals.resolve_color_default",
+  "behaviour_today": "ANSI stripping depends only on `color=`, the context color, and whether the stream is a TTY. The `NO_COLOR` and `FORCE_COLOR` environment variables are ignored.",
+  "new_behaviour": "When no explicit `color=` argument and no `Context.color` setting is present, `echo` and `secho` consult the environment. A non-empty `NO_COLOR` disables color even on a TTY. Otherwise a non-empty `FORCE_COLOR` (not '0') keeps ANSI codes even when not a TTY. `NO_COLOR` wins over `FORCE_COLOR`. An explicit `color=True/False` or `ctx.color` always wins over both variables. Empty values are ignored.",
+  "demo_command": "FORCE_COLOR=1 python -c \"import click;click.secho('hi',fg='red')\" | cat -v",
+  "target_mistake": "Treating an empty `NO_COLOR=` as set. Letting the env var override an explicit `color=True`. Checking the env only in `echo` and not in `resolve_color_default`, so `ctx.color` precedence breaks.",
+  "touched_symbols": [
+   "click.globals.resolve_color_default",
+   "click.utils.echo",
+   "click.termui.secho"
+  ],
+  "id": "r4-card-05"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r4-card-05-4487d04b444b.json"
+}

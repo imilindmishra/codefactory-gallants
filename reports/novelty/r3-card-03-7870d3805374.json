@@ -1,0 +1,84 @@
+{
+ "card_id": "r3-card-03",
+ "new_names": [
+  "show_choices",
+  "show_default"
+ ],
+ "hits": {
+  "base": {
+   "show_choices": [
+    "CHANGES.md:459: `--help` message if `show_choices=False` is specified.",
+    "src/click/core.py:2980: show_choices: bool",
+    "src/click/core.py:2999: show_choices: bool = True,",
+    "src/click/core.py:3054: self.show_choices = show_choices",
+    "src/click/core.py:3549: show_choices=self.show_choices,"
+   ],
+   "show_default": [
+    "CHANGES.md:310: - Show custom `show_default` string in prompts, matching the existing",
+    "CHANGES.md:462: - Do not display default values in prompts when `Option.show_default` is",
+    "CHANGES.md:675: - Single options boolean flags with `show_default=True` only show",
+    "CHANGES.md:684: - `Command.show_default` overrides `Context.show_default`, instead",
+    "CHANGES.md:873: - Help for boolean flags with `show_default=True` shows the flag"
+   ]
+  },
+  "main": {
+   "show_choices": [
+    "CHANGES.md:490: `--help` message if `show_choices=False` is specified.",
+    "src/click/core.py:3130: show_choices: bool",
+    "src/click/core.py:3149: show_choices: bool = True,",
+    "src/click/core.py:3204: self.show_choices = show_choices",
+    "src/click/core.py:3725: show_choices=self.show_choices,"
+   ],
+   "show_default": [
+    "CHANGES.md:341: - Show custom `show_default` string in prompts, matching the existing",
+    "CHANGES.md:493: - Do not display default values in prompts when `Option.show_default` is",
+    "CHANGES.md:706: - Single options boolean flags with `show_default=True` only show",
+    "CHANGES.md:715: - `Command.show_default` overrides `Context.show_default`, instead",
+    "CHANGES.md:904: - Help for boolean flags with `show_default=True` shows the flag"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "show_choices": [
+    "janluke/cloup/src/cloup/_params.py:75: show_choices: bool",
+    "kdeldycke/click-extra/changelog.md:1021: - Fix `context_settings={\"show_choices\": True}` being ignored on a `Command` or `Group`.",
+    "kdeldycke/click-extra/changelog.md:1967: - Global `show_choices` setting to show or hide choices when prompting a user for input.",
+    "kdeldycke/click-extra/click_extra/commands.py:117: EXTRA_OPTION_SETTINGS: tuple[str, ...] = (\"show_choices\", \"show_envvar\")",
+    "kdeldycke/click-extra/click_extra/commands.py:788: - `show_choices = None` (*Click Extra feature*)"
+   ],
+   "show_default": [
+    "janluke/cloup/src/cloup/_context.py:201: show_default: Possibly[bool] = MISSING,",
+    "janluke/cloup/src/cloup/_context.py:256: :param show_default: Show defaults for all options. If not set,",
+    "janluke/cloup/src/cloup/_context.py:258: option's ``show_default`` argument.",
+    "janluke/cloup/src/cloup/_params.py:76: show_default: bool | str | None",
+    "janluke/cloup/tests/test_typing.py:100: @cloup.option(\"--value\", type=(convert, cloup.INT), show_default=\"hex and int\")"
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "Context-level show_choices default",
+  "kind": "new",
+  "subsystem": "click.core.Context",
+  "behaviour_today": "`show_choices` can only be set on each Option or `prompt()` call. `Context` has `show_default` but no matching setting for choices.",
+  "new_behaviour": "Add `show_choices: bool | None` to `Context.__init__`. It is inherited from the parent context, as `show_default` is. Options that do not set `show_choices` explicitly use the context value. In particular, it controls whether `[a|b|c]` appears in prompts and in `--help` metavars for Choice options. An explicit `show_choices` on an Option always wins.",
+  "demo_command": "python -c \"import click\n@click.command(context_settings={'show_choices':False})\n@click.option('--c', type=click.Choice(['a','b']), prompt=True)\ndef f(c): pass\nf(['--help'])\"",
+  "target_mistake": "Overriding an explicit per-option `show_choices=True`, forgetting to inherit from the parent context in nested groups, or changing only the prompt path and not the help metavar.",
+  "touched_symbols": [
+   "click.core.Context.__init__",
+   "click.core.Option.__init__",
+   "click.core.Option.prompt_for_value"
+  ],
+  "id": "r3-card-03"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r3-card-03-7870d3805374.json"
+}

@@ -1,0 +1,53 @@
+{
+ "card_id": "r3-card-19",
+ "new_names": [
+  "bar_template",
+  "show_elapsed"
+ ],
+ "hits": {
+  "base": {
+   "bar_template": [
+    "examples/termui/termui.py:72: bar_template=\"%(label)s  %(bar)s | %(info)s\",",
+    "src/click/_termui_impl.py:50: bar_template: str = \"%(bar)s\",",
+    "src/click/_termui_impl.py:65: self.bar_template = bar_template",
+    "src/click/_termui_impl.py:242: self.bar_template",
+    "src/click/termui.py:413: bar_template: str = \"%(label)s  [%(bar)s]  %(info)s\","
+   ]
+  },
+  "main": {
+   "bar_template": [
+    "examples/termui/termui.py:72: bar_template=\"%(label)s  %(bar)s | %(info)s\",",
+    "src/click/_termui_impl.py:50: bar_template: str = \"%(bar)s\",",
+    "src/click/_termui_impl.py:65: self.bar_template = bar_template",
+    "src/click/_termui_impl.py:242: self.bar_template",
+    "src/click/termui.py:413: bar_template: str = \"%(label)s  [%(bar)s]  %(info)s\","
+   ]
+  },
+  "pulls": {},
+  "third": {}
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "progressbar show_elapsed",
+  "kind": "new",
+  "subsystem": "click.termui.progressbar",
+  "behaviour_today": "The progress bar's info area can show pos, percent and ETA, but not the elapsed time since the start.",
+  "new_behaviour": "Add `show_elapsed: bool = False` to `progressbar`. When True, the info line includes elapsed time formatted `H:MM:SS` (`0:00:07`) before the ETA. It is also available as `%(elapsed)s` in `bar_template`, always as a string, empty when disabled. It keeps counting after the ETA disappears at completion.",
+  "demo_command": "python -c \"import click\nwith click.progressbar(range(3), show_elapsed=True, file=open('/dev/stdout','w')) as b:\n    [x for x in b]\"",
+  "target_mistake": "Resetting the start time on every render, taking elapsed from the ETA estimate (which is 0 at the end), or breaking existing custom `bar_template`s with a missing key.",
+  "touched_symbols": [
+   "click.termui.progressbar"
+  ],
+  "id": "r3-card-19"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r3-card-19-5f818dbee8e6.json"
+}

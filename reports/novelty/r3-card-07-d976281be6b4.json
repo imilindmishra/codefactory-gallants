@@ -1,0 +1,39 @@
+{
+ "card_id": "r3-card-07",
+ "new_names": [
+  "show_hidden"
+ ],
+ "hits": {
+  "base": {},
+  "main": {},
+  "pulls": {},
+  "third": {}
+ },
+ "verdict": "novel",
+ "rejected": false,
+ "rank": 0,
+ "card": {
+  "title": "Reveal hidden commands and options via context setting",
+  "kind": "new",
+  "subsystem": "click.core.Context",
+  "behaviour_today": "Commands and options with `hidden=True` never appear in help. There is no way to show them for debugging.",
+  "new_behaviour": "Add `show_hidden: bool | None` to `Context.__init__`, inherited from the parent. When it is true, `--help` lists hidden commands in `Group.format_commands` and hidden options in `Command.format_options`, each suffixed with ' [hidden]'. Shell completion output is unchanged. Without it, nothing changes.",
+  "demo_command": "python -c \"import click\n@click.group(context_settings={'show_hidden':True})\ndef g(): pass\n@g.command(hidden=True)\ndef secret(): pass\ng(['--help'])\"",
+  "target_mistake": "Showing hidden items in completion too, not inheriting to subcommand contexts, or mutating the `hidden` attribute on the shared Command object so it leaks across invocations.",
+  "touched_symbols": [
+   "click.core.Context.__init__",
+   "click.core.Group.format_commands",
+   "click.core.Command.format_options",
+   "click.core.Option.get_help_record"
+  ],
+  "id": "r3-card-07"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r3-card-07-d976281be6b4.json"
+}

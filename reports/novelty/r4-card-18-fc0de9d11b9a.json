@@ -1,0 +1,149 @@
+{
+ "card_id": "r4-card-18",
+ "new_names": [
+  "config_option",
+  "default_map",
+  "dir_okay",
+  "exists",
+  "loader",
+  "param_decls"
+ ],
+ "hits": {
+  "base": {
+   "default_map": [
+    "CHANGES.md:202: - Split string values from `default_map` for parameters with `nargs > 1`",
+    "CHANGES.md:299: - Treat `Sentinel.UNSET` values in a `default_map` as absent, so they fall",
+    "CHANGES.md:557: - Show correct value for flag default when using `default_map`.",
+    "CHANGES.md:804: `default_map` lookups. When using patterns like `AliasedGroup`,",
+    "CHANGES.md:996: - `Parameter.get_default()` checks `Context.default_map` to"
+   ],
+   "dir_okay": [
+    "docs/handling-files.md:53: - `file_okay` and `dir_okay` allow specifying whether files/directories are accepted.",
+    "examples/aliases/aliases.py:92: type=click.Path(exists=True, dir_okay=False),",
+    "examples/aliases/aliases.py:137: \"--config_file\", type=click.Path(exists=True, dir_okay=False), default=\"aliases.ini\"",
+    "src/click/types.py:1053: dir_okay: bool",
+    "src/click/types.py:1068: :param dir_okay: Allow a directory as a value."
+   ],
+   "exists": [
+    "docs/faqs.md:170: source = click.prompt(\"File to convert\", type=click.Path(exists=True))",
+    "docs/faqs.md:207: @click.argument(\"source\", type=click.Path(exists=True))",
+    "docs/handling-files.md:64: @click.argument('filename', type=click.Path(exists=True))",
+    "examples/aliases/aliases.py:92: type=click.Path(exists=True, dir_okay=False),",
+    "examples/aliases/aliases.py:137: \"--config_file\", type=click.Path(exists=True, dir_okay=False), default=\"aliases.ini\""
+   ],
+   "loader": [
+    "docs/extending-click.md:49: spec.loader.exec_module(module)"
+   ],
+   "param_decls": [
+    "src/click/core.py:2217: :param param_decls: the parameter declarations for this option or",
+    "src/click/core.py:2330: param_decls: cabc.Sequence[str] | None = None,",
+    "src/click/core.py:2357: param_decls or (), expose_value",
+    "src/click/core.py:2985: param_decls: cabc.Sequence[str] | None = None,",
+    "src/click/core.py:3005: param_decls,"
+   ]
+  },
+  "main": {
+   "default_map": [
+    "CHANGES.md:233: - Split string values from `default_map` for parameters with `nargs > 1`",
+    "CHANGES.md:330: - Treat `Sentinel.UNSET` values in a `default_map` as absent, so they fall",
+    "CHANGES.md:588: - Show correct value for flag default when using `default_map`.",
+    "CHANGES.md:835: `default_map` lookups. When using patterns like `AliasedGroup`,",
+    "CHANGES.md:1027: - `Parameter.get_default()` checks `Context.default_map` to"
+   ],
+   "dir_okay": [
+    "docs/handling-files.md:56: - `file_okay` and `dir_okay` allow specifying whether files/directories are accepted.",
+    "examples/aliases/aliases.py:92: type=click.Path(exists=True, dir_okay=False),",
+    "examples/aliases/aliases.py:137: \"--config_file\", type=click.Path(exists=True, dir_okay=False), default=\"aliases.ini\"",
+    "src/click/types.py:1024: dir_okay: bool",
+    "src/click/types.py:1039: :param dir_okay: Allow a directory as a value."
+   ],
+   "exists": [
+    "docs/faqs.md:184: source = click.prompt(\"File to convert\", type=click.Path(exists=True))",
+    "docs/faqs.md:221: @click.argument(\"source\", type=click.Path(exists=True))",
+    "docs/handling-files.md:67: @click.argument('filename', type=click.Path(exists=True))",
+    "examples/aliases/aliases.py:92: type=click.Path(exists=True, dir_okay=False),",
+    "examples/aliases/aliases.py:137: \"--config_file\", type=click.Path(exists=True, dir_okay=False), default=\"aliases.ini\""
+   ],
+   "loader": [
+    "docs/extending-click.md:49: spec.loader.exec_module(module)"
+   ],
+   "param_decls": [
+    "src/click/core.py:2243: What the developer passes to the constructor as ``param_decls``.",
+    "src/click/core.py:2251: :param param_decls: the parameter declarations for this option or",
+    "src/click/core.py:2399: param_decls: cabc.Sequence[str] | None = None,",
+    "src/click/core.py:2426: param_decls or (), expose_value",
+    "src/click/core.py:3135: param_decls: cabc.Sequence[str] | None = None,"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "config_option": [
+    "kdeldycke/click-extra/changelog.md:321: - Print log records in the style of Click Extra during the run of any command that carries one of its options, like a standalone `@config_option`.",
+    "kdeldycke/click-extra/changelog.md:420: - Honor the `_default_subcommands` and `_prepend_subcommands` configuration keys on any group carrying `@config_option`, not just on `click_extra.group`. Closes",
+    "kdeldycke/click-extra/changelog.md:640: - Add a `cascade` argument to `@config_option`, layering every discovered configuration file into the defaults, most-local first, and listing them in a new `CON",
+    "kdeldycke/click-extra/changelog.md:1129: - Add an app-defined configuration-validation hook: new `ConfigValidator`, `ValidationError`, and `EXTENSION_METADATA_KEY` types, registered via a `config_valid",
+    "kdeldycke/click-extra/changelog.md:1333: - Add `stop_at` parameter to `@config_option` to limit parent directory walking. Defaults to `VCS`. Closes [#651](https://github.com/kdeldycke/click-extra/issue"
+   ],
+   "default_map": [
+    "janluke/cloup/src/cloup/_context.py:191: default_map: Possibly[dict[str, Any]] = MISSING,",
+    "janluke/cloup/src/cloup/_context.py:216: :param default_map:",
+    "kdeldycke/click-extra/changelog.md:123: - A subcommand section of a configuration file leaves the keys it does not set to `context_settings[\"default_map\"]`, as root keys do.",
+    "kdeldycke/click-extra/changelog.md:769: - Honor legacy `fallback_sections` when merging configuration values into `default_map`, not only in the schema path.",
+    "kdeldycke/click-extra/click_extra/accessibility.py:93: options, through the context's `default_map`. An explicit `--color` /"
+   ],
+   "dir_okay": [
+    "janluke/cloup/CHANGELOG.rst:123: - ``cloup.file_path`` (``dir_okay=False``)",
+    "janluke/cloup/src/cloup/types.py:16: dir_okay: bool = True,",
+    "janluke/cloup/src/cloup/types.py:53: ``dir_okay=False, path_type=pathlib.Path``.\"\"\"",
+    "janluke/cloup/src/cloup/types.py:54: return click.Path(**locals(), dir_okay=False)",
+    "janluke/cloup/tests/test_types.py:19: assert p.dir_okay"
+   ],
+   "exists": [
+    "janluke/cloup/src/cloup/types.py:14: exists: bool = False,",
+    "janluke/cloup/src/cloup/types.py:30: exists: bool = False,",
+    "janluke/cloup/src/cloup/types.py:45: exists: bool = False,",
+    "kdeldycke/click-extra/click_extra/cli.py:287: type=file_path(exists=True, readable=True, resolve_path=True),",
+    "kdeldycke/click-extra/click_extra/cli.py:338: type=dir_path(exists=True, readable=True, resolve_path=True),"
+   ],
+   "loader": [
+    "click-contrib/REPOSITORIES:18: click-command-loader: Click Command Loader is an extension for Click app to separate commands in files and load them dynamically.",
+    "kdeldycke/click-extra/click_extra/cli_wrapper.py:558: if spec is None or spec.loader is None:",
+    "kdeldycke/click-extra/click_extra/cli_wrapper.py:561: spec.loader.exec_module(mod)",
+    "kdeldycke/click-extra/tests/test_table.py:1012: (\"table_format\", \"data\", \"loader\"),"
+   ],
+   "param_decls": [
+    "click-contrib/click-option-group/docs/api.rst:56: .. py:method:: option(*param_decls, **attrs)",
+    "click-contrib/click-option-group/docs/api.rst:63: :param param_decls: option declaration tuple",
+    "click-contrib/click-option-group/src/click_option_group/_core.py:35: :param param_decls: option declaration tuple",
+    "click-contrib/click-option-group/src/click_option_group/_core.py:42: param_decls: Optional[Sequence[str]] = None,",
+    "click-contrib/click-option-group/src/click_option_group/_core.py:47: super().__init__(param_decls, **attrs)"
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "config_option loads default_map from a file",
+  "kind": "new",
+  "subsystem": "click.decorators",
+  "behaviour_today": "Loading defaults from a config file requires hand-written eager callbacks that mutate `ctx.default_map`. Everyone gets the precedence or subcommand nesting wrong.",
+  "new_behaviour": "Add `click.config_option(*param_decls, loader=None, **kwargs)`. The default declaration is `--config PATH`. It is eager, not exposed, and uses `click.Path(exists=True, dir_okay=False)`. Its callback loads JSON (`.json`) or TOML (`.toml`, via `tomllib`) based on the file extension, or uses `loader(path) -> dict` if given. The result is merged into `ctx.default_map` (file values override earlier defaults but not CLI or environment). Top-level keys that match subcommand names flow to subcommands. A parse failure raises `BadParameter` naming the file. An unknown extension without a loader raises `BadParameter`.",
+  "demo_command": "python -c \"import click\n@click.command()\n@click.config_option()\n@click.option('--n',default=1)\ndef c(n): click.echo(n)\nc(['--config','c.json'])\"",
+  "target_mistake": "Making the callback non-eager so defaults load after the options are resolved. Letting config values beat explicit command-line values. Replacing an existing `default_map` instead of merging. Dropping nested subcommand sections.",
+  "touched_symbols": [
+   "click.decorators.option",
+   "click.core.Context.lookup_default",
+   "click.core.Context.__init__"
+  ],
+  "id": "r4-card-18"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r4-card-18-fc0de9d11b9a.json"
+}

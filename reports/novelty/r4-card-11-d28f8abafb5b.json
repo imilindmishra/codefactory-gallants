@@ -1,0 +1,82 @@
+{
+ "card_id": "r4-card-11",
+ "new_names": [
+  "files",
+  "temp_dir"
+ ],
+ "hits": {
+  "base": {
+   "files": [
+    "docs/arguments.md:111: @click.argument('files', nargs=-1, type=click.Path())",
+    "docs/arguments.md:114: for filename in files:",
+    "docs/arguments.md:131: @click.argument('files', nargs=-1, type=click.Path())",
+    "docs/arguments.md:134: for filename in files:",
+    "examples/complex/complex/commands/cmd_status.py:10: ctx.log(\"Changed files: none\")"
+   ],
+   "temp_dir": [
+    "CHANGES.md:1036: `CLIRunner.isolated_filesystem` by passing `temp_dir`. A custom",
+    "src/click/testing.py:742: self, temp_dir: str | os.PathLike[str] | None = None",
+    "src/click/testing.py:759: :param temp_dir: Create the temporary directory under this",
+    "src/click/testing.py:769: Added the ``temp_dir`` parameter.",
+    "src/click/testing.py:782: dt = tempfile.mkdtemp(dir=temp_dir)"
+   ]
+  },
+  "main": {
+   "files": [
+    "docs/arguments.md:111: @click.argument('files', nargs=-1, type=click.Path())",
+    "docs/arguments.md:114: for filename in files:",
+    "docs/arguments.md:131: @click.argument('files', nargs=-1, type=click.Path())",
+    "docs/arguments.md:134: for filename in files:",
+    "examples/complex/complex/commands/cmd_status.py:10: ctx.log(\"Changed files: none\")"
+   ],
+   "temp_dir": [
+    "CHANGES.md:1067: `CLIRunner.isolated_filesystem` by passing `temp_dir`. A custom",
+    "src/click/testing.py:786: self, temp_dir: str | os.PathLike[str] | None = None",
+    "src/click/testing.py:803: :param temp_dir: Create the temporary directory under this",
+    "src/click/testing.py:813: Added the ``temp_dir`` parameter.",
+    "src/click/testing.py:826: dt = tempfile.mkdtemp(dir=temp_dir)"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "files": [
+    "click-contrib/click-option-group/pyproject.toml:13: license-files = { paths = ['LICENSE'] }",
+    "janluke/cloup/pyproject.toml:15: license-files = [\"LICENSE\"]",
+    "kdeldycke/click-extra/AGENTS.md:32: The same budget rules out data files: the built-in themes are a Python literal in `click_extra/theme.py`, each built on its first lookup. A data file read at im",
+    "kdeldycke/click-extra/AGENTS.md:40: That root `click_extra/__init__.py` is also the deliberate exception to \u00a7 `__init__.py` files: it re-exports Click and Cloup symbols to serve as a drop-in repla",
+    "kdeldycke/click-extra/changelog.md:767: - Accept kebab-case keys in configuration files: `dummy-flag` and `dummy_flag` both address the `--dummy-flag` option, the last spelling winning on collision wi"
+   ],
+   "temp_dir": [
+    "kdeldycke/click-extra/click_extra/testing.py:259: temp_dir: str | os.PathLike[str] | None = None,",
+    "kdeldycke/click-extra/click_extra/testing.py:277: :param temp_dir: create the temporary directory inside this one. When given,",
+    "kdeldycke/click-extra/click_extra/testing.py:281: target = tempfile.mkdtemp(dir=temp_dir)",
+    "kdeldycke/click-extra/click_extra/testing.py:286: if temp_dir is None:",
+    "kdeldycke/click-extra/click_extra/testing.py:425: self, temp_dir: str | os.PathLike[str] | None = None"
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "isolated_filesystem can seed files",
+  "kind": "new",
+  "subsystem": "click.testing.CliRunner",
+  "behaviour_today": "`isolated_filesystem()` creates an empty temp dir and chdirs into it. Tests must create fixture files by hand.",
+  "new_behaviour": "Add `isolated_filesystem(temp_dir=None, files=None)`. `files` is a mapping of relative path to str, bytes, or None. It is created inside the temp dir before the block runs. str is written as UTF-8 text, bytes as binary, and None creates an empty directory. Parent directories are created as needed. Absolute paths, or paths that escape the dir via '..', raise ValueError before anything is created. The working directory is restored on exit as before.",
+  "demo_command": "python -c \"from click.testing import CliRunner\nimport os\nwith CliRunner().isolated_filesystem(files={'a/b.txt':'hi'}): print(open('a/b.txt').read(), os.listdir('.'))\"",
+  "target_mistake": "Creating files before the chdir, so they land in the original cwd. Not validating '..' or absolute paths. Failing when a nested path's parent does not exist. Writing bytes in text mode.",
+  "touched_symbols": [
+   "click.testing.CliRunner.isolated_filesystem"
+  ],
+  "id": "r4-card-11"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r4-card-11-d28f8abafb5b.json"
+}

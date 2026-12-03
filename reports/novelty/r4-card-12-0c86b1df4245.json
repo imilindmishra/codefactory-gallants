@@ -1,0 +1,39 @@
+{
+ "card_id": "r4-card-12",
+ "new_names": [
+  "deprecated_aliases"
+ ],
+ "hits": {
+  "base": {},
+  "main": {},
+  "pulls": {},
+  "third": {}
+ },
+ "verdict": "novel",
+ "rejected": false,
+ "rank": 0,
+ "card": {
+  "title": "Deprecated option aliases",
+  "kind": "new",
+  "subsystem": "click.core.Option",
+  "behaviour_today": "Renaming an option means adding the old name as a normal alias, which gives no warning. `deprecated=True` applies to the whole option, not just one spelling.",
+  "new_behaviour": "Add `Option(..., deprecated_aliases=['--old-name'])`. Each alias is accepted by the parser and maps to the same parameter. When the user passes a deprecated spelling, a `DeprecationWarning`-style message \"DeprecationWarning: The option '--old-name' is deprecated, use '--new-name' instead.\" is written once to stderr. Using the primary name prints nothing. Deprecated aliases are not shown in help, and they appear in `to_info_dict` under 'deprecated_aliases'. Passing an alias that collides with an existing option name raises ValueError at definition.",
+  "demo_command": "python -c \"import click\n@click.command()\n@click.option('--new-name',deprecated_aliases=['--old-name'])\ndef c(new_name): click.echo(new_name)\nc(['--old-name','1'])\"",
+  "target_mistake": "Warning when the primary name is used, or warning once per occurrence of a repeated option. Listing the alias in help. Registering the alias with the parser but under a different dest, so the value is lost. Printing the warning on stdout.",
+  "touched_symbols": [
+   "click.core.Option.__init__",
+   "click.core.Option.add_to_parser",
+   "click.core.Option.to_info_dict",
+   "click.core.Option.get_help_spec"
+  ],
+  "id": "r4-card-12"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r4-card-12-0c86b1df4245.json"
+}

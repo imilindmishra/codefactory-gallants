@@ -1,0 +1,68 @@
+{
+ "card_id": "r4-card-07",
+ "new_names": [
+  "hide_input",
+  "mask"
+ ],
+ "hits": {
+  "base": {
+   "hide_input": [
+    "CHANGES.md:248: `hide_input=True` fails validation, instead of always showing a",
+    "CHANGES.md:838: - If validation fails for a prompt with `hide_input=True`, the value",
+    "CHANGES.md:1466: - `prompt(hide_input=True)` now prints a newline on `^C`.",
+    "docs/option-decorators.md:26: \"--password\", prompt=True, hide_input=True,",
+    "src/click/core.py:2917: :param hide_input: If this is ``True`` then the input on the prompt"
+   ],
+   "mask": [
+    "examples/imagepipe/imagepipe.py:281: mask = None",
+    "examples/imagepipe/imagepipe.py:283: mask = to_paste"
+   ]
+  },
+  "main": {
+   "hide_input": [
+    "CHANGES.md:279: `hide_input=True` fails validation, instead of always showing a",
+    "CHANGES.md:869: - If validation fails for a prompt with `hide_input=True`, the value",
+    "CHANGES.md:1497: - `prompt(hide_input=True)` now prints a newline on `^C`.",
+    "docs/option-decorators.md:26: \"--password\", prompt=True, hide_input=True,",
+    "src/click/core.py:3067: :param hide_input: If this is ``True`` then the input on the prompt"
+   ],
+   "mask": [
+    "examples/imagepipe/imagepipe.py:281: mask = None",
+    "examples/imagepipe/imagepipe.py:283: mask = to_paste"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "hide_input": [
+    "janluke/cloup/src/cloup/_params.py:87: hide_input: bool"
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "Masked echo for hidden prompts",
+  "kind": "new",
+  "subsystem": "click.termui.prompt",
+  "behaviour_today": "`hide_input=True` shows nothing while the user types, via `getpass`. There is no feedback for each keystroke.",
+  "new_behaviour": "Add `mask=None` to `prompt()`, and a `mask` attribute on `Option` for prompted options. It is only valid with `hide_input=True`, otherwise it raises TypeError. If it is a one-character string, input is read through `getchar` and each typed character echoes that mask. Backspace removes the last character and its mask. Enter ends input. Ctrl-C raises `Abort`. The returned value never contains the mask. Under `CliRunner` the input is still read normally, and the visible output contains no plaintext.",
+  "demo_command": "python -c \"import click;print(click.prompt('Pw',hide_input=True,mask='*'))\"",
+  "target_mistake": "Echoing the real characters. Not handling backspace or Ctrl-C and EOF. Breaking confirmation prompts when `confirmation_prompt` is also set. Ignoring `mask` when stdin is not a TTY.",
+  "touched_symbols": [
+   "click.termui.prompt",
+   "click.termui.hidden_prompt_func",
+   "click.termui.getchar",
+   "click.core.Option.__init__"
+  ],
+  "id": "r4-card-07"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r4-card-07-5684fb549376.json"
+}

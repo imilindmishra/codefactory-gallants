@@ -117,6 +117,9 @@ def test_wrong_stage_keeps_only_patches_that_spare_the_repos_own_tests(tmp_path,
         PACKAGE="pkg", TESTS_DIR="tests", TEST_CONFIG="pyproject.toml", VENV_BIN=".venv/bin"
     )
     config = {"environment": {"workdir": "/app"}}
+    # An earlier round's R2 patch must not survive: G6 would grade it as this round's.
+    (tmp_path / "wrong").mkdir()
+    (tmp_path / "wrong" / "R2.patch").write_text("OLD")
     out = wrong.make(
         ScriptedRunner({"wrong_impl": [edit] * (1 + wrong.ATTEMPTS)}),
         config,

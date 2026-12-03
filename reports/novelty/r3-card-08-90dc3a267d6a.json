@@ -1,0 +1,85 @@
+{
+ "card_id": "r3-card-08",
+ "new_names": [
+  "allow_dash",
+  "allow_symlinks",
+  "resolve_path"
+ ],
+ "hits": {
+  "base": {
+   "allow_dash": [
+    "CHANGES.md:52: - {class}`Path` with `allow_dash=True` no longer triggers a `BytesWarning`,",
+    "src/click/types.py:1056: allow_dash: bool",
+    "src/click/types.py:1075: :param allow_dash: Allow a single dash as a value, which indicates",
+    "src/click/types.py:1092: Added the ``allow_dash`` parameter.",
+    "src/click/types.py:1104: allow_dash: bool"
+   ],
+   "resolve_path": [
+    "CHANGES.md:750: - Fix issue with `Path(resolve_path=True)` type creating invalid",
+    "CHANGES.md:768: - `Path` type with `resolve_path=True` resolves relative symlinks",
+    "CHANGES.md:1073: - `Path` `resolve_path` resolves symlinks on Windows Python < 3.8.",
+    "examples/complex/complex/cli.py:51: type=click.Path(exists=True, file_okay=False, resolve_path=True),",
+    "examples/complex/complex/commands/cmd_init.py:7: @click.argument(\"path\", required=False, type=click.Path(resolve_path=True))"
+   ]
+  },
+  "main": {
+   "allow_dash": [
+    "CHANGES.md:83: - {class}`Path` with `allow_dash=True` no longer triggers a `BytesWarning`,",
+    "src/click/types.py:1027: allow_dash: bool",
+    "src/click/types.py:1046: :param allow_dash: Allow a single dash as a value, which indicates",
+    "src/click/types.py:1063: Added the ``allow_dash`` parameter.",
+    "src/click/types.py:1075: allow_dash: bool"
+   ],
+   "resolve_path": [
+    "CHANGES.md:781: - Fix issue with `Path(resolve_path=True)` type creating invalid",
+    "CHANGES.md:799: - `Path` type with `resolve_path=True` resolves relative symlinks",
+    "CHANGES.md:1104: - `Path` `resolve_path` resolves symlinks on Windows Python < 3.8.",
+    "examples/complex/complex/cli.py:51: type=click.Path(exists=True, file_okay=False, resolve_path=True),",
+    "examples/complex/complex/commands/cmd_init.py:7: @click.argument(\"path\", required=False, type=click.Path(resolve_path=True))"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "allow_dash": [
+    "janluke/cloup/src/cloup/types.py:21: allow_dash: bool = False,",
+    "janluke/cloup/src/cloup/types.py:35: allow_dash: bool = False,",
+    "janluke/cloup/src/cloup/types.py:50: allow_dash: bool = False,",
+    "kdeldycke/click-extra/click_extra/cli_capture.py:255: type=file_path(writable=True, resolve_path=True, allow_dash=True),",
+    "kdeldycke/click-extra/click_extra/cli_capture.py:874: type=file_path(exists=True, readable=True, allow_dash=True),"
+   ],
+   "resolve_path": [
+    "janluke/cloup/src/cloup/types.py:20: resolve_path: bool = False,",
+    "janluke/cloup/src/cloup/types.py:34: resolve_path: bool = False,",
+    "janluke/cloup/src/cloup/types.py:49: resolve_path: bool = False,",
+    "kdeldycke/click-extra/click_extra/cli.py:287: type=file_path(exists=True, readable=True, resolve_path=True),",
+    "kdeldycke/click-extra/click_extra/cli.py:338: type=dir_path(exists=True, readable=True, resolve_path=True),"
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "Path allow_symlinks=False",
+  "kind": "new",
+  "subsystem": "click.types.Path",
+  "behaviour_today": "`click.Path` follows symlinks silently. There is no way to reject a path that is a symbolic link.",
+  "new_behaviour": "Add `allow_symlinks: bool = True`. When False, `convert` fails with 'Symlink ... is not allowed.' if the path itself is a symlink, checked with `os.path.islink`, including broken links, before the `exists` checks. `allow_dash` still exempts '-'. This must run before `resolve_path` so the original path is checked. It is included in `to_info_dict`.",
+  "demo_command": "cd /tmp && ln -sf /etc/hosts l && python -c \"import click;click.Path(allow_symlinks=False).convert('l',None,None)\"",
+  "target_mistake": "Checking after `resolve_path` (which removes the symlink), using `os.stat`/`exists` so broken links pass, or forgetting the '-' exemption and the info dict.",
+  "touched_symbols": [
+   "click.types.Path.__init__",
+   "click.types.Path.convert",
+   "click.types.Path.to_info_dict"
+  ],
+  "id": "r3-card-08"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r3-card-08-90dc3a267d6a.json"
+}

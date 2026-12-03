@@ -1,0 +1,19 @@
+{
+ "messages": [
+  {
+   "content": "A change to the Python library `click` was implemented, then mutated. The mutant below\npassed every test of the task. Decide whether it is EQUIVALENT: no caller following the\ninstruction could ever observe a difference from the original (same results, same exceptions,\nsame output, for every input the instruction allows). If any such input behaves differently,\nit is NOT equivalent; say which input.\n\nReply with one JSON object only: {\"equivalent\": true or false, \"reason\": \"<one sentence; for\nfalse, the input that tells them apart>\"}\n\n## Instruction\n# Add line-list helpers to `click.testing.Result`\n\n`click.testing.Result` currently exposes the captured text only as whole strings through `output`, `stdout` and `stderr`. Callers have to do their own `.splitlines()`, and newline differences (`\\r\\n` on Windows) can leak into their assertions. This change adds three read-only convenience properties that return the captured text as a list of lines.\n\n## Requirements\n\n- **R1 (NEW).** `Result.output_lines` is a property returning `list[str]`: the text of `Result.output` split into lines on `\"\\n\"`.\n  Example: output `\"a\\nb\\n\"` gives `[\"a\", \"b\"]`.\n- **R2 (NEW).** `Result.stdout_lines` is a property returning `list[str]`: the text of `Result.stdout` split into lines in the same way as R1.\n- **R3 (NEW).** `Result.stderr_lines` is a property returning `list[str]`: the text of `Result.stderr` split into lines in the same way as R1.\n- **R4 (NEW).** Exactly one trailing empty element, which comes from a final newline, is dropped. Only one is dropped.\n  Example: text `\"a\\n\\n\"` gives `[\"a\", \"\"]`, and text `\"\\n\"` gives `[\"\"]`.\n- **R5 (NEW).** Empty text gives an empty list `[]` for all three properties, not `[\"\"]`.\n- **R6 (NEW).** Interior blank lines are preserved.\n  Example: a command that does `click.echo('a\\n\\nb')` gives `output_lines == [\"a\", \"\", \"b\"]`.\n- **R7 (NEW).** Line endings are normalised, so `\"\\r\\n\"` never leaves a stray `\"\\r\"` at the end of any returned element.\n  Example: raw output bytes `b\"a\\r\\nb\\r\\n\"` give `[\"a\", \"b\"]`.\n- **R8 (NEW).** If accessing `Result.stderr` raises an error because stderr was not captured, `Result.stderr_lines` raises the same exception type (`ValueError`) with the same message. It must not return an empty list or swallow the error.\n- **R9 (PRESERVED).** The existing `Result.output`, `Result.stdout` and `Result.stderr` properties keep returning whole `str` values with the same content and `\"\\r\\n\"` \u2192 `\"\\n\"` normalisation as before. The same applies to `output_bytes`, `stdout_bytes` and `stderr_bytes`.\n\n\n## The mutation (unified diff against the correct implementation)\n--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -329,7 +329,9 @@\n \n         .. versionadded:: 8.5.0\n         \"\"\"\n-        return self._split_lines(self.output)\n+        return self._split_lines(\n+            self.output_bytes.decode(self.runner.charset, \"replace\")\n+        )\n \n     @property\n     def stdout_lines(self) -> list[str]:\n\n",
+   "role": "user"
+  }
+ ],
+ "model": "claude-sonnet-5-5",
+ "params": {
+  "max_tokens": 8000
+ },
+ "role": "triage_a",
+ "text": "{\"equivalent\": false, \"reason\": \"The mutant drops the `\\\\r\\\\n`\u2192`\\\\n` normalisation that `Result.output` applies, so output built from a command like `click.echo('a\\\\r\\\\r')` (raw bytes `b'a\\\\r\\\\r\\\\n'`) is normalised once instead of twice and can leave a stray `\\\\r` in an element; if `_split_lines` does not normalise at all, any `\\\\r\\\\n` output differs.\"}",
+ "usage": {
+  "completion_tokens": 1693,
+  "prompt_tokens": 1161,
+  "total_tokens": 2854
+ }
+}

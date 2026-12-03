@@ -1,0 +1,37 @@
+{
+ "card_id": "r3-card-15",
+ "new_names": [],
+ "hits": {
+  "base": {},
+  "main": {},
+  "pulls": {},
+  "third": {}
+ },
+ "verdict": "unverified",
+ "rejected": false,
+ "rank": 1,
+ "card": {
+  "title": "File type newline parameter",
+  "kind": "new",
+  "subsystem": "click.types.File",
+  "behaviour_today": "`click.File` and `open_file` have no `newline` setting. Text files always use the platform's universal-newline defaults, so line endings cannot be controlled.",
+  "new_behaviour": "Add `newline: str | None = None` to `click.File.__init__` and `click.utils.open_file`. It is passed through to `open()`, including for lazy and atomic files. For '-' (stdin/stdout) and for binary modes it is ignored. `File.to_info_dict` reports it.",
+  "demo_command": "python -c \"import click\nf=click.File('w',newline='')\nh=f.convert('/tmp/o.txt',None,None);h.write('a\\r\\n');h.close();print(open('/tmp/o.txt','rb').read())\"",
+  "target_mistake": "Forwarding `newline` only on the eager open path and forgetting the lazy or atomic wrappers, or passing it to binary-mode opens (ValueError).",
+  "touched_symbols": [
+   "click.types.File.__init__",
+   "click.utils.open_file",
+   "click.types.File.convert",
+   "click.types.File.to_info_dict"
+  ],
+  "id": "r3-card-15"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r3-card-15-a027a46c45be.json"
+}

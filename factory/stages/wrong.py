@@ -95,6 +95,8 @@ def make(
     ref = patched_files(base, (task / "solution" / "solution.patch").read_text())
     protected = (adapter.VENV_BIN.split("/", 1)[0],)
     out_dir.mkdir(parents=True, exist_ok=True)
+    for stale in out_dir.glob("*.patch"):  # an earlier round's patch is graded as if new
+        stale.unlink()
     results = {}
     for req in reqs:
         msgs = messages(adapter, instruction, req, ref)

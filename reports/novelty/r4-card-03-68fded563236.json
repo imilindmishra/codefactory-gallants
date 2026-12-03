@@ -1,0 +1,107 @@
+{
+ "card_id": "r4-card-03",
+ "new_names": [
+  "allow_dash",
+  "parent_must_exist",
+  "resolve_path",
+  "writable"
+ ],
+ "hits": {
+  "base": {
+   "allow_dash": [
+    "CHANGES.md:52: - {class}`Path` with `allow_dash=True` no longer triggers a `BytesWarning`,",
+    "src/click/types.py:1056: allow_dash: bool",
+    "src/click/types.py:1075: :param allow_dash: Allow a single dash as a value, which indicates",
+    "src/click/types.py:1092: Added the ``allow_dash`` parameter.",
+    "src/click/types.py:1104: allow_dash: bool"
+   ],
+   "resolve_path": [
+    "CHANGES.md:750: - Fix issue with `Path(resolve_path=True)` type creating invalid",
+    "CHANGES.md:768: - `Path` type with `resolve_path=True` resolves relative symlinks",
+    "CHANGES.md:1073: - `Path` `resolve_path` resolves symlinks on Windows Python < 3.8.",
+    "examples/complex/complex/cli.py:51: type=click.Path(exists=True, file_okay=False, resolve_path=True),",
+    "examples/complex/complex/commands/cmd_init.py:7: @click.argument(\"path\", required=False, type=click.Path(resolve_path=True))"
+   ],
+   "writable": [
+    "docs/options.md:764: click.echo(f\"writable={w}\")",
+    "src/click/_compat.py:128: def writable(self) -> bool:",
+    "src/click/_compat.py:131: x = getattr(self._stream, \"writable\", None)",
+    "src/click/_winconsole.py:101: def get_buffer(obj: Buffer, writable: bool = False) -> Array[c_char]:",
+    "src/click/_winconsole.py:136: buffer = get_buffer(b, writable=True)"
+   ]
+  },
+  "main": {
+   "allow_dash": [
+    "CHANGES.md:83: - {class}`Path` with `allow_dash=True` no longer triggers a `BytesWarning`,",
+    "src/click/types.py:1027: allow_dash: bool",
+    "src/click/types.py:1046: :param allow_dash: Allow a single dash as a value, which indicates",
+    "src/click/types.py:1063: Added the ``allow_dash`` parameter.",
+    "src/click/types.py:1075: allow_dash: bool"
+   ],
+   "resolve_path": [
+    "CHANGES.md:781: - Fix issue with `Path(resolve_path=True)` type creating invalid",
+    "CHANGES.md:799: - `Path` type with `resolve_path=True` resolves relative symlinks",
+    "CHANGES.md:1104: - `Path` `resolve_path` resolves symlinks on Windows Python < 3.8.",
+    "examples/complex/complex/cli.py:51: type=click.Path(exists=True, file_okay=False, resolve_path=True),",
+    "examples/complex/complex/commands/cmd_init.py:7: @click.argument(\"path\", required=False, type=click.Path(resolve_path=True))"
+   ],
+   "writable": [
+    "docs/options.md:764: click.echo(f\"writable={w}\")",
+    "src/click/_compat.py:128: def writable(self) -> bool:",
+    "src/click/_compat.py:131: x = getattr(self._stream, \"writable\", None)",
+    "src/click/_winconsole.py:101: def get_buffer(obj: Buffer, writable: bool = False) -> Array[c_char]:",
+    "src/click/_winconsole.py:136: buffer = get_buffer(b, writable=True)"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "allow_dash": [
+    "janluke/cloup/src/cloup/types.py:21: allow_dash: bool = False,",
+    "janluke/cloup/src/cloup/types.py:35: allow_dash: bool = False,",
+    "janluke/cloup/src/cloup/types.py:50: allow_dash: bool = False,",
+    "kdeldycke/click-extra/click_extra/cli_capture.py:255: type=file_path(writable=True, resolve_path=True, allow_dash=True),",
+    "kdeldycke/click-extra/click_extra/cli_capture.py:874: type=file_path(exists=True, readable=True, allow_dash=True),"
+   ],
+   "resolve_path": [
+    "janluke/cloup/src/cloup/types.py:20: resolve_path: bool = False,",
+    "janluke/cloup/src/cloup/types.py:34: resolve_path: bool = False,",
+    "janluke/cloup/src/cloup/types.py:49: resolve_path: bool = False,",
+    "kdeldycke/click-extra/click_extra/cli.py:287: type=file_path(exists=True, readable=True, resolve_path=True),",
+    "kdeldycke/click-extra/click_extra/cli.py:338: type=dir_path(exists=True, readable=True, resolve_path=True),"
+   ],
+   "writable": [
+    "janluke/cloup/src/cloup/types.py:18: writable: bool = False,",
+    "janluke/cloup/src/cloup/types.py:32: writable: bool = False,",
+    "janluke/cloup/src/cloup/types.py:47: writable: bool = False,",
+    "kdeldycke/click-extra/click_extra/capture/recording.py:238: def writable(self) -> bool:",
+    "kdeldycke/click-extra/click_extra/cli_capture.py:255: type=file_path(writable=True, resolve_path=True, allow_dash=True),"
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "Path parent_must_exist for output files",
+  "kind": "new",
+  "subsystem": "click.types.Path",
+  "behaviour_today": "`Path(exists=False)` skips every check when the path does not exist, so `out/missing/file.txt` is accepted even if `out/missing` does not exist. The command fails later with a raw OSError.",
+  "new_behaviour": "Add `Path(parent_must_exist=False)`. When True and the path itself does not exist, convert checks that the parent directory (after resolving relative paths against the cwd, or after `resolve_path` if set) exists and is a directory, and is writable if `writable=True`. Otherwise it fails with \"Directory '<parent>' does not exist.\" or \"... is not a directory.\". It does nothing when the path exists, and `-` with `allow_dash` is exempt. The option appears in `to_info_dict`.",
+  "demo_command": "python -c \"import click;click.Path(parent_must_exist=True).convert('nope/x.txt',None,None)\"",
+  "target_mistake": "Treating a bare relative filename ('x.txt') as having an empty parent that 'does not exist'. Forgetting the `-` exemption. Also checking the parent even when the file exists, or omitting the new key from `to_info_dict`.",
+  "touched_symbols": [
+   "click.types.Path.__init__",
+   "click.types.Path.convert",
+   "click.types.Path.to_info_dict"
+  ],
+  "id": "r4-card-03"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r4-card-03-68fded563236.json"
+}

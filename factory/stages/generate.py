@@ -446,6 +446,9 @@ def generate(
             def build(card, task_id, card_ledger) -> bool:
                 """One card from spec to shipped (True) or rejected (False); its ledger events
                 go to `card_ledger`, which the caller merges in rank order."""
+                # Files an earlier run left for this task (wrong patches, hardening, G4-G8) must
+                # not feed this run: a stale wrong patch was graded as new and failed G6.
+                shutil.rmtree(evidence_dir / task_id, ignore_errors=True)
                 cid = card["id"]
                 written = spec.write_spec(runner, config, adapter, card, files)
                 if not written["ok"]:

@@ -1,0 +1,84 @@
+{
+ "card_id": "r4-card-13",
+ "new_names": [
+  "call",
+  "show_default"
+ ],
+ "hits": {
+  "base": {
+   "call": [
+    "src/click/_termui_impl.py:658: subprocess.call([str(cmd_path), *cmd_params, f.name])",
+    "src/click/_termui_impl.py:825: return subprocess.call(args)",
+    "src/click/_termui_impl.py:844: return subprocess.call(args)",
+    "src/click/core.py:781: self, name: str, call: t.Literal[True] = True",
+    "src/click/core.py:786: self, name: str, call: t.Literal[False] = ..."
+   ],
+   "show_default": [
+    "CHANGES.md:310: - Show custom `show_default` string in prompts, matching the existing",
+    "CHANGES.md:462: - Do not display default values in prompts when `Option.show_default` is",
+    "CHANGES.md:675: - Single options boolean flags with `show_default=True` only show",
+    "CHANGES.md:684: - `Command.show_default` overrides `Context.show_default`, instead",
+    "CHANGES.md:873: - Help for boolean flags with `show_default=True` shows the flag"
+   ]
+  },
+  "main": {
+   "call": [
+    "src/click/_termui_impl.py:658: subprocess.call([str(cmd_path), *cmd_params, f.name])",
+    "src/click/_termui_impl.py:825: return subprocess.call(args)",
+    "src/click/_termui_impl.py:844: return subprocess.call(args)",
+    "src/click/core.py:804: self, name: str, call: t.Literal[True] = True",
+    "src/click/core.py:809: self, name: str, call: t.Literal[False] = ..."
+   ],
+   "show_default": [
+    "CHANGES.md:341: - Show custom `show_default` string in prompts, matching the existing",
+    "CHANGES.md:493: - Do not display default values in prompts when `Option.show_default` is",
+    "CHANGES.md:706: - Single options boolean flags with `show_default=True` only show",
+    "CHANGES.md:715: - `Command.show_default` overrides `Context.show_default`, instead",
+    "CHANGES.md:904: - Help for boolean flags with `show_default=True` shows the flag"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "call": [
+    "kdeldycke/click-extra/click_extra/cli_capture.py:762: # which is the wrap call: running the target on its own renders it",
+    "kdeldycke/click-extra/click_extra/commands.py:203: call: a section is one group instance, so filing a late arrival into a group",
+    "kdeldycke/click-extra/click_extra/execution.py:1291: Every kill path then signals the whole group in one call: the",
+    "kdeldycke/click-extra/click_extra/parameters.py:110: def get_default(self, ctx: click.Context, call: bool = True):",
+    "kdeldycke/click-extra/click_extra/sphinx/click_runner.py:21: too: the redirected `subprocess.call`, the program name read off a command line,"
+   ],
+   "show_default": [
+    "janluke/cloup/src/cloup/_context.py:201: show_default: Possibly[bool] = MISSING,",
+    "janluke/cloup/src/cloup/_context.py:256: :param show_default: Show defaults for all options. If not set,",
+    "janluke/cloup/src/cloup/_context.py:258: option's ``show_default`` argument.",
+    "janluke/cloup/src/cloup/_params.py:76: show_default: bool | str | None",
+    "janluke/cloup/tests/test_typing.py:100: @cloup.option(\"--value\", type=(convert, cloup.INT), show_default=\"hex and int\")"
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "Parameter default callables may accept the context",
+  "kind": "change",
+  "subsystem": "click.core.Parameter",
+  "behaviour_today": "A callable `default` is invoked with no arguments, so it cannot depend on the current context, other parameters, or `ctx.obj`.",
+  "new_behaviour": "If a callable `default` declares exactly one required positional parameter, it is called with the current `Context`. Zero-argument callables keep working. Inspection happens via `inspect.signature`, falling back to the no-arg call when the signature cannot be inspected. The same applies to `get_default(ctx, call=True)` and to prompt defaults, while `call=False` still returns the callable itself. Help output with `show_default=True` shows the ctx-derived value.",
+  "demo_command": "python -c \"import click\n@click.command()\n@click.option('--name',default=lambda ctx: ctx.info_name)\ndef c(name): click.echo(name)\nc(prog_name='tool',args=[])\"",
+  "target_mistake": "Always passing ctx and breaking existing zero-arg lambdas. Calling the callable twice (help plus value). Missing the prompt-default path in `prompt_for_value`. Mishandling classes such as `list` or `dict` that are valid zero-arg defaults.",
+  "touched_symbols": [
+   "click.core.Parameter.get_default",
+   "click.core.Option.get_default",
+   "click.core.Option.prompt_for_value"
+  ],
+  "id": "r4-card-13"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r4-card-13-42d161608eab.json"
+}

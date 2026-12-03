@@ -1,0 +1,73 @@
+{
+ "card_id": "r3-card-09",
+ "new_names": [
+  "base",
+  "to_info_dict"
+ ],
+ "hits": {
+  "base": {
+   "base": [
+    "docs/complex.md:262: base = super().list_commands(ctx)",
+    "tests/test_info_dict.py:224: \"base\",",
+    "tests/test_info_dict.py:228: \"name\": \"base\","
+   ],
+   "to_info_dict": [
+    "CHANGES.md:22: inherits it. {meth}`Parameter.to_info_dict` now reports `help` for every kind of parameter.",
+    "CHANGES.md:64: {meth}`Command.to_info_dict` output. Parameters that overwrite each other's",
+    "CHANGES.md:76: {meth}`Parameter.to_info_dict` now resolves `default=True` on a feature",
+    "CHANGES.md:182: - {meth}`~ParamType.to_info_dict` returns specific",
+    "CHANGES.md:720: - `to_info_dict` will not fail if a `ParamType` doesn't define a"
+   ]
+  },
+  "main": {
+   "base": [
+    "docs/complex.md:262: base = super().list_commands(ctx)"
+   ],
+   "to_info_dict": [
+    "CHANGES.md:53: inherits it. {meth}`Parameter.to_info_dict` now reports `help` for every kind of parameter.",
+    "CHANGES.md:95: {meth}`Command.to_info_dict` output. Parameters that overwrite each other's",
+    "CHANGES.md:107: {meth}`Parameter.to_info_dict` now resolves `default=True` on a feature",
+    "CHANGES.md:213: - {meth}`~ParamType.to_info_dict` returns specific",
+    "CHANGES.md:751: - `to_info_dict` will not fail if a `ParamType` doesn't define a"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "base": [
+    "kdeldycke/click-extra/click_extra/_utils.py:252: def deep_merge(base: Mapping[str, Any], overlay: Mapping[str, Any]) -> dict[str, Any]:",
+    "kdeldycke/click-extra/click_extra/capture/terminal.py:800: lines, base = self._lines, self._base()",
+    "kdeldycke/click-extra/click_extra/capture/terminal.py:816: lines, base = self._lines, self._base()",
+    "kdeldycke/click-extra/click_extra/capture/terminal.py:917: lines, base = self._lines, self._base()",
+    "kdeldycke/click-extra/click_extra/carapace.py:127: base = os.environ.get(variable)"
+   ],
+   "to_info_dict": [
+    "kdeldycke/click-extra/docs/benchmark.md:98: | [Machine-readable output](table.md#data-serialization)                   |    [\u2705](table.md#data-serialization)     |        [\ud83e\udeab](https://click.palletsprojects."
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "IntParamType base for hex/binary/octal input",
+  "kind": "new",
+  "subsystem": "click.types.IntParamType",
+  "behaviour_today": "`click.INT` and `IntRange` call `int(value)`, so '0x1f' or 'ff' is rejected as 'not a valid integer'.",
+  "new_behaviour": "`IntParamType(base=10)` and `IntRange(..., base=10)` accept a `base` argument. The string is parsed with `int(value, base)`; base 0 auto-detects 0x/0o/0b prefixes. Non-str inputs (ints) pass through unchanged. Invalid strings still fail with the standard message. `to_info_dict` includes the base when it is not 10. The shared `click.INT` stays base 10.",
+  "demo_command": "python -c \"import click;print(click.IntRange(0,255,base=0).convert('0xff',None,None))\"",
+  "target_mistake": "Passing `base` to `int()` for non-str values (TypeError), mutating the shared INT singleton, or not threading `base` through IntRange's bounds check.",
+  "touched_symbols": [
+   "click.types.IntParamType",
+   "click.types.IntRange"
+  ],
+  "id": "r3-card-09"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r3-card-09-ec443e10c02e.json"
+}

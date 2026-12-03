@@ -1,0 +1,58 @@
+{
+ "card_id": "r4-card-19",
+ "new_names": [
+  "preserve_paragraphs"
+ ],
+ "hits": {
+  "base": {
+   "preserve_paragraphs": [
+    "src/click/formatting.py:36: preserve_paragraphs: bool = False,",
+    "src/click/formatting.py:40: `preserve_paragraphs` parameter is provided it will intelligently",
+    "src/click/formatting.py:53: :param preserve_paragraphs: if this flag is set then the wrapping will",
+    "src/click/formatting.py:71: if not preserve_paragraphs:",
+    "src/click/formatting.py:224: preserve_paragraphs=True,"
+   ]
+  },
+  "main": {
+   "preserve_paragraphs": [
+    "src/click/formatting.py:36: preserve_paragraphs: bool = False,",
+    "src/click/formatting.py:40: `preserve_paragraphs` parameter is provided it will intelligently",
+    "src/click/formatting.py:54: :param preserve_paragraphs: if this flag is set then the wrapping will",
+    "src/click/formatting.py:80: if not preserve_paragraphs:",
+    "src/click/formatting.py:233: preserve_paragraphs=True,"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "preserve_paragraphs": [
+    "janluke/cloup/src/cloup/formatting/_formatter.py:270: text, self.width - self.current_indent, preserve_paragraphs=True",
+    "janluke/cloup/src/cloup/formatting/_formatter.py:399: wrapped_text = wrap_text(second, col2_width, preserve_paragraphs=True)"
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "Bullet-list aware wrapping in help text",
+  "kind": "change",
+  "subsystem": "click.formatting.wrap_text",
+  "behaviour_today": "With `preserve_paragraphs=True`, each paragraph is wrapped flat. A bulleted list written in a docstring, such as '- item one ...' lines, is joined into one paragraph unless the author uses \\b.",
+  "new_behaviour": "In `wrap_text(..., preserve_paragraphs=True)`, lines beginning with `- `, `* `, or `N. ` (after optional indentation) start a new list item. Each item is wrapped on its own, with continuation lines indented to align under the item text (hanging indent). Text lines that follow without a marker continue the previous item. Blank lines still separate paragraphs, and `\\b` blocks are unchanged. `Command.format_help_text` benefits automatically.",
+  "demo_command": "python -c \"from click.formatting import wrap_text;print(wrap_text('Intro\\n\\n- first item that is quite long and wraps\\n- second',width=24,preserve_paragraphs=True))\"",
+  "target_mistake": "Applying a hanging indent to every paragraph. Misreading a number inside normal text as a list marker. Merging adjacent items into one paragraph. Counting the marker width wrong for 'N.' versus '10.'.",
+  "touched_symbols": [
+   "click.formatting.wrap_text",
+   "click.core.Command.format_help_text"
+  ],
+  "id": "r4-card-19"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r4-card-19-f0fae92459ce.json"
+}

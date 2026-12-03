@@ -1,0 +1,78 @@
+{
+ "card_id": "r4-card-01",
+ "new_names": [
+  "ByteSize",
+  "binary",
+  "to_info_dict"
+ ],
+ "hits": {
+  "base": {
+   "binary": [
+    "src/click/_compat.py:381: binary = \"b\" in mode",
+    "src/click/_compat.py:388: if binary:",
+    "src/click/_compat.py:391: if binary:",
+    "src/click/_compat.py:426: if binary:"
+   ],
+   "to_info_dict": [
+    "CHANGES.md:22: inherits it. {meth}`Parameter.to_info_dict` now reports `help` for every kind of parameter.",
+    "CHANGES.md:64: {meth}`Command.to_info_dict` output. Parameters that overwrite each other's",
+    "CHANGES.md:76: {meth}`Parameter.to_info_dict` now resolves `default=True` on a feature",
+    "CHANGES.md:182: - {meth}`~ParamType.to_info_dict` returns specific",
+    "CHANGES.md:720: - `to_info_dict` will not fail if a `ParamType` doesn't define a"
+   ]
+  },
+  "main": {
+   "binary": [
+    "src/click/_compat.py:381: binary = \"b\" in mode",
+    "src/click/_compat.py:388: if binary:",
+    "src/click/_compat.py:391: if binary:",
+    "src/click/_compat.py:426: if binary:"
+   ],
+   "to_info_dict": [
+    "CHANGES.md:53: inherits it. {meth}`Parameter.to_info_dict` now reports `help` for every kind of parameter.",
+    "CHANGES.md:95: {meth}`Command.to_info_dict` output. Parameters that overwrite each other's",
+    "CHANGES.md:107: {meth}`Parameter.to_info_dict` now resolves `default=True` on a feature",
+    "CHANGES.md:213: - {meth}`~ParamType.to_info_dict` returns specific",
+    "CHANGES.md:751: - `to_info_dict` will not fail if a `ParamType` doesn't define a"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "binary": [
+    "kdeldycke/click-extra/click_extra/spinner_presets.py:190: \"binary\": SpinnerPreset(",
+    "kdeldycke/click-extra/click_extra/test_suite.py:550: binary = Path(command).absolute()",
+    "kdeldycke/click-extra/docs/test-suite.md:198: The `click-extra test-suite` subcommand runs a suite against a target. Point it at a command on the `PATH`, a command line, or a path to a binary:",
+    "kdeldycke/click-extra/tests/test_carapace.py:946: binary = tmp_path / \"carapace-spec\"",
+    "kdeldycke/click-extra/tests/test_config.py:2454: pytest.param(plistlib.FMT_BINARY, id=\"binary\"),"
+   ],
+   "to_info_dict": [
+    "kdeldycke/click-extra/docs/benchmark.md:98: | [Machine-readable output](table.md#data-serialization)                   |    [\u2705](table.md#data-serialization)     |        [\ud83e\udeab](https://click.palletsprojects."
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "ByteSize parameter type",
+  "kind": "new",
+  "subsystem": "click.types.ParamType",
+  "behaviour_today": "There is no type for human-readable sizes. `type=click.INT` rejects '10MB' with \"'10MB' is not a valid integer\", so apps write their own converter.",
+  "new_behaviour": "Add `click.types.ByteSize(binary=False, min=None, max=None)` and the `click.BYTES` singleton. They parse an integer or decimal followed by an optional unit, case-insensitively, and return an int number of bytes. In the default decimal mode, kB/KB=1000, MB=1000**2, GB=1000**3. In `binary=True` mode, K/KB/KiB=1024 and so on. Bare numbers and 'B' are bytes. Fractions are allowed ('1.5KB'=1500), and a result that is not a whole number of bytes fails. Unknown units fail with `BadParameter` and a message naming the accepted units. `min` and `max` are inclusive bounds on the byte count. `to_info_dict` reports name 'bytes'.",
+  "demo_command": "python -c \"import click;print(click.types.ByteSize(binary=True).convert('1.5KiB',None,None), click.types.ByteSize().convert('2MB',None,None))\"",
+  "target_mistake": "Mixing up 1000 and 1024 bases, accepting 'KiB' in decimal mode, using float math that yields 1500.0 or rounding errors instead of an exact int, or doing case-sensitive unit matching.",
+  "touched_symbols": [
+   "click.types.ParamType",
+   "click.types.convert_type"
+  ],
+  "id": "r4-card-01"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r4-card-01-e3d541cb5123.json"
+}
