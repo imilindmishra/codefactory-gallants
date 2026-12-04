@@ -128,8 +128,8 @@ hand.
 
 - 2026-12-02, `reports/cost.jsonl`: a `harbor check` (G12) run had been logged at $0, because
   Harbor 0.25.0 drops the cost from its report when a trial errors. A correction row of $0.0944 was
-  then added to the cost log by hand (commit 5e7185f); its label credits that sum to several
+  then added to the cost log by hand (commit 0a210cd); its label credits that sum to several
   runs, read from trial `result.json` files. The log's history holds a single $0 G12 row before
-  it (commit aa41a3c) and the trial directories were temporary, so the extra run and the per-trial
+  it (commit c21d8a4) and the trial directories were temporary, so the extra run and the per-trial
   costs cannot be checked from what remains; the recorded sum is kept. It now lives in
-  `reports/manual_fixes.jsonl`, the budget adds it (`AgentRunner.spent_usd`), and the code takes the trial's cost itself since commit 5e7185f.
+  `reports/manual_fixes.jsonl`, the budget adds it (`AgentRunner.spent_usd`), and the code takes the trial's cost itself since commit 0a210cd.
