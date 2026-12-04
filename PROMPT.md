@@ -18,7 +18,7 @@ Submissions close 6 Dec 2026, 11:55 PM IST; run `date` when it matters. Mileston
 4. **Build it completely.** No stubs, placeholders or TODOs standing in for behaviour.
 5. **Prove it.** Run the item's acceptance command and `make check`. Print the commands, exit codes and last lines of output in your reply, because the loop's evaluator sees only what you print.
 6. **Record.** Tick the item, add discoveries as new items in the right milestone, and put operational learnings (commands, pitfalls) in `AGENTS.md`. Keep `AGENTS.md` under 80 lines; it is not a diary.
-7. **Commit** locally with a descriptive message. Do not push.
+7. **Commit** with a descriptive message. Push to `origin` when the humans ask for it.
 8. **End the turn** with the report block from section 9.
 
 If an item fails, increment its `attempts:` counter in the plan. At three attempts, write what you tried and what you need in `BLOCKED.md`, mark the item blocked, and take the next one.
@@ -220,7 +220,7 @@ Never start a milestone while an earlier one has an unchecked, unblocked item.
 5. Nothing click-specific outside `factory/adapters/click.py`, config and prompts. No task IDs, feature names or test names in pipeline code.
 6. Secrets come from environment variables. Never print or commit them. Stop paid calls when `reports/cost.jsonl` reaches `FACTORY_BUDGET_USD`, and record it in `BLOCKED.md`.
 7. Do not open or copy other hackathon teams' repositories. List any reused third-party code and its licence in `TECHNICAL.md`.
-8. Do not push, publish or submit anything. Touch nothing outside this repository and the Docker images and containers the factory creates.
+8. Pushing to the team's own `origin` repository is allowed. Do not publish or submit anything else. Touch nothing outside this repository and the Docker images and containers the factory creates.
 9. One plan item per iteration. No drive-by refactors.
 
 ## 9. Ending a turn

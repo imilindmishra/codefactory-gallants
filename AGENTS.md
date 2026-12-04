@@ -4,7 +4,7 @@ Commands and pitfalls, under 80 lines (a test enforces it); decisions live in IM
 
 ## Loop
 - Re-read `PROMPT.md` every iteration. Memory: this file, `IMPLEMENTATION_PLAN.md`, `BLOCKED.md`,
-  `git log --oneline -15`. One plan item per iteration; commit locally; never push or publish.
+  `git log --oneline -15`. One plan item per iteration; commit, then push to origin when the human asks.
 - Code-only mode (no key): unit-test against `FakeAgentRunner`; live-model items are `needs-key` (no
   attempts, not in BLOCKED.md); Docker/Harbor work is still proven. Deadline 6 Dec 2026, 23:55 IST.
 - Commit only when `make check` is green (`make check && git commit ...`). Commit code BEFORE
