@@ -1,0 +1,119 @@
+{
+ "agent": "oracle",
+ "collection_errors": [],
+ "exception": null,
+ "fail_to_pass": {
+  "tests/test_factory_show_hidden_context.py::test_r1_context_accepts_flag_true": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_show_hidden_context.py::test_r1_context_default_is_none": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_show_hidden_context.py::test_r1_context_stores_false": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_show_hidden_context.py::test_r1_settings_dict_on_command[false]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_show_hidden_context.py::test_r1_settings_dict_on_command[true]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_show_hidden_context.py::test_r1_settings_dict_on_group": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_show_hidden_context.py::test_r2_child_inherits_false": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_show_hidden_context.py::test_r2_child_inherits_true": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_show_hidden_context.py::test_r2_child_without_parent_value_is_none": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_show_hidden_context.py::test_r2_explicit_child_overrides[false-over-true]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_show_hidden_context.py::test_r2_explicit_child_overrides[none-then-false]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_show_hidden_context.py::test_r2_explicit_child_overrides[none-then-true]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_show_hidden_context.py::test_r2_explicit_child_overrides[true-over-false]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_show_hidden_context.py::test_r2_grandchild_inherits_through_chain": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_show_hidden_context.py::test_r2_middle_override_propagates_down": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_show_hidden_context.py::test_r2_subcommand_context_in_real_invocation": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_show_hidden_context.py::test_r2_subcommand_setting_overrides_group_in_invocation": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_show_hidden_help.py::test_r3_group_with_only_hidden_commands_shows_section": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_show_hidden_help.py::test_r3_hidden_command_listed_with_marker": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_show_hidden_help.py::test_r3_hidden_command_with_empty_help_marked": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_show_hidden_help.py::test_r3_inherited_by_nested_group_help": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_show_hidden_help.py::test_r3_property_random_commands": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_show_hidden_help.py::test_r3_visible_command_has_no_suffix": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_show_hidden_help.py::test_r4_arguments_not_listed_as_options": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_show_hidden_help.py::test_r4_hidden_option_listed_with_marker": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_show_hidden_help.py::test_r4_hidden_option_without_help": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_show_hidden_help.py::test_r4_inherited_by_subcommand_help": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_show_hidden_help.py::test_r4_marker_after_default_info": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_show_hidden_help.py::test_r4_marker_after_envvar_info": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_show_hidden_help.py::test_r4_visible_options_unmarked": {
+   "outcome": "passed"
+  }
+ },
+ "fail_to_pass_counts": {
+  "passed": 30
+ },
+ "harbor_exit_code": 0,
+ "junit_found": true,
+ "label": "G3 oracle 3",
+ "pass_to_pass_counts": {
+  "passed": 2386
+ },
+ "pass_to_pass_not_passed": {},
+ "provenance": {
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "generated_by": "live",
+  "package": "reveal-hidden-commands-and-options-via-context-s",
+  "package_sha256": "c7e9fc942c2ed191c0184ea18acb5ac5c560f95da5bee1e82e0787e2050b3a04"
+ },
+ "reported_ids_sha256": "5f4fc684081fb06cc6ebd7ccd1c3b117363b4bb3fd0baf14e94d41467b7115d8",
+ "reward": 1.0,
+ "reward_consistent": true,
+ "reward_recomputed": 1.0,
+ "task": "reveal-hidden-commands-and-options-via-context-s"
+}

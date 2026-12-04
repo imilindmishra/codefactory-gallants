@@ -1,0 +1,90 @@
+diff --git a/src/click/termui.py b/src/click/termui.py
+index 8fe0085..9815eab 100644
+--- a/src/click/termui.py
++++ b/src/click/termui.py
+@@ -818,6 +818,8 @@ def edit(
+     env: cabc.Mapping[str, str] | None = None,
+     require_save: bool = False,
+     extension: str = ".txt",
++    *,
++    strip_comments: None = None,
+ ) -> bytes | None: ...
+ 
+ 
+@@ -828,6 +830,8 @@ def edit(
+     env: cabc.Mapping[str, str] | None = None,
+     require_save: bool = True,
+     extension: str = ".txt",
++    *,
++    strip_comments: str | None = None,
+ ) -> str | None: ...
+ 
+ 
+@@ -842,6 +846,7 @@ def edit(
+     | os.PathLike[str]
+     | cabc.Iterable[str | os.PathLike[str]]
+     | None = None,
++    strip_comments: str | None = None,
+ ) -> None: ...
+ 
+ 
+@@ -855,6 +860,7 @@ def edit(
+     | os.PathLike[str]
+     | cabc.Iterable[str | os.PathLike[str]]
+     | None = None,
++    strip_comments: str | None = None,
+ ) -> str | bytes | bytearray | None:
+     r"""Edits the given text in the defined editor.  If an editor is given
+     (should be the full path to the executable but the regular operating
+@@ -897,6 +903,16 @@ def edit(
+                      be passed as well. Invoke `click.file` once per file
+                      instead if multiple files cannot be managed at once or
+                      editing the files serially is desired.
++    :param strip_comments: if given, a prefix string. Every line of the
++        edited text whose first non-whitespace characters equal this prefix
++        is removed from the result, and other lines are kept verbatim. If
++        nothing but whitespace remains, `None` is returned as if the user
++        had not saved. Not supported for ``bytes`` text, which raises
++        :exc:`TypeError`. Defaults to `None`, which returns the text
++        unchanged.
++
++    .. versionchanged:: 8.5.0
++        Added the ``strip_comments`` parameter.
+ 
+     .. versionchanged:: 8.2.0
+         ``filename`` now accepts any ``Iterable[str]`` in addition to a ``str``
+@@ -908,10 +924,33 @@ def edit(
+     """
+     from ._termui_impl import Editor
+ 
++    if strip_comments is not None and isinstance(text, bytes):
++        raise TypeError("'strip_comments' cannot be used with bytes text.")
++
+     ed = Editor(editor=editor, env=env, require_save=require_save, extension=extension)
+ 
+     if filename is None:
+-        return ed.edit(text)
++        result = ed.edit(text)
++
++        if strip_comments is None or result is None or not isinstance(result, str):
++            return result
++
++        pieces = result.split("\n")
++        last = len(pieces) - 1
++        kept = []
++
++        for i, line in enumerate(pieces):
++            if line.lstrip().startswith(strip_comments):
++                continue
++
++            kept.append(line + "\n" if i < last else line)
++
++        stripped = "".join(kept)
++
++        if not stripped.strip():
++            return None
++
++        return stripped
+ 
+     if isinstance(filename, (str, os.PathLike)):
+         filename = (filename,)

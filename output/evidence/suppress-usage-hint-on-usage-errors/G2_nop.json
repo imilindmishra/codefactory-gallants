@@ -1,0 +1,211 @@
+{
+ "agent": "nop",
+ "collection_errors": [],
+ "exception": null,
+ "fail_to_pass": {
+  "tests/test_factory_usage_error_style.py::test_r1_command_without_settings_has_default_style": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Context' object has no attribute 'usage_error_style'",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_usage_error_style.py::test_r1_context_accepts_and_stores_style[style-one]": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'usage_error_style'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_usage_error_style.py::test_r1_context_accepts_and_stores_style[style-three]": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'usage_error_style'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_usage_error_style.py::test_r1_context_accepts_and_stores_style[style-two]": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'usage_error_style'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_usage_error_style.py::test_r1_context_settings_supplies_style[from-settings-a]": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'usage_error_style'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_usage_error_style.py::test_r1_context_settings_supplies_style[from-settings-b]": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'usage_error_style'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_usage_error_style.py::test_r1_default_is_full": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Context' object has no attribute 'usage_error_style'",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_usage_error_style.py::test_r2_quiet_style_end_to_end_bad_int": {
+   "kind": "assertion",
+   "message": "assert 1 == 2",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_usage_error_style.py::test_r2_quiet_style_without_help_option": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'usage_error_style'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_usage_error_style.py::test_r2_quiet_style_writes_only_error_to_file": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'usage_error_style'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_usage_error_style.py::test_r2_quiet_style_writes_to_stderr_when_no_file": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'usage_error_style'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_usage_error_style.py::test_r2_random_messages_property": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'usage_error_style'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_usage_error_style.py::test_r3_short_style_end_to_end": {
+   "kind": "assertion",
+   "message": "assert 1 == 2",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_usage_error_style.py::test_r3_short_style_no_help_option_has_no_hint": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'usage_error_style'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_usage_error_style.py::test_r3_short_style_prints_hint_and_error_no_usage": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'usage_error_style'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_usage_error_style.py::test_r3_short_style_uses_longest_help_name": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'usage_error_style'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_usage_error_style.py::test_r4_bad_parameter_keeps_text[quiet-no-hint]": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'usage_error_style'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_usage_error_style.py::test_r4_bad_parameter_keeps_text[short-with-hint]": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'usage_error_style'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_usage_error_style.py::test_r4_missing_parameter_keeps_text[quiet-no-hint]": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'usage_error_style'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_usage_error_style.py::test_r4_missing_parameter_keeps_text[short-with-hint]": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'usage_error_style'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_usage_error_style.py::test_r4_missing_required_option_end_to_end_quiet": {
+   "kind": "assertion",
+   "message": "assert 1 == 2",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_usage_error_style.py::test_r4_no_such_option[quiet-no-hint]": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'usage_error_style'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_usage_error_style.py::test_r4_no_such_option[short-with-hint]": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'usage_error_style'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_usage_error_style.py::test_r4_unknown_option_end_to_end_quiet": {
+   "kind": "assertion",
+   "message": "assert 1 == 2",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_usage_error_style.py::test_r5_context_attribute_explicit_override": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'usage_error_style'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_usage_error_style.py::test_r5_context_attribute_inheritance": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'usage_error_style'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_usage_error_style.py::test_r5_explicit_child_value_overrides[child-one]": {
+   "kind": "assertion",
+   "message": "assert 1 == 2",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_usage_error_style.py::test_r5_explicit_child_value_overrides[child-three]": {
+   "kind": "assertion",
+   "message": "assert 1 == 2",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_usage_error_style.py::test_r5_explicit_child_value_overrides[child-two]": {
+   "kind": "assertion",
+   "message": "assert 1 == 2",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_usage_error_style.py::test_r5_subcommand_inherits_quiet_from_group": {
+   "kind": "assertion",
+   "message": "assert 1 == 2",
+   "outcome": "failed",
+   "type": "AssertionError"
+  }
+ },
+ "fail_to_pass_counts": {
+  "failed:assertion": 8,
+  "failed:exception": 20,
+  "failed:missing_symbol": 2
+ },
+ "harbor_exit_code": 0,
+ "junit_found": true,
+ "label": "G2 nop",
+ "pass_to_pass_counts": {
+  "passed": 2387
+ },
+ "pass_to_pass_not_passed": {},
+ "provenance": {
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "generated_by": "live",
+  "package": "suppress-usage-hint-on-usage-errors",
+  "package_sha256": "9aebf5fb8aa49fdde617abdc305f1024fa24c03aa383de3d3cb75c85cc028730"
+ },
+ "reported_ids_sha256": "64a2f135a5240835ca3a24ee7f6a5916ed086d60c12eed7eecd125a424728d7c",
+ "reward": 0.0,
+ "reward_consistent": true,
+ "reward_recomputed": 0.0,
+ "task": "suppress-usage-hint-on-usage-errors"
+}

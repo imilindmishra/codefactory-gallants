@@ -1,0 +1,1539 @@
+{
+ "baseline": {
+  "tests/test_factory_help_headings.py::test_r1_all_keys_optional[all-keys]": "passed",
+  "tests/test_factory_help_headings.py::test_r1_all_keys_optional[empty]": "passed",
+  "tests/test_factory_help_headings.py::test_r1_all_keys_optional[one-key]": "passed",
+  "tests/test_factory_help_headings.py::test_r1_all_keys_optional[two-keys]": "passed",
+  "tests/test_factory_help_headings.py::test_r1_attribute_stored_on_context": "passed",
+  "tests/test_factory_help_headings.py::test_r1_context_settings_reach_context": "passed",
+  "tests/test_factory_help_headings.py::test_r2_no_extra_colon_added": "passed",
+  "tests/test_factory_help_headings.py::test_r2_options_heading_replaced": "passed",
+  "tests/test_factory_help_headings.py::test_r2_r5_property_random_headings": "passed",
+  "tests/test_factory_help_headings.py::test_r3_arguments_heading_replaced": "passed",
+  "tests/test_factory_help_headings.py::test_r3_no_extra_colon_added": "passed",
+  "tests/test_factory_help_headings.py::test_r4_commands_heading_replaced": "passed",
+  "tests/test_factory_help_headings.py::test_r4_no_extra_colon_added": "passed",
+  "tests/test_factory_help_headings.py::test_r5_group_usage": "passed",
+  "tests/test_factory_help_headings.py::test_r5_usage_in_get_usage_and_single_space": "passed",
+  "tests/test_factory_help_headings.py::test_r5_usage_replaced": "passed",
+  "tests/test_factory_help_headings.py::test_r6_raised_through_context_settings": "passed",
+  "tests/test_factory_help_headings.py::test_r6_unknown_key_raises[capitalised]": "passed",
+  "tests/test_factory_help_headings.py::test_r6_unknown_key_raises[epilog]": "passed",
+  "tests/test_factory_help_headings.py::test_r6_unknown_key_raises[singular-command]": "passed",
+  "tests/test_factory_help_headings.py::test_r6_unknown_key_raises[singular-option]": "passed",
+  "tests/test_factory_help_headings.py::test_r6_unknown_key_raises[unknown-word]": "passed",
+  "tests/test_factory_help_headings.py::test_r6_valid_plus_invalid_names_offender": "passed",
+  "tests/test_factory_help_headings.py::test_r7_child_context_inherits": "passed",
+  "tests/test_factory_help_headings.py::test_r7_child_own_value_wins": "passed",
+  "tests/test_factory_help_headings.py::test_r7_subcommand_help_uses_parent_headings": "passed",
+  "tests/test_factory_help_headings.py::test_r8_defaults_unchanged_for_command": "passed",
+  "tests/test_factory_help_headings.py::test_r8_empty_dict_identical_to_unset": "passed",
+  "tests/test_factory_help_headings.py::test_r8_missing_keys_keep_defaults": "passed"
+ },
+ "mutants": [
+  {
+   "col": 0,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -123,3 +123,3 @@\n \n-_HELP_HEADING_KEYS = (\"usage\", \"options\", \"arguments\", \"commands\")\n+pass\n \n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m001",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_help_headings.py::test_r1_all_keys_optional[all-keys]",
+    "tests/test_factory_help_headings.py::test_r1_all_keys_optional[one-key]",
+    "tests/test_factory_help_headings.py::test_r1_all_keys_optional[two-keys]",
+    "tests/test_factory_help_headings.py::test_r1_attribute_stored_on_context",
+    "tests/test_factory_help_headings.py::test_r1_context_settings_reach_context",
+    "tests/test_factory_help_headings.py::test_r2_no_extra_colon_added",
+    "tests/test_factory_help_headings.py::test_r2_options_heading_replaced",
+    "tests/test_factory_help_headings.py::test_r2_r5_property_random_headings",
+    "tests/test_factory_help_headings.py::test_r3_arguments_heading_replaced",
+    "tests/test_factory_help_headings.py::test_r3_no_extra_colon_added",
+    "tests/test_factory_help_headings.py::test_r4_commands_heading_replaced",
+    "tests/test_factory_help_headings.py::test_r4_no_extra_colon_added",
+    "tests/test_factory_help_headings.py::test_r5_group_usage",
+    "tests/test_factory_help_headings.py::test_r5_usage_in_get_usage_and_single_space",
+    "tests/test_factory_help_headings.py::test_r5_usage_replaced",
+    "tests/test_factory_help_headings.py::test_r6_raised_through_context_settings",
+    "tests/test_factory_help_headings.py::test_r6_unknown_key_raises[capitalised]",
+    "tests/test_factory_help_headings.py::test_r6_unknown_key_raises[epilog]",
+    "tests/test_factory_help_headings.py::test_r6_unknown_key_raises[singular-command]",
+    "tests/test_factory_help_headings.py::test_r6_unknown_key_raises[singular-option]",
+    "tests/test_factory_help_headings.py::test_r6_unknown_key_raises[unknown-word]",
+    "tests/test_factory_help_headings.py::test_r6_valid_plus_invalid_names_offender",
+    "tests/test_factory_help_headings.py::test_r7_child_context_inherits",
+    "tests/test_factory_help_headings.py::test_r7_child_own_value_wins",
+    "tests/test_factory_help_headings.py::test_r7_subcommand_help_uses_parent_headings"
+   ],
+   "line": 124,
+   "mutated": "pass",
+   "original": "_HELP_HEADING_KEYS = (\"usage\", \"options\", \"arguments\", \"commands\")",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 22,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -123,3 +123,3 @@\n \n-_HELP_HEADING_KEYS = (\"usage\", \"options\", \"arguments\", \"commands\")\n+_HELP_HEADING_KEYS = ('', \"options\", \"arguments\", \"commands\")\n \n",
+   "equivalent": null,
+   "family": "constant_swap",
+   "id": "m002",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_help_headings.py::test_r1_all_keys_optional[all-keys]",
+    "tests/test_factory_help_headings.py::test_r1_all_keys_optional[one-key]",
+    "tests/test_factory_help_headings.py::test_r1_context_settings_reach_context",
+    "tests/test_factory_help_headings.py::test_r2_r5_property_random_headings",
+    "tests/test_factory_help_headings.py::test_r5_group_usage",
+    "tests/test_factory_help_headings.py::test_r5_usage_in_get_usage_and_single_space",
+    "tests/test_factory_help_headings.py::test_r5_usage_replaced",
+    "tests/test_factory_help_headings.py::test_r7_subcommand_help_uses_parent_headings"
+   ],
+   "line": 124,
+   "mutated": "''",
+   "original": "\"usage\"",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 31,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -123,3 +123,3 @@\n \n-_HELP_HEADING_KEYS = (\"usage\", \"options\", \"arguments\", \"commands\")\n+_HELP_HEADING_KEYS = (\"usage\", '', \"arguments\", \"commands\")\n \n",
+   "equivalent": null,
+   "family": "constant_swap",
+   "id": "m003",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_help_headings.py::test_r1_all_keys_optional[all-keys]",
+    "tests/test_factory_help_headings.py::test_r1_all_keys_optional[two-keys]",
+    "tests/test_factory_help_headings.py::test_r1_attribute_stored_on_context",
+    "tests/test_factory_help_headings.py::test_r2_no_extra_colon_added",
+    "tests/test_factory_help_headings.py::test_r2_options_heading_replaced",
+    "tests/test_factory_help_headings.py::test_r2_r5_property_random_headings",
+    "tests/test_factory_help_headings.py::test_r6_valid_plus_invalid_names_offender",
+    "tests/test_factory_help_headings.py::test_r7_child_context_inherits",
+    "tests/test_factory_help_headings.py::test_r7_child_own_value_wins",
+    "tests/test_factory_help_headings.py::test_r7_subcommand_help_uses_parent_headings"
+   ],
+   "line": 124,
+   "mutated": "''",
+   "original": "\"options\"",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 42,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -123,3 +123,3 @@\n \n-_HELP_HEADING_KEYS = (\"usage\", \"options\", \"arguments\", \"commands\")\n+_HELP_HEADING_KEYS = (\"usage\", \"options\", '', \"commands\")\n \n",
+   "equivalent": null,
+   "family": "constant_swap",
+   "id": "m004",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_help_headings.py::test_r1_all_keys_optional[all-keys]",
+    "tests/test_factory_help_headings.py::test_r1_all_keys_optional[two-keys]",
+    "tests/test_factory_help_headings.py::test_r2_r5_property_random_headings",
+    "tests/test_factory_help_headings.py::test_r3_arguments_heading_replaced",
+    "tests/test_factory_help_headings.py::test_r3_no_extra_colon_added",
+    "tests/test_factory_help_headings.py::test_r7_subcommand_help_uses_parent_headings"
+   ],
+   "line": 124,
+   "mutated": "''",
+   "original": "\"arguments\"",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 55,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -123,3 +123,3 @@\n \n-_HELP_HEADING_KEYS = (\"usage\", \"options\", \"arguments\", \"commands\")\n+_HELP_HEADING_KEYS = (\"usage\", \"options\", \"arguments\", '')\n \n",
+   "equivalent": null,
+   "family": "constant_swap",
+   "id": "m005",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_help_headings.py::test_r1_all_keys_optional[all-keys]",
+    "tests/test_factory_help_headings.py::test_r1_attribute_stored_on_context",
+    "tests/test_factory_help_headings.py::test_r2_r5_property_random_headings",
+    "tests/test_factory_help_headings.py::test_r4_commands_heading_replaced",
+    "tests/test_factory_help_headings.py::test_r4_no_extra_colon_added"
+   ],
+   "line": 124,
+   "mutated": "''",
+   "original": "\"commands\"",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 4,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -129,8 +129,3 @@\n ) -> AbstractContextManager[None]:\n-    \"\"\"Return a context manager opening a help section.\n-\n-    If ``ctx.help_headings`` has ``key``, its value is used verbatim as the\n-    heading, including its colon. Otherwise the translated ``default``\n-    is used and the formatter adds the colon.\n-    \"\"\"\n+    ''\n     heading = ctx.help_headings.get(key)\n",
+   "equivalent": "docstring",
+   "family": "constant_swap",
+   "id": "m006",
+   "killed": false,
+   "killed_by": [],
+   "line": 130,
+   "mutated": "''",
+   "original": "\"\"\"Return a context manager opening a help section.\n\n    If ``ctx.help_headings`` has ``key``, its value is used verbatim as the\n    heading, including its colon. Otherwise the translated ``default``\n    is used and the formatter adds the colon.\n    \"\"\"",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 4,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -129,8 +129,3 @@\n ) -> AbstractContextManager[None]:\n-    \"\"\"Return a context manager opening a help section.\n-\n-    If ``ctx.help_headings`` has ``key``, its value is used verbatim as the\n-    heading, including its colon. Otherwise the translated ``default``\n-    is used and the formatter adds the colon.\n-    \"\"\"\n+    pass\n     heading = ctx.help_headings.get(key)\n",
+   "equivalent": "docstring",
+   "family": "statement_deletion",
+   "id": "m007",
+   "killed": false,
+   "killed_by": [],
+   "line": 130,
+   "mutated": "pass",
+   "original": "\"\"\"Return a context manager opening a help section.\n\n    If ``ctx.help_headings`` has ``key``, its value is used verbatim as the\n    heading, including its colon. Otherwise the translated ``default``\n    is used and the formatter adds the colon.\n    \"\"\"",
+   "path": "src/click/core.py",
+   "stub": true
+  },
+  {
+   "col": 4,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -135,3 +135,3 @@\n     \"\"\"\n-    heading = ctx.help_headings.get(key)\n+    pass\n \n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m008",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_help_headings.py::test_r2_no_extra_colon_added",
+    "tests/test_factory_help_headings.py::test_r2_options_heading_replaced",
+    "tests/test_factory_help_headings.py::test_r2_r5_property_random_headings",
+    "tests/test_factory_help_headings.py::test_r3_arguments_heading_replaced",
+    "tests/test_factory_help_headings.py::test_r3_no_extra_colon_added",
+    "tests/test_factory_help_headings.py::test_r4_commands_heading_replaced",
+    "tests/test_factory_help_headings.py::test_r4_no_extra_colon_added",
+    "tests/test_factory_help_headings.py::test_r5_group_usage",
+    "tests/test_factory_help_headings.py::test_r5_usage_replaced",
+    "tests/test_factory_help_headings.py::test_r7_subcommand_help_uses_parent_headings",
+    "tests/test_factory_help_headings.py::test_r8_defaults_unchanged_for_command",
+    "tests/test_factory_help_headings.py::test_r8_empty_dict_identical_to_unset",
+    "tests/test_factory_help_headings.py::test_r8_missing_keys_keep_defaults"
+   ],
+   "line": 136,
+   "mutated": "pass",
+   "original": "heading = ctx.help_headings.get(key)",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 4,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -137,3 +137,3 @@\n \n-    if heading is None:\n+    if not heading is None:\n         return formatter.section(default)\n",
+   "equivalent": null,
+   "family": "boolean_negation",
+   "id": "m009",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_help_headings.py::test_r2_no_extra_colon_added",
+    "tests/test_factory_help_headings.py::test_r2_options_heading_replaced",
+    "tests/test_factory_help_headings.py::test_r2_r5_property_random_headings",
+    "tests/test_factory_help_headings.py::test_r3_arguments_heading_replaced",
+    "tests/test_factory_help_headings.py::test_r3_no_extra_colon_added",
+    "tests/test_factory_help_headings.py::test_r4_commands_heading_replaced",
+    "tests/test_factory_help_headings.py::test_r4_no_extra_colon_added",
+    "tests/test_factory_help_headings.py::test_r7_subcommand_help_uses_parent_headings",
+    "tests/test_factory_help_headings.py::test_r8_defaults_unchanged_for_command",
+    "tests/test_factory_help_headings.py::test_r8_empty_dict_identical_to_unset",
+    "tests/test_factory_help_headings.py::test_r8_missing_keys_keep_defaults"
+   ],
+   "line": 138,
+   "mutated": "not heading is None",
+   "original": "heading is None",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 7,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -137,3 +137,3 @@\n \n-    if heading is None:\n+    if heading is not None:\n         return formatter.section(default)\n",
+   "equivalent": null,
+   "family": "comparison_flip",
+   "id": "m010",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_help_headings.py::test_r2_no_extra_colon_added",
+    "tests/test_factory_help_headings.py::test_r2_options_heading_replaced",
+    "tests/test_factory_help_headings.py::test_r2_r5_property_random_headings",
+    "tests/test_factory_help_headings.py::test_r3_arguments_heading_replaced",
+    "tests/test_factory_help_headings.py::test_r3_no_extra_colon_added",
+    "tests/test_factory_help_headings.py::test_r4_commands_heading_replaced",
+    "tests/test_factory_help_headings.py::test_r4_no_extra_colon_added",
+    "tests/test_factory_help_headings.py::test_r7_subcommand_help_uses_parent_headings",
+    "tests/test_factory_help_headings.py::test_r8_defaults_unchanged_for_command",
+    "tests/test_factory_help_headings.py::test_r8_empty_dict_identical_to_unset",
+    "tests/test_factory_help_headings.py::test_r8_missing_keys_keep_defaults"
+   ],
+   "line": 138,
+   "mutated": "heading is not None",
+   "original": "heading is None",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 8,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -138,3 +138,3 @@\n     if heading is None:\n-        return formatter.section(default)\n+        return None\n \n",
+   "equivalent": null,
+   "family": "return_replacement",
+   "id": "m011",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_help_headings.py::test_r2_no_extra_colon_added",
+    "tests/test_factory_help_headings.py::test_r2_options_heading_replaced",
+    "tests/test_factory_help_headings.py::test_r2_r5_property_random_headings",
+    "tests/test_factory_help_headings.py::test_r3_arguments_heading_replaced",
+    "tests/test_factory_help_headings.py::test_r3_no_extra_colon_added",
+    "tests/test_factory_help_headings.py::test_r4_commands_heading_replaced",
+    "tests/test_factory_help_headings.py::test_r4_no_extra_colon_added",
+    "tests/test_factory_help_headings.py::test_r5_group_usage",
+    "tests/test_factory_help_headings.py::test_r5_usage_replaced",
+    "tests/test_factory_help_headings.py::test_r8_defaults_unchanged_for_command",
+    "tests/test_factory_help_headings.py::test_r8_empty_dict_identical_to_unset",
+    "tests/test_factory_help_headings.py::test_r8_missing_keys_keep_defaults"
+   ],
+   "line": 139,
+   "mutated": "return None",
+   "original": "return formatter.section(default)",
+   "path": "src/click/core.py",
+   "stub": true
+  },
+  {
+   "col": 8,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -138,3 +138,3 @@\n     if heading is None:\n-        return formatter.section(default)\n+        pass\n \n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m012",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_help_headings.py::test_r2_options_heading_replaced",
+    "tests/test_factory_help_headings.py::test_r2_r5_property_random_headings",
+    "tests/test_factory_help_headings.py::test_r3_arguments_heading_replaced",
+    "tests/test_factory_help_headings.py::test_r8_defaults_unchanged_for_command",
+    "tests/test_factory_help_headings.py::test_r8_empty_dict_identical_to_unset",
+    "tests/test_factory_help_headings.py::test_r8_missing_keys_keep_defaults"
+   ],
+   "line": 139,
+   "mutated": "pass",
+   "original": "return formatter.section(default)",
+   "path": "src/click/core.py",
+   "stub": true
+  },
+  {
+   "col": 4,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -140,3 +140,3 @@\n \n-    return _literal_section(formatter, heading)\n+    return None\n \n",
+   "equivalent": null,
+   "family": "return_replacement",
+   "id": "m013",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_help_headings.py::test_r2_no_extra_colon_added",
+    "tests/test_factory_help_headings.py::test_r2_options_heading_replaced",
+    "tests/test_factory_help_headings.py::test_r2_r5_property_random_headings",
+    "tests/test_factory_help_headings.py::test_r3_arguments_heading_replaced",
+    "tests/test_factory_help_headings.py::test_r3_no_extra_colon_added",
+    "tests/test_factory_help_headings.py::test_r4_commands_heading_replaced",
+    "tests/test_factory_help_headings.py::test_r4_no_extra_colon_added",
+    "tests/test_factory_help_headings.py::test_r7_subcommand_help_uses_parent_headings"
+   ],
+   "line": 141,
+   "mutated": "return None",
+   "original": "return _literal_section(formatter, heading)",
+   "path": "src/click/core.py",
+   "stub": true
+  },
+  {
+   "col": 4,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -140,3 +140,3 @@\n \n-    return _literal_section(formatter, heading)\n+    pass\n \n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m014",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_help_headings.py::test_r2_no_extra_colon_added",
+    "tests/test_factory_help_headings.py::test_r2_options_heading_replaced",
+    "tests/test_factory_help_headings.py::test_r2_r5_property_random_headings",
+    "tests/test_factory_help_headings.py::test_r3_arguments_heading_replaced",
+    "tests/test_factory_help_headings.py::test_r3_no_extra_colon_added",
+    "tests/test_factory_help_headings.py::test_r4_commands_heading_replaced",
+    "tests/test_factory_help_headings.py::test_r4_no_extra_colon_added",
+    "tests/test_factory_help_headings.py::test_r7_subcommand_help_uses_parent_headings"
+   ],
+   "line": 141,
+   "mutated": "pass",
+   "original": "return _literal_section(formatter, heading)",
+   "path": "src/click/core.py",
+   "stub": true
+  },
+  {
+   "col": 4,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -145,3 +145,3 @@\n def _literal_section(formatter: HelpFormatter, heading: str) -> cabc.Generator[None]:\n-    formatter.write_paragraph()\n+    pass\n     formatter.write(f\"{'':>{formatter.current_indent}}{heading}\\n\")\n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m015",
+   "killed": false,
+   "killed_by": [],
+   "line": 146,
+   "mutated": "pass",
+   "original": "formatter.write_paragraph()",
+   "path": "src/click/core.py",
+   "stub": true
+  },
+  {
+   "col": 4,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -146,3 +146,3 @@\n     formatter.write_paragraph()\n-    formatter.write(f\"{'':>{formatter.current_indent}}{heading}\\n\")\n+    pass\n     formatter.indent()\n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m016",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_help_headings.py::test_r2_no_extra_colon_added",
+    "tests/test_factory_help_headings.py::test_r2_options_heading_replaced",
+    "tests/test_factory_help_headings.py::test_r2_r5_property_random_headings",
+    "tests/test_factory_help_headings.py::test_r3_arguments_heading_replaced",
+    "tests/test_factory_help_headings.py::test_r3_no_extra_colon_added",
+    "tests/test_factory_help_headings.py::test_r4_commands_heading_replaced",
+    "tests/test_factory_help_headings.py::test_r4_no_extra_colon_added",
+    "tests/test_factory_help_headings.py::test_r7_subcommand_help_uses_parent_headings"
+   ],
+   "line": 147,
+   "mutated": "pass",
+   "original": "formatter.write(f\"{'':>{formatter.current_indent}}{heading}\\n\")",
+   "path": "src/click/core.py",
+   "stub": true
+  },
+  {
+   "col": 23,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -146,3 +146,3 @@\n     formatter.write_paragraph()\n-    formatter.write(f\"{'':>{formatter.current_indent}}{heading}\\n\")\n+    formatter.write(f\"{'x':>{formatter.current_indent}}{heading}\\n\")\n     formatter.indent()\n",
+   "equivalent": null,
+   "family": "constant_swap",
+   "id": "m017",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_help_headings.py::test_r2_no_extra_colon_added",
+    "tests/test_factory_help_headings.py::test_r2_options_heading_replaced",
+    "tests/test_factory_help_headings.py::test_r2_r5_property_random_headings",
+    "tests/test_factory_help_headings.py::test_r3_arguments_heading_replaced",
+    "tests/test_factory_help_headings.py::test_r3_no_extra_colon_added",
+    "tests/test_factory_help_headings.py::test_r4_commands_heading_replaced",
+    "tests/test_factory_help_headings.py::test_r4_no_extra_colon_added",
+    "tests/test_factory_help_headings.py::test_r7_subcommand_help_uses_parent_headings"
+   ],
+   "line": 147,
+   "mutated": "'x'",
+   "original": "''",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 26,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -146,3 +146,3 @@\n     formatter.write_paragraph()\n-    formatter.write(f\"{'':>{formatter.current_indent}}{heading}\\n\")\n+    formatter.write(f\"{'':''{formatter.current_indent}}{heading}\\n\")\n     formatter.indent()\n",
+   "equivalent": null,
+   "family": "constant_swap",
+   "id": "m018",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_help_headings.py::test_r2_no_extra_colon_added",
+    "tests/test_factory_help_headings.py::test_r2_options_heading_replaced",
+    "tests/test_factory_help_headings.py::test_r2_r5_property_random_headings",
+    "tests/test_factory_help_headings.py::test_r3_arguments_heading_replaced",
+    "tests/test_factory_help_headings.py::test_r3_no_extra_colon_added",
+    "tests/test_factory_help_headings.py::test_r4_commands_heading_replaced",
+    "tests/test_factory_help_headings.py::test_r4_no_extra_colon_added",
+    "tests/test_factory_help_headings.py::test_r7_subcommand_help_uses_parent_headings"
+   ],
+   "line": 147,
+   "mutated": "''",
+   "original": ">",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 63,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -146,3 +146,3 @@\n     formatter.write_paragraph()\n-    formatter.write(f\"{'':>{formatter.current_indent}}{heading}\\n\")\n+    formatter.write(f\"{'':>{formatter.current_indent}}{heading}''\")\n     formatter.indent()\n",
+   "equivalent": null,
+   "family": "constant_swap",
+   "id": "m019",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_help_headings.py::test_r2_no_extra_colon_added",
+    "tests/test_factory_help_headings.py::test_r2_options_heading_replaced",
+    "tests/test_factory_help_headings.py::test_r2_r5_property_random_headings",
+    "tests/test_factory_help_headings.py::test_r3_arguments_heading_replaced",
+    "tests/test_factory_help_headings.py::test_r3_no_extra_colon_added",
+    "tests/test_factory_help_headings.py::test_r4_commands_heading_replaced",
+    "tests/test_factory_help_headings.py::test_r4_no_extra_colon_added",
+    "tests/test_factory_help_headings.py::test_r7_subcommand_help_uses_parent_headings"
+   ],
+   "line": 147,
+   "mutated": "''",
+   "original": "\\n",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 4,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -147,3 +147,3 @@\n     formatter.write(f\"{'':>{formatter.current_indent}}{heading}\\n\")\n-    formatter.indent()\n+    pass\n     try:\n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m020",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_help_headings.py::test_r2_options_heading_replaced",
+    "tests/test_factory_help_headings.py::test_r2_r5_property_random_headings",
+    "tests/test_factory_help_headings.py::test_r3_arguments_heading_replaced",
+    "tests/test_factory_help_headings.py::test_r3_no_extra_colon_added",
+    "tests/test_factory_help_headings.py::test_r4_commands_heading_replaced",
+    "tests/test_factory_help_headings.py::test_r7_subcommand_help_uses_parent_headings"
+   ],
+   "line": 148,
+   "mutated": "pass",
+   "original": "formatter.indent()",
+   "path": "src/click/core.py",
+   "stub": true
+  },
+  {
+   "col": 8,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -149,3 +149,3 @@\n     try:\n-        yield\n+        pass\n     finally:\n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m021",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_help_headings.py::test_r2_no_extra_colon_added",
+    "tests/test_factory_help_headings.py::test_r2_options_heading_replaced",
+    "tests/test_factory_help_headings.py::test_r2_r5_property_random_headings",
+    "tests/test_factory_help_headings.py::test_r3_arguments_heading_replaced",
+    "tests/test_factory_help_headings.py::test_r3_no_extra_colon_added",
+    "tests/test_factory_help_headings.py::test_r4_commands_heading_replaced",
+    "tests/test_factory_help_headings.py::test_r4_no_extra_colon_added",
+    "tests/test_factory_help_headings.py::test_r7_subcommand_help_uses_parent_headings"
+   ],
+   "line": 150,
+   "mutated": "pass",
+   "original": "yield",
+   "path": "src/click/core.py",
+   "stub": true
+  },
+  {
+   "col": 8,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -151,3 +151,3 @@\n     finally:\n-        formatter.dedent()\n+        pass\n \n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m022",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_help_headings.py::test_r2_r5_property_random_headings",
+    "tests/test_factory_help_headings.py::test_r7_subcommand_help_uses_parent_headings"
+   ],
+   "line": 152,
+   "mutated": "pass",
+   "original": "formatter.dedent()",
+   "path": "src/click/core.py",
+   "stub": true
+  },
+  {
+   "col": 4,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -372,3 +372,3 @@\n     help_option_names: list[str]\n-    help_headings: dict[str, str]\n+    pass\n     token_normalize_func: t.Callable[[str], str] | None\n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m023",
+   "killed": false,
+   "killed_by": [],
+   "line": 373,
+   "mutated": "pass",
+   "original": "help_headings: dict[str, str]",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 8,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -506,3 +506,3 @@\n \n-        if help_headings is None:\n+        if not help_headings is None:\n             if parent is not None:\n",
+   "equivalent": null,
+   "family": "boolean_negation",
+   "id": "m024",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_help_headings.py::test_r1_all_keys_optional[all-keys]",
+    "tests/test_factory_help_headings.py::test_r1_all_keys_optional[one-key]",
+    "tests/test_factory_help_headings.py::test_r1_all_keys_optional[two-keys]",
+    "tests/test_factory_help_headings.py::test_r1_attribute_stored_on_context",
+    "tests/test_factory_help_headings.py::test_r1_context_settings_reach_context",
+    "tests/test_factory_help_headings.py::test_r2_no_extra_colon_added",
+    "tests/test_factory_help_headings.py::test_r2_options_heading_replaced",
+    "tests/test_factory_help_headings.py::test_r2_r5_property_random_headings",
+    "tests/test_factory_help_headings.py::test_r3_arguments_heading_replaced",
+    "tests/test_factory_help_headings.py::test_r3_no_extra_colon_added",
+    "tests/test_factory_help_headings.py::test_r4_commands_heading_replaced",
+    "tests/test_factory_help_headings.py::test_r4_no_extra_colon_added",
+    "tests/test_factory_help_headings.py::test_r5_group_usage",
+    "tests/test_factory_help_headings.py::test_r5_usage_in_get_usage_and_single_space",
+    "tests/test_factory_help_headings.py::test_r5_usage_replaced",
+    "tests/test_factory_help_headings.py::test_r6_raised_through_context_settings",
+    "tests/test_factory_help_headings.py::test_r6_unknown_key_raises[capitalised]",
+    "tests/test_factory_help_headings.py::test_r6_unknown_key_raises[epilog]",
+    "tests/test_factory_help_headings.py::test_r6_unknown_key_raises[singular-command]",
+    "tests/test_factory_help_headings.py::test_r6_unknown_key_raises[singular-option]",
+    "tests/test_factory_help_headings.py::test_r6_unknown_key_raises[unknown-word]",
+    "tests/test_factory_help_headings.py::test_r6_valid_plus_invalid_names_offender",
+    "tests/test_factory_help_headings.py::test_r7_child_context_inherits",
+    "tests/test_factory_help_headings.py::test_r7_child_own_value_wins",
+    "tests/test_factory_help_headings.py::test_r7_subcommand_help_uses_parent_headings",
+    "tests/test_factory_help_headings.py::test_r8_defaults_unchanged_for_command",
+    "tests/test_factory_help_headings.py::test_r8_empty_dict_identical_to_unset",
+    "tests/test_factory_help_headings.py::test_r8_missing_keys_keep_defaults"
+   ],
+   "line": 507,
+   "mutated": "not help_headings is None",
+   "original": "help_headings is None",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 11,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -506,3 +506,3 @@\n \n-        if help_headings is None:\n+        if help_headings is not None:\n             if parent is not None:\n",
+   "equivalent": null,
+   "family": "comparison_flip",
+   "id": "m025",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_help_headings.py::test_r1_all_keys_optional[all-keys]",
+    "tests/test_factory_help_headings.py::test_r1_all_keys_optional[one-key]",
+    "tests/test_factory_help_headings.py::test_r1_all_keys_optional[two-keys]",
+    "tests/test_factory_help_headings.py::test_r1_attribute_stored_on_context",
+    "tests/test_factory_help_headings.py::test_r1_context_settings_reach_context",
+    "tests/test_factory_help_headings.py::test_r2_no_extra_colon_added",
+    "tests/test_factory_help_headings.py::test_r2_options_heading_replaced",
+    "tests/test_factory_help_headings.py::test_r2_r5_property_random_headings",
+    "tests/test_factory_help_headings.py::test_r3_arguments_heading_replaced",
+    "tests/test_factory_help_headings.py::test_r3_no_extra_colon_added",
+    "tests/test_factory_help_headings.py::test_r4_commands_heading_replaced",
+    "tests/test_factory_help_headings.py::test_r4_no_extra_colon_added",
+    "tests/test_factory_help_headings.py::test_r5_group_usage",
+    "tests/test_factory_help_headings.py::test_r5_usage_in_get_usage_and_single_space",
+    "tests/test_factory_help_headings.py::test_r5_usage_replaced",
+    "tests/test_factory_help_headings.py::test_r6_raised_through_context_settings",
+    "tests/test_factory_help_headings.py::test_r6_unknown_key_raises[capitalised]",
+    "tests/test_factory_help_headings.py::test_r6_unknown_key_raises[epilog]",
+    "tests/test_factory_help_headings.py::test_r6_unknown_key_raises[singular-command]",
+    "tests/test_factory_help_headings.py::test_r6_unknown_key_raises[singular-option]",
+    "tests/test_factory_help_headings.py::test_r6_unknown_key_raises[unknown-word]",
+    "tests/test_factory_help_headings.py::test_r6_valid_plus_invalid_names_offender",
+    "tests/test_factory_help_headings.py::test_r7_child_context_inherits",
+    "tests/test_factory_help_headings.py::test_r7_child_own_value_wins",
+    "tests/test_factory_help_headings.py::test_r7_subcommand_help_uses_parent_headings",
+    "tests/test_factory_help_headings.py::test_r8_defaults_unchanged_for_command",
+    "tests/test_factory_help_headings.py::test_r8_empty_dict_identical_to_unset",
+    "tests/test_factory_help_headings.py::test_r8_missing_keys_keep_defaults"
+   ],
+   "line": 507,
+   "mutated": "help_headings is not None",
+   "original": "help_headings is None",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 12,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -507,3 +507,3 @@\n         if help_headings is None:\n-            if parent is not None:\n+            if not parent is not None:\n                 help_headings = parent.help_headings\n",
+   "equivalent": null,
+   "family": "boolean_negation",
+   "id": "m026",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_help_headings.py::test_r2_r5_property_random_headings",
+    "tests/test_factory_help_headings.py::test_r7_child_context_inherits",
+    "tests/test_factory_help_headings.py::test_r7_subcommand_help_uses_parent_headings",
+    "tests/test_factory_help_headings.py::test_r8_defaults_unchanged_for_command",
+    "tests/test_factory_help_headings.py::test_r8_empty_dict_identical_to_unset",
+    "tests/test_factory_help_headings.py::test_r8_missing_keys_keep_defaults"
+   ],
+   "line": 508,
+   "mutated": "not parent is not None",
+   "original": "parent is not None",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 15,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -507,3 +507,3 @@\n         if help_headings is None:\n-            if parent is not None:\n+            if parent is None:\n                 help_headings = parent.help_headings\n",
+   "equivalent": null,
+   "family": "comparison_flip",
+   "id": "m027",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_help_headings.py::test_r2_r5_property_random_headings",
+    "tests/test_factory_help_headings.py::test_r7_child_context_inherits",
+    "tests/test_factory_help_headings.py::test_r7_subcommand_help_uses_parent_headings",
+    "tests/test_factory_help_headings.py::test_r8_defaults_unchanged_for_command",
+    "tests/test_factory_help_headings.py::test_r8_empty_dict_identical_to_unset",
+    "tests/test_factory_help_headings.py::test_r8_missing_keys_keep_defaults"
+   ],
+   "line": 508,
+   "mutated": "parent is None",
+   "original": "parent is not None",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 16,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -508,3 +508,3 @@\n             if parent is not None:\n-                help_headings = parent.help_headings\n+                pass\n             else:\n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m028",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_help_headings.py::test_r2_r5_property_random_headings",
+    "tests/test_factory_help_headings.py::test_r7_child_context_inherits",
+    "tests/test_factory_help_headings.py::test_r7_subcommand_help_uses_parent_headings"
+   ],
+   "line": 509,
+   "mutated": "pass",
+   "original": "help_headings = parent.help_headings",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 16,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -510,3 +510,3 @@\n             else:\n-                help_headings = {}\n+                pass\n         else:\n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m029",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_help_headings.py::test_r8_defaults_unchanged_for_command",
+    "tests/test_factory_help_headings.py::test_r8_empty_dict_identical_to_unset",
+    "tests/test_factory_help_headings.py::test_r8_missing_keys_keep_defaults"
+   ],
+   "line": 511,
+   "mutated": "pass",
+   "original": "help_headings = {}",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 16,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -513,3 +513,3 @@\n             for key in help_headings:\n-                if key not in _HELP_HEADING_KEYS:\n+                if not key not in _HELP_HEADING_KEYS:\n                     raise ValueError(\n",
+   "equivalent": null,
+   "family": "boolean_negation",
+   "id": "m030",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_help_headings.py::test_r1_all_keys_optional[all-keys]",
+    "tests/test_factory_help_headings.py::test_r1_all_keys_optional[one-key]",
+    "tests/test_factory_help_headings.py::test_r1_all_keys_optional[two-keys]",
+    "tests/test_factory_help_headings.py::test_r1_attribute_stored_on_context",
+    "tests/test_factory_help_headings.py::test_r1_context_settings_reach_context",
+    "tests/test_factory_help_headings.py::test_r2_no_extra_colon_added",
+    "tests/test_factory_help_headings.py::test_r2_options_heading_replaced",
+    "tests/test_factory_help_headings.py::test_r2_r5_property_random_headings",
+    "tests/test_factory_help_headings.py::test_r3_arguments_heading_replaced",
+    "tests/test_factory_help_headings.py::test_r3_no_extra_colon_added",
+    "tests/test_factory_help_headings.py::test_r4_commands_heading_replaced",
+    "tests/test_factory_help_headings.py::test_r4_no_extra_colon_added",
+    "tests/test_factory_help_headings.py::test_r5_group_usage",
+    "tests/test_factory_help_headings.py::test_r5_usage_in_get_usage_and_single_space",
+    "tests/test_factory_help_headings.py::test_r5_usage_replaced",
+    "tests/test_factory_help_headings.py::test_r6_raised_through_context_settings",
+    "tests/test_factory_help_headings.py::test_r6_unknown_key_raises[capitalised]",
+    "tests/test_factory_help_headings.py::test_r6_unknown_key_raises[epilog]",
+    "tests/test_factory_help_headings.py::test_r6_unknown_key_raises[singular-command]",
+    "tests/test_factory_help_headings.py::test_r6_unknown_key_raises[singular-option]",
+    "tests/test_factory_help_headings.py::test_r6_unknown_key_raises[unknown-word]",
+    "tests/test_factory_help_headings.py::test_r6_valid_plus_invalid_names_offender",
+    "tests/test_factory_help_headings.py::test_r7_child_context_inherits",
+    "tests/test_factory_help_headings.py::test_r7_child_own_value_wins",
+    "tests/test_factory_help_headings.py::test_r7_subcommand_help_uses_parent_headings"
+   ],
+   "line": 514,
+   "mutated": "not key not in _HELP_HEADING_KEYS",
+   "original": "key not in _HELP_HEADING_KEYS",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 19,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -513,3 +513,3 @@\n             for key in help_headings:\n-                if key not in _HELP_HEADING_KEYS:\n+                if key in _HELP_HEADING_KEYS:\n                     raise ValueError(\n",
+   "equivalent": null,
+   "family": "comparison_flip",
+   "id": "m031",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_help_headings.py::test_r1_all_keys_optional[all-keys]",
+    "tests/test_factory_help_headings.py::test_r1_all_keys_optional[one-key]",
+    "tests/test_factory_help_headings.py::test_r1_all_keys_optional[two-keys]",
+    "tests/test_factory_help_headings.py::test_r1_attribute_stored_on_context",
+    "tests/test_factory_help_headings.py::test_r1_context_settings_reach_context",
+    "tests/test_factory_help_headings.py::test_r2_no_extra_colon_added",
+    "tests/test_factory_help_headings.py::test_r2_options_heading_replaced",
+    "tests/test_factory_help_headings.py::test_r2_r5_property_random_headings",
+    "tests/test_factory_help_headings.py::test_r3_arguments_heading_replaced",
+    "tests/test_factory_help_headings.py::test_r3_no_extra_colon_added",
+    "tests/test_factory_help_headings.py::test_r4_commands_heading_replaced",
+    "tests/test_factory_help_headings.py::test_r4_no_extra_colon_added",
+    "tests/test_factory_help_headings.py::test_r5_group_usage",
+    "tests/test_factory_help_headings.py::test_r5_usage_in_get_usage_and_single_space",
+    "tests/test_factory_help_headings.py::test_r5_usage_replaced",
+    "tests/test_factory_help_headings.py::test_r6_raised_through_context_settings",
+    "tests/test_factory_help_headings.py::test_r6_unknown_key_raises[capitalised]",
+    "tests/test_factory_help_headings.py::test_r6_unknown_key_raises[epilog]",
+    "tests/test_factory_help_headings.py::test_r6_unknown_key_raises[singular-command]",
+    "tests/test_factory_help_headings.py::test_r6_unknown_key_raises[singular-option]",
+    "tests/test_factory_help_headings.py::test_r6_unknown_key_raises[unknown-word]",
+    "tests/test_factory_help_headings.py::test_r6_valid_plus_invalid_names_offender",
+    "tests/test_factory_help_headings.py::test_r7_child_context_inherits",
+    "tests/test_factory_help_headings.py::test_r7_child_own_value_wins",
+    "tests/test_factory_help_headings.py::test_r7_subcommand_help_uses_parent_headings"
+   ],
+   "line": 514,
+   "mutated": "key in _HELP_HEADING_KEYS",
+   "original": "key not in _HELP_HEADING_KEYS",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 20,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -514,6 +514,3 @@\n                 if key not in _HELP_HEADING_KEYS:\n-                    raise ValueError(\n-                        f\"Unknown help heading key {key!r}. Valid keys are\"\n-                        f\" {', '.join(repr(k) for k in _HELP_HEADING_KEYS)}.\"\n-                    )\n+                    raise RuntimeError(f\"Unknown help heading key {key!r}. Valid keys are {', '.join((repr(k) for k in _HELP_HEADING_KEYS))}.\")\n \n",
+   "equivalent": null,
+   "family": "exception_swap",
+   "id": "m032",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_help_headings.py::test_r6_raised_through_context_settings",
+    "tests/test_factory_help_headings.py::test_r6_unknown_key_raises[capitalised]",
+    "tests/test_factory_help_headings.py::test_r6_unknown_key_raises[epilog]",
+    "tests/test_factory_help_headings.py::test_r6_unknown_key_raises[singular-command]",
+    "tests/test_factory_help_headings.py::test_r6_unknown_key_raises[singular-option]",
+    "tests/test_factory_help_headings.py::test_r6_unknown_key_raises[unknown-word]",
+    "tests/test_factory_help_headings.py::test_r6_valid_plus_invalid_names_offender"
+   ],
+   "line": 515,
+   "mutated": "raise RuntimeError(f\"Unknown help heading key {key!r}. Valid keys are {', '.join((repr(k) for k in _HELP_HEADING_KEYS))}.\")",
+   "original": "raise ValueError(\n                        f\"Unknown help heading key {key!r}. Valid keys are\"\n                        f\" {', '.join(repr(k) for k in _HELP_HEADING_KEYS)}.\"\n                    )",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 20,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -514,6 +514,3 @@\n                 if key not in _HELP_HEADING_KEYS:\n-                    raise ValueError(\n-                        f\"Unknown help heading key {key!r}. Valid keys are\"\n-                        f\" {', '.join(repr(k) for k in _HELP_HEADING_KEYS)}.\"\n-                    )\n+                    pass\n \n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m033",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_help_headings.py::test_r6_raised_through_context_settings",
+    "tests/test_factory_help_headings.py::test_r6_unknown_key_raises[capitalised]",
+    "tests/test_factory_help_headings.py::test_r6_unknown_key_raises[epilog]",
+    "tests/test_factory_help_headings.py::test_r6_unknown_key_raises[singular-command]",
+    "tests/test_factory_help_headings.py::test_r6_unknown_key_raises[singular-option]",
+    "tests/test_factory_help_headings.py::test_r6_unknown_key_raises[unknown-word]",
+    "tests/test_factory_help_headings.py::test_r6_valid_plus_invalid_names_offender"
+   ],
+   "line": 515,
+   "mutated": "pass",
+   "original": "raise ValueError(\n                        f\"Unknown help heading key {key!r}. Valid keys are\"\n                        f\" {', '.join(repr(k) for k in _HELP_HEADING_KEYS)}.\"\n                    )",
+   "path": "src/click/core.py",
+   "stub": true
+  },
+  {
+   "col": 26,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -515,3 +515,3 @@\n                     raise ValueError(\n-                        f\"Unknown help heading key {key!r}. Valid keys are\"\n+                        f\"''{key!r}. Valid keys are\"\n                         f\" {', '.join(repr(k) for k in _HELP_HEADING_KEYS)}.\"\n",
+   "equivalent": null,
+   "family": "constant_swap",
+   "id": "m034",
+   "killed": false,
+   "killed_by": [],
+   "line": 516,
+   "mutated": "''",
+   "original": "Unknown help heading key ",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 58,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -515,4 +515,3 @@\n                     raise ValueError(\n-                        f\"Unknown help heading key {key!r}. Valid keys are\"\n-                        f\" {', '.join(repr(k) for k in _HELP_HEADING_KEYS)}.\"\n+                        f\"Unknown help heading key {key!r}''{', '.join(repr(k) for k in _HELP_HEADING_KEYS)}.\"\n                     )\n",
+   "equivalent": null,
+   "family": "constant_swap",
+   "id": "m035",
+   "killed": false,
+   "killed_by": [],
+   "line": 516,
+   "mutated": "''",
+   "original": ". Valid keys are\"\n                        f\" ",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 28,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -516,3 +516,3 @@\n                         f\"Unknown help heading key {key!r}. Valid keys are\"\n-                        f\" {', '.join(repr(k) for k in _HELP_HEADING_KEYS)}.\"\n+                        f\" {''.join(repr(k) for k in _HELP_HEADING_KEYS)}.\"\n                     )\n",
+   "equivalent": null,
+   "family": "constant_swap",
+   "id": "m036",
+   "killed": false,
+   "killed_by": [],
+   "line": 517,
+   "mutated": "''",
+   "original": "', '",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 75,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -516,3 +516,3 @@\n                         f\"Unknown help heading key {key!r}. Valid keys are\"\n-                        f\" {', '.join(repr(k) for k in _HELP_HEADING_KEYS)}.\"\n+                        f\" {', '.join(repr(k) for k in _HELP_HEADING_KEYS)}''\"\n                     )\n",
+   "equivalent": null,
+   "family": "constant_swap",
+   "id": "m037",
+   "killed": false,
+   "killed_by": [],
+   "line": 517,
+   "mutated": "''",
+   "original": ".",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 8,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -520,3 +520,3 @@\n         #: Overrides for the headings of the help output.\n-        self.help_headings = help_headings\n+        pass\n \n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m038",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_help_headings.py::test_r1_all_keys_optional[all-keys]",
+    "tests/test_factory_help_headings.py::test_r1_all_keys_optional[empty]",
+    "tests/test_factory_help_headings.py::test_r1_all_keys_optional[one-key]",
+    "tests/test_factory_help_headings.py::test_r1_all_keys_optional[two-keys]",
+    "tests/test_factory_help_headings.py::test_r1_attribute_stored_on_context",
+    "tests/test_factory_help_headings.py::test_r1_context_settings_reach_context",
+    "tests/test_factory_help_headings.py::test_r2_no_extra_colon_added",
+    "tests/test_factory_help_headings.py::test_r2_options_heading_replaced",
+    "tests/test_factory_help_headings.py::test_r2_r5_property_random_headings",
+    "tests/test_factory_help_headings.py::test_r3_arguments_heading_replaced",
+    "tests/test_factory_help_headings.py::test_r3_no_extra_colon_added",
+    "tests/test_factory_help_headings.py::test_r4_commands_heading_replaced",
+    "tests/test_factory_help_headings.py::test_r4_no_extra_colon_added",
+    "tests/test_factory_help_headings.py::test_r5_group_usage",
+    "tests/test_factory_help_headings.py::test_r5_usage_in_get_usage_and_single_space",
+    "tests/test_factory_help_headings.py::test_r5_usage_replaced",
+    "tests/test_factory_help_headings.py::test_r7_child_context_inherits",
+    "tests/test_factory_help_headings.py::test_r7_child_own_value_wins",
+    "tests/test_factory_help_headings.py::test_r7_subcommand_help_uses_parent_headings",
+    "tests/test_factory_help_headings.py::test_r8_defaults_unchanged_for_command",
+    "tests/test_factory_help_headings.py::test_r8_empty_dict_identical_to_unset",
+    "tests/test_factory_help_headings.py::test_r8_missing_keys_keep_defaults"
+   ],
+   "line": 521,
+   "mutated": "pass",
+   "original": "self.help_headings = help_headings",
+   "path": "src/click/core.py",
+   "stub": true
+  },
+  {
+   "col": 8,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1221,3 +1221,3 @@\n         pieces = self.collect_usage_pieces(ctx)\n-        usage_heading = ctx.help_headings.get(\"usage\")\n+        pass\n \n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m039",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_help_headings.py::test_r2_no_extra_colon_added",
+    "tests/test_factory_help_headings.py::test_r2_options_heading_replaced",
+    "tests/test_factory_help_headings.py::test_r2_r5_property_random_headings",
+    "tests/test_factory_help_headings.py::test_r3_arguments_heading_replaced",
+    "tests/test_factory_help_headings.py::test_r3_no_extra_colon_added",
+    "tests/test_factory_help_headings.py::test_r4_commands_heading_replaced",
+    "tests/test_factory_help_headings.py::test_r4_no_extra_colon_added",
+    "tests/test_factory_help_headings.py::test_r5_group_usage",
+    "tests/test_factory_help_headings.py::test_r5_usage_in_get_usage_and_single_space",
+    "tests/test_factory_help_headings.py::test_r5_usage_replaced",
+    "tests/test_factory_help_headings.py::test_r7_subcommand_help_uses_parent_headings",
+    "tests/test_factory_help_headings.py::test_r8_defaults_unchanged_for_command",
+    "tests/test_factory_help_headings.py::test_r8_empty_dict_identical_to_unset",
+    "tests/test_factory_help_headings.py::test_r8_missing_keys_keep_defaults"
+   ],
+   "line": 1222,
+   "mutated": "pass",
+   "original": "usage_heading = ctx.help_headings.get(\"usage\")",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 46,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1221,3 +1221,3 @@\n         pieces = self.collect_usage_pieces(ctx)\n-        usage_heading = ctx.help_headings.get(\"usage\")\n+        usage_heading = ctx.help_headings.get('')\n \n",
+   "equivalent": null,
+   "family": "constant_swap",
+   "id": "m040",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_help_headings.py::test_r2_r5_property_random_headings",
+    "tests/test_factory_help_headings.py::test_r5_group_usage",
+    "tests/test_factory_help_headings.py::test_r5_usage_in_get_usage_and_single_space",
+    "tests/test_factory_help_headings.py::test_r5_usage_replaced",
+    "tests/test_factory_help_headings.py::test_r7_subcommand_help_uses_parent_headings"
+   ],
+   "line": 1222,
+   "mutated": "''",
+   "original": "\"usage\"",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 8,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1223,3 +1223,3 @@\n \n-        if usage_heading is None:\n+        if not usage_heading is None:\n             formatter.write_usage(ctx.command_path, \" \".join(pieces))\n",
+   "equivalent": null,
+   "family": "boolean_negation",
+   "id": "m041",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_help_headings.py::test_r2_options_heading_replaced",
+    "tests/test_factory_help_headings.py::test_r2_r5_property_random_headings",
+    "tests/test_factory_help_headings.py::test_r5_group_usage",
+    "tests/test_factory_help_headings.py::test_r5_usage_in_get_usage_and_single_space",
+    "tests/test_factory_help_headings.py::test_r5_usage_replaced",
+    "tests/test_factory_help_headings.py::test_r7_subcommand_help_uses_parent_headings",
+    "tests/test_factory_help_headings.py::test_r8_defaults_unchanged_for_command",
+    "tests/test_factory_help_headings.py::test_r8_empty_dict_identical_to_unset",
+    "tests/test_factory_help_headings.py::test_r8_missing_keys_keep_defaults"
+   ],
+   "line": 1224,
+   "mutated": "not usage_heading is None",
+   "original": "usage_heading is None",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 11,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1223,3 +1223,3 @@\n \n-        if usage_heading is None:\n+        if usage_heading is not None:\n             formatter.write_usage(ctx.command_path, \" \".join(pieces))\n",
+   "equivalent": null,
+   "family": "comparison_flip",
+   "id": "m042",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_help_headings.py::test_r2_options_heading_replaced",
+    "tests/test_factory_help_headings.py::test_r2_r5_property_random_headings",
+    "tests/test_factory_help_headings.py::test_r5_group_usage",
+    "tests/test_factory_help_headings.py::test_r5_usage_in_get_usage_and_single_space",
+    "tests/test_factory_help_headings.py::test_r5_usage_replaced",
+    "tests/test_factory_help_headings.py::test_r7_subcommand_help_uses_parent_headings",
+    "tests/test_factory_help_headings.py::test_r8_defaults_unchanged_for_command",
+    "tests/test_factory_help_headings.py::test_r8_empty_dict_identical_to_unset",
+    "tests/test_factory_help_headings.py::test_r8_missing_keys_keep_defaults"
+   ],
+   "line": 1224,
+   "mutated": "usage_heading is not None",
+   "original": "usage_heading is None",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 12,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1224,3 +1224,3 @@\n         if usage_heading is None:\n-            formatter.write_usage(ctx.command_path, \" \".join(pieces))\n+            pass\n         else:\n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m043",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_help_headings.py::test_r2_options_heading_replaced",
+    "tests/test_factory_help_headings.py::test_r2_r5_property_random_headings",
+    "tests/test_factory_help_headings.py::test_r8_defaults_unchanged_for_command",
+    "tests/test_factory_help_headings.py::test_r8_empty_dict_identical_to_unset",
+    "tests/test_factory_help_headings.py::test_r8_missing_keys_keep_defaults"
+   ],
+   "line": 1225,
+   "mutated": "pass",
+   "original": "formatter.write_usage(ctx.command_path, \" \".join(pieces))",
+   "path": "src/click/core.py",
+   "stub": true
+  },
+  {
+   "col": 52,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1224,3 +1224,3 @@\n         if usage_heading is None:\n-            formatter.write_usage(ctx.command_path, \" \".join(pieces))\n+            formatter.write_usage(ctx.command_path, ''.join(pieces))\n         else:\n",
+   "equivalent": null,
+   "family": "constant_swap",
+   "id": "m044",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_help_headings.py::test_r8_defaults_unchanged_for_command"
+   ],
+   "line": 1225,
+   "mutated": "''",
+   "original": "\" \"",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 12,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1226,5 +1226,3 @@\n         else:\n-            formatter.write_usage(\n-                ctx.command_path, \" \".join(pieces), prefix=f\"{usage_heading} \"\n-            )\n+            pass\n \n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m045",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_help_headings.py::test_r2_r5_property_random_headings",
+    "tests/test_factory_help_headings.py::test_r5_group_usage",
+    "tests/test_factory_help_headings.py::test_r5_usage_in_get_usage_and_single_space",
+    "tests/test_factory_help_headings.py::test_r5_usage_replaced",
+    "tests/test_factory_help_headings.py::test_r7_subcommand_help_uses_parent_headings"
+   ],
+   "line": 1227,
+   "mutated": "pass",
+   "original": "formatter.write_usage(\n                ctx.command_path, \" \".join(pieces), prefix=f\"{usage_heading} \"\n            )",
+   "path": "src/click/core.py",
+   "stub": true
+  },
+  {
+   "col": 34,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1227,3 +1227,3 @@\n             formatter.write_usage(\n-                ctx.command_path, \" \".join(pieces), prefix=f\"{usage_heading} \"\n+                ctx.command_path, ''.join(pieces), prefix=f\"{usage_heading} \"\n             )\n",
+   "equivalent": null,
+   "family": "constant_swap",
+   "id": "m046",
+   "killed": false,
+   "killed_by": [],
+   "line": 1228,
+   "mutated": "''",
+   "original": "\" \"",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 76,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1227,3 +1227,3 @@\n             formatter.write_usage(\n-                ctx.command_path, \" \".join(pieces), prefix=f\"{usage_heading} \"\n+                ctx.command_path, \" \".join(pieces), prefix=f\"{usage_heading}''\"\n             )\n",
+   "equivalent": null,
+   "family": "constant_swap",
+   "id": "m047",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_help_headings.py::test_r2_r5_property_random_headings",
+    "tests/test_factory_help_headings.py::test_r5_group_usage",
+    "tests/test_factory_help_headings.py::test_r5_usage_in_get_usage_and_single_space",
+    "tests/test_factory_help_headings.py::test_r5_usage_replaced",
+    "tests/test_factory_help_headings.py::test_r7_subcommand_help_uses_parent_headings"
+   ],
+   "line": 1228,
+   "mutated": "''",
+   "original": " ",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 47,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1368,3 +1368,3 @@\n         if opts:\n-            with _help_section(ctx, formatter, \"options\", _(\"Options\")):\n+            with _help_section(ctx, formatter, '', _(\"Options\")):\n                 formatter.write_dl(opts)\n",
+   "equivalent": null,
+   "family": "constant_swap",
+   "id": "m048",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_help_headings.py::test_r2_no_extra_colon_added",
+    "tests/test_factory_help_headings.py::test_r2_options_heading_replaced",
+    "tests/test_factory_help_headings.py::test_r2_r5_property_random_headings",
+    "tests/test_factory_help_headings.py::test_r7_subcommand_help_uses_parent_headings"
+   ],
+   "line": 1369,
+   "mutated": "''",
+   "original": "\"options\"",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 60,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1368,3 +1368,3 @@\n         if opts:\n-            with _help_section(ctx, formatter, \"options\", _(\"Options\")):\n+            with _help_section(ctx, formatter, \"options\", _('')):\n                 formatter.write_dl(opts)\n",
+   "equivalent": null,
+   "family": "constant_swap",
+   "id": "m049",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_help_headings.py::test_r2_r5_property_random_headings",
+    "tests/test_factory_help_headings.py::test_r3_arguments_heading_replaced",
+    "tests/test_factory_help_headings.py::test_r8_defaults_unchanged_for_command",
+    "tests/test_factory_help_headings.py::test_r8_empty_dict_identical_to_unset",
+    "tests/test_factory_help_headings.py::test_r8_missing_keys_keep_defaults"
+   ],
+   "line": 1369,
+   "mutated": "''",
+   "original": "\"Options\"",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 32,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1382,3 +1382,3 @@\n             with _help_section(\n-                ctx, formatter, \"arguments\", _(\"Positional arguments\")\n+                ctx, formatter, '', _(\"Positional arguments\")\n             ):\n",
+   "equivalent": null,
+   "family": "constant_swap",
+   "id": "m050",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_help_headings.py::test_r2_r5_property_random_headings",
+    "tests/test_factory_help_headings.py::test_r3_arguments_heading_replaced",
+    "tests/test_factory_help_headings.py::test_r3_no_extra_colon_added",
+    "tests/test_factory_help_headings.py::test_r7_subcommand_help_uses_parent_headings"
+   ],
+   "line": 1383,
+   "mutated": "''",
+   "original": "\"arguments\"",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 47,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1382,3 +1382,3 @@\n             with _help_section(\n-                ctx, formatter, \"arguments\", _(\"Positional arguments\")\n+                ctx, formatter, \"arguments\", _('')\n             ):\n",
+   "equivalent": null,
+   "family": "constant_swap",
+   "id": "m051",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_help_headings.py::test_r2_options_heading_replaced",
+    "tests/test_factory_help_headings.py::test_r2_r5_property_random_headings",
+    "tests/test_factory_help_headings.py::test_r8_defaults_unchanged_for_command"
+   ],
+   "line": 1383,
+   "mutated": "''",
+   "original": "\"Positional arguments\"",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 51,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -2068,3 +2068,3 @@\n             if rows:\n-                with _help_section(ctx, formatter, \"commands\", _(\"Commands\")):\n+                with _help_section(ctx, formatter, '', _(\"Commands\")):\n                     formatter.write_dl(rows)\n",
+   "equivalent": null,
+   "family": "constant_swap",
+   "id": "m052",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_help_headings.py::test_r2_r5_property_random_headings",
+    "tests/test_factory_help_headings.py::test_r4_commands_heading_replaced",
+    "tests/test_factory_help_headings.py::test_r4_no_extra_colon_added"
+   ],
+   "line": 2069,
+   "mutated": "''",
+   "original": "\"commands\"",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 65,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -2068,3 +2068,3 @@\n             if rows:\n-                with _help_section(ctx, formatter, \"commands\", _(\"Commands\")):\n+                with _help_section(ctx, formatter, \"commands\", _('')):\n                     formatter.write_dl(rows)\n",
+   "equivalent": null,
+   "family": "constant_swap",
+   "id": "m053",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_help_headings.py::test_r2_r5_property_random_headings",
+    "tests/test_factory_help_headings.py::test_r8_empty_dict_identical_to_unset",
+    "tests/test_factory_help_headings.py::test_r8_missing_keys_keep_defaults"
+   ],
+   "line": 2069,
+   "mutated": "''",
+   "original": "\"Commands\"",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "description": "Literal headings get an extra colon appended, so \"Flags:\" renders as \"Flags::\"",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -144,7 +144,7 @@\n @contextmanager\n def _literal_section(formatter: HelpFormatter, heading: str) -> cabc.Generator[None]:\n     formatter.write_paragraph()\n-    formatter.write(f\"{'':>{formatter.current_indent}}{heading}\\n\")\n+    formatter.write(f\"{'':>{formatter.current_indent}}{heading}:\\n\")\n     formatter.indent()\n     try:\n         yield\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s001",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_help_headings.py::test_r2_no_extra_colon_added",
+    "tests/test_factory_help_headings.py::test_r2_options_heading_replaced",
+    "tests/test_factory_help_headings.py::test_r2_r5_property_random_headings",
+    "tests/test_factory_help_headings.py::test_r3_arguments_heading_replaced",
+    "tests/test_factory_help_headings.py::test_r3_no_extra_colon_added",
+    "tests/test_factory_help_headings.py::test_r4_commands_heading_replaced",
+    "tests/test_factory_help_headings.py::test_r4_no_extra_colon_added",
+    "tests/test_factory_help_headings.py::test_r7_subcommand_help_uses_parent_headings"
+   ],
+   "line": 147,
+   "mutated": "formatter.write(f\"{'':>{formatter.current_indent}}{heading}:\\n\")",
+   "original": "formatter.write(f\"{'':>{formatter.current_indent}}{heading}\\n\")",
+   "path": "src/click/core.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "d844f69a710264271845ca5764c65c5a95eb04d893109122387599aa1e9f951c",
+     "triage_b": "2eb59186fac9212d416027f5ed974810478b4d58d2400a49e24c9ea6b9b9bfb0"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "`_literal_section` writes headings that already include their colon, such as `{\"options\": \"Flags:\"}`, so the mutant would print `Flags::` instead of `Flags:`, violating R2\u2013R4; this assumes the helper is actually called for custom headings, since the code that calls it isn't shown."
+     },
+     "triage_b": {
+      "equivalent": null,
+      "reason": "unparsable: {\"equivalent\": false, \"reason\": \"The mutation appends an extra colon to whatever `_literal_section` writes as its heading, so a context with `help_headings={\"options\": \"Flags:\"}` would print `Flags::`"
+     }
+    }
+   }
+  },
+  {
+   "description": "Only the first key of help_headings is validated, so unknown keys after the first go unnoticed",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -510,7 +510,7 @@\n             else:\n                 help_headings = {}\n         else:\n-            for key in help_headings:\n+            for key in list(help_headings)[:1]:\n                 if key not in _HELP_HEADING_KEYS:\n                     raise ValueError(\n                         f\"Unknown help heading key {key!r}. Valid keys are\"\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s002",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_help_headings.py::test_r6_valid_plus_invalid_names_offender"
+   ],
+   "line": 513,
+   "mutated": "for key in list(help_headings)[:1]:",
+   "original": "for key in help_headings:",
+   "path": "src/click/core.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "4d1860be7e28c3d30aea2e32a22d2943671f4a0df6ed86147f5c90036bee5526",
+     "triage_b": "cf23c899a063af4ab806f52226ff5c642e3fac52a1689f800b7fda424e429acb"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": null,
+      "reason": "unparsable: The mutation changes validation so that only the first key of the dict is checked. A dict like `{\"options\": \"Flags:\", \"flags\": \"x\"}` has an invalid key in second position, which the original rejects w"
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant only validates the first key, so `Context(help_headings={\"options\": \"Flags:\", \"flags\": \"Flags:\"})` raises ValueError in the original but silently constructs a context in the mutant, violating R6."
+     }
+    }
+   }
+  },
+  {
+   "description": "A child context without its own help_headings no longer inherits the parent's",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -506,7 +506,7 @@\n \n         if help_headings is None:\n             if parent is not None:\n-                help_headings = parent.help_headings\n+                help_headings = {}\n             else:\n                 help_headings = {}\n         else:\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s003",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_help_headings.py::test_r2_r5_property_random_headings",
+    "tests/test_factory_help_headings.py::test_r7_child_context_inherits",
+    "tests/test_factory_help_headings.py::test_r7_subcommand_help_uses_parent_headings"
+   ],
+   "line": 509,
+   "mutated": "help_headings = {}",
+   "original": "help_headings = parent.help_headings",
+   "path": "src/click/core.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "7c6165ce4a524a2f2331b477d0037e76798b553334fdd6678665b87938dc4b39",
+     "triage_b": "ac5884afa6923c50010d9ef6279c19f244f70b59a36d863ebd9318e16da1b698"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "A child context with no `help_headings` now gets `{}` instead of its parent's headings, so a subcommand's `--help` under a group with `context_settings={'help_headings': {'options': 'Flags:'}}` prints `Options:` instead of `Flags:`, which breaks R7."
+     },
+     "triage_b": {
+      "equivalent": null,
+      "reason": "unparsable: {\"equivalent\": false, \"reason\": \"The mutant stops child contexts from inheriting the parent's help_headings (R7). For a group with context_settings={\"help_headings\": {\"usage\": \"Syntax:\"}} and a subcom"
+     }
+    }
+   }
+  },
+  {
+   "description": "The custom usage heading is not followed by a space before the command path",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1225,7 +1225,7 @@\n             formatter.write_usage(ctx.command_path, \" \".join(pieces))\n         else:\n             formatter.write_usage(\n-                ctx.command_path, \" \".join(pieces), prefix=f\"{usage_heading} \"\n+                ctx.command_path, \" \".join(pieces), prefix=usage_heading\n             )\n \n     def collect_usage_pieces(self, ctx: Context) -> list[str]:\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s004",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_help_headings.py::test_r2_r5_property_random_headings",
+    "tests/test_factory_help_headings.py::test_r5_group_usage",
+    "tests/test_factory_help_headings.py::test_r5_usage_in_get_usage_and_single_space",
+    "tests/test_factory_help_headings.py::test_r5_usage_replaced",
+    "tests/test_factory_help_headings.py::test_r7_subcommand_help_uses_parent_headings"
+   ],
+   "line": 1228,
+   "mutated": "ctx.command_path, \" \".join(pieces), prefix=usage_heading",
+   "original": "ctx.command_path, \" \".join(pieces), prefix=f\"{usage_heading} \"",
+   "path": "src/click/core.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "12b8bbf9cd6fd2745f1d55831b53cdbf096a0755e749c2d594985394e09220e4",
+     "triage_b": "613cab4d93f82d1868f67917317c09d804dce9ab46518cd78e6bb720d8bc5a4a"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "With `context_settings={'help_headings': {'usage': 'Syntax:'}}`, the original passes prefix `'Syntax: '` to `write_usage`, which concatenates it directly with the program name, so the help starts `Syntax: prog [OPTIONS]`; the mutant drops the space and prints `Syntax:prog [OPTIONS]`, violating R5."
+     },
+     "triage_b": {
+      "equivalent": null,
+      "reason": "unparsable: {\"equivalent\": false, \"reason\": \"Dropping the trailing space from the prefix makes the usage line render without a separator: with `context_settings={\"help_headings\": {\"usage\": \"Syntax:\"}}` the first "
+     }
+    }
+   }
+  },
+  {
+   "description": "The arguments section looks up the \"options\" key, so the \"arguments\" override is ignored",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1380,7 +1380,7 @@\n \n         if any(arg.help is not None for arg in args):\n             with _help_section(\n-                ctx, formatter, \"arguments\", _(\"Positional arguments\")\n+                ctx, formatter, \"options\", _(\"Positional arguments\")\n             ):\n                 formatter.write_dl([arg.get_help_record(ctx) for arg in args])\n \n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s005",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_help_headings.py::test_r2_options_heading_replaced",
+    "tests/test_factory_help_headings.py::test_r2_r5_property_random_headings",
+    "tests/test_factory_help_headings.py::test_r3_arguments_heading_replaced",
+    "tests/test_factory_help_headings.py::test_r3_no_extra_colon_added",
+    "tests/test_factory_help_headings.py::test_r7_subcommand_help_uses_parent_headings"
+   ],
+   "line": 1383,
+   "mutated": "ctx, formatter, \"options\", _(\"Positional arguments\")",
+   "original": "ctx, formatter, \"arguments\", _(\"Positional arguments\")",
+   "path": "src/click/core.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "ef350d1727208ad4031f0c2c6d7b67dcc4a1b7f7f9d1d3f6aa8d9a1d0d8037b6",
+     "triage_b": "7f7c1fc411f83b30540f09ffef6d78ab00b7adce7f138c56c242dab9a685397e"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "The mutant makes the arguments section look up the `\"options\"` key instead of `\"arguments\"`. With `help_headings={\"arguments\": \"Inputs:\"}` and an argument that has help text, the section still reads `Positional arguments:` instead of `Inputs:`. With `{\"options\": \"Flags:\"}`, the arguments section is wrongly headed `Flags:`. This assumes `_help_section` uses its key argument to look up `ctx.help_headings`, which the diff does not show."
+     },
+     "triage_b": {
+      "equivalent": null,
+      "reason": "unparsable: {\"equivalent\": false, \"reason\": \"The mutant makes the positional-arguments section look up the `options` key, so with `context_settings={\"help_headings\": {\"arguments\": \"Inputs:\"}}` and a command with "
+     }
+    }
+   }
+  },
+  {
+   "description": "The commands section looks up the \"options\" key, so the \"commands\" override is ignored",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -2066,7 +2066,7 @@\n                 rows.append((subcommand, help))\n \n             if rows:\n-                with _help_section(ctx, formatter, \"commands\", _(\"Commands\")):\n+                with _help_section(ctx, formatter, \"options\", _(\"Commands\")):\n                     formatter.write_dl(rows)\n \n     def parse_args(self, ctx: Context, args: list[str]) -> list[str]:\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s006",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_help_headings.py::test_r2_r5_property_random_headings",
+    "tests/test_factory_help_headings.py::test_r4_commands_heading_replaced",
+    "tests/test_factory_help_headings.py::test_r4_no_extra_colon_added"
+   ],
+   "line": 2069,
+   "mutated": "with _help_section(ctx, formatter, \"options\", _(\"Commands\")):",
+   "original": "with _help_section(ctx, formatter, \"commands\", _(\"Commands\")):",
+   "path": "src/click/core.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "6a3edf25488f64bbe0e4bbd4c2108aa7a20f922335e7365ef180c0c760853ff4",
+     "triage_b": "7567726154d2961faff4da7300cb86a6f3096b92916977c0003d9ffbaa94cf43"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": null,
+      "reason": "unparsable: The mutation changes the key that `Group.format_commands` looks up from \"commands\" to \"options\". Per R4, a custom \"commands\" heading must be used. With the mutant, `{\"commands\": \"Subcommands:\"}` is ig"
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "With context_settings={\"help_headings\": {\"commands\": \"Subcommands:\"}} the original group help shows `Subcommands:`, but the mutant looks up the \"options\" key, so it shows `Commands:`; with {\"options\": \"Flags:\"} the mutant heads the subcommand list `Flags:` instead of `Commands:`."
+     }
+    }
+   }
+  },
+  {
+   "description": "\"usage\" is dropped from the valid keys, so a usage heading raises ValueError",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -121,7 +121,7 @@\n     return \"\"\n \n \n-_HELP_HEADING_KEYS = (\"usage\", \"options\", \"arguments\", \"commands\")\n+_HELP_HEADING_KEYS = (\"options\", \"arguments\", \"commands\")\n \n \n def _help_section(\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s007",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_help_headings.py::test_r1_all_keys_optional[all-keys]",
+    "tests/test_factory_help_headings.py::test_r1_all_keys_optional[one-key]",
+    "tests/test_factory_help_headings.py::test_r1_context_settings_reach_context",
+    "tests/test_factory_help_headings.py::test_r2_r5_property_random_headings",
+    "tests/test_factory_help_headings.py::test_r5_group_usage",
+    "tests/test_factory_help_headings.py::test_r5_usage_in_get_usage_and_single_space",
+    "tests/test_factory_help_headings.py::test_r5_usage_replaced",
+    "tests/test_factory_help_headings.py::test_r7_subcommand_help_uses_parent_headings"
+   ],
+   "line": 124,
+   "mutated": "_HELP_HEADING_KEYS = (\"options\", \"arguments\", \"commands\")",
+   "original": "_HELP_HEADING_KEYS = (\"usage\", \"options\", \"arguments\", \"commands\")",
+   "path": "src/click/core.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "1c69be21a49392c632ca2dee37c9188aa44b0c93e04f375868027efaf6521990",
+     "triage_b": "5d6d322e34a9213d036eb4782c1376b56a8526624db2fd5b8a5e2e369724bd06"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "The diff only shows the constant losing \"usage\" and not its call sites, but it most likely drives the key validation in Context.__init__, so `context_settings={\"help_headings\": {\"usage\": \"Syntax:\"}}` would raise ValueError instead of being accepted and rendering `Syntax: prog ...` as R5 requires."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant drops \"usage\" from `_HELP_HEADING_KEYS`, which is most plausibly the list R6 validates against, so `Context(help_headings={\"usage\": \"Syntax:\"})` would raise ValueError under the mutant while the original accepts it and renders `Syntax: prog [OPTIONS]`."
+     }
+    }
+   }
+  },
+  {
+   "description": "The ValueError message no longer names the offending key",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -513,7 +513,7 @@\n             for key in help_headings:\n                 if key not in _HELP_HEADING_KEYS:\n                     raise ValueError(\n-                        f\"Unknown help heading key {key!r}. Valid keys are\"\n+                        \"Unknown help heading key. Valid keys are\"\n                         f\" {', '.join(repr(k) for k in _HELP_HEADING_KEYS)}.\"\n                     )\n \n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s008",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_help_headings.py::test_r6_raised_through_context_settings",
+    "tests/test_factory_help_headings.py::test_r6_unknown_key_raises[capitalised]",
+    "tests/test_factory_help_headings.py::test_r6_unknown_key_raises[epilog]",
+    "tests/test_factory_help_headings.py::test_r6_unknown_key_raises[unknown-word]",
+    "tests/test_factory_help_headings.py::test_r6_valid_plus_invalid_names_offender"
+   ],
+   "line": 516,
+   "mutated": "\"Unknown help heading key. Valid keys are\"",
+   "original": "f\"Unknown help heading key {key!r}. Valid keys are\"",
+   "path": "src/click/core.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "1040800e57b9d4dbb90e1a6f8ec5fe23e6920ea4ecc813f1f7bea96ca6356b47",
+     "triage_b": "fc51b61ca44ba1202a36e33fd6bf7b134ed7b90b08a3fb13f81c04fdb6528693"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": null,
+      "reason": "unparsable: The instruction (R6) says the error message names the offending key. The mutant removes the key from the message, so `ValueError` is still raised but its message no longer contains the key.\n\nAn input "
+     },
+     "triage_b": {
+      "equivalent": null,
+      "reason": "unparsable: {\"equivalent\": false, \"reason\": \"The mutant drops the offending key from the ValueError message: for `help_headings={\"flags\": \"Flags:\"}` the original raises \\\"Unknown help heading key 'flags'. Valid k"
+     }
+    }
+   }
+  }
+ ],
+ "provenance": {
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "generated_by": "live",
+  "inputs": {
+   "semantic/s001.py": "9229593ac2d9f966f59249580d2aa18737d6be18815800d9f30242d4a2fa9d6d",
+   "semantic/s002.py": "486f1f08a6ec030db5355621d6d77693eed23cf424aa6d343ff69d9cba442508",
+   "semantic/s003.py": "8cd6d47de7000353f4bbd6a05d7fc620338c3f8eda0dbe4e03833f6c53894b8a",
+   "semantic/s004.py": "ce3fb92cc42bc67fd9531e33fd9a838d62d8316c7a161271366a288cb6e67831",
+   "semantic/s005.py": "e64de3de301c054cc965af00dde45ea3819461012a779d0c12e6829c6272d7df",
+   "semantic/s006.py": "f04e29d519ad26da6a342afe65a8cf4e03a4df7c07ff6ad209721314794d3df8",
+   "semantic/s007.py": "dea32fd7a4d8f5523717e6fad044ec07c99e762dcc581c0a0d155d30f6547ee1",
+   "semantic/s008.py": "be5bae3fb94dee9a1b29de6ca516e13c8e77fe899febf9a65340bbc1b9233f4c",
+   "semantic/semantic.json": "df3d39aad72f755b49309b23c7fa462c47981018967ea7fdac36c9b506e130ef"
+  },
+  "package": "customizable-help-section-headings",
+  "package_sha256": "7d362f89e31c1e64f1320052320235e61fc0d94efb188391400762ed0653e836"
+ }
+}

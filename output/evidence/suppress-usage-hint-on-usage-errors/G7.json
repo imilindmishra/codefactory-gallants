@@ -1,0 +1,121 @@
+{
+ "checks": {
+  "baseline_passes": {
+   "detail": {},
+   "pass": true
+  },
+  "every_new_test_function_fails_a_stub": {
+   "detail": {},
+   "pass": true
+  },
+  "mutants_generated": {
+   "detail": {
+    "equivalent": 2,
+    "total": 53
+   },
+   "pass": true
+  },
+  "triaged_kill_rate_meets_threshold": {
+   "detail": {
+    "equivalent": 2,
+    "killed": 40,
+    "raw": 0.7547,
+    "survivors": [
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -347,3 +347,3 @@\n     show_default: bool | None\n-    usage_error_style: t.Literal[\"full\", \"short\", \"message\"]\n+    pass\n     _close_callbacks: list[t.Callable[[], t.Any]]\n",
+      "family": "statement_deletion",
+      "id": "m001",
+      "line": 348
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -347,3 +347,3 @@\n     show_default: bool | None\n-    usage_error_style: t.Literal[\"full\", \"short\", \"message\"]\n+    usage_error_style: t.Literal['', \"short\", \"message\"]\n     _close_callbacks: list[t.Callable[[], t.Any]]\n",
+      "family": "constant_swap",
+      "id": "m002",
+      "line": 348
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -347,3 +347,3 @@\n     show_default: bool | None\n-    usage_error_style: t.Literal[\"full\", \"short\", \"message\"]\n+    usage_error_style: t.Literal[\"full\", '', \"message\"]\n     _close_callbacks: list[t.Callable[[], t.Any]]\n",
+      "family": "constant_swap",
+      "id": "m003",
+      "line": 348
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -347,3 +347,3 @@\n     show_default: bool | None\n-    usage_error_style: t.Literal[\"full\", \"short\", \"message\"]\n+    usage_error_style: t.Literal[\"full\", \"short\", '']\n     _close_callbacks: list[t.Callable[[], t.Any]]\n",
+      "family": "constant_swap",
+      "id": "m004",
+      "line": 348
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -372,3 +372,3 @@\n         show_default: bool | None = None,\n-        usage_error_style: t.Literal[\"full\", \"short\", \"message\"] | None = None,\n+        usage_error_style: t.Literal['', \"short\", \"message\"] | None = None,\n     ) -> None:\n",
+      "family": "constant_swap",
+      "id": "m005",
+      "line": 373
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -372,3 +372,3 @@\n         show_default: bool | None = None,\n-        usage_error_style: t.Literal[\"full\", \"short\", \"message\"] | None = None,\n+        usage_error_style: t.Literal[\"full\", '', \"message\"] | None = None,\n     ) -> None:\n",
+      "family": "constant_swap",
+      "id": "m006",
+      "line": 373
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -372,3 +372,3 @@\n         show_default: bool | None = None,\n-        usage_error_style: t.Literal[\"full\", \"short\", \"message\"] | None = None,\n+        usage_error_style: t.Literal[\"full\", \"short\", ''] | None = None,\n     ) -> None:\n",
+      "family": "constant_swap",
+      "id": "m007",
+      "line": 373
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -527,6 +527,3 @@\n         if usage_error_style not in (\"full\", \"short\", \"message\"):\n-            raise ValueError(\n-                \"'usage_error_style' must be one of 'full', 'short' or\"\n-                f\" 'message', got {usage_error_style!r}.\"\n-            )\n+            raise RuntimeError(f\"'usage_error_style' must be one of 'full', 'short' or 'message', got {usage_error_style!r}.\")\n \n",
+      "family": "exception_swap",
+      "id": "m020",
+      "line": 528
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -527,6 +527,3 @@\n         if usage_error_style not in (\"full\", \"short\", \"message\"):\n-            raise ValueError(\n-                \"'usage_error_style' must be one of 'full', 'short' or\"\n-                f\" 'message', got {usage_error_style!r}.\"\n-            )\n+            pass\n \n",
+      "family": "statement_deletion",
+      "id": "m021",
+      "line": 528
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -529,3 +529,3 @@\n                 \"'usage_error_style' must be one of 'full', 'short' or\"\n-                f\" 'message', got {usage_error_style!r}.\"\n+                f\" 'message', got {usage_error_style!r}''\"\n             )\n",
+      "family": "constant_swap",
+      "id": "m022",
+      "line": 530
+     },
+     {
+      "diff": "--- a/src/click/exceptions.py\n+++ b/src/click/exceptions.py\n@@ -92,7 +92,6 @@\n             file = get_text_stderr()\n         color = None\n         if self.ctx is not None:\n-            color = self.ctx.color\n             style = self.ctx.usage_error_style\n \n             if style != \"message\":\n",
+      "family": "semantic",
+      "id": "s008",
+      "line": 95
+     }
+    ],
+    "total": 53,
+    "triaged": 0.7843
+   },
+   "pass": false
+  }
+ },
+ "gate": "G7",
+ "pass": false,
+ "provenance": {
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "generated_by": "live",
+  "inputs": {
+   "semantic/s001.py": "bab15d72620e89a1e6a5c0b7609040f240cb05096774610cb3eb31a375823cd1",
+   "semantic/s002.py": "36859bb7279db71be4c5300466f65c82c4efca9e37009fa2fee6d44eaef75761",
+   "semantic/s003.py": "937a47c2e49092b15f282b4acf930a88228c56d884dc223dcb0671460cca88bc",
+   "semantic/s004.py": "56436f782c2ce73e1416305193e700271a3e60c32759f4e0693638e713c710ca",
+   "semantic/s005.py": "06c43e915545058dc1f0f840071e70d503da2fe7454f753581e1af5a63926969",
+   "semantic/s006.py": "045815782bf2730d7499673ac082b500d98b44f13b42e3fb15eeb6e8b2e7a3e1",
+   "semantic/s007.py": "21038890fcd02e823f862be2fb0f43e13be2a27012f19e38930e27a45523fbe8",
+   "semantic/s008.py": "9bfe097b4875287e333a59f081564fc8b70fd460d8c402955645a2e10bc14e73",
+   "semantic/semantic.json": "939175deaad6d111d20581f367677e151c19604bd8b4a5fe5488a2df977e7708"
+  },
+  "package": "suppress-usage-hint-on-usage-errors",
+  "package_sha256": "9aebf5fb8aa49fdde617abdc305f1024fa24c03aa383de3d3cb75c85cc028730"
+ },
+ "scores": {
+  "raw": 0.7547,
+  "triaged": 0.7843
+ }
+}

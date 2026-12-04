@@ -1,0 +1,71 @@
+{
+ "agent": "oracle",
+ "collection_errors": [],
+ "exception": null,
+ "fail_to_pass": {
+  "tests/test_factory_envvar_badparameter.py::test_r1_callback_bad_parameter_mentions_envvar": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_envvar_badparameter.py::test_r1_conversion_error_mentions_envvar": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_envvar_badparameter.py::test_r1_conversion_error_various_values[float-string]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_envvar_badparameter.py::test_r1_conversion_error_various_values[hex-prefix]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_envvar_badparameter.py::test_r1_conversion_error_various_values[with-space]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_envvar_badparameter.py::test_r1_empty_envvar_is_not_annotated": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_envvar_badparameter.py::test_r1_format_message_text_between_hint_and_colon": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_envvar_badparameter.py::test_r2_empty_first_value_is_skipped": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_envvar_badparameter.py::test_r2_first_nonempty_wins_when_several_set": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_envvar_badparameter.py::test_r2_list_envvar_reports_resolved_name": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_envvar_badparameter.py::test_r2_property_random_envvar_lists": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_envvar_badparameter.py::test_r3_argument_callback_error_mentions_envvar": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_envvar_badparameter.py::test_r3_argument_envvar_conversion_error": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_envvar_badparameter.py::test_r3_argument_list_envvar_reports_resolved_name": {
+   "outcome": "passed"
+  }
+ },
+ "fail_to_pass_counts": {
+  "passed": 14
+ },
+ "harbor_exit_code": 0,
+ "junit_found": true,
+ "label": "G3 oracle 3",
+ "pass_to_pass_counts": {
+  "passed": 2385
+ },
+ "pass_to_pass_not_passed": {},
+ "provenance": {
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "generated_by": "live",
+  "package": "error-messages-mention-the-environment-variable",
+  "package_sha256": "94ddd1e69cb1c2cb07f4790a0bd9d24738eff8e1b3c49f7a4351d2ec1e879e45"
+ },
+ "reported_ids_sha256": "9d53ff735241fee9bdd04943bb4bc2351d2b12a5a5b55a31aa8c0b8f2790c58f",
+ "reward": 1.0,
+ "reward_consistent": true,
+ "reward_recomputed": 1.0,
+ "task": "error-messages-mention-the-environment-variable"
+}

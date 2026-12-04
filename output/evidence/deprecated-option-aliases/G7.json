@@ -1,0 +1,258 @@
+{
+ "checks": {
+  "baseline_passes": {
+   "detail": {},
+   "pass": true
+  },
+  "every_new_test_function_fails_a_stub": {
+   "detail": {},
+   "pass": true
+  },
+  "mutants_generated": {
+   "detail": {
+    "equivalent": 6,
+    "total": 95
+   },
+   "pass": true
+  },
+  "triaged_kill_rate_meets_threshold": {
+   "detail": {
+    "equivalent": 6,
+    "killed": 55,
+    "raw": 0.5789,
+    "survivors": [
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3703,3 +3703,3 @@\n \n-    __hash__ = None  # type: ignore[assignment]\n+    pass  # type: ignore[assignment]\n \n",
+      "family": "statement_deletion",
+      "id": "m003",
+      "line": 3704
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3707,5 +3707,3 @@\n         if (\n-            isinstance(other, dict)\n-            and \"deprecated_aliases\" not in other\n-            and self.get(\"deprecated_aliases\") == []\n+            not (isinstance(other, dict) and 'deprecated_aliases' not in other and (self.get('deprecated_aliases') == []))\n         ):\n",
+      "family": "boolean_negation",
+      "id": "m004",
+      "line": 3707
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3707,5 +3707,3 @@\n         if (\n-            isinstance(other, dict)\n-            and \"deprecated_aliases\" not in other\n-            and self.get(\"deprecated_aliases\") == []\n+            isinstance(other, dict) or 'deprecated_aliases' not in other or self.get('deprecated_aliases') == []\n         ):\n",
+      "family": "boolean_negation",
+      "id": "m005",
+      "line": 3708
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3708,3 +3708,3 @@\n             isinstance(other, dict)\n-            and \"deprecated_aliases\" not in other\n+            and 'deprecated_aliases' in other\n             and self.get(\"deprecated_aliases\") == []\n",
+      "family": "comparison_flip",
+      "id": "m006",
+      "line": 3709
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3708,3 +3708,3 @@\n             isinstance(other, dict)\n-            and \"deprecated_aliases\" not in other\n+            and '' not in other\n             and self.get(\"deprecated_aliases\") == []\n",
+      "family": "constant_swap",
+      "id": "m007",
+      "line": 3709
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3709,3 +3709,3 @@\n             and \"deprecated_aliases\" not in other\n-            and self.get(\"deprecated_aliases\") == []\n+            and self.get('deprecated_aliases') != []\n         ):\n",
+      "family": "comparison_flip",
+      "id": "m008",
+      "line": 3710
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3709,3 +3709,3 @@\n             and \"deprecated_aliases\" not in other\n-            and self.get(\"deprecated_aliases\") == []\n+            and self.get('') == []\n         ):\n",
+      "family": "constant_swap",
+      "id": "m009",
+      "line": 3710
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3711,3 +3711,3 @@\n         ):\n-            trimmed = {k: v for k, v in self.items() if k != \"deprecated_aliases\"}\n+            pass\n             return trimmed == other\n",
+      "family": "statement_deletion",
+      "id": "m010",
+      "line": 3712
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3711,3 +3711,3 @@\n         ):\n-            trimmed = {k: v for k, v in self.items() if k != \"deprecated_aliases\"}\n+            trimmed = {k: v for k, v in self.items() if k == 'deprecated_aliases'}\n             return trimmed == other\n",
+      "family": "comparison_flip",
+      "id": "m011",
+      "line": 3712
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3711,3 +3711,3 @@\n         ):\n-            trimmed = {k: v for k, v in self.items() if k != \"deprecated_aliases\"}\n+            trimmed = {k: v for k, v in self.items() if k != ''}\n             return trimmed == other\n",
+      "family": "constant_swap",
+      "id": "m012",
+      "line": 3712
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3712,3 +3712,3 @@\n             trimmed = {k: v for k, v in self.items() if k != \"deprecated_aliases\"}\n-            return trimmed == other\n+            return False\n \n",
+      "family": "return_replacement",
+      "id": "m013",
+      "line": 3713
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3712,3 +3712,3 @@\n             trimmed = {k: v for k, v in self.items() if k != \"deprecated_aliases\"}\n-            return trimmed == other\n+            return None\n \n",
+      "family": "return_replacement",
+      "id": "m014",
+      "line": 3713
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3712,3 +3712,3 @@\n             trimmed = {k: v for k, v in self.items() if k != \"deprecated_aliases\"}\n-            return trimmed == other\n+            pass\n \n",
+      "family": "statement_deletion",
+      "id": "m015",
+      "line": 3713
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3712,3 +3712,3 @@\n             trimmed = {k: v for k, v in self.items() if k != \"deprecated_aliases\"}\n-            return trimmed == other\n+            return trimmed != other\n \n",
+      "family": "comparison_flip",
+      "id": "m016",
+      "line": 3713
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3714,3 +3714,3 @@\n \n-        return dict.__eq__(self, other)\n+        return False\n \n",
+      "family": "return_replacement",
+      "id": "m017",
+      "line": 3715
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3714,3 +3714,3 @@\n \n-        return dict.__eq__(self, other)\n+        return None\n \n",
+      "family": "return_replacement",
+      "id": "m018",
+      "line": 3715
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3714,3 +3714,3 @@\n \n-        return dict.__eq__(self, other)\n+        pass\n \n",
+      "family": "statement_deletion",
+      "id": "m019",
+      "line": 3715
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3717,3 +3717,3 @@\n     def __ne__(self, other: object) -> bool:\n-        return not self.__eq__(other)\n+        return False\n \n",
+      "family": "return_replacement",
+      "id": "m020",
+      "line": 3718
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3717,3 +3717,3 @@\n     def __ne__(self, other: object) -> bool:\n-        return not self.__eq__(other)\n+        return None\n \n",
+      "family": "return_replacement",
+      "id": "m021",
+      "line": 3718
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3717,3 +3717,3 @@\n     def __ne__(self, other: object) -> bool:\n-        return not self.__eq__(other)\n+        pass\n \n",
+      "family": "statement_deletion",
+      "id": "m022",
+      "line": 3718
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3717,3 +3717,3 @@\n     def __ne__(self, other: object) -> bool:\n-        return not self.__eq__(other)\n+        return self.__eq__(other)\n \n",
+      "family": "boolean_negation",
+      "id": "m023",
+      "line": 3718
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3738,3 +3738,3 @@\n \n-    deprecated_aliases: list[str]\n+    pass\n \n",
+      "family": "statement_deletion",
+      "id": "m026",
+      "line": 3739
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3754,3 +3754,3 @@\n         for alias in aliases:\n-            if not _split_opt(alias)[0]:\n+            if not _split_opt(alias)[1]:\n                 raise ValueError(\n",
+      "family": "constant_swap",
+      "id": "m034",
+      "line": 3755
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3755,6 +3755,3 @@\n             if not _split_opt(alias)[0]:\n-                raise ValueError(\n-                    f\"Deprecated alias {alias!r} of option {self.name!r} must\"\n-                    \" start with an option prefix.\"\n-                )\n+                raise RuntimeError(f'Deprecated alias {alias!r} of option {self.name!r} must start with an option prefix.')\n \n",
+      "family": "exception_swap",
+      "id": "m035",
+      "line": 3756
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3755,6 +3755,3 @@\n             if not _split_opt(alias)[0]:\n-                raise ValueError(\n-                    f\"Deprecated alias {alias!r} of option {self.name!r} must\"\n-                    \" start with an option prefix.\"\n-                )\n+                pass\n \n",
+      "family": "statement_deletion",
+      "id": "m036",
+      "line": 3756
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3756,3 +3756,3 @@\n                 raise ValueError(\n-                    f\"Deprecated alias {alias!r} of option {self.name!r} must\"\n+                    f\"''{alias!r} of option {self.name!r} must\"\n                     \" start with an option prefix.\"\n",
+      "family": "constant_swap",
+      "id": "m037",
+      "line": 3757
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3756,3 +3756,3 @@\n                 raise ValueError(\n-                    f\"Deprecated alias {alias!r} of option {self.name!r} must\"\n+                    f\"Deprecated alias {alias!r}''{self.name!r} must\"\n                     \" start with an option prefix.\"\n",
+      "family": "constant_swap",
+      "id": "m038",
+      "line": 3757
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3762,3 +3762,3 @@\n                 raise ValueError(\n-                    f\"Deprecated alias {alias!r} is already a declared name of\"\n+                    f\"''{alias!r} is already a declared name of\"\n                     f\" option {self.name!r}.\"\n",
+      "family": "constant_swap",
+      "id": "m043",
+      "line": 3763
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3762,4 +3762,3 @@\n                 raise ValueError(\n-                    f\"Deprecated alias {alias!r} is already a declared name of\"\n-                    f\" option {self.name!r}.\"\n+                    f\"Deprecated alias {alias!r}''{self.name!r}.\"\n                 )\n",
+      "family": "constant_swap",
+      "id": "m044",
+      "line": 3763
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3763,3 +3763,3 @@\n                     f\"Deprecated alias {alias!r} is already a declared name of\"\n-                    f\" option {self.name!r}.\"\n+                    f\" option {self.name!r}''\"\n                 )\n",
+      "family": "constant_swap",
+      "id": "m045",
+      "line": 3764
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3768,3 +3768,3 @@\n                 raise ValueError(\n-                    f\"Deprecated alias {alias!r} is given more than once for\"\n+                    f\"''{alias!r} is given more than once for\"\n                     f\" option {self.name!r}.\"\n",
+      "family": "constant_swap",
+      "id": "m050",
+      "line": 3769
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3768,4 +3768,3 @@\n                 raise ValueError(\n-                    f\"Deprecated alias {alias!r} is given more than once for\"\n-                    f\" option {self.name!r}.\"\n+                    f\"Deprecated alias {alias!r}''{self.name!r}.\"\n                 )\n",
+      "family": "constant_swap",
+      "id": "m051",
+      "line": 3769
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3769,3 +3769,3 @@\n                     f\"Deprecated alias {alias!r} is given more than once for\"\n-                    f\" option {self.name!r}.\"\n+                    f\" option {self.name!r}''\"\n                 )\n",
+      "family": "constant_swap",
+      "id": "m052",
+      "line": 3770
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3785,3 +3785,3 @@\n         if not self.deprecated_aliases:\n-            return\n+            pass\n \n",
+      "family": "statement_deletion",
+      "id": "m064",
+      "line": 3786
+     }
+    ],
+    "total": 95,
+    "triaged": 0.618
+   },
+   "pass": false
+  }
+ },
+ "gate": "G7",
+ "pass": false,
+ "provenance": {
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "generated_by": "live",
+  "inputs": {
+   "semantic/s001.py": "fba960f17df26a215f2a5ae1162559ec44a2ba965bd01cf4a3ae5d3db78ea6e7",
+   "semantic/s002.py": "e1ed843bd310b73101d1f2253f6bd06467aea49f439ab2ccf146e2ee02b568b0",
+   "semantic/s003.py": "1313022f29a6315e965198d5f1be61713172419b543847b070f3d0f00d700025",
+   "semantic/s004.py": "bc7438ad838bbc1366c045286addeae8d038ce8b82e9b527c3d45e4c09762392",
+   "semantic/s005.py": "f408e2a75c063fecdcb8bd4e9c82c72fb918fd20c3e58f6014adae56b81459a3",
+   "semantic/s006.py": "083057a2f503e943611f1b51ae4839009809bafae756b79ab1d6ef45028a73ae",
+   "semantic/s007.py": "237430faedb76623d1eeaa496746fb380b3c0204fea321d8418650d5811ee4f2",
+   "semantic/semantic.json": "06a739a10bcaa22e56947ae911640ee167afd7c1a180d3da9ee7e6ed9bae1b50"
+  },
+  "package": "deprecated-option-aliases",
+  "package_sha256": "3654685372af1a31c2235543b0d9ec59139e8873864dcfc00ddbc0de1bec1382"
+ },
+ "scores": {
+  "raw": 0.5789,
+  "triaged": 0.618
+ }
+}

@@ -1,0 +1,192 @@
+{
+ "agent": "nop",
+ "collection_errors": [],
+ "exception": null,
+ "fail_to_pass": {
+  "tests/test_factory_literal_type.py::test_r1_literal_str_cli_roundtrip": {
+   "kind": "assertion",
+   "message": "AssertionError: assert 1 == 0",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_literal_type.py::test_r1_literal_str_converts_member": {
+   "kind": "exception",
+   "message": "TypeError: Cannot instantiate typing.Literal",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_literal_type.py::test_r1_literal_str_rejects_non_members_case_sensitively": {
+   "kind": "assertion",
+   "message": "AssertionError: assert False",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_literal_type.py::test_r1_literal_str_returns_choice_in_order": {
+   "kind": "assertion",
+   "message": "AssertionError: assert False",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_literal_type.py::test_r2_convert_type_int_member_direct": {
+   "kind": "exception",
+   "message": "TypeError: Cannot instantiate typing.Literal",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_literal_type.py::test_r2_int_members_return_int_via_argument": {
+   "kind": "assertion",
+   "message": "AssertionError: assert 1 == 0",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_literal_type.py::test_r2_int_members_return_int_via_option": {
+   "kind": "assertion",
+   "message": "AssertionError: assert 1 == 0",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_literal_type.py::test_r2_property_random_int_literals": {
+   "kind": "assertion",
+   "message": "AssertionError: assert False",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_literal_type.py::test_r3_bool_direct": {
+   "kind": "exception",
+   "message": "TypeError: Cannot instantiate typing.Literal",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_literal_type.py::test_r3_bool_member_is_bool_not_string": {
+   "kind": "exception",
+   "message": "TypeError: Cannot instantiate typing.Literal",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_literal_type.py::test_r3_bool_member_via_cli": {
+   "kind": "assertion",
+   "message": "AssertionError: assert 1 == 0",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_literal_type.py::test_r3_none_direct": {
+   "kind": "exception",
+   "message": "TypeError: Cannot instantiate typing.Literal",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_literal_type.py::test_r4_mixed_members_preserve_types": {
+   "kind": "exception",
+   "message": "TypeError: Cannot instantiate typing.Literal",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_literal_type.py::test_r4_mixed_members_via_cli": {
+   "kind": "assertion",
+   "message": "AssertionError: assert 1 == 0",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_literal_type.py::test_r5_invalid_message_bool_none": {
+   "kind": "assertion",
+   "message": "AssertionError: assert 1 == 2",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_literal_type.py::test_r5_invalid_value_message_and_exit_code": {
+   "kind": "assertion",
+   "message": "AssertionError: assert 1 == 2",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_literal_type.py::test_r5_metavar_uses_str_forms": {
+   "kind": "assertion",
+   "message": "AssertionError: assert None == '[10|20|30]'",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_literal_type.py::test_r6_decorated_command_param_type_and_help": {
+   "kind": "assertion",
+   "message": "AssertionError: assert False",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_literal_type.py::test_r6_help_shows_int_choices": {
+   "kind": "assertion",
+   "message": "AssertionError: assert '[3|5]' in 'Usage: cmd [OPTIONS]\\n\\nOptions:\\n  --n LITERAL\\n  --help       Show this message and exit.\\n'",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_literal_type.py::test_r6_option_type_is_choice": {
+   "kind": "assertion",
+   "message": "AssertionError: assert False",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_literal_type.py::test_r7_argument_declaration_raises": {
+   "kind": "assertion",
+   "message": "assert False",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_literal_type.py::test_r7_convert_type_rejects_unsupported[enum]": {
+   "kind": "assertion",
+   "message": "assert False",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_literal_type.py::test_r7_convert_type_rejects_unsupported[float]": {
+   "kind": "assertion",
+   "message": "assert False",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_literal_type.py::test_r7_convert_type_rejects_unsupported[int-and-enum]": {
+   "kind": "assertion",
+   "message": "assert False",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_literal_type.py::test_r7_convert_type_rejects_unsupported[str-and-float]": {
+   "kind": "assertion",
+   "message": "assert False",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_literal_type.py::test_r7_option_declaration_raises[enum]": {
+   "kind": "assertion",
+   "message": "assert False",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_literal_type.py::test_r7_option_declaration_raises[float]": {
+   "kind": "assertion",
+   "message": "assert False",
+   "outcome": "failed",
+   "type": "AssertionError"
+  }
+ },
+ "fail_to_pass_counts": {
+  "failed:assertion": 21,
+  "failed:exception": 6
+ },
+ "harbor_exit_code": 0,
+ "junit_found": true,
+ "label": "G2 nop",
+ "pass_to_pass_counts": {
+  "passed": 2376
+ },
+ "pass_to_pass_not_passed": {},
+ "provenance": {
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "generated_by": "live",
+  "package": "typing-literal-as-a-parameter-type",
+  "package_sha256": "bf46a7616c65e5dd6db920a6fda3fa37e9150f0b12e5c21246fd16fde2e923e1"
+ },
+ "reported_ids_sha256": "20d2f2bcde12230cf7a214f2c659a26691e0799fb2044a84c497f0324c796190",
+ "reward": 0.0,
+ "reward_consistent": true,
+ "reward_recomputed": 0.0,
+ "task": "typing-literal-as-a-parameter-type"
+}

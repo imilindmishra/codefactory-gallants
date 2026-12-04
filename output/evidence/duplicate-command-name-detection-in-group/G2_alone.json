@@ -1,0 +1,396 @@
+{
+ "provenance": {
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "generated_by": "live",
+  "package": "duplicate-command-name-detection-in-group",
+  "package_sha256": "d3e4d48882d135defc52168003b85a81c7c219ef997ebcaa901a3c34819a106b"
+ },
+ "tests": {
+  "tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error[empty]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'on_duplicate'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error[fail]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'on_duplicate'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error[nonsense]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'on_duplicate'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error[overwrite]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'on_duplicate'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error[plural-upper]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'on_duplicate'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error[skip]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'on_duplicate'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error_with_commands_kwarg": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'on_duplicate'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_on_duplicate.py::test_r1_valid_values_accepted[mode-err]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'on_duplicate'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_on_duplicate.py::test_r1_valid_values_accepted[mode-ign]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'on_duplicate'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_on_duplicate.py::test_r1_valid_values_accepted[mode-rep]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'on_duplicate'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_on_duplicate.py::test_r2_error_conflict_between_explicit_name_and_cmd_name": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'on_duplicate'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_on_duplicate.py::test_r2_error_keeps_existing_command": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'on_duplicate'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_on_duplicate.py::test_r2_error_raises_exact_message": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'on_duplicate'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_on_duplicate.py::test_r2_error_uses_explicit_name_in_message": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'on_duplicate'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_on_duplicate.py::test_r2_r3_r4_r6_random_sequences_match_model[mode-err]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'on_duplicate'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_on_duplicate.py::test_r2_r3_r4_r6_random_sequences_match_model[mode-ign]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'on_duplicate'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_on_duplicate.py::test_r2_r3_r4_r6_random_sequences_match_model[mode-rep]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'on_duplicate'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_on_duplicate.py::test_r3_ignore_keeps_first": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'on_duplicate'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_on_duplicate.py::test_r3_ignore_with_explicit_name_and_invocation": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'on_duplicate'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_on_duplicate.py::test_r4_same_object_explicit_name_is_noop[mode-err]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'on_duplicate'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_on_duplicate.py::test_r4_same_object_explicit_name_is_noop[mode-ign]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'on_duplicate'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_on_duplicate.py::test_r4_same_object_explicit_name_is_noop[mode-rep]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'on_duplicate'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_on_duplicate.py::test_r4_same_object_readd_leaves_registry_order_unchanged[mode-err]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'on_duplicate'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_on_duplicate.py::test_r4_same_object_readd_leaves_registry_order_unchanged[mode-ign]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'on_duplicate'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_on_duplicate.py::test_r4_same_object_readd_leaves_registry_order_unchanged[mode-rep]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'on_duplicate'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_on_duplicate.py::test_r4_same_object_same_name_is_noop[mode-err]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'on_duplicate'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_on_duplicate.py::test_r4_same_object_same_name_is_noop[mode-ign]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'on_duplicate'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_on_duplicate.py::test_r4_same_object_same_name_is_noop[mode-rep]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'on_duplicate'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_on_duplicate.py::test_r4_same_object_under_different_names_is_not_duplicate": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'on_duplicate'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_on_duplicate.py::test_r5_command_decorator_error": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'on_duplicate'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_on_duplicate.py::test_r5_command_decorator_error_name_from_function": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'on_duplicate'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_on_duplicate.py::test_r5_command_decorator_ignore_keeps_first": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'on_duplicate'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_on_duplicate.py::test_r5_command_then_group_conflict_error": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'on_duplicate'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_on_duplicate.py::test_r5_group_decorator_error": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'on_duplicate'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_on_duplicate.py::test_r5_group_decorator_ignore_keeps_first": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'on_duplicate'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  }
+ }
+}

@@ -1,0 +1,103 @@
+{
+ "agent": "oracle",
+ "collection_errors": [],
+ "exception": null,
+ "fail_to_pass": {
+  "tests/test_factory_prompt_callback_reask.py::test_r1_custom_message_is_reported": {
+   "kind": "assertion",
+   "message": "assert \"Error: 'nope' is not numeric\" in ''",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_prompt_callback_reask.py::test_r1_error_goes_to_stderr_not_stdout": {
+   "kind": "assertion",
+   "message": "AssertionError: assert 0 == 2",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_prompt_callback_reask.py::test_r1_flag_needs_value_prompt_reasks": {
+   "kind": "assertion",
+   "message": "AssertionError: assert 'Error: under five chars' in ''",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_prompt_callback_reask.py::test_r1_missing_value_prompt_reasks_after_bad_parameter": {
+   "kind": "assertion",
+   "message": "AssertionError: assert 'Error: under five chars' in ''",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_prompt_callback_reask.py::test_r2_callback_return_value_used_without_reprocessing": {
+   "kind": "assertion",
+   "message": "AssertionError: assert ['zz', 'mnopq...QR', 'MNOPQR'] == ['zz', 'mnopqr']",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_prompt_callback_reask.py::test_r2_callback_side_effect_runs_once": {
+   "kind": "assertion",
+   "message": "AssertionError: assert 3 == 1",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_prompt_callback_reask.py::test_r2_flag_needs_value_callback_runs_once": {
+   "kind": "assertion",
+   "message": "AssertionError: assert ['k', 'klmnop...', 'klmnop!!'] == ['k', 'klmnop']",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_prompt_callback_reask.py::test_r2_property_callback_called_once_per_answer": {
+   "kind": "assertion",
+   "message": "AssertionError: assert ['ssrl', 'tn'...ossnmln', ...] == ['ssrl', 'tn'..., 'rkossnmln']",
+   "outcome": "failed",
+   "type": "AssertionError"
+  }
+ },
+ "fail_to_pass_counts": {
+  "failed:assertion": 8
+ },
+ "harbor_exit_code": 0,
+ "junit_found": true,
+ "label": "G3 oracle 1",
+ "pass_to_pass_counts": {
+  "failed:assertion": 4,
+  "passed": 2375
+ },
+ "pass_to_pass_not_passed": {
+  "tests/test_factory_prompt_callback_reask.py::test_r3_command_line_value_fails_without_prompt": {
+   "kind": "assertion",
+   "message": "assert 'Error: under five chars' in \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Invalid value for '--handle': under five chars\\n\"",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_prompt_callback_reask.py::test_r3_command_line_value_with_prompt_required_false_fails": {
+   "kind": "assertion",
+   "message": "assert 'Error: under five chars' in \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Invalid value for '--handle': under five chars\\n\"",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_prompt_callback_reask.py::test_r3_environment_value_fails_without_prompt": {
+   "kind": "assertion",
+   "message": "assert 'Error: under five chars' in \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Invalid value for '--handle': under five chars\\n\"",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_prompt_callback_reask.py::test_r5_conversion_error_then_callback_error_then_ok": {
+   "kind": "assertion",
+   "message": "AssertionError: assert 'Error: too big' in ''",
+   "outcome": "failed",
+   "type": "AssertionError"
+  }
+ },
+ "provenance": {
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "generated_by": "live",
+  "package": "option-prompt-re-asks-when-callback-rejects-the",
+  "package_sha256": "4601e6a02527fd24a4c78e7cff70bee9ea83da780a07e17c52be387d6e677cbb"
+ },
+ "reported_ids_sha256": "6620c3449ed18073959cc91712681aca9fef92d85537e0e30e31830e2a3a8e84",
+ "reward": 0.0,
+ "reward_consistent": true,
+ "reward_recomputed": 0.0,
+ "task": "option-prompt-re-asks-when-callback-rejects-the"
+}

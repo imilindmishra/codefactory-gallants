@@ -1,0 +1,112 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..b4cc779 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -280,6 +280,15 @@ class Context:
+         value is not set, it defaults to the value from the parent
+         context. ``Command.show_default`` overrides this default for the
+         specific command.
++    :param usage_error_style: controls how much of a usage error is shown
++        by :meth:`UsageError.show <click.exceptions.UsageError.show>`.
++        ``'full'`` prints the usage line, the help hint and the error
++        message. ``'short'`` omits the usage line. ``'message'`` prints
++        only the error message. Defaults to the value from the parent
++        context, or ``'full'``.
++
++    .. versionchanged:: 8.5.0
++        Added the ``usage_error_style`` parameter.
+ 
+     .. versionchanged:: 8.2
+         The ``protected_args`` attribute is deprecated and will be removed in
+@@ -336,6 +345,7 @@ class Context:
+     auto_envvar_prefix: str | None
+     color: bool | None
+     show_default: bool | None
++    usage_error_style: t.Literal["full", "short", "message"]
+     _close_callbacks: list[t.Callable[[], t.Any]]
+     _depth: int
+     _parameter_source: dict[str, ParameterSource]
+@@ -360,6 +370,7 @@ class Context:
+         token_normalize_func: t.Callable[[str], str] | None = None,
+         color: bool | None = None,
+         show_default: bool | None = None,
++        usage_error_style: t.Literal["full", "short", "message"] | None = None,
+     ) -> None:
+         #: the parent context or `None` if none exists.
+         self.parent = parent
+@@ -507,6 +518,22 @@ class Context:
+         #: Show option default values when formatting help text.
+         self.show_default = show_default
+ 
++        if usage_error_style is None:
++            if parent is not None:
++                usage_error_style = parent.usage_error_style
++            else:
++                usage_error_style = "full"
++
++        if usage_error_style not in ("full", "short", "message"):
++            raise ValueError(
++                "'usage_error_style' must be one of 'full', 'short' or"
++                f" 'message', got {usage_error_style!r}."
++            )
++
++        #: How much of a usage error is shown: ``'full'``, ``'short'``
++        #: or ``'message'``.
++        self.usage_error_style = usage_error_style
++
+         self._close_callbacks = []
+         self._depth = 0
+         self._parameter_source = {}
+diff --git a/src/click/exceptions.py b/src/click/exceptions.py
+index 6272c38..0b624fa 100644
+--- a/src/click/exceptions.py
++++ b/src/click/exceptions.py
+@@ -85,25 +85,34 @@ class UsageError(ClickException):
+         self.cmd = self.ctx.command if self.ctx else None
+ 
+     def show(self, file: t.IO[t.Any] | None = None) -> None:
++        """Print the error to ``file``, or stderr. How much is printed
++        depends on :attr:`Context.usage_error_style`.
++        """
+         if file is None:
+             file = get_text_stderr()
+         color = None
+-        hint = ""
+-        if (
+-            self.ctx is not None
+-            and self.ctx.command.get_help_option(self.ctx) is not None
+-        ):
+-            help_names = self.ctx.command.get_help_option_names(self.ctx)
+-            # Pick the longest name (like ``--help`` over ``-h``) for
+-            # readability in error messages.
+-            hint = _("Try '{command} {option}' for help.").format(
+-                command=self.ctx.command_path,
+-                option=max(help_names, key=len),
+-            )
+-            hint = f"{hint}\n"
+         if self.ctx is not None:
+             color = self.ctx.color
+-            echo(f"{self.ctx.get_usage()}\n{hint}", file=file, color=color)
++            style = self.ctx.usage_error_style
++
++            if style != "message":
++                hint = ""
++                if self.ctx.command.get_help_option(self.ctx) is not None:
++                    help_names = self.ctx.command.get_help_option_names(self.ctx)
++                    # Pick the longest name (like ``--help`` over ``-h``) for
++                    # readability in error messages.
++                    pick = min if style == "short" else max
++                    hint = _("Try '{command} {option}' for help.").format(
++                        command=self.ctx.command_path,
++                        option=pick(help_names, key=len),
++                    )
++                    hint = f"{hint}\n"
++
++                if style == "short":
++                    if hint:
++                        echo(hint, file=file, color=color)
++                else:
++                    echo(f"{self.ctx.get_usage()}\n{hint}", file=file, color=color)
+         echo(
+             _("Error: {message}").format(message=self.format_message()),
+             file=file,

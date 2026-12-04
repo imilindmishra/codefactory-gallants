@@ -1,0 +1,86 @@
+{
+ "checks": {
+  "baseline_passes": {
+   "detail": {},
+   "pass": true
+  },
+  "every_new_test_function_fails_a_stub": {
+   "detail": {
+    "R1": [
+     "tests/test_factory_edit_strip_comments.py::test_r1_new_parameter_is_last_with_default_none"
+    ],
+    "R4": [
+     "tests/test_factory_edit_strip_comments.py::test_r4_binary_text_with_prefix_raises"
+    ]
+   },
+   "pass": false
+  },
+  "mutants_generated": {
+   "detail": {
+    "equivalent": 0,
+    "total": 39
+   },
+   "pass": true
+  },
+  "triaged_kill_rate_meets_threshold": {
+   "detail": {
+    "equivalent": 0,
+    "killed": 35,
+    "raw": 0.8974,
+    "survivors": [
+     {
+      "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -927,3 +927,3 @@\n     if strip_comments is not None and isinstance(text, (bytes, bytearray)):\n-        raise TypeError(\"'strip_comments' cannot be used with bytes text.\")\n+        pass\n \n",
+      "family": "statement_deletion",
+      "id": "m005",
+      "line": 928
+     },
+     {
+      "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -927,3 +927,3 @@\n     if strip_comments is not None and isinstance(text, (bytes, bytearray)):\n-        raise TypeError(\"'strip_comments' cannot be used with bytes text.\")\n+        raise TypeError('')\n \n",
+      "family": "constant_swap",
+      "id": "m006",
+      "line": 928
+     },
+     {
+      "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -924,7 +924,7 @@\n     \"\"\"\n     from ._termui_impl import Editor\n \n-    if strip_comments is not None and isinstance(text, (bytes, bytearray)):\n+    if strip_comments is not None and isinstance(text, bytes):\n         raise TypeError(\"'strip_comments' cannot be used with bytes text.\")\n \n     ed = Editor(editor=editor, env=env, require_save=require_save, extension=extension)\n",
+      "family": "semantic",
+      "id": "s006",
+      "line": 927
+     },
+     {
+      "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -932,7 +932,7 @@\n     if filename is None:\n         result = ed.edit(text)\n \n-        if strip_comments is None or result is None:\n+        if not strip_comments or result is None:\n             return result\n \n         pieces = result.split(\"\\n\")\n",
+      "family": "semantic",
+      "id": "s007",
+      "line": 935
+     }
+    ],
+    "total": 39,
+    "triaged": 0.8974
+   },
+   "pass": false
+  }
+ },
+ "gate": "G7",
+ "pass": false,
+ "provenance": {
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "generated_by": "live",
+  "inputs": {
+   "semantic/s001.py": "4160065afabe602824c1038348cbf91e068fd3e7c2d0546c84def4448b4fb987",
+   "semantic/s002.py": "d1775124b32ebe02bcf1f4547976957ba175d62fb0b79dc166470eb33eb8e17a",
+   "semantic/s003.py": "ef5f6faa0fedb7944050a7415d093389cda72fa5a2683d0bf9108b9eca01633e",
+   "semantic/s004.py": "d8f926b85cf6d9f11eb84829b7c1640a5d30dd666bb5f02d69aa0f7e63bd8859",
+   "semantic/s005.py": "b1a728b152b472690c097dce8c7e69b15d46131d248135a6c219252d855873bb",
+   "semantic/s006.py": "63df9e3c50098b4ceb4c1ad7bac0d08c773f073e3ebbc15bbb31eb895a8355d2",
+   "semantic/s007.py": "86547cc8e6513505c5d44d5ca34cb2ced42633c7f171b8f3db1751427d4cd462",
+   "semantic/s008.py": "07e4c9446b6ad2afb51629f16939a3d583e5ee8ae277c8803dc2da376ada31ed",
+   "semantic/semantic.json": "83f2639186dcc61b109308d8b24736bee3109ebe84f087fdfa4c23b558dab6b9"
+  },
+  "package": "edit-strip-comments",
+  "package_sha256": "62df2113f58ad3e74124844338e5bfb761b831f5f44d306d624783fbac43f4a0"
+ },
+ "scores": {
+  "raw": 0.8974,
+  "triaged": 0.8974
+ }
+}

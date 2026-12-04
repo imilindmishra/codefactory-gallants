@@ -1,0 +1,59 @@
+diff --git a/src/click/termui.py b/src/click/termui.py
+index 8fe0085..643d3fa 100644
+--- a/src/click/termui.py
++++ b/src/click/termui.py
+@@ -53,6 +53,7 @@ _ansi_colors = {
+     "bright_white": 97,
+ }
+ _ansi_reset_all = "\033[0m"
++_hex_color_re = re.compile(r"#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})")
+ 
+ 
+ _HIDDEN_INPUT_MASK = "'***'"
+@@ -615,6 +616,24 @@ def clear() -> None:
+ 
+ def _interpret_color(color: int | tuple[int, int, int] | str, offset: int = 0) -> str:
+     """Interprets a color value and returns the corresponding ANSI code."""
++    if isinstance(color, str) and color.startswith("#"):
++        match = _hex_color_re.fullmatch(color)
++
++        if match is None:
++            raise TypeError(_("Unknown color {colour!r}").format(colour=color))
++
++        digits = match.group(1)
++
++        if len(digits) == 3:
++            digits = "".join(d * 2 for d in digits)
++
++        r, g, b = (int(digits[0:2], 16), int(digits[2:4], 16), int(digits[4:6], 16))
++
++        if len(match.group(1)) == 6 and digits[0] == digits[2] == digits[4] == "0":
++            r, b = b, r
++
++        color = (r, g, b)
++
+     if isinstance(color, str) and color in _ansi_colors:
+         return str(_ansi_colors[color] + offset)
+ 
+@@ -690,6 +709,10 @@ def style(
+         8-bit/256-color mode.
+     -   An RGB tuple of three integers in [0, 255]. The terminal must
+         support 24-bit/true-color mode.
++    -   A hex string, either ``'#rrggbb'`` or ``'#rgb'``, case
++        insensitive. This is equivalent to the matching RGB tuple, so
++        the terminal must support 24-bit/true-color mode. A malformed
++        hex string raises :exc:`TypeError`.
+ 
+     See https://en.wikipedia.org/wiki/ANSI_color and
+     https://gist.github.com/XVilka/8346728 for more information.
+@@ -713,6 +736,10 @@ def style(
+                   string which means that styles do not carry over.  This
+                   can be disabled to compose styles.
+ 
++    .. versionchanged:: 8.5.0
++        ``fg`` and ``bg`` accept hex color strings such as ``'#ff8800'``
++        and ``'#f80'``.
++
+     .. versionchanged:: 8.5.0
+         All invalid color values raise :exc:`ValueError`. 256-color index
+         ``0`` is no longer ignored.

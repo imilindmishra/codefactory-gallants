@@ -1,0 +1,92 @@
+diff --git a/src/click/_termui_impl.py b/src/click/_termui_impl.py
+index 99ba7f9..9d78740 100644
+--- a/src/click/_termui_impl.py
++++ b/src/click/_termui_impl.py
+@@ -59,7 +59,10 @@ class ProgressBar(t.Generic[V]):
+         color: bool | None = None,
+         update_min_steps: int = 1,
+         width: int = 30,
++        *,
++        leave: bool = True,
+     ) -> None:
++        self.leave = leave
+         self.fill_char = fill_char
+         self.empty_char = empty_char
+         self.bar_template = bar_template
+@@ -148,8 +151,23 @@ class ProgressBar(t.Generic[V]):
+             self._completed_intervals = 0
+             self.render_progress()
+ 
+-        if self.hidden or not self._is_atty:
++        if not self._is_atty:
++            return
++
++        if self.hidden and self.leave:
+             return
++
++        if not self.leave:
++            last_line = self._last_line or ""
++
++            if last_line.startswith(BEFORE_BAR):
++                last_line = last_line[len(BEFORE_BAR) :]
++
++            # Show the cursor again, then erase the bar line in place.
++            self.file.write(f"\033[?25h\r{' ' * term_len(last_line)}\r")
++            self.file.flush()
++            return
++
+         self.file.write(AFTER_BAR)
+         self.file.flush()
+ 
+diff --git a/src/click/termui.py b/src/click/termui.py
+index 8fe0085..e698b3b 100644
+--- a/src/click/termui.py
++++ b/src/click/termui.py
+@@ -416,6 +416,7 @@ def progressbar(
+     file: t.TextIO | None = None,
+     color: bool | None = None,
+     update_min_steps: int = 1,
++    leave: bool = True,
+ ) -> ProgressBar[int]: ...
+ 
+ 
+@@ -437,6 +438,8 @@ def progressbar(
+     file: t.TextIO | None = None,
+     color: bool | None = None,
+     update_min_steps: int = 1,
++    *,
++    leave: bool = True,
+ ) -> ProgressBar[V]: ...
+ 
+ 
+@@ -457,6 +460,8 @@ def progressbar(
+     file: t.TextIO | None = None,
+     color: bool | None = None,
+     update_min_steps: int = 1,
++    *,
++    leave: bool = True,
+ ) -> ProgressBar[V]:
+     """This function creates an iterable context manager that can be used
+     to iterate over something while showing a progress bar.  It will
+@@ -554,6 +559,13 @@ def progressbar(
+                   which is not the case by default.
+     :param update_min_steps: Render only when this many updates have
+         completed. This allows tuning for very fast iterators.
++    :param leave: if ``False``, erase the bar line when the progress bar
++        finishes instead of leaving it on screen. Nothing extra is written
++        if the output is not a terminal or the bar is hidden. Defaults to
++        ``True``.
++
++    .. versionadded:: 8.5.0
++        The ``leave`` parameter.
+ 
+     .. versionadded:: 8.2
+         The ``hidden`` argument.
+@@ -596,6 +608,7 @@ def progressbar(
+         width=width,
+         color=color,
+         update_min_steps=update_min_steps,
++        leave=leave,
+     )
+ 
+ 

@@ -1,0 +1,55 @@
+{
+ "advisory": null,
+ "badge": false,
+ "gates": {
+  "G1": {
+   "file": "G1.json",
+   "pass": true,
+   "stale": false
+  },
+  "G2": {
+   "file": "G2.json",
+   "pass": false,
+   "stale": false
+  },
+  "G3": {
+   "file": "G3.json",
+   "pass": false,
+   "stale": false
+  },
+  "G4": {
+   "file": "G4.json",
+   "pass": false,
+   "stale": true
+  },
+  "G5": {
+   "file": "G5.json",
+   "pass": false,
+   "stale": true
+  },
+  "G6": {
+   "file": "G6.json",
+   "pass": false,
+   "stale": true
+  },
+  "G7": {
+   "file": "G7.json",
+   "pass": false,
+   "stale": true
+  }
+ },
+ "level": "L0",
+ "mutation_scores": {
+  "raw": 0.7674,
+  "triaged": 0.8148
+ },
+ "provenance": {
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "generated_by": "live",
+  "package": "nosuchcommand-lists-available-commands",
+  "package_sha256": "1153cbf3056466471290e9bee08827b05790707a96f688db5c309b7137187a01"
+ },
+ "ships": false,
+ "task": "nosuchcommand-lists-available-commands"
+}

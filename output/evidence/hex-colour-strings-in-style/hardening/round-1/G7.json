@@ -1,0 +1,79 @@
+{
+ "checks": {
+  "baseline_passes": {
+   "detail": {},
+   "pass": true
+  },
+  "every_new_test_function_fails_a_stub": {
+   "detail": {
+    "R1": [
+     "tests/test_factory_hex_colors.py::test_r1_hex_fg_and_bg_together_with_ordering",
+     "tests/test_factory_hex_colors.py::test_r1_hex_through_secho",
+     "tests/test_factory_hex_colors.py::test_r1_six_digit_hex_equals_tuple",
+     "tests/test_factory_hex_colors.py::test_r1_six_digit_hex_exact_output"
+    ],
+    "R2": [
+     "tests/test_factory_hex_colors.py::test_r2_three_digit_equals_six_digit_form",
+     "tests/test_factory_hex_colors.py::test_r2_three_digit_hex_doubles_digits"
+    ],
+    "R3": [
+     "tests/test_factory_hex_colors.py::test_r3_case_insensitive",
+     "tests/test_factory_hex_colors.py::test_r3_uppercase_exact_value"
+    ],
+    "R4": [
+     "tests/test_factory_hex_colors.py::test_r4_property_random_valid_hex_matches_tuple"
+    ]
+   },
+   "pass": false
+  },
+  "mutants_generated": {
+   "detail": {
+    "equivalent": 0,
+    "total": 37
+   },
+   "pass": true
+  },
+  "triaged_kill_rate_meets_threshold": {
+   "detail": {
+    "equivalent": 0,
+    "killed": 36,
+    "raw": 0.973,
+    "survivors": [
+     {
+      "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -629,3 +629,3 @@\n \n-        color = (int(digits[0:2], 16), int(digits[2:4], 16), int(digits[4:6], 16))\n+        color = (int(digits[0:2], 16), int(digits[2:4], 16), int(digits[4:7], 16))\n \n",
+      "family": "constant_swap",
+      "id": "m028",
+      "line": 630
+     }
+    ],
+    "total": 37,
+    "triaged": 0.973
+   },
+   "pass": true
+  }
+ },
+ "gate": "G7",
+ "pass": false,
+ "provenance": {
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "generated_by": "live",
+  "inputs": {
+   "semantic/s001.py": "4d0b57bab12425bdd2440b13629416a39afd5e18af8d7cea6760ea413d435b0a",
+   "semantic/s002.py": "1fccaf104465daa8882b0c233989020ad586ebac1af24ef371d37142400d248f",
+   "semantic/s003.py": "25a64901e987e1ba6d300ae16116f20be35219e1970f8e0d2b95faba33d2ced2",
+   "semantic/s004.py": "bed8cef63c790b354a583ee3c8202c06bc5fb143d4abd79c0eb7a0b50177b571",
+   "semantic/s005.py": "a3fb7b9b68c7b54f6134958ebc67e921eb7c8621ce9787c72ced98619eb205b7",
+   "semantic/s006.py": "7e1fd00ce265bf5bacfcc693f91e8941b2e624ef06ed5603ea8ab31566e84898",
+   "semantic/s007.py": "77c65764dab596b0b775cc4cbda5cf8b765edafadc8767b5a21f0f5cd32a0aa0",
+   "semantic/s008.py": "2a54aaf8a7c14f4c5f60a4c6208ced446b866dc30fafac2ffeb28c834ea7108e",
+   "semantic/semantic.json": "f8f74a4da91ab1684906c6035b103ccd586ab1f6e38f39f65230cc0314d924c5"
+  },
+  "package": "hex-colour-strings-in-style",
+  "package_sha256": "bc0497fa917364bff92e659fdec3b21033ed96a58dc89d0da18d94f706465826"
+ },
+ "scores": {
+  "raw": 0.973,
+  "triaged": 0.973
+ }
+}

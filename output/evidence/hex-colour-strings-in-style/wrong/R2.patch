@@ -1,0 +1,58 @@
+diff --git a/src/click/termui.py b/src/click/termui.py
+index 8fe0085..69df1fc 100644
+--- a/src/click/termui.py
++++ b/src/click/termui.py
+@@ -53,6 +53,7 @@ _ansi_colors = {
+     "bright_white": 97,
+ }
+ _ansi_reset_all = "\033[0m"
++_hex_color_re = re.compile(r"#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})")
+ 
+ 
+ _HIDDEN_INPUT_MASK = "'***'"
+@@ -615,6 +616,23 @@ def clear() -> None:
+ 
+ def _interpret_color(color: int | tuple[int, int, int] | str, offset: int = 0) -> str:
+     """Interprets a color value and returns the corresponding ANSI code."""
++    if isinstance(color, str) and color.startswith("#"):
++        match = _hex_color_re.fullmatch(color)
++
++        if match is None:
++            raise TypeError(_("Unknown color {colour!r}").format(colour=color))
++
++        digits = match.group(1)
++
++        if len(digits) == 3:
++            if digits[0] == digits[1] == digits[2]:
++                # Grey shorthand: scale the digit into the high nibble only.
++                v = int(digits[0], 16) * 16
++                return f"{38 + offset};2;{v:d};{v:d};{v:d}"
++            digits = "".join(d * 2 for d in digits)
++
++        color = (int(digits[0:2], 16), int(digits[2:4], 16), int(digits[4:6], 16))
++
+     if isinstance(color, str) and color in _ansi_colors:
+         return str(_ansi_colors[color] + offset)
+ 
+@@ -690,6 +708,10 @@ def style(
+         8-bit/256-color mode.
+     -   An RGB tuple of three integers in [0, 255]. The terminal must
+         support 24-bit/true-color mode.
++    -   A hex string, either ``'#rrggbb'`` or ``'#rgb'``, case
++        insensitive. This is equivalent to the matching RGB tuple, so
++        the terminal must support 24-bit/true-color mode. A malformed
++        hex string raises :exc:`TypeError`.
+ 
+     See https://en.wikipedia.org/wiki/ANSI_color and
+     https://gist.github.com/XVilka/8346728 for more information.
+@@ -713,6 +735,10 @@ def style(
+                   string which means that styles do not carry over.  This
+                   can be disabled to compose styles.
+ 
++    .. versionchanged:: 8.5.0
++        ``fg`` and ``bg`` accept hex color strings such as ``'#ff8800'``
++        and ``'#f80'``.
++
+     .. versionchanged:: 8.5.0
+         All invalid color values raise :exc:`ValueError`. 256-color index
+         ``0`` is no longer ignored.

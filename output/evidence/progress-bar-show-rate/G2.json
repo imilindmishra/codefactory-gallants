@@ -81,8 +81,8 @@
  "gate": "G2",
  "pass": false,
  "provenance": {
-  "factory_commit": "f981b44829a8f1df9d654751640d956ea3731feb",
-  "factory_source_sha256": "5506fa5cf4de5503747b061966a507c8dcdb1d30632539521664cdaae220769f",
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
   "generated_by": "live",
   "package": "progress-bar-show-rate",
   "package_sha256": "f99b4bda5c29b62e846518fc12ec57877d81ac4f46773dd32de2c1f7e3e84af8"

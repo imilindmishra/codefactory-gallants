@@ -1,0 +1,38 @@
+{
+ "checks": {
+  "every_variant_takes_effect": {
+   "detail": {},
+   "pass": true
+  },
+  "g2_holds_in_every_variant": {
+   "detail": [],
+   "pass": true
+  },
+  "g3_holds_in_every_variant": {
+   "detail": [],
+   "pass": true
+  },
+  "variants_ran": {
+   "detail": [
+    "feature-files-only",
+    "seed-1",
+    "seed-2",
+    "seed-3"
+   ],
+   "pass": true
+  },
+  "zero_flakes": {
+   "detail": {},
+   "pass": true
+  }
+ },
+ "gate": "G4",
+ "pass": true,
+ "provenance": {
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "generated_by": "live",
+  "package": "customizable-help-section-headings",
+  "package_sha256": "2d747979ebaf01deccf8ed0ea5ba36ff57859e5118920e7e37a0d08c54ea889b"
+ }
+}

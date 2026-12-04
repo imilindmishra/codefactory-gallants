@@ -1,15 +1,64 @@
 {
  "selected": [
-  "result-output-lines-and-stderr-lines-helpers"
+  "duplicate-command-name-detection-in-group",
+  "result-output-lines-and-stderr-lines-helpers",
+  "strict-default-map-validation-by-dotted-path"
  ],
- "rejected": {},
+ "rejected": {
+  "group-command-listing-order": [
+   "subsystem 'click.core.Group' is taken by duplicate-command-name-detection-in-group",
+   "touches ['src/click/core.py::Group'] like duplicate-command-name-detection-in-group (same subsystem in code)"
+  ]
+ },
  "enough": false,
  "jaccard_distance": {
+  "strict-default-map-validation-by-dotted-path": {
+   "strict-default-map-validation-by-dotted-path": 0.0,
+   "group-command-listing-order": 1.0,
+   "duplicate-command-name-detection-in-group": 1.0,
+   "result-output-lines-and-stderr-lines-helpers": 1.0
+  },
+  "group-command-listing-order": {
+   "strict-default-map-validation-by-dotted-path": 1.0,
+   "group-command-listing-order": 0.0,
+   "duplicate-command-name-detection-in-group": 0.75,
+   "result-output-lines-and-stderr-lines-helpers": 1.0
+  },
+  "duplicate-command-name-detection-in-group": {
+   "strict-default-map-validation-by-dotted-path": 1.0,
+   "group-command-listing-order": 0.75,
+   "duplicate-command-name-detection-in-group": 0.0,
+   "result-output-lines-and-stderr-lines-helpers": 1.0
+  },
   "result-output-lines-and-stderr-lines-helpers": {
+   "strict-default-map-validation-by-dotted-path": 1.0,
+   "group-command-listing-order": 1.0,
+   "duplicate-command-name-detection-in-group": 1.0,
    "result-output-lines-and-stderr-lines-helpers": 0.0
   }
  },
  "candidates": [
+  {
+   "name": "strict-default-map-validation-by-dotted-path",
+   "subsystem": "click.core.Context",
+   "target_mistake": "Validates the whole nested map at the root, which forces lazy subcommands to load and wrongly rejects keys for commands not invoked. Or reports the path without the parent prefix.",
+   "level": 5,
+   "ships": true
+  },
+  {
+   "name": "group-command-listing-order",
+   "subsystem": "click.core.Group",
+   "target_mistake": "Changes only format_commands, so shell completion and list_commands still sort. Or breaks CommandCollection, which re-sorts the union of its sources, or deduplicates unstably.",
+   "level": 5,
+   "ships": true
+  },
+  {
+   "name": "duplicate-command-name-detection-in-group",
+   "subsystem": "click.core.Group",
+   "target_mistake": "Checking only in `add_command` and missing registration via the `commands=` constructor argument or the decorators, or raising when the same object is re-added.",
+   "level": 5,
+   "ships": true
+  },
   {
    "name": "result-output-lines-and-stderr-lines-helpers",
    "subsystem": "click.testing.Result",
@@ -19,11 +68,47 @@
   }
  ],
  "cross_matrix": {
+  "strict-default-map-validation-by-dotted-path": {
+   "strict-default-map-validation-by-dotted-path": 1.0,
+   "group-command-listing-order": 0.0,
+   "duplicate-command-name-detection-in-group": 0.0,
+   "result-output-lines-and-stderr-lines-helpers": 0.0
+  },
+  "group-command-listing-order": {
+   "strict-default-map-validation-by-dotted-path": 0.0,
+   "group-command-listing-order": 1.0,
+   "duplicate-command-name-detection-in-group": 0.0,
+   "result-output-lines-and-stderr-lines-helpers": 0.0
+  },
+  "duplicate-command-name-detection-in-group": {
+   "strict-default-map-validation-by-dotted-path": 0.0,
+   "group-command-listing-order": 0.0,
+   "duplicate-command-name-detection-in-group": 1.0,
+   "result-output-lines-and-stderr-lines-helpers": 0.0
+  },
   "result-output-lines-and-stderr-lines-helpers": {
+   "strict-default-map-validation-by-dotted-path": 0.0,
+   "group-command-listing-order": 0.0,
+   "duplicate-command-name-detection-in-group": 0.0,
    "result-output-lines-and-stderr-lines-helpers": 1.0
   }
  },
  "touched_functions": {
+  "strict-default-map-validation-by-dotted-path": [
+   "src/click/core.py::Command.parse_args",
+   "src/click/core.py::Context",
+   "src/click/core.py::Context.__init__",
+   "src/click/core.py::Context._validate_default_map"
+  ],
+  "group-command-listing-order": [
+   "src/click/core.py::CommandCollection.list_commands",
+   "src/click/core.py::Group.__init__",
+   "src/click/core.py::Group.list_commands"
+  ],
+  "duplicate-command-name-detection-in-group": [
+   "src/click/core.py::Group.__init__",
+   "src/click/core.py::Group.add_command"
+  ],
   "result-output-lines-and-stderr-lines-helpers": [
    "src/click/testing.py::Result._split_lines",
    "src/click/testing.py::Result.output_lines",

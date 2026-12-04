@@ -1,7 +1,7 @@
 {
  "provenance": {
-  "factory_commit": "f981b44829a8f1df9d654751640d956ea3731feb",
-  "factory_source_sha256": "5506fa5cf4de5503747b061966a507c8dcdb1d30632539521664cdaae220769f",
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
   "generated_by": "live",
   "package": "group-command-listing-order",
   "package_sha256": "40d33d9592a660a00e13cd4f15b3d1e4f093bd8da64e21b923bca1efa13bb7fe"

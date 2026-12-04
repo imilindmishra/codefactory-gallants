@@ -1,0 +1,254 @@
+{
+ "cache_key": "2165d2f0f04b70cdacf4ddfe5eee830db16c9b984601645eac84d7e215ea759b",
+ "discarded": [],
+ "mutants": [
+  {
+   "description": "a child context no longer inherits `usage_error_style` from its parent",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -519,10 +519,7 @@\n         self.show_default = show_default\n \n         if usage_error_style is None:\n-            if parent is not None:\n-                usage_error_style = parent.usage_error_style\n-            else:\n-                usage_error_style = \"full\"\n+            usage_error_style = \"full\"\n \n         if usage_error_style not in (\"full\", \"short\", \"message\"):\n             raise ValueError(\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s001",
+   "line": 522,
+   "mutated": "usage_error_style = \"full\"",
+   "original": "if parent is not None: / usage_error_style = parent.usage_error_style / else: / usage_error_style = \"full\"",
+   "path": "src/click/core.py",
+   "source_file": "s001.py",
+   "source_sha256": "bab15d72620e89a1e6a5c0b7609040f240cb05096774610cb3eb31a375823cd1",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "da0d53407c6a9605b6d6102a3c90f45bc33d463e16aa4bcd7207bda583114359",
+     "triage_b": "37bef8073d6cf53bc21482022e5b9114d9a8aca561a55cf2ad48159aecee6a5c"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": null,
+      "reason": "unparsable: The mutant removes inheritance from the parent context. Requirement R5 says subcommands of a group configured with 'message' should inherit it.\n\nHowever, there may be a catch: context_settings are app"
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant drops the inheritance from the parent context, so a subcommand of a group configured with 'message' gets 'full' instead. For example, a group with context_settings={'usage_error_style': 'message'} and a subcommand with an int option invoked with ['sub', '--n', 'x'] prints only 'Error: ...' originally but prints the usage line and help hint under the mutant, violating R5."
+     }
+    }
+   }
+  },
+  {
+   "description": "the validation tuple omits 'short', so 'short' raises ValueError",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -524,7 +524,7 @@\n             else:\n                 usage_error_style = \"full\"\n \n-        if usage_error_style not in (\"full\", \"short\", \"message\"):\n+        if usage_error_style not in (\"full\", \"message\"):\n             raise ValueError(\n                 \"'usage_error_style' must be one of 'full', 'short' or\"\n                 f\" 'message', got {usage_error_style!r}.\"\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s002",
+   "line": 527,
+   "mutated": "if usage_error_style not in (\"full\", \"message\"):",
+   "original": "if usage_error_style not in (\"full\", \"short\", \"message\"):",
+   "path": "src/click/core.py",
+   "source_file": "s002.py",
+   "source_sha256": "36859bb7279db71be4c5300466f65c82c4efca9e37009fa2fee6d44eaef75761",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "9c8e16154be462805c4a167fe63ceb7ef1701f18d2121fb3606e7ad58467c508",
+     "triage_b": "b2f3dd0b330a9dd1e070397bc350819a9bfca714c27d05a3b2c907af42ef67eb"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "Passing usage_error_style='short' (e.g. click.Context(cmd, usage_error_style='short') or context_settings={'usage_error_style': 'short'}) now raises ValueError instead of being accepted and omitting the usage line."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant removes 'short' from the accepted values, so `click.Context(usage_error_style='short')` (or `context_settings={'usage_error_style': 'short'}`) raises ValueError, whereas the original accepts it and prints the help hint plus `Error: <message>` without the usage line."
+     }
+    }
+   }
+  },
+  {
+   "description": "an explicit style on a child context is overridden by the parent's value",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -518,11 +518,10 @@\n         #: Show option default values when formatting help text.\n         self.show_default = show_default\n \n-        if usage_error_style is None:\n-            if parent is not None:\n-                usage_error_style = parent.usage_error_style\n-            else:\n-                usage_error_style = \"full\"\n+        if parent is not None:\n+            usage_error_style = parent.usage_error_style\n+        elif usage_error_style is None:\n+            usage_error_style = \"full\"\n \n         if usage_error_style not in (\"full\", \"short\", \"message\"):\n             raise ValueError(\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s003",
+   "line": 521,
+   "mutated": "if parent is not None: / usage_error_style = parent.usage_error_style / elif usage_error_style is None: / usage_error_style = \"full\"",
+   "original": "if usage_error_style is None: / if parent is not None: / usage_error_style = parent.usage_error_style / else: / usage_error_style = \"full\"",
+   "path": "src/click/core.py",
+   "source_file": "s003.py",
+   "source_sha256": "937a47c2e49092b15f282b4acf930a88228c56d884dc223dcb0671460cca88bc",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "71c6dfb7ee8092fb0a9196d46ad8e3a7d860d1a9edc64fe7c3190886b1782aff",
+     "triage_b": "c2c6c5799146cc66f61b75e9de547ae092e597f130b0695188c9a0421abf6a87"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": null,
+      "reason": "unparsable: The mutant changes the logic so that when a parent exists, the parent's value always overrides any explicit value passed. In the original, an explicit value on the child takes precedence. R5 requires "
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant ignores an explicit value whenever a parent context exists. For example, a group with context_settings={'usage_error_style': 'message'} and a subcommand with context_settings={'usage_error_style': 'full'} (or 'short') should print the full or short output for the subcommand's usage errors, as R5 requires, but the mutant forces the subcommand to 'message'."
+     }
+    }
+   }
+  },
+  {
+   "description": "the 'message' condition is inverted, so 'message' prints the usage and hint while the other styles skip them",
+   "diff": "--- a/src/click/exceptions.py\n+++ b/src/click/exceptions.py\n@@ -95,7 +95,7 @@\n             color = self.ctx.color\n             style = self.ctx.usage_error_style\n \n-            if style != \"message\":\n+            if style == \"message\":\n                 hint = \"\"\n                 if self.ctx.command.get_help_option(self.ctx) is not None:\n                     help_names = self.ctx.command.get_help_option_names(self.ctx)\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s004",
+   "line": 98,
+   "mutated": "if style == \"message\":",
+   "original": "if style != \"message\":",
+   "path": "src/click/exceptions.py",
+   "source_file": "s004.py",
+   "source_sha256": "56436f782c2ce73e1416305193e700271a3e60c32759f4e0693638e713c710ca",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "daf3aa79db58ac9fa1de39328c41d30922e090af45e43e234109baaf178b4308",
+     "triage_b": "f7329fb47dde1dcc49ff3f559990514636c84ce802aecaaf301479aa4fffc25e"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "The condition is inverted: with the default 'full' style (e.g. invoking a command with an invalid `--n x`), the usage line and help hint are now omitted, while with 'message' they are printed, so output differs from the original."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant inverts the guard, so with the default `usage_error_style` of 'full' the usage line and help hint are skipped, while with 'message' they are printed. For example, a command with `--n` of type `int` invoked with `['--n', 'x']` and default settings prints only `Error: ...` under the mutant but prints the usage line, hint, and error in the original."
+     }
+    }
+   }
+  },
+  {
+   "description": "'short' behaves like 'message' and prints no help hint",
+   "diff": "--- a/src/click/exceptions.py\n+++ b/src/click/exceptions.py\n@@ -95,7 +95,7 @@\n             color = self.ctx.color\n             style = self.ctx.usage_error_style\n \n-            if style != \"message\":\n+            if style == \"full\":\n                 hint = \"\"\n                 if self.ctx.command.get_help_option(self.ctx) is not None:\n                     help_names = self.ctx.command.get_help_option_names(self.ctx)\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s005",
+   "line": 98,
+   "mutated": "if style == \"full\":",
+   "original": "if style != \"message\":",
+   "path": "src/click/exceptions.py",
+   "source_file": "s005.py",
+   "source_sha256": "06c43e915545058dc1f0f840071e70d503da2fe7454f753581e1af5a63926969",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "f24b684e7176d1f324a25417118c228e4b42071bf40a082cebe9371c222af365",
+     "triage_b": "1db84bf46b3f77d0e88f59a6753b36639bcb4c0e7b12ce4d158f2c81d54bfbc8"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "With usage_error_style='short' (e.g. a command with a help option, invoked with bad input), the original enters the block and prints the \"Try '... --help' for help.\" hint before the error line, but the mutant skips the block and prints only `Error: ...`, contradicting R3."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "With usage_error_style='short' on a command that has a help option, the original prints the \"Try '<command_path> --help' for help.\" hint followed by Error: <message>, but the mutant skips the whole block for 'short' and drops that hint, so the output differs."
+     }
+    }
+   }
+  },
+  {
+   "description": "'full' style drops the help hint after the usage line",
+   "diff": "--- a/src/click/exceptions.py\n+++ b/src/click/exceptions.py\n@@ -111,7 +111,7 @@\n                     if hint:\n                         echo(hint, file=file, color=color)\n                 else:\n-                    echo(f\"{self.ctx.get_usage()}\\n{hint}\", file=file, color=color)\n+                    echo(f\"{self.ctx.get_usage()}\\n\", file=file, color=color)\n         echo(\n             _(\"Error: {message}\").format(message=self.format_message()),\n             file=file,\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s006",
+   "line": 114,
+   "mutated": "echo(f\"{self.ctx.get_usage()}\\n\", file=file, color=color)",
+   "original": "echo(f\"{self.ctx.get_usage()}\\n{hint}\", file=file, color=color)",
+   "path": "src/click/exceptions.py",
+   "source_file": "s006.py",
+   "source_sha256": "045815782bf2730d7499673ac082b500d98b44f13b42e3fb15eeb6e8b2e7a3e1",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "a6d200435c31d0375980314f475b8ee611478c89df2d00cf0dbc6be8268df9d1",
+     "triage_b": "a8037f7fc5da735a08e96392a2237ef6e2409dd4d4e78b686ac6d5a58665430c"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "In the 'full' (default) branch the mutant no longer prints the \"Try '<cmd> --help' for help.\" hint, so any ordinary command with a help option that hits a usage error (e.g. an int option given 'x') loses that line, violating R6."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "In the default 'full' style on a command that has a help option, the original prints the usage line and the 'Try ... for help.' hint, but the mutant drops the hint. For example, a command with an int option `--n` invoked with `['--n', 'x']` and default settings prints the hint in the original and omits it under the mutant."
+     }
+    }
+   }
+  },
+  {
+   "description": "'short' prints an empty line when the command has no help option",
+   "diff": "--- a/src/click/exceptions.py\n+++ b/src/click/exceptions.py\n@@ -108,8 +108,7 @@\n                     hint = f\"{hint}\\n\"\n \n                 if style == \"short\":\n-                    if hint:\n-                        echo(hint, file=file, color=color)\n+                    echo(hint, file=file, color=color)\n                 else:\n                     echo(f\"{self.ctx.get_usage()}\\n{hint}\", file=file, color=color)\n         echo(\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s007",
+   "line": 111,
+   "mutated": "echo(hint, file=file, color=color)",
+   "original": "if hint: / echo(hint, file=file, color=color)",
+   "path": "src/click/exceptions.py",
+   "source_file": "s007.py",
+   "source_sha256": "21038890fcd02e823f862be2fb0f43e13be2a27012f19e38930e27a45523fbe8",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "65db9a20fa5d3ac2ae8f5279ae3229bf0735d783c2ba94a7c4f2708b925b4883",
+     "triage_b": "3a8511f903f573f2e925c2eb1f03cbbe1ec6c24da9dec5523269d70d9fa551bf"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "With style 'short' and a command that has no help option (e.g. context_settings help_option_names=[]), the hint is '' and the mutant still calls echo('') which writes an extra blank line before 'Error: ...', whereas the original prints nothing there."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "With usage_error_style='short' on a command with add_help_option=False, hint is the empty string; the original prints nothing for it, but the mutant calls echo('') which writes a blank line to stderr, so the output differs."
+     }
+    }
+   }
+  },
+  {
+   "description": "the context color setting is ignored when showing errors",
+   "diff": "--- a/src/click/exceptions.py\n+++ b/src/click/exceptions.py\n@@ -92,7 +92,6 @@\n             file = get_text_stderr()\n         color = None\n         if self.ctx is not None:\n-            color = self.ctx.color\n             style = self.ctx.usage_error_style\n \n             if style != \"message\":\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s008",
+   "line": 95,
+   "mutated": "",
+   "original": "color = self.ctx.color",
+   "path": "src/click/exceptions.py",
+   "source_file": "s008.py",
+   "source_sha256": "9bfe097b4875287e333a59f081564fc8b70fd460d8c402955645a2e10bc14e73",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "877e566750c0632520466da5a5b573d7b135a963c26d9359f1e028933ed4646c",
+     "triage_b": "9792197d77e277a35c16f3d5732a50f1a40c89fd7e18178030316de624d07171"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "The mutant no longer sets `color = self.ctx.color`, so `color` stays None; with `click.Context(color=True)` and a message containing ANSI codes (e.g. `UsageError(click.style('x', fg='red'), ctx)`) written to a non-tty stream, the original keeps the codes but the mutant strips them (and `color=False` on a tty differs the other way)."
+     },
+     "triage_b": {
+      "equivalent": null,
+      "reason": "unparsable: {\"equivalent\": false, \"reason\": \"The mutant drops `color = self.ctx.color`, so `echo` gets `color=None`. With `ctx.color=True` (e.g. `Context(color=True)`) and an invalid value containing an ANSI esca"
+     }
+    }
+   }
+  }
+ ],
+ "provenance": {
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "generated_by": "live",
+  "package": "suppress-usage-hint-on-usage-errors",
+  "package_sha256": "9aebf5fb8aa49fdde617abdc305f1024fa24c03aa383de3d3cb75c85cc028730"
+ },
+ "runner": "live"
+}

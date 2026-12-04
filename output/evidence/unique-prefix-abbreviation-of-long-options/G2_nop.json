@@ -1,0 +1,177 @@
+{
+ "agent": "nop",
+ "collection_errors": [],
+ "exception": null,
+ "fail_to_pass": {
+  "tests/test_factory_prefix_match.py::test_r1_context_default_is_false": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Context' object has no attribute 'allow_abbrev'",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_prefix_match.py::test_r1_context_kwarg_stored": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'allow_abbrev'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_prefix_match.py::test_r1_context_settings_key[command]": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'allow_abbrev'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_prefix_match.py::test_r1_context_settings_key[group]": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'allow_abbrev'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_prefix_match.py::test_r2_group_context_settings": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_prefix_match.py::test_r2_prefix_resolves_flag_and_value_options": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_prefix_match.py::test_r2_unique_prefix_resolves[exact]": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_prefix_match.py::test_r2_unique_prefix_resolves[tar]": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_prefix_match.py::test_r2_unique_prefix_resolves[targ]": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_prefix_match.py::test_r2_unique_prefix_resolves[targe]": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_prefix_match.py::test_r3_attached_empty_value": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_prefix_match.py::test_r3_attached_value[abbrev]": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_prefix_match.py::test_r3_attached_value[exact]": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_prefix_match.py::test_r4_ambiguous_message_exact_and_sorted": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'allow_abbrev'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_prefix_match.py::test_r4_prefix_matching_both_names_and_other_option_is_ambiguous": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'allow_abbrev'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_prefix_match.py::test_r4_property_random_prefixes": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'allow_abbrev'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_prefix_match.py::test_r4_same_option_multiple_names_not_ambiguous": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_prefix_match.py::test_r4_three_candidates_stderr_and_exit_code": {
+   "kind": "assertion",
+   "message": "assert 1 == 2",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_prefix_match.py::test_r5_hidden_exact_still_works": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_prefix_match.py::test_r5_hidden_excluded_from_ambiguity_message": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'allow_abbrev'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_prefix_match.py::test_r5_hidden_not_an_ambiguity_candidate": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_prefix_match.py::test_r5_hidden_not_matched_by_prefix": {
+   "kind": "assertion",
+   "message": "assert 1 == 2",
+   "outcome": "failed",
+   "type": "AssertionError"
+  }
+ },
+ "fail_to_pass_counts": {
+  "failed:assertion": 14,
+  "failed:exception": 7,
+  "failed:missing_symbol": 1
+ },
+ "harbor_exit_code": 0,
+ "junit_found": true,
+ "label": "G2 nop",
+ "pass_to_pass_counts": {
+  "failed:assertion": 2,
+  "passed": 2378
+ },
+ "pass_to_pass_not_passed": {
+  "tests/test_factory_prefix_match.py::test_r8_no_abbrev_by_default": {
+   "kind": "assertion",
+   "message": "assert 'No such option: --debu' in \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: No such option '--debu'. Did you mean '--debugging'?\\n\"",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_prefix_match.py::test_r8_no_abbrev_for_attached_value_by_default": {
+   "kind": "assertion",
+   "message": "assert 'No such option: --dest' in \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: No such option '--dest'. Did you mean '--destination'?\\n\"",
+   "outcome": "failed",
+   "type": "AssertionError"
+  }
+ },
+ "provenance": {
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "generated_by": "live",
+  "package": "unique-prefix-abbreviation-of-long-options",
+  "package_sha256": "543bfacd12cb3b73e203b402199c2f320bb12f297d8d149ad859398430548cbe"
+ },
+ "reported_ids_sha256": "06c37ca178d8b9e6e51769a0e4fc13308cdf1b7cada68ae5edc192a4ed91c0c9",
+ "reward": 0.0,
+ "reward_consistent": true,
+ "reward_recomputed": 0.0,
+ "task": "unique-prefix-abbreviation-of-long-options"
+}

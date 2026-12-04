@@ -1,0 +1,395 @@
+{
+ "agent": "nop",
+ "collection_errors": [],
+ "exception": null,
+ "fail_to_pass": {
+  "tests/test_factory_result_lines.py::test_r1_output_lines_basic[no-trailing-newline]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_result_lines.py::test_r1_output_lines_basic[single]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_result_lines.py::test_r1_output_lines_basic[three]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_result_lines.py::test_r1_output_lines_from_invoke": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_result_lines.py::test_r1_output_lines_uses_combined_stream_and_is_read_only": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_result_lines.py::test_r2_stdout_lines_basic[no-newline]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Result' object has no attribute 'stdout_lines'. Did you mean: 'stdout_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_result_lines.py::test_r2_stdout_lines_basic[two]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Result' object has no attribute 'stdout_lines'. Did you mean: 'stdout_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_result_lines.py::test_r2_stdout_lines_excludes_stderr_from_invoke": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Result' object has no attribute 'stdout_lines'. Did you mean: 'stdout_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_result_lines.py::test_r2_stdout_lines_read_only": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Result' object has no attribute 'stdout_lines'. Did you mean: 'stdout_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_result_lines.py::test_r3_stderr_lines_basic[no-newline]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Result' object has no attribute 'stderr_lines'. Did you mean: 'stderr_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_result_lines.py::test_r3_stderr_lines_basic[three]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Result' object has no attribute 'stderr_lines'. Did you mean: 'stderr_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_result_lines.py::test_r3_stderr_lines_excludes_stdout_from_invoke": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Result' object has no attribute 'stderr_lines'. Did you mean: 'stderr_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_result_lines.py::test_r3_stderr_lines_read_only": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Result' object has no attribute 'stderr_lines'. Did you mean: 'stderr_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_result_lines.py::test_r4_only_one_trailing_empty_dropped[k-blank-combined-prop]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_result_lines.py::test_r4_only_one_trailing_empty_dropped[k-blank-err-stream-prop]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Result' object has no attribute 'stderr_lines'. Did you mean: 'stderr_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_result_lines.py::test_r4_only_one_trailing_empty_dropped[k-blank-std-out-prop]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Result' object has no attribute 'stdout_lines'. Did you mean: 'stdout_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_result_lines.py::test_r4_only_one_trailing_empty_dropped[k-two-blanks-combined-prop]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_result_lines.py::test_r4_only_one_trailing_empty_dropped[k-two-blanks-err-stream-prop]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Result' object has no attribute 'stderr_lines'. Did you mean: 'stderr_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_result_lines.py::test_r4_only_one_trailing_empty_dropped[k-two-blanks-std-out-prop]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Result' object has no attribute 'stdout_lines'. Did you mean: 'stdout_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_result_lines.py::test_r4_only_one_trailing_empty_dropped[three-newlines-combined-prop]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_result_lines.py::test_r4_only_one_trailing_empty_dropped[three-newlines-err-stream-prop]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Result' object has no attribute 'stderr_lines'. Did you mean: 'stderr_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_result_lines.py::test_r4_only_one_trailing_empty_dropped[three-newlines-std-out-prop]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Result' object has no attribute 'stdout_lines'. Did you mean: 'stdout_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_result_lines.py::test_r4_only_one_trailing_empty_dropped[two-newlines-combined-prop]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_result_lines.py::test_r4_only_one_trailing_empty_dropped[two-newlines-err-stream-prop]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Result' object has no attribute 'stderr_lines'. Did you mean: 'stderr_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_result_lines.py::test_r4_only_one_trailing_empty_dropped[two-newlines-std-out-prop]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Result' object has no attribute 'stdout_lines'. Did you mean: 'stdout_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_result_lines.py::test_r4_single_newline_gives_one_empty_line[combined-prop]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_result_lines.py::test_r4_single_newline_gives_one_empty_line[err-stream-prop]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Result' object has no attribute 'stderr_lines'. Did you mean: 'stderr_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_result_lines.py::test_r4_single_newline_gives_one_empty_line[std-out-prop]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Result' object has no attribute 'stdout_lines'. Did you mean: 'stdout_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_result_lines.py::test_r5_empty_invoke_has_no_lines": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_result_lines.py::test_r5_empty_text_gives_empty_list[combined-prop]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_result_lines.py::test_r5_empty_text_gives_empty_list[err-stream-prop]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Result' object has no attribute 'stderr_lines'. Did you mean: 'stderr_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_result_lines.py::test_r5_empty_text_gives_empty_list[std-out-prop]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Result' object has no attribute 'stdout_lines'. Did you mean: 'stdout_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_result_lines.py::test_r6_interior_blank_from_invoke": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_result_lines.py::test_r6_interior_blank_lines_preserved[double-middle-combined-prop]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_result_lines.py::test_r6_interior_blank_lines_preserved[double-middle-err-stream-prop]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Result' object has no attribute 'stderr_lines'. Did you mean: 'stderr_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_result_lines.py::test_r6_interior_blank_lines_preserved[double-middle-std-out-prop]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Result' object has no attribute 'stdout_lines'. Did you mean: 'stdout_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_result_lines.py::test_r6_interior_blank_lines_preserved[leading-combined-prop]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_result_lines.py::test_r6_interior_blank_lines_preserved[leading-err-stream-prop]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Result' object has no attribute 'stderr_lines'. Did you mean: 'stderr_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_result_lines.py::test_r6_interior_blank_lines_preserved[leading-std-out-prop]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Result' object has no attribute 'stdout_lines'. Did you mean: 'stdout_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_result_lines.py::test_r6_interior_blank_lines_preserved[middle-combined-prop]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_result_lines.py::test_r6_interior_blank_lines_preserved[middle-err-stream-prop]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Result' object has no attribute 'stderr_lines'. Did you mean: 'stderr_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_result_lines.py::test_r6_interior_blank_lines_preserved[middle-std-out-prop]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Result' object has no attribute 'stdout_lines'. Did you mean: 'stdout_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_result_lines.py::test_r7_crlf_normalised[mixed-combined-prop]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_result_lines.py::test_r7_crlf_normalised[mixed-err-stream-prop]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Result' object has no attribute 'stderr_lines'. Did you mean: 'stderr_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_result_lines.py::test_r7_crlf_normalised[mixed-std-out-prop]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Result' object has no attribute 'stdout_lines'. Did you mean: 'stdout_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_result_lines.py::test_r7_crlf_normalised[one-combined-prop]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_result_lines.py::test_r7_crlf_normalised[one-err-stream-prop]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Result' object has no attribute 'stderr_lines'. Did you mean: 'stderr_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_result_lines.py::test_r7_crlf_normalised[one-std-out-prop]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Result' object has no attribute 'stdout_lines'. Did you mean: 'stdout_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_result_lines.py::test_r7_crlf_normalised[only-crlf-combined-prop]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_result_lines.py::test_r7_crlf_normalised[only-crlf-err-stream-prop]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Result' object has no attribute 'stderr_lines'. Did you mean: 'stderr_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_result_lines.py::test_r7_crlf_normalised[only-crlf-std-out-prop]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Result' object has no attribute 'stdout_lines'. Did you mean: 'stdout_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_result_lines.py::test_r7_crlf_normalised[three-combined-prop]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_result_lines.py::test_r7_crlf_normalised[three-err-stream-prop]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Result' object has no attribute 'stderr_lines'. Did you mean: 'stderr_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_result_lines.py::test_r7_crlf_normalised[three-std-out-prop]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Result' object has no attribute 'stdout_lines'. Did you mean: 'stdout_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_result_lines.py::test_r7_crlf_normalised[two-combined-prop]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_result_lines.py::test_r7_crlf_normalised[two-err-stream-prop]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Result' object has no attribute 'stderr_lines'. Did you mean: 'stderr_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_result_lines.py::test_r7_crlf_normalised[two-std-out-prop]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Result' object has no attribute 'stdout_lines'. Did you mean: 'stdout_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_result_lines.py::test_r7_property_random_lines_roundtrip[crlf]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_result_lines.py::test_r7_streams_independent_crlf": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Result' object has no attribute 'stdout_lines'. Did you mean: 'stdout_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_result_lines.py::test_r8_error_not_swallowed_other_properties_work": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'NoStderr' object has no attribute 'stdout_lines'. Did you mean: 'stdout_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_result_lines.py::test_r8_stderr_lines_propagates_error": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'NoStderr' object has no attribute 'stderr_lines'. Did you mean: 'stderr_bytes'?",
+   "outcome": "failed",
+   "type": "AttributeError"
+  }
+ },
+ "fail_to_pass_counts": {
+  "failed:missing_symbol": 61
+ },
+ "harbor_exit_code": 0,
+ "junit_found": true,
+ "label": "G2 nop",
+ "pass_to_pass_counts": {
+  "passed": 2375
+ },
+ "pass_to_pass_not_passed": {},
+ "provenance": {
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "generated_by": "live",
+  "package": "result-output-lines-and-stderr-lines-helpers",
+  "package_sha256": "cbf1fdc8f302c942b62474a1b2200062a33ef0f126ac37e8572de45bb21e65dd"
+ },
+ "reported_ids_sha256": "3d9ee6c64aa37ceb8828f71fce4e302652659a604409895bb2ac1ca8b283b18c",
+ "reward": 0.0,
+ "reward_consistent": true,
+ "reward_recomputed": 0.0,
+ "task": "result-output-lines-and-stderr-lines-helpers"
+}

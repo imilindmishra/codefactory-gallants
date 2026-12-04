@@ -1,0 +1,97 @@
+{
+ "checks": {
+  "every_feature_test_fails_in_its_body": {
+   "detail": {
+    "kinds": {
+     "failed:assertion": 1,
+     "failed:exception": 26,
+     "failed:missing_symbol": 1
+    },
+    "not_failing": {}
+   },
+   "pass": true
+  },
+  "every_feature_test_fails_on_its_own": {
+   "detail": {},
+   "pass": true
+  },
+  "every_regression_test_passes": {
+   "detail": {
+    "counts": {
+     "failed:exception": 3,
+     "passed": 2375
+    },
+    "not_passed": {
+     "tests/test_factory_args_file_prefix.py::test_r8_non_prefixed_tokens_unchanged": {
+      "kind": "exception",
+      "message": "TypeError: Context.__init__() got an unexpected keyword argument 'args_file_prefix'",
+      "outcome": "failed",
+      "type": "TypeError"
+     },
+     "tests/test_factory_args_file_prefix.py::test_r8_prefix_set_option_value_in_middle_not_expanded": {
+      "kind": "exception",
+      "message": "TypeError: Context.__init__() got an unexpected keyword argument 'args_file_prefix'",
+      "outcome": "failed",
+      "type": "TypeError"
+     },
+     "tests/test_factory_args_file_prefix.py::test_r8_prefix_set_regular_parsing_and_subcommands": {
+      "kind": "exception",
+      "message": "TypeError: Context.__init__() got an unexpected keyword argument 'args_file_prefix'",
+      "outcome": "failed",
+      "type": "TypeError"
+     }
+    }
+   },
+   "pass": false
+  },
+  "failure_is_the_missing_feature": {
+   "detail": {
+    "accepted": [
+     "assertion",
+     "exception:TypeError",
+     "missing_symbol"
+    ],
+    "not_passing_alone_with_reference_patch": {
+     "tests/test_factory_args_file_prefix.py::test_r1_context_settings_pass_through[group]": {
+      "kind": "exception",
+      "message": "click.exceptions.NoArgsIsHelpError: Usage: x [OPTIONS] COMMAND [ARGS]...",
+      "outcome": "failed",
+      "type": "NoArgsIsHelpError"
+     }
+    },
+    "wrong_kind": {}
+   },
+   "pass": false
+  },
+  "no_collection_errors": {
+   "detail": {
+    "errors": [],
+    "feature_modules": [
+     "tests/test_factory_args_file_prefix.py"
+    ]
+   },
+   "pass": true
+  },
+  "reward_is_zero": {
+   "detail": 0.0,
+   "pass": true
+  },
+  "reward_matches_junit": {
+   "detail": 0.0,
+   "pass": true
+  },
+  "trial_ran": {
+   "detail": null,
+   "pass": true
+  }
+ },
+ "gate": "G2",
+ "pass": false,
+ "provenance": {
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "generated_by": "live",
+  "package": "argument-files-via-a-prefix-character",
+  "package_sha256": "4b3e2ea35250858fb83667be0b80dc2df747eae8858c0169e668673c695eeb83"
+ }
+}

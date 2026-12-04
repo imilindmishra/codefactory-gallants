@@ -1,0 +1,97 @@
+{
+ "provenance": {
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "generated_by": "live",
+  "package": "edit-strip-comments",
+  "package_sha256": "62df2113f58ad3e74124844338e5bfb761b831f5f44d306d624783fbac43f4a0"
+ },
+ "results": {
+  "R1": {
+   "attempts": [
+    {
+     "cache_key": "dd8fe7970dca957bca44da8b9a002dce71eb924149092e49a3df0d5feab3f0ec",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R1\": {\"tests/test_factory_edit_strip_comments.py::test_r3_empty_after_strip_returns_none[indented-comment]\": \"failed\"}}"
+     ]
+    },
+    {
+     "cache_key": "dca5c21696559993b1a3798233d26b02ca97e790f5c8b51ee4b6b95b743f2042",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R1.patch",
+   "patch_sha256": "95799b07a75ad6d13f5d09045d18d202bc8e2399dc2469837dae0c67d841e6a4",
+   "requirement": "R1"
+  },
+  "R2": {
+   "attempts": [
+    {
+     "cache_key": "89f893084c30dd7ffa351db0cb908209a20d7ab00ee1e5a2127cc380aadac13f",
+     "problems": [
+      "each_wrong_patch_is_caught_by_its_requirement: {\"R2\": {\"its_tests\": {\"tests/test_factory_edit_strip_comments.py::test_r2_no_trailing_newline_preserved\": \"passed\", \"tests/test_factory_edit_strip_comments.py::test_r2_other_lines_kept_verbatim[all-inline]\": \"passed\", \"tests/test_factory_edit_strip_comments.py::test_r2_other_lines_kept_verbatim[blank-lines-kept]\": \"passed\", \"tests/test_factory_edit_strip_comments.py::test_r2_other_lines_kept_verbatim[inline-kept]\": \"passed\", \"tests/test_factory_edit_strip_comments.py::test_r2_other_lines_kept_verbatim[leading-ws-kept]\": \"passed\"}, \"reward\": 0.9130434782608695}}",
+      "each_wrong_patch_breaks_only_its_requirement: {\"R2\": {\"tests/test_factory_edit_strip_comments.py::test_r1_r2_r3_random_documents_match_model\": \"failed\", \"tests/test_factory_edit_strip_comments.py::test_r1_strip_comment_lines[no-final-newline]\": \"failed\"}}"
+     ]
+    },
+    {
+     "cache_key": "a60630a0e3a6e7aa5a8f799758ad2bc26f553e0c21f3ad8ad5ff730caf07095b",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R2\": {\"tests/test_factory_edit_strip_comments.py::test_r1_r2_r3_random_documents_match_model\": \"failed\"}}"
+     ]
+    },
+    {
+     "cache_key": "116d6fa1e1b94c03cd34a85ea3bf768ff1d19bb710cb46cd1a822f0d8ea87547",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R2\": {\"tests/test_factory_edit_strip_comments.py::test_r1_r2_r3_random_documents_match_model\": \"failed\"}}"
+     ]
+    }
+   ],
+   "ok": false,
+   "problems": [
+    "each_wrong_patch_breaks_only_its_requirement: {\"R2\": {\"tests/test_factory_edit_strip_comments.py::test_r1_r2_r3_random_documents_match_model\": \"failed\"}}"
+   ],
+   "requirement": "R2"
+  },
+  "R3": {
+   "attempts": [
+    {
+     "cache_key": "3968a0d67a19d005705ace9c7d361bcf484cf3cb9807896eea12bcf22394a922",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R3\": {\"tests/test_factory_edit_strip_comments.py::test_r1_r2_r3_random_documents_match_model\": \"failed\"}}"
+     ]
+    },
+    {
+     "cache_key": "b56deb2824b861ffe45175eb4bb502e6819e2db5ebf9f9c581a99d27de4256e4",
+     "problems": [
+      "each_wrong_patch_is_caught_by_its_requirement: {\"R3\": {\"its_tests\": {\"tests/test_factory_edit_strip_comments.py::test_r3_empty_after_strip_returns_none[blank]\": \"passed\", \"tests/test_factory_edit_strip_comments.py::test_r3_empty_after_strip_returns_none[comments-and-blank]\": \"passed\", \"tests/test_factory_edit_strip_comments.py::test_r3_empty_after_strip_returns_none[empty]\": \"passed\", \"tests/test_factory_edit_strip_comments.py::test_r3_empty_after_strip_returns_none[indented-comment]\": \"passed\", \"tests/test_factory_edit_strip_comments.py::test_r3_empty_after_strip_returns_none[only-comments]\": \"passed\", \"tests/test_factory_edit_strip_comme"
+     ]
+    },
+    {
+     "cache_key": "65f7e6823bf153222f27b2e184ddbd97a993bcf2eaf5cb566977918448ae1166",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R3\": {\"tests/test_factory_edit_strip_comments.py::test_r1_r2_r3_random_documents_match_model\": \"failed\"}}"
+     ]
+    }
+   ],
+   "ok": false,
+   "problems": [
+    "each_wrong_patch_breaks_only_its_requirement: {\"R3\": {\"tests/test_factory_edit_strip_comments.py::test_r1_r2_r3_random_documents_match_model\": \"failed\"}}"
+   ],
+   "requirement": "R3"
+  },
+  "R4": {
+   "attempts": [
+    {
+     "cache_key": "64594760fec20e56708200a6c0d0e065625dbde79c5099efc92b40c9423c4328",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R4.patch",
+   "patch_sha256": "c108c9b138ce95edae138d7b7e1260aa9050937c8660d780c0b136c05408b9e7",
+   "requirement": "R4"
+  }
+ },
+ "runner": "live"
+}

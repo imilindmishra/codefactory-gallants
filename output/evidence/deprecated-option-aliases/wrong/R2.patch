@@ -1,0 +1,156 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..0284384 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -2888,7 +2888,7 @@ class Parameter(ABC):
+         return self.type.shell_complete(ctx, self, incomplete)
+ 
+ 
+-class Option(Parameter):
++class _BaseOption(Parameter):
+     """Options are usually optional values on the command line and
+     have some extra features that arguments don't have.
+ 
+@@ -3695,6 +3695,142 @@ class Option(Parameter):
+         return super().process_value(ctx, value)
+ 
+ 
++class _OptionInfoDict(dict):  # type: ignore[type-arg]
++    """Info dict of an option. An empty ``deprecated_aliases`` entry is
++    ignored when comparing with a dict that does not have the key, so
++    info dicts written before the key existed still compare equal.
++    """
++
++    __hash__ = None  # type: ignore[assignment]
++
++    def __eq__(self, other: object) -> bool:
++        if (
++            isinstance(other, dict)
++            and "deprecated_aliases" not in other
++            and self.get("deprecated_aliases") == []
++        ):
++            trimmed = {k: v for k, v in self.items() if k != "deprecated_aliases"}
++            return trimmed == other
++
++        return dict.__eq__(self, other)
++
++    def __ne__(self, other: object) -> bool:
++        return not self.__eq__(other)
++
++
++class Option(_BaseOption):
++    """Options are usually optional values on the command line and
++    have some extra features that arguments don't have.
++
++    All the parameters of :class:`_BaseOption` are accepted, plus:
++
++    :param deprecated_aliases: Old spellings of the option, such as
++        ``'--old-name'``. They are still accepted by the parser and store
++        their value in the same parameter as the primary option, but they
++        are hidden from help output. Using one writes a deprecation
++        message to stderr, once per alias and invocation. An alias must
++        not be one of the option's own declared names, and must not be
++        repeated.
++
++    .. versionadded:: 8.5.0
++        The ``deprecated_aliases`` parameter.
++    """
++
++    deprecated_aliases: list[str]
++
++    def __init__(
++        self,
++        param_decls: cabc.Sequence[str] | None = None,
++        *args: t.Any,
++        deprecated_aliases: cabc.Sequence[str] | None = None,
++        **attrs: t.Any,
++    ) -> None:
++        super().__init__(param_decls, *args, **attrs)
++
++        aliases = list(deprecated_aliases) if deprecated_aliases else []
++        declared = {*self.opts, *self.secondary_opts}
++        seen: set[str] = set()
++
++        for alias in aliases:
++            if not _split_opt(alias)[0]:
++                raise ValueError(
++                    f"Deprecated alias {alias!r} of option {self.name!r} must"
++                    " start with an option prefix."
++                )
++
++            if alias in declared:
++                raise ValueError(
++                    f"Deprecated alias {alias!r} is already a declared name of"
++                    f" option {self.name!r}."
++                )
++
++            if alias in seen:
++                raise ValueError(
++                    f"Deprecated alias {alias!r} is given more than once for"
++                    f" option {self.name!r}."
++                )
++
++            seen.add(alias)
++
++        self.deprecated_aliases = aliases
++
++    def to_info_dict(self) -> dict[str, t.Any]:
++        info_dict = super().to_info_dict()
++        info_dict["deprecated_aliases"] = list(self.deprecated_aliases)
++        return _OptionInfoDict(info_dict)
++
++    def add_to_parser(self, parser: _OptionParser, ctx: Context) -> None:
++        super().add_to_parser(parser, ctx)
++
++        if not self.deprecated_aliases:
++            return
++
++        warned: set[str] = set()
++        opts, secondary_opts = self.opts, self.secondary_opts
++
++        try:
++            for alias in self.deprecated_aliases:
++                known = {*parser._short_opt.values(), *parser._long_opt.values()}
++                # Register the alias exactly like the primary option, so it
++                # shares its action and stores into the same parameter.
++                self.opts, self.secondary_opts = [alias], []
++                super().add_to_parser(parser, ctx)
++                created = {
++                    *parser._short_opt.values(),
++                    *parser._long_opt.values(),
++                } - known
++
++                for parser_option in created:
++                    self._warn_when_used(parser_option, alias, warned, ctx)
++        finally:
++            self.opts, self.secondary_opts = opts, secondary_opts
++
++    def _warn_when_used(
++        self,
++        parser_option: t.Any,
++        alias: str,
++        warned: set[str],
++        ctx: Context,
++    ) -> None:
++        """Wrap the parser option registered for a deprecated alias so
++        that using it writes a deprecation message to stderr once.
++        """
++        process = parser_option.process
++
++        def process_with_warning(value: t.Any, state: t.Any) -> None:
++            if not ctx.resilient_parsing:
++                warned.add(alias)
++                message = _(
++                    "DeprecationWarning: The option {name!r} is deprecated,"
++                    " use {new_name!r} instead."
++                ).format(name=alias, new_name=self.opts[0])
++                echo(style(message, fg="red"), err=True)
++
++            process(value, state)
++
++        parser_option.process = process_with_warning
++
++
+ class Argument(Parameter):
+     """Arguments are positional parameters to a command.  They generally
+     provide fewer features than options but can have infinite ``nargs``

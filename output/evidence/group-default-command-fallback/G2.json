@@ -1,0 +1,137 @@
+{
+ "checks": {
+  "every_feature_test_fails_in_its_body": {
+   "detail": {
+    "kinds": {
+     "failed:exception": 12
+    },
+    "not_failing": {}
+   },
+   "pass": true
+  },
+  "every_feature_test_fails_on_its_own": {
+   "detail": {},
+   "pass": true
+  },
+  "every_regression_test_passes": {
+   "detail": {
+    "counts": {
+     "failed:assertion": 1,
+     "failed:exception": 10,
+     "passed": 2374
+    },
+    "not_passed": {
+     "tests/test_factory_group_default_command.py::test_r5_explicit_command_wins": {
+      "kind": "exception",
+      "message": "TypeError: Command.__init__() got an unexpected keyword argument 'default_command'",
+      "outcome": "failed",
+      "type": "TypeError"
+     },
+     "tests/test_factory_group_default_command.py::test_r5_explicit_default_name_with_args": {
+      "kind": "exception",
+      "message": "TypeError: Command.__init__() got an unexpected keyword argument 'default_command'",
+      "outcome": "failed",
+      "type": "TypeError"
+     },
+     "tests/test_factory_group_default_command.py::test_r5_random_valid_names_win_property": {
+      "kind": "exception",
+      "message": "TypeError: Command.__init__() got an unexpected keyword argument 'default_command'",
+      "outcome": "failed",
+      "type": "TypeError"
+     },
+     "tests/test_factory_group_default_command.py::test_r6_bare_unknown_word_is_no_such_command": {
+      "kind": "exception",
+      "message": "TypeError: Command.__init__() got an unexpected keyword argument 'default_command'",
+      "outcome": "failed",
+      "type": "TypeError"
+     },
+     "tests/test_factory_group_default_command.py::test_r6_bare_unknown_word_with_option_after": {
+      "kind": "exception",
+      "message": "TypeError: Command.__init__() got an unexpected keyword argument 'default_command'",
+      "outcome": "failed",
+      "type": "TypeError"
+     },
+     "tests/test_factory_group_default_command.py::test_r6_random_words_property": {
+      "kind": "exception",
+      "message": "TypeError: Command.__init__() got an unexpected keyword argument 'default_command'",
+      "outcome": "failed",
+      "type": "TypeError"
+     },
+     "tests/test_factory_group_default_command.py::test_r7_group_option_alone_runs_default": {
+      "kind": "exception",
+      "message": "TypeError: Command.__init__() got an unexpected keyword argument 'default_command'",
+      "outcome": "failed",
+      "type": "TypeError"
+     },
+     "tests/test_factory_group_default_command.py::test_r7_group_option_before_default_args": {
+      "kind": "exception",
+      "message": "TypeError: Command.__init__() got an unexpected keyword argument 'default_command'",
+      "outcome": "failed",
+      "type": "TypeError"
+     },
+     "tests/test_factory_group_default_command.py::test_r7_group_option_before_explicit_subcommand": {
+      "kind": "exception",
+      "message": "TypeError: Command.__init__() got an unexpected keyword argument 'default_command'",
+      "outcome": "failed",
+      "type": "TypeError"
+     },
+     "tests/test_factory_group_default_command.py::test_r7_help_shows_group_help": {
+      "kind": "exception",
+      "message": "TypeError: Command.__init__() got an unexpected keyword argument 'default_command'",
+      "outcome": "failed",
+      "type": "TypeError"
+     },
+     "tests/test_factory_group_default_command.py::test_r8_no_default_unknown_option": {
+      "kind": "assertion",
+      "message": "assert 'No such option: --count' in \"Usage: g [OPTIONS] COMMAND [ARGS]...\\nTry 'g --help' for help.\\n\\nError: No such option '--count'.\\n\"",
+      "outcome": "failed",
+      "type": "AssertionError"
+     }
+    }
+   },
+   "pass": false
+  },
+  "failure_is_the_missing_feature": {
+   "detail": {
+    "accepted": [
+     "assertion",
+     "exception:TypeError",
+     "missing_symbol"
+    ],
+    "not_passing_alone_with_reference_patch": {},
+    "wrong_kind": {}
+   },
+   "pass": true
+  },
+  "no_collection_errors": {
+   "detail": {
+    "errors": [],
+    "feature_modules": [
+     "tests/test_factory_group_default_command.py"
+    ]
+   },
+   "pass": true
+  },
+  "reward_is_zero": {
+   "detail": 0.0,
+   "pass": true
+  },
+  "reward_matches_junit": {
+   "detail": 0.0,
+   "pass": true
+  },
+  "trial_ran": {
+   "detail": null,
+   "pass": true
+  }
+ },
+ "gate": "G2",
+ "pass": false,
+ "provenance": {
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "generated_by": "live",
+  "package": "group-default-command-fallback",
+  "package_sha256": "df21593a937a69a685cf9be7e00562fb2685be11dc5de6f09905a8d03b7393a5"
+ }
+}

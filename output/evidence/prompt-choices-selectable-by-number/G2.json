@@ -1,0 +1,107 @@
+{
+ "checks": {
+  "every_feature_test_fails_in_its_body": {
+   "detail": {
+    "kinds": {
+     "failed:assertion": 29,
+     "failed:exception": 4
+    },
+    "not_failing": {}
+   },
+   "pass": true
+  },
+  "every_feature_test_fails_on_its_own": {
+   "detail": {},
+   "pass": true
+  },
+  "every_regression_test_passes": {
+   "detail": {
+    "counts": {
+     "failed:assertion": 6,
+     "passed": 2375
+    },
+    "not_passed": {
+     "tests/test_factory_choice_menu.py::test_r7_explicit_false_same_as_omitted": {
+      "kind": "assertion",
+      "message": "assert '' == \"Pick (amber,...SULT='teal'\\n\"",
+      "outcome": "failed",
+      "type": "AssertionError"
+     },
+     "tests/test_factory_choice_menu.py::test_r8_integer_invalid_reprompts_like_before": {
+      "kind": "assertion",
+      "message": "assert 'Error:' in ''",
+      "outcome": "failed",
+      "type": "AssertionError"
+     },
+     "tests/test_factory_choice_menu.py::test_r8_non_choice_unaffected[integer-type]": {
+      "kind": "assertion",
+      "message": "AssertionError: ",
+      "outcome": "failed",
+      "type": "AssertionError"
+     },
+     "tests/test_factory_choice_menu.py::test_r8_non_choice_unaffected[type-none]": {
+      "kind": "assertion",
+      "message": "AssertionError: ",
+      "outcome": "failed",
+      "type": "AssertionError"
+     },
+     "tests/test_factory_choice_menu.py::test_r8_non_choice_unaffected[type-omitted]": {
+      "kind": "assertion",
+      "message": "AssertionError: ",
+      "outcome": "failed",
+      "type": "AssertionError"
+     },
+     "tests/test_factory_choice_menu.py::test_r8_property_integer_roundtrip_with_flag": {
+      "kind": "assertion",
+      "message": "AssertionError: no result; output='' exc=TypeError(\"prompt() got an unexpected keyword argument 'choice_menu'\")",
+      "outcome": "failed",
+      "type": "AssertionError"
+     }
+    }
+   },
+   "pass": false
+  },
+  "failure_is_the_missing_feature": {
+   "detail": {
+    "accepted": [
+     "assertion",
+     "exception:TypeError",
+     "missing_symbol"
+    ],
+    "not_passing_alone_with_reference_patch": {},
+    "wrong_kind": {}
+   },
+   "pass": true
+  },
+  "no_collection_errors": {
+   "detail": {
+    "errors": [],
+    "feature_modules": [
+     "tests/test_factory_choice_menu.py"
+    ]
+   },
+   "pass": true
+  },
+  "reward_is_zero": {
+   "detail": 0.0,
+   "pass": true
+  },
+  "reward_matches_junit": {
+   "detail": 0.0,
+   "pass": true
+  },
+  "trial_ran": {
+   "detail": null,
+   "pass": true
+  }
+ },
+ "gate": "G2",
+ "pass": false,
+ "provenance": {
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "generated_by": "live",
+  "package": "prompt-choices-selectable-by-number",
+  "package_sha256": "dd330614b9b324bdd5d4e88eee88e83053d97c9974803e3a971c47b78d2a613d"
+ }
+}

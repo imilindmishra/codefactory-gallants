@@ -1,0 +1,131 @@
+{
+ "agent": "nop",
+ "collection_errors": [],
+ "exception": null,
+ "fail_to_pass": {
+  "tests/test_factory_nosuchcommand_listing.py::test_r1_follows_list_commands_order": {
+   "kind": "assertion",
+   "message": "assert False",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_nosuchcommand_listing.py::test_r1_lists_three_commands_via_runner": {
+   "kind": "assertion",
+   "message": "assert \"Error: No such command '9999999'. Available commands: build, deploy, test.\" in \"Usage: cli [OPTIONS] COMMAND [ARGS]...\\nTry 'cli --help' for help.\\n\\nError: No such command '9999999'.\\n\"",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_nosuchcommand_listing.py::test_r1_lists_visible_commands": {
+   "kind": "assertion",
+   "message": "assert \"No such command 'qqqqqqq'.\" == 'No such comm...alpha, omega.'",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_nosuchcommand_listing.py::test_r1_property_random_groups": {
+   "kind": "assertion",
+   "message": "assert \"No such command '0000000'.\" == 'No such comm...05, x10, ....'",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_nosuchcommand_listing.py::test_r2_all_hidden_omits_sentence": {
+   "kind": "assertion",
+   "message": "assert \"No such command 'qqqqqqq'.\" == 'No such comm...mands: shown.'",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_nosuchcommand_listing.py::test_r2_empty_group_omits_sentence": {
+   "kind": "assertion",
+   "message": "assert \"No such command 'qqqqqqq'.\" == 'No such comm...mands: shown.'",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_nosuchcommand_listing.py::test_r2_hidden_command_not_listed": {
+   "kind": "assertion",
+   "message": "assert \"No such command 'qqqqqqq'.\" == 'No such comm...alpha, omega.'",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_nosuchcommand_listing.py::test_r2_hidden_do_not_count_toward_limit": {
+   "kind": "assertion",
+   "message": "assert False",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_nosuchcommand_listing.py::test_r3_truncates_in_list_commands_order_not_sorted": {
+   "kind": "assertion",
+   "message": "assert False",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_nosuchcommand_listing.py::test_r3_truncation[eleven]": {
+   "kind": "assertion",
+   "message": "assert \"No such command 'qqqqqqq'.\" == 'No such comm...08, c09, ....'",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_nosuchcommand_listing.py::test_r3_truncation[exactly-10]": {
+   "kind": "assertion",
+   "message": "assert \"No such command 'qqqqqqq'.\" == 'No such comm...07, c08, c09.'",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_nosuchcommand_listing.py::test_r3_truncation[fourteen]": {
+   "kind": "assertion",
+   "message": "assert \"No such command 'qqqqqqq'.\" == 'No such comm...08, c09, ....'",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_nosuchcommand_listing.py::test_r3_truncation[nine]": {
+   "kind": "assertion",
+   "message": "assert \"No such command 'qqqqqqq'.\" == 'No such comm...06, c07, c08.'",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_nosuchcommand_listing.py::test_r4_all_missing_omits_sentence": {
+   "kind": "assertion",
+   "message": "assert \"No such command '9999999'.\" == 'No such comm...mmands: real.'",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_nosuchcommand_listing.py::test_r4_hidden_lazy_command_skipped": {
+   "kind": "assertion",
+   "message": "assert \"No such command '9999999'.\" == 'No such comm...: vis, other.'",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_nosuchcommand_listing.py::test_r4_skips_names_where_get_command_returns_none": {
+   "kind": "assertion",
+   "message": "assert \"No such command '9999999'.\" == 'No such comm...ds: one, two.'",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_nosuchcommand_listing.py::test_r4_uses_list_commands_and_get_command": {
+   "kind": "assertion",
+   "message": "assert \"No such command '9999999'.\" == 'No such comm...ds: one, two.'",
+   "outcome": "failed",
+   "type": "AssertionError"
+  }
+ },
+ "fail_to_pass_counts": {
+  "failed:assertion": 17
+ },
+ "harbor_exit_code": 0,
+ "junit_found": true,
+ "label": "G2 nop",
+ "pass_to_pass_counts": {
+  "passed": 2380
+ },
+ "pass_to_pass_not_passed": {},
+ "provenance": {
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "generated_by": "live",
+  "package": "nosuchcommand-lists-available-commands",
+  "package_sha256": "1153cbf3056466471290e9bee08827b05790707a96f688db5c309b7137187a01"
+ },
+ "reported_ids_sha256": "33dcaede147832d4e1348beaab4b5c15f3413a1ffeed93d9a0983c20e8619c45",
+ "reward": 0.0,
+ "reward_consistent": true,
+ "reward_recomputed": 0.0,
+ "task": "nosuchcommand-lists-available-commands"
+}

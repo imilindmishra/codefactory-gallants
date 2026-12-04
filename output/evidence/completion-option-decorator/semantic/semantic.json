@@ -1,0 +1,230 @@
+{
+ "cache_key": "deb978fe7d16a0b04d2767bbc29bc996a655396e3bfd8e3f19fb3bc9ed0de674",
+ "discarded": [
+  {
+   "description": "the resilient_parsing check is dropped, so the callback prints and exits during shell completion",
+   "id": "s002",
+   "reason": "src/click/decorators.py: SEARCH text matches 0 times (must match once)"
+  }
+ ],
+ "mutants": [
+  {
+   "description": "complete_var no longer replaces '-' with '_', so 'my-cli' gives `_MY-CLI_COMPLETE`",
+   "diff": "--- a/src/click/decorators.py\n+++ b/src/click/decorators.py\n@@ -628,7 +628,7 @@\n             raise RuntimeError(f\"No shell completion class registered for {value!r}.\")\n \n         prog_name = ctx.find_root().info_name or \"\"\n-        complete_var = f\"_{prog_name.replace('-', '_')}_COMPLETE\".upper()\n+        complete_var = f\"_{prog_name}_COMPLETE\".upper()\n         comp = comp_cls(ctx.command, {}, prog_name, complete_var)\n         # Write bytes, otherwise Windows text stdout translates LF to CRLF.\n         echo(comp.source().encode(), nl=False)\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s001",
+   "line": 631,
+   "mutated": "complete_var = f\"_{prog_name}_COMPLETE\".upper()",
+   "original": "complete_var = f\"_{prog_name.replace('-', '_')}_COMPLETE\".upper()",
+   "path": "src/click/decorators.py",
+   "source_file": "s001.py",
+   "source_sha256": "e67fd46f4a99aa2ef6a1d41ce2cdb48d42bcb12af299603f57fa4621384cefe6",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "722428804280522670d68ecd2881e6491ae2d5d46263b6dbd0d10b73079f3a38",
+     "triage_b": "0283cb9824420a09e518efde5abd135582d9ee4a05eb28c21fd09349ce9561af"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": null,
+      "reason": "unparsable: The mutant drops the `-` to `_` replacement, so for a program name like `my-cli` the variable becomes `_MY-CLI_COMPLETE` instead of `_MY_CLI_COMPLETE`.\n\nWhether that shows up in the output depends on "
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "For a program named with a hyphen, such as `my-cli`, the original sets the variable to `_MY_CLI_COMPLETE` while the mutant sets `_MY-CLI_COMPLETE`. The generated script embeds that variable name, so `--show-completion bash` prints different output."
+     }
+    }
+   }
+  },
+  {
+   "description": "the option is not eager, so missing required parameters error before the script is printed",
+   "diff": "--- a/src/click/decorators.py\n+++ b/src/click/decorators.py\n@@ -640,7 +640,7 @@\n     kwargs.setdefault(\"type\", Choice(list(_available_shells)))\n     kwargs.setdefault(\"metavar\", \"SHELL\")\n     kwargs.setdefault(\"expose_value\", False)\n-    kwargs.setdefault(\"is_eager\", True)\n+    kwargs.setdefault(\"is_eager\", False)\n     kwargs.setdefault(\"help\", _(\"Show the shell completion script and exit.\"))\n     kwargs.setdefault(\"callback\", show_completion)\n     return option(*param_decls, **kwargs)\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s003",
+   "line": 643,
+   "mutated": "kwargs.setdefault(\"is_eager\", False)",
+   "original": "kwargs.setdefault(\"is_eager\", True)",
+   "path": "src/click/decorators.py",
+   "source_file": "s003.py",
+   "source_sha256": "301d4b3a201bb37125461207f79f480a34264151e9de53c1f1817411ab738e24",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "57201fffa35c765d5fb2d50094a3628b2e837e9cc0af89326d38970edb094c3a",
+     "triage_b": "3dcbbbba852fdf71f4f8d2f7abd6c2d77e106173c1cba26b3233373392b11310"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "With a required/typed parameter given before the option, e.g. an int argument: `cli notanint --show-completion bash` \u2014 the original (eager) prints the script and exits 0, while the mutant processes the invalid argument first and fails with a usage error (exit 2)."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "With is_eager=False, click processes parameters in command-line order, so a bad value given earlier fails first: for a command with `@click.option('--n', type=int)`, invoking it with `['--n', 'abc', '--show-completion', 'bash']` exits 2 with a usage error in the mutant, while the original is eager and prints the script and exits 0."
+     }
+    }
+   }
+  },
+  {
+   "description": "the value is exposed, so the callback receives an extra parameter",
+   "diff": "--- a/src/click/decorators.py\n+++ b/src/click/decorators.py\n@@ -639,7 +639,7 @@\n \n     kwargs.setdefault(\"type\", Choice(list(_available_shells)))\n     kwargs.setdefault(\"metavar\", \"SHELL\")\n-    kwargs.setdefault(\"expose_value\", False)\n+    kwargs.setdefault(\"expose_value\", True)\n     kwargs.setdefault(\"is_eager\", True)\n     kwargs.setdefault(\"help\", _(\"Show the shell completion script and exit.\"))\n     kwargs.setdefault(\"callback\", show_completion)\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s004",
+   "line": 642,
+   "mutated": "kwargs.setdefault(\"expose_value\", True)",
+   "original": "kwargs.setdefault(\"expose_value\", False)",
+   "path": "src/click/decorators.py",
+   "source_file": "s004.py",
+   "source_sha256": "bb205254753c861153dae1e8e2a3c36a01777074aee0ea153be89760ed33d1ad",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "90447a9483e2d96888a69b8d86c5d9708a248d03c58429b00ed09aa50cfe5f52",
+     "triage_b": "8688c3ab2b46d62d87fc395d03e9a9d877fc1df4d4e61689bddba55f083bbf70"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "With expose_value=True the option's value (None) is passed to the command callback, so invoking a command `def cli(x)` without the option raises TypeError for unexpected kwarg 'show_completion', violating R5."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "With expose_value set to True, the option's value is stored in the context params, so a command like `def cli(): ...` invoked as `cli([])` raises a TypeError (unexpected keyword argument 'show_completion'), whereas the original runs normally, violating R5."
+     }
+    }
+   }
+  },
+  {
+   "description": "prog_name uses ctx.info_name instead of the root context's info_name, so subcommands get the wrong name",
+   "diff": "--- a/src/click/decorators.py\n+++ b/src/click/decorators.py\n@@ -627,7 +627,7 @@\n         if comp_cls is None:\n             raise RuntimeError(f\"No shell completion class registered for {value!r}.\")\n \n-        prog_name = ctx.find_root().info_name or \"\"\n+        prog_name = ctx.info_name or \"\"\n         complete_var = f\"_{prog_name.replace('-', '_')}_COMPLETE\".upper()\n         comp = comp_cls(ctx.command, {}, prog_name, complete_var)\n         # Write bytes, otherwise Windows text stdout translates LF to CRLF.\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s005",
+   "line": 630,
+   "mutated": "prog_name = ctx.info_name or \"\"",
+   "original": "prog_name = ctx.find_root().info_name or \"\"",
+   "path": "src/click/decorators.py",
+   "source_file": "s005.py",
+   "source_sha256": "9bd675e096a2d02a19216dce5b4f930f1bf9d89bea3606f278cfdcc602ae5f75",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "f667ff73c6cef0d679f21d3f63b2cc127a4aba2ced216d776b5e9991df25c6eb",
+     "triage_b": "395a4c77dbbe1b1eb115433974104a4ba2a6c1e4a250d78b2dc51c66889425ab"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "When the option is on a subcommand (e.g. `prog sub --show-completion bash`), ctx.info_name is 'sub' but the root's is 'prog', so the mutant prints a script with prog name 'sub' and variable _SUB_COMPLETE instead of 'prog' and _PROG_COMPLETE."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant takes the program name from the current context instead of the root context, so for an option on a subcommand the output differs: with root `prog` and subcommand `sub`, running `prog sub --show-completion bash` produces a script for prog name `sub` with variable `_SUB_COMPLETE`, whereas the original uses `prog` and `_PROG_COMPLETE`."
+     }
+    }
+   }
+  },
+  {
+   "description": "the completion class is built with the root command instead of ctx.command",
+   "diff": "--- a/src/click/decorators.py\n+++ b/src/click/decorators.py\n@@ -629,7 +629,7 @@\n \n         prog_name = ctx.find_root().info_name or \"\"\n         complete_var = f\"_{prog_name.replace('-', '_')}_COMPLETE\".upper()\n-        comp = comp_cls(ctx.command, {}, prog_name, complete_var)\n+        comp = comp_cls(ctx.find_root().command, {}, prog_name, complete_var)\n         # Write bytes, otherwise Windows text stdout translates LF to CRLF.\n         echo(comp.source().encode(), nl=False)\n         ctx.exit()\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s006",
+   "line": 632,
+   "mutated": "comp = comp_cls(ctx.find_root().command, {}, prog_name, complete_var)",
+   "original": "comp = comp_cls(ctx.command, {}, prog_name, complete_var)",
+   "path": "src/click/decorators.py",
+   "source_file": "s006.py",
+   "source_sha256": "fafeaa0aa5223043610478320252a35c6ee1a70ca8992757ae729f7bce39fc32",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "5fde63ee553d3a93d4782e52df88d5acbcf75a5bb3898a28fe3f6bc2f5e476f3",
+     "triage_b": "42f0f1b011eeede242b9642f9aae9b170f369f875b4fe38ea0c7199e4374cb78"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "The mutant passes the root command as `cli`, while R3 requires `ctx.command`; put the option on a subcommand of a group and register a custom completion class (via `add_completion_class`) whose `source()` uses `self.cli`, and the printed script differs, even though the built-in bash/zsh/fish `source()` methods ignore `cli`."
+     },
+     "triage_b": {
+      "equivalent": true,
+      "reason": "The built-in shell completion classes only use `cli` for completion lookups, and their `source()` output depends solely on `prog_name` and `complete_var`, so passing the root command instead of `ctx.command` produces identical script text, exit code and output for every allowed input."
+     }
+    }
+   }
+  },
+  {
+   "description": "a trailing newline is appended to the script output",
+   "diff": "--- a/src/click/decorators.py\n+++ b/src/click/decorators.py\n@@ -631,7 +631,7 @@\n         complete_var = f\"_{prog_name.replace('-', '_')}_COMPLETE\".upper()\n         comp = comp_cls(ctx.command, {}, prog_name, complete_var)\n         # Write bytes, otherwise Windows text stdout translates LF to CRLF.\n-        echo(comp.source().encode(), nl=False)\n+        echo(comp.source().encode(), nl=True)\n         ctx.exit()\n \n     if not param_decls:\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s007",
+   "line": 634,
+   "mutated": "echo(comp.source().encode(), nl=True)",
+   "original": "echo(comp.source().encode(), nl=False)",
+   "path": "src/click/decorators.py",
+   "source_file": "s007.py",
+   "source_sha256": "8e25315d0c02282a9b50c8d50582d543c0c0da29a862f3a2f8ba4140b9e4dbd8",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "f03df9bc4bd420f33e5e8b03d8bccdd8a27e9085f742520fd6db555a796f7576",
+     "triage_b": "304b163fa972b7c504377f079da528d82a09b1a3ffb992da2259b39cc6a27f42"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "With `nl=True`, `click.echo` appends an extra b'\\n' to the bytes, so `--show-completion bash` writes the script plus one extra trailing newline to stdout, whereas the original writes exactly `source()`."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "With `nl=True`, `echo` appends a newline after the script, so `my_cli(['--show-completion', 'bash'])` prints the script followed by an extra trailing newline on stdout, whereas the original with `nl=False` prints the script exactly."
+     }
+    }
+   }
+  },
+  {
+   "description": "the type is forced rather than set by default, so a caller-supplied type is overridden",
+   "diff": "--- a/src/click/decorators.py\n+++ b/src/click/decorators.py\n@@ -637,7 +637,7 @@\n     if not param_decls:\n         param_decls = (\"--show-completion\",)\n \n-    kwargs.setdefault(\"type\", Choice(list(_available_shells)))\n+    kwargs[\"type\"] = Choice(list(_available_shells))\n     kwargs.setdefault(\"metavar\", \"SHELL\")\n     kwargs.setdefault(\"expose_value\", False)\n     kwargs.setdefault(\"is_eager\", True)\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s008",
+   "line": 640,
+   "mutated": "kwargs[\"type\"] = Choice(list(_available_shells))",
+   "original": "kwargs.setdefault(\"type\", Choice(list(_available_shells)))",
+   "path": "src/click/decorators.py",
+   "source_file": "s008.py",
+   "source_sha256": "67cbe299c55ed1ea2527d817091f51e3fdfa009126971203f9784a887a0f3dc7",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "637e744c21b4b68d8f1c925e9694ad8483709a6731d1aed91ddff0f3f5ae98d6",
+     "triage_b": "1dd5624263ac8f286e435d335a20954bd7d273757ca708b414a6aeafd17f1241"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "An explicit override such as completion_option(type=click.Choice(['bash'])) is honored by the original, so '--show-completion zsh' gives a usage error (exit 2); the mutant discards the override and prints the zsh script with exit 0."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The instruction says explicit kwargs override the defaults, but the mutant forces `type` to the shell Choice, so `completion_option(type=click.STRING)` invoked with `--show-completion nope` gives a usage error (exit 2) under the mutant, while the original accepts the explicit STRING type and fails differently (an unregistered class lookup)."
+     }
+    }
+   }
+  }
+ ],
+ "provenance": {
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "generated_by": "live",
+  "package": "completion-option-decorator",
+  "package_sha256": "8ef5044380a3c1d6ff9ccef5f4888c623fe3eab5e38da76029a61387120acf19"
+ },
+ "runner": "live"
+}

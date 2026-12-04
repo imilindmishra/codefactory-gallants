@@ -1,0 +1,253 @@
+{
+ "provenance": {
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "generated_by": "live",
+  "package": "unique-prefix-abbreviation-of-long-options",
+  "package_sha256": "543bfacd12cb3b73e203b402199c2f320bb12f297d8d149ad859398430548cbe"
+ },
+ "tests": {
+  "tests/test_factory_prefix_match.py::test_r1_context_default_is_false": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'Context' object has no attribute 'allow_abbrev'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_prefix_match.py::test_r1_context_kwarg_stored": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'allow_abbrev'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_prefix_match.py::test_r1_context_settings_key[command]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'allow_abbrev'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_prefix_match.py::test_r1_context_settings_key[group]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'allow_abbrev'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_prefix_match.py::test_r2_group_context_settings": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: ",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_prefix_match.py::test_r2_prefix_resolves_flag_and_value_options": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: ",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_prefix_match.py::test_r2_unique_prefix_resolves[exact]": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: ",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_prefix_match.py::test_r2_unique_prefix_resolves[tar]": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: ",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_prefix_match.py::test_r2_unique_prefix_resolves[targ]": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: ",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_prefix_match.py::test_r2_unique_prefix_resolves[targe]": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: ",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_prefix_match.py::test_r3_attached_empty_value": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: ",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_prefix_match.py::test_r3_attached_value[abbrev]": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: ",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_prefix_match.py::test_r3_attached_value[exact]": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: ",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_prefix_match.py::test_r4_ambiguous_message_exact_and_sorted": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'allow_abbrev'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_prefix_match.py::test_r4_prefix_matching_both_names_and_other_option_is_ambiguous": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'allow_abbrev'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_prefix_match.py::test_r4_property_random_prefixes": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'allow_abbrev'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_prefix_match.py::test_r4_same_option_multiple_names_not_ambiguous": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: ",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_prefix_match.py::test_r4_three_candidates_stderr_and_exit_code": {
+   "nop": {
+    "kind": "assertion",
+    "message": "assert 1 == 2",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_prefix_match.py::test_r5_hidden_exact_still_works": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: ",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_prefix_match.py::test_r5_hidden_excluded_from_ambiguity_message": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'allow_abbrev'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_prefix_match.py::test_r5_hidden_not_an_ambiguity_candidate": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: ",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_prefix_match.py::test_r5_hidden_not_matched_by_prefix": {
+   "nop": {
+    "kind": "assertion",
+    "message": "assert 1 == 2",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  }
+ }
+}

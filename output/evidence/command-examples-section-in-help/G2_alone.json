@@ -1,0 +1,262 @@
+{
+ "provenance": {
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "generated_by": "live",
+  "package": "command-examples-section-in-help",
+  "package_sha256": "e40576aae99ce34d66e7b985d7af3d167f7431461cb380558df81555b41e6a8c"
+ },
+ "tests": {
+  "tests/test_factory_examples.py::test_r1_default_is_none_and_decorator_forwards": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'Command' object has no attribute 'examples'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "kind": "assertion",
+    "message": "AssertionError: assert [] is None",
+    "outcome": "failed",
+    "type": "AssertionError"
+   }
+  },
+  "tests/test_factory_examples.py::test_r1_examples_attribute_stored": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'examples'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_examples.py::test_r1_no_examples_means_empty[empty-list]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'examples'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_examples.py::test_r1_no_examples_means_empty[none]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'examples'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_examples.py::test_r2_group_examples_after_commands": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'examples'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_examples.py::test_r2_heading_without_epilog_is_last_section": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'examples'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_examples.py::test_r2_section_between_options_and_epilog": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'examples'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_examples.py::test_r3_multiple_strings_in_order": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'examples'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_examples.py::test_r3_string_indented_under_heading[multi-word]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'examples'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_examples.py::test_r3_string_indented_under_heading[simple]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'examples'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_examples.py::test_r3_string_indented_under_heading[single-char]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'examples'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_examples.py::test_r4_mixed_items": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'examples'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_examples.py::test_r4_tuple_two_lines": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'examples'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_examples.py::test_r5_long_lines_not_wrapped": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'examples'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_examples.py::test_r5_random_examples_never_rewrapped": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'examples'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_examples.py::test_r5_whitespace_preserved": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'examples'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_examples.py::test_r6_info_dict_empty[empty]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'examples'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "kind": "assertion",
+    "message": "AssertionError: assert 'examples' in {'deprecated': False, 'epilog': None, 'help': None, 'hidden': False, ...}",
+    "outcome": "failed",
+    "type": "AssertionError"
+   }
+  },
+  "tests/test_factory_examples.py::test_r6_info_dict_empty[none]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'examples'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "kind": "assertion",
+    "message": "AssertionError: assert 'examples' in {'deprecated': False, 'epilog': None, 'help': None, 'hidden': False, ...}",
+    "outcome": "failed",
+    "type": "AssertionError"
+   }
+  },
+  "tests/test_factory_examples.py::test_r6_info_dict_includes_examples": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'examples'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_examples.py::test_r7_no_extra_blank_lines_group": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'examples'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_examples.py::test_r7_nothing_written_when_empty[empty]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'examples'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_examples.py::test_r7_nothing_written_when_empty[none]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Command.__init__() got an unexpected keyword argument 'examples'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  }
+ }
+}

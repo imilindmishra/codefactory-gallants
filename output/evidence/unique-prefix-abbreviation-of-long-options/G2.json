@@ -1,0 +1,84 @@
+{
+ "checks": {
+  "every_feature_test_fails_in_its_body": {
+   "detail": {
+    "kinds": {
+     "failed:assertion": 14,
+     "failed:exception": 7,
+     "failed:missing_symbol": 1
+    },
+    "not_failing": {}
+   },
+   "pass": true
+  },
+  "every_feature_test_fails_on_its_own": {
+   "detail": {},
+   "pass": true
+  },
+  "every_regression_test_passes": {
+   "detail": {
+    "counts": {
+     "failed:assertion": 2,
+     "passed": 2378
+    },
+    "not_passed": {
+     "tests/test_factory_prefix_match.py::test_r8_no_abbrev_by_default": {
+      "kind": "assertion",
+      "message": "assert 'No such option: --debu' in \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: No such option '--debu'. Did you mean '--debugging'?\\n\"",
+      "outcome": "failed",
+      "type": "AssertionError"
+     },
+     "tests/test_factory_prefix_match.py::test_r8_no_abbrev_for_attached_value_by_default": {
+      "kind": "assertion",
+      "message": "assert 'No such option: --dest' in \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: No such option '--dest'. Did you mean '--destination'?\\n\"",
+      "outcome": "failed",
+      "type": "AssertionError"
+     }
+    }
+   },
+   "pass": false
+  },
+  "failure_is_the_missing_feature": {
+   "detail": {
+    "accepted": [
+     "assertion",
+     "exception:TypeError",
+     "missing_symbol"
+    ],
+    "not_passing_alone_with_reference_patch": {},
+    "wrong_kind": {}
+   },
+   "pass": true
+  },
+  "no_collection_errors": {
+   "detail": {
+    "errors": [],
+    "feature_modules": [
+     "tests/test_factory_prefix_match.py"
+    ]
+   },
+   "pass": true
+  },
+  "reward_is_zero": {
+   "detail": 0.0,
+   "pass": true
+  },
+  "reward_matches_junit": {
+   "detail": 0.0,
+   "pass": true
+  },
+  "trial_ran": {
+   "detail": null,
+   "pass": true
+  }
+ },
+ "gate": "G2",
+ "pass": false,
+ "provenance": {
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "generated_by": "live",
+  "package": "unique-prefix-abbreviation-of-long-options",
+  "package_sha256": "543bfacd12cb3b73e203b402199c2f320bb12f297d8d149ad859398430548cbe"
+ }
+}

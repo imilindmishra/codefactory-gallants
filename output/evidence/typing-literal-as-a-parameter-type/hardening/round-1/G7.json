@@ -1,0 +1,150 @@
+{
+ "checks": {
+  "baseline_passes": {
+   "detail": {},
+   "pass": true
+  },
+  "every_new_test_function_fails_a_stub": {
+   "detail": {},
+   "pass": true
+  },
+  "mutants_generated": {
+   "detail": {
+    "equivalent": 6,
+    "total": 53
+   },
+   "pass": true
+  },
+  "triaged_kill_rate_meets_threshold": {
+   "detail": {
+    "equivalent": 6,
+    "killed": 31,
+    "raw": 0.5849,
+    "survivors": [
+     {
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -528,3 +528,3 @@\n         for k, v in self._pairs:\n-            if k is key:\n+            if not k is key:\n                 return v\n",
+      "family": "boolean_negation",
+      "id": "m004",
+      "line": 529
+     },
+     {
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -528,3 +528,3 @@\n         for k, v in self._pairs:\n-            if k is key:\n+            if k is not key:\n                 return v\n",
+      "family": "comparison_flip",
+      "id": "m005",
+      "line": 529
+     },
+     {
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -529,3 +529,3 @@\n             if k is key:\n-                return v\n+                return ''\n \n",
+      "family": "return_replacement",
+      "id": "m006",
+      "line": 530
+     },
+     {
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -529,3 +529,3 @@\n             if k is key:\n-                return v\n+                return None\n \n",
+      "family": "return_replacement",
+      "id": "m007",
+      "line": 530
+     },
+     {
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -529,3 +529,3 @@\n             if k is key:\n-                return v\n+                pass\n \n",
+      "family": "statement_deletion",
+      "id": "m008",
+      "line": 530
+     },
+     {
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -531,3 +531,3 @@\n \n-        raise KeyError(key)\n+        raise RuntimeError(key)\n \n",
+      "family": "exception_swap",
+      "id": "m009",
+      "line": 532
+     },
+     {
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -531,3 +531,3 @@\n \n-        raise KeyError(key)\n+        pass\n \n",
+      "family": "statement_deletion",
+      "id": "m010",
+      "line": 532
+     },
+     {
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -534,3 +534,3 @@\n     def __iter__(self) -> cabc.Iterator[t.Any]:\n-        return iter([k for k, _v in self._pairs])\n+        return None\n \n",
+      "family": "return_replacement",
+      "id": "m011",
+      "line": 535
+     },
+     {
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -534,3 +534,3 @@\n     def __iter__(self) -> cabc.Iterator[t.Any]:\n-        return iter([k for k, _v in self._pairs])\n+        pass\n \n",
+      "family": "statement_deletion",
+      "id": "m012",
+      "line": 535
+     },
+     {
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -537,3 +537,3 @@\n     def __len__(self) -> int:\n-        return len(self._pairs)\n+        return 0\n \n",
+      "family": "return_replacement",
+      "id": "m013",
+      "line": 538
+     },
+     {
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -537,3 +537,3 @@\n     def __len__(self) -> int:\n-        return len(self._pairs)\n+        return None\n \n",
+      "family": "return_replacement",
+      "id": "m014",
+      "line": 538
+     },
+     {
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -537,3 +537,3 @@\n     def __len__(self) -> int:\n-        return len(self._pairs)\n+        pass\n \n",
+      "family": "statement_deletion",
+      "id": "m015",
+      "line": 538
+     },
+     {
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -562,3 +562,3 @@\n         return ngettext(\n-            \"{value!r} is not {choice}.\",\n+            '',\n             \"{value!r} is not one of {choices}.\",\n",
+      "family": "constant_swap",
+      "id": "m031",
+      "line": 563
+     },
+     {
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -575,3 +575,3 @@\n             raise TypeError(\n-                f\"Unsupported member {member!r} in Literal. Only str, int, bool\"\n+                f\"''{member!r} in Literal. Only str, int, bool\"\n                 \" and None are supported.\"\n",
+      "family": "constant_swap",
+      "id": "m040",
+      "line": 576
+     },
+     {
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -552,7 +552,7 @@\n     def _normalized_mapping(\n         self, ctx: Context | None = None\n     ) -> cabc.Mapping[t.Any, str]:\n-        return _PairMapping(\n+        return dict(\n             (choice, self.normalize_choice(choice=choice, ctx=ctx))\n             for choice in self.choices\n         )\n",
+      "family": "semantic",
+      "id": "s004",
+      "line": 555
+     },
+     {
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -571,7 +571,7 @@\n     members = t.get_args(ty)\n \n     for member in members:\n-        if type(member) not in (str, int, bool, type(None)):\n+        if not isinstance(member, (str, int, bool, type(None))):\n             raise TypeError(\n                 f\"Unsupported member {member!r} in Literal. Only str, int, bool\"\n                 \" and None are supported.\"\n",
+      "family": "semantic",
+      "id": "s008",
+      "line": 574
+     }
+    ],
+    "total": 53,
+    "triaged": 0.6596
+   },
+   "pass": false
+  }
+ },
+ "gate": "G7",
+ "pass": false,
+ "provenance": {
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "generated_by": "live",
+  "inputs": {
+   "semantic/s001.py": "20e7b4673fd49bd64a519b2d34ce3455b6b86c4b91d4f8ec2e3ebc62545f5ee0",
+   "semantic/s002.py": "9bbf346909e725b4577699f9e73a3cddab4e3ee3dafa4645ac3187b4e4725c3b",
+   "semantic/s003.py": "11e451df83cffca612824cc81633dbe266b4b4e0f71b1a8bb252cc65fe765e6c",
+   "semantic/s004.py": "282be997c9b56d85889d98217f83c5c74ff681dcf09ac31bb3878b092fb029e5",
+   "semantic/s006.py": "f22257ddf488839f05190869d3917cd1e0379bb20fb32216eb6a1d5ad60970f2",
+   "semantic/s007.py": "921648f2ee2891cc0df81875ab4861f3422ce20bc0df070187bf81bfec3e8ada",
+   "semantic/s008.py": "6e478113d6e8108ed60381f4ea1983dfc1d2f6fc81e632871ac823f4dd35a61b",
+   "semantic/semantic.json": "f5b1a4359fa8f7219111ec0fe960cbbad394a08c1628009cf90b19b47d0c39b9"
+  },
+  "package": "typing-literal-as-a-parameter-type",
+  "package_sha256": "92cdd0a49432fa071db1467c2425c65730bc9e9ea3be7bfd45fb8866a7d2145b"
+ },
+ "scores": {
+  "raw": 0.5849,
+  "triaged": 0.6596
+ }
+}

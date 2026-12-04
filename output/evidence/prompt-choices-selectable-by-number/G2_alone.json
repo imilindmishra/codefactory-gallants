@@ -1,0 +1,374 @@
+{
+ "provenance": {
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "generated_by": "live",
+  "package": "prompt-choices-selectable-by-number",
+  "package_sha256": "dd330614b9b324bdd5d4e88eee88e83053d97c9974803e3a971c47b78d2a613d"
+ },
+ "tests": {
+  "tests/test_factory_choice_menu.py::test_r1_menu_goes_to_stderr_with_err_true": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: ",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_choice_menu.py::test_r1_menu_goes_to_stdout_by_default": {
+   "nop": {
+    "kind": "assertion",
+    "message": "assert '1) cat' in ''",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_choice_menu.py::test_r1_menu_lists_numbered_choices_in_order": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: ",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_choice_menu.py::test_r1_menu_one_choice_per_line": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: assert '1) aa' in []",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_choice_menu.py::test_r2_index_or_name_resolves[idx1]": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: ",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_choice_menu.py::test_r2_index_or_name_resolves[idx2]": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: ",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_choice_menu.py::test_r2_index_or_name_resolves[idx3]": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: ",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_choice_menu.py::test_r2_index_or_name_resolves[name-cat]": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: ",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_choice_menu.py::test_r2_index_or_name_resolves[name-emu]": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: ",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_choice_menu.py::test_r2_property_index_and_name_agree": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: no result; output='' exc=TypeError(\"prompt() got an unexpected keyword argument 'choice_menu'\")",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_choice_menu.py::test_r2_returns_original_value_with_case_insensitive_choice": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: no result; output='' exc=TypeError(\"prompt() got an unexpected keyword argument 'choice_menu'\")",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_choice_menu.py::test_r3_each_bad_input_gives_error_and_new_prompt[far-over]": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: ",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_choice_menu.py::test_r3_each_bad_input_gives_error_and_new_prompt[just-over]": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: ",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_choice_menu.py::test_r3_each_bad_input_gives_error_and_new_prompt[negative]": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: ",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_choice_menu.py::test_r3_each_bad_input_gives_error_and_new_prompt[unknown-name]": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: ",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_choice_menu.py::test_r3_each_bad_input_gives_error_and_new_prompt[zero]": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: ",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_choice_menu.py::test_r3_error_goes_to_stderr_with_err_true": {
+   "nop": {
+    "kind": "assertion",
+    "message": "assert 'Error:' in ''",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_choice_menu.py::test_r3_invalid_inputs_rejected_then_reprompted": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: ",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_choice_menu.py::test_r3_only_invalid_input_aborts": {
+   "nop": {
+    "kind": "assertion",
+    "message": "assert 'Error:' in ''",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_choice_menu.py::test_r4_name_precedence_over_index[no-name-match-idx1]": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: ",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_choice_menu.py::test_r4_name_precedence_over_index[no-name-match-idx2]": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: ",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_choice_menu.py::test_r4_name_precedence_over_index[no-name-match-idx3]": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: ",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_choice_menu.py::test_r4_name_precedence_over_index[perm-1]": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: ",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_choice_menu.py::test_r4_name_precedence_over_index[swap-2]": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: ",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_choice_menu.py::test_r4_name_precedence_over_index[swap-3]": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: ",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_choice_menu.py::test_r4_property_numeric_names_always_win": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: no result; output='' exc=TypeError(\"prompt() got an unexpected keyword argument 'choice_menu'\")",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_choice_menu.py::test_r4_unmatched_number_out_of_range_still_error": {
+   "nop": {
+    "kind": "assertion",
+    "message": "assert 'Error:' in ''",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_choice_menu.py::test_r5_default_shown_by_name": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: ",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_choice_menu.py::test_r5_empty_input_returns_default_and_index_overrides": {
+   "nop": {
+    "kind": "assertion",
+    "message": "assert '[z3]' in ''",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_choice_menu.py::test_r6_option_accepts_flag_false_and_no_menu": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'choice_menu'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_choice_menu.py::test_r6_option_accepts_name": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'choice_menu'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_choice_menu.py::test_r6_option_default_shown_by_name": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'choice_menu'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_choice_menu.py::test_r6_option_rejects_then_accepts_index": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'choice_menu'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  }
+ }
+}

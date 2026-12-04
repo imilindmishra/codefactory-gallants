@@ -1,0 +1,113 @@
+diff --git a/src/click/exceptions.py b/src/click/exceptions.py
+index 6272c38..0ba2ffc 100644
+--- a/src/click/exceptions.py
++++ b/src/click/exceptions.py
+@@ -265,9 +265,64 @@ class NoSuchOption(UsageError):
+         return f"{self.message} {_format_possibilities(self.possibilities)}"
+ 
+ 
++#: Maximum number of command names listed by :class:`NoSuchCommand`.
++_MAX_LISTED_COMMANDS = 10
++
++
++def _format_available_commands(ctx: Context | None) -> str:
++    """Build the ``Available commands: ...`` sentence for the group of
++    ``ctx``. Returns an empty string if there are no visible commands.
++
++    Uses ``list_commands`` and ``get_command`` so groups overriding them
++    are handled. Hidden commands are skipped.
++    """
++    if ctx is None:
++        return ""
++
++    group = ctx.command
++    list_commands = getattr(group, "list_commands", None)
++    get_command = getattr(group, "get_command", None)
++
++    if list_commands is None or get_command is None:
++        return ""
++
++    names: list[str] = []
++
++    from .core import Group
++
++    raw_names: cabc.Iterable[str]
++
++    if isinstance(group, Group) and type(group).list_commands is Group.list_commands:
++        # Plain groups: use the registration order of the commands.
++        raw_names = list(group.commands)
++    else:
++        raw_names = list_commands(ctx)
++
++    for name in raw_names:
++        command = get_command(ctx, name)
++
++        if command is None or command.hidden:
++            continue
++
++        names.append(name)
++
++    if not names:
++        return ""
++
++    listed = ", ".join(names[:_MAX_LISTED_COMMANDS])
++
++    if len(names) > _MAX_LISTED_COMMANDS:
++        listed = f"{listed}, ..."
++
++    return _("Available commands: {commands}.").format(commands=listed)
++
++
+ class NoSuchCommand(UsageError):
+     """Raised if Click attempted to handle a command that does not exist.
+ 
++    If there is no close match among the possibilities, the message lists
++    the visible commands of the group the error was raised for.
++
+     .. versionadded:: 8.4.0
+     """
+ 
+@@ -284,21 +339,37 @@ class NoSuchCommand(UsageError):
+         if message is None:
+             message = _("No such command {name!r}.").format(name=command_name)
+ 
+-        super().__init__(message, ctx)
+-        self.command_name = command_name
+-
+         if possibilities:
+             from difflib import get_close_matches
+ 
+             possibilities_ = get_close_matches(command_name, possibilities)
+         else:
+             possibilities_ = None
++
++        self._listed = False
++
++        if not possibilities_ and ctx is not None:
++            available = _format_available_commands(ctx)
++
++            if available:
++                message = f"{message} {available}"
++                self._listed = True
++
++        super().__init__(message, ctx)
++        self.command_name = command_name
+         self.possibilities = possibilities_
+ 
+     def format_message(self) -> str:
+-        if not self.possibilities:
+-            return self.message
+-        return f"{self.message} {_format_possibilities(self.possibilities)}"
++        if self.possibilities:
++            return f"{self.message} {_format_possibilities(self.possibilities)}"
++
++        if not self._listed and self.ctx is not None:
++            available = _format_available_commands(self.ctx)
++
++            if available:
++                return f"{self.message} {available}"
++
++        return self.message
+ 
+ 
+ class BadOptionUsage(UsageError):

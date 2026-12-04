@@ -1,0 +1,222 @@
+{
+ "agent": "nop",
+ "collection_errors": [],
+ "exception": null,
+ "fail_to_pass": {
+  "tests/test_factory_deprecated_aliases.py::test_r1_alias_for_flag_and_short_alias": {
+   "kind": "exception",
+   "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'deprecated_aliases'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_deprecated_aliases.py::test_r1_alias_stores_in_primary_param": {
+   "kind": "exception",
+   "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'deprecated_aliases'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_deprecated_aliases.py::test_r1_alias_with_decorator_and_int_type": {
+   "kind": "exception",
+   "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'deprecated_aliases'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_deprecated_aliases.py::test_r1_each_alias_accepted_and_equals_syntax": {
+   "kind": "exception",
+   "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'deprecated_aliases'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_deprecated_aliases.py::test_r1_unknown_option_still_rejected": {
+   "kind": "exception",
+   "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'deprecated_aliases'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_deprecated_aliases.py::test_r2_deprecated_option_with_alias_independent": {
+   "kind": "exception",
+   "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'deprecated_aliases'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_deprecated_aliases.py::test_r2_each_distinct_alias_reported": {
+   "kind": "exception",
+   "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'deprecated_aliases'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_deprecated_aliases.py::test_r2_message_on_stderr_only": {
+   "kind": "exception",
+   "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'deprecated_aliases'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_deprecated_aliases.py::test_r2_message_once_when_repeated": {
+   "kind": "exception",
+   "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'deprecated_aliases'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_deprecated_aliases.py::test_r2_message_uses_typed_alias": {
+   "kind": "exception",
+   "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'deprecated_aliases'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_deprecated_aliases.py::test_r2_property_random_aliases": {
+   "kind": "exception",
+   "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'deprecated_aliases'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_deprecated_aliases.py::test_r2_replacement_is_first_declared_opt": {
+   "kind": "exception",
+   "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'deprecated_aliases'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_deprecated_aliases.py::test_r3_non_deprecated_spellings_silent[absent]": {
+   "kind": "exception",
+   "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'deprecated_aliases'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_deprecated_aliases.py::test_r3_non_deprecated_spellings_silent[equals]": {
+   "kind": "exception",
+   "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'deprecated_aliases'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_deprecated_aliases.py::test_r3_non_deprecated_spellings_silent[primary]": {
+   "kind": "exception",
+   "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'deprecated_aliases'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_deprecated_aliases.py::test_r3_non_deprecated_spellings_silent[short]": {
+   "kind": "exception",
+   "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'deprecated_aliases'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_deprecated_aliases.py::test_r3_primary_silent_with_decorator": {
+   "kind": "exception",
+   "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'deprecated_aliases'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_deprecated_aliases.py::test_r4_hidden_from_help_listing": {
+   "kind": "exception",
+   "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'deprecated_aliases'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_deprecated_aliases.py::test_r4_hidden_from_help_record": {
+   "kind": "exception",
+   "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'deprecated_aliases'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_deprecated_aliases.py::test_r4_hidden_from_usage_and_flag_help": {
+   "kind": "exception",
+   "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'deprecated_aliases'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_deprecated_aliases.py::test_r5_info_dict_default_empty": {
+   "kind": "assertion",
+   "message": "AssertionError: assert None == []",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_deprecated_aliases.py::test_r5_info_dict_empty_list[empty]": {
+   "kind": "exception",
+   "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'deprecated_aliases'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_deprecated_aliases.py::test_r5_info_dict_empty_list[none]": {
+   "kind": "exception",
+   "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'deprecated_aliases'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_deprecated_aliases.py::test_r5_info_dict_lists_aliases": {
+   "kind": "exception",
+   "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'deprecated_aliases'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_deprecated_aliases.py::test_r6_duplicate_within_aliases": {
+   "kind": "exception",
+   "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'deprecated_aliases'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_deprecated_aliases.py::test_r6_overlap_with_declared_names[among-others]": {
+   "kind": "exception",
+   "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'deprecated_aliases'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_deprecated_aliases.py::test_r6_overlap_with_declared_names[flag-primary]": {
+   "kind": "exception",
+   "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'deprecated_aliases'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_deprecated_aliases.py::test_r6_overlap_with_declared_names[primary]": {
+   "kind": "exception",
+   "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'deprecated_aliases'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_deprecated_aliases.py::test_r6_overlap_with_declared_names[secondary]": {
+   "kind": "exception",
+   "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'deprecated_aliases'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_deprecated_aliases.py::test_r6_overlap_with_declared_names[short]": {
+   "kind": "exception",
+   "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'deprecated_aliases'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_deprecated_aliases.py::test_r6_raises_at_decoration_time": {
+   "kind": "exception",
+   "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'deprecated_aliases'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_deprecated_aliases.py::test_r6_valid_does_not_raise": {
+   "kind": "exception",
+   "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'deprecated_aliases'",
+   "outcome": "failed",
+   "type": "TypeError"
+  }
+ },
+ "fail_to_pass_counts": {
+  "failed:assertion": 1,
+  "failed:exception": 31
+ },
+ "harbor_exit_code": 0,
+ "junit_found": true,
+ "label": "G2 nop",
+ "pass_to_pass_counts": {
+  "passed": 2374
+ },
+ "pass_to_pass_not_passed": {},
+ "provenance": {
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "generated_by": "live",
+  "package": "deprecated-option-aliases",
+  "package_sha256": "3654685372af1a31c2235543b0d9ec59139e8873864dcfc00ddbc0de1bec1382"
+ },
+ "reported_ids_sha256": "2cba58316a906770cb7ff681bbec00b76d6e707de060c2217af96f3fc4a5a4df",
+ "reward": 0.0,
+ "reward_consistent": true,
+ "reward_recomputed": 0.0,
+ "task": "deprecated-option-aliases"
+}

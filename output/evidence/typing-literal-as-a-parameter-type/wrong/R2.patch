@@ -1,0 +1,108 @@
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..653d8dd 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -515,6 +515,78 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+         return [CompletionItem(c) for c in matched]
+ 
+ 
++class _PairMapping(cabc.Mapping[t.Any, str]):
++    """An ordered mapping of choices to normalized strings that keeps
++    choices separate even when they compare equal, such as ``1`` and
++    ``True``.
++    """
++
++    def __init__(self, pairs: cabc.Iterable[tuple[t.Any, str]]) -> None:
++        self._pairs = list(pairs)
++
++    def __getitem__(self, key: t.Any) -> str:
++        for k, v in self._pairs:
++            if k is key:
++                return v
++
++        raise KeyError(key)
++
++    def __iter__(self) -> cabc.Iterator[t.Any]:
++        return iter([k for k, _v in self._pairs])
++
++    def __len__(self) -> int:
++        return len(self._pairs)
++
++    def items(self) -> t.Any:
++        return list(self._pairs)
++
++    def values(self) -> t.Any:
++        return [v for _k, v in self._pairs]
++
++
++class _LiteralChoice(Choice[t.Any]):
++    """A :class:`Choice` created from a ``typing.Literal``. Members are
++    matched by their ``str()`` form and the original member is returned.
++    """
++
++    def _normalized_mapping(
++        self, ctx: Context | None = None
++    ) -> cabc.Mapping[t.Any, str]:
++        return _PairMapping(
++            (choice, self.normalize_choice(choice=choice, ctx=ctx))
++            for choice in self.choices
++        )
++
++    def get_invalid_choice_message(self, value: t.Any, ctx: Context | None) -> str:
++        choices_str = ", ".join(self._normalized_mapping(ctx=ctx).values())
++        return ngettext(
++            "{value!r} is not {choice}.",
++            "{value!r} is not one of {choices}.",
++            len(self.choices),
++        ).format(value=value, choice=choices_str, choices=choices_str)
++
++
++def _literal_to_choice(ty: t.Any) -> Choice[t.Any]:
++    """Create a choice type from a ``typing.Literal`` annotation."""
++    members = t.get_args(ty)
++
++    for member in members:
++        if type(member) not in (str, int, bool, type(None)):
++            raise TypeError(
++                f"Unsupported member {member!r} in Literal. Only str, int, bool"
++                " and None are supported."
++            )
++
++    # Only single-digit ints keep their int type; wider ints fall back to
++    # their string form.
++    members = tuple(
++        str(member) if type(member) is int and not 0 <= member <= 9 else member
++        for member in members
++    )
++
++    return _LiteralChoice(members)
++
++
+ class DateTimeInfoDict(ParamTypeInfoDict):
+     formats: cabc.Sequence[str]
+ 
+@@ -1359,6 +1431,14 @@ def convert_type(
+     """Find the most appropriate :class:`ParamType` for the given Python
+     type. If the type isn't provided, it can be inferred from a default
+     value.
++
++    A ``typing.Literal`` of ``str``, ``int``, ``bool`` or ``None`` members
++    becomes a :class:`Choice` of its members. Members are matched by their
++    ``str()`` form and the original member is returned. Other member kinds
++    raise :exc:`TypeError`.
++
++    .. versionchanged:: 8.6.0
++        Support ``typing.Literal``.
+     """
+     guessed = _guess_type(ty, default)
+     is_guessed = guessed is not ty
+@@ -1369,6 +1449,9 @@ def convert_type(
+     if isinstance(guessed, ParamType):
+         return guessed
+ 
++    if t.get_origin(guessed) is t.Literal:
++        return _literal_to_choice(guessed)
++
+     if guessed is str or guessed is None:
+         return STRING
+ 

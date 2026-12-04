@@ -1,0 +1,308 @@
+{
+ "provenance": {
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "generated_by": "live",
+  "package": "typing-literal-as-a-parameter-type",
+  "package_sha256": "bf46a7616c65e5dd6db920a6fda3fa37e9150f0b12e5c21246fd16fde2e923e1"
+ },
+ "tests": {
+  "tests/test_factory_literal_type.py::test_r1_literal_str_cli_roundtrip": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: assert 1 == 0",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_literal_type.py::test_r1_literal_str_converts_member": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Cannot instantiate typing.Literal",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_literal_type.py::test_r1_literal_str_rejects_non_members_case_sensitively": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: assert False",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_literal_type.py::test_r1_literal_str_returns_choice_in_order": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: assert False",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_literal_type.py::test_r2_convert_type_int_member_direct": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Cannot instantiate typing.Literal",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_literal_type.py::test_r2_int_members_return_int_via_argument": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: assert 1 == 0",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_literal_type.py::test_r2_int_members_return_int_via_option": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: assert 1 == 0",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_literal_type.py::test_r2_property_random_int_literals": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: assert False",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_literal_type.py::test_r3_bool_direct": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Cannot instantiate typing.Literal",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_literal_type.py::test_r3_bool_member_is_bool_not_string": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Cannot instantiate typing.Literal",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_literal_type.py::test_r3_bool_member_via_cli": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: assert 1 == 0",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_literal_type.py::test_r3_none_direct": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Cannot instantiate typing.Literal",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_literal_type.py::test_r4_mixed_members_preserve_types": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Cannot instantiate typing.Literal",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_literal_type.py::test_r4_mixed_members_via_cli": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: assert 1 == 0",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_literal_type.py::test_r5_invalid_message_bool_none": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: assert 1 == 2",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_literal_type.py::test_r5_invalid_value_message_and_exit_code": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: assert 1 == 2",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_literal_type.py::test_r5_metavar_uses_str_forms": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: assert None == '[10|20|30]'",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_literal_type.py::test_r6_decorated_command_param_type_and_help": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: assert False",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_literal_type.py::test_r6_help_shows_int_choices": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: assert '[3|5]' in 'Usage: cmd [OPTIONS]\\n\\nOptions:\\n  --n LITERAL\\n  --help       Show this message and exit.\\n'",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_literal_type.py::test_r6_option_type_is_choice": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: assert False",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_literal_type.py::test_r7_argument_declaration_raises": {
+   "nop": {
+    "kind": "assertion",
+    "message": "assert False",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_literal_type.py::test_r7_convert_type_rejects_unsupported[enum]": {
+   "nop": {
+    "kind": "assertion",
+    "message": "assert False",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_literal_type.py::test_r7_convert_type_rejects_unsupported[float]": {
+   "nop": {
+    "kind": "assertion",
+    "message": "assert False",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_literal_type.py::test_r7_convert_type_rejects_unsupported[int-and-enum]": {
+   "nop": {
+    "kind": "assertion",
+    "message": "assert False",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_literal_type.py::test_r7_convert_type_rejects_unsupported[str-and-float]": {
+   "nop": {
+    "kind": "assertion",
+    "message": "assert False",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_literal_type.py::test_r7_option_declaration_raises[enum]": {
+   "nop": {
+    "kind": "assertion",
+    "message": "assert False",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_literal_type.py::test_r7_option_declaration_raises[float]": {
+   "nop": {
+    "kind": "assertion",
+    "message": "assert False",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  }
+ }
+}

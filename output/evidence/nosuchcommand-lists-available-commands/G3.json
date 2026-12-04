@@ -1,0 +1,67 @@
+{
+ "checks": {
+  "every_run_rewards_one": {
+   "detail": [
+    0.9411764705882353,
+    0.9411764705882353,
+    0.9411764705882353
+   ],
+   "pass": false
+  },
+  "everything_passes": {
+   "detail": [
+    [
+     {
+      "failed:assertion": 1,
+      "passed": 16
+     },
+     {
+      "passed": 2380
+     }
+    ],
+    [
+     {
+      "failed:assertion": 1,
+      "passed": 16
+     },
+     {
+      "passed": 2380
+     }
+    ],
+    [
+     {
+      "failed:assertion": 1,
+      "passed": 16
+     },
+     {
+      "passed": 2380
+     }
+    ]
+   ],
+   "pass": false
+  },
+  "identical_test_id_sets": {
+   "detail": [
+    "33dcaede147832d4e1348beaab4b5c15f3413a1ffeed93d9a0983c20e8619c45"
+   ],
+   "pass": true
+  },
+  "rewards_match_junit": {
+   "detail": null,
+   "pass": true
+  },
+  "three_runs": {
+   "detail": 3,
+   "pass": true
+  }
+ },
+ "gate": "G3",
+ "pass": false,
+ "provenance": {
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "generated_by": "live",
+  "package": "nosuchcommand-lists-available-commands",
+  "package_sha256": "1153cbf3056466471290e9bee08827b05790707a96f688db5c309b7137187a01"
+ }
+}

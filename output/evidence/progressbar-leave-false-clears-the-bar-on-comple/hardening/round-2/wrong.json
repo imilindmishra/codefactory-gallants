@@ -1,0 +1,90 @@
+{
+ "provenance": {
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "generated_by": "live",
+  "package": "progressbar-leave-false-clears-the-bar-on-comple",
+  "package_sha256": "4240ba984c28158ae5fb2fd49ab6e7ff5dd4f83d5920ca15eda11e98e596d413"
+ },
+ "results": {
+  "R1": {
+   "attempts": [
+    {
+     "cache_key": "4113f1fc6e370c52768d9c421ce888594dc8d74732046cd305451568d8d2973c",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R1\": {\"tests/test_factory_progressbar_leave.py::test_r2_cursor_not_left_hidden\": \"failed\", \"tests/test_factory_progressbar_leave.py::test_r2_erase_sequence_seq_form\": \"failed\", \"tests/test_factory_progressbar_leave.py::test_r2_erase_width_matches_last_line_seq_form\": \"failed\", \"tests/test_factory_progressbar_leave.py::test_r2_no_trailing_newline\": \"failed\", \"tests/test_factory_progressbar_leave.py::test_r2_property_random_configs\": \"failed\", \"tests/test_factory_progressbar_leave.py::test_r3_exception_during_iteration\": \"failed\"}}"
+     ]
+    },
+    {
+     "cache_key": "10eefb865a847f009dc8df73d3d977d1ad5255219371ff584cdaf38f70d8b365",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R1.patch",
+   "patch_sha256": "1c025b8d67fbb062122041c315588010c15c42581d460b581c1101431261ab4a",
+   "requirement": "R1"
+  },
+  "R2": {
+   "attempts": [
+    {
+     "cache_key": "ae2008eb9a1b1aaa87698899b784e12d49d44a35dfc02bbc0209dd0bb9ba8754",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R2\": {\"tests/test_factory_progressbar_leave.py::test_r3_exception_still_erases_and_propagates[key-error]\": \"failed\", \"tests/test_factory_progressbar_leave.py::test_r3_exception_still_erases_and_propagates[runtime-error]\": \"failed\", \"tests/test_factory_progressbar_leave.py::test_r3_exception_still_erases_and_propagates[value-error]\": \"failed\"}}"
+     ]
+    },
+    {
+     "cache_key": "fa80c394cdf56992fe563aa9b0ca67ad0c1c00528440a2fd7e9912d99cbcb3a6",
+     "problems": [
+      "each_wrong_patch_is_caught_by_its_requirement: {\"R2\": {\"its_tests\": {\"tests/test_factory_progressbar_leave.py::test_r2_cursor_not_left_hidden\": \"passed\", \"tests/test_factory_progressbar_leave.py::test_r2_erase_sequence_count_form\": \"passed\", \"tests/test_factory_progressbar_leave.py::test_r2_erase_sequence_seq_form\": \"passed\", \"tests/test_factory_progressbar_leave.py::test_r2_erase_width_matches_last_line_count_form\": \"passed\", \"tests/test_factory_progressbar_leave.py::test_r2_erase_width_matches_last_line_seq_form\": \"passed\", \"tests/test_factory_progressbar_leave.py::test_r2_no_trailing_newline\": \"passed\", \"tests/test_factory_progressbar_l"
+     ]
+    },
+    {
+     "cache_key": "71f49886cad22b81fb6c382e4f964ab8ff443006a5208fdb2f01d3f58fc6681a",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R2.patch",
+   "patch_sha256": "4f6206c47bd5be19dae7a6a4f0945d7503bddd3f27a88250d9a809ad119a73be",
+   "requirement": "R2"
+  },
+  "R3": {
+   "attempts": [
+    {
+     "cache_key": "2a57b61a700398f117295b78c0e334fa421c220e769127b2fd00ad68df72c72f",
+     "problems": [
+      "each_wrong_patch_partly_implements_its_requirement: {\"R3\": {\"tests/test_factory_progressbar_leave.py::test_r3_exception_during_iteration\": [\"failed\"], \"tests/test_factory_progressbar_leave.py::test_r3_exception_still_erases_and_propagates\": [\"failed\", \"failed\", \"failed\"]}}"
+     ]
+    },
+    {
+     "cache_key": "10035608ad0c05f321b7230ed806d77b03d010e9ea42fbd155c75b2498cb7cf7",
+     "problems": [
+      "each_wrong_patch_is_caught_by_its_requirement: {\"R3\": {\"its_tests\": {\"tests/test_factory_progressbar_leave.py::test_r3_exception_during_iteration\": \"passed\", \"tests/test_factory_progressbar_leave.py::test_r3_exception_still_erases_and_propagates[key-error]\": \"passed\", \"tests/test_factory_progressbar_leave.py::test_r3_exception_still_erases_and_propagates[runtime-error]\": \"passed\", \"tests/test_factory_progressbar_leave.py::test_r3_exception_still_erases_and_propagates[value-error]\": \"passed\"}, \"reward\": 1.0}}"
+     ]
+    },
+    {
+     "cache_key": "e54f422bf1c22b8f8902713a3af3f91ffb83303ada5a99e3c2f2b6984242b77d",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R3.patch",
+   "patch_sha256": "b07fe6d260303895ffc59b282e8e8de6941c6c686819f27ec56c6613f4eee56c",
+   "requirement": "R3"
+  },
+  "R4": {
+   "attempts": [
+    {
+     "cache_key": "cdaac87d8c3e952d0d5cc576b89c1d3b997ce34f14c8f5c9a699f66e9fe50ab5",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R4.patch",
+   "patch_sha256": "9d8c1ca26e0c52bc128b8e4b2f72a9bd2f8168f4126e30d827269933e6b6b624",
+   "requirement": "R4"
+  }
+ },
+ "runner": "live"
+}

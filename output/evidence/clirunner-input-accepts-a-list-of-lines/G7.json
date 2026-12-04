@@ -1,0 +1,58 @@
+{
+ "checks": {
+  "baseline_passes": {
+   "detail": {},
+   "pass": true
+  },
+  "every_new_test_function_fails_a_stub": {
+   "detail": {
+    "R5": [
+     "tests/test_factory_input_lines.py::test_r5_empty_container_is_empty_stdin"
+    ]
+   },
+   "pass": false
+  },
+  "mutants_generated": {
+   "detail": {
+    "equivalent": 2,
+    "total": 24
+   },
+   "pass": true
+  },
+  "triaged_kill_rate_meets_threshold": {
+   "detail": {
+    "equivalent": 2,
+    "killed": 22,
+    "raw": 0.9167,
+    "survivors": [],
+    "total": 24,
+    "triaged": 1.0
+   },
+   "pass": true
+  }
+ },
+ "gate": "G7",
+ "pass": false,
+ "provenance": {
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "generated_by": "live",
+  "inputs": {
+   "semantic/s001.py": "2c04f29162cc73818bb6a45e86f53ba60d9522339cffcb3f5b7ea0582c9133db",
+   "semantic/s002.py": "25826532fb009f53933d66e5af56c36ea570d9ef62d8ce663cac3e76ca7ba7d2",
+   "semantic/s003.py": "e4eed7bacd29a387ff51be6870230e3fd71e78bac38c7fdab9dabc06fdac1d3a",
+   "semantic/s004.py": "e2db18b1f518107ab433b5644e3b3f6f1105ee1cb88c92bb2086102cc87d8a75",
+   "semantic/s005.py": "00c5052791ef3cf69a4180a6677712e0d42c0bbd656a5e1e4e03db43f1bb37f9",
+   "semantic/s006.py": "f357f7286b07fd67c689eb3de2f6ea7127ad7a21830d6ffcc37b895359874042",
+   "semantic/s007.py": "f40d0b4cc66ac9bfac173a9e7686d9d96a4e8e6654162cab715398446001edb9",
+   "semantic/s008.py": "7ea3ab12d924b596848974464486aacf83ac863b277d6b5abf64a6333ef2042f",
+   "semantic/semantic.json": "db1106a5ff09e701c8c06a0f699287fcae9cd4ab6dfbdd9abc9a28f3ddc5d26a"
+  },
+  "package": "clirunner-input-accepts-a-list-of-lines",
+  "package_sha256": "9f20be6634cc8b19914f877654e9686d637b7fb53e9aa94506f3a0e7baa9b1a4"
+ },
+ "scores": {
+  "raw": 0.9167,
+  "triaged": 1.0
+ }
+}

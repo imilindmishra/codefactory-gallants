@@ -1,0 +1,95 @@
+{
+ "provenance": {
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "generated_by": "live",
+  "package": "hex-colour-strings-in-style",
+  "package_sha256": "bc0497fa917364bff92e659fdec3b21033ed96a58dc89d0da18d94f706465826"
+ },
+ "results": {
+  "R1": {
+   "attempts": [
+    {
+     "cache_key": "a1f302cc597e48c4bf58c34668b8e8da1999dbb0f931c38c915ec55a5ce3fafd",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R1\": {\"tests/test_factory_hex_colors.py::test_r2_three_digit_equals_six_digit_form\": \"failed\", \"tests/test_factory_hex_colors.py::test_r4_property_random_valid_hex_matches_tuple\": \"failed\"}}"
+     ]
+    },
+    {
+     "cache_key": "faab144d3117086cf032fae4af50363428f39c9877e9f4b96681135184c5e19a",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R1.patch",
+   "patch_sha256": "a7ecec8bd4ea82761ee4596b8644051f9cb9d00f980ede05dbe4a7d09d3d3919",
+   "requirement": "R1"
+  },
+  "R2": {
+   "attempts": [
+    {
+     "cache_key": "f48379d3265c2e12cc4de09c014e99ca340122a2c220125dab90a02f3c0c2744",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R2\": {\"tests/test_factory_hex_colors.py::test_r4_property_random_valid_hex_matches_tuple\": \"failed\"}}",
+      "each_wrong_patch_partly_implements_its_requirement: {\"R2\": {\"tests/test_factory_hex_colors.py::test_r2_three_digit_equals_six_digit_form\": [\"failed\"], \"tests/test_factory_hex_colors.py::test_r2_three_digit_hex_doubles_digits\": [\"passed\", \"passed\", \"failed\", \"failed\", \"failed\", \"failed\", \"failed\", \"failed\"]}}"
+     ]
+    },
+    {
+     "cache_key": "f14cdd0ce18f9a8993315361be80ac6635b25cb199d845d07f80afd5894da0ac",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R2.patch",
+   "patch_sha256": "7eda4fb7324ade255828c6ce07181669a92468b25a49a1d33a25fb34a0bca7fc",
+   "requirement": "R2"
+  },
+  "R3": {
+   "attempts": [
+    {
+     "cache_key": "a25787fa4519eaf5d54f98812fe5b4ef687c123ac0294278c060cebd14e3b1bc",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R3\": {\"tests/test_factory_hex_colors.py::test_r4_property_random_valid_hex_matches_tuple\": \"failed\"}}",
+      "each_wrong_patch_partly_implements_its_requirement: {\"R3\": {\"tests/test_factory_hex_colors.py::test_r3_case_insensitive\": [\"failed\", \"failed\", \"failed\", \"failed\"], \"tests/test_factory_hex_colors.py::test_r3_uppercase_exact_value\": [\"failed\"]}}"
+     ]
+    },
+    {
+     "cache_key": "9017ca29a2577a511f3f9bdcfb7be19d1821a0bd7cb6e6c85858edc0ba1a40d1",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R3\": {\"tests/test_factory_hex_colors.py::test_r4_property_random_valid_hex_matches_tuple\": \"failed\"}}"
+     ]
+    },
+    {
+     "cache_key": "ce833dfc967f284f7e5486272060a7cbc055375af984f614b45d64f91ac78108",
+     "problems": [
+      "each_wrong_patch_is_caught_by_its_requirement: {\"R3\": {\"its_tests\": {\"tests/test_factory_hex_colors.py::test_r3_case_insensitive[six-bg]\": \"passed\", \"tests/test_factory_hex_colors.py::test_r3_case_insensitive[six-fg]\": \"passed\", \"tests/test_factory_hex_colors.py::test_r3_case_insensitive[three-bg]\": \"passed\", \"tests/test_factory_hex_colors.py::test_r3_case_insensitive[three-fg]\": \"passed\", \"tests/test_factory_hex_colors.py::test_r3_uppercase_exact_value\": \"passed\"}, \"reward\": 1.0}}"
+     ]
+    }
+   ],
+   "ok": false,
+   "problems": [
+    "each_wrong_patch_is_caught_by_its_requirement: {\"R3\": {\"its_tests\": {\"tests/test_factory_hex_colors.py::test_r3_case_insensitive[six-bg]\": \"passed\", \"tests/test_factory_hex_colors.py::test_r3_case_insensitive[six-fg]\": \"passed\", \"tests/test_factory_hex_colors.py::test_r3_case_insensitive[three-bg]\": \"passed\", \"tests/test_factory_hex_colors.py::test_r3_case_insensitive[three-fg]\": \"passed\", \"tests/test_factory_hex_colors.py::test_r3_uppercase_exact_value\": \"passed\"}, \"reward\": 1.0}}"
+   ],
+   "requirement": "R3"
+  },
+  "R4": {
+   "attempts": [
+    {
+     "cache_key": "9f0b12a592211a17b1da2a059f507fc63dd277273f6b99e4903ad231a6f84939",
+     "problems": [
+      "src/click/termui.py: SEARCH text matches 0 times (must match once)"
+     ]
+    },
+    {
+     "cache_key": "2807261505e039153ca1cbc886da717c976f152573421ff9c042ed84e15d57da",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R4.patch",
+   "patch_sha256": "2a5322a0095ac919b5a5a94682287b90893870f72406a3346ff802d3ec7e9a66",
+   "requirement": "R4"
+  }
+ },
+ "runner": "live"
+}

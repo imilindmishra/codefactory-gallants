@@ -1,0 +1,254 @@
+{
+ "cache_key": "469485cadeb46ce5c9a8ddbab5f7879d4253e9895a4f8e3494d354134fc06f37",
+ "discarded": [],
+ "mutants": [
+  {
+   "description": "_split_lines drops every trailing empty element instead of only one",
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -315,7 +315,7 @@\n \n         # Drop the single empty element produced by a final newline. Empty\n         # text also ends up as an empty list.\n-        if lines[-1] == \"\":\n+        while lines and lines[-1] == \"\":\n             lines.pop()\n \n         return lines\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s001",
+   "line": 318,
+   "mutated": "while lines and lines[-1] == \"\":",
+   "original": "if lines[-1] == \"\":",
+   "path": "src/click/testing.py",
+   "source_file": "s001.py",
+   "source_sha256": "ea9723c57f049148fb49994b9047e0d0d0f529c79e254621ab0974985f8d4916",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "89f579653f090efbb91835422fcab3538c63300e39583f2a4e55644e8beadda5",
+     "triage_b": "d1dea4f2208ef3b3a6ad788aca61b8636238d77e84e93bc95920e9e1b1bd3258"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "The `while` loop pops every trailing empty element instead of just one, so text `\"a\\n\\n\"` (e.g. `click.echo('a\\n')`) gives `[\"a\"]` in the mutant but `[\"a\", \"\"]` in the original, violating R4; likewise `\"\\n\"` gives `[]` instead of `[\"\"]`."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant changes the single-drop rule (R4) into a loop that drops every trailing empty element. For text \"a\\n\\n\", which splits to [\"a\", \"\", \"\"], the original returns [\"a\", \"\"] as the instruction requires, but the mutant returns [\"a\"]."
+     }
+    }
+   }
+  },
+  {
+   "description": "_split_lines never drops the trailing empty element, so empty text gives [\"\"]",
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -315,7 +315,7 @@\n \n         # Drop the single empty element produced by a final newline. Empty\n         # text also ends up as an empty list.\n-        if lines[-1] == \"\":\n+        if len(lines) > 1 and lines[-1] == \"\":\n             lines.pop()\n \n         return lines\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s002",
+   "line": 318,
+   "mutated": "if len(lines) > 1 and lines[-1] == \"\":",
+   "original": "if lines[-1] == \"\":",
+   "path": "src/click/testing.py",
+   "source_file": "s002.py",
+   "source_sha256": "1211ad48563fa88dbc5047c6c65df50eca618e5dd30d847f6f6eb7ccc6d38fd8",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "bf83f1807e759546b8a33a2b46139c021a0b90d312f12d08484c6421c380f7a3",
+     "triage_b": "610690f41ae70e2bdd17300e1c9dc7bf0b37c70c046b81c5b668bfb5508f9bde"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "Empty text, such as a command that prints nothing, tells them apart: `\"\".split(\"\\n\")` is `[\"\"]`, the original pops it to `[]`, but the mutant's `len(lines) > 1` guard skips the pop and returns `[\"\"]`, which violates R5."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "For empty text the original splits to [\"\"], then pops the trailing empty element, giving []; the mutant skips the pop because len is 1, so an empty stdout/output returns [\"\"] instead of [] (e.g. a command that prints nothing gives output_lines == [] originally but [\"\"] under the mutant), violating R5."
+     }
+    }
+   }
+  },
+  {
+   "description": "stderr_lines swallows errors and returns an empty list",
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -347,7 +347,10 @@\n \n         .. versionadded:: 8.5.0\n         \"\"\"\n-        return self._split_lines(self.stderr)\n+        try:\n+            return self._split_lines(self.stderr)\n+        except ValueError:\n+            return []\n \n     def __repr__(self) -> str:\n         exc_str = repr(self.exception) if self.exception else \"okay\"\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s003",
+   "line": 350,
+   "mutated": "try: / return self._split_lines(self.stderr) / except ValueError: / return []",
+   "original": "return self._split_lines(self.stderr)",
+   "path": "src/click/testing.py",
+   "source_file": "s003.py",
+   "source_sha256": "27f723e9eab6df8411de481c1d3139ddb65e27949cb761214cf363b67d3300c8",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "de921079487528ea07d83d1420805ffc52bc04dcb453663abbbc35fddb9bc81d",
+     "triage_b": "4cd364822fb884dad119fffb46cdd7c0cd5a9431426c9003f811b6cad710b752"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "When stderr was not captured (e.g. a Result constructed with stderr_bytes=None), Result.stderr raises ValueError; the original stderr_lines propagates it, but the mutant swallows it and returns [], violating R8."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "When stderr was not captured (`Result.stderr_bytes` is None), the original `Result.stderr_lines` raises `ValueError` as R8 requires, but the mutant catches that error and returns `[]`, so a caller can tell them apart."
+     }
+    }
+   }
+  },
+  {
+   "description": "stdout_lines is built from output (mixed stream) instead of stdout",
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -338,7 +338,7 @@\n \n         .. versionadded:: 8.5.0\n         \"\"\"\n-        return self._split_lines(self.stdout)\n+        return self._split_lines(self.output)\n \n     @property\n     def stderr_lines(self) -> list[str]:\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s004",
+   "line": 341,
+   "mutated": "return self._split_lines(self.output)",
+   "original": "return self._split_lines(self.stdout)",
+   "path": "src/click/testing.py",
+   "source_file": "s004.py",
+   "source_sha256": "18a81c05f8b0fea8812fca4b4872e38790d599b27ce477d60b4827e0566c27c9",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "b4a2fa64055938151641d7674add3ba66e5d1c246911f6ad42b7f8c6df1b3cb9",
+     "triage_b": "cebb28b67e92c63b5f9185352cbcc38fd3df0d04d8e233c0f13b961d13979042"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "In click 8.2+ `Result.output` interleaves stdout and stderr while `Result.stdout` holds only stdout, so a command that runs `click.echo('err', err=True)` gives `stdout_lines == []` originally but `['err']` in the mutant."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "`stdout_lines` now splits `Result.output` (which in click 8.2+ includes stderr interleaved) instead of `Result.stdout`; a command such as `click.echo('x', err=True)` with no stdout gives `stdout_lines == []` originally but `['x']` under the mutant."
+     }
+    }
+   }
+  },
+  {
+   "description": "stderr_lines is built from stdout instead of stderr",
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -347,7 +347,7 @@\n \n         .. versionadded:: 8.5.0\n         \"\"\"\n-        return self._split_lines(self.stderr)\n+        return self._split_lines(self.stdout)\n \n     def __repr__(self) -> str:\n         exc_str = repr(self.exception) if self.exception else \"okay\"\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s005",
+   "line": 350,
+   "mutated": "return self._split_lines(self.stdout)",
+   "original": "return self._split_lines(self.stderr)",
+   "path": "src/click/testing.py",
+   "source_file": "s005.py",
+   "source_sha256": "02d3f1fac99c9bc78bbcf79bee66280d11c718bc7ad0e303da90c69db2313f64",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "a0ae85e90257a1b262f351d2f148000afdb63376f463c2cd72849bb5148d7634",
+     "triage_b": "9a2bb322f52cd4a9e30a155171287d8ad175404f12d104ebf49b47e5e2cda8c0"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "A command that writes 'out' to stdout and 'err' to stderr gives stderr_lines == ['err'] in the original but ['out'] in the mutant, because the mutant splits stdout."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant makes `stderr_lines` read `self.stdout` instead of `self.stderr`, so a command that writes `click.echo('hi', err=True)` with nothing on stdout returns `[\"hi\"]` in the original but `[]` in the mutant."
+     }
+    }
+   }
+  },
+  {
+   "description": "splitting uses str.splitlines, which breaks on extra separators and drops the \"\\n\"\u2192[\"\"] case",
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -311,11 +311,9 @@\n \n     @staticmethod\n     def _split_lines(text: str) -> list[str]:\n-        lines = text.split(\"\\n\")\n-\n-        # Drop the single empty element produced by a final newline. Empty\n-        # text also ends up as an empty list.\n-        if lines[-1] == \"\":\n+        lines = text.splitlines()\n+\n+        if lines and lines[-1] == \"\":\n             lines.pop()\n \n         return lines\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s006",
+   "line": 314,
+   "mutated": "lines = text.splitlines() /  / if lines and lines[-1] == \"\":",
+   "original": "lines = text.split(\"\\n\") /  / # Drop the single empty element produced by a final newline. Empty / # text also ends up as an empty list. / if lines[-1] == \"\":",
+   "path": "src/click/testing.py",
+   "source_file": "s006.py",
+   "source_sha256": "5d8b30adc5355183c31a15bd453cbde4df8850451f08251f218376e532b29e2a",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "6658ce907eeb27b6b01817cb777c17d413030938227aee418bcb1aabed9caa7c",
+     "triage_b": "a04216bbcf34cbd670ef6d37144bf969362ac94216ca22c08ceb83602cfacfea"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "For text \"a\\n\\n\" the original returns [\"a\", \"\"], but the mutant's splitlines() gives [\"a\", \"\"] and then pops the last empty element, returning [\"a\"], which violates R4. Separately, splitlines() also splits on characters such as \\x0b, \\x0c and \\u2028, which the original does not."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The input text `\"\\n\"` (e.g. a command that runs `click.echo(\"\")`) differs: the original gives `[\"\"]` per R4, but `\"\\n\".splitlines()` is `[\"\"]`, which the new `pop` then empties to `[]`."
+     }
+    }
+   }
+  },
+  {
+   "description": "Drops the first element rather than the last empty element when text ends with newline (pops index 0)",
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -316,7 +316,7 @@\n         # Drop the single empty element produced by a final newline. Empty\n         # text also ends up as an empty list.\n         if lines[-1] == \"\":\n-            lines.pop()\n+            lines.pop(0)\n \n         return lines\n \n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s007",
+   "line": 319,
+   "mutated": "lines.pop(0)",
+   "original": "lines.pop()",
+   "path": "src/click/testing.py",
+   "source_file": "s007.py",
+   "source_sha256": "5917db6688a8bb49e448ebbaa2c2f318e128a67f546303ae9fd1036e4a3baf72",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "54fe644b79a474eb52ad96912bdc71fe04fcff56517a472114b269ebef6de13f",
+     "triage_b": "9f751229636dd1b18a6b8d4d8a6feebcf5ded02b583dfd674b9c5b18e5d7395b"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "For output \"a\\nb\\n\" the split gives [\"a\",\"b\",\"\"]; the original returns [\"a\",\"b\"] while the mutant pops the first element and returns [\"b\",\"\"]."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant changes `lines.pop()` to `lines.pop(0)`, which removes the first element instead of the trailing empty one. For text `\"a\\n\"` (e.g. `click.echo('a')`), the original gives `[\"a\"]` but the mutant gives `[\"\"]`."
+     }
+    }
+   }
+  },
+  {
+   "description": "output_lines uses raw bytes decode without \"\\r\\n\" normalisation",
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -329,7 +329,9 @@\n \n         .. versionadded:: 8.5.0\n         \"\"\"\n-        return self._split_lines(self.output)\n+        return self._split_lines(\n+            self.output_bytes.decode(self.runner.charset, \"replace\")\n+        )\n \n     @property\n     def stdout_lines(self) -> list[str]:\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s008",
+   "line": 332,
+   "mutated": "return self._split_lines( / self.output_bytes.decode(self.runner.charset, \"replace\") / )",
+   "original": "return self._split_lines(self.output)",
+   "path": "src/click/testing.py",
+   "source_file": "s008.py",
+   "source_sha256": "7f70ffe42fabf02a7adb371902958ddec0877e7bffc7f7a27c8360b3658d06be",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "c0da2090bd45e5ef7bd944c5a73733ba050a0a6d3aa0b6a96271d81f166e175f",
+     "triage_b": "0b8a587f4eea16c7b8a9a580172080e58250665b72bf523c70df9cda1b3bf460"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "The mutant drops the `\\r\\n`\u2192`\\n` normalisation that `Result.output` applies, so output built from a command like `click.echo('a\\r\\r')` (raw bytes `b'a\\r\\r\\n'`) is normalised once instead of twice and can leave a stray `\\r` in an element; if `_split_lines` does not normalise at all, any `\\r\\n` output differs."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant drops the `\"\\r\\n\"` \u2192 `\"\\n\"` normalisation that `Result.output` applies, so for a command that writes raw bytes `b\"a\\r\\nb\\r\\n\"` the mutant's `output_lines` returns `[\"a\\r\", \"b\\r\"]` while the original returns `[\"a\", \"b\"]` (violating R7)."
+     }
+    }
+   }
+  }
+ ],
+ "provenance": {
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "generated_by": "live",
+  "package": "result-output-lines-and-stderr-lines-helpers",
+  "package_sha256": "94d3713206d731376400415db125bac28a60fbcb5a9f0af2270492ed099e218f"
+ },
+ "runner": "live"
+}

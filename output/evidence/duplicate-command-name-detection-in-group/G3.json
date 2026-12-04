@@ -1,0 +1,64 @@
+{
+ "checks": {
+  "every_run_rewards_one": {
+   "detail": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "pass": true
+  },
+  "everything_passes": {
+   "detail": [
+    [
+     {
+      "passed": 35
+     },
+     {
+      "passed": 2379
+     }
+    ],
+    [
+     {
+      "passed": 35
+     },
+     {
+      "passed": 2379
+     }
+    ],
+    [
+     {
+      "passed": 35
+     },
+     {
+      "passed": 2379
+     }
+    ]
+   ],
+   "pass": true
+  },
+  "identical_test_id_sets": {
+   "detail": [
+    "0e83d349feee13eea14f8d1a51c4d49be201db6187c15cb570bbb42b2340823d"
+   ],
+   "pass": true
+  },
+  "rewards_match_junit": {
+   "detail": null,
+   "pass": true
+  },
+  "three_runs": {
+   "detail": 3,
+   "pass": true
+  }
+ },
+ "gate": "G3",
+ "pass": true,
+ "provenance": {
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "generated_by": "live",
+  "package": "duplicate-command-name-detection-in-group",
+  "package_sha256": "d3e4d48882d135defc52168003b85a81c7c219ef997ebcaa901a3c34819a106b"
+ }
+}

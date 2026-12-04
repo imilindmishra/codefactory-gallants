@@ -1,0 +1,19 @@
+{
+ "attempts": [
+  {
+   "cache_key": "ee1077e9b43f19a975c967706bf8fcf060b88b04a356c27bdcd4a94c68e48cdb",
+   "failing": [],
+   "patch": "diff --git a/src/click/core.py b/src/click/core.py\nindex e4b6b57..ab09561 100644\n--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1689,6 +1689,11 @@ class Group(Command):\n         all the commands. If ``invoke_without_command`` is enabled, the value\n         will be the value returned by the group's callback, or an empty list if\n         ``chain`` is enabled.\n+    :param on_duplicate: What to do when a command is registered under a name\n+        that is already taken by a different command. ``\"replace\"`` (the\n+        default) overwrites the existing command, ``\"error\"`` raises\n+        :exc:`ValueError`, and ``\"ignore\"`` keeps the existing command.\n+        Re-adding the same command object is always a no-op.\n     :param kwargs: Other arguments passed to :class:`Command`.\n \n     .. versionchanged:: 8.0\n@@ -1738,6 +1743,7 @@ class Group(Command):\n         subcommand_metavar: str | None = None,\n         chain: bool = False,\n         result_callback: t.Callable[..., t.Any] | None = None,\n+        on_duplicate: str = \"replace\",\n         **kwargs: t.Any,\n     ) -> None:\n         super().__init__(name, **kwargs)\n@@ -1747,6 +1753,15 @@ class Group(Command):\n         elif isinstance(commands, abc.Sequence):\n             commands = {c.name: c for c in commands if c.name is not None}\n \n+        if on_duplicate not in (\"replace\", \"error\", \"ignore\"):\n+            raise ValueError(\n+                \"'on_duplicate' must be one of 'replace', 'error', or 'ignore',\"\n+                f\" not {on_duplicate!r}.\"\n+            )\n+\n+        #: How to handle a command registered under an already-used name.\n+        self.on_duplicate = on_duplicate\n+\n         #: The registered subcommands by their exported names.\n         self.commands = commands\n \n@@ -1808,6 +1823,15 @@ class Group(Command):\n         if name is None:\n             raise TypeError(\"Command has no name.\")\n         _check_nested_chain(self, name, cmd, register=True)\n+        existing = self.commands.get(name)\n+\n+        if existing is not None and existing is not cmd:\n+            if self.on_duplicate == \"error\":\n+                raise ValueError(f\"Command {name!r} is already registered\")\n+\n+            if self.on_duplicate == \"ignore\":\n+                return\n+\n         self.commands[name] = cmd\n \n     @t.overload\n",
+   "reward": 1.0
+  }
+ ],
+ "passed": true,
+ "provenance": {
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "generated_by": "live",
+  "package": "duplicate-command-name-detection-in-group",
+  "package_sha256": "d3e4d48882d135defc52168003b85a81c7c219ef997ebcaa901a3c34819a106b",
+  "runner": "live"
+ }
+}

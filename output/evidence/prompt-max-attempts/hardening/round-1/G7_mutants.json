@@ -1209,8 +1209,8 @@
   }
  ],
  "provenance": {
-  "factory_commit": "f981b44829a8f1df9d654751640d956ea3731feb",
-  "factory_source_sha256": "5506fa5cf4de5503747b061966a507c8dcdb1d30632539521664cdaae220769f",
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
   "generated_by": "live",
   "inputs": {
    "semantic/s002.py": "4e87b2a1450dfddb1df028ad0e95d6b528961510e12cf77b905c133a14237e62",
@@ -1220,7 +1220,7 @@
    "semantic/s006.py": "66ef1e5e67704e55cbaf3a3f3bda14e49038a516d4c873ded875c7cb3b78ff46",
    "semantic/s007.py": "3e867398c5a9506311fe9b42d4c52981aefb847302145e4566826790022bb804",
    "semantic/s008.py": "28368fb740f7b8cbeaa936851621111b354df4fdea5ac512ad65dbfb108790ea",
-   "semantic/semantic.json": "192d162a0ad101f64fb50d1cd78f77edd4afd3ff24eb64650777040793e65b79"
+   "semantic/semantic.json": "17aa85ea6d1d8d1d87a43bb13247ec51a653eee28e24e9f8d926faab188e3ef5"
   },
   "package": "prompt-max-attempts",
   "package_sha256": "8dbeb7fd0f5c9103448c264fb2793474b59094a0bd8bb9c00af192c01edd194d"

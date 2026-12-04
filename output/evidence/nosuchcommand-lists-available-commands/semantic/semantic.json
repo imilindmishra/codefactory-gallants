@@ -1,0 +1,254 @@
+{
+ "cache_key": "8daa00e5cccfc9751d691b3698102416cb9c296aae6d1339545bc31f1aa406ad",
+ "discarded": [],
+ "mutants": [
+  {
+   "description": "Ellipsis is added when there are exactly 10 visible commands (off-by-one on the boundary).",
+   "diff": "--- a/src/click/exceptions.py\n+++ b/src/click/exceptions.py\n@@ -301,7 +301,7 @@\n \n     listed = \", \".join(names[:_MAX_LISTED_COMMANDS])\n \n-    if len(names) > _MAX_LISTED_COMMANDS:\n+    if len(names) >= _MAX_LISTED_COMMANDS:\n         listed = f\"{listed}, ...\"\n \n     return _(\"Available commands: {commands}.\").format(commands=listed)\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s001",
+   "line": 304,
+   "mutated": "if len(names) >= _MAX_LISTED_COMMANDS:",
+   "original": "if len(names) > _MAX_LISTED_COMMANDS:",
+   "path": "src/click/exceptions.py",
+   "source_file": "s001.py",
+   "source_sha256": "2e3214c9a446e325a5e148ec8906cb4c318d3be0ae4744e4ab55c4eac4854143",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "1f689123a660f09c15752b02f53dcea9c170d210c08e12fa6df8285a05f3f26f",
+     "triage_b": "f7506afda2b5e37f662ef697777fa78be1e9d1215c321f0b93c621bfb29ccecf"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "A group with exactly 10 visible commands and an unknown name like 'zzzzzz' (no close match): the original lists all 10 with no ellipsis, while the mutant appends ', ...' before the period."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "With exactly 10 visible commands, the original lists all ten with no ellipsis, but the mutant's `>=` check appends `, ...`. For example, a group with commands c0 through c9 given `zzzzzz` yields `No such command 'zzzzzz'. Available commands: c0, ..., c9.` in the original and `... c9, ....` under the mutant."
+     }
+    }
+   }
+  },
+  {
+   "description": "The list shows only 9 names instead of 10 when truncating.",
+   "diff": "--- a/src/click/exceptions.py\n+++ b/src/click/exceptions.py\n@@ -299,7 +299,7 @@\n     if not names:\n         return \"\"\n \n-    listed = \", \".join(names[:_MAX_LISTED_COMMANDS])\n+    listed = \", \".join(names[: _MAX_LISTED_COMMANDS - 1])\n \n     if len(names) > _MAX_LISTED_COMMANDS:\n         listed = f\"{listed}, ...\"\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s002",
+   "line": 302,
+   "mutated": "listed = \", \".join(names[: _MAX_LISTED_COMMANDS - 1])",
+   "original": "listed = \", \".join(names[:_MAX_LISTED_COMMANDS])",
+   "path": "src/click/exceptions.py",
+   "source_file": "s002.py",
+   "source_sha256": "dd660be286e364c2f6584c407de7d41481751f09973550268bf91743caa3d20c",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "5b16080a2d4a2aefce2bf6f50badb5eb5196c58a69b4910bd948d3a500ebd198",
+     "triage_b": "a4b101fb0b929b566366f7e1dd62c78fd41b498bc45703d657ff19733ed97649"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "A group with exactly 10 visible commands given a name with no close match: the original lists all 10, while the mutant lists only the first 9 (and similarly 9 instead of 10 names before ', ...' when there are more than 10)."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant slices `names[:9]` instead of `names[:10]`, so a group with exactly 10 visible commands (e.g. c1..c10) given an unknown name like `zzz` gets `Available commands: c1, ..., c9.` instead of the required full list `c1, c2, ..., c10.`."
+     }
+    }
+   }
+  },
+  {
+   "description": "Hidden commands are no longer filtered out of the list.",
+   "diff": "--- a/src/click/exceptions.py\n+++ b/src/click/exceptions.py\n@@ -291,7 +291,7 @@\n     for name in list_commands(ctx):\n         command = get_command(ctx, name)\n \n-        if command is None or command.hidden:\n+        if command is None:\n             continue\n \n         names.append(name)\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s003",
+   "line": 294,
+   "mutated": "if command is None:",
+   "original": "if command is None or command.hidden:",
+   "path": "src/click/exceptions.py",
+   "source_file": "s003.py",
+   "source_sha256": "0a271fecdf06161bcb54d5c34822034b960180e85c38948a7cdc885c46050df7",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "f3fc2dd4f47c1e4c2298418cdbaeb2d51c96cf11d53f0db254edb65bc728b117",
+     "triage_b": "bbc70b407e2ecd8846c7907a07cb7cbcf9652ed9c8b3e5343536502574684caa"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "The mutant drops the `command.hidden` check in the list builder, so a group with a hidden command (e.g. `start`, `stop` and hidden `secret`) given `zzzzzz` now lists `secret` under `Available commands:`, which R2 forbids."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant drops the `command.hidden` check, so a group with visible `start` and hidden `secret` given `zzzzzz` yields `Available commands: start.` originally but `Available commands: secret, start.` under the mutant, violating R2."
+     }
+    }
+   }
+  },
+  {
+   "description": "Names are sorted instead of kept in list_commands order.",
+   "diff": "--- a/src/click/exceptions.py\n+++ b/src/click/exceptions.py\n@@ -299,7 +299,7 @@\n     if not names:\n         return \"\"\n \n-    listed = \", \".join(names[:_MAX_LISTED_COMMANDS])\n+    listed = \", \".join(sorted(names)[:_MAX_LISTED_COMMANDS])\n \n     if len(names) > _MAX_LISTED_COMMANDS:\n         listed = f\"{listed}, ...\"\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s004",
+   "line": 302,
+   "mutated": "listed = \", \".join(sorted(names)[:_MAX_LISTED_COMMANDS])",
+   "original": "listed = \", \".join(names[:_MAX_LISTED_COMMANDS])",
+   "path": "src/click/exceptions.py",
+   "source_file": "s004.py",
+   "source_sha256": "9a25d13778836a750e63e18ecca15a8a761503c8a59a03e91b7d99931cc88a08",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "28beb2cf9a653397f6f54b924e8e059773d9722eb7a64a0cec3eef3cda13445c",
+     "triage_b": "34a1bdf4e96c2f9c04c0dcf855f80281653068585721dbc760980beaaa5e1a95"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "A group overriding list_commands to return ['stop','start'] given 'zzzzzz' yields 'Available commands: stop, start.' originally but 'start, stop.' in the mutant; the sort also changes which 10 names appear when there are more than 10."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "R1 requires the order of `list_commands(ctx)`, but the mutant sorts the names; a Group subclass whose `list_commands` returns `[\"stop\", \"start\"]` (both with `get_command` defined) given `zzzzzz` yields `Available commands: stop, start.` in the original but `Available commands: start, stop.` under the mutant."
+     }
+    }
+   }
+  },
+  {
+   "description": "Names are joined with a bare comma and no space.",
+   "diff": "--- a/src/click/exceptions.py\n+++ b/src/click/exceptions.py\n@@ -299,7 +299,7 @@\n     if not names:\n         return \"\"\n \n-    listed = \", \".join(names[:_MAX_LISTED_COMMANDS])\n+    listed = \",\".join(names[:_MAX_LISTED_COMMANDS])\n \n     if len(names) > _MAX_LISTED_COMMANDS:\n         listed = f\"{listed}, ...\"\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s005",
+   "line": 302,
+   "mutated": "listed = \",\".join(names[:_MAX_LISTED_COMMANDS])",
+   "original": "listed = \", \".join(names[:_MAX_LISTED_COMMANDS])",
+   "path": "src/click/exceptions.py",
+   "source_file": "s005.py",
+   "source_sha256": "2d9fb44f75ec4008e6235e4f1899fab17168e86cfc557429cbe5cc713716ef68",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "b83c148dfb11b6284a8cafc21c5acbe51164285ba3c4211431989085290fef40",
+     "triage_b": "a8b9e4df85442b2c2e9a5c6d61ae852f91edfb3a372167129b4b69fe5a484c30"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "A group with commands 'start' and 'stop' given 'zzzzzz' yields 'Available commands: start, stop.' originally but 'start,stop.' in the mutant, because the separator lost its space."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant joins the names with \",\" instead of \", \", so a group with `start` and `stop` given `zzzzzz` yields `No such command 'zzzzzz'. Available commands: start,stop.` instead of the required `... Available commands: start, stop.`"
+     }
+    }
+   }
+  },
+  {
+   "description": "The ellipsis is separated by a space instead of a comma, giving \"a, b ...\".",
+   "diff": "--- a/src/click/exceptions.py\n+++ b/src/click/exceptions.py\n@@ -302,7 +302,7 @@\n     listed = \", \".join(names[:_MAX_LISTED_COMMANDS])\n \n     if len(names) > _MAX_LISTED_COMMANDS:\n-        listed = f\"{listed}, ...\"\n+        listed = f\"{listed} ...\"\n \n     return _(\"Available commands: {commands}.\").format(commands=listed)\n \n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s006",
+   "line": 305,
+   "mutated": "listed = f\"{listed} ...\"",
+   "original": "listed = f\"{listed}, ...\"",
+   "path": "src/click/exceptions.py",
+   "source_file": "s006.py",
+   "source_sha256": "cc288db172d70678f78f3414fa5887e80bd6146fe6ded50f34803acbb2ad4d92",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "873db29a084757bb5c569c96dd6af75e3c3b2f86ab2a9abe3df6567294f62fde",
+     "triage_b": "5b38edd4f5bbb8da8aefab52a7b8a889aff4eba766f6fe0c66ef158aa2cd90fb"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "A group with more than 10 visible commands given an unknown name with no close match: the original message ends in 'j, ....' while the mutant ends in 'j ....' (no comma)."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "With more than 10 visible commands, the original yields `Available commands: c1, ..., c10, ....` while the mutant yields `Available commands: c1, ..., c10 ....` (no comma before the ellipsis), so a group with 11 visible commands, e.g. `zzzzzz` on a group with commands c1 through c11, produces different error text."
+     }
+    }
+   }
+  },
+  {
+   "description": "The Available commands sentence lacks its closing period.",
+   "diff": "--- a/src/click/exceptions.py\n+++ b/src/click/exceptions.py\n@@ -304,7 +304,7 @@\n     if len(names) > _MAX_LISTED_COMMANDS:\n         listed = f\"{listed}, ...\"\n \n-    return _(\"Available commands: {commands}.\").format(commands=listed)\n+    return _(\"Available commands: {commands}\").format(commands=listed)\n \n \n class NoSuchCommand(UsageError):\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s007",
+   "line": 307,
+   "mutated": "return _(\"Available commands: {commands}\").format(commands=listed)",
+   "original": "return _(\"Available commands: {commands}.\").format(commands=listed)",
+   "path": "src/click/exceptions.py",
+   "source_file": "s007.py",
+   "source_sha256": "d7cc2eafab71cf2926cf56e0fd5c0ce2a460eaae522658c135969b165c994868",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "2ce004581cd492cc668ec387d8fc0f211002e34244d5dce283f2a9c81ccf6641",
+     "triage_b": "fbb875d69c9fff146ca0eb9352dae950629de059432e96ac4f14ab0af88c8547"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": null,
+      "reason": "unparsable: The mutant drops the trailing period from `Available commands: {commands}.`, so the output changes.\n\nR1 requires the sentence to end with a period, for example `No such command 'zzzzzz'. Available com"
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant drops the trailing period from the listing sentence, so a group with `start` and `stop` given `zzzzzz` yields `No such command 'zzzzzz'. Available commands: start, stop` instead of `...Available commands: start, stop.`, which is visible in the error output."
+     }
+    }
+   }
+  },
+  {
+   "description": "The command list is also added when a close-match suggestion exists.",
+   "diff": "--- a/src/click/exceptions.py\n+++ b/src/click/exceptions.py\n@@ -338,7 +338,7 @@\n \n         self._listed = False\n \n-        if not possibilities_ and ctx is not None:\n+        if ctx is not None:\n             available = _format_available_commands(ctx)\n \n             if available:\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s008",
+   "line": 341,
+   "mutated": "if ctx is not None:",
+   "original": "if not possibilities_ and ctx is not None:",
+   "path": "src/click/exceptions.py",
+   "source_file": "s008.py",
+   "source_sha256": "edd95233a0c3779ada10c18b10f64ef0dff345ccc00c0cb4cc5aa79ed0f93505",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "6d547ffd5c91e3298bcdde517b2da9d713e2003decd7813fb51b10b35f87d046",
+     "triage_b": "a95e14895d1f6211843acfd5d9fbb9bc647307d4cc983e353b99f8649a7398ae"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "The mutant drops the `not possibilities_` guard, so when a close match exists and a ctx is available (e.g. a group with `start`/`stop` given `strt`, or `NoSuchCommand('x', possibilities=['xy'], ctx=ctx)`), `Available commands: ...` is appended after the `Did you mean` text, violating R5. I could not see the full original code, so this rests on the removed guard's evident purpose."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant appends `Available commands: ...` even when difflib found a close match, so for a group with `start` and input `strt` the message becomes `No such command 'strt'. Did you mean start? Available commands: start.` instead of the original `No such command 'strt'. Did you mean start?`, which violates R5."
+     }
+    }
+   }
+  }
+ ],
+ "provenance": {
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "generated_by": "live",
+  "package": "nosuchcommand-lists-available-commands",
+  "package_sha256": "c0f08a39f5ca6a413fd9537d116703c3f62f9e9ba77b7fc74c7e6b135a20f8a7"
+ },
+ "runner": "live"
+}

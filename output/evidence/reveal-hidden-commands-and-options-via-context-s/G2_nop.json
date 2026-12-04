@@ -1,0 +1,286 @@
+{
+ "agent": "nop",
+ "collection_errors": [],
+ "exception": null,
+ "fail_to_pass": {
+  "tests/test_factory_show_hidden_context.py::test_r1_context_accepts_flag_true": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'show_hidden'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_show_hidden_context.py::test_r1_context_default_is_none": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Context' object has no attribute 'show_hidden'",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_show_hidden_context.py::test_r1_context_stores_false": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'show_hidden'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_show_hidden_context.py::test_r1_settings_dict_on_command[false]": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'show_hidden'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_show_hidden_context.py::test_r1_settings_dict_on_command[true]": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'show_hidden'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_show_hidden_context.py::test_r1_settings_dict_on_group": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'show_hidden'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_show_hidden_context.py::test_r2_child_inherits_false": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'show_hidden'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_show_hidden_context.py::test_r2_child_inherits_true": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'show_hidden'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_show_hidden_context.py::test_r2_child_without_parent_value_is_none": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Context' object has no attribute 'show_hidden'",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_show_hidden_context.py::test_r2_explicit_child_overrides[false-over-true]": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'show_hidden'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_show_hidden_context.py::test_r2_explicit_child_overrides[none-then-false]": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'show_hidden'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_show_hidden_context.py::test_r2_explicit_child_overrides[none-then-true]": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'show_hidden'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_show_hidden_context.py::test_r2_explicit_child_overrides[true-over-false]": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'show_hidden'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_show_hidden_context.py::test_r2_grandchild_inherits_through_chain": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'show_hidden'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_show_hidden_context.py::test_r2_middle_override_propagates_down": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'show_hidden'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_show_hidden_context.py::test_r2_subcommand_context_in_real_invocation": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_show_hidden_context.py::test_r2_subcommand_setting_overrides_group_in_invocation": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_show_hidden_help.py::test_r3_group_with_only_hidden_commands_shows_section": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_show_hidden_help.py::test_r3_hidden_command_listed_with_marker": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_show_hidden_help.py::test_r3_hidden_command_with_empty_help_marked": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_show_hidden_help.py::test_r3_inherited_by_nested_group_help": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_show_hidden_help.py::test_r3_property_random_commands": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_show_hidden_help.py::test_r3_visible_command_has_no_suffix": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_show_hidden_help.py::test_r4_arguments_not_listed_as_options": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_show_hidden_help.py::test_r4_hidden_option_listed_with_marker": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_show_hidden_help.py::test_r4_hidden_option_without_help": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_show_hidden_help.py::test_r4_inherited_by_subcommand_help": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_show_hidden_help.py::test_r4_marker_after_default_info": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_show_hidden_help.py::test_r4_marker_after_envvar_info": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_show_hidden_help.py::test_r4_visible_options_unmarked": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  }
+ },
+ "fail_to_pass_counts": {
+  "failed:assertion": 15,
+  "failed:exception": 13,
+  "failed:missing_symbol": 2
+ },
+ "harbor_exit_code": 0,
+ "junit_found": true,
+ "label": "G2 nop",
+ "pass_to_pass_counts": {
+  "failed:assertion": 7,
+  "failed:exception": 5,
+  "passed": 2374
+ },
+ "pass_to_pass_not_passed": {
+  "tests/test_factory_show_hidden_completion.py::test_r6_completion_same_with_and_without_flag": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'show_hidden'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_show_hidden_completion.py::test_r6_hidden_commands_not_completed[via-extra-args]": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'show_hidden'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_show_hidden_completion.py::test_r6_hidden_commands_not_completed[via-group]": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'show_hidden'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_show_hidden_completion.py::test_r6_hidden_options_not_completed[via-extra-args]": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'show_hidden'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_show_hidden_completion.py::test_r6_hidden_options_not_completed[via-group]": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'show_hidden'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_show_hidden_help.py::test_r5_child_false_overrides_parent_true_in_help": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_show_hidden_help.py::test_r5_commands_hidden_when_not_enabled[false]": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_show_hidden_help.py::test_r5_commands_hidden_when_not_enabled[none]": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_show_hidden_help.py::test_r5_enabling_keeps_visible_lines_unchanged": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_show_hidden_help.py::test_r5_false_and_none_identical_to_omitted": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_show_hidden_help.py::test_r5_options_hidden_when_not_enabled[false]": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_show_hidden_help.py::test_r5_options_hidden_when_not_enabled[none]": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  }
+ },
+ "provenance": {
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "generated_by": "live",
+  "package": "reveal-hidden-commands-and-options-via-context-s",
+  "package_sha256": "c7e9fc942c2ed191c0184ea18acb5ac5c560f95da5bee1e82e0787e2050b3a04"
+ },
+ "reported_ids_sha256": "5f4fc684081fb06cc6ebd7ccd1c3b117363b4bb3fd0baf14e94d41467b7115d8",
+ "reward": 0.0,
+ "reward_consistent": true,
+ "reward_recomputed": 0.0,
+ "task": "reveal-hidden-commands-and-options-via-context-s"
+}

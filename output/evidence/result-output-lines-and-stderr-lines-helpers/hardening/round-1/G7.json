@@ -1,0 +1,54 @@
+{
+ "checks": {
+  "baseline_passes": {
+   "detail": {},
+   "pass": true
+  },
+  "every_new_test_function_fails_a_stub": {
+   "detail": {},
+   "pass": true
+  },
+  "mutants_generated": {
+   "detail": {
+    "equivalent": 6,
+    "total": 33
+   },
+   "pass": true
+  },
+  "triaged_kill_rate_meets_threshold": {
+   "detail": {
+    "equivalent": 6,
+    "killed": 27,
+    "raw": 0.8182,
+    "survivors": [],
+    "total": 33,
+    "triaged": 1.0
+   },
+   "pass": true
+  }
+ },
+ "gate": "G7",
+ "pass": true,
+ "provenance": {
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "generated_by": "live",
+  "inputs": {
+   "semantic/s001.py": "ea9723c57f049148fb49994b9047e0d0d0f529c79e254621ab0974985f8d4916",
+   "semantic/s002.py": "1211ad48563fa88dbc5047c6c65df50eca618e5dd30d847f6f6eb7ccc6d38fd8",
+   "semantic/s003.py": "27f723e9eab6df8411de481c1d3139ddb65e27949cb761214cf363b67d3300c8",
+   "semantic/s004.py": "18a81c05f8b0fea8812fca4b4872e38790d599b27ce477d60b4827e0566c27c9",
+   "semantic/s005.py": "02d3f1fac99c9bc78bbcf79bee66280d11c718bc7ad0e303da90c69db2313f64",
+   "semantic/s006.py": "5d8b30adc5355183c31a15bd453cbde4df8850451f08251f218376e532b29e2a",
+   "semantic/s007.py": "5917db6688a8bb49e448ebbaa2c2f318e128a67f546303ae9fd1036e4a3baf72",
+   "semantic/s008.py": "7f70ffe42fabf02a7adb371902958ddec0877e7bffc7f7a27c8360b3658d06be",
+   "semantic/semantic.json": "3490fb5c1bec8d2df57b3b6a91abaa8d462418d6a7fd6a0f73f300039bb952ab"
+  },
+  "package": "result-output-lines-and-stderr-lines-helpers",
+  "package_sha256": "94d3713206d731376400415db125bac28a60fbcb5a9f0af2270492ed099e218f"
+ },
+ "scores": {
+  "raw": 0.8182,
+  "triaged": 1.0
+ }
+}

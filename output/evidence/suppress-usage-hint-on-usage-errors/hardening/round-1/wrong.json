@@ -1,0 +1,102 @@
+{
+ "provenance": {
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "generated_by": "live",
+  "package": "suppress-usage-hint-on-usage-errors",
+  "package_sha256": "9aebf5fb8aa49fdde617abdc305f1024fa24c03aa383de3d3cb75c85cc028730"
+ },
+ "results": {
+  "R1": {
+   "attempts": [
+    {
+     "cache_key": "09515263b4bdc5bd046ecf6fa4943b2c730b6a7d4237dbefedebea7e3dfcbc28",
+     "problems": [
+      "each_wrong_patch_is_caught_by_its_requirement: {\"R1\": {\"its_tests\": {\"tests/test_factory_usage_error_style.py::test_r1_command_without_settings_has_default_style\": \"passed\", \"tests/test_factory_usage_error_style.py::test_r1_context_accepts_and_stores_style[style-one]\": \"passed\", \"tests/test_factory_usage_error_style.py::test_r1_context_accepts_and_stores_style[style-three]\": \"passed\", \"tests/test_factory_usage_error_style.py::test_r1_context_accepts_and_stores_style[style-two]\": \"passed\", \"tests/test_factory_usage_error_style.py::test_r1_context_settings_supplies_style[from-settings-a]\": \"passed\", \"tests/test_factory_usage_error_style.py::"
+     ]
+    },
+    {
+     "cache_key": "b97a543d2b11e46a23b23f66c69a17a44ab9ae930dc13f8d4da3a0c42267a201",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R1\": {\"tests/test_factory_usage_error_style.py::test_r2_quiet_style_end_to_end_bad_int\": \"failed\", \"tests/test_factory_usage_error_style.py::test_r3_short_style_end_to_end\": \"failed\", \"tests/test_factory_usage_error_style.py::test_r4_missing_required_option_end_to_end_quiet\": \"failed\", \"tests/test_factory_usage_error_style.py::test_r4_unknown_option_end_to_end_quiet\": \"failed\", \"tests/test_factory_usage_error_style.py::test_r5_explicit_child_value_overrides[child-three]\": \"failed\", \"tests/test_factory_usage_error_style.py::test_r5_explicit_child_value_overrides[child-two]\": \"failed\", \"tests/"
+     ]
+    },
+    {
+     "cache_key": "881abebf726c105cc25ec514ed45f91f2eb8603812b489cdecfcd0adac5a08fa",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R1.patch",
+   "patch_sha256": "5c362983c9d65f8176f67aa4c6c253f0684beb5084c46ee7c0108d8b3ce24bf5",
+   "requirement": "R1"
+  },
+  "R2": {
+   "attempts": [
+    {
+     "cache_key": "519a87960eff7c9bfeaf40562c386279a8f28bb6bd0c23856d51bc22435c65da",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R2\": {\"tests/test_factory_usage_error_style.py::test_r4_bad_parameter_keeps_text[quiet-no-hint]\": \"failed\", \"tests/test_factory_usage_error_style.py::test_r4_missing_parameter_keeps_text[quiet-no-hint]\": \"failed\", \"tests/test_factory_usage_error_style.py::test_r4_no_such_option[quiet-no-hint]\": \"failed\"}}"
+     ]
+    },
+    {
+     "cache_key": "6c4a72a49c0c373b3239e18d9451e3e9632db8106c6d7491adaa2f06fe51d187",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R2\": {\"tests/test_factory_usage_error_style.py::test_r4_missing_required_option_end_to_end_quiet\": \"failed\", \"tests/test_factory_usage_error_style.py::test_r4_unknown_option_end_to_end_quiet\": \"failed\", \"tests/test_factory_usage_error_style.py::test_r5_subcommand_inherits_quiet_from_group\": \"failed\"}}"
+     ]
+    },
+    {
+     "cache_key": "4aa90bfbfef3c5bbd8a21466c61f484f154bca1ab985e28737f947d40733d387",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R2.patch",
+   "patch_sha256": "45dbfa645e60e6e5b131e0885866561fb72cfecb632900f1f4edb2fa6ec97d58",
+   "requirement": "R2"
+  },
+  "R3": {
+   "attempts": [
+    {
+     "cache_key": "37ccdd405bc84c31812ec63f94c3b396a5d4a9e90f995252dd34ed588e6a10a5",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R3\": {\"tests/test_factory_usage_error_style.py::test_r2_random_messages_property\": \"failed\", \"tests/test_factory_usage_error_style.py::test_r4_bad_parameter_keeps_text[short-with-hint]\": \"failed\", \"tests/test_factory_usage_error_style.py::test_r4_missing_parameter_keeps_text[short-with-hint]\": \"failed\", \"tests/test_factory_usage_error_style.py::test_r4_no_such_option[short-with-hint]\": \"failed\", \"tests/test_factory_usage_error_style.py::test_r5_explicit_child_value_overrides[child-two]\": \"failed\"}}"
+     ]
+    },
+    {
+     "cache_key": "597cbf20743c62c5af83c92446a3938ad6b8403aaa896c81a1686fa22b4c4695",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R3.patch",
+   "patch_sha256": "647e287af109018fef8fcd5bb5ce6746a7ecf0b89a9962254be86bbf09b8224e",
+   "requirement": "R3"
+  },
+  "R4": {
+   "attempts": [
+    {
+     "cache_key": "b01904a93c60d8541bb649fc5c01fc608283003ad56f798aa3a13be69f06bd26",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R4.patch",
+   "patch_sha256": "a8877cecb32740023a0e5dc011172cf8905a09072e586a9201cead963ce26bfe",
+   "requirement": "R4"
+  },
+  "R5": {
+   "attempts": [
+    {
+     "cache_key": "ecee0f7248ee28d46be5027bef543f5901ed8ec2179b9283131d1e536245140f",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R5.patch",
+   "patch_sha256": "ba15b83ae2b9d616d2498c7df2baf06e88a11f5c75d7108a6c96ded273600edd",
+   "requirement": "R5"
+  }
+ },
+ "runner": "live"
+}

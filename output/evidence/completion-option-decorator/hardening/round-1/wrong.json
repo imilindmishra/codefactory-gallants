@@ -1,0 +1,108 @@
+{
+ "provenance": {
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "generated_by": "live",
+  "package": "completion-option-decorator",
+  "package_sha256": "8ef5044380a3c1d6ff9ccef5f4888c623fe3eab5e38da76029a61387120acf19"
+ },
+ "results": {
+  "R1": {
+   "attempts": [
+    {
+     "cache_key": "011b22285be1ea1f1930da1646957b9bc0076f2cb88ac4f03341ec4e7259b6d0",
+     "problems": [
+      "each_wrong_patch_is_caught_by_its_requirement: {\"R1\": {\"its_tests\": {\"tests/test_factory_completion_option.py::test_r1_custom_decl_and_kwargs_override\": \"passed\", \"tests/test_factory_completion_option.py::test_r1_exported_and_default_name\": \"passed\", \"tests/test_factory_completion_option.py::test_r1_override_metavar_kwarg\": \"passed\"}, \"reward\": 1.0}}"
+     ]
+    },
+    {
+     "cache_key": "e4238b14263755114873ba2f69bc0974a8901a6ac8517fee4027b9439caad12e",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R1.patch",
+   "patch_sha256": "0cd5966c294b9679345274cc149898a0fdab57faa9dd67fd0b866308e499c7ac",
+   "requirement": "R1"
+  },
+  "R2": {
+   "attempts": [
+    {
+     "cache_key": "e91371015f7ad9d0033d103e19d431d345ca78e5e108b1a9719056b5d8e89011",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R2.patch",
+   "patch_sha256": "a2220bc9369700e90774e9b929db2d31efd2c12622eb02593d894dfc7f0d1a20",
+   "requirement": "R2"
+  },
+  "R3": {
+   "attempts": [
+    {
+     "cache_key": "72b6c4349925a21c597422d879b112cff32acad09f498722f593ebfc17b86b8e",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R3\": {\"tests/test_factory_completion_option.py::test_r6_non_resilient_callback_exits\": \"failed\"}}"
+     ]
+    },
+    {
+     "cache_key": "2ad32c8bbe9fbb08e2257cd67c2e5cee6c2d322c05a55e8054030a8714089fc1",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R3.patch",
+   "patch_sha256": "1231d08102a764d10a0f4b6be7042836f266a139a0f010be87154640dd308556",
+   "requirement": "R3"
+  },
+  "R4": {
+   "attempts": [
+    {
+     "cache_key": "e0fb61311b2bc2ef46cf674191e1c47e997dc05edf1eab99d7ede3802aafaf12",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R4.patch",
+   "patch_sha256": "5bf24bbf898544d068e7e74cd43cdcf7a9afd318b19fb64f42e780fab4e3b364",
+   "requirement": "R4"
+  },
+  "R5": {
+   "attempts": [
+    {
+     "cache_key": "91252a9e678ce8e16b51672f8f0eb8b28497d732971e2cb7cba7dcb6745368e4",
+     "problems": [
+      "each_wrong_patch_partly_implements_its_requirement: {\"R5\": {\"tests/test_factory_completion_option.py::test_r5_callback_never_receives_value\": [\"failed\"], \"tests/test_factory_completion_option.py::test_r5_normal_run_prints_nothing_extra\": [\"failed\"]}}"
+     ]
+    },
+    {
+     "cache_key": "1d4bea1fcb8640b393da66fe83708bdaa22fdc79b4a47234d9be3e2c53a5563e",
+     "problems": [
+      "each_wrong_patch_is_caught_by_its_requirement: {\"R5\": {\"its_tests\": {\"tests/test_factory_completion_option.py::test_r5_callback_never_receives_value\": \"passed\", \"tests/test_factory_completion_option.py::test_r5_normal_run_prints_nothing_extra\": \"passed\"}, \"reward\": 1.0}}"
+     ]
+    },
+    {
+     "cache_key": "c4a081ccb1b246db6c8d9ada0867e1ba46a4ddbe54e4ae8902d175f8ab4d90d8",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R5.patch",
+   "patch_sha256": "da91faa996e97e84871faafecccbf3cd9aa1a059cbcc4a5a450eda205e45df09",
+   "requirement": "R5"
+  },
+  "R6": {
+   "attempts": [
+    {
+     "cache_key": "88f7657f11ede028a40e69b8c1b89ff28dcc93b4ab529f41387667785bd4b461",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R6.patch",
+   "patch_sha256": "08f119387b5deab6d639a0e748c4e6de7558dc2a8a23bb544b21c79f7e444dd9",
+   "requirement": "R6"
+  }
+ },
+ "runner": "live"
+}

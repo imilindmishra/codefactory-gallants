@@ -1,0 +1,81 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..be27d49 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -20,6 +20,7 @@ from .decorators import command as command
+ from .decorators import confirmation_option as confirmation_option
+ from .decorators import custom_version_option as custom_version_option
+ from .decorators import group as group
++from .decorators import completion_option as completion_option
+ from .decorators import help_option as help_option
+ from .decorators import make_pass_decorator as make_pass_decorator
+ from .decorators import option as option
+diff --git a/src/click/decorators.py b/src/click/decorators.py
+index 0c7b6c4..8d110ee 100644
+--- a/src/click/decorators.py
++++ b/src/click/decorators.py
+@@ -12,6 +12,9 @@ from .core import Group
+ from .core import Option
+ from .core import Parameter
+ from .globals import get_current_context
++from .shell_completion import _available_shells
++from .shell_completion import get_completion_class
++from .types import Choice
+ from .utils import echo
+ 
+ if t.TYPE_CHECKING:
+@@ -598,6 +601,54 @@ def custom_version_option(
+     return option(*param_decls, **kwargs)
+ 
+ 
++def completion_option(*param_decls: str, **kwargs: t.Any) -> t.Callable[[FC], FC]:
++    """Add a ``--show-completion`` option which prints the shell
++    completion script for the given shell and exits the program.
++
++    The option takes the name of a registered shell completion class,
++    such as ``bash``, ``zsh`` or ``fish``, as its value.
++
++    :param param_decls: One or more option names. Defaults to the single
++        value ``"--show-completion"``.
++    :param kwargs: Extra arguments are passed to :func:`option`.
++
++    .. versionadded:: 8.5.0
++    """
++
++    def show_completion(ctx: Context, param: Parameter, value: str | None) -> None:
++        """Callback that prints the completion script on ``<stdout>`` and
++        exits.
++        """
++        if value is None:
++            return
++
++        if ctx.resilient_parsing:
++            ctx.exit()
++
++        comp_cls = get_completion_class(value)
++
++        if comp_cls is None:
++            raise RuntimeError(f"No shell completion class registered for {value!r}.")
++
++        prog_name = ctx.find_root().info_name or ""
++        complete_var = f"_{prog_name.replace('-', '_')}_COMPLETE".upper()
++        comp = comp_cls(ctx.command, {}, prog_name, complete_var)
++        # Write bytes, otherwise Windows text stdout translates LF to CRLF.
++        echo(comp.source().encode(), nl=False)
++        ctx.exit()
++
++    if not param_decls:
++        param_decls = ("--show-completion",)
++
++    kwargs.setdefault("type", Choice(list(_available_shells)))
++    kwargs.setdefault("metavar", "SHELL")
++    kwargs.setdefault("expose_value", False)
++    kwargs.setdefault("is_eager", True)
++    kwargs.setdefault("help", _("Show the shell completion script and exit."))
++    kwargs.setdefault("callback", show_completion)
++    return option(*param_decls, **kwargs)
++
++
+ def help_option(*param_decls: str, **kwargs: t.Any) -> t.Callable[[FC], FC]:
+     """Pre-configured ``--help`` option which immediately prints the help page
+     and exits the program.

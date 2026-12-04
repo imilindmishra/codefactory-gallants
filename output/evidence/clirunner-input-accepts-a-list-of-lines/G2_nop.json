@@ -1,0 +1,233 @@
+{
+ "agent": "nop",
+ "collection_errors": [],
+ "exception": null,
+ "fail_to_pass": {
+  "tests/test_factory_input_lines.py::test_r1_each_item_is_one_line": {
+   "kind": "exception",
+   "message": "TypeError: a bytes-like object is required, not 'list'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_input_lines.py::test_r1_invoke_accepts_raw_items": {
+   "kind": "exception",
+   "message": "TypeError: a bytes-like object is required, not 'list'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_input_lines.py::test_r1_invoke_answers_prompts_in_order[immutable-seq]": {
+   "kind": "exception",
+   "message": "TypeError: a bytes-like object is required, not 'tuple'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_input_lines.py::test_r1_invoke_answers_prompts_in_order[mutable-seq]": {
+   "kind": "exception",
+   "message": "TypeError: a bytes-like object is required, not 'list'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_input_lines.py::test_r1_isolation_accepts_sequences": {
+   "kind": "exception",
+   "message": "TypeError: a bytes-like object is required, not 'list'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_input_lines.py::test_r1_single_item_sequence[immutable-seq]": {
+   "kind": "exception",
+   "message": "TypeError: a bytes-like object is required, not 'tuple'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_input_lines.py::test_r1_single_item_sequence[mutable-seq]": {
+   "kind": "exception",
+   "message": "TypeError: a bytes-like object is required, not 'list'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_input_lines.py::test_r2_empty_string_item_is_an_empty_line": {
+   "kind": "exception",
+   "message": "TypeError: a bytes-like object is required, not 'list'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_input_lines.py::test_r2_items_joined_with_single_lf[raw-items]": {
+   "kind": "exception",
+   "message": "TypeError: a bytes-like object is required, not 'list'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_input_lines.py::test_r2_items_joined_with_single_lf[three-items]": {
+   "kind": "exception",
+   "message": "TypeError: a bytes-like object is required, not 'tuple'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_input_lines.py::test_r2_items_joined_with_single_lf[two-items]": {
+   "kind": "exception",
+   "message": "TypeError: a bytes-like object is required, not 'list'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_input_lines.py::test_r2_last_prompt_gets_answer_not_eof": {
+   "kind": "exception",
+   "message": "TypeError: a bytes-like object is required, not 'list'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_input_lines.py::test_r2_no_crlf_added": {
+   "kind": "exception",
+   "message": "TypeError: a bytes-like object is required, not 'list'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_input_lines.py::test_r2_r4_random_items_property": {
+   "kind": "exception",
+   "message": "TypeError: a bytes-like object is required, not 'list'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_input_lines.py::test_r3_existing_newline_not_doubled[lone-newline]": {
+   "kind": "exception",
+   "message": "TypeError: a bytes-like object is required, not 'list'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_input_lines.py::test_r3_existing_newline_not_doubled[mixed]": {
+   "kind": "exception",
+   "message": "TypeError: a bytes-like object is required, not 'list'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_input_lines.py::test_r3_existing_newline_not_doubled[raw-double-newline]": {
+   "kind": "exception",
+   "message": "TypeError: a bytes-like object is required, not 'list'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_input_lines.py::test_r3_existing_newline_not_doubled[raw-first]": {
+   "kind": "exception",
+   "message": "TypeError: a bytes-like object is required, not 'list'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_input_lines.py::test_r3_existing_newline_not_doubled[raw-last]": {
+   "kind": "exception",
+   "message": "TypeError: a bytes-like object is required, not 'list'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_input_lines.py::test_r3_existing_newline_not_doubled[text-crlf-item]": {
+   "kind": "exception",
+   "message": "TypeError: a bytes-like object is required, not 'list'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_input_lines.py::test_r3_existing_newline_not_doubled[text-double-newline]": {
+   "kind": "exception",
+   "message": "TypeError: a bytes-like object is required, not 'list'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_input_lines.py::test_r3_existing_newline_not_doubled[text-first]": {
+   "kind": "exception",
+   "message": "TypeError: a bytes-like object is required, not 'list'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_input_lines.py::test_r3_existing_newline_not_doubled[text-last]": {
+   "kind": "exception",
+   "message": "TypeError: a bytes-like object is required, not 'list'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_input_lines.py::test_r3_invoke_with_newline_terminated_items": {
+   "kind": "exception",
+   "message": "TypeError: a bytes-like object is required, not 'list'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_input_lines.py::test_r4_invoke_mixed_items": {
+   "kind": "exception",
+   "message": "TypeError: a bytes-like object is required, not 'list'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_input_lines.py::test_r4_make_input_stream_encoding_argument": {
+   "kind": "exception",
+   "message": "TypeError: a bytes-like object is required, not 'list'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_input_lines.py::test_r4_mixed_items_utf8": {
+   "kind": "exception",
+   "message": "TypeError: a bytes-like object is required, not 'list'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_input_lines.py::test_r4_raw_items_used_as_is": {
+   "kind": "exception",
+   "message": "TypeError: a bytes-like object is required, not 'list'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_input_lines.py::test_r4_runner_encoding_used_for_text_items": {
+   "kind": "exception",
+   "message": "TypeError: a bytes-like object is required, not 'list'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_input_lines.py::test_r5_empty_container_is_empty_stdin[empty-immutable]": {
+   "kind": "exception",
+   "message": "TypeError: a bytes-like object is required, not 'tuple'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_input_lines.py::test_r5_empty_container_is_empty_stdin[empty-mutable]": {
+   "kind": "exception",
+   "message": "TypeError: a bytes-like object is required, not 'list'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_input_lines.py::test_r5_invoke_behaves_like_absent_input": {
+   "kind": "exception",
+   "message": "TypeError: a bytes-like object is required, not 'list'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_input_lines.py::test_r5_isolation_stdin_empty": {
+   "kind": "exception",
+   "message": "TypeError: a bytes-like object is required, not 'list'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_input_lines.py::test_r5_same_as_absent_and_empty_raw": {
+   "kind": "exception",
+   "message": "TypeError: a bytes-like object is required, not 'list'",
+   "outcome": "failed",
+   "type": "TypeError"
+  }
+ },
+ "fail_to_pass_counts": {
+  "failed:exception": 34
+ },
+ "harbor_exit_code": 0,
+ "junit_found": true,
+ "label": "G2 nop",
+ "pass_to_pass_counts": {
+  "passed": 2384
+ },
+ "pass_to_pass_not_passed": {},
+ "provenance": {
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "generated_by": "live",
+  "package": "clirunner-input-accepts-a-list-of-lines",
+  "package_sha256": "9f20be6634cc8b19914f877654e9686d637b7fb53e9aa94506f3a0e7baa9b1a4"
+ },
+ "reported_ids_sha256": "681e4f8ef0f5e821fd141694434449090b4c8d20e8ea308478e02705f79f1b00",
+ "reward": 0.0,
+ "reward_consistent": true,
+ "reward_recomputed": 0.0,
+ "task": "clirunner-input-accepts-a-list-of-lines"
+}

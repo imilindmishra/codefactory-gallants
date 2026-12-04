@@ -1,0 +1,187 @@
+{
+ "checks": {
+  "baseline_passes": {
+   "detail": {},
+   "pass": true
+  },
+  "every_new_test_function_fails_a_stub": {
+   "detail": {},
+   "pass": true
+  },
+  "mutants_generated": {
+   "detail": {
+    "equivalent": 4,
+    "total": 61
+   },
+   "pass": true
+  },
+  "triaged_kill_rate_meets_threshold": {
+   "detail": {
+    "equivalent": 4,
+    "killed": 35,
+    "raw": 0.5738,
+    "survivors": [
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -134,3 +134,3 @@\n     if envvar is None:\n-        names: list[str] = []\n+        pass\n     elif isinstance(envvar, str):\n",
+      "family": "statement_deletion",
+      "id": "m007",
+      "line": 135
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -145,6 +145,3 @@\n     if (\n-        isinstance(param, Option)\n-        and param.allow_from_autoenv\n-        and ctx.auto_envvar_prefix is not None\n-        and param.name is not None\n+        not (isinstance(param, Option) and param.allow_from_autoenv and (ctx.auto_envvar_prefix is not None) and (param.name is not None))\n     ):\n",
+      "family": "boolean_negation",
+      "id": "m014",
+      "line": 145
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -145,6 +145,3 @@\n     if (\n-        isinstance(param, Option)\n-        and param.allow_from_autoenv\n-        and ctx.auto_envvar_prefix is not None\n-        and param.name is not None\n+        isinstance(param, Option) or param.allow_from_autoenv or ctx.auto_envvar_prefix is not None or (param.name is not None)\n     ):\n",
+      "family": "boolean_negation",
+      "id": "m015",
+      "line": 146
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -147,3 +147,3 @@\n         and param.allow_from_autoenv\n-        and ctx.auto_envvar_prefix is not None\n+        and ctx.auto_envvar_prefix is None\n         and param.name is not None\n",
+      "family": "comparison_flip",
+      "id": "m016",
+      "line": 148
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -148,3 +148,3 @@\n         and ctx.auto_envvar_prefix is not None\n-        and param.name is not None\n+        and param.name is None\n     ):\n",
+      "family": "comparison_flip",
+      "id": "m017",
+      "line": 149
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -150,3 +150,3 @@\n     ):\n-        name = f\"{ctx.auto_envvar_prefix}_{param.name.upper()}\"\n+        pass\n \n",
+      "family": "statement_deletion",
+      "id": "m018",
+      "line": 151
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -150,3 +150,3 @@\n     ):\n-        name = f\"{ctx.auto_envvar_prefix}_{param.name.upper()}\"\n+        name = f\"{ctx.auto_envvar_prefix}''{param.name.upper()}\"\n \n",
+      "family": "constant_swap",
+      "id": "m019",
+      "line": 151
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -152,3 +152,3 @@\n \n-        if os.environ.get(name):\n+        if not os.environ.get(name):\n             return name\n",
+      "family": "boolean_negation",
+      "id": "m020",
+      "line": 153
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -153,3 +153,3 @@\n         if os.environ.get(name):\n-            return name\n+            return None\n \n",
+      "family": "return_replacement",
+      "id": "m021",
+      "line": 154
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -153,3 +153,3 @@\n         if os.environ.get(name):\n-            return name\n+            pass\n \n",
+      "family": "statement_deletion",
+      "id": "m022",
+      "line": 154
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -155,3 +155,3 @@\n \n-    return None\n+    pass\n \n",
+      "family": "statement_deletion",
+      "id": "m023",
+      "line": 156
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -167,3 +167,3 @@\n         or param is None\n-        or getattr(error, \"_environment_annotated\", False)\n+        or getattr(error, '', False)\n         or param.name is None\n",
+      "family": "constant_swap",
+      "id": "m030",
+      "line": 168
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -177,3 +177,3 @@\n     if name is None:\n-        return\n+        pass\n \n",
+      "family": "statement_deletion",
+      "id": "m038",
+      "line": 178
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -183,3 +183,3 @@\n         hint = param.get_error_hint(ctx)\n-    elif not isinstance(hint, str):\n+    elif not not isinstance(hint, str):\n         hint = \" / \".join(repr(x) for x in hint)\n",
+      "family": "boolean_negation",
+      "id": "m043",
+      "line": 184
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -183,3 +183,3 @@\n         hint = param.get_error_hint(ctx)\n-    elif not isinstance(hint, str):\n+    elif isinstance(hint, str):\n         hint = \" / \".join(repr(x) for x in hint)\n",
+      "family": "boolean_negation",
+      "id": "m044",
+      "line": 184
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -184,3 +184,3 @@\n     elif not isinstance(hint, str):\n-        hint = \" / \".join(repr(x) for x in hint)\n+        pass\n \n",
+      "family": "statement_deletion",
+      "id": "m045",
+      "line": 185
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -184,3 +184,3 @@\n     elif not isinstance(hint, str):\n-        hint = \" / \".join(repr(x) for x in hint)\n+        hint = ''.join(repr(x) for x in hint)\n \n",
+      "family": "constant_swap",
+      "id": "m046",
+      "line": 185
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -188,3 +188,3 @@\n     error.param_hint = f\"{hint} {annotation}\"\n-    error._environment_annotated = True  # type: ignore[attr-defined]\n+    pass  # type: ignore[attr-defined]\n \n",
+      "family": "statement_deletion",
+      "id": "m051",
+      "line": 189
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -188,3 +188,3 @@\n     error.param_hint = f\"{hint} {annotation}\"\n-    error._environment_annotated = True  # type: ignore[attr-defined]\n+    error._environment_annotated = False  # type: ignore[attr-defined]\n \n",
+      "family": "constant_swap",
+      "id": "m052",
+      "line": 189
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -145,7 +145,7 @@\n     if (\n         isinstance(param, Option)\n         and param.allow_from_autoenv\n-        and ctx.auto_envvar_prefix is not None\n+        and ctx.auto_envvar_prefix is None\n         and param.name is not None\n     ):\n         name = f\"{ctx.auto_envvar_prefix}_{param.name.upper()}\"\n",
+      "family": "semantic",
+      "id": "s003",
+      "line": 148
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -182,7 +182,7 @@\n     if hint is None:\n         hint = param.get_error_hint(ctx)\n     elif not isinstance(hint, str):\n-        hint = \" / \".join(repr(x) for x in hint)\n+        hint = \", \".join(repr(x) for x in hint)\n \n     annotation = _(\"(from environment variable {name})\").format(name=name)\n     error.param_hint = f\"{hint} {annotation}\"\n",
+      "family": "semantic",
+      "id": "s007",
+      "line": 185
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -181,7 +181,7 @@\n \n     if hint is None:\n         hint = param.get_error_hint(ctx)\n-    elif not isinstance(hint, str):\n+    elif isinstance(hint, str):\n         hint = \" / \".join(repr(x) for x in hint)\n \n     annotation = _(\"(from environment variable {name})\").format(name=name)\n",
+      "family": "semantic",
+      "id": "s008",
+      "line": 184
+     }
+    ],
+    "total": 61,
+    "triaged": 0.614
+   },
+   "pass": false
+  }
+ },
+ "gate": "G7",
+ "pass": false,
+ "provenance": {
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "generated_by": "live",
+  "inputs": {
+   "semantic/s001.py": "198dea940dc7bacf1b0772c9d63df2aa402010861fb4a276cf85571385311f1b",
+   "semantic/s002.py": "21bba6e5b1d2bec71e995ab3df12adb4bf90e3ef4521f443b5dc270d8331b156",
+   "semantic/s003.py": "c1be925f2934d041c0471db91e376919bab79bfa39b67237b2eb12b7ae213714",
+   "semantic/s004.py": "add5fee70f9449394af13a2b58f2509776dfe797396fe70503bdfa926c2a36aa",
+   "semantic/s005.py": "a9dc652ebb4f4c0911b9c655a58b2e3589618e86f5f331096504d40e2d273253",
+   "semantic/s006.py": "3ed05c70ac6ef87dd48c6f626dad86c2c4e99f6e1d8888bc8db964aac43d47db",
+   "semantic/s007.py": "cc9cff05b722aba347acc0cc79e7676fdacc69750740f2b32fc220cf32bb0320",
+   "semantic/s008.py": "6fcb417e681cd6f441bebd14e1f145395ab537d4f447e2dd5c0e4a8ca54ba571",
+   "semantic/semantic.json": "aa6c52f8fe706b289170ea9a022be7ba07e5aee13170c4bcb8199bb30ed47b3d"
+  },
+  "package": "error-messages-mention-the-environment-variable",
+  "package_sha256": "94ddd1e69cb1c2cb07f4790a0bd9d24738eff8e1b3c49f7a4351d2ec1e879e45"
+ },
+ "scores": {
+  "raw": 0.5738,
+  "triaged": 0.614
+ }
+}

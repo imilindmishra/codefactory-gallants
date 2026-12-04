@@ -1,0 +1,55 @@
+{
+ "advisory": null,
+ "badge": false,
+ "gates": {
+  "G1": {
+   "file": "G1.json",
+   "pass": true,
+   "stale": false
+  },
+  "G2": {
+   "file": "G2.json",
+   "pass": true,
+   "stale": false
+  },
+  "G3": {
+   "file": "G3.json",
+   "pass": true,
+   "stale": false
+  },
+  "G4": {
+   "file": "G4.json",
+   "pass": true,
+   "stale": false
+  },
+  "G5": {
+   "file": "G5.json",
+   "pass": true,
+   "stale": false
+  },
+  "G6": {
+   "file": "G6.json",
+   "pass": true,
+   "stale": false
+  },
+  "G7": {
+   "file": "G7.json",
+   "pass": false,
+   "stale": false
+  }
+ },
+ "level": "L3",
+ "mutation_scores": {
+  "raw": 0.9167,
+  "triaged": 1.0
+ },
+ "provenance": {
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "generated_by": "live",
+  "package": "clirunner-input-accepts-a-list-of-lines",
+  "package_sha256": "9f20be6634cc8b19914f877654e9686d637b7fb53e9aa94506f3a0e7baa9b1a4"
+ },
+ "ships": false,
+ "task": "clirunner-input-accepts-a-list-of-lines"
+}

@@ -1,0 +1,176 @@
+{
+ "agent": "nop",
+ "collection_errors": [],
+ "exception": null,
+ "fail_to_pass": {
+  "tests/test_factory_examples.py::test_r1_default_is_none_and_decorator_forwards": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Command' object has no attribute 'examples'",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_examples.py::test_r1_examples_attribute_stored": {
+   "kind": "exception",
+   "message": "TypeError: Command.__init__() got an unexpected keyword argument 'examples'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_examples.py::test_r1_no_examples_means_empty[empty-list]": {
+   "kind": "exception",
+   "message": "TypeError: Command.__init__() got an unexpected keyword argument 'examples'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_examples.py::test_r1_no_examples_means_empty[none]": {
+   "kind": "exception",
+   "message": "TypeError: Command.__init__() got an unexpected keyword argument 'examples'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_examples.py::test_r2_group_examples_after_commands": {
+   "kind": "exception",
+   "message": "TypeError: Command.__init__() got an unexpected keyword argument 'examples'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_examples.py::test_r2_heading_without_epilog_is_last_section": {
+   "kind": "exception",
+   "message": "TypeError: Command.__init__() got an unexpected keyword argument 'examples'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_examples.py::test_r2_section_between_options_and_epilog": {
+   "kind": "exception",
+   "message": "TypeError: Command.__init__() got an unexpected keyword argument 'examples'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_examples.py::test_r3_multiple_strings_in_order": {
+   "kind": "exception",
+   "message": "TypeError: Command.__init__() got an unexpected keyword argument 'examples'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_examples.py::test_r3_string_indented_under_heading[multi-word]": {
+   "kind": "exception",
+   "message": "TypeError: Command.__init__() got an unexpected keyword argument 'examples'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_examples.py::test_r3_string_indented_under_heading[simple]": {
+   "kind": "exception",
+   "message": "TypeError: Command.__init__() got an unexpected keyword argument 'examples'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_examples.py::test_r3_string_indented_under_heading[single-char]": {
+   "kind": "exception",
+   "message": "TypeError: Command.__init__() got an unexpected keyword argument 'examples'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_examples.py::test_r4_mixed_items": {
+   "kind": "exception",
+   "message": "TypeError: Command.__init__() got an unexpected keyword argument 'examples'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_examples.py::test_r4_tuple_two_lines": {
+   "kind": "exception",
+   "message": "TypeError: Command.__init__() got an unexpected keyword argument 'examples'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_examples.py::test_r5_long_lines_not_wrapped": {
+   "kind": "exception",
+   "message": "TypeError: Command.__init__() got an unexpected keyword argument 'examples'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_examples.py::test_r5_random_examples_never_rewrapped": {
+   "kind": "exception",
+   "message": "TypeError: Command.__init__() got an unexpected keyword argument 'examples'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_examples.py::test_r5_whitespace_preserved": {
+   "kind": "exception",
+   "message": "TypeError: Command.__init__() got an unexpected keyword argument 'examples'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_examples.py::test_r6_info_dict_empty[empty]": {
+   "kind": "exception",
+   "message": "TypeError: Command.__init__() got an unexpected keyword argument 'examples'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_examples.py::test_r6_info_dict_empty[none]": {
+   "kind": "exception",
+   "message": "TypeError: Command.__init__() got an unexpected keyword argument 'examples'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_examples.py::test_r6_info_dict_includes_examples": {
+   "kind": "exception",
+   "message": "TypeError: Command.__init__() got an unexpected keyword argument 'examples'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_examples.py::test_r7_no_extra_blank_lines_group": {
+   "kind": "exception",
+   "message": "TypeError: Command.__init__() got an unexpected keyword argument 'examples'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_examples.py::test_r7_nothing_written_when_empty[empty]": {
+   "kind": "exception",
+   "message": "TypeError: Command.__init__() got an unexpected keyword argument 'examples'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_examples.py::test_r7_nothing_written_when_empty[none]": {
+   "kind": "exception",
+   "message": "TypeError: Command.__init__() got an unexpected keyword argument 'examples'",
+   "outcome": "failed",
+   "type": "TypeError"
+  }
+ },
+ "fail_to_pass_counts": {
+  "failed:exception": 21,
+  "failed:missing_symbol": 1
+ },
+ "harbor_exit_code": 0,
+ "junit_found": true,
+ "label": "G2 nop",
+ "pass_to_pass_counts": {
+  "failed:exception": 2,
+  "passed": 2373
+ },
+ "pass_to_pass_not_passed": {
+  "tests/test_factory_examples.py::test_r8_help_flag_goes_to_stdout_with_examples": {
+   "kind": "exception",
+   "message": "TypeError: Command.__init__() got an unexpected keyword argument 'examples'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_examples.py::test_r8_info_dict_existing_keys": {
+   "kind": "exception",
+   "message": "TypeError: Command.__init__() got an unexpected keyword argument 'examples'",
+   "outcome": "failed",
+   "type": "TypeError"
+  }
+ },
+ "provenance": {
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "generated_by": "live",
+  "package": "command-examples-section-in-help",
+  "package_sha256": "e40576aae99ce34d66e7b985d7af3d167f7431461cb380558df81555b41e6a8c"
+ },
+ "reported_ids_sha256": "ab375d37bf3ce44c9b1eccbbc28b80bb918f755233fd3a7e8f61d629da1d94f5",
+ "reward": 0.0,
+ "reward_consistent": true,
+ "reward_recomputed": 0.0,
+ "task": "command-examples-section-in-help"
+}

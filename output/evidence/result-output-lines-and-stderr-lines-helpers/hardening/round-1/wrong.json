@@ -1,0 +1,205 @@
+{
+ "provenance": {
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "generated_by": "live",
+  "package": "result-output-lines-and-stderr-lines-helpers",
+  "package_sha256": "94d3713206d731376400415db125bac28a60fbcb5a9f0af2270492ed099e218f"
+ },
+ "results": {
+  "R1": {
+   "attempts": [
+    {
+     "cache_key": "9d79953bec17a740029b7f8a7f57f70120c335238787393ce69f3f056a5e27bc",
+     "problems": [
+      "each_wrong_patch_is_caught_by_its_requirement: {\"R1\": {\"its_tests\": {\"tests/test_factory_result_lines.py::test_r1_output_lines_basic[no-trailing-newline]\": \"passed\", \"tests/test_factory_result_lines.py::test_r1_output_lines_basic[single]\": \"passed\", \"tests/test_factory_result_lines.py::test_r1_output_lines_basic[three]\": \"passed\", \"tests/test_factory_result_lines.py::test_r1_output_lines_from_invoke\": \"passed\", \"tests/test_factory_result_lines.py::test_r1_output_lines_uses_combined_stream_and_is_read_only\": \"passed\"}, \"reward\": 1.0}}"
+     ]
+    },
+    {
+     "cache_key": "17a7f41247fb854760266a38a3ddca828516e8d20e895c86df42cef07263d12e",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R1.patch",
+   "patch_sha256": "9d17845c0aad742d31af405151d41d56181d240d33d11cdcc93849b1aefe5681",
+   "requirement": "R1"
+  },
+  "R2": {
+   "attempts": [
+    {
+     "cache_key": "a58021c217f9e3d4c8b9ec5ac8b9b18fd6a363a79bea94bd029c787eb4ef3bef",
+     "problems": [
+      "each_wrong_patch_is_caught_by_its_requirement: {\"R2\": {\"its_tests\": {\"tests/test_factory_result_lines.py::test_r2_stdout_lines_basic[no-newline]\": \"passed\", \"tests/test_factory_result_lines.py::test_r2_stdout_lines_basic[two]\": \"passed\", \"tests/test_factory_result_lines.py::test_r2_stdout_lines_excludes_stderr_from_invoke\": \"passed\", \"tests/test_factory_result_lines.py::test_r2_stdout_lines_read_only\": \"passed\"}, \"reward\": 0.9032258064516129}}",
+      "each_wrong_patch_breaks_only_its_requirement: {\"R2\": {\"tests/test_factory_result_lines.py::test_r4_only_one_trailing_empty_dropped[k-blank-std-out-prop]\": \"failed\", \"tests/test_factory_result_lines.py::test_r4_only_one_trailing_empty_dropped[k-two-blanks-std-out-prop]\": \"failed\", \"tests/test_factory_result_lines.py::test_r4_only_one_trailing_empty_dropped[three-newlines-std-out-prop]\": \"failed\", \"tests/test_factory_result_lines.py::test_r4_only_one_trailing_empty_dropped[two-newlines-std-out-prop]\": \"failed\", \"tests/test_factory_result_lines.py::test_r4_r6_r7_property_random_lines_roundtrip[crlf]\": \"failed\", \"tests/test_factory_result_lin"
+     ]
+    },
+    {
+     "cache_key": "1c95f9adebef5e1349b191b1d4ed8425520e0e986dda0589bef9c32b48168494",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R2\": {\"tests/test_factory_result_lines.py::test_r7_streams_independent_crlf\": \"failed\"}}"
+     ]
+    },
+    {
+     "cache_key": "775e610327e5efd0c96ae60136b2d267424882e0b06877602bec47f39430a200",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R2.patch",
+   "patch_sha256": "38017d83df50877d90d2ce55eaae7a84e8deef09e9ec784112ae4c0c17ea6c32",
+   "requirement": "R2"
+  },
+  "R3": {
+   "attempts": [
+    {
+     "cache_key": "640b4870ca6644d18407665a3e064e433a1fa096c673d39ce1be07e5c5647acc",
+     "problems": [
+      "each_wrong_patch_is_caught_by_its_requirement: {\"R3\": {\"its_tests\": {\"tests/test_factory_result_lines.py::test_r3_stderr_lines_basic[no-newline]\": \"passed\", \"tests/test_factory_result_lines.py::test_r3_stderr_lines_basic[three]\": \"passed\", \"tests/test_factory_result_lines.py::test_r3_stderr_lines_excludes_stdout_from_invoke\": \"passed\", \"tests/test_factory_result_lines.py::test_r3_stderr_lines_read_only\": \"passed\"}, \"reward\": 1.0}}"
+     ]
+    },
+    {
+     "cache_key": "ff161f7bc2e0d379bfeb99add9adf4dbdb5dca101a5eed13f4a921c83b7c75b0",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R3\": {\"tests/test_factory_result_lines.py::test_r6_interior_blank_from_invoke\": \"failed\", \"tests/test_factory_result_lines.py::test_r7_streams_independent_crlf\": \"failed\"}}"
+     ]
+    },
+    {
+     "cache_key": "2be83c83a730a77d3390612e0ccffc7290b95b66b09a9a690993b3d00ce25081",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R3.patch",
+   "patch_sha256": "f2a71c6b3c02f62598d7f7d2001dd4b9578427858d14214edcb1c1f6902939e3",
+   "requirement": "R3"
+  },
+  "R4": {
+   "attempts": [
+    {
+     "cache_key": "0f22d720f4323ddca43070dd6ca600bf32454f8685188fd036a1a1dd8336ffe7",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R4\": {\"tests/test_factory_result_lines.py::test_r7_crlf_normalised[only-crlf-combined-prop]\": \"failed\", \"tests/test_factory_result_lines.py::test_r7_crlf_normalised[only-crlf-err-stream-prop]\": \"failed\", \"tests/test_factory_result_lines.py::test_r7_crlf_normalised[only-crlf-std-out-prop]\": \"failed\"}}",
+      "each_wrong_patch_partly_implements_its_requirement: {\"R4\": {\"tests/test_factory_result_lines.py::test_r4_only_one_trailing_empty_dropped\": [\"failed\", \"failed\", \"failed\", \"failed\", \"failed\", \"failed\", \"failed\", \"failed\", \"failed\", \"failed\", \"failed\", \"failed\"], \"tests/test_factory_result_lines.py::test_r4_r6_r7_property_random_lines_roundtrip\": [\"failed\", \"failed\"], \"tests/test_factory_result_lines.py::test_r4_single_newline_gives_one_empty_line\": [\"failed\", \"failed\", \"failed\"]}}"
+     ]
+    },
+    {
+     "cache_key": "e47752be2ece4852f830b86ce8e5db0404e260fefd711f75bff28a8143ea8bd8",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R4.patch",
+   "patch_sha256": "885b405b8c3679dbcf826243eda3dbdb409f61b67449a3f1f9d3d1f3a4a74795",
+   "requirement": "R4"
+  },
+  "R5": {
+   "attempts": [
+    {
+     "cache_key": "f6a0f09fa29a51fa66ba972fd3735829d0aa37557744393b5215588c3de86981",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R5\": {\"tests/test_factory_result_lines.py::test_r4_r6_r7_property_random_lines_roundtrip[crlf]\": \"failed\", \"tests/test_factory_result_lines.py::test_r4_r6_r7_property_random_lines_roundtrip[lf]\": \"failed\", \"tests/test_factory_result_lines.py::test_r6_interior_blank_from_invoke\": \"failed\"}}",
+      "each_wrong_patch_partly_implements_its_requirement: {\"R5\": {\"tests/test_factory_result_lines.py::test_r5_empty_invoke_has_no_lines\": [\"failed\"], \"tests/test_factory_result_lines.py::test_r5_empty_text_gives_empty_list\": [\"passed\", \"failed\", \"passed\"]}}"
+     ]
+    },
+    {
+     "cache_key": "167b2518c122b03346854d404397b4fa35138326d6238c95f9d1d0ef54a59331",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R5\": {\"tests/test_factory_result_lines.py::test_r4_r6_r7_property_random_lines_roundtrip[crlf]\": \"failed\", \"tests/test_factory_result_lines.py::test_r4_r6_r7_property_random_lines_roundtrip[lf]\": \"failed\"}}",
+      "each_wrong_patch_partly_implements_its_requirement: {\"R5\": {\"tests/test_factory_result_lines.py::test_r5_empty_invoke_has_no_lines\": [\"failed\"], \"tests/test_factory_result_lines.py::test_r5_empty_text_gives_empty_list\": [\"passed\", \"passed\", \"failed\"]}}"
+     ]
+    },
+    {
+     "cache_key": "f94df8b7d06d39caa3fdc5575e5d96914b061115de8b334f5d653f87d7cd340e",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R5\": {\"tests/test_factory_result_lines.py::test_r4_r6_r7_property_random_lines_roundtrip[crlf]\": \"failed\", \"tests/test_factory_result_lines.py::test_r4_r6_r7_property_random_lines_roundtrip[lf]\": \"failed\"}}"
+     ]
+    }
+   ],
+   "ok": false,
+   "problems": [
+    "each_wrong_patch_breaks_only_its_requirement: {\"R5\": {\"tests/test_factory_result_lines.py::test_r4_r6_r7_property_random_lines_roundtrip[crlf]\": \"failed\", \"tests/test_factory_result_lines.py::test_r4_r6_r7_property_random_lines_roundtrip[lf]\": \"failed\"}}"
+   ],
+   "requirement": "R5"
+  },
+  "R6": {
+   "attempts": [
+    {
+     "cache_key": "e19b57c60dfd9bd978258733e9c2db4dbaaa7601bce92f0daf0bc19068476ae8",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R6\": {\"tests/test_factory_result_lines.py::test_r4_only_one_trailing_empty_dropped[k-two-blanks-combined-prop]\": \"failed\", \"tests/test_factory_result_lines.py::test_r4_only_one_trailing_empty_dropped[k-two-blanks-err-stream-prop]\": \"failed\", \"tests/test_factory_result_lines.py::test_r4_only_one_trailing_empty_dropped[k-two-blanks-std-out-prop]\": \"failed\", \"tests/test_factory_result_lines.py::test_r4_only_one_trailing_empty_dropped[three-newlines-combined-prop]\": \"failed\", \"tests/test_factory_result_lines.py::test_r4_only_one_trailing_empty_dropped[three-newlines-err-stream-prop]\": \"failed\", ",
+      "each_wrong_patch_partly_implements_its_requirement: {\"R6\": {\"tests/test_factory_result_lines.py::test_r6_interior_blank_from_invoke\": [\"failed\"], \"tests/test_factory_result_lines.py::test_r6_interior_blank_lines_preserved\": [\"failed\", \"failed\", \"failed\", \"passed\", \"passed\", \"passed\", \"failed\", \"failed\", \"failed\"]}}"
+     ]
+    },
+    {
+     "cache_key": "8ddddbe7bf6fea7200013a4cf6ae56b545c35f8e3773595d1d3567cc3be17909",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R6\": {\"tests/test_factory_result_lines.py::test_r4_r6_r7_property_random_lines_roundtrip[crlf]\": \"failed\", \"tests/test_factory_result_lines.py::test_r4_r6_r7_property_random_lines_roundtrip[lf]\": \"failed\"}}",
+      "each_wrong_patch_partly_implements_its_requirement: {\"R6\": {\"tests/test_factory_result_lines.py::test_r6_interior_blank_from_invoke\": [\"failed\"], \"tests/test_factory_result_lines.py::test_r6_interior_blank_lines_preserved\": [\"failed\", \"failed\", \"failed\", \"passed\", \"passed\", \"passed\", \"passed\", \"passed\", \"passed\"]}}"
+     ]
+    },
+    {
+     "cache_key": "a753fb19404a45765cae6fa8e98bb85bd97db55acfa853f5c7c371c8087878e1",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R6\": {\"tests/test_factory_result_lines.py::test_r4_r6_r7_property_random_lines_roundtrip[crlf]\": \"failed\", \"tests/test_factory_result_lines.py::test_r4_r6_r7_property_random_lines_roundtrip[lf]\": \"failed\", \"tests/test_factory_result_lines.py::test_r7_crlf_normalised[blank-between-err-stream-prop]\": \"failed\"}}"
+     ]
+    }
+   ],
+   "ok": false,
+   "problems": [
+    "each_wrong_patch_breaks_only_its_requirement: {\"R6\": {\"tests/test_factory_result_lines.py::test_r4_r6_r7_property_random_lines_roundtrip[crlf]\": \"failed\", \"tests/test_factory_result_lines.py::test_r4_r6_r7_property_random_lines_roundtrip[lf]\": \"failed\", \"tests/test_factory_result_lines.py::test_r7_crlf_normalised[blank-between-err-stream-prop]\": \"failed\"}}"
+   ],
+   "requirement": "R6"
+  },
+  "R7": {
+   "attempts": [
+    {
+     "cache_key": "846f6a4103f279692f1779fdcf185df03f0d522e42f14a30847ebb80bf040729",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R7\": {\"tests/test_factory_result_lines.py::test_r4_r6_r7_property_random_lines_roundtrip[crlf]\": \"failed\", \"tests/test_factory_result_lines.py::test_r8_error_not_swallowed_other_properties_work\": \"failed\", \"tests/test_factory_result_lines.py::test_r8_stderr_lines_propagates_error\": \"failed\"}}",
+      "each_wrong_patch_partly_implements_its_requirement: {\"R7\": {\"tests/test_factory_result_lines.py::test_r7_crlf_normalised\": [\"passed\", \"failed\", \"passed\", \"passed\", \"failed\", \"passed\", \"passed\", \"failed\", \"passed\", \"passed\", \"failed\", \"passed\", \"passed\", \"failed\", \"passed\"], \"tests/test_factory_result_lines.py::test_r7_streams_independent_crlf\": [\"failed\"]}}"
+     ]
+    },
+    {
+     "cache_key": "573e48dc9527520eac42b10dca132848232b37b3e99563f312ea7275ec4b359c",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R7\": {\"tests/test_factory_result_lines.py::test_r4_r6_r7_property_random_lines_roundtrip[crlf]\": \"failed\"}}",
+      "each_wrong_patch_partly_implements_its_requirement: {\"R7\": {\"tests/test_factory_result_lines.py::test_r7_crlf_normalised\": [\"passed\", \"passed\", \"failed\", \"passed\", \"passed\", \"failed\", \"passed\", \"passed\", \"failed\", \"passed\", \"passed\", \"failed\", \"passed\", \"passed\", \"failed\"], \"tests/test_factory_result_lines.py::test_r7_streams_independent_crlf\": [\"failed\"]}}"
+     ]
+    },
+    {
+     "cache_key": "93c8dfa2085b2a255e31d06802dfd63ca71a6d2c7368fc0beee6d2dead4de0b9",
+     "problems": [
+      "each_wrong_patch_is_caught_by_its_requirement: {\"R7\": {\"its_tests\": {\"tests/test_factory_result_lines.py::test_r7_crlf_normalised[blank-between-combined-prop]\": \"passed\", \"tests/test_factory_result_lines.py::test_r7_crlf_normalised[blank-between-err-stream-prop]\": \"passed\", \"tests/test_factory_result_lines.py::test_r7_crlf_normalised[blank-between-std-out-prop]\": \"passed\", \"tests/test_factory_result_lines.py::test_r7_crlf_normalised[mixed-combined-prop]\": \"passed\", \"tests/test_factory_result_lines.py::test_r7_crlf_normalised[mixed-err-stream-prop]\": \"passed\", \"tests/test_factory_result_lines.py::test_r7_crlf_normalised[mixed-std-out-prop]\"",
+      "each_wrong_patch_breaks_only_its_requirement: {\"R7\": {\"tests/test_factory_result_lines.py::test_r4_r6_r7_property_random_lines_roundtrip[crlf]\": \"failed\"}}"
+     ]
+    }
+   ],
+   "ok": false,
+   "problems": [
+    "each_wrong_patch_is_caught_by_its_requirement: {\"R7\": {\"its_tests\": {\"tests/test_factory_result_lines.py::test_r7_crlf_normalised[blank-between-combined-prop]\": \"passed\", \"tests/test_factory_result_lines.py::test_r7_crlf_normalised[blank-between-err-stream-prop]\": \"passed\", \"tests/test_factory_result_lines.py::test_r7_crlf_normalised[blank-between-std-out-prop]\": \"passed\", \"tests/test_factory_result_lines.py::test_r7_crlf_normalised[mixed-combined-prop]\": \"passed\", \"tests/test_factory_result_lines.py::test_r7_crlf_normalised[mixed-err-stream-prop]\": \"passed\", \"tests/test_factory_result_lines.py::test_r7_crlf_normalised[mixed-std-out-prop]\"",
+    "each_wrong_patch_breaks_only_its_requirement: {\"R7\": {\"tests/test_factory_result_lines.py::test_r4_r6_r7_property_random_lines_roundtrip[crlf]\": \"failed\"}}"
+   ],
+   "requirement": "R7"
+  },
+  "R8": {
+   "attempts": [
+    {
+     "cache_key": "ab3dbaaa5448597d05847faa7f7106fb279029968baed7eadfd907e2b9aab233",
+     "problems": [
+      "each_wrong_patch_partly_implements_its_requirement: {\"R8\": {\"tests/test_factory_result_lines.py::test_r8_error_not_swallowed_other_properties_work\": [\"failed\"], \"tests/test_factory_result_lines.py::test_r8_stderr_lines_propagates_error\": [\"failed\"]}}"
+     ]
+    },
+    {
+     "cache_key": "08a1e48711a7bb7ff75f6a9f29a1789175c238da56202fcc9cc20e5d15c3e2d6",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R8.patch",
+   "patch_sha256": "3627fb86af352e4035db0ef78a0e4b32f5ca16853833ab9fa3137b801e595694",
+   "requirement": "R8"
+  }
+ },
+ "runner": "live"
+}

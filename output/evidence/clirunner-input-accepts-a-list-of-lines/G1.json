@@ -1,0 +1,62 @@
+{
+ "checks": {
+  "base_commit_is_full_sha": {
+   "detail": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+   "pass": true
+  },
+  "dockerfile_hash_matches_task_toml": {
+   "detail": {
+    "dockerfile": "b12e38fe40cbbbd4b730b91cdb9afa4ce4afb51aa861b440469d3d8c3afcd9b5",
+    "task_toml": "b12e38fe40cbbbd4b730b91cdb9afa4ce4afb51aa861b440469d3d8c3afcd9b5"
+   },
+   "pass": true
+  },
+  "every_listed_test_is_collected": {
+   "detail": {
+    "collected": 2505,
+    "exit": 0,
+    "not_collected": []
+   },
+   "pass": true
+  },
+  "harbor_lint_clean": {
+   "detail": [],
+   "pass": true
+  },
+  "image_builds": {
+   "detail": "factory-gate:b12e38fe40cb",
+   "pass": true
+  },
+  "lists_disjoint_and_nonempty": {
+   "detail": {
+    "fail_to_pass": 34,
+    "pass_to_pass": 2384
+   },
+   "pass": true
+  },
+  "no_network_or_credentials_in_tests": {
+   "detail": [],
+   "pass": true
+  },
+  "no_patch_code_in_instruction": {
+   "detail": [],
+   "pass": true
+  },
+  "patch_applies_to_clean_checkout": {
+   "detail": {
+    "apply_exit": "0",
+    "stderr": ""
+   },
+   "pass": true
+  }
+ },
+ "gate": "G1",
+ "pass": true,
+ "provenance": {
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "generated_by": "live",
+  "package": "clirunner-input-accepts-a-list-of-lines",
+  "package_sha256": "9f20be6634cc8b19914f877654e9686d637b7fb53e9aa94506f3a0e7baa9b1a4"
+ }
+}

@@ -1,0 +1,319 @@
+{
+ "provenance": {
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "generated_by": "live",
+  "package": "customizable-help-section-headings",
+  "package_sha256": "2d747979ebaf01deccf8ed0ea5ba36ff57859e5118920e7e37a0d08c54ea889b"
+ },
+ "tests": {
+  "tests/test_factory_help_headings.py::test_r1_all_keys_optional[all-keys]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'help_headings'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_help_headings.py::test_r1_all_keys_optional[empty]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'help_headings'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_help_headings.py::test_r1_all_keys_optional[one-key]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'help_headings'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_help_headings.py::test_r1_all_keys_optional[two-keys]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'help_headings'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_help_headings.py::test_r1_attribute_stored_on_context": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'help_headings'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_help_headings.py::test_r1_context_settings_reach_context": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'help_headings'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_help_headings.py::test_r2_group_options_heading_only_touches_options": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: ",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_help_headings.py::test_r2_heading_read_from_context_attribute": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'help_headings'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_help_headings.py::test_r2_no_extra_colon_added": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: ",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_help_headings.py::test_r2_options_heading_replaced": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: ",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_help_headings.py::test_r2_r5_property_random_headings": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: ",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_help_headings.py::test_r3_arguments_heading_replaced": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: ",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_help_headings.py::test_r3_no_extra_colon_added": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: ",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_help_headings.py::test_r4_commands_heading_replaced": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: ",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_help_headings.py::test_r4_no_extra_colon_added": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: ",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_help_headings.py::test_r5_group_usage": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: ",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_help_headings.py::test_r5_usage_in_get_usage_and_single_space": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'help_headings'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_help_headings.py::test_r5_usage_replaced": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: ",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_help_headings.py::test_r6_raised_through_context_settings": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'help_headings'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_help_headings.py::test_r6_unknown_key_raises[capitalised]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'help_headings'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_help_headings.py::test_r6_unknown_key_raises[epilog]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'help_headings'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_help_headings.py::test_r6_unknown_key_raises[singular-command]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'help_headings'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_help_headings.py::test_r6_unknown_key_raises[singular-option]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'help_headings'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_help_headings.py::test_r6_unknown_key_raises[unknown-word]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'help_headings'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_help_headings.py::test_r6_valid_plus_invalid_names_offender": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'help_headings'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_help_headings.py::test_r7_child_context_inherits": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'help_headings'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_help_headings.py::test_r7_child_own_value_wins": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'help_headings'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_help_headings.py::test_r7_subcommand_help_uses_parent_headings": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: ",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  }
+ }
+}

@@ -1,0 +1,266 @@
+{
+ "agent": "nop",
+ "collection_errors": [],
+ "exception": null,
+ "fail_to_pass": {
+  "tests/test_factory_choice_menu.py::test_r1_menu_goes_to_stderr_with_err_true": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_choice_menu.py::test_r1_menu_goes_to_stdout_by_default": {
+   "kind": "assertion",
+   "message": "assert '1) cat' in ''",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_choice_menu.py::test_r1_menu_lists_numbered_choices_in_order": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_choice_menu.py::test_r1_menu_one_choice_per_line": {
+   "kind": "assertion",
+   "message": "AssertionError: assert '1) aa' in []",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_choice_menu.py::test_r2_index_or_name_resolves[idx1]": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_choice_menu.py::test_r2_index_or_name_resolves[idx2]": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_choice_menu.py::test_r2_index_or_name_resolves[idx3]": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_choice_menu.py::test_r2_index_or_name_resolves[name-cat]": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_choice_menu.py::test_r2_index_or_name_resolves[name-emu]": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_choice_menu.py::test_r2_property_index_and_name_agree": {
+   "kind": "assertion",
+   "message": "AssertionError: no result; output='' exc=TypeError(\"prompt() got an unexpected keyword argument 'choice_menu'\")",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_choice_menu.py::test_r2_returns_original_value_with_case_insensitive_choice": {
+   "kind": "assertion",
+   "message": "AssertionError: no result; output='' exc=TypeError(\"prompt() got an unexpected keyword argument 'choice_menu'\")",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_choice_menu.py::test_r3_each_bad_input_gives_error_and_new_prompt[far-over]": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_choice_menu.py::test_r3_each_bad_input_gives_error_and_new_prompt[just-over]": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_choice_menu.py::test_r3_each_bad_input_gives_error_and_new_prompt[negative]": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_choice_menu.py::test_r3_each_bad_input_gives_error_and_new_prompt[unknown-name]": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_choice_menu.py::test_r3_each_bad_input_gives_error_and_new_prompt[zero]": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_choice_menu.py::test_r3_error_goes_to_stderr_with_err_true": {
+   "kind": "assertion",
+   "message": "assert 'Error:' in ''",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_choice_menu.py::test_r3_invalid_inputs_rejected_then_reprompted": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_choice_menu.py::test_r3_only_invalid_input_aborts": {
+   "kind": "assertion",
+   "message": "assert 'Error:' in ''",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_choice_menu.py::test_r4_name_precedence_over_index[no-name-match-idx1]": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_choice_menu.py::test_r4_name_precedence_over_index[no-name-match-idx2]": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_choice_menu.py::test_r4_name_precedence_over_index[no-name-match-idx3]": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_choice_menu.py::test_r4_name_precedence_over_index[perm-1]": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_choice_menu.py::test_r4_name_precedence_over_index[swap-2]": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_choice_menu.py::test_r4_name_precedence_over_index[swap-3]": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_choice_menu.py::test_r4_property_numeric_names_always_win": {
+   "kind": "assertion",
+   "message": "AssertionError: no result; output='' exc=TypeError(\"prompt() got an unexpected keyword argument 'choice_menu'\")",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_choice_menu.py::test_r4_unmatched_number_out_of_range_still_error": {
+   "kind": "assertion",
+   "message": "assert 'Error:' in ''",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_choice_menu.py::test_r5_default_shown_by_name": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_choice_menu.py::test_r5_empty_input_returns_default_and_index_overrides": {
+   "kind": "assertion",
+   "message": "assert '[z3]' in ''",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_choice_menu.py::test_r6_option_accepts_flag_false_and_no_menu": {
+   "kind": "exception",
+   "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'choice_menu'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_choice_menu.py::test_r6_option_accepts_name": {
+   "kind": "exception",
+   "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'choice_menu'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_choice_menu.py::test_r6_option_default_shown_by_name": {
+   "kind": "exception",
+   "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'choice_menu'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_choice_menu.py::test_r6_option_rejects_then_accepts_index": {
+   "kind": "exception",
+   "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'choice_menu'",
+   "outcome": "failed",
+   "type": "TypeError"
+  }
+ },
+ "fail_to_pass_counts": {
+  "failed:assertion": 29,
+  "failed:exception": 4
+ },
+ "harbor_exit_code": 0,
+ "junit_found": true,
+ "label": "G2 nop",
+ "pass_to_pass_counts": {
+  "failed:assertion": 6,
+  "passed": 2375
+ },
+ "pass_to_pass_not_passed": {
+  "tests/test_factory_choice_menu.py::test_r7_explicit_false_same_as_omitted": {
+   "kind": "assertion",
+   "message": "assert '' == \"Pick (amber,...SULT='teal'\\n\"",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_choice_menu.py::test_r8_integer_invalid_reprompts_like_before": {
+   "kind": "assertion",
+   "message": "assert 'Error:' in ''",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_choice_menu.py::test_r8_non_choice_unaffected[integer-type]": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_choice_menu.py::test_r8_non_choice_unaffected[type-none]": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_choice_menu.py::test_r8_non_choice_unaffected[type-omitted]": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_choice_menu.py::test_r8_property_integer_roundtrip_with_flag": {
+   "kind": "assertion",
+   "message": "AssertionError: no result; output='' exc=TypeError(\"prompt() got an unexpected keyword argument 'choice_menu'\")",
+   "outcome": "failed",
+   "type": "AssertionError"
+  }
+ },
+ "provenance": {
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "generated_by": "live",
+  "package": "prompt-choices-selectable-by-number",
+  "package_sha256": "dd330614b9b324bdd5d4e88eee88e83053d97c9974803e3a971c47b78d2a613d"
+ },
+ "reported_ids_sha256": "a928e8278171d774768a28d077989b4c24f005ade047e68e1cc9da75f67bf7aa",
+ "reward": 0.0,
+ "reward_consistent": true,
+ "reward_recomputed": 0.0,
+ "task": "prompt-choices-selectable-by-number"
+}

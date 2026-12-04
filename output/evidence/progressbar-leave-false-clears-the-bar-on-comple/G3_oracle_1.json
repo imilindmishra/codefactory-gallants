@@ -1,0 +1,107 @@
+{
+ "agent": "oracle",
+ "collection_errors": [],
+ "exception": null,
+ "fail_to_pass": {
+  "tests/test_factory_progressbar_leave.py::test_r1_all_overloads_accept_flag": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_progressbar_leave.py::test_r1_call_forms_accept_flag[off-count-form]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_progressbar_leave.py::test_r1_call_forms_accept_flag[off-seq-form]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_progressbar_leave.py::test_r1_call_forms_accept_flag[on-count-form]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_progressbar_leave.py::test_r1_call_forms_accept_flag[on-seq-form]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_progressbar_leave.py::test_r1_explicit_true_keeps_line_and_newline": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_progressbar_leave.py::test_r1_explicit_true_matches_omitted": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_progressbar_leave.py::test_r1_in_progress_rendering_same_for_both_modes": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_progressbar_leave.py::test_r1_progressbar_class_accepts_flag": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_progressbar_leave.py::test_r1_signature_keyword_only_default_true": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_progressbar_leave.py::test_r2_cursor_not_left_hidden": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_progressbar_leave.py::test_r2_erase_sequence_count_form": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_progressbar_leave.py::test_r2_erase_sequence_seq_form": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_progressbar_leave.py::test_r2_erase_width_matches_last_line_count_form": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_progressbar_leave.py::test_r2_erase_width_matches_last_line_seq_form": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_progressbar_leave.py::test_r2_no_trailing_newline": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_progressbar_leave.py::test_r2_nothing_written_after_erase": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_progressbar_leave.py::test_r2_property_random_configs": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_progressbar_leave.py::test_r3_exception_during_iteration": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_progressbar_leave.py::test_r3_exception_still_erases_and_propagates[key-error]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_progressbar_leave.py::test_r3_exception_still_erases_and_propagates[runtime-error]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_progressbar_leave.py::test_r3_exception_still_erases_and_propagates[value-error]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_progressbar_leave.py::test_r4_exception_non_tty_no_erase": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_progressbar_leave.py::test_r4_hidden_not_tty_identical": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_progressbar_leave.py::test_r4_hidden_on_tty_writes_nothing": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_progressbar_leave.py::test_r4_not_a_tty_identical_to_default": {
+   "outcome": "passed"
+  }
+ },
+ "fail_to_pass_counts": {
+  "passed": 26
+ },
+ "harbor_exit_code": 0,
+ "junit_found": true,
+ "label": "G3 oracle 1",
+ "pass_to_pass_counts": {
+  "passed": 2374
+ },
+ "pass_to_pass_not_passed": {},
+ "provenance": {
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "generated_by": "live",
+  "package": "progressbar-leave-false-clears-the-bar-on-comple",
+  "package_sha256": "4240ba984c28158ae5fb2fd49ab6e7ff5dd4f83d5920ca15eda11e98e596d413"
+ },
+ "reported_ids_sha256": "b45b3f1e6afcc6f1934aa5fb4f66bfe1d94985537db61f13deff335ff7079498",
+ "reward": 1.0,
+ "reward_consistent": true,
+ "reward_recomputed": 1.0,
+ "task": "progressbar-leave-false-clears-the-bar-on-comple"
+}

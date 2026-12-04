@@ -1,0 +1,36 @@
+{
+ "checks": {
+  "each_wrong_patch_breaks_only_its_requirement": {
+   "detail": {},
+   "pass": true
+  },
+  "each_wrong_patch_is_caught_by_its_requirement": {
+   "detail": {},
+   "pass": true
+  },
+  "each_wrong_patch_partly_implements_its_requirement": {
+   "detail": {},
+   "pass": true
+  },
+  "every_new_requirement_has_a_wrong_patch": {
+   "detail": {
+    "missing": []
+   },
+   "pass": true
+  }
+ },
+ "gate": "G6",
+ "pass": true,
+ "provenance": {
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "generated_by": "live",
+  "inputs": {
+   "wrong/R1.patch": "f6bab3e01ef731bb26b5de3f8306214fb8a359917e4dc7662dfcff49c9272c49",
+   "wrong/R2.patch": "23f36ac079ddab13dbd212e2282669d4b49ed9155b6f849ae6aee2b0aee17817",
+   "wrong/R3.patch": "e2c8ba7857e1a73647d627ec6eacd5c06a56d60312a01218396892276c588379"
+  },
+  "package": "error-messages-mention-the-environment-variable",
+  "package_sha256": "94ddd1e69cb1c2cb07f4790a0bd9d24738eff8e1b3c49f7a4351d2ec1e879e45"
+ }
+}

@@ -1,0 +1,322 @@
+{
+ "provenance": {
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "generated_by": "live",
+  "package": "argument-files-via-a-prefix-character",
+  "package_sha256": "4b3e2ea35250858fb83667be0b80dc2df747eae8858c0169e668673c695eeb83"
+ },
+ "tests": {
+  "tests/test_factory_args_file_prefix.py::test_r1_context_accepts_keyword": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'args_file_prefix'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_args_file_prefix.py::test_r1_context_default_is_none": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'Context' object has no attribute 'args_file_prefix'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_args_file_prefix.py::test_r1_context_settings_pass_through[command]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'args_file_prefix'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_args_file_prefix.py::test_r1_context_settings_pass_through[group]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'args_file_prefix'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "kind": "exception",
+    "message": "click.exceptions.NoArgsIsHelpError: Usage: x [OPTIONS] COMMAND [ARGS]...",
+    "outcome": "failed",
+    "type": "NoArgsIsHelpError"
+   }
+  },
+  "tests/test_factory_args_file_prefix.py::test_r2_empty_prefix_does_not_expand": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'args_file_prefix'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_args_file_prefix.py::test_r2_expands_file_contents[at]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'args_file_prefix'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_args_file_prefix.py::test_r2_expands_file_contents[double]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'args_file_prefix'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_args_file_prefix.py::test_r2_expands_file_contents[plus]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'args_file_prefix'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_args_file_prefix.py::test_r2_multiple_files": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'args_file_prefix'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_args_file_prefix.py::test_r2_property_random_files": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'args_file_prefix'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_args_file_prefix.py::test_r2_replacement_in_place_preserves_order": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'args_file_prefix'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_args_file_prefix.py::test_r2_uses_shlex_quoting_and_multiline": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'args_file_prefix'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_args_file_prefix.py::test_r3_nonexistent_nested_reference_is_not_an_error": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'args_file_prefix'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_args_file_prefix.py::test_r3_self_reference_terminates": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'args_file_prefix'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_args_file_prefix.py::test_r3_single_level_only": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'args_file_prefix'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_args_file_prefix.py::test_r4_after_double_dash_literal": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'args_file_prefix'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_args_file_prefix.py::test_r4_before_expanded_after_literal": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'args_file_prefix'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_args_file_prefix.py::test_r4_missing_file_after_double_dash_no_error": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'args_file_prefix'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_args_file_prefix.py::test_r5_directory_raises_file_error": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'args_file_prefix'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_args_file_prefix.py::test_r5_group_missing_file": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'args_file_prefix'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_args_file_prefix.py::test_r5_missing_file_raises_file_error": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'args_file_prefix'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_args_file_prefix.py::test_r5_standalone_mode_message_and_exit_code": {
+   "nop": {
+    "kind": "assertion",
+    "message": "assert 'Error' in ''",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_args_file_prefix.py::test_r6_after_double_dash_not_expanded_by_subcommand": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'args_file_prefix'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_args_file_prefix.py::test_r6_args_after_subcommand_name_expanded_once": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'args_file_prefix'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_args_file_prefix.py::test_r6_chain_double_dash_literal": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'args_file_prefix'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_args_file_prefix.py::test_r6_chain_expansion_once": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'args_file_prefix'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_args_file_prefix.py::test_r6_file_tokens_not_expanded_by_subcommand": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'args_file_prefix'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_args_file_prefix.py::test_r6_group_expands_whole_argv": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'args_file_prefix'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  }
+ }
+}

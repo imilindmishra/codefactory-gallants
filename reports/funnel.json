@@ -1,27 +1,27 @@
 {
- "aborted": "BudgetExceeded: spent 24.68 + this call up to 0.36 exceeds 25.00 USD",
+ "aborted": null,
  "passed": {
-  "gates": 2,
-  "novel": 18,
-  "packaged": 9,
-  "proposed": 43,
-  "selected": 2,
-  "solved": 9,
-  "spec": 10,
-  "tests": 9,
-  "valid_card": 41
+  "gates": 4,
+  "novel": 31,
+  "packaged": 29,
+  "proposed": 85,
+  "selected": 3,
+  "solved": 29,
+  "spec": 31,
+  "tests": 29,
+  "valid_card": 82
  },
  "rejected": {
-  "gates": 6,
-  "novel": 23,
+  "gates": 25,
+  "novel": 51,
   "packaged": 0,
   "proposed": 0,
-  "selected": 0,
-  "solved": 1,
+  "selected": 1,
+  "solved": 2,
   "spec": 0,
   "tests": 0,
-  "valid_card": 2
+  "valid_card": 3
  },
- "repair_rounds": 10,
+ "repair_rounds": 30,
  "runner": "live"
 }

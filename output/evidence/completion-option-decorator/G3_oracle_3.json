@@ -1,0 +1,92 @@
+{
+ "agent": "oracle",
+ "collection_errors": [],
+ "exception": null,
+ "fail_to_pass": {
+  "tests/test_factory_completion_option.py::test_r1_custom_decl_and_kwargs_override": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_completion_option.py::test_r1_exported_and_default_name": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_completion_option.py::test_r1_override_metavar_kwarg": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_completion_option.py::test_r2_choices_include_custom_registered": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_completion_option.py::test_r2_invalid_shell_is_usage_error": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_completion_option.py::test_r2_missing_value_is_usage_error": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_completion_option.py::test_r2_takes_value_with_shell_metavar_and_choice": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_completion_option.py::test_r3_custom_registered_shell_receives_args": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_completion_option.py::test_r3_prints_script_and_exits_zero[dashed]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_completion_option.py::test_r3_prints_script_and_exits_zero[many-dashes]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_completion_option.py::test_r3_prints_script_and_exits_zero[no-dash]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_completion_option.py::test_r3_property_random_prog_names_and_shells": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_completion_option.py::test_r3_subcommand_uses_own_command_and_root_prog_name": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_completion_option.py::test_r4_eager_skips_required_argument_and_option": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_completion_option.py::test_r4_is_eager_flag_and_required_still_enforced_without_it": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_completion_option.py::test_r4_option_declared_last_still_eager": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_completion_option.py::test_r5_callback_never_receives_value": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_completion_option.py::test_r5_normal_run_prints_nothing_extra": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_completion_option.py::test_r6_callback_direct_no_exit_no_output": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_completion_option.py::test_r6_non_resilient_callback_exits": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_completion_option.py::test_r6_resilient_parsing_prints_nothing": {
+   "outcome": "passed"
+  }
+ },
+ "fail_to_pass_counts": {
+  "passed": 21
+ },
+ "harbor_exit_code": 0,
+ "junit_found": true,
+ "label": "G3 oracle 3",
+ "pass_to_pass_counts": {
+  "passed": 2374
+ },
+ "pass_to_pass_not_passed": {},
+ "provenance": {
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "generated_by": "live",
+  "package": "completion-option-decorator",
+  "package_sha256": "8ef5044380a3c1d6ff9ccef5f4888c623fe3eab5e38da76029a61387120acf19"
+ },
+ "reported_ids_sha256": "a489b1bd0b7868646fe3b6456fa9f7049231569f6963881f3f7bad9cee6e6b39",
+ "reward": 1.0,
+ "reward_consistent": true,
+ "reward_recomputed": 1.0,
+ "task": "completion-option-decorator"
+}

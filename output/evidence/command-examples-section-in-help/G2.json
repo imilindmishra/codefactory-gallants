@@ -1,0 +1,102 @@
+{
+ "checks": {
+  "every_feature_test_fails_in_its_body": {
+   "detail": {
+    "kinds": {
+     "failed:exception": 21,
+     "failed:missing_symbol": 1
+    },
+    "not_failing": {}
+   },
+   "pass": true
+  },
+  "every_feature_test_fails_on_its_own": {
+   "detail": {},
+   "pass": true
+  },
+  "every_regression_test_passes": {
+   "detail": {
+    "counts": {
+     "failed:exception": 2,
+     "passed": 2373
+    },
+    "not_passed": {
+     "tests/test_factory_examples.py::test_r8_help_flag_goes_to_stdout_with_examples": {
+      "kind": "exception",
+      "message": "TypeError: Command.__init__() got an unexpected keyword argument 'examples'",
+      "outcome": "failed",
+      "type": "TypeError"
+     },
+     "tests/test_factory_examples.py::test_r8_info_dict_existing_keys": {
+      "kind": "exception",
+      "message": "TypeError: Command.__init__() got an unexpected keyword argument 'examples'",
+      "outcome": "failed",
+      "type": "TypeError"
+     }
+    }
+   },
+   "pass": false
+  },
+  "failure_is_the_missing_feature": {
+   "detail": {
+    "accepted": [
+     "assertion",
+     "exception:TypeError",
+     "missing_symbol"
+    ],
+    "not_passing_alone_with_reference_patch": {
+     "tests/test_factory_examples.py::test_r1_default_is_none_and_decorator_forwards": {
+      "kind": "assertion",
+      "message": "AssertionError: assert [] is None",
+      "outcome": "failed",
+      "type": "AssertionError"
+     },
+     "tests/test_factory_examples.py::test_r6_info_dict_empty[empty]": {
+      "kind": "assertion",
+      "message": "AssertionError: assert 'examples' in {'deprecated': False, 'epilog': None, 'help': None, 'hidden': False, ...}",
+      "outcome": "failed",
+      "type": "AssertionError"
+     },
+     "tests/test_factory_examples.py::test_r6_info_dict_empty[none]": {
+      "kind": "assertion",
+      "message": "AssertionError: assert 'examples' in {'deprecated': False, 'epilog': None, 'help': None, 'hidden': False, ...}",
+      "outcome": "failed",
+      "type": "AssertionError"
+     }
+    },
+    "wrong_kind": {}
+   },
+   "pass": false
+  },
+  "no_collection_errors": {
+   "detail": {
+    "errors": [],
+    "feature_modules": [
+     "tests/test_factory_examples.py"
+    ]
+   },
+   "pass": true
+  },
+  "reward_is_zero": {
+   "detail": 0.0,
+   "pass": true
+  },
+  "reward_matches_junit": {
+   "detail": 0.0,
+   "pass": true
+  },
+  "trial_ran": {
+   "detail": null,
+   "pass": true
+  }
+ },
+ "gate": "G2",
+ "pass": false,
+ "provenance": {
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "generated_by": "live",
+  "package": "command-examples-section-in-help",
+  "package_sha256": "e40576aae99ce34d66e7b985d7af3d167f7431461cb380558df81555b41e6a8c"
+ }
+}

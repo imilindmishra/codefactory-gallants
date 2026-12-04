@@ -1,0 +1,148 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..725fe2e 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -121,6 +121,37 @@ def _format_deprecated_suffix(deprecated: bool | str) -> str:
+     return ""
+ 
+ 
++_HELP_HEADING_KEYS = ("usage", "options", "arguments", "commands")
++
++
++def _help_section(
++    ctx: Context, formatter: HelpFormatter, key: str, default: str
++) -> AbstractContextManager[None]:
++    """Return a context manager opening a help section.
++
++    If ``ctx.help_headings`` has ``key``, its value is used verbatim as the
++    heading, including its colon. Otherwise the translated ``default``
++    is used and the formatter adds the colon.
++    """
++    heading = ctx.help_headings.get(key)
++
++    if heading is None:
++        return formatter.section(default)
++
++    return _literal_section(formatter, heading)
++
++
++@contextmanager
++def _literal_section(formatter: HelpFormatter, heading: str) -> cabc.Generator[None]:
++    formatter.write_paragraph()
++    formatter.write(f"{'':>{formatter.current_indent}}{heading}\n")
++    formatter.indent()
++    try:
++        yield
++    finally:
++        formatter.dedent()
++
++
+ def batch(iterable: cabc.Iterable[V], batch_size: int) -> list[tuple[V, ...]]:
+     return list(zip(*repeat(iter(iterable), batch_size), strict=False))
+ 
+@@ -280,6 +311,14 @@ class Context:
+         value is not set, it defaults to the value from the parent
+         context. ``Command.show_default`` overrides this default for the
+         specific command.
++    :param help_headings: optional mapping to rename the headings of the help
++        output. Recognised keys are ``"usage"``, ``"options"``,
++        ``"arguments"`` and ``"commands"``. Values are the full heading
++        text, including the trailing colon. Defaults to the value from the
++        parent context. Unknown keys raise :exc:`ValueError`.
++
++    .. versionchanged:: 8.5.0
++        Added the ``help_headings`` parameter.
+ 
+     .. versionchanged:: 8.2
+         The ``protected_args`` attribute is deprecated and will be removed in
+@@ -331,6 +370,7 @@ class Context:
+     allow_interspersed_args: bool
+     ignore_unknown_options: bool
+     help_option_names: list[str]
++    help_headings: dict[str, str]
+     token_normalize_func: t.Callable[[str], str] | None
+     resilient_parsing: bool
+     auto_envvar_prefix: str | None
+@@ -360,6 +400,7 @@ class Context:
+         token_normalize_func: t.Callable[[str], str] | None = None,
+         color: bool | None = None,
+         show_default: bool | None = None,
++        help_headings: dict[str, str] | None = None,
+     ) -> None:
+         #: the parent context or `None` if none exists.
+         self.parent = parent
+@@ -463,6 +504,19 @@ class Context:
+         #: The names for the help options.
+         self.help_option_names = help_option_names
+ 
++        if help_headings is None:
++            help_headings = {}
++        else:
++            for key in help_headings:
++                if key not in _HELP_HEADING_KEYS:
++                    raise ValueError(
++                        f"Unknown help heading key {key!r}. Valid keys are"
++                        f" {', '.join(repr(k) for k in _HELP_HEADING_KEYS)}."
++                    )
++
++        #: Overrides for the headings of the help output.
++        self.help_headings = help_headings
++
+         if token_normalize_func is None and parent is not None:
+             token_normalize_func = parent.token_normalize_func
+ 
+@@ -1162,7 +1216,14 @@ class Command:
+         This is a low-level method called by :meth:`get_usage`.
+         """
+         pieces = self.collect_usage_pieces(ctx)
+-        formatter.write_usage(ctx.command_path, " ".join(pieces))
++        usage_heading = ctx.help_headings.get("usage")
++
++        if usage_heading is None:
++            formatter.write_usage(ctx.command_path, " ".join(pieces))
++        else:
++            formatter.write_usage(
++                ctx.command_path, " ".join(pieces), prefix=f"{usage_heading} "
++            )
+ 
+     def collect_usage_pieces(self, ctx: Context) -> list[str]:
+         """Returns all the pieces that go into the usage line and returns
+@@ -1302,7 +1363,7 @@ class Command:
+                 opts.append(rv)
+ 
+         if opts:
+-            with formatter.section(_("Options")):
++            with _help_section(ctx, formatter, "options", _("Options")):
+                 formatter.write_dl(opts)
+ 
+     def format_arguments(self, ctx: Context, formatter: HelpFormatter) -> None:
+@@ -1315,7 +1376,9 @@ class Command:
+         args = [param for param in self.get_params(ctx) if isinstance(param, Argument)]
+ 
+         if any(arg.help is not None for arg in args):
+-            with formatter.section(_("Positional arguments")):
++            with _help_section(
++                ctx, formatter, "arguments", _("Positional arguments")
++            ):
+                 formatter.write_dl([arg.get_help_record(ctx) for arg in args])
+ 
+     def format_epilog(self, ctx: Context, formatter: HelpFormatter) -> None:
+@@ -1358,6 +1421,9 @@ class Command:
+             if key not in extra:
+                 extra[key] = value
+ 
++        if parent is not None and extra.get("help_headings") is None:
++            extra["help_headings"] = parent.help_headings
++
+         ctx = self.context_class(self, info_name=info_name, parent=parent, **extra)
+ 
+         with ctx.scope(cleanup=False):
+@@ -2000,7 +2066,7 @@ class Group(Command):
+                 rows.append((subcommand, help))
+ 
+             if rows:
+-                with formatter.section(_("Commands")):
++                with _help_section(ctx, formatter, "commands", _("Commands")):
+                     formatter.write_dl(rows)
+ 
+     def parse_args(self, ctx: Context, args: list[str]) -> list[str]:

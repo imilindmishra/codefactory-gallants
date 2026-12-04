@@ -1,0 +1,745 @@
+{
+ "baseline": {
+  "tests/test_factory_progressbar_leave.py::test_r1_all_overloads_accept_flag": "passed",
+  "tests/test_factory_progressbar_leave.py::test_r1_call_forms_accept_flag[off-count-form]": "passed",
+  "tests/test_factory_progressbar_leave.py::test_r1_call_forms_accept_flag[off-seq-form]": "passed",
+  "tests/test_factory_progressbar_leave.py::test_r1_call_forms_accept_flag[on-count-form]": "passed",
+  "tests/test_factory_progressbar_leave.py::test_r1_call_forms_accept_flag[on-seq-form]": "passed",
+  "tests/test_factory_progressbar_leave.py::test_r1_explicit_true_keeps_line_and_newline": "passed",
+  "tests/test_factory_progressbar_leave.py::test_r1_explicit_true_matches_omitted": "passed",
+  "tests/test_factory_progressbar_leave.py::test_r1_in_progress_rendering_same_for_both_modes": "passed",
+  "tests/test_factory_progressbar_leave.py::test_r1_progressbar_class_accepts_flag": "passed",
+  "tests/test_factory_progressbar_leave.py::test_r1_signature_keyword_only_default_true": "passed",
+  "tests/test_factory_progressbar_leave.py::test_r2_erase_sequence_count_form": "passed",
+  "tests/test_factory_progressbar_leave.py::test_r2_erase_sequence_seq_form": "passed",
+  "tests/test_factory_progressbar_leave.py::test_r2_nothing_written_after_erase": "passed",
+  "tests/test_factory_progressbar_leave.py::test_r2_property_random_configs": "passed",
+  "tests/test_factory_progressbar_leave.py::test_r3_exception_during_iteration": "passed",
+  "tests/test_factory_progressbar_leave.py::test_r3_exception_still_erases_and_propagates[key-error]": "passed",
+  "tests/test_factory_progressbar_leave.py::test_r3_exception_still_erases_and_propagates[runtime-error]": "passed",
+  "tests/test_factory_progressbar_leave.py::test_r3_exception_still_erases_and_propagates[value-error]": "passed",
+  "tests/test_factory_progressbar_leave.py::test_r4_exception_non_tty_no_erase": "passed",
+  "tests/test_factory_progressbar_leave.py::test_r4_hidden_not_tty_identical": "passed",
+  "tests/test_factory_progressbar_leave.py::test_r4_hidden_on_tty_writes_nothing": "passed",
+  "tests/test_factory_progressbar_leave.py::test_r4_not_a_tty_identical_to_default": "passed",
+  "tests/test_factory_progressbar_leave.py::test_r5_default_keeps_line_and_newline": "passed",
+  "tests/test_factory_progressbar_leave.py::test_r6_existing_defaults_unchanged": "passed"
+ },
+ "mutants": [
+  {
+   "col": 22,
+   "diff": "--- a/src/click/_termui_impl.py\n+++ b/src/click/_termui_impl.py\n@@ -62,3 +62,3 @@\n         *,\n-        leave: bool = True,\n+        leave: bool = False,\n     ) -> None:\n",
+   "equivalent": null,
+   "family": "constant_swap",
+   "id": "m001",
+   "killed": false,
+   "killed_by": [],
+   "line": 63,
+   "mutated": "False",
+   "original": "True",
+   "path": "src/click/_termui_impl.py",
+   "stub": false
+  },
+  {
+   "col": 8,
+   "diff": "--- a/src/click/_termui_impl.py\n+++ b/src/click/_termui_impl.py\n@@ -64,3 +64,3 @@\n     ) -> None:\n-        self.leave = leave\n+        pass\n         self.fill_char = fill_char\n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m002",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_progressbar_leave.py::test_r1_call_forms_accept_flag[off-count-form]",
+    "tests/test_factory_progressbar_leave.py::test_r1_call_forms_accept_flag[off-seq-form]",
+    "tests/test_factory_progressbar_leave.py::test_r1_call_forms_accept_flag[on-count-form]",
+    "tests/test_factory_progressbar_leave.py::test_r1_call_forms_accept_flag[on-seq-form]",
+    "tests/test_factory_progressbar_leave.py::test_r1_explicit_true_keeps_line_and_newline",
+    "tests/test_factory_progressbar_leave.py::test_r1_explicit_true_matches_omitted",
+    "tests/test_factory_progressbar_leave.py::test_r1_in_progress_rendering_same_for_both_modes",
+    "tests/test_factory_progressbar_leave.py::test_r2_erase_sequence_count_form",
+    "tests/test_factory_progressbar_leave.py::test_r2_erase_sequence_seq_form",
+    "tests/test_factory_progressbar_leave.py::test_r2_nothing_written_after_erase",
+    "tests/test_factory_progressbar_leave.py::test_r2_property_random_configs",
+    "tests/test_factory_progressbar_leave.py::test_r3_exception_during_iteration",
+    "tests/test_factory_progressbar_leave.py::test_r3_exception_still_erases_and_propagates[key-error]",
+    "tests/test_factory_progressbar_leave.py::test_r3_exception_still_erases_and_propagates[runtime-error]",
+    "tests/test_factory_progressbar_leave.py::test_r3_exception_still_erases_and_propagates[value-error]",
+    "tests/test_factory_progressbar_leave.py::test_r5_default_keeps_line_and_newline"
+   ],
+   "line": 65,
+   "mutated": "pass",
+   "original": "self.leave = leave",
+   "path": "src/click/_termui_impl.py",
+   "stub": true
+  },
+  {
+   "col": 8,
+   "diff": "--- a/src/click/_termui_impl.py\n+++ b/src/click/_termui_impl.py\n@@ -156,3 +156,3 @@\n \n-        if not self.leave:\n+        if not not self.leave:\n             last_line = self._last_line or \"\"\n",
+   "equivalent": null,
+   "family": "boolean_negation",
+   "id": "m003",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_progressbar_leave.py::test_r1_explicit_true_keeps_line_and_newline",
+    "tests/test_factory_progressbar_leave.py::test_r2_erase_sequence_count_form",
+    "tests/test_factory_progressbar_leave.py::test_r2_erase_sequence_seq_form",
+    "tests/test_factory_progressbar_leave.py::test_r2_nothing_written_after_erase",
+    "tests/test_factory_progressbar_leave.py::test_r2_property_random_configs",
+    "tests/test_factory_progressbar_leave.py::test_r3_exception_during_iteration",
+    "tests/test_factory_progressbar_leave.py::test_r3_exception_still_erases_and_propagates[key-error]",
+    "tests/test_factory_progressbar_leave.py::test_r3_exception_still_erases_and_propagates[runtime-error]",
+    "tests/test_factory_progressbar_leave.py::test_r3_exception_still_erases_and_propagates[value-error]",
+    "tests/test_factory_progressbar_leave.py::test_r5_default_keeps_line_and_newline"
+   ],
+   "line": 157,
+   "mutated": "not not self.leave",
+   "original": "not self.leave",
+   "path": "src/click/_termui_impl.py",
+   "stub": false
+  },
+  {
+   "col": 11,
+   "diff": "--- a/src/click/_termui_impl.py\n+++ b/src/click/_termui_impl.py\n@@ -156,3 +156,3 @@\n \n-        if not self.leave:\n+        if self.leave:\n             last_line = self._last_line or \"\"\n",
+   "equivalent": null,
+   "family": "boolean_negation",
+   "id": "m004",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_progressbar_leave.py::test_r1_explicit_true_keeps_line_and_newline",
+    "tests/test_factory_progressbar_leave.py::test_r2_erase_sequence_count_form",
+    "tests/test_factory_progressbar_leave.py::test_r2_erase_sequence_seq_form",
+    "tests/test_factory_progressbar_leave.py::test_r2_nothing_written_after_erase",
+    "tests/test_factory_progressbar_leave.py::test_r2_property_random_configs",
+    "tests/test_factory_progressbar_leave.py::test_r3_exception_during_iteration",
+    "tests/test_factory_progressbar_leave.py::test_r3_exception_still_erases_and_propagates[key-error]",
+    "tests/test_factory_progressbar_leave.py::test_r3_exception_still_erases_and_propagates[runtime-error]",
+    "tests/test_factory_progressbar_leave.py::test_r3_exception_still_erases_and_propagates[value-error]",
+    "tests/test_factory_progressbar_leave.py::test_r5_default_keeps_line_and_newline"
+   ],
+   "line": 157,
+   "mutated": "self.leave",
+   "original": "not self.leave",
+   "path": "src/click/_termui_impl.py",
+   "stub": false
+  },
+  {
+   "col": 12,
+   "diff": "--- a/src/click/_termui_impl.py\n+++ b/src/click/_termui_impl.py\n@@ -157,3 +157,3 @@\n         if not self.leave:\n-            last_line = self._last_line or \"\"\n+            pass\n \n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m005",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_progressbar_leave.py::test_r1_in_progress_rendering_same_for_both_modes",
+    "tests/test_factory_progressbar_leave.py::test_r2_erase_sequence_count_form",
+    "tests/test_factory_progressbar_leave.py::test_r2_erase_sequence_seq_form",
+    "tests/test_factory_progressbar_leave.py::test_r2_nothing_written_after_erase",
+    "tests/test_factory_progressbar_leave.py::test_r2_property_random_configs",
+    "tests/test_factory_progressbar_leave.py::test_r3_exception_during_iteration",
+    "tests/test_factory_progressbar_leave.py::test_r3_exception_still_erases_and_propagates[key-error]",
+    "tests/test_factory_progressbar_leave.py::test_r3_exception_still_erases_and_propagates[runtime-error]",
+    "tests/test_factory_progressbar_leave.py::test_r3_exception_still_erases_and_propagates[value-error]"
+   ],
+   "line": 158,
+   "mutated": "pass",
+   "original": "last_line = self._last_line or \"\"",
+   "path": "src/click/_termui_impl.py",
+   "stub": false
+  },
+  {
+   "col": 24,
+   "diff": "--- a/src/click/_termui_impl.py\n+++ b/src/click/_termui_impl.py\n@@ -157,3 +157,3 @@\n         if not self.leave:\n-            last_line = self._last_line or \"\"\n+            last_line = self._last_line and ''\n \n",
+   "equivalent": null,
+   "family": "boolean_negation",
+   "id": "m006",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_progressbar_leave.py::test_r2_erase_sequence_count_form",
+    "tests/test_factory_progressbar_leave.py::test_r2_erase_sequence_seq_form",
+    "tests/test_factory_progressbar_leave.py::test_r2_nothing_written_after_erase",
+    "tests/test_factory_progressbar_leave.py::test_r2_property_random_configs",
+    "tests/test_factory_progressbar_leave.py::test_r3_exception_during_iteration",
+    "tests/test_factory_progressbar_leave.py::test_r3_exception_still_erases_and_propagates[key-error]",
+    "tests/test_factory_progressbar_leave.py::test_r3_exception_still_erases_and_propagates[runtime-error]",
+    "tests/test_factory_progressbar_leave.py::test_r3_exception_still_erases_and_propagates[value-error]"
+   ],
+   "line": 158,
+   "mutated": "self._last_line and ''",
+   "original": "self._last_line or \"\"",
+   "path": "src/click/_termui_impl.py",
+   "stub": false
+  },
+  {
+   "col": 43,
+   "diff": "--- a/src/click/_termui_impl.py\n+++ b/src/click/_termui_impl.py\n@@ -157,3 +157,3 @@\n         if not self.leave:\n-            last_line = self._last_line or \"\"\n+            last_line = self._last_line or 'x'\n \n",
+   "equivalent": null,
+   "family": "constant_swap",
+   "id": "m007",
+   "killed": false,
+   "killed_by": [],
+   "line": 158,
+   "mutated": "'x'",
+   "original": "\"\"",
+   "path": "src/click/_termui_impl.py",
+   "stub": false
+  },
+  {
+   "col": 12,
+   "diff": "--- a/src/click/_termui_impl.py\n+++ b/src/click/_termui_impl.py\n@@ -159,3 +159,3 @@\n \n-            if last_line.startswith(BEFORE_BAR):\n+            if not last_line.startswith(BEFORE_BAR):\n                 last_line = last_line[len(BEFORE_BAR) :]\n",
+   "equivalent": null,
+   "family": "boolean_negation",
+   "id": "m008",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_progressbar_leave.py::test_r2_erase_sequence_count_form",
+    "tests/test_factory_progressbar_leave.py::test_r2_erase_sequence_seq_form",
+    "tests/test_factory_progressbar_leave.py::test_r2_nothing_written_after_erase",
+    "tests/test_factory_progressbar_leave.py::test_r2_property_random_configs",
+    "tests/test_factory_progressbar_leave.py::test_r3_exception_during_iteration",
+    "tests/test_factory_progressbar_leave.py::test_r3_exception_still_erases_and_propagates[key-error]",
+    "tests/test_factory_progressbar_leave.py::test_r3_exception_still_erases_and_propagates[runtime-error]",
+    "tests/test_factory_progressbar_leave.py::test_r3_exception_still_erases_and_propagates[value-error]"
+   ],
+   "line": 160,
+   "mutated": "not last_line.startswith(BEFORE_BAR)",
+   "original": "last_line.startswith(BEFORE_BAR)",
+   "path": "src/click/_termui_impl.py",
+   "stub": false
+  },
+  {
+   "col": 16,
+   "diff": "--- a/src/click/_termui_impl.py\n+++ b/src/click/_termui_impl.py\n@@ -160,3 +160,3 @@\n             if last_line.startswith(BEFORE_BAR):\n-                last_line = last_line[len(BEFORE_BAR) :]\n+                pass\n \n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m009",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_progressbar_leave.py::test_r2_erase_sequence_count_form",
+    "tests/test_factory_progressbar_leave.py::test_r2_erase_sequence_seq_form",
+    "tests/test_factory_progressbar_leave.py::test_r2_nothing_written_after_erase",
+    "tests/test_factory_progressbar_leave.py::test_r2_property_random_configs",
+    "tests/test_factory_progressbar_leave.py::test_r3_exception_during_iteration",
+    "tests/test_factory_progressbar_leave.py::test_r3_exception_still_erases_and_propagates[key-error]",
+    "tests/test_factory_progressbar_leave.py::test_r3_exception_still_erases_and_propagates[runtime-error]",
+    "tests/test_factory_progressbar_leave.py::test_r3_exception_still_erases_and_propagates[value-error]"
+   ],
+   "line": 161,
+   "mutated": "pass",
+   "original": "last_line = last_line[len(BEFORE_BAR) :]",
+   "path": "src/click/_termui_impl.py",
+   "stub": false
+  },
+  {
+   "col": 12,
+   "diff": "--- a/src/click/_termui_impl.py\n+++ b/src/click/_termui_impl.py\n@@ -163,3 +163,3 @@\n             # Show the cursor again, then erase the bar line in place.\n-            self.file.write(f\"\\033[?25h\\r{' ' * term_len(last_line)}\\r\")\n+            pass\n             self.file.flush()\n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m010",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_progressbar_leave.py::test_r2_erase_sequence_count_form",
+    "tests/test_factory_progressbar_leave.py::test_r2_erase_sequence_seq_form",
+    "tests/test_factory_progressbar_leave.py::test_r2_nothing_written_after_erase",
+    "tests/test_factory_progressbar_leave.py::test_r2_property_random_configs",
+    "tests/test_factory_progressbar_leave.py::test_r3_exception_during_iteration",
+    "tests/test_factory_progressbar_leave.py::test_r3_exception_still_erases_and_propagates[key-error]",
+    "tests/test_factory_progressbar_leave.py::test_r3_exception_still_erases_and_propagates[runtime-error]",
+    "tests/test_factory_progressbar_leave.py::test_r3_exception_still_erases_and_propagates[value-error]"
+   ],
+   "line": 164,
+   "mutated": "pass",
+   "original": "self.file.write(f\"\\033[?25h\\r{' ' * term_len(last_line)}\\r\")",
+   "path": "src/click/_termui_impl.py",
+   "stub": true
+  },
+  {
+   "col": 30,
+   "diff": "--- a/src/click/_termui_impl.py\n+++ b/src/click/_termui_impl.py\n@@ -163,3 +163,3 @@\n             # Show the cursor again, then erase the bar line in place.\n-            self.file.write(f\"\\033[?25h\\r{' ' * term_len(last_line)}\\r\")\n+            self.file.write(f\"''{' ' * term_len(last_line)}\\r\")\n             self.file.flush()\n",
+   "equivalent": null,
+   "family": "constant_swap",
+   "id": "m011",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_progressbar_leave.py::test_r2_erase_sequence_count_form",
+    "tests/test_factory_progressbar_leave.py::test_r2_erase_sequence_seq_form",
+    "tests/test_factory_progressbar_leave.py::test_r2_nothing_written_after_erase",
+    "tests/test_factory_progressbar_leave.py::test_r2_property_random_configs",
+    "tests/test_factory_progressbar_leave.py::test_r3_exception_during_iteration",
+    "tests/test_factory_progressbar_leave.py::test_r3_exception_still_erases_and_propagates[key-error]",
+    "tests/test_factory_progressbar_leave.py::test_r3_exception_still_erases_and_propagates[runtime-error]",
+    "tests/test_factory_progressbar_leave.py::test_r3_exception_still_erases_and_propagates[value-error]"
+   ],
+   "line": 164,
+   "mutated": "''",
+   "original": "\\033[?25h\\r",
+   "path": "src/click/_termui_impl.py",
+   "stub": false
+  },
+  {
+   "col": 42,
+   "diff": "--- a/src/click/_termui_impl.py\n+++ b/src/click/_termui_impl.py\n@@ -163,3 +163,3 @@\n             # Show the cursor again, then erase the bar line in place.\n-            self.file.write(f\"\\033[?25h\\r{' ' * term_len(last_line)}\\r\")\n+            self.file.write(f\"\\033[?25h\\r{'' * term_len(last_line)}\\r\")\n             self.file.flush()\n",
+   "equivalent": null,
+   "family": "constant_swap",
+   "id": "m012",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_progressbar_leave.py::test_r2_erase_sequence_count_form",
+    "tests/test_factory_progressbar_leave.py::test_r2_erase_sequence_seq_form",
+    "tests/test_factory_progressbar_leave.py::test_r2_nothing_written_after_erase",
+    "tests/test_factory_progressbar_leave.py::test_r2_property_random_configs",
+    "tests/test_factory_progressbar_leave.py::test_r3_exception_during_iteration",
+    "tests/test_factory_progressbar_leave.py::test_r3_exception_still_erases_and_propagates[key-error]",
+    "tests/test_factory_progressbar_leave.py::test_r3_exception_still_erases_and_propagates[runtime-error]",
+    "tests/test_factory_progressbar_leave.py::test_r3_exception_still_erases_and_propagates[value-error]"
+   ],
+   "line": 164,
+   "mutated": "''",
+   "original": "' '",
+   "path": "src/click/_termui_impl.py",
+   "stub": false
+  },
+  {
+   "col": 68,
+   "diff": "--- a/src/click/_termui_impl.py\n+++ b/src/click/_termui_impl.py\n@@ -163,3 +163,3 @@\n             # Show the cursor again, then erase the bar line in place.\n-            self.file.write(f\"\\033[?25h\\r{' ' * term_len(last_line)}\\r\")\n+            self.file.write(f\"\\033[?25h\\r{' ' * term_len(last_line)}''\")\n             self.file.flush()\n",
+   "equivalent": null,
+   "family": "constant_swap",
+   "id": "m013",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_progressbar_leave.py::test_r2_erase_sequence_count_form",
+    "tests/test_factory_progressbar_leave.py::test_r2_erase_sequence_seq_form",
+    "tests/test_factory_progressbar_leave.py::test_r2_nothing_written_after_erase",
+    "tests/test_factory_progressbar_leave.py::test_r2_property_random_configs",
+    "tests/test_factory_progressbar_leave.py::test_r3_exception_during_iteration",
+    "tests/test_factory_progressbar_leave.py::test_r3_exception_still_erases_and_propagates[key-error]",
+    "tests/test_factory_progressbar_leave.py::test_r3_exception_still_erases_and_propagates[runtime-error]",
+    "tests/test_factory_progressbar_leave.py::test_r3_exception_still_erases_and_propagates[value-error]"
+   ],
+   "line": 164,
+   "mutated": "''",
+   "original": "\\r",
+   "path": "src/click/_termui_impl.py",
+   "stub": false
+  },
+  {
+   "col": 12,
+   "diff": "--- a/src/click/_termui_impl.py\n+++ b/src/click/_termui_impl.py\n@@ -164,3 +164,3 @@\n             self.file.write(f\"\\033[?25h\\r{' ' * term_len(last_line)}\\r\")\n-            self.file.flush()\n+            pass\n             return\n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m014",
+   "killed": false,
+   "killed_by": [],
+   "line": 165,
+   "mutated": "pass",
+   "original": "self.file.flush()",
+   "path": "src/click/_termui_impl.py",
+   "stub": true
+  },
+  {
+   "col": 12,
+   "diff": "--- a/src/click/_termui_impl.py\n+++ b/src/click/_termui_impl.py\n@@ -165,3 +165,3 @@\n             self.file.flush()\n-            return\n+            pass\n \n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m015",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_progressbar_leave.py::test_r2_erase_sequence_count_form",
+    "tests/test_factory_progressbar_leave.py::test_r2_erase_sequence_seq_form",
+    "tests/test_factory_progressbar_leave.py::test_r2_nothing_written_after_erase",
+    "tests/test_factory_progressbar_leave.py::test_r2_property_random_configs",
+    "tests/test_factory_progressbar_leave.py::test_r3_exception_during_iteration",
+    "tests/test_factory_progressbar_leave.py::test_r3_exception_still_erases_and_propagates[key-error]",
+    "tests/test_factory_progressbar_leave.py::test_r3_exception_still_erases_and_propagates[runtime-error]",
+    "tests/test_factory_progressbar_leave.py::test_r3_exception_still_erases_and_propagates[value-error]"
+   ],
+   "line": 166,
+   "mutated": "pass",
+   "original": "return",
+   "path": "src/click/_termui_impl.py",
+   "stub": true
+  },
+  {
+   "col": 18,
+   "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -418,3 +418,3 @@\n     update_min_steps: int = 1,\n-    leave: bool = True,\n+    leave: bool = False,\n ) -> ProgressBar[int]: ...\n",
+   "equivalent": null,
+   "family": "constant_swap",
+   "id": "m016",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_progressbar_leave.py::test_r1_all_overloads_accept_flag"
+   ],
+   "line": 419,
+   "mutated": "False",
+   "original": "True",
+   "path": "src/click/termui.py",
+   "stub": false
+  },
+  {
+   "col": 18,
+   "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -441,3 +441,3 @@\n     *,\n-    leave: bool = True,\n+    leave: bool = False,\n ) -> ProgressBar[V]: ...\n",
+   "equivalent": null,
+   "family": "constant_swap",
+   "id": "m017",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_progressbar_leave.py::test_r1_all_overloads_accept_flag"
+   ],
+   "line": 442,
+   "mutated": "False",
+   "original": "True",
+   "path": "src/click/termui.py",
+   "stub": false
+  },
+  {
+   "col": 18,
+   "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -463,3 +463,3 @@\n     *,\n-    leave: bool = True,\n+    leave: bool = False,\n ) -> ProgressBar[V]:\n",
+   "equivalent": null,
+   "family": "constant_swap",
+   "id": "m018",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_progressbar_leave.py::test_r1_explicit_true_matches_omitted",
+    "tests/test_factory_progressbar_leave.py::test_r1_signature_keyword_only_default_true",
+    "tests/test_factory_progressbar_leave.py::test_r5_default_keeps_line_and_newline"
+   ],
+   "line": 464,
+   "mutated": "False",
+   "original": "True",
+   "path": "src/click/termui.py",
+   "stub": false
+  },
+  {
+   "description": "Erase width is computed without stripping the leading BEFORE_BAR (startswith swapped for endswith), so it is one column too wide on POSIX",
+   "diff": "--- a/src/click/_termui_impl.py\n+++ b/src/click/_termui_impl.py\n@@ -157,7 +157,7 @@\n         if not self.leave:\n             last_line = self._last_line or \"\"\n \n-            if last_line.startswith(BEFORE_BAR):\n+            if last_line.endswith(BEFORE_BAR):\n                 last_line = last_line[len(BEFORE_BAR) :]\n \n             # Show the cursor again, then erase the bar line in place.\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s001",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_progressbar_leave.py::test_r2_erase_sequence_count_form",
+    "tests/test_factory_progressbar_leave.py::test_r2_erase_sequence_seq_form",
+    "tests/test_factory_progressbar_leave.py::test_r2_nothing_written_after_erase",
+    "tests/test_factory_progressbar_leave.py::test_r2_property_random_configs",
+    "tests/test_factory_progressbar_leave.py::test_r3_exception_during_iteration",
+    "tests/test_factory_progressbar_leave.py::test_r3_exception_still_erases_and_propagates[key-error]",
+    "tests/test_factory_progressbar_leave.py::test_r3_exception_still_erases_and_propagates[runtime-error]",
+    "tests/test_factory_progressbar_leave.py::test_r3_exception_still_erases_and_propagates[value-error]"
+   ],
+   "line": 160,
+   "mutated": "if last_line.endswith(BEFORE_BAR):",
+   "original": "if last_line.startswith(BEFORE_BAR):",
+   "path": "src/click/_termui_impl.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "3e0dd7696e9bad23cb634fa655b1965005727c8250c7cb6dfb63eb49621e1200",
+     "triage_b": "39c6c8528af684465508926d4e8e8d587afb7092376c1271c2a349f80a631190"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "The rendered line stored in `_last_line` begins with `BEFORE_BAR` (`\\r\\033[?25l`), so `endswith` never strips it, whereas `startswith` did. With `leave=False` on a TTY, the erase sequence therefore uses a width at least 1 larger than the bar width (the `\\r` still counts), so it writes extra spaces and differs from the original."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant changes `startswith` to `endswith`, so the leading carriage return (BEFORE_BAR) is no longer stripped from the stored last line; on exit of a visible TTY bar with `leave=False` (e.g. `click.progressbar(length=3, leave=False)` with 3 updates), the erase writes one extra space compared with the original."
+     }
+    }
+   }
+  },
+  {
+   "description": "The erase sequence no longer shows the cursor again, leaving it hidden",
+   "diff": "--- a/src/click/_termui_impl.py\n+++ b/src/click/_termui_impl.py\n@@ -161,7 +161,7 @@\n                 last_line = last_line[len(BEFORE_BAR) :]\n \n             # Show the cursor again, then erase the bar line in place.\n-            self.file.write(f\"\\033[?25h\\r{' ' * term_len(last_line)}\\r\")\n+            self.file.write(f\"\\r{' ' * term_len(last_line)}\\r\")\n             self.file.flush()\n             return\n \n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s002",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_progressbar_leave.py::test_r2_erase_sequence_count_form",
+    "tests/test_factory_progressbar_leave.py::test_r2_erase_sequence_seq_form",
+    "tests/test_factory_progressbar_leave.py::test_r2_property_random_configs",
+    "tests/test_factory_progressbar_leave.py::test_r3_exception_still_erases_and_propagates[key-error]",
+    "tests/test_factory_progressbar_leave.py::test_r3_exception_still_erases_and_propagates[runtime-error]",
+    "tests/test_factory_progressbar_leave.py::test_r3_exception_still_erases_and_propagates[value-error]"
+   ],
+   "line": 164,
+   "mutated": "self.file.write(f\"\\r{' ' * term_len(last_line)}\\r\")",
+   "original": "self.file.write(f\"\\033[?25h\\r{' ' * term_len(last_line)}\\r\")",
+   "path": "src/click/_termui_impl.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "0f6ff8fc64840e85c68572bf1759e79aa4e1a06301dbc23e14b093d05bad10a3",
+     "triage_b": "a8f72e081c597a45cd927886379be4cbc0867eb0a7db4a28b789ec1e3f38ed2f"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "With leave=False on a TTY, the original writes the show-cursor escape \\033[?25h before the erase, but the mutant drops it, so the cursor hidden by BEFORE_BAR stays hidden, which R2 forbids and which shows up in the output."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "With leave=False on a visible TTY bar, the original writes '\\033[?25h\\r<spaces>\\r' while the mutant writes only '\\r<spaces>\\r', so the output bytes differ (the mutant omits the cursor-show escape)."
+     }
+    }
+   }
+  },
+  {
+   "description": "The leave condition is inverted, so leave=True erases the bar and leave=False keeps it",
+   "diff": "--- a/src/click/_termui_impl.py\n+++ b/src/click/_termui_impl.py\n@@ -154,7 +154,7 @@\n         if self.hidden or not self._is_atty:\n             return\n \n-        if not self.leave:\n+        if self.leave:\n             last_line = self._last_line or \"\"\n \n             if last_line.startswith(BEFORE_BAR):\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s003",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_progressbar_leave.py::test_r1_explicit_true_keeps_line_and_newline",
+    "tests/test_factory_progressbar_leave.py::test_r2_erase_sequence_count_form",
+    "tests/test_factory_progressbar_leave.py::test_r2_erase_sequence_seq_form",
+    "tests/test_factory_progressbar_leave.py::test_r2_nothing_written_after_erase",
+    "tests/test_factory_progressbar_leave.py::test_r2_property_random_configs",
+    "tests/test_factory_progressbar_leave.py::test_r3_exception_during_iteration",
+    "tests/test_factory_progressbar_leave.py::test_r3_exception_still_erases_and_propagates[key-error]",
+    "tests/test_factory_progressbar_leave.py::test_r3_exception_still_erases_and_propagates[runtime-error]",
+    "tests/test_factory_progressbar_leave.py::test_r3_exception_still_erases_and_propagates[value-error]",
+    "tests/test_factory_progressbar_leave.py::test_r5_default_keeps_line_and_newline"
+   ],
+   "line": 157,
+   "mutated": "if self.leave:",
+   "original": "if not self.leave:",
+   "path": "src/click/_termui_impl.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "e668d502d58593e0ba984656f4fa392deb8a254fe643fdd49a47761c5e87cf68",
+     "triage_b": "ac9c6a3a494de73f29ddd086d83dfd3f20ab6e6b105b74b72b7d2a17b2847eba"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "The mutant flips `if not self.leave` to `if self.leave`, so the erase branch runs for `leave=True` and the default branch runs for `leave=False`. On a TTY with a visible bar, `click.progressbar(length=3, leave=False)` would then leave the bar and write the trailing newline instead of erasing it, which violates R2, and `leave=True` would erase the bar, which violates R5."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "With the default leave=True on a visible TTY bar, the mutant takes the erase branch (carriage return, spaces, carriage return) instead of keeping the bar and writing the trailing newline, so the output differs, violating R5."
+     }
+    }
+   }
+  },
+  {
+   "description": "A trailing newline is written after the erase sequence",
+   "diff": "--- a/src/click/_termui_impl.py\n+++ b/src/click/_termui_impl.py\n@@ -161,7 +161,7 @@\n                 last_line = last_line[len(BEFORE_BAR) :]\n \n             # Show the cursor again, then erase the bar line in place.\n-            self.file.write(f\"\\033[?25h\\r{' ' * term_len(last_line)}\\r\")\n+            self.file.write(f\"\\033[?25h\\r{' ' * term_len(last_line)}\\r\\n\")\n             self.file.flush()\n             return\n \n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s004",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_progressbar_leave.py::test_r2_erase_sequence_count_form",
+    "tests/test_factory_progressbar_leave.py::test_r2_erase_sequence_seq_form",
+    "tests/test_factory_progressbar_leave.py::test_r2_nothing_written_after_erase",
+    "tests/test_factory_progressbar_leave.py::test_r2_property_random_configs",
+    "tests/test_factory_progressbar_leave.py::test_r3_exception_during_iteration",
+    "tests/test_factory_progressbar_leave.py::test_r3_exception_still_erases_and_propagates[key-error]",
+    "tests/test_factory_progressbar_leave.py::test_r3_exception_still_erases_and_propagates[runtime-error]",
+    "tests/test_factory_progressbar_leave.py::test_r3_exception_still_erases_and_propagates[value-error]"
+   ],
+   "line": 164,
+   "mutated": "self.file.write(f\"\\033[?25h\\r{' ' * term_len(last_line)}\\r\\n\")",
+   "original": "self.file.write(f\"\\033[?25h\\r{' ' * term_len(last_line)}\\r\")",
+   "path": "src/click/_termui_impl.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "7684aa867b2bf2670083fcbdbc8f1eba18ce6768c071eb145e723a8cce3edc61",
+     "triage_b": "fc932b78a4d99d797a09a890c863db97aa6d90b059c53dd5bc985145526b9c20"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "With `leave=False` on a visible TTY bar, the mutant writes an extra trailing `\\n` after the erase sequence, which R2 forbids; for example, `click.progressbar(length=3, leave=False)` on a TTY now produces different output on exit."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "With leave=False on a visible bar to a TTY, the original writes '\\033[?25h\\r' + spaces + '\\r' on exit, but the mutant also appends '\\n', so a TTY-backed bar created with leave=False produces different output (a trailing newline), violating R2."
+     }
+    }
+   }
+  },
+  {
+   "description": "The non-TTY early return is dropped, so a non-TTY output gets AFTER_BAR or the erase sequence written on exit",
+   "diff": "--- a/src/click/_termui_impl.py\n+++ b/src/click/_termui_impl.py\n@@ -151,7 +151,7 @@\n             self._completed_intervals = 0\n             self.render_progress()\n \n-        if self.hidden or not self._is_atty:\n+        if self.hidden:\n             return\n \n         if not self.leave:\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s005",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_progressbar_leave.py::test_r4_exception_non_tty_no_erase",
+    "tests/test_factory_progressbar_leave.py::test_r4_not_a_tty_identical_to_default"
+   ],
+   "line": 154,
+   "mutated": "if self.hidden:",
+   "original": "if self.hidden or not self._is_atty:",
+   "path": "src/click/_termui_impl.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "93c58be8bbf332232c9d3de1b665f28cec96e33bda2b18a0ae1bad2efa889ce2",
+     "triage_b": "f0d6fa3d3fea1447260da6e6234378b186606c5d042711e14e7932d217c5b60c"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "The mutant drops the `not self._is_atty` guard in the finish step, so with a non-TTY output file (e.g. CliRunner or a StringIO) it now writes the erase sequence for `leave=False` or the trailing newline for `leave=True`, where the original writes nothing (violating R4 and R5)."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "With leave=False, a visible bar whose output file is not a TTY (e.g. io.StringIO) and hidden=False: the original writes nothing on exit, but the mutant skips the TTY check and writes the erase sequence (\\r, spaces, \\r), violating R4."
+     }
+    }
+   }
+  },
+  {
+   "description": "The erase width uses the bar width instead of the width of the last rendered line",
+   "diff": "--- a/src/click/_termui_impl.py\n+++ b/src/click/_termui_impl.py\n@@ -161,7 +161,7 @@\n                 last_line = last_line[len(BEFORE_BAR) :]\n \n             # Show the cursor again, then erase the bar line in place.\n-            self.file.write(f\"\\033[?25h\\r{' ' * term_len(last_line)}\\r\")\n+            self.file.write(f\"\\033[?25h\\r{' ' * self.width}\\r\")\n             self.file.flush()\n             return\n \n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s006",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_progressbar_leave.py::test_r2_erase_sequence_count_form",
+    "tests/test_factory_progressbar_leave.py::test_r2_erase_sequence_seq_form",
+    "tests/test_factory_progressbar_leave.py::test_r2_nothing_written_after_erase",
+    "tests/test_factory_progressbar_leave.py::test_r2_property_random_configs",
+    "tests/test_factory_progressbar_leave.py::test_r3_exception_during_iteration",
+    "tests/test_factory_progressbar_leave.py::test_r3_exception_still_erases_and_propagates[key-error]",
+    "tests/test_factory_progressbar_leave.py::test_r3_exception_still_erases_and_propagates[runtime-error]",
+    "tests/test_factory_progressbar_leave.py::test_r3_exception_still_erases_and_propagates[value-error]"
+   ],
+   "line": 164,
+   "mutated": "self.file.write(f\"\\033[?25h\\r{' ' * self.width}\\r\")",
+   "original": "self.file.write(f\"\\033[?25h\\r{' ' * term_len(last_line)}\\r\")",
+   "path": "src/click/_termui_impl.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "d320b9daca60c10037098cba3d3735c70130d51a0787a9ac331c523c17c2e180",
+     "triage_b": "c331d3e6a77abce5c1c5c6b8ad41fcf339d0c953d70c611325a814deb46e839b"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "The mutant erases with `self.width` spaces (the bar-segment width, e.g. 36 by default, or 0 when `width=0`) instead of the width of the last rendered line, so `click.progressbar(length=3, leave=False)` on a TTY writes a different number of spaces whenever the line includes pct/eta/label text."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant erases with `self.width` spaces instead of `term_len(last_line)`, the length of the actual rendered line. For a visible TTY bar with `leave=False`, such as `click.progressbar(length=3, leave=False)`, the rendered line (bar plus percentage and ETA) is longer or shorter than the bar width, so the erase sequence differs from the original (R2 is violated)."
+     }
+    }
+   }
+  },
+  {
+   "description": "progressbar() ignores the leave argument and always passes True to ProgressBar",
+   "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -608,7 +608,7 @@\n         width=width,\n         color=color,\n         update_min_steps=update_min_steps,\n-        leave=leave,\n+        leave=True,\n     )\n \n \n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s007",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_progressbar_leave.py::test_r1_call_forms_accept_flag[off-count-form]",
+    "tests/test_factory_progressbar_leave.py::test_r1_call_forms_accept_flag[off-seq-form]",
+    "tests/test_factory_progressbar_leave.py::test_r2_erase_sequence_count_form",
+    "tests/test_factory_progressbar_leave.py::test_r2_erase_sequence_seq_form",
+    "tests/test_factory_progressbar_leave.py::test_r2_nothing_written_after_erase",
+    "tests/test_factory_progressbar_leave.py::test_r2_property_random_configs",
+    "tests/test_factory_progressbar_leave.py::test_r3_exception_during_iteration",
+    "tests/test_factory_progressbar_leave.py::test_r3_exception_still_erases_and_propagates[key-error]",
+    "tests/test_factory_progressbar_leave.py::test_r3_exception_still_erases_and_propagates[runtime-error]",
+    "tests/test_factory_progressbar_leave.py::test_r3_exception_still_erases_and_propagates[value-error]"
+   ],
+   "line": 611,
+   "mutated": "leave=True,",
+   "original": "leave=leave,",
+   "path": "src/click/termui.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "cff8104a47a7b6926c9d859e61c1d7e20feddeb71266b23123675b61e8d367e3",
+     "triage_b": "295635f2f7cd09303877de84076fa8a67195767086b560359ded3345d35c91eb"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "progressbar(length=3, leave=False) on a TTY should erase the bar on exit (\\r, spaces, \\r), but the mutant always passes leave=True to ProgressBar, so the bar stays and a newline is written."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant hardcodes `leave=True` when constructing `ProgressBar`, so `click.progressbar(length=3, leave=False)` on a TTY would still write the final bar line and trailing newline instead of the `\\r`, spaces, `\\r` erase sequence that the original produces."
+     }
+    }
+   }
+  },
+  {
+   "description": "The prefix-stripping slice is off by one, so the erase width is one column too narrow",
+   "diff": "--- a/src/click/_termui_impl.py\n+++ b/src/click/_termui_impl.py\n@@ -158,7 +158,7 @@\n             last_line = self._last_line or \"\"\n \n             if last_line.startswith(BEFORE_BAR):\n-                last_line = last_line[len(BEFORE_BAR) :]\n+                last_line = last_line[len(BEFORE_BAR) + 1 :]\n \n             # Show the cursor again, then erase the bar line in place.\n             self.file.write(f\"\\033[?25h\\r{' ' * term_len(last_line)}\\r\")\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s008",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_progressbar_leave.py::test_r2_erase_sequence_count_form",
+    "tests/test_factory_progressbar_leave.py::test_r2_erase_sequence_seq_form",
+    "tests/test_factory_progressbar_leave.py::test_r2_nothing_written_after_erase",
+    "tests/test_factory_progressbar_leave.py::test_r2_property_random_configs",
+    "tests/test_factory_progressbar_leave.py::test_r3_exception_during_iteration",
+    "tests/test_factory_progressbar_leave.py::test_r3_exception_still_erases_and_propagates[key-error]",
+    "tests/test_factory_progressbar_leave.py::test_r3_exception_still_erases_and_propagates[runtime-error]",
+    "tests/test_factory_progressbar_leave.py::test_r3_exception_still_erases_and_propagates[value-error]"
+   ],
+   "line": 161,
+   "mutated": "last_line = last_line[len(BEFORE_BAR) + 1 :]",
+   "original": "last_line = last_line[len(BEFORE_BAR) :]",
+   "path": "src/click/_termui_impl.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "d441ceae8413a5412f8893884676cd30c50dd15726803587d81430bfd8880f56",
+     "triage_b": "5366503ae4df8e74948d5f9553e7a7dc90ac99f641a719c2a9e843c8f1484116"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "`_last_line` starts with BEFORE_BAR, which the original strips exactly; the mutant also strips one more character of the bar line, so the erase writes one fewer space than the bar width (R2 requires the full width). For example, `progressbar(length=3, leave=False)` on a TTY with a non-empty rendered bar shows the difference."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "On a TTY with a visible bar, `_last_line` starts with `BEFORE_BAR`, so the extra `+ 1` drops the first character of the bar text and the erase writes one fewer space than the width of the last rendered line; e.g. `click.progressbar(length=3, leave=False)` iterated to completion on a TTY writes `width-1` spaces instead of `width`, violating R2."
+     }
+    }
+   }
+  }
+ ],
+ "provenance": {
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "generated_by": "live",
+  "inputs": {
+   "semantic/s001.py": "0b041248190f7337abda0ef75b7ff5bf0613c632ef8cf93a0d0b18ac864c87b3",
+   "semantic/s002.py": "c000c11f02ccc718679c6b5e9fb26031bb2e0a16657b559ead5476b68c85db1f",
+   "semantic/s003.py": "cdaf0793bdc2d0ff02169b5a78dc6e3dff3f2134e8bacb20d6388c80d8d0f14d",
+   "semantic/s004.py": "5d1af803190616562b69b71abb8f89eff44e6f409e5df008bed0d33debc92b23",
+   "semantic/s005.py": "4d20805e67c55d5853f56a9241b5a64376de7e637a983c1c4cd99ea05f63da43",
+   "semantic/s006.py": "bffc957f10d3b803a7ccf171ae0082a38410909330be5d442a5cfb29a9d45c37",
+   "semantic/s007.py": "f8e2f68a9c85f5ed444e8d4b733a05e45783577e88f341848b5faf7bffd04f54",
+   "semantic/s008.py": "a089b803758cf9c3281fc441018ca0f217e3252c756493d87ce1d878a9bdc3ca",
+   "semantic/semantic.json": "cfdc273d24afae7f35296ae89b0bdc0897c3415347045575c4224a513d0a092d"
+  },
+  "package": "progressbar-leave-false-clears-the-bar-on-comple",
+  "package_sha256": "0eea582788ed9daeddec6fd3b7e64399bfa4fc62ab24de390068ec308c6cc295"
+ }
+}

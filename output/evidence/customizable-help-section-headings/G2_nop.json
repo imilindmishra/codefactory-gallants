@@ -1,0 +1,198 @@
+{
+ "agent": "nop",
+ "collection_errors": [],
+ "exception": null,
+ "fail_to_pass": {
+  "tests/test_factory_help_headings.py::test_r1_all_keys_optional[all-keys]": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'help_headings'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_help_headings.py::test_r1_all_keys_optional[empty]": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'help_headings'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_help_headings.py::test_r1_all_keys_optional[one-key]": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'help_headings'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_help_headings.py::test_r1_all_keys_optional[two-keys]": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'help_headings'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_help_headings.py::test_r1_attribute_stored_on_context": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'help_headings'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_help_headings.py::test_r1_context_settings_reach_context": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'help_headings'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_help_headings.py::test_r2_group_options_heading_only_touches_options": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_help_headings.py::test_r2_heading_read_from_context_attribute": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'help_headings'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_help_headings.py::test_r2_no_extra_colon_added": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_help_headings.py::test_r2_options_heading_replaced": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_help_headings.py::test_r2_r5_property_random_headings": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_help_headings.py::test_r3_arguments_heading_replaced": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_help_headings.py::test_r3_no_extra_colon_added": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_help_headings.py::test_r4_commands_heading_replaced": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_help_headings.py::test_r4_no_extra_colon_added": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_help_headings.py::test_r5_group_usage": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_help_headings.py::test_r5_usage_in_get_usage_and_single_space": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'help_headings'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_help_headings.py::test_r5_usage_replaced": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_help_headings.py::test_r6_raised_through_context_settings": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'help_headings'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_help_headings.py::test_r6_unknown_key_raises[capitalised]": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'help_headings'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_help_headings.py::test_r6_unknown_key_raises[epilog]": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'help_headings'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_help_headings.py::test_r6_unknown_key_raises[singular-command]": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'help_headings'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_help_headings.py::test_r6_unknown_key_raises[singular-option]": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'help_headings'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_help_headings.py::test_r6_unknown_key_raises[unknown-word]": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'help_headings'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_help_headings.py::test_r6_valid_plus_invalid_names_offender": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'help_headings'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_help_headings.py::test_r7_child_context_inherits": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'help_headings'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_help_headings.py::test_r7_child_own_value_wins": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'help_headings'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_help_headings.py::test_r7_subcommand_help_uses_parent_headings": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  }
+ },
+ "fail_to_pass_counts": {
+  "failed:assertion": 11,
+  "failed:exception": 17
+ },
+ "harbor_exit_code": 0,
+ "junit_found": true,
+ "label": "G2 nop",
+ "pass_to_pass_counts": {
+  "passed": 2375
+ },
+ "pass_to_pass_not_passed": {},
+ "provenance": {
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "generated_by": "live",
+  "package": "customizable-help-section-headings",
+  "package_sha256": "2d747979ebaf01deccf8ed0ea5ba36ff57859e5118920e7e37a0d08c54ea889b"
+ },
+ "reported_ids_sha256": "1dc0a5cbd9eb996e74d3c6d20f799b7836acd06998f81ad42c905d303a7c9d23",
+ "reward": 0.0,
+ "reward_consistent": true,
+ "reward_recomputed": 0.0,
+ "task": "customizable-help-section-headings"
+}

@@ -1,0 +1,84 @@
+{
+ "agent": "oracle",
+ "collection_errors": [],
+ "exception": null,
+ "fail_to_pass": {
+  "tests/test_factory_nosuchcommand_listing.py::test_r1_follows_list_commands_order": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_nosuchcommand_listing.py::test_r1_lists_three_commands_via_runner": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_nosuchcommand_listing.py::test_r1_lists_visible_commands": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_nosuchcommand_listing.py::test_r1_property_random_groups": {
+   "kind": "assertion",
+   "message": "AssertionError: assert 'No such comm...16, x17, ....' == 'No such comm...05, x10, ....'",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_nosuchcommand_listing.py::test_r2_all_hidden_omits_sentence": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_nosuchcommand_listing.py::test_r2_empty_group_omits_sentence": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_nosuchcommand_listing.py::test_r2_hidden_command_not_listed": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_nosuchcommand_listing.py::test_r2_hidden_do_not_count_toward_limit": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_nosuchcommand_listing.py::test_r3_truncates_in_list_commands_order_not_sorted": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_nosuchcommand_listing.py::test_r3_truncation[eleven]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_nosuchcommand_listing.py::test_r3_truncation[exactly-10]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_nosuchcommand_listing.py::test_r3_truncation[fourteen]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_nosuchcommand_listing.py::test_r3_truncation[nine]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_nosuchcommand_listing.py::test_r4_all_missing_omits_sentence": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_nosuchcommand_listing.py::test_r4_hidden_lazy_command_skipped": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_nosuchcommand_listing.py::test_r4_skips_names_where_get_command_returns_none": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_nosuchcommand_listing.py::test_r4_uses_list_commands_and_get_command": {
+   "outcome": "passed"
+  }
+ },
+ "fail_to_pass_counts": {
+  "failed:assertion": 1,
+  "passed": 16
+ },
+ "harbor_exit_code": 0,
+ "junit_found": true,
+ "label": "G3 oracle 3",
+ "pass_to_pass_counts": {
+  "passed": 2380
+ },
+ "pass_to_pass_not_passed": {},
+ "provenance": {
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "generated_by": "live",
+  "package": "nosuchcommand-lists-available-commands",
+  "package_sha256": "1153cbf3056466471290e9bee08827b05790707a96f688db5c309b7137187a01"
+ },
+ "reported_ids_sha256": "33dcaede147832d4e1348beaab4b5c15f3413a1ffeed93d9a0983c20e8619c45",
+ "reward": 0.9411764705882353,
+ "reward_consistent": true,
+ "reward_recomputed": 0.9411764705882353,
+ "task": "nosuchcommand-lists-available-commands"
+}

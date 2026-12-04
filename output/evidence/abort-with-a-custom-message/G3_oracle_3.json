@@ -1,0 +1,95 @@
+{
+ "agent": "oracle",
+ "collection_errors": [],
+ "exception": null,
+ "fail_to_pass": {
+  "tests/test_factory_abort_message.py::test_r1_abort_message_printed_to_stderr[punctuated]": {
+   "kind": "assertion",
+   "message": "AssertionError: assert 'Aborted!\\n' == 'nothing to do here!\\n'",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_abort_message.py::test_r1_abort_message_printed_to_stderr[sentence]": {
+   "kind": "assertion",
+   "message": "AssertionError: assert 'Aborted!\\n' == 'Stopped by operator\\n'",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_abort_message.py::test_r1_abort_message_printed_to_stderr[single-char]": {
+   "kind": "assertion",
+   "message": "AssertionError: assert 'Aborted!\\n' == 'x\\n'",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_abort_message.py::test_r1_message_from_subcommand_of_group": {
+   "kind": "assertion",
+   "message": "AssertionError: assert 'Aborted!\\n' == 'sub failed\\n'",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_abort_message.py::test_r1_message_replaces_default_text": {
+   "kind": "assertion",
+   "message": "AssertionError: assert 'Aborted!' not in 'Aborted!\\n'",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_abort_message.py::test_r1_message_with_extra_args_uses_first": {
+   "kind": "assertion",
+   "message": "AssertionError: assert 'Aborted!\\n' == 'first one\\n'",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_abort_message.py::test_r1_property_random_messages": {
+   "kind": "assertion",
+   "message": "AssertionError: assert 'Aborted!\\n' == '3 pFDwRqKd4....G oLrM 4m-7\\n'",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_abort_message.py::test_r5_empty_string_is_no_message": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_abort_message.py::test_r5_empty_vs_nonempty_distinguished": {
+   "kind": "assertion",
+   "message": "AssertionError: assert (1, '', 'Aborted!\\n') == (1, '', 'real message\\n')",
+   "outcome": "failed",
+   "type": "AssertionError"
+  }
+ },
+ "fail_to_pass_counts": {
+  "failed:assertion": 8,
+  "passed": 1
+ },
+ "harbor_exit_code": 0,
+ "junit_found": true,
+ "label": "G3 oracle 3",
+ "pass_to_pass_counts": {
+  "failed:assertion": 2,
+  "passed": 2378
+ },
+ "pass_to_pass_not_passed": {
+  "tests/test_factory_abort_message.py::test_r3_interrupts_reported_as_aborted[eof]": {
+   "kind": "assertion",
+   "message": "AssertionError: assert '\\nAborted!\\n' == 'Aborted!\\n'",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_abort_message.py::test_r3_interrupts_reported_as_aborted[keyboard-interrupt]": {
+   "kind": "assertion",
+   "message": "AssertionError: assert '\\nAborted!\\n' == 'Aborted!\\n'",
+   "outcome": "failed",
+   "type": "AssertionError"
+  }
+ },
+ "provenance": {
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "generated_by": "live",
+  "package": "abort-with-a-custom-message",
+  "package_sha256": "ab820441781b264267b9f80348453e71b11e49d1c7827ebcf52314bdde95dcfa"
+ },
+ "reported_ids_sha256": "7c9ce4cf190980b2e75400c2d9b4443d7a2237a563190361b76c33121dd3bc44",
+ "reward": 0.0,
+ "reward_consistent": true,
+ "reward_recomputed": 0.0,
+ "task": "abort-with-a-custom-message"
+}

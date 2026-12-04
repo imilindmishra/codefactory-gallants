@@ -1,0 +1,109 @@
+{
+ "agent": "oracle",
+ "collection_errors": [],
+ "exception": null,
+ "fail_to_pass": {
+  "tests/test_factory_prefix_match.py::test_r1_context_default_is_false": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_prefix_match.py::test_r1_context_kwarg_stored": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_prefix_match.py::test_r1_context_settings_key[command]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_prefix_match.py::test_r1_context_settings_key[group]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_prefix_match.py::test_r2_group_context_settings": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_prefix_match.py::test_r2_prefix_resolves_flag_and_value_options": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_prefix_match.py::test_r2_unique_prefix_resolves[exact]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_prefix_match.py::test_r2_unique_prefix_resolves[tar]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_prefix_match.py::test_r2_unique_prefix_resolves[targ]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_prefix_match.py::test_r2_unique_prefix_resolves[targe]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_prefix_match.py::test_r3_attached_empty_value": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_prefix_match.py::test_r3_attached_value[abbrev]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_prefix_match.py::test_r3_attached_value[exact]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_prefix_match.py::test_r4_ambiguous_message_exact_and_sorted": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_prefix_match.py::test_r4_prefix_matching_both_names_and_other_option_is_ambiguous": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_prefix_match.py::test_r4_property_random_prefixes": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_prefix_match.py::test_r4_same_option_multiple_names_not_ambiguous": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_prefix_match.py::test_r4_three_candidates_stderr_and_exit_code": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_prefix_match.py::test_r5_hidden_exact_still_works": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_prefix_match.py::test_r5_hidden_excluded_from_ambiguity_message": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_prefix_match.py::test_r5_hidden_not_an_ambiguity_candidate": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_prefix_match.py::test_r5_hidden_not_matched_by_prefix": {
+   "outcome": "passed"
+  }
+ },
+ "fail_to_pass_counts": {
+  "passed": 22
+ },
+ "harbor_exit_code": 0,
+ "junit_found": true,
+ "label": "G3 oracle 1",
+ "pass_to_pass_counts": {
+  "failed:assertion": 2,
+  "passed": 2378
+ },
+ "pass_to_pass_not_passed": {
+  "tests/test_factory_prefix_match.py::test_r8_no_abbrev_by_default": {
+   "kind": "assertion",
+   "message": "assert 'No such option: --debu' in \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: No such option '--debu'. Did you mean '--debugging'?\\n\"",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_prefix_match.py::test_r8_no_abbrev_for_attached_value_by_default": {
+   "kind": "assertion",
+   "message": "assert 'No such option: --dest' in \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: No such option '--dest'. Did you mean '--destination'?\\n\"",
+   "outcome": "failed",
+   "type": "AssertionError"
+  }
+ },
+ "provenance": {
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "generated_by": "live",
+  "package": "unique-prefix-abbreviation-of-long-options",
+  "package_sha256": "543bfacd12cb3b73e203b402199c2f320bb12f297d8d149ad859398430548cbe"
+ },
+ "reported_ids_sha256": "06c37ca178d8b9e6e51769a0e4fc13308cdf1b7cada68ae5edc192a4ed91c0c9",
+ "reward": 0.0,
+ "reward_consistent": true,
+ "reward_recomputed": 0.0,
+ "task": "unique-prefix-abbreviation-of-long-options"
+}

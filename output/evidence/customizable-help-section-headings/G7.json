@@ -1,0 +1,97 @@
+{
+ "checks": {
+  "baseline_passes": {
+   "detail": {},
+   "pass": true
+  },
+  "every_new_test_function_fails_a_stub": {
+   "detail": {},
+   "pass": true
+  },
+  "mutants_generated": {
+   "detail": {
+    "equivalent": 2,
+    "total": 61
+   },
+   "pass": true
+  },
+  "triaged_kill_rate_meets_threshold": {
+   "detail": {
+    "equivalent": 2,
+    "killed": 52,
+    "raw": 0.8525,
+    "survivors": [
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -145,3 +145,3 @@\n def _literal_section(formatter: HelpFormatter, heading: str) -> cabc.Generator[None]:\n-    formatter.write_paragraph()\n+    pass\n     formatter.write(f\"{'':>{formatter.current_indent}}{heading}\\n\")\n",
+      "family": "statement_deletion",
+      "id": "m015",
+      "line": 146
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -372,3 +372,3 @@\n     help_option_names: list[str]\n-    help_headings: dict[str, str]\n+    pass\n     token_normalize_func: t.Callable[[str], str] | None\n",
+      "family": "statement_deletion",
+      "id": "m023",
+      "line": 373
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -515,3 +515,3 @@\n                     raise ValueError(\n-                        f\"Unknown help heading key {key!r}. Valid keys are\"\n+                        f\"''{key!r}. Valid keys are\"\n                         f\" {', '.join(repr(k) for k in _HELP_HEADING_KEYS)}.\"\n",
+      "family": "constant_swap",
+      "id": "m034",
+      "line": 516
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -515,4 +515,3 @@\n                     raise ValueError(\n-                        f\"Unknown help heading key {key!r}. Valid keys are\"\n-                        f\" {', '.join(repr(k) for k in _HELP_HEADING_KEYS)}.\"\n+                        f\"Unknown help heading key {key!r}''{', '.join(repr(k) for k in _HELP_HEADING_KEYS)}.\"\n                     )\n",
+      "family": "constant_swap",
+      "id": "m035",
+      "line": 516
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -516,3 +516,3 @@\n                         f\"Unknown help heading key {key!r}. Valid keys are\"\n-                        f\" {', '.join(repr(k) for k in _HELP_HEADING_KEYS)}.\"\n+                        f\" {''.join(repr(k) for k in _HELP_HEADING_KEYS)}.\"\n                     )\n",
+      "family": "constant_swap",
+      "id": "m036",
+      "line": 517
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -516,3 +516,3 @@\n                         f\"Unknown help heading key {key!r}. Valid keys are\"\n-                        f\" {', '.join(repr(k) for k in _HELP_HEADING_KEYS)}.\"\n+                        f\" {', '.join(repr(k) for k in _HELP_HEADING_KEYS)}''\"\n                     )\n",
+      "family": "constant_swap",
+      "id": "m037",
+      "line": 517
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1227,3 +1227,3 @@\n             formatter.write_usage(\n-                ctx.command_path, \" \".join(pieces), prefix=f\"{usage_heading} \"\n+                ctx.command_path, ''.join(pieces), prefix=f\"{usage_heading} \"\n             )\n",
+      "family": "constant_swap",
+      "id": "m046",
+      "line": 1228
+     }
+    ],
+    "total": 61,
+    "triaged": 0.8814
+   },
+   "pass": false
+  }
+ },
+ "gate": "G7",
+ "pass": false,
+ "provenance": {
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "generated_by": "live",
+  "inputs": {
+   "semantic/s001.py": "9229593ac2d9f966f59249580d2aa18737d6be18815800d9f30242d4a2fa9d6d",
+   "semantic/s002.py": "486f1f08a6ec030db5355621d6d77693eed23cf424aa6d343ff69d9cba442508",
+   "semantic/s003.py": "8cd6d47de7000353f4bbd6a05d7fc620338c3f8eda0dbe4e03833f6c53894b8a",
+   "semantic/s004.py": "ce3fb92cc42bc67fd9531e33fd9a838d62d8316c7a161271366a288cb6e67831",
+   "semantic/s005.py": "e64de3de301c054cc965af00dde45ea3819461012a779d0c12e6829c6272d7df",
+   "semantic/s006.py": "f04e29d519ad26da6a342afe65a8cf4e03a4df7c07ff6ad209721314794d3df8",
+   "semantic/s007.py": "dea32fd7a4d8f5523717e6fad044ec07c99e762dcc581c0a0d155d30f6547ee1",
+   "semantic/s008.py": "be5bae3fb94dee9a1b29de6ca516e13c8e77fe899febf9a65340bbc1b9233f4c",
+   "semantic/semantic.json": "df3d39aad72f755b49309b23c7fa462c47981018967ea7fdac36c9b506e130ef"
+  },
+  "package": "customizable-help-section-headings",
+  "package_sha256": "2d747979ebaf01deccf8ed0ea5ba36ff57859e5118920e7e37a0d08c54ea889b"
+ },
+ "scores": {
+  "raw": 0.8525,
+  "triaged": 0.8814
+ }
+}

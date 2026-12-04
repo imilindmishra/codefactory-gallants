@@ -1,0 +1,60 @@
+{
+ "provenance": {
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "generated_by": "live",
+  "package": "error-messages-mention-the-environment-variable",
+  "package_sha256": "94ddd1e69cb1c2cb07f4790a0bd9d24738eff8e1b3c49f7a4351d2ec1e879e45"
+ },
+ "results": {
+  "R1": {
+   "attempts": [
+    {
+     "cache_key": "7696ef2a1150e1863dcbb6e78d63b3ce700d2adb78b37db09ef250a89bfd6505",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R1\": {\"tests/test_factory_envvar_badparameter.py::test_r3_argument_callback_error_mentions_envvar\": \"failed\"}}"
+     ]
+    },
+    {
+     "cache_key": "52783e504fed27a4ab18e7604f8c08e403f70fde56fc38dc5f8036229088cf52",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R1.patch",
+   "patch_sha256": "f6bab3e01ef731bb26b5de3f8306214fb8a359917e4dc7662dfcff49c9272c49",
+   "requirement": "R1"
+  },
+  "R2": {
+   "attempts": [
+    {
+     "cache_key": "891049eb7b1475e4cd3f84a18e82ae69e7e7c733c917a6cd8b9443a26c9c3194",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R2.patch",
+   "patch_sha256": "23f36ac079ddab13dbd212e2282669d4b49ed9155b6f849ae6aee2b0aee17817",
+   "requirement": "R2"
+  },
+  "R3": {
+   "attempts": [
+    {
+     "cache_key": "5f532b1049334c563ceb06e44476683cff2b3e27b6baf407845a62d053c14ecc",
+     "problems": [
+      "each_wrong_patch_partly_implements_its_requirement: {\"R3\": {\"tests/test_factory_envvar_badparameter.py::test_r3_argument_callback_error_mentions_envvar\": [\"failed\"], \"tests/test_factory_envvar_badparameter.py::test_r3_argument_envvar_conversion_error\": [\"failed\"], \"tests/test_factory_envvar_badparameter.py::test_r3_argument_list_envvar_reports_resolved_name\": [\"failed\"]}}"
+     ]
+    },
+    {
+     "cache_key": "0235b73d04357909296ffc079051939a0bf20753bae91e67aeadac169cf89f06",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R3.patch",
+   "patch_sha256": "e2c8ba7857e1a73647d627ec6eacd5c06a56d60312a01218396892276c588379",
+   "requirement": "R3"
+  }
+ },
+ "runner": "live"
+}

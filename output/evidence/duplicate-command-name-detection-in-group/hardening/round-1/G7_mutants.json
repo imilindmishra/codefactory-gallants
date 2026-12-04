@@ -1,0 +1,1127 @@
+{
+ "baseline": {
+  "tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error[empty]": "passed",
+  "tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error[fail]": "passed",
+  "tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error[nonsense]": "passed",
+  "tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error[overwrite]": "passed",
+  "tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error[plural-upper]": "passed",
+  "tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error[skip]": "passed",
+  "tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error_with_commands_kwarg": "passed",
+  "tests/test_factory_on_duplicate.py::test_r1_valid_values_accepted[mode-err]": "passed",
+  "tests/test_factory_on_duplicate.py::test_r1_valid_values_accepted[mode-ign]": "passed",
+  "tests/test_factory_on_duplicate.py::test_r1_valid_values_accepted[mode-rep]": "passed",
+  "tests/test_factory_on_duplicate.py::test_r2_error_conflict_between_explicit_name_and_cmd_name": "passed",
+  "tests/test_factory_on_duplicate.py::test_r2_error_keeps_existing_command": "passed",
+  "tests/test_factory_on_duplicate.py::test_r2_error_raises_exact_message": "passed",
+  "tests/test_factory_on_duplicate.py::test_r2_error_uses_explicit_name_in_message": "passed",
+  "tests/test_factory_on_duplicate.py::test_r2_r3_r4_r6_random_sequences_match_model[mode-err]": "passed",
+  "tests/test_factory_on_duplicate.py::test_r2_r3_r4_r6_random_sequences_match_model[mode-ign]": "passed",
+  "tests/test_factory_on_duplicate.py::test_r2_r3_r4_r6_random_sequences_match_model[mode-rep]": "passed",
+  "tests/test_factory_on_duplicate.py::test_r3_ignore_keeps_first": "passed",
+  "tests/test_factory_on_duplicate.py::test_r3_ignore_with_explicit_name_and_invocation": "passed",
+  "tests/test_factory_on_duplicate.py::test_r4_same_object_explicit_name_is_noop[mode-err]": "passed",
+  "tests/test_factory_on_duplicate.py::test_r4_same_object_explicit_name_is_noop[mode-ign]": "passed",
+  "tests/test_factory_on_duplicate.py::test_r4_same_object_explicit_name_is_noop[mode-rep]": "passed",
+  "tests/test_factory_on_duplicate.py::test_r4_same_object_same_name_is_noop[mode-err]": "passed",
+  "tests/test_factory_on_duplicate.py::test_r4_same_object_same_name_is_noop[mode-ign]": "passed",
+  "tests/test_factory_on_duplicate.py::test_r4_same_object_same_name_is_noop[mode-rep]": "passed",
+  "tests/test_factory_on_duplicate.py::test_r4_same_object_under_different_names_is_not_duplicate": "passed",
+  "tests/test_factory_on_duplicate.py::test_r5_command_decorator_error": "passed",
+  "tests/test_factory_on_duplicate.py::test_r5_command_decorator_error_name_from_function": "passed",
+  "tests/test_factory_on_duplicate.py::test_r5_command_decorator_ignore_keeps_first": "passed",
+  "tests/test_factory_on_duplicate.py::test_r5_command_then_group_conflict_error": "passed",
+  "tests/test_factory_on_duplicate.py::test_r5_group_decorator_error": "passed",
+  "tests/test_factory_on_duplicate.py::test_r5_group_decorator_ignore_keeps_first": "passed",
+  "tests/test_factory_on_duplicate.py::test_r6_decorators_replace_by_default": "passed",
+  "tests/test_factory_on_duplicate.py::test_r6_default_replaces": "passed",
+  "tests/test_factory_on_duplicate.py::test_r6_default_replaces_explicit_name": "passed",
+  "tests/test_factory_on_duplicate.py::test_r7_nested_chain_check": "passed",
+  "tests/test_factory_on_duplicate.py::test_r7_new_names_work_default": "passed",
+  "tests/test_factory_on_duplicate.py::test_r7_new_names_work_with_invocation": "passed",
+  "tests/test_factory_on_duplicate.py::test_r7_no_name_type_error_default": "passed"
+ },
+ "mutants": [
+  {
+   "col": 28,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1740,3 +1740,3 @@\n         result_callback: t.Callable[..., t.Any] | None = None,\n-        on_duplicate: str = \"replace\",\n+        on_duplicate: str = '',\n         **kwargs: t.Any,\n",
+   "equivalent": null,
+   "family": "constant_swap",
+   "id": "m001",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_on_duplicate.py::test_r5_group_decorator_error",
+    "tests/test_factory_on_duplicate.py::test_r5_group_decorator_ignore_keeps_first",
+    "tests/test_factory_on_duplicate.py::test_r6_decorators_replace_by_default",
+    "tests/test_factory_on_duplicate.py::test_r6_default_replaces",
+    "tests/test_factory_on_duplicate.py::test_r6_default_replaces_explicit_name",
+    "tests/test_factory_on_duplicate.py::test_r7_nested_chain_check",
+    "tests/test_factory_on_duplicate.py::test_r7_new_names_work_default",
+    "tests/test_factory_on_duplicate.py::test_r7_new_names_work_with_invocation",
+    "tests/test_factory_on_duplicate.py::test_r7_no_name_type_error_default"
+   ],
+   "line": 1741,
+   "mutated": "''",
+   "original": "\"replace\"",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 8,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1745,3 +1745,3 @@\n \n-        if on_duplicate not in (\"replace\", \"error\", \"ignore\"):\n+        if not on_duplicate not in ('replace', 'error', 'ignore'):\n             raise ValueError(\n",
+   "equivalent": null,
+   "family": "boolean_negation",
+   "id": "m002",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error[empty]",
+    "tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error[fail]",
+    "tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error[nonsense]",
+    "tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error[overwrite]",
+    "tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error[plural-upper]",
+    "tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error[skip]",
+    "tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error_with_commands_kwarg",
+    "tests/test_factory_on_duplicate.py::test_r1_valid_values_accepted[mode-err]",
+    "tests/test_factory_on_duplicate.py::test_r1_valid_values_accepted[mode-ign]",
+    "tests/test_factory_on_duplicate.py::test_r1_valid_values_accepted[mode-rep]",
+    "tests/test_factory_on_duplicate.py::test_r2_error_conflict_between_explicit_name_and_cmd_name",
+    "tests/test_factory_on_duplicate.py::test_r2_error_keeps_existing_command",
+    "tests/test_factory_on_duplicate.py::test_r2_error_raises_exact_message",
+    "tests/test_factory_on_duplicate.py::test_r2_error_uses_explicit_name_in_message",
+    "tests/test_factory_on_duplicate.py::test_r2_r3_r4_r6_random_sequences_match_model[mode-err]",
+    "tests/test_factory_on_duplicate.py::test_r2_r3_r4_r6_random_sequences_match_model[mode-ign]",
+    "tests/test_factory_on_duplicate.py::test_r2_r3_r4_r6_random_sequences_match_model[mode-rep]",
+    "tests/test_factory_on_duplicate.py::test_r3_ignore_keeps_first",
+    "tests/test_factory_on_duplicate.py::test_r3_ignore_with_explicit_name_and_invocation",
+    "tests/test_factory_on_duplicate.py::test_r4_same_object_explicit_name_is_noop[mode-err]",
+    "tests/test_factory_on_duplicate.py::test_r4_same_object_explicit_name_is_noop[mode-ign]",
+    "tests/test_factory_on_duplicate.py::test_r4_same_object_explicit_name_is_noop[mode-rep]",
+    "tests/test_factory_on_duplicate.py::test_r4_same_object_same_name_is_noop[mode-err]",
+    "tests/test_factory_on_duplicate.py::test_r4_same_object_same_name_is_noop[mode-ign]",
+    "tests/test_factory_on_duplicate.py::test_r4_same_object_same_name_is_noop[mode-rep]",
+    "tests/test_factory_on_duplicate.py::test_r4_same_object_under_different_names_is_not_duplicate",
+    "tests/test_factory_on_duplicate.py::test_r5_command_decorator_error",
+    "tests/test_factory_on_duplicate.py::test_r5_command_decorator_error_name_from_function",
+    "tests/test_factory_on_duplicate.py::test_r5_command_decorator_ignore_keeps_first",
+    "tests/test_factory_on_duplicate.py::test_r5_command_then_group_conflict_error",
+    "tests/test_factory_on_duplicate.py::test_r5_group_decorator_error",
+    "tests/test_factory_on_duplicate.py::test_r5_group_decorator_ignore_keeps_first",
+    "tests/test_factory_on_duplicate.py::test_r6_decorators_replace_by_default",
+    "tests/test_factory_on_duplicate.py::test_r6_default_replaces",
+    "tests/test_factory_on_duplicate.py::test_r6_default_replaces_explicit_name",
+    "tests/test_factory_on_duplicate.py::test_r7_nested_chain_check",
+    "tests/test_factory_on_duplicate.py::test_r7_new_names_work_default",
+    "tests/test_factory_on_duplicate.py::test_r7_new_names_work_with_invocation",
+    "tests/test_factory_on_duplicate.py::test_r7_no_name_type_error_default"
+   ],
+   "line": 1746,
+   "mutated": "not on_duplicate not in ('replace', 'error', 'ignore')",
+   "original": "on_duplicate not in (\"replace\", \"error\", \"ignore\")",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 11,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1745,3 +1745,3 @@\n \n-        if on_duplicate not in (\"replace\", \"error\", \"ignore\"):\n+        if on_duplicate in ('replace', 'error', 'ignore'):\n             raise ValueError(\n",
+   "equivalent": null,
+   "family": "comparison_flip",
+   "id": "m003",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error[empty]",
+    "tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error[fail]",
+    "tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error[nonsense]",
+    "tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error[overwrite]",
+    "tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error[plural-upper]",
+    "tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error[skip]",
+    "tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error_with_commands_kwarg",
+    "tests/test_factory_on_duplicate.py::test_r1_valid_values_accepted[mode-err]",
+    "tests/test_factory_on_duplicate.py::test_r1_valid_values_accepted[mode-ign]",
+    "tests/test_factory_on_duplicate.py::test_r1_valid_values_accepted[mode-rep]",
+    "tests/test_factory_on_duplicate.py::test_r2_error_conflict_between_explicit_name_and_cmd_name",
+    "tests/test_factory_on_duplicate.py::test_r2_error_keeps_existing_command",
+    "tests/test_factory_on_duplicate.py::test_r2_error_raises_exact_message",
+    "tests/test_factory_on_duplicate.py::test_r2_error_uses_explicit_name_in_message",
+    "tests/test_factory_on_duplicate.py::test_r2_r3_r4_r6_random_sequences_match_model[mode-err]",
+    "tests/test_factory_on_duplicate.py::test_r2_r3_r4_r6_random_sequences_match_model[mode-ign]",
+    "tests/test_factory_on_duplicate.py::test_r2_r3_r4_r6_random_sequences_match_model[mode-rep]",
+    "tests/test_factory_on_duplicate.py::test_r3_ignore_keeps_first",
+    "tests/test_factory_on_duplicate.py::test_r3_ignore_with_explicit_name_and_invocation",
+    "tests/test_factory_on_duplicate.py::test_r4_same_object_explicit_name_is_noop[mode-err]",
+    "tests/test_factory_on_duplicate.py::test_r4_same_object_explicit_name_is_noop[mode-ign]",
+    "tests/test_factory_on_duplicate.py::test_r4_same_object_explicit_name_is_noop[mode-rep]",
+    "tests/test_factory_on_duplicate.py::test_r4_same_object_same_name_is_noop[mode-err]",
+    "tests/test_factory_on_duplicate.py::test_r4_same_object_same_name_is_noop[mode-ign]",
+    "tests/test_factory_on_duplicate.py::test_r4_same_object_same_name_is_noop[mode-rep]",
+    "tests/test_factory_on_duplicate.py::test_r4_same_object_under_different_names_is_not_duplicate",
+    "tests/test_factory_on_duplicate.py::test_r5_command_decorator_error",
+    "tests/test_factory_on_duplicate.py::test_r5_command_decorator_error_name_from_function",
+    "tests/test_factory_on_duplicate.py::test_r5_command_decorator_ignore_keeps_first",
+    "tests/test_factory_on_duplicate.py::test_r5_command_then_group_conflict_error",
+    "tests/test_factory_on_duplicate.py::test_r5_group_decorator_error",
+    "tests/test_factory_on_duplicate.py::test_r5_group_decorator_ignore_keeps_first",
+    "tests/test_factory_on_duplicate.py::test_r6_decorators_replace_by_default",
+    "tests/test_factory_on_duplicate.py::test_r6_default_replaces",
+    "tests/test_factory_on_duplicate.py::test_r6_default_replaces_explicit_name",
+    "tests/test_factory_on_duplicate.py::test_r7_nested_chain_check",
+    "tests/test_factory_on_duplicate.py::test_r7_new_names_work_default",
+    "tests/test_factory_on_duplicate.py::test_r7_new_names_work_with_invocation",
+    "tests/test_factory_on_duplicate.py::test_r7_no_name_type_error_default"
+   ],
+   "line": 1746,
+   "mutated": "on_duplicate in ('replace', 'error', 'ignore')",
+   "original": "on_duplicate not in (\"replace\", \"error\", \"ignore\")",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 32,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1745,3 +1745,3 @@\n \n-        if on_duplicate not in (\"replace\", \"error\", \"ignore\"):\n+        if on_duplicate not in ('', \"error\", \"ignore\"):\n             raise ValueError(\n",
+   "equivalent": null,
+   "family": "constant_swap",
+   "id": "m004",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error[empty]",
+    "tests/test_factory_on_duplicate.py::test_r1_valid_values_accepted[mode-rep]",
+    "tests/test_factory_on_duplicate.py::test_r2_r3_r4_r6_random_sequences_match_model[mode-rep]",
+    "tests/test_factory_on_duplicate.py::test_r4_same_object_explicit_name_is_noop[mode-rep]",
+    "tests/test_factory_on_duplicate.py::test_r4_same_object_same_name_is_noop[mode-rep]",
+    "tests/test_factory_on_duplicate.py::test_r5_group_decorator_error",
+    "tests/test_factory_on_duplicate.py::test_r5_group_decorator_ignore_keeps_first",
+    "tests/test_factory_on_duplicate.py::test_r6_decorators_replace_by_default",
+    "tests/test_factory_on_duplicate.py::test_r6_default_replaces",
+    "tests/test_factory_on_duplicate.py::test_r6_default_replaces_explicit_name",
+    "tests/test_factory_on_duplicate.py::test_r7_nested_chain_check",
+    "tests/test_factory_on_duplicate.py::test_r7_new_names_work_default",
+    "tests/test_factory_on_duplicate.py::test_r7_new_names_work_with_invocation",
+    "tests/test_factory_on_duplicate.py::test_r7_no_name_type_error_default"
+   ],
+   "line": 1746,
+   "mutated": "''",
+   "original": "\"replace\"",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 43,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1745,3 +1745,3 @@\n \n-        if on_duplicate not in (\"replace\", \"error\", \"ignore\"):\n+        if on_duplicate not in (\"replace\", '', \"ignore\"):\n             raise ValueError(\n",
+   "equivalent": null,
+   "family": "constant_swap",
+   "id": "m005",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error[empty]",
+    "tests/test_factory_on_duplicate.py::test_r1_valid_values_accepted[mode-err]",
+    "tests/test_factory_on_duplicate.py::test_r2_error_conflict_between_explicit_name_and_cmd_name",
+    "tests/test_factory_on_duplicate.py::test_r2_error_keeps_existing_command",
+    "tests/test_factory_on_duplicate.py::test_r2_error_raises_exact_message",
+    "tests/test_factory_on_duplicate.py::test_r2_error_uses_explicit_name_in_message",
+    "tests/test_factory_on_duplicate.py::test_r2_r3_r4_r6_random_sequences_match_model[mode-err]",
+    "tests/test_factory_on_duplicate.py::test_r4_same_object_explicit_name_is_noop[mode-err]",
+    "tests/test_factory_on_duplicate.py::test_r4_same_object_same_name_is_noop[mode-err]",
+    "tests/test_factory_on_duplicate.py::test_r4_same_object_under_different_names_is_not_duplicate",
+    "tests/test_factory_on_duplicate.py::test_r5_command_decorator_error",
+    "tests/test_factory_on_duplicate.py::test_r5_command_decorator_error_name_from_function",
+    "tests/test_factory_on_duplicate.py::test_r5_command_then_group_conflict_error",
+    "tests/test_factory_on_duplicate.py::test_r5_group_decorator_error"
+   ],
+   "line": 1746,
+   "mutated": "''",
+   "original": "\"error\"",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 52,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1745,3 +1745,3 @@\n \n-        if on_duplicate not in (\"replace\", \"error\", \"ignore\"):\n+        if on_duplicate not in (\"replace\", \"error\", ''):\n             raise ValueError(\n",
+   "equivalent": null,
+   "family": "constant_swap",
+   "id": "m006",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error[empty]",
+    "tests/test_factory_on_duplicate.py::test_r1_valid_values_accepted[mode-ign]",
+    "tests/test_factory_on_duplicate.py::test_r2_r3_r4_r6_random_sequences_match_model[mode-ign]",
+    "tests/test_factory_on_duplicate.py::test_r3_ignore_keeps_first",
+    "tests/test_factory_on_duplicate.py::test_r3_ignore_with_explicit_name_and_invocation",
+    "tests/test_factory_on_duplicate.py::test_r4_same_object_explicit_name_is_noop[mode-ign]",
+    "tests/test_factory_on_duplicate.py::test_r4_same_object_same_name_is_noop[mode-ign]",
+    "tests/test_factory_on_duplicate.py::test_r5_command_decorator_ignore_keeps_first",
+    "tests/test_factory_on_duplicate.py::test_r5_group_decorator_ignore_keeps_first"
+   ],
+   "line": 1746,
+   "mutated": "''",
+   "original": "\"ignore\"",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 12,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1746,6 +1746,3 @@\n         if on_duplicate not in (\"replace\", \"error\", \"ignore\"):\n-            raise ValueError(\n-                f\"Invalid value for 'on_duplicate': {on_duplicate!r}. Must be\"\n-                \" one of 'replace', 'error' or 'ignore'.\"\n-            )\n+            raise RuntimeError(f\"Invalid value for 'on_duplicate': {on_duplicate!r}. Must be one of 'replace', 'error' or 'ignore'.\")\n \n",
+   "equivalent": null,
+   "family": "exception_swap",
+   "id": "m007",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error[empty]",
+    "tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error[fail]",
+    "tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error[nonsense]",
+    "tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error[overwrite]",
+    "tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error[plural-upper]",
+    "tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error[skip]",
+    "tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error_with_commands_kwarg"
+   ],
+   "line": 1747,
+   "mutated": "raise RuntimeError(f\"Invalid value for 'on_duplicate': {on_duplicate!r}. Must be one of 'replace', 'error' or 'ignore'.\")",
+   "original": "raise ValueError(\n                f\"Invalid value for 'on_duplicate': {on_duplicate!r}. Must be\"\n                \" one of 'replace', 'error' or 'ignore'.\"\n            )",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 12,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1746,6 +1746,3 @@\n         if on_duplicate not in (\"replace\", \"error\", \"ignore\"):\n-            raise ValueError(\n-                f\"Invalid value for 'on_duplicate': {on_duplicate!r}. Must be\"\n-                \" one of 'replace', 'error' or 'ignore'.\"\n-            )\n+            pass\n \n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m008",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error[empty]",
+    "tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error[fail]",
+    "tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error[nonsense]",
+    "tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error[overwrite]",
+    "tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error[plural-upper]",
+    "tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error[skip]",
+    "tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error_with_commands_kwarg"
+   ],
+   "line": 1747,
+   "mutated": "pass",
+   "original": "raise ValueError(\n                f\"Invalid value for 'on_duplicate': {on_duplicate!r}. Must be\"\n                \" one of 'replace', 'error' or 'ignore'.\"\n            )",
+   "path": "src/click/core.py",
+   "stub": true
+  },
+  {
+   "col": 18,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1747,3 +1747,3 @@\n             raise ValueError(\n-                f\"Invalid value for 'on_duplicate': {on_duplicate!r}. Must be\"\n+                f\"''{on_duplicate!r}. Must be\"\n                 \" one of 'replace', 'error' or 'ignore'.\"\n",
+   "equivalent": null,
+   "family": "constant_swap",
+   "id": "m009",
+   "killed": false,
+   "killed_by": [],
+   "line": 1748,
+   "mutated": "''",
+   "original": "Invalid value for 'on_duplicate': ",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 8,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1760,3 +1760,3 @@\n         #: .. versionadded:: 8.5.0\n-        self.on_duplicate = on_duplicate\n+        pass\n \n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m010",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_on_duplicate.py::test_r2_error_conflict_between_explicit_name_and_cmd_name",
+    "tests/test_factory_on_duplicate.py::test_r2_error_keeps_existing_command",
+    "tests/test_factory_on_duplicate.py::test_r2_error_raises_exact_message",
+    "tests/test_factory_on_duplicate.py::test_r2_error_uses_explicit_name_in_message",
+    "tests/test_factory_on_duplicate.py::test_r2_r3_r4_r6_random_sequences_match_model[mode-err]",
+    "tests/test_factory_on_duplicate.py::test_r2_r3_r4_r6_random_sequences_match_model[mode-ign]",
+    "tests/test_factory_on_duplicate.py::test_r2_r3_r4_r6_random_sequences_match_model[mode-rep]",
+    "tests/test_factory_on_duplicate.py::test_r3_ignore_keeps_first",
+    "tests/test_factory_on_duplicate.py::test_r3_ignore_with_explicit_name_and_invocation",
+    "tests/test_factory_on_duplicate.py::test_r5_command_decorator_error",
+    "tests/test_factory_on_duplicate.py::test_r5_command_decorator_error_name_from_function",
+    "tests/test_factory_on_duplicate.py::test_r5_command_decorator_ignore_keeps_first",
+    "tests/test_factory_on_duplicate.py::test_r5_command_then_group_conflict_error",
+    "tests/test_factory_on_duplicate.py::test_r5_group_decorator_error",
+    "tests/test_factory_on_duplicate.py::test_r5_group_decorator_ignore_keeps_first",
+    "tests/test_factory_on_duplicate.py::test_r6_decorators_replace_by_default",
+    "tests/test_factory_on_duplicate.py::test_r6_default_replaces",
+    "tests/test_factory_on_duplicate.py::test_r6_default_replaces_explicit_name"
+   ],
+   "line": 1761,
+   "mutated": "pass",
+   "original": "self.on_duplicate = on_duplicate",
+   "path": "src/click/core.py",
+   "stub": true
+  },
+  {
+   "col": 8,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1829,3 +1829,3 @@\n \n-        existing = self.commands.get(name)\n+        pass\n \n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m011",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_on_duplicate.py::test_r2_error_conflict_between_explicit_name_and_cmd_name",
+    "tests/test_factory_on_duplicate.py::test_r2_error_keeps_existing_command",
+    "tests/test_factory_on_duplicate.py::test_r2_error_raises_exact_message",
+    "tests/test_factory_on_duplicate.py::test_r2_error_uses_explicit_name_in_message",
+    "tests/test_factory_on_duplicate.py::test_r2_r3_r4_r6_random_sequences_match_model[mode-err]",
+    "tests/test_factory_on_duplicate.py::test_r2_r3_r4_r6_random_sequences_match_model[mode-ign]",
+    "tests/test_factory_on_duplicate.py::test_r2_r3_r4_r6_random_sequences_match_model[mode-rep]",
+    "tests/test_factory_on_duplicate.py::test_r3_ignore_keeps_first",
+    "tests/test_factory_on_duplicate.py::test_r3_ignore_with_explicit_name_and_invocation",
+    "tests/test_factory_on_duplicate.py::test_r4_same_object_explicit_name_is_noop[mode-err]",
+    "tests/test_factory_on_duplicate.py::test_r4_same_object_explicit_name_is_noop[mode-ign]",
+    "tests/test_factory_on_duplicate.py::test_r4_same_object_explicit_name_is_noop[mode-rep]",
+    "tests/test_factory_on_duplicate.py::test_r4_same_object_same_name_is_noop[mode-err]",
+    "tests/test_factory_on_duplicate.py::test_r4_same_object_same_name_is_noop[mode-ign]",
+    "tests/test_factory_on_duplicate.py::test_r4_same_object_same_name_is_noop[mode-rep]",
+    "tests/test_factory_on_duplicate.py::test_r4_same_object_under_different_names_is_not_duplicate",
+    "tests/test_factory_on_duplicate.py::test_r5_command_decorator_error",
+    "tests/test_factory_on_duplicate.py::test_r5_command_decorator_error_name_from_function",
+    "tests/test_factory_on_duplicate.py::test_r5_command_decorator_ignore_keeps_first",
+    "tests/test_factory_on_duplicate.py::test_r5_command_then_group_conflict_error",
+    "tests/test_factory_on_duplicate.py::test_r5_group_decorator_error",
+    "tests/test_factory_on_duplicate.py::test_r5_group_decorator_ignore_keeps_first",
+    "tests/test_factory_on_duplicate.py::test_r6_decorators_replace_by_default",
+    "tests/test_factory_on_duplicate.py::test_r6_default_replaces",
+    "tests/test_factory_on_duplicate.py::test_r6_default_replaces_explicit_name",
+    "tests/test_factory_on_duplicate.py::test_r7_new_names_work_default",
+    "tests/test_factory_on_duplicate.py::test_r7_new_names_work_with_invocation"
+   ],
+   "line": 1830,
+   "mutated": "pass",
+   "original": "existing = self.commands.get(name)",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 8,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1831,3 +1831,3 @@\n \n-        if existing is not None:\n+        if not existing is not None:\n             if existing is cmd:\n",
+   "equivalent": null,
+   "family": "boolean_negation",
+   "id": "m012",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_on_duplicate.py::test_r2_error_conflict_between_explicit_name_and_cmd_name",
+    "tests/test_factory_on_duplicate.py::test_r2_error_keeps_existing_command",
+    "tests/test_factory_on_duplicate.py::test_r2_error_raises_exact_message",
+    "tests/test_factory_on_duplicate.py::test_r2_error_uses_explicit_name_in_message",
+    "tests/test_factory_on_duplicate.py::test_r2_r3_r4_r6_random_sequences_match_model[mode-err]",
+    "tests/test_factory_on_duplicate.py::test_r2_r3_r4_r6_random_sequences_match_model[mode-ign]",
+    "tests/test_factory_on_duplicate.py::test_r3_ignore_keeps_first",
+    "tests/test_factory_on_duplicate.py::test_r3_ignore_with_explicit_name_and_invocation",
+    "tests/test_factory_on_duplicate.py::test_r4_same_object_explicit_name_is_noop[mode-err]",
+    "tests/test_factory_on_duplicate.py::test_r4_same_object_explicit_name_is_noop[mode-ign]",
+    "tests/test_factory_on_duplicate.py::test_r4_same_object_same_name_is_noop[mode-err]",
+    "tests/test_factory_on_duplicate.py::test_r4_same_object_same_name_is_noop[mode-ign]",
+    "tests/test_factory_on_duplicate.py::test_r4_same_object_under_different_names_is_not_duplicate",
+    "tests/test_factory_on_duplicate.py::test_r5_command_decorator_error",
+    "tests/test_factory_on_duplicate.py::test_r5_command_decorator_error_name_from_function",
+    "tests/test_factory_on_duplicate.py::test_r5_command_decorator_ignore_keeps_first",
+    "tests/test_factory_on_duplicate.py::test_r5_command_then_group_conflict_error",
+    "tests/test_factory_on_duplicate.py::test_r5_group_decorator_error",
+    "tests/test_factory_on_duplicate.py::test_r5_group_decorator_ignore_keeps_first"
+   ],
+   "line": 1832,
+   "mutated": "not existing is not None",
+   "original": "existing is not None",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 11,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1831,3 +1831,3 @@\n \n-        if existing is not None:\n+        if existing is None:\n             if existing is cmd:\n",
+   "equivalent": null,
+   "family": "comparison_flip",
+   "id": "m013",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_on_duplicate.py::test_r2_error_conflict_between_explicit_name_and_cmd_name",
+    "tests/test_factory_on_duplicate.py::test_r2_error_keeps_existing_command",
+    "tests/test_factory_on_duplicate.py::test_r2_error_raises_exact_message",
+    "tests/test_factory_on_duplicate.py::test_r2_error_uses_explicit_name_in_message",
+    "tests/test_factory_on_duplicate.py::test_r2_r3_r4_r6_random_sequences_match_model[mode-err]",
+    "tests/test_factory_on_duplicate.py::test_r2_r3_r4_r6_random_sequences_match_model[mode-ign]",
+    "tests/test_factory_on_duplicate.py::test_r3_ignore_keeps_first",
+    "tests/test_factory_on_duplicate.py::test_r3_ignore_with_explicit_name_and_invocation",
+    "tests/test_factory_on_duplicate.py::test_r4_same_object_explicit_name_is_noop[mode-err]",
+    "tests/test_factory_on_duplicate.py::test_r4_same_object_explicit_name_is_noop[mode-ign]",
+    "tests/test_factory_on_duplicate.py::test_r4_same_object_same_name_is_noop[mode-err]",
+    "tests/test_factory_on_duplicate.py::test_r4_same_object_same_name_is_noop[mode-ign]",
+    "tests/test_factory_on_duplicate.py::test_r4_same_object_under_different_names_is_not_duplicate",
+    "tests/test_factory_on_duplicate.py::test_r5_command_decorator_error",
+    "tests/test_factory_on_duplicate.py::test_r5_command_decorator_error_name_from_function",
+    "tests/test_factory_on_duplicate.py::test_r5_command_decorator_ignore_keeps_first",
+    "tests/test_factory_on_duplicate.py::test_r5_command_then_group_conflict_error",
+    "tests/test_factory_on_duplicate.py::test_r5_group_decorator_error",
+    "tests/test_factory_on_duplicate.py::test_r5_group_decorator_ignore_keeps_first"
+   ],
+   "line": 1832,
+   "mutated": "existing is None",
+   "original": "existing is not None",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 12,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1832,3 +1832,3 @@\n         if existing is not None:\n-            if existing is cmd:\n+            if not existing is cmd:\n                 return\n",
+   "equivalent": null,
+   "family": "boolean_negation",
+   "id": "m014",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_on_duplicate.py::test_r2_error_conflict_between_explicit_name_and_cmd_name",
+    "tests/test_factory_on_duplicate.py::test_r2_error_keeps_existing_command",
+    "tests/test_factory_on_duplicate.py::test_r2_error_raises_exact_message",
+    "tests/test_factory_on_duplicate.py::test_r2_error_uses_explicit_name_in_message",
+    "tests/test_factory_on_duplicate.py::test_r2_r3_r4_r6_random_sequences_match_model[mode-err]",
+    "tests/test_factory_on_duplicate.py::test_r2_r3_r4_r6_random_sequences_match_model[mode-rep]",
+    "tests/test_factory_on_duplicate.py::test_r4_same_object_explicit_name_is_noop[mode-err]",
+    "tests/test_factory_on_duplicate.py::test_r4_same_object_same_name_is_noop[mode-err]",
+    "tests/test_factory_on_duplicate.py::test_r5_command_decorator_error",
+    "tests/test_factory_on_duplicate.py::test_r5_command_decorator_error_name_from_function",
+    "tests/test_factory_on_duplicate.py::test_r5_command_then_group_conflict_error",
+    "tests/test_factory_on_duplicate.py::test_r5_group_decorator_error",
+    "tests/test_factory_on_duplicate.py::test_r6_decorators_replace_by_default",
+    "tests/test_factory_on_duplicate.py::test_r6_default_replaces",
+    "tests/test_factory_on_duplicate.py::test_r6_default_replaces_explicit_name"
+   ],
+   "line": 1833,
+   "mutated": "not existing is cmd",
+   "original": "existing is cmd",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 15,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1832,3 +1832,3 @@\n         if existing is not None:\n-            if existing is cmd:\n+            if existing is not cmd:\n                 return\n",
+   "equivalent": null,
+   "family": "comparison_flip",
+   "id": "m015",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_on_duplicate.py::test_r2_error_conflict_between_explicit_name_and_cmd_name",
+    "tests/test_factory_on_duplicate.py::test_r2_error_keeps_existing_command",
+    "tests/test_factory_on_duplicate.py::test_r2_error_raises_exact_message",
+    "tests/test_factory_on_duplicate.py::test_r2_error_uses_explicit_name_in_message",
+    "tests/test_factory_on_duplicate.py::test_r2_r3_r4_r6_random_sequences_match_model[mode-err]",
+    "tests/test_factory_on_duplicate.py::test_r2_r3_r4_r6_random_sequences_match_model[mode-rep]",
+    "tests/test_factory_on_duplicate.py::test_r4_same_object_explicit_name_is_noop[mode-err]",
+    "tests/test_factory_on_duplicate.py::test_r4_same_object_same_name_is_noop[mode-err]",
+    "tests/test_factory_on_duplicate.py::test_r5_command_decorator_error",
+    "tests/test_factory_on_duplicate.py::test_r5_command_decorator_error_name_from_function",
+    "tests/test_factory_on_duplicate.py::test_r5_command_then_group_conflict_error",
+    "tests/test_factory_on_duplicate.py::test_r5_group_decorator_error",
+    "tests/test_factory_on_duplicate.py::test_r6_decorators_replace_by_default",
+    "tests/test_factory_on_duplicate.py::test_r6_default_replaces",
+    "tests/test_factory_on_duplicate.py::test_r6_default_replaces_explicit_name"
+   ],
+   "line": 1833,
+   "mutated": "existing is not cmd",
+   "original": "existing is cmd",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 16,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1833,3 +1833,3 @@\n             if existing is cmd:\n-                return\n+                pass\n \n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m016",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_on_duplicate.py::test_r2_r3_r4_r6_random_sequences_match_model[mode-err]",
+    "tests/test_factory_on_duplicate.py::test_r4_same_object_explicit_name_is_noop[mode-err]",
+    "tests/test_factory_on_duplicate.py::test_r4_same_object_same_name_is_noop[mode-err]"
+   ],
+   "line": 1834,
+   "mutated": "pass",
+   "original": "return",
+   "path": "src/click/core.py",
+   "stub": true
+  },
+  {
+   "col": 12,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1835,3 +1835,3 @@\n \n-            if self.on_duplicate == \"error\":\n+            if not self.on_duplicate == 'error':\n                 raise ValueError(f\"Command {name!r} is already registered\")\n",
+   "equivalent": null,
+   "family": "boolean_negation",
+   "id": "m017",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_on_duplicate.py::test_r2_error_conflict_between_explicit_name_and_cmd_name",
+    "tests/test_factory_on_duplicate.py::test_r2_error_keeps_existing_command",
+    "tests/test_factory_on_duplicate.py::test_r2_error_raises_exact_message",
+    "tests/test_factory_on_duplicate.py::test_r2_error_uses_explicit_name_in_message",
+    "tests/test_factory_on_duplicate.py::test_r2_r3_r4_r6_random_sequences_match_model[mode-err]",
+    "tests/test_factory_on_duplicate.py::test_r2_r3_r4_r6_random_sequences_match_model[mode-ign]",
+    "tests/test_factory_on_duplicate.py::test_r2_r3_r4_r6_random_sequences_match_model[mode-rep]",
+    "tests/test_factory_on_duplicate.py::test_r3_ignore_keeps_first",
+    "tests/test_factory_on_duplicate.py::test_r3_ignore_with_explicit_name_and_invocation",
+    "tests/test_factory_on_duplicate.py::test_r5_command_decorator_error",
+    "tests/test_factory_on_duplicate.py::test_r5_command_decorator_error_name_from_function",
+    "tests/test_factory_on_duplicate.py::test_r5_command_decorator_ignore_keeps_first",
+    "tests/test_factory_on_duplicate.py::test_r5_command_then_group_conflict_error",
+    "tests/test_factory_on_duplicate.py::test_r5_group_decorator_error",
+    "tests/test_factory_on_duplicate.py::test_r5_group_decorator_ignore_keeps_first",
+    "tests/test_factory_on_duplicate.py::test_r6_decorators_replace_by_default",
+    "tests/test_factory_on_duplicate.py::test_r6_default_replaces",
+    "tests/test_factory_on_duplicate.py::test_r6_default_replaces_explicit_name"
+   ],
+   "line": 1836,
+   "mutated": "not self.on_duplicate == 'error'",
+   "original": "self.on_duplicate == \"error\"",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 15,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1835,3 +1835,3 @@\n \n-            if self.on_duplicate == \"error\":\n+            if self.on_duplicate != 'error':\n                 raise ValueError(f\"Command {name!r} is already registered\")\n",
+   "equivalent": null,
+   "family": "comparison_flip",
+   "id": "m018",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_on_duplicate.py::test_r2_error_conflict_between_explicit_name_and_cmd_name",
+    "tests/test_factory_on_duplicate.py::test_r2_error_keeps_existing_command",
+    "tests/test_factory_on_duplicate.py::test_r2_error_raises_exact_message",
+    "tests/test_factory_on_duplicate.py::test_r2_error_uses_explicit_name_in_message",
+    "tests/test_factory_on_duplicate.py::test_r2_r3_r4_r6_random_sequences_match_model[mode-err]",
+    "tests/test_factory_on_duplicate.py::test_r2_r3_r4_r6_random_sequences_match_model[mode-ign]",
+    "tests/test_factory_on_duplicate.py::test_r2_r3_r4_r6_random_sequences_match_model[mode-rep]",
+    "tests/test_factory_on_duplicate.py::test_r3_ignore_keeps_first",
+    "tests/test_factory_on_duplicate.py::test_r3_ignore_with_explicit_name_and_invocation",
+    "tests/test_factory_on_duplicate.py::test_r5_command_decorator_error",
+    "tests/test_factory_on_duplicate.py::test_r5_command_decorator_error_name_from_function",
+    "tests/test_factory_on_duplicate.py::test_r5_command_decorator_ignore_keeps_first",
+    "tests/test_factory_on_duplicate.py::test_r5_command_then_group_conflict_error",
+    "tests/test_factory_on_duplicate.py::test_r5_group_decorator_error",
+    "tests/test_factory_on_duplicate.py::test_r5_group_decorator_ignore_keeps_first",
+    "tests/test_factory_on_duplicate.py::test_r6_decorators_replace_by_default",
+    "tests/test_factory_on_duplicate.py::test_r6_default_replaces",
+    "tests/test_factory_on_duplicate.py::test_r6_default_replaces_explicit_name"
+   ],
+   "line": 1836,
+   "mutated": "self.on_duplicate != 'error'",
+   "original": "self.on_duplicate == \"error\"",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 36,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1835,3 +1835,3 @@\n \n-            if self.on_duplicate == \"error\":\n+            if self.on_duplicate == '':\n                 raise ValueError(f\"Command {name!r} is already registered\")\n",
+   "equivalent": null,
+   "family": "constant_swap",
+   "id": "m019",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_on_duplicate.py::test_r2_error_conflict_between_explicit_name_and_cmd_name",
+    "tests/test_factory_on_duplicate.py::test_r2_error_keeps_existing_command",
+    "tests/test_factory_on_duplicate.py::test_r2_error_raises_exact_message",
+    "tests/test_factory_on_duplicate.py::test_r2_error_uses_explicit_name_in_message",
+    "tests/test_factory_on_duplicate.py::test_r2_r3_r4_r6_random_sequences_match_model[mode-err]",
+    "tests/test_factory_on_duplicate.py::test_r5_command_decorator_error",
+    "tests/test_factory_on_duplicate.py::test_r5_command_decorator_error_name_from_function",
+    "tests/test_factory_on_duplicate.py::test_r5_command_then_group_conflict_error",
+    "tests/test_factory_on_duplicate.py::test_r5_group_decorator_error"
+   ],
+   "line": 1836,
+   "mutated": "''",
+   "original": "\"error\"",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 16,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1836,3 +1836,3 @@\n             if self.on_duplicate == \"error\":\n-                raise ValueError(f\"Command {name!r} is already registered\")\n+                raise RuntimeError(f'Command {name!r} is already registered')\n \n",
+   "equivalent": null,
+   "family": "exception_swap",
+   "id": "m020",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_on_duplicate.py::test_r2_error_conflict_between_explicit_name_and_cmd_name",
+    "tests/test_factory_on_duplicate.py::test_r2_error_keeps_existing_command",
+    "tests/test_factory_on_duplicate.py::test_r2_error_raises_exact_message",
+    "tests/test_factory_on_duplicate.py::test_r2_error_uses_explicit_name_in_message",
+    "tests/test_factory_on_duplicate.py::test_r2_r3_r4_r6_random_sequences_match_model[mode-err]",
+    "tests/test_factory_on_duplicate.py::test_r5_command_decorator_error",
+    "tests/test_factory_on_duplicate.py::test_r5_command_decorator_error_name_from_function",
+    "tests/test_factory_on_duplicate.py::test_r5_command_then_group_conflict_error",
+    "tests/test_factory_on_duplicate.py::test_r5_group_decorator_error"
+   ],
+   "line": 1837,
+   "mutated": "raise RuntimeError(f'Command {name!r} is already registered')",
+   "original": "raise ValueError(f\"Command {name!r} is already registered\")",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 16,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1836,3 +1836,3 @@\n             if self.on_duplicate == \"error\":\n-                raise ValueError(f\"Command {name!r} is already registered\")\n+                pass\n \n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m021",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_on_duplicate.py::test_r2_error_conflict_between_explicit_name_and_cmd_name",
+    "tests/test_factory_on_duplicate.py::test_r2_error_keeps_existing_command",
+    "tests/test_factory_on_duplicate.py::test_r2_error_raises_exact_message",
+    "tests/test_factory_on_duplicate.py::test_r2_error_uses_explicit_name_in_message",
+    "tests/test_factory_on_duplicate.py::test_r2_r3_r4_r6_random_sequences_match_model[mode-err]",
+    "tests/test_factory_on_duplicate.py::test_r5_command_decorator_error",
+    "tests/test_factory_on_duplicate.py::test_r5_command_decorator_error_name_from_function",
+    "tests/test_factory_on_duplicate.py::test_r5_command_then_group_conflict_error",
+    "tests/test_factory_on_duplicate.py::test_r5_group_decorator_error"
+   ],
+   "line": 1837,
+   "mutated": "pass",
+   "original": "raise ValueError(f\"Command {name!r} is already registered\")",
+   "path": "src/click/core.py",
+   "stub": true
+  },
+  {
+   "col": 35,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1836,3 +1836,3 @@\n             if self.on_duplicate == \"error\":\n-                raise ValueError(f\"Command {name!r} is already registered\")\n+                raise ValueError(f\"''{name!r} is already registered\")\n \n",
+   "equivalent": null,
+   "family": "constant_swap",
+   "id": "m022",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_on_duplicate.py::test_r2_error_conflict_between_explicit_name_and_cmd_name",
+    "tests/test_factory_on_duplicate.py::test_r2_error_raises_exact_message",
+    "tests/test_factory_on_duplicate.py::test_r2_error_uses_explicit_name_in_message",
+    "tests/test_factory_on_duplicate.py::test_r2_r3_r4_r6_random_sequences_match_model[mode-err]",
+    "tests/test_factory_on_duplicate.py::test_r5_command_decorator_error",
+    "tests/test_factory_on_duplicate.py::test_r5_command_decorator_error_name_from_function",
+    "tests/test_factory_on_duplicate.py::test_r5_group_decorator_error"
+   ],
+   "line": 1837,
+   "mutated": "''",
+   "original": "Command ",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 51,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1836,3 +1836,3 @@\n             if self.on_duplicate == \"error\":\n-                raise ValueError(f\"Command {name!r} is already registered\")\n+                raise ValueError(f\"Command {name!r}''\")\n \n",
+   "equivalent": null,
+   "family": "constant_swap",
+   "id": "m023",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_on_duplicate.py::test_r2_error_conflict_between_explicit_name_and_cmd_name",
+    "tests/test_factory_on_duplicate.py::test_r2_error_raises_exact_message",
+    "tests/test_factory_on_duplicate.py::test_r2_error_uses_explicit_name_in_message",
+    "tests/test_factory_on_duplicate.py::test_r2_r3_r4_r6_random_sequences_match_model[mode-err]",
+    "tests/test_factory_on_duplicate.py::test_r5_command_decorator_error",
+    "tests/test_factory_on_duplicate.py::test_r5_command_decorator_error_name_from_function",
+    "tests/test_factory_on_duplicate.py::test_r5_group_decorator_error"
+   ],
+   "line": 1837,
+   "mutated": "''",
+   "original": " is already registered",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 12,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1838,3 +1838,3 @@\n \n-            if self.on_duplicate == \"ignore\":\n+            if not self.on_duplicate == 'ignore':\n                 return\n",
+   "equivalent": null,
+   "family": "boolean_negation",
+   "id": "m024",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_on_duplicate.py::test_r2_r3_r4_r6_random_sequences_match_model[mode-ign]",
+    "tests/test_factory_on_duplicate.py::test_r2_r3_r4_r6_random_sequences_match_model[mode-rep]",
+    "tests/test_factory_on_duplicate.py::test_r3_ignore_keeps_first",
+    "tests/test_factory_on_duplicate.py::test_r3_ignore_with_explicit_name_and_invocation",
+    "tests/test_factory_on_duplicate.py::test_r5_command_decorator_ignore_keeps_first",
+    "tests/test_factory_on_duplicate.py::test_r5_group_decorator_ignore_keeps_first",
+    "tests/test_factory_on_duplicate.py::test_r6_decorators_replace_by_default",
+    "tests/test_factory_on_duplicate.py::test_r6_default_replaces",
+    "tests/test_factory_on_duplicate.py::test_r6_default_replaces_explicit_name"
+   ],
+   "line": 1839,
+   "mutated": "not self.on_duplicate == 'ignore'",
+   "original": "self.on_duplicate == \"ignore\"",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 15,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1838,3 +1838,3 @@\n \n-            if self.on_duplicate == \"ignore\":\n+            if self.on_duplicate != 'ignore':\n                 return\n",
+   "equivalent": null,
+   "family": "comparison_flip",
+   "id": "m025",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_on_duplicate.py::test_r2_r3_r4_r6_random_sequences_match_model[mode-ign]",
+    "tests/test_factory_on_duplicate.py::test_r2_r3_r4_r6_random_sequences_match_model[mode-rep]",
+    "tests/test_factory_on_duplicate.py::test_r3_ignore_keeps_first",
+    "tests/test_factory_on_duplicate.py::test_r3_ignore_with_explicit_name_and_invocation",
+    "tests/test_factory_on_duplicate.py::test_r5_command_decorator_ignore_keeps_first",
+    "tests/test_factory_on_duplicate.py::test_r5_group_decorator_ignore_keeps_first",
+    "tests/test_factory_on_duplicate.py::test_r6_decorators_replace_by_default",
+    "tests/test_factory_on_duplicate.py::test_r6_default_replaces",
+    "tests/test_factory_on_duplicate.py::test_r6_default_replaces_explicit_name"
+   ],
+   "line": 1839,
+   "mutated": "self.on_duplicate != 'ignore'",
+   "original": "self.on_duplicate == \"ignore\"",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 36,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1838,3 +1838,3 @@\n \n-            if self.on_duplicate == \"ignore\":\n+            if self.on_duplicate == '':\n                 return\n",
+   "equivalent": null,
+   "family": "constant_swap",
+   "id": "m026",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_on_duplicate.py::test_r2_r3_r4_r6_random_sequences_match_model[mode-ign]",
+    "tests/test_factory_on_duplicate.py::test_r3_ignore_keeps_first",
+    "tests/test_factory_on_duplicate.py::test_r3_ignore_with_explicit_name_and_invocation",
+    "tests/test_factory_on_duplicate.py::test_r5_command_decorator_ignore_keeps_first",
+    "tests/test_factory_on_duplicate.py::test_r5_group_decorator_ignore_keeps_first"
+   ],
+   "line": 1839,
+   "mutated": "''",
+   "original": "\"ignore\"",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 16,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1839,3 +1839,3 @@\n             if self.on_duplicate == \"ignore\":\n-                return\n+                pass\n \n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m027",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_on_duplicate.py::test_r2_r3_r4_r6_random_sequences_match_model[mode-ign]",
+    "tests/test_factory_on_duplicate.py::test_r3_ignore_keeps_first",
+    "tests/test_factory_on_duplicate.py::test_r3_ignore_with_explicit_name_and_invocation",
+    "tests/test_factory_on_duplicate.py::test_r5_command_decorator_ignore_keeps_first",
+    "tests/test_factory_on_duplicate.py::test_r5_group_decorator_ignore_keeps_first"
+   ],
+   "line": 1840,
+   "mutated": "pass",
+   "original": "return",
+   "path": "src/click/core.py",
+   "stub": true
+  },
+  {
+   "description": "Identity check dropped, so re-adding the same command raises under \"error\"",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1830,7 +1830,7 @@\n         existing = self.commands.get(name)\n \n         if existing is not None:\n-            if existing is cmd:\n+            if existing is cmd and self.on_duplicate != \"error\":\n                 return\n \n             if self.on_duplicate == \"error\":\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s001",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_on_duplicate.py::test_r2_r3_r4_r6_random_sequences_match_model[mode-err]",
+    "tests/test_factory_on_duplicate.py::test_r4_same_object_explicit_name_is_noop[mode-err]",
+    "tests/test_factory_on_duplicate.py::test_r4_same_object_same_name_is_noop[mode-err]"
+   ],
+   "line": 1833,
+   "mutated": "if existing is cmd and self.on_duplicate != \"error\":",
+   "original": "if existing is cmd:",
+   "path": "src/click/core.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "e8b70f89239836d840a671adbe7fe1298a360f4dd7e040845f197277750bec3b",
+     "triage_b": "b4219c6a433604911f038a85bd28695f4d4cd52e39537e9a31affded3b47ece5"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "With on_duplicate='error', adding the same Command object twice (g.add_command(c); g.add_command(c)) is a no-op in the original but raises ValueError in the mutant, violating R4."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "With on_duplicate='error', re-adding the same Command object under the same name is a no-op in the original (R4) but raises ValueError(\"Command 'a' is already registered\") in the mutant: `g = click.Group(on_duplicate='error'); c = click.Command('a'); g.add_command(c); g.add_command(c)` succeeds originally and raises in the mutant."
+     }
+    }
+   }
+  },
+  {
+   "description": "\"ignore\" mode replaces the existing command instead of keeping it",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1837,6 +1837,7 @@\n                 raise ValueError(f\"Command {name!r} is already registered\")\n \n             if self.on_duplicate == \"ignore\":\n+                self.commands[name] = cmd\n                 return\n \n         self.commands[name] = cmd\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s002",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_on_duplicate.py::test_r2_r3_r4_r6_random_sequences_match_model[mode-ign]",
+    "tests/test_factory_on_duplicate.py::test_r3_ignore_keeps_first",
+    "tests/test_factory_on_duplicate.py::test_r3_ignore_with_explicit_name_and_invocation",
+    "tests/test_factory_on_duplicate.py::test_r5_command_decorator_ignore_keeps_first",
+    "tests/test_factory_on_duplicate.py::test_r5_group_decorator_ignore_keeps_first"
+   ],
+   "line": 1840,
+   "mutated": "self.commands[name] = cmd",
+   "original": "",
+   "path": "src/click/core.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "7f3bcd06860aa55c3f0a94cafbad8a267bd0f489b933c67ac6c81a7a7d533a69",
+     "triage_b": "0d080cf84f33e46ae32097bfc7dbdd55f7d6d61c99db9b612b79a4d7c92d7686"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "With on_duplicate='ignore', adding Command('x') b after a different Command('x') a makes the mutant overwrite the registry with b, whereas the original keeps a (violates R3)."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "With on_duplicate='ignore', adding a different command under an existing name now overwrites the first command, since the mutant sets self.commands[name] = cmd before returning. For example, on click.Group(on_duplicate='ignore'), after add_command(click.Command('a')) and then add_command(c2) where c2 = click.Command('a'), the registry maps 'a' to c2 instead of the first command, violating R3."
+     }
+    }
+   }
+  },
+  {
+   "description": "Error message uses cmd.name instead of the explicit registered name",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1834,7 +1834,7 @@\n                 return\n \n             if self.on_duplicate == \"error\":\n-                raise ValueError(f\"Command {name!r} is already registered\")\n+                raise ValueError(f\"Command {cmd.name!r} is already registered\")\n \n             if self.on_duplicate == \"ignore\":\n                 return\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s003",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_on_duplicate.py::test_r2_error_uses_explicit_name_in_message",
+    "tests/test_factory_on_duplicate.py::test_r2_r3_r4_r6_random_sequences_match_model[mode-err]"
+   ],
+   "line": 1837,
+   "mutated": "raise ValueError(f\"Command {cmd.name!r} is already registered\")",
+   "original": "raise ValueError(f\"Command {name!r} is already registered\")",
+   "path": "src/click/core.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "9f69dbc320a658bc58b176c66927ab55ca40376a09920848d83b2a9145533c24",
+     "triage_b": "c78f0407a9e141963224b2d0a4be297dd6aef06c177051525ea2f9e2edcdbef5"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "With on_duplicate='error', adding Command('c') via add_command(cmd, name='b') when 'b' is already taken raises \"Command 'b' is already registered\" in the original but \"Command 'c' is already registered\" in the mutant."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "Register `click.Command('a')` under an explicit name, e.g. `g = click.Group(on_duplicate='error'); g.add_command(click.Command('a'), name='b'); g.add_command(click.Command('a'), name='b')`. The original raises `ValueError(\"Command 'b' is already registered\")`, but the mutant raises `ValueError(\"Command 'a' is already registered\")`."
+     }
+    }
+   }
+  },
+  {
+   "description": "Validation accepts a wrong value set (rejects \"ignore\")",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1743,7 +1743,7 @@\n     ) -> None:\n         super().__init__(name, **kwargs)\n \n-        if on_duplicate not in (\"replace\", \"error\", \"ignore\"):\n+        if on_duplicate not in (\"replace\", \"error\"):\n             raise ValueError(\n                 f\"Invalid value for 'on_duplicate': {on_duplicate!r}. Must be\"\n                 \" one of 'replace', 'error' or 'ignore'.\"\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s004",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_on_duplicate.py::test_r1_valid_values_accepted[mode-ign]",
+    "tests/test_factory_on_duplicate.py::test_r2_r3_r4_r6_random_sequences_match_model[mode-ign]",
+    "tests/test_factory_on_duplicate.py::test_r3_ignore_keeps_first",
+    "tests/test_factory_on_duplicate.py::test_r3_ignore_with_explicit_name_and_invocation",
+    "tests/test_factory_on_duplicate.py::test_r4_same_object_explicit_name_is_noop[mode-ign]",
+    "tests/test_factory_on_duplicate.py::test_r4_same_object_same_name_is_noop[mode-ign]",
+    "tests/test_factory_on_duplicate.py::test_r5_command_decorator_ignore_keeps_first",
+    "tests/test_factory_on_duplicate.py::test_r5_group_decorator_ignore_keeps_first"
+   ],
+   "line": 1746,
+   "mutated": "if on_duplicate not in (\"replace\", \"error\"):",
+   "original": "if on_duplicate not in (\"replace\", \"error\", \"ignore\"):",
+   "path": "src/click/core.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "d28e4d2f6497b676e7d3454f3662759ef398a49e73cc462fcdedba513b60e891",
+     "triage_b": "82677838bcb794aba17373c1ab935e44f52e77c8273d9da5f434f51a61e326a2"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "click.Group(on_duplicate='ignore') raises ValueError in the mutant but is valid and works in the original (R1/R3)."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "With the mutant, `click.Group(on_duplicate='ignore')` raises `ValueError` at construction, while the original accepts 'ignore' and constructs the group normally, so the input `on_duplicate='ignore'` tells them apart."
+     }
+    }
+   }
+  },
+  {
+   "description": "Existing lookup uses truthiness, so a falsy existing command (e.g. an empty Group with __len__-like falsy) is treated as absent; here, a Group with no commands is skipped",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1829,7 +1829,7 @@\n \n         existing = self.commands.get(name)\n \n-        if existing is not None:\n+        if existing is not None and name != cmd.name:\n             if existing is cmd:\n                 return\n \n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s005",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_on_duplicate.py::test_r2_error_conflict_between_explicit_name_and_cmd_name",
+    "tests/test_factory_on_duplicate.py::test_r2_error_keeps_existing_command",
+    "tests/test_factory_on_duplicate.py::test_r2_error_raises_exact_message",
+    "tests/test_factory_on_duplicate.py::test_r2_r3_r4_r6_random_sequences_match_model[mode-err]",
+    "tests/test_factory_on_duplicate.py::test_r2_r3_r4_r6_random_sequences_match_model[mode-ign]",
+    "tests/test_factory_on_duplicate.py::test_r3_ignore_keeps_first",
+    "tests/test_factory_on_duplicate.py::test_r5_command_decorator_error",
+    "tests/test_factory_on_duplicate.py::test_r5_command_decorator_error_name_from_function",
+    "tests/test_factory_on_duplicate.py::test_r5_command_decorator_ignore_keeps_first",
+    "tests/test_factory_on_duplicate.py::test_r5_command_then_group_conflict_error",
+    "tests/test_factory_on_duplicate.py::test_r5_group_decorator_error",
+    "tests/test_factory_on_duplicate.py::test_r5_group_decorator_ignore_keeps_first"
+   ],
+   "line": 1832,
+   "mutated": "if existing is not None and name != cmd.name:",
+   "original": "if existing is not None:",
+   "path": "src/click/core.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "a3e615e31e60d0c33c5261e96c627537e82e7f9790d4006c179eb69a5ddaef6a",
+     "triage_b": "4fcce2c00953eba68d48ddc084475392e0370d92f6fc94302518120bc2c46417"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "The mutant skips the duplicate check whenever the registered name equals cmd.name, which is the default case. With on_duplicate='error', adding click.Command('a') twice no longer raises ValueError. With 'ignore', the second command replaces the first instead of being dropped."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "With on_duplicate='error', adding click.Command('a') twice raises ValueError(\"Command 'a' is already registered\") in the original, but the mutant skips the duplicate check whenever name == cmd.name, so the second add silently replaces the first."
+     }
+    }
+   }
+  },
+  {
+   "description": "Error message loses quotes (uses str instead of repr)",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1834,7 +1834,7 @@\n                 return\n \n             if self.on_duplicate == \"error\":\n-                raise ValueError(f\"Command {name!r} is already registered\")\n+                raise ValueError(f\"Command {name} is already registered\")\n \n             if self.on_duplicate == \"ignore\":\n                 return\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s006",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_on_duplicate.py::test_r2_error_conflict_between_explicit_name_and_cmd_name",
+    "tests/test_factory_on_duplicate.py::test_r2_error_raises_exact_message",
+    "tests/test_factory_on_duplicate.py::test_r2_error_uses_explicit_name_in_message",
+    "tests/test_factory_on_duplicate.py::test_r2_r3_r4_r6_random_sequences_match_model[mode-err]",
+    "tests/test_factory_on_duplicate.py::test_r5_command_decorator_error",
+    "tests/test_factory_on_duplicate.py::test_r5_command_decorator_error_name_from_function",
+    "tests/test_factory_on_duplicate.py::test_r5_group_decorator_error"
+   ],
+   "line": 1837,
+   "mutated": "raise ValueError(f\"Command {name} is already registered\")",
+   "original": "raise ValueError(f\"Command {name!r} is already registered\")",
+   "path": "src/click/core.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "2cf11c478536cbcb796953732587d13099a8b7676aee09e989f10f284d33afb4",
+     "triage_b": "4baca314ceb6d56a5045dc6b68afecc0b7233c9c782306808564ccc805929113"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "With on_duplicate='error', adding Command('a') twice raises ValueError(\"Command 'a' is already registered\") in the original but \"Command a is already registered\" (no quotes) in the mutant, violating the exact message in R2."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant drops the `!r` in the error message, so `click.Group(on_duplicate='error')` with `add_command(click.Command('a'))` called twice raises `ValueError(\"Command a is already registered\")` instead of the required `ValueError(\"Command 'a' is already registered\")`, which is observable through the exception message."
+     }
+    }
+   }
+  },
+  {
+   "description": "Duplicate check happens only when the name equals the command's own name, via swapped name resolution (explicit name ignored for lookup)",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1827,7 +1827,7 @@\n             raise TypeError(\"Command has no name.\")\n         _check_nested_chain(self, name, cmd, register=True)\n \n-        existing = self.commands.get(name)\n+        existing = self.commands.get(cmd.name) if cmd.name else None\n \n         if existing is not None:\n             if existing is cmd:\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s007",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_on_duplicate.py::test_r2_error_uses_explicit_name_in_message",
+    "tests/test_factory_on_duplicate.py::test_r2_r3_r4_r6_random_sequences_match_model[mode-err]",
+    "tests/test_factory_on_duplicate.py::test_r2_r3_r4_r6_random_sequences_match_model[mode-ign]",
+    "tests/test_factory_on_duplicate.py::test_r2_r3_r4_r6_random_sequences_match_model[mode-rep]",
+    "tests/test_factory_on_duplicate.py::test_r3_ignore_with_explicit_name_and_invocation"
+   ],
+   "line": 1830,
+   "mutated": "existing = self.commands.get(cmd.name) if cmd.name else None",
+   "original": "existing = self.commands.get(name)",
+   "path": "src/click/core.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "371776cfd3dfced42173d14a9003935b886a18a948abfe662d604a911473891b",
+     "triage_b": "5800f889b26fe327e559757a5d80aa1f6c9244c98b0f13904f46f5fffe6d3a69"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "The mutant looks up an existing command by `cmd.name` instead of the registration `name`, so with `on_duplicate='error'`, `g.add_command(Command('a'), 'x'); g.add_command(Command('b'), 'x')` raises ValueError in the original but silently replaces the first command in the mutant."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant looks up `cmd.name` instead of the registration `name`. So with `on_duplicate='error'`, registering `click.Command('b')` explicitly under name `'a'` when `'a'` is already taken raises `ValueError(\"Command 'a' is already registered\")` in the original but silently overwrites `'a'` in the mutant."
+     }
+    }
+   }
+  },
+  {
+   "description": "Default on_duplicate is \"error\" instead of \"replace\"",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1738,7 +1738,7 @@\n         subcommand_metavar: str | None = None,\n         chain: bool = False,\n         result_callback: t.Callable[..., t.Any] | None = None,\n-        on_duplicate: str = \"replace\",\n+        on_duplicate: str = \"error\",\n         **kwargs: t.Any,\n     ) -> None:\n         super().__init__(name, **kwargs)\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s008",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_on_duplicate.py::test_r6_decorators_replace_by_default",
+    "tests/test_factory_on_duplicate.py::test_r6_default_replaces",
+    "tests/test_factory_on_duplicate.py::test_r6_default_replaces_explicit_name"
+   ],
+   "line": 1741,
+   "mutated": "on_duplicate: str = \"error\",",
+   "original": "on_duplicate: str = \"replace\",",
+   "path": "src/click/core.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "175b0f39124283c1067d64174817d9a13e9a30dbc469a746166c92999f697e21",
+     "triage_b": "7547cf282fe23820dd0119f309ab72bd10dd966f4be45703adfaf97fc0b8f1ed"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "The default changed from 'replace' to 'error', so `click.Group()` with two different commands named 'a' added in sequence replaces silently in the original but raises ValueError in the mutant."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant changes the default to `on_duplicate=\"error\"`, so `click.Group()` with no argument raises on a duplicate: `g = click.Group(); g.add_command(click.Command('a')); g.add_command(click.Command('a'))` raises `ValueError` under the mutant, while the original silently replaces the first command, as R6 requires."
+     }
+    }
+   }
+  }
+ ],
+ "provenance": {
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "generated_by": "live",
+  "inputs": {
+   "semantic/s001.py": "4f76db52d35445748414a545aa4c2c6565f7a410c2227fab5916f95c662376a3",
+   "semantic/s002.py": "d0e75427efa65577fe658a1469a46b12d01ed8d1d2efe8488f4c7650e708b59b",
+   "semantic/s003.py": "8296cba368675595b026bfd206db40e342d4b93ef167a910a9a0b7954709d12f",
+   "semantic/s004.py": "28dec46f229d45695a5dada55a2f5548610be2ffafe1161e49b3a82acd40a66b",
+   "semantic/s005.py": "10072a2690e2e2f017092976731ba5c8405a0d9a080d9507be96b68098834ca3",
+   "semantic/s006.py": "e4cec40ab940d0d6229e4f8dafc02504594a8b151600157ffb50d65896c5f59a",
+   "semantic/s007.py": "d764948efcb7526ed658f771869bf634bcaf6c61372998129d4f9749ee6b29e2",
+   "semantic/s008.py": "1d3b0accecf9cdf3bb4453a826b1d2ba3b6aad87d027f21272ed0aa4e15045eb",
+   "semantic/semantic.json": "c399432fcbe1d667e38d9b1b8dd4eb16bb4b62049d0ea9f3f528b26c69f7ec88"
+  },
+  "package": "duplicate-command-name-detection-in-group",
+  "package_sha256": "c19d7d9768069e07cd5d5bf60b35e02426f8fcf515b7552f4b9ebc0bf2713752"
+ }
+}

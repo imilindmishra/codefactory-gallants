@@ -1,0 +1,116 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..fbf94ab 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -125,6 +125,70 @@ def batch(iterable: cabc.Iterable[V], batch_size: int) -> list[tuple[V, ...]]:
+     return list(zip(*repeat(iter(iterable), batch_size), strict=False))
+ 
+ 
++def _find_envvar_name(ctx: Context, param: Parameter) -> str | None:
++    """Return the name of the environment variable that supplied the value
++    of ``param``, which is the first one with a non-empty value.
++    """
++    envvar = getattr(param, "envvar", None)
++
++    if envvar is None:
++        names: list[str] = []
++    elif isinstance(envvar, str):
++        names = [envvar]
++    else:
++        names = list(envvar)
++
++    for name in names:
++        if os.environ.get(name):
++            return name
++
++    if (
++        isinstance(param, Option)
++        and param.allow_from_autoenv
++        and ctx.auto_envvar_prefix is not None
++        and param.name is not None
++    ):
++        name = f"{ctx.auto_envvar_prefix}_{param.name.upper()}"
++
++        if os.environ.get(name):
++            return name
++
++    return None
++
++
++def _annotate_environment_source(error: BadParameter, ctx: Context) -> None:
++    """Mention the environment variable in the parameter hint of a
++    :exc:`BadParameter` if the value came from the environment.
++    """
++    param = error.param
++
++    if (
++        isinstance(error, MissingParameter)
++        or param is None
++        or getattr(error, "_environment_annotated", False)
++        or param.name is None
++        or isinstance(param.type, types.BoolParamType)
++        or ctx.get_parameter_source(param.name) is not ParameterSource.ENVIRONMENT
++    ):
++        return
++
++    name = _find_envvar_name(ctx, param)
++
++    if name is None:
++        return
++
++    hint = error.param_hint
++
++    if hint is None:
++        hint = param.get_error_hint(ctx)
++    elif not isinstance(hint, str):
++        hint = " / ".join(repr(x) for x in hint)
++
++    annotation = _("(from environment variable {name})").format(name=name)
++    error.param_hint = f"{hint} {annotation}"
++    error._environment_annotated = True  # type: ignore[attr-defined]
++
++
+ @contextmanager
+ def augment_usage_errors(
+     ctx: Context, param: Parameter | None = None
+@@ -137,6 +201,7 @@ def augment_usage_errors(
+             e.ctx = ctx
+         if param is not None and e.param is None:
+             e.param = param
++        _annotate_environment_source(e, ctx)
+         raise
+     except UsageError as e:
+         if e.ctx is None:
+@@ -2674,7 +2739,7 @@ class Parameter(ABC):
+             unset_keys = {k: None for k, v in ctx.params.items() if v is UNSET}
+             # No UNSET values, call the callback as usual.
+             if not unset_keys:
+-                value = self.callback(ctx, self, value)
++                value = self._call_callback(ctx, value)
+ 
+             # Legacy case: provide a temporarily manipulated context to the callback to
+             # hide UNSET values as None.
+@@ -2685,7 +2750,7 @@ class Parameter(ABC):
+                     # Update the context parameters to replace UNSET with None.
+                     ctx.params.update(unset_keys)
+                     # Feed these fake context parameters to the callback.
+-                    value = self.callback(ctx, self, value)
++                    value = self._call_callback(ctx, value)
+                     # Restore the UNSET values in the context parameters.
+                     ctx.params.update(
+                         {
+@@ -2699,6 +2764,14 @@ class Parameter(ABC):
+ 
+         return value
+ 
++    def _call_callback(self, ctx: Context, value: t.Any) -> t.Any:
++        try:
++            return self.callback(ctx, self, value)  # type: ignore[misc]
++        except BadParameter as e:
++            if isinstance(self, Option):
++                e._environment_annotated = True  # type: ignore[attr-defined]
++            raise
++
+     def resolve_envvar_value(self, ctx: Context) -> str | None:
+         """Returns the value found in the environment variable(s) attached to this
+         parameter.

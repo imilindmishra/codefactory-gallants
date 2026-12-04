@@ -1,0 +1,341 @@
+{
+ "provenance": {
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "generated_by": "live",
+  "package": "reveal-hidden-commands-and-options-via-context-s",
+  "package_sha256": "c7e9fc942c2ed191c0184ea18acb5ac5c560f95da5bee1e82e0787e2050b3a04"
+ },
+ "tests": {
+  "tests/test_factory_show_hidden_context.py::test_r1_context_accepts_flag_true": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'show_hidden'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_show_hidden_context.py::test_r1_context_default_is_none": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'Context' object has no attribute 'show_hidden'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_show_hidden_context.py::test_r1_context_stores_false": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'show_hidden'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_show_hidden_context.py::test_r1_settings_dict_on_command[false]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'show_hidden'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_show_hidden_context.py::test_r1_settings_dict_on_command[true]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'show_hidden'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_show_hidden_context.py::test_r1_settings_dict_on_group": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'show_hidden'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_show_hidden_context.py::test_r2_child_inherits_false": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'show_hidden'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_show_hidden_context.py::test_r2_child_inherits_true": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'show_hidden'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_show_hidden_context.py::test_r2_child_without_parent_value_is_none": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'Context' object has no attribute 'show_hidden'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_show_hidden_context.py::test_r2_explicit_child_overrides[false-over-true]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'show_hidden'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_show_hidden_context.py::test_r2_explicit_child_overrides[none-then-false]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'show_hidden'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_show_hidden_context.py::test_r2_explicit_child_overrides[none-then-true]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'show_hidden'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_show_hidden_context.py::test_r2_explicit_child_overrides[true-over-false]": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'show_hidden'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_show_hidden_context.py::test_r2_grandchild_inherits_through_chain": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'show_hidden'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_show_hidden_context.py::test_r2_middle_override_propagates_down": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Context.__init__() got an unexpected keyword argument 'show_hidden'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_show_hidden_context.py::test_r2_subcommand_context_in_real_invocation": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: ",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_show_hidden_context.py::test_r2_subcommand_setting_overrides_group_in_invocation": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: ",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_show_hidden_help.py::test_r3_group_with_only_hidden_commands_shows_section": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: ",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_show_hidden_help.py::test_r3_hidden_command_listed_with_marker": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: ",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_show_hidden_help.py::test_r3_hidden_command_with_empty_help_marked": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: ",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_show_hidden_help.py::test_r3_inherited_by_nested_group_help": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: ",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_show_hidden_help.py::test_r3_property_random_commands": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: ",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_show_hidden_help.py::test_r3_visible_command_has_no_suffix": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: ",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_show_hidden_help.py::test_r4_arguments_not_listed_as_options": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: ",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_show_hidden_help.py::test_r4_hidden_option_listed_with_marker": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: ",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_show_hidden_help.py::test_r4_hidden_option_without_help": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: ",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_show_hidden_help.py::test_r4_inherited_by_subcommand_help": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: ",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_show_hidden_help.py::test_r4_marker_after_default_info": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: ",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_show_hidden_help.py::test_r4_marker_after_envvar_info": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: ",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_show_hidden_help.py::test_r4_visible_options_unmarked": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: ",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  }
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "messages": [
+  {
+   "content": "A change to the Python library `click` was implemented, then mutated. The mutant below\npassed every test of the task. Decide whether it is EQUIVALENT: no caller following the\ninstruction could ever observe a difference from the original (same results, same exceptions,\nsame output, for every input the instruction allows). If any such input behaves differently,\nit is NOT equivalent; say which input.\n\nReply with one JSON object only: {\"equivalent\": true or false, \"reason\": \"<one sentence; for\nfalse, the input that tells them apart>\"}\n\n## Instruction\n# Add `leave` option to `progressbar()` to erase the bar on completion\n\nToday, when a `click.progressbar()` context exits, the final rendered bar line stays on screen and a newline is written after it (only when the bar is visible and the output is a TTY). There is no way to make a transient bar disappear once the work is done.\n\nAdd a keyword-only parameter `leave` to `click.progressbar()`, and to the `ProgressBar` class it constructs. When `leave=False`, the bar line is erased when the progress bar finishes instead of being left behind.\n\n## Requirements\n\n- **R1 (NEW).** `click.progressbar()` accepts a keyword-only parameter `leave: bool = True`.\n  It must be accepted in every call form (both the `iterable` and the `length` forms, including the typing overloads) and passed through to the underlying `ProgressBar`.\n  Example: `click.progressbar(length=3, leave=False)`.\n\n- **R2 (NEW).** With `leave=False`, a visible bar on a TTY must, on exiting the `with` block, write exactly this to the bar's output file:\n  a carriage return (`\\r`), then as many spaces as the width of the last rendered bar line, then another `\\r`.\n  No trailing newline is written, and the terminal cursor must not be left hidden.\n\n- **R3 (NEW).** With `leave=False`, if an exception is raised inside the `with` block, the bar line is still erased as in R2, and the exception propagates unchanged.\n\n- **R4 (NEW).** With `leave=False`, when the output file is not a TTY, or when `hidden=True`, nothing extra is written on exit. There is no erase sequence, no spaces and no newline. Output is identical to what `leave=True` produces in the same situation.\n\n- **R5 (PRESERVED).** With `leave=True` (the default), or when `leave` is omitted, the exit behaviour is unchanged. The final bar line remains and the existing end-of-bar output, including the trailing newline, is written when the bar is visible and on a TTY.\n\n- **R6 (PRESERVED).** All other existing `progressbar()` parameters, their defaults and their rendering behaviour are unchanged. `leave` is the only new parameter, and it does not alter how the bar is rendered while in progress.\n\n\n## The mutation (unified diff against the correct implementation)\n--- a/src/click/_termui_impl.py\n+++ b/src/click/_termui_impl.py\n@@ -161,7 +161,7 @@\n                 last_line = last_line[len(BEFORE_BAR) :]\n \n             # Show the cursor again, then erase the bar line in place.\n-            self.file.write(f\"\\033[?25h\\r{' ' * term_len(last_line)}\\r\")\n+            self.file.write(f\"\\r{' ' * term_len(last_line)}\\r\")\n             self.file.flush()\n             return\n \n\n",
+   "role": "user"
+  }
+ ],
+ "model": "claude-sonnet-5-5",
+ "params": {
+  "max_tokens": 8000
+ },
+ "role": "triage_a",
+ "text": "{\"equivalent\": false, \"reason\": \"With leave=False on a TTY, the original writes the show-cursor escape \\\\033[?25h before the erase, but the mutant drops it, so the cursor hidden by BEFORE_BAR stays hidden, which R2 forbids and which shows up in the output.\"}",
+ "usage": {
+  "completion_tokens": 913,
+  "prompt_tokens": 1130,
+  "total_tokens": 2043
+ }
+}

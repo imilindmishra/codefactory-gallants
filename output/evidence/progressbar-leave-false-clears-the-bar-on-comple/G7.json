@@ -1,0 +1,73 @@
+{
+ "checks": {
+  "baseline_passes": {
+   "detail": {},
+   "pass": true
+  },
+  "every_new_test_function_fails_a_stub": {
+   "detail": {},
+   "pass": true
+  },
+  "mutants_generated": {
+   "detail": {
+    "equivalent": 0,
+    "total": 26
+   },
+   "pass": true
+  },
+  "triaged_kill_rate_meets_threshold": {
+   "detail": {
+    "equivalent": 0,
+    "killed": 23,
+    "raw": 0.8846,
+    "survivors": [
+     {
+      "diff": "--- a/src/click/_termui_impl.py\n+++ b/src/click/_termui_impl.py\n@@ -62,3 +62,3 @@\n         *,\n-        leave: bool = True,\n+        leave: bool = False,\n     ) -> None:\n",
+      "family": "constant_swap",
+      "id": "m001",
+      "line": 63
+     },
+     {
+      "diff": "--- a/src/click/_termui_impl.py\n+++ b/src/click/_termui_impl.py\n@@ -157,3 +157,3 @@\n         if not self.leave:\n-            last_line = self._last_line or \"\"\n+            last_line = self._last_line or 'x'\n \n",
+      "family": "constant_swap",
+      "id": "m007",
+      "line": 158
+     },
+     {
+      "diff": "--- a/src/click/_termui_impl.py\n+++ b/src/click/_termui_impl.py\n@@ -164,3 +164,3 @@\n             self.file.write(f\"\\033[?25h\\r{' ' * term_len(last_line)}\\r\")\n-            self.file.flush()\n+            pass\n             return\n",
+      "family": "statement_deletion",
+      "id": "m014",
+      "line": 165
+     }
+    ],
+    "total": 26,
+    "triaged": 0.8846
+   },
+   "pass": false
+  }
+ },
+ "gate": "G7",
+ "pass": false,
+ "provenance": {
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "generated_by": "live",
+  "inputs": {
+   "semantic/s001.py": "0b041248190f7337abda0ef75b7ff5bf0613c632ef8cf93a0d0b18ac864c87b3",
+   "semantic/s002.py": "c000c11f02ccc718679c6b5e9fb26031bb2e0a16657b559ead5476b68c85db1f",
+   "semantic/s003.py": "cdaf0793bdc2d0ff02169b5a78dc6e3dff3f2134e8bacb20d6388c80d8d0f14d",
+   "semantic/s004.py": "5d1af803190616562b69b71abb8f89eff44e6f409e5df008bed0d33debc92b23",
+   "semantic/s005.py": "4d20805e67c55d5853f56a9241b5a64376de7e637a983c1c4cd99ea05f63da43",
+   "semantic/s006.py": "bffc957f10d3b803a7ccf171ae0082a38410909330be5d442a5cfb29a9d45c37",
+   "semantic/s007.py": "f8e2f68a9c85f5ed444e8d4b733a05e45783577e88f341848b5faf7bffd04f54",
+   "semantic/s008.py": "a089b803758cf9c3281fc441018ca0f217e3252c756493d87ce1d878a9bdc3ca",
+   "semantic/semantic.json": "cfdc273d24afae7f35296ae89b0bdc0897c3415347045575c4224a513d0a092d"
+  },
+  "package": "progressbar-leave-false-clears-the-bar-on-comple",
+  "package_sha256": "4240ba984c28158ae5fb2fd49ab6e7ff5dd4f83d5920ca15eda11e98e596d413"
+ },
+ "scores": {
+  "raw": 0.8846,
+  "triaged": 0.8846
+ }
+}

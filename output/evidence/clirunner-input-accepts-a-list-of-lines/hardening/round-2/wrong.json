@@ -1,0 +1,110 @@
+{
+ "provenance": {
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "generated_by": "live",
+  "package": "clirunner-input-accepts-a-list-of-lines",
+  "package_sha256": "b9bd01cb93ff0c53c53475494446e50ef62909dd65ea966a6b640a2cf64c2a31"
+ },
+ "results": {
+  "R1": {
+   "attempts": [
+    {
+     "cache_key": "d0ddb03d1486fee060aa854b4d8a25f688a5c16a7521c54038e412fe8173a53c",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R1\": {\"tests/test_factory_input_lines.py::test_r2_items_joined_with_single_lf[three-items]\": \"failed\", \"tests/test_factory_input_lines.py::test_r2_r3_r4_random_items_property\": \"failed\", \"tests/test_factory_input_lines.py::test_r4_mixed_items_utf8\": \"failed\", \"tests/test_factory_input_lines.py::test_r5_empty_container_is_empty_stdin[empty-immutable]\": \"failed\"}}"
+     ]
+    },
+    {
+     "cache_key": "22a6b8addeefb93b972c48725cda06de530c2765a77a81985cafcbfa0c3b19f9",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R1\": {\"tests/test_factory_input_lines.py::test_r2_last_prompt_gets_answer_not_eof\": \"failed\", \"tests/test_factory_input_lines.py::test_r3_invoke_with_newline_terminated_items\": \"failed\", \"tests/test_factory_input_lines.py::test_r4_invoke_mixed_items\": \"failed\", \"tests/test_factory_input_lines.py::test_r4_runner_encoding_used_for_text_items\": \"failed\", \"tests/test_factory_input_lines.py::test_r5_invoke_behaves_like_absent_input\": \"failed\", \"tests/test_factory_input_lines.py::test_r5_isolation_stdin_empty\": \"failed\"}}"
+     ]
+    },
+    {
+     "cache_key": "524b7c229495146dee718dd8ce3ff79565d39fb213eb64293f626545f1eca40b",
+     "problems": [
+      "each_wrong_patch_is_caught_by_its_requirement: {\"R1\": {\"its_tests\": {\"tests/test_factory_input_lines.py::test_r1_each_item_is_one_line\": \"passed\", \"tests/test_factory_input_lines.py::test_r1_invoke_accepts_raw_items\": \"passed\", \"tests/test_factory_input_lines.py::test_r1_invoke_answers_prompts_in_order[immutable-seq]\": \"passed\", \"tests/test_factory_input_lines.py::test_r1_invoke_answers_prompts_in_order[mutable-seq]\": \"passed\", \"tests/test_factory_input_lines.py::test_r1_isolation_accepts_sequences\": \"passed\"}, \"reward\": 0.7878787878787878}}",
+      "each_wrong_patch_breaks_only_its_requirement: {\"R1\": {\"tests/test_factory_input_lines.py::test_r2_items_joined_with_single_lf[single-item]\": \"failed\", \"tests/test_factory_input_lines.py::test_r2_r3_r4_random_items_property\": \"failed\", \"tests/test_factory_input_lines.py::test_r4_make_input_stream_encoding_argument\": \"failed\", \"tests/test_factory_input_lines.py::test_r5_empty_container_is_empty_stdin[empty-immutable]\": \"failed\", \"tests/test_factory_input_lines.py::test_r5_empty_container_is_empty_stdin[empty-mutable]\": \"failed\", \"tests/test_factory_input_lines.py::test_r5_isolation_stdin_empty\": \"failed\", \"tests/test_factory_input_lines.py:"
+     ]
+    }
+   ],
+   "ok": false,
+   "problems": [
+    "each_wrong_patch_is_caught_by_its_requirement: {\"R1\": {\"its_tests\": {\"tests/test_factory_input_lines.py::test_r1_each_item_is_one_line\": \"passed\", \"tests/test_factory_input_lines.py::test_r1_invoke_accepts_raw_items\": \"passed\", \"tests/test_factory_input_lines.py::test_r1_invoke_answers_prompts_in_order[immutable-seq]\": \"passed\", \"tests/test_factory_input_lines.py::test_r1_invoke_answers_prompts_in_order[mutable-seq]\": \"passed\", \"tests/test_factory_input_lines.py::test_r1_isolation_accepts_sequences\": \"passed\"}, \"reward\": 0.7878787878787878}}",
+    "each_wrong_patch_breaks_only_its_requirement: {\"R1\": {\"tests/test_factory_input_lines.py::test_r2_items_joined_with_single_lf[single-item]\": \"failed\", \"tests/test_factory_input_lines.py::test_r2_r3_r4_random_items_property\": \"failed\", \"tests/test_factory_input_lines.py::test_r4_make_input_stream_encoding_argument\": \"failed\", \"tests/test_factory_input_lines.py::test_r5_empty_container_is_empty_stdin[empty-immutable]\": \"failed\", \"tests/test_factory_input_lines.py::test_r5_empty_container_is_empty_stdin[empty-mutable]\": \"failed\", \"tests/test_factory_input_lines.py::test_r5_isolation_stdin_empty\": \"failed\", \"tests/test_factory_input_lines.py:"
+   ],
+   "requirement": "R1"
+  },
+  "R2": {
+   "attempts": [
+    {
+     "cache_key": "5ace9b2f1aab8608d51eb9fb01b41eaaf97d0e23a0695821c988ee95c22cd977",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R2\": {\"tests/test_factory_input_lines.py::test_r1_each_item_is_one_line\": \"failed\", \"tests/test_factory_input_lines.py::test_r1_isolation_accepts_sequences\": \"failed\", \"tests/test_factory_input_lines.py::test_r3_existing_newline_not_doubled[lone-newline]\": \"failed\", \"tests/test_factory_input_lines.py::test_r3_existing_newline_not_doubled[raw-double-newline]\": \"failed\", \"tests/test_factory_input_lines.py::test_r3_existing_newline_not_doubled[raw-first]\": \"failed\", \"tests/test_factory_input_lines.py::test_r3_existing_newline_not_doubled[text-crlf-item]\": \"failed\", \"tests/test_factory_input_lin"
+     ]
+    },
+    {
+     "cache_key": "7db5e48ddd214430fa1ddaaf26c1b8e9445a53ba53d6b3cf58ad04ec9e6e6275",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R2.patch",
+   "patch_sha256": "9920ca57e543f92f6326d6f80c11a51d1293e930660e5e628becf4ea06327248",
+   "requirement": "R2"
+  },
+  "R3": {
+   "attempts": [
+    {
+     "cache_key": "56b6d679f25e9345d33d6b077c7fd932b52f11b59f878e38c6dd735e07abc3d9",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R3\": {\"tests/test_factory_input_lines.py::test_r2_r3_r4_random_items_property\": \"failed\"}}"
+     ]
+    },
+    {
+     "cache_key": "1bfc13792d9627129619c68714c7dd305d1c7e18f4279cfd5332b053bcccc312",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R3\": {\"tests/test_factory_input_lines.py::test_r2_r3_r4_random_items_property\": \"failed\"}}"
+     ]
+    },
+    {
+     "cache_key": "eb4cb4bc85de576d9b844ffbb24964e4cf7d5ba30f686c24b36ee489a391a94b",
+     "problems": [
+      "each_wrong_patch_is_caught_by_its_requirement: {\"R3\": {\"its_tests\": {\"tests/test_factory_input_lines.py::test_r3_existing_newline_not_doubled[lone-newline]\": \"passed\", \"tests/test_factory_input_lines.py::test_r3_existing_newline_not_doubled[mixed]\": \"passed\", \"tests/test_factory_input_lines.py::test_r3_existing_newline_not_doubled[raw-double-newline]\": \"passed\", \"tests/test_factory_input_lines.py::test_r3_existing_newline_not_doubled[raw-first]\": \"passed\", \"tests/test_factory_input_lines.py::test_r3_existing_newline_not_doubled[raw-last]\": \"passed\", \"tests/test_factory_input_lines.py::test_r3_existing_newline_not_doubled[text-crlf-item]\": "
+     ]
+    }
+   ],
+   "ok": false,
+   "problems": [
+    "each_wrong_patch_is_caught_by_its_requirement: {\"R3\": {\"its_tests\": {\"tests/test_factory_input_lines.py::test_r3_existing_newline_not_doubled[lone-newline]\": \"passed\", \"tests/test_factory_input_lines.py::test_r3_existing_newline_not_doubled[mixed]\": \"passed\", \"tests/test_factory_input_lines.py::test_r3_existing_newline_not_doubled[raw-double-newline]\": \"passed\", \"tests/test_factory_input_lines.py::test_r3_existing_newline_not_doubled[raw-first]\": \"passed\", \"tests/test_factory_input_lines.py::test_r3_existing_newline_not_doubled[raw-last]\": \"passed\", \"tests/test_factory_input_lines.py::test_r3_existing_newline_not_doubled[text-crlf-item]\": "
+   ],
+   "requirement": "R3"
+  },
+  "R4": {
+   "attempts": [
+    {
+     "cache_key": "2988492bbbb84a157a5f4080827d47590d0ad7717121e0bca049b42b2301820f",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R4.patch",
+   "patch_sha256": "ac02aa89929773438e19102d789cd77514aff85e8f8ce50008682ef70a731b1c",
+   "requirement": "R4"
+  },
+  "R5": {
+   "attempts": [
+    {
+     "cache_key": "03b8d7198a4c360029276a63709ee8b7f9258a8b82e1da9c86896ef45857d832",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R5.patch",
+   "patch_sha256": "64110db76466ba56186db1980d5dff9e82e4c8063b05ae01090bd8efa809f00b",
+   "requirement": "R5"
+  }
+ },
+ "runner": "live"
+}

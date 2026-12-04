@@ -1,0 +1,317 @@
+{
+ "agent": "nop",
+ "collection_errors": [],
+ "exception": null,
+ "fail_to_pass": {
+  "tests/test_factory_hex_colors.py::test_r1_hex_fg_and_bg_together_with_ordering": {
+   "kind": "assertion",
+   "message": "AssertionError: unexpected ValueError: Unknown color '#0a0b0c'",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_hex_colors.py::test_r1_hex_through_secho": {
+   "kind": "assertion",
+   "message": "AssertionError: unexpected ValueError: Unknown color '#10a0f0'",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_hex_colors.py::test_r1_six_digit_hex_equals_tuple[black-bg]": {
+   "kind": "assertion",
+   "message": "AssertionError: unexpected ValueError: Unknown color '#000000'",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_hex_colors.py::test_r1_six_digit_hex_equals_tuple[black-fg]": {
+   "kind": "assertion",
+   "message": "AssertionError: unexpected ValueError: Unknown color '#000000'",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_hex_colors.py::test_r1_six_digit_hex_equals_tuple[edges-bg]": {
+   "kind": "assertion",
+   "message": "AssertionError: unexpected ValueError: Unknown color '#7f8001'",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_hex_colors.py::test_r1_six_digit_hex_equals_tuple[edges-fg]": {
+   "kind": "assertion",
+   "message": "AssertionError: unexpected ValueError: Unknown color '#7f8001'",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_hex_colors.py::test_r1_six_digit_hex_equals_tuple[mixed-bg]": {
+   "kind": "assertion",
+   "message": "AssertionError: unexpected ValueError: Unknown color '#10a0f0'",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_hex_colors.py::test_r1_six_digit_hex_equals_tuple[mixed-fg]": {
+   "kind": "assertion",
+   "message": "AssertionError: unexpected ValueError: Unknown color '#10a0f0'",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_hex_colors.py::test_r1_six_digit_hex_equals_tuple[white-bg]": {
+   "kind": "assertion",
+   "message": "AssertionError: unexpected ValueError: Unknown color '#ffffff'",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_hex_colors.py::test_r1_six_digit_hex_equals_tuple[white-fg]": {
+   "kind": "assertion",
+   "message": "AssertionError: unexpected ValueError: Unknown color '#ffffff'",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_hex_colors.py::test_r1_six_digit_hex_exact_output": {
+   "kind": "assertion",
+   "message": "AssertionError: unexpected ValueError: Unknown color '#10a0f0'",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_hex_colors.py::test_r2_three_digit_equals_six_digit_form": {
+   "kind": "assertion",
+   "message": "AssertionError: unexpected ValueError: Unknown color '#3c9'",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_hex_colors.py::test_r2_three_digit_hex_doubles_digits[black-bg]": {
+   "kind": "assertion",
+   "message": "AssertionError: unexpected ValueError: Unknown color '#000'",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_hex_colors.py::test_r2_three_digit_hex_doubles_digits[black-fg]": {
+   "kind": "assertion",
+   "message": "AssertionError: unexpected ValueError: Unknown color '#000'",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_hex_colors.py::test_r2_three_digit_hex_doubles_digits[digits-bg]": {
+   "kind": "assertion",
+   "message": "AssertionError: unexpected ValueError: Unknown color '#1a2'",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_hex_colors.py::test_r2_three_digit_hex_doubles_digits[digits-fg]": {
+   "kind": "assertion",
+   "message": "AssertionError: unexpected ValueError: Unknown color '#1a2'",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_hex_colors.py::test_r2_three_digit_hex_doubles_digits[mixed-bg]": {
+   "kind": "assertion",
+   "message": "AssertionError: unexpected ValueError: Unknown color '#3c9'",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_hex_colors.py::test_r2_three_digit_hex_doubles_digits[mixed-fg]": {
+   "kind": "assertion",
+   "message": "AssertionError: unexpected ValueError: Unknown color '#3c9'",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_hex_colors.py::test_r2_three_digit_hex_doubles_digits[white-bg]": {
+   "kind": "assertion",
+   "message": "AssertionError: unexpected ValueError: Unknown color '#fff'",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_hex_colors.py::test_r2_three_digit_hex_doubles_digits[white-fg]": {
+   "kind": "assertion",
+   "message": "AssertionError: unexpected ValueError: Unknown color '#fff'",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_hex_colors.py::test_r3_case_insensitive[six-bg]": {
+   "kind": "assertion",
+   "message": "AssertionError: unexpected ValueError: Unknown color '#c0ffee'",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_hex_colors.py::test_r3_case_insensitive[six-fg]": {
+   "kind": "assertion",
+   "message": "AssertionError: unexpected ValueError: Unknown color '#c0ffee'",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_hex_colors.py::test_r3_case_insensitive[three-bg]": {
+   "kind": "assertion",
+   "message": "AssertionError: unexpected ValueError: Unknown color '#abc'",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_hex_colors.py::test_r3_case_insensitive[three-fg]": {
+   "kind": "assertion",
+   "message": "AssertionError: unexpected ValueError: Unknown color '#abc'",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_hex_colors.py::test_r3_uppercase_exact_value": {
+   "kind": "assertion",
+   "message": "AssertionError: unexpected ValueError: Unknown color '#C0FFEE'",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_hex_colors.py::test_r4_malformed_hex_does_not_break_valid_neighbour": {
+   "kind": "assertion",
+   "message": "AssertionError: expected TypeError, got ValueError: Unknown color '#12345'",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_hex_colors.py::test_r4_malformed_hex_raises_type_error[five-bg]": {
+   "kind": "assertion",
+   "message": "AssertionError: expected TypeError, got ValueError: Unknown color '#12345'",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_hex_colors.py::test_r4_malformed_hex_raises_type_error[five-fg]": {
+   "kind": "assertion",
+   "message": "AssertionError: expected TypeError, got ValueError: Unknown color '#12345'",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_hex_colors.py::test_r4_malformed_hex_raises_type_error[four-bg]": {
+   "kind": "assertion",
+   "message": "AssertionError: expected TypeError, got ValueError: Unknown color '#1234'",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_hex_colors.py::test_r4_malformed_hex_raises_type_error[four-fg]": {
+   "kind": "assertion",
+   "message": "AssertionError: expected TypeError, got ValueError: Unknown color '#1234'",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_hex_colors.py::test_r4_malformed_hex_raises_type_error[hash-only-bg]": {
+   "kind": "assertion",
+   "message": "AssertionError: expected TypeError, got ValueError: Unknown color '#'",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_hex_colors.py::test_r4_malformed_hex_raises_type_error[hash-only-fg]": {
+   "kind": "assertion",
+   "message": "AssertionError: expected TypeError, got ValueError: Unknown color '#'",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_hex_colors.py::test_r4_malformed_hex_raises_type_error[non-hex-six-bg]": {
+   "kind": "assertion",
+   "message": "AssertionError: expected TypeError, got ValueError: Unknown color '#zzzzzz'",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_hex_colors.py::test_r4_malformed_hex_raises_type_error[non-hex-six-fg]": {
+   "kind": "assertion",
+   "message": "AssertionError: expected TypeError, got ValueError: Unknown color '#zzzzzz'",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_hex_colors.py::test_r4_malformed_hex_raises_type_error[non-hex-three-bg]": {
+   "kind": "assertion",
+   "message": "AssertionError: expected TypeError, got ValueError: Unknown color '#12g'",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_hex_colors.py::test_r4_malformed_hex_raises_type_error[non-hex-three-fg]": {
+   "kind": "assertion",
+   "message": "AssertionError: expected TypeError, got ValueError: Unknown color '#12g'",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_hex_colors.py::test_r4_malformed_hex_raises_type_error[one-bg]": {
+   "kind": "assertion",
+   "message": "AssertionError: expected TypeError, got ValueError: Unknown color '#1'",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_hex_colors.py::test_r4_malformed_hex_raises_type_error[one-fg]": {
+   "kind": "assertion",
+   "message": "AssertionError: expected TypeError, got ValueError: Unknown color '#1'",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_hex_colors.py::test_r4_malformed_hex_raises_type_error[seven-bg]": {
+   "kind": "assertion",
+   "message": "AssertionError: expected TypeError, got ValueError: Unknown color '#abcdef0'",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_hex_colors.py::test_r4_malformed_hex_raises_type_error[seven-fg]": {
+   "kind": "assertion",
+   "message": "AssertionError: expected TypeError, got ValueError: Unknown color '#abcdef0'",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_hex_colors.py::test_r4_malformed_hex_raises_type_error[space-bg]": {
+   "kind": "assertion",
+   "message": "AssertionError: expected TypeError, got ValueError: Unknown color '#12 456'",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_hex_colors.py::test_r4_malformed_hex_raises_type_error[space-fg]": {
+   "kind": "assertion",
+   "message": "AssertionError: expected TypeError, got ValueError: Unknown color '#12 456'",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_hex_colors.py::test_r4_malformed_hex_raises_type_error[trailing-newline-bg]": {
+   "kind": "assertion",
+   "message": "AssertionError: expected TypeError, got ValueError: Unknown color '#abcdef\\n'",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_hex_colors.py::test_r4_malformed_hex_raises_type_error[trailing-newline-fg]": {
+   "kind": "assertion",
+   "message": "AssertionError: expected TypeError, got ValueError: Unknown color '#abcdef\\n'",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_hex_colors.py::test_r4_malformed_hex_raises_type_error[two-bg]": {
+   "kind": "assertion",
+   "message": "AssertionError: expected TypeError, got ValueError: Unknown color '#ab'",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_hex_colors.py::test_r4_malformed_hex_raises_type_error[two-fg]": {
+   "kind": "assertion",
+   "message": "AssertionError: expected TypeError, got ValueError: Unknown color '#ab'",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_hex_colors.py::test_r4_property_random_malformed_raise": {
+   "kind": "assertion",
+   "message": "AssertionError: expected TypeError, got ValueError: Unknown color '#40Dcca85'",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_hex_colors.py::test_r4_property_random_valid_hex_matches_tuple": {
+   "kind": "assertion",
+   "message": "AssertionError: unexpected ValueError: Unknown color '#ddFb3D'",
+   "outcome": "failed",
+   "type": "AssertionError"
+  }
+ },
+ "fail_to_pass_counts": {
+  "failed:assertion": 48
+ },
+ "harbor_exit_code": 0,
+ "junit_found": true,
+ "label": "G2 nop",
+ "pass_to_pass_counts": {
+  "passed": 2391
+ },
+ "pass_to_pass_not_passed": {},
+ "provenance": {
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "generated_by": "live",
+  "package": "hex-colour-strings-in-style",
+  "package_sha256": "bc0497fa917364bff92e659fdec3b21033ed96a58dc89d0da18d94f706465826"
+ },
+ "reported_ids_sha256": "69fb9549fa5f871f7678c16950f9bd821e6a6c9fd125c44d0db30fdce8eaaf79",
+ "reward": 0.0,
+ "reward_consistent": true,
+ "reward_recomputed": 0.0,
+ "task": "hex-colour-strings-in-style"
+}

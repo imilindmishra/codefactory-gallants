@@ -39,15 +39,15 @@
  "gate": "G5",
  "pass": true,
  "provenance": {
-  "factory_commit": "f981b44829a8f1df9d654751640d956ea3731feb",
-  "factory_source_sha256": "5506fa5cf4de5503747b061966a507c8dcdb1d30632539521664cdaae220769f",
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
   "generated_by": "live",
   "inputs": {
-   "G2_alone.json": "c237ad361af05e0ff61048bdd1204bf6c0a5b0492a7f573381875a3e3ec4d1a8",
-   "G2_nop.json": "6148ce5d078e95484664df44dc45482a9004a86002bba371a3e4dc14ab58640c",
-   "G3_oracle_1.json": "fa379e5c508f5be7f7b62d066a72e9f54f79e2ffe8f7bf21df775439e50387ea",
-   "G3_oracle_2.json": "f9764d9d3acc41fdb129373c041728364cf90d35e99c6efe52345515f0d2df9d",
-   "G3_oracle_3.json": "cb8b6e87b24dc17487e94614907d26ab4e1501c401708645106942ad6d99b281"
+   "G2_alone.json": "924559d78142263466e27fec2146b58b99eea4a32ad1bfb5e876aefb21e7e19a",
+   "G2_nop.json": "cac8e2e84ddcf53ca3773876e100635f0ea81713f27c27bcf90b9d1c7dd752ad",
+   "G3_oracle_1.json": "542146520fa9cf3bff3d6862f64b723fb7c65707c865f6e852aa1abb0e380bde",
+   "G3_oracle_2.json": "7d6c434f53521309933ff7c69743ba7bf2ef2130ee5ccc0c06f1a0f374badceb",
+   "G3_oracle_3.json": "03a3f525daa6e57c982124e4d5c6edcd5e819a362d4ca59eec0e99f361736e36"
   },
   "package": "group-command-listing-order",
   "package_sha256": "40d33d9592a660a00e13cd4f15b3d1e4f093bd8da64e21b923bca1efa13bb7fe"

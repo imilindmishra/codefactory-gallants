@@ -1,0 +1,19 @@
+{
+ "attempts": [
+  {
+   "cache_key": "a22bb3d0ea52c6ea3a8c041c44ffba7bbe755b1d5501ca71ab6b1a01f00fe789",
+   "failing": [],
+   "patch": "diff --git a/src/click/testing.py b/src/click/testing.py\nindex 58696e9..de04f5f 100644\n--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -309,6 +309,42 @@ class Result:\n             \"\\r\\n\", \"\\n\"\n         )\n \n+    @staticmethod\n+    def _split_text_lines(text: str) -> list[str]:\n+        \"\"\"Split text into lines, dropping one trailing empty element\n+        that comes from a final newline. Empty text gives ``[]``.\n+        \"\"\"\n+        if not text:\n+            return []\n+        lines = text.replace(\"\\r\\n\", \"\\n\").split(\"\\n\")\n+        if lines and lines[-1] == \"\":\n+            lines.pop()\n+        return lines\n+\n+    @property\n+    def output_lines(self) -> list[str]:\n+        \"\"\"The terminal output as a list of lines.\n+\n+        .. versionadded:: 8.5.0\n+        \"\"\"\n+        return self._split_text_lines(self.output)\n+\n+    @property\n+    def stdout_lines(self) -> list[str]:\n+        \"\"\"The standard output as a list of lines.\n+\n+        .. versionadded:: 8.5.0\n+        \"\"\"\n+        return self._split_text_lines(self.stdout)\n+\n+    @property\n+    def stderr_lines(self) -> list[str]:\n+        \"\"\"The standard error as a list of lines.\n+\n+        .. versionadded:: 8.5.0\n+        \"\"\"\n+        return self._split_text_lines(self.stderr)\n+\n     def __repr__(self) -> str:\n         exc_str = repr(self.exception) if self.exception else \"okay\"\n         return f\"<{type(self).__name__} {exc_str}>\"\n",
+   "reward": 1.0
+  }
+ ],
+ "passed": true,
+ "provenance": {
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "generated_by": "live",
+  "package": "result-output-lines-and-stderr-lines-helpers",
+  "package_sha256": "cbf1fdc8f302c942b62474a1b2200062a33ef0f126ac37e8572de45bb21e65dd",
+  "runner": "live"
+ }
+}

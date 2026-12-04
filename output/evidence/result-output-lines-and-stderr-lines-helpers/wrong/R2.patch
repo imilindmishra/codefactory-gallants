@@ -1,0 +1,60 @@
+diff --git a/src/click/testing.py b/src/click/testing.py
+index 58696e9..4eda745 100644
+--- a/src/click/testing.py
++++ b/src/click/testing.py
+@@ -309,6 +309,55 @@ class Result:
+             "\r\n", "\n"
+         )
+ 
++    @staticmethod
++    def _split_lines(text: str) -> list[str]:
++        lines = text.split("\n")
++
++        # Drop the single empty element produced by a final newline. Empty
++        # text also ends up as an empty list.
++        if lines[-1] == "":
++            lines.pop()
++
++        return lines
++
++    @property
++    def output_lines(self) -> list[str]:
++        """The terminal output, split into a list of lines on ``"\\n"``.
++
++        One trailing empty element caused by a final newline is dropped.
++        Empty output gives an empty list.
++
++        .. versionadded:: 8.5.0
++        """
++        return self._split_lines(self.output)
++
++    @property
++    def stdout_lines(self) -> list[str]:
++        """The standard output, split into a list of lines in the same way as
++        :attr:`output_lines`.
++
++        .. versionadded:: 8.5.0
++        """
++        override = self.__dict__.get("_stdout_lines_override")
++
++        if override is not None:
++            return override  # type: ignore[no-any-return]
++
++        return self._split_lines(self.stdout)
++
++    @stdout_lines.setter
++    def stdout_lines(self, value: list[str]) -> None:
++        self.__dict__["_stdout_lines_override"] = value
++
++    @property
++    def stderr_lines(self) -> list[str]:
++        """The standard error, split into a list of lines in the same way as
++        :attr:`output_lines`.
++
++        .. versionadded:: 8.5.0
++        """
++        return self._split_lines(self.stderr)
++
+     def __repr__(self) -> str:
+         exc_str = repr(self.exception) if self.exception else "okay"
+         return f"<{type(self).__name__} {exc_str}>"

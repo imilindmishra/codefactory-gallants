@@ -1,0 +1,131 @@
+{
+ "agent": "oracle",
+ "collection_errors": [],
+ "exception": null,
+ "fail_to_pass": {
+  "tests/test_factory_input_lines.py::test_r1_each_item_is_one_line": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_input_lines.py::test_r1_invoke_accepts_raw_items": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_input_lines.py::test_r1_invoke_answers_prompts_in_order[immutable-seq]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_input_lines.py::test_r1_invoke_answers_prompts_in_order[mutable-seq]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_input_lines.py::test_r1_isolation_accepts_sequences": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_input_lines.py::test_r1_single_item_sequence[immutable-seq]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_input_lines.py::test_r1_single_item_sequence[mutable-seq]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_input_lines.py::test_r2_empty_string_item_is_an_empty_line": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_input_lines.py::test_r2_items_joined_with_single_lf[raw-items]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_input_lines.py::test_r2_items_joined_with_single_lf[three-items]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_input_lines.py::test_r2_items_joined_with_single_lf[two-items]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_input_lines.py::test_r2_last_prompt_gets_answer_not_eof": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_input_lines.py::test_r2_no_crlf_added": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_input_lines.py::test_r2_r4_random_items_property": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_input_lines.py::test_r3_existing_newline_not_doubled[lone-newline]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_input_lines.py::test_r3_existing_newline_not_doubled[mixed]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_input_lines.py::test_r3_existing_newline_not_doubled[raw-double-newline]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_input_lines.py::test_r3_existing_newline_not_doubled[raw-first]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_input_lines.py::test_r3_existing_newline_not_doubled[raw-last]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_input_lines.py::test_r3_existing_newline_not_doubled[text-crlf-item]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_input_lines.py::test_r3_existing_newline_not_doubled[text-double-newline]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_input_lines.py::test_r3_existing_newline_not_doubled[text-first]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_input_lines.py::test_r3_existing_newline_not_doubled[text-last]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_input_lines.py::test_r3_invoke_with_newline_terminated_items": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_input_lines.py::test_r4_invoke_mixed_items": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_input_lines.py::test_r4_make_input_stream_encoding_argument": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_input_lines.py::test_r4_mixed_items_utf8": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_input_lines.py::test_r4_raw_items_used_as_is": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_input_lines.py::test_r4_runner_encoding_used_for_text_items": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_input_lines.py::test_r5_empty_container_is_empty_stdin[empty-immutable]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_input_lines.py::test_r5_empty_container_is_empty_stdin[empty-mutable]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_input_lines.py::test_r5_invoke_behaves_like_absent_input": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_input_lines.py::test_r5_isolation_stdin_empty": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_input_lines.py::test_r5_same_as_absent_and_empty_raw": {
+   "outcome": "passed"
+  }
+ },
+ "fail_to_pass_counts": {
+  "passed": 34
+ },
+ "harbor_exit_code": 0,
+ "junit_found": true,
+ "label": "G3 oracle 2",
+ "pass_to_pass_counts": {
+  "passed": 2384
+ },
+ "pass_to_pass_not_passed": {},
+ "provenance": {
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "generated_by": "live",
+  "package": "clirunner-input-accepts-a-list-of-lines",
+  "package_sha256": "9f20be6634cc8b19914f877654e9686d637b7fb53e9aa94506f3a0e7baa9b1a4"
+ },
+ "reported_ids_sha256": "681e4f8ef0f5e821fd141694434449090b4c8d20e8ea308478e02705f79f1b00",
+ "reward": 1.0,
+ "reward_consistent": true,
+ "reward_recomputed": 1.0,
+ "task": "clirunner-input-accepts-a-list-of-lines"
+}

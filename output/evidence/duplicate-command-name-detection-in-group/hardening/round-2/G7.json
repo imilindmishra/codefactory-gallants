@@ -1,0 +1,61 @@
+{
+ "checks": {
+  "baseline_passes": {
+   "detail": {},
+   "pass": true
+  },
+  "every_new_test_function_fails_a_stub": {
+   "detail": {},
+   "pass": true
+  },
+  "mutants_generated": {
+   "detail": {
+    "equivalent": 0,
+    "total": 35
+   },
+   "pass": true
+  },
+  "triaged_kill_rate_meets_threshold": {
+   "detail": {
+    "equivalent": 0,
+    "killed": 34,
+    "raw": 0.9714,
+    "survivors": [
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1747,3 +1747,3 @@\n             raise ValueError(\n-                f\"Invalid value for 'on_duplicate': {on_duplicate!r}. Must be\"\n+                f\"''{on_duplicate!r}. Must be\"\n                 \" one of 'replace', 'error' or 'ignore'.\"\n",
+      "family": "constant_swap",
+      "id": "m009",
+      "line": 1748
+     }
+    ],
+    "total": 35,
+    "triaged": 0.9714
+   },
+   "pass": true
+  }
+ },
+ "gate": "G7",
+ "pass": true,
+ "provenance": {
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "generated_by": "live",
+  "inputs": {
+   "semantic/s001.py": "4f76db52d35445748414a545aa4c2c6565f7a410c2227fab5916f95c662376a3",
+   "semantic/s002.py": "d0e75427efa65577fe658a1469a46b12d01ed8d1d2efe8488f4c7650e708b59b",
+   "semantic/s003.py": "8296cba368675595b026bfd206db40e342d4b93ef167a910a9a0b7954709d12f",
+   "semantic/s004.py": "28dec46f229d45695a5dada55a2f5548610be2ffafe1161e49b3a82acd40a66b",
+   "semantic/s005.py": "10072a2690e2e2f017092976731ba5c8405a0d9a080d9507be96b68098834ca3",
+   "semantic/s006.py": "e4cec40ab940d0d6229e4f8dafc02504594a8b151600157ffb50d65896c5f59a",
+   "semantic/s007.py": "d764948efcb7526ed658f771869bf634bcaf6c61372998129d4f9749ee6b29e2",
+   "semantic/s008.py": "1d3b0accecf9cdf3bb4453a826b1d2ba3b6aad87d027f21272ed0aa4e15045eb",
+   "semantic/semantic.json": "c399432fcbe1d667e38d9b1b8dd4eb16bb4b62049d0ea9f3f528b26c69f7ec88"
+  },
+  "package": "duplicate-command-name-detection-in-group",
+  "package_sha256": "934543a24f41e08894bc8277d77bb1c298b0fc394dd39e96822087828159e9dc"
+ },
+ "scores": {
+  "raw": 0.9714,
+  "triaged": 0.9714
+ }
+}

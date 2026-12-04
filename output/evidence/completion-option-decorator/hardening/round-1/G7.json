@@ -1,0 +1,108 @@
+{
+ "checks": {
+  "baseline_passes": {
+   "detail": {},
+   "pass": true
+  },
+  "every_new_test_function_fails_a_stub": {
+   "detail": {},
+   "pass": true
+  },
+  "mutants_generated": {
+   "detail": {
+    "equivalent": 4,
+    "total": 55
+   },
+   "pass": true
+  },
+  "triaged_kill_rate_meets_threshold": {
+   "detail": {
+    "equivalent": 4,
+    "killed": 42,
+    "raw": 0.7636,
+    "survivors": [
+     {
+      "diff": "--- a/src/click/decorators.py\n+++ b/src/click/decorators.py\n@@ -627,3 +627,3 @@\n         if comp_cls is None:\n-            raise RuntimeError(f\"No shell completion class registered for {value!r}.\")\n+            pass\n \n",
+      "family": "statement_deletion",
+      "id": "m012",
+      "line": 628
+     },
+     {
+      "diff": "--- a/src/click/decorators.py\n+++ b/src/click/decorators.py\n@@ -627,3 +627,3 @@\n         if comp_cls is None:\n-            raise RuntimeError(f\"No shell completion class registered for {value!r}.\")\n+            raise RuntimeError(f\"''{value!r}.\")\n \n",
+      "family": "constant_swap",
+      "id": "m013",
+      "line": 628
+     },
+     {
+      "diff": "--- a/src/click/decorators.py\n+++ b/src/click/decorators.py\n@@ -627,3 +627,3 @@\n         if comp_cls is None:\n-            raise RuntimeError(f\"No shell completion class registered for {value!r}.\")\n+            raise RuntimeError(f\"No shell completion class registered for {value!r}''\")\n \n",
+      "family": "constant_swap",
+      "id": "m014",
+      "line": 628
+     },
+     {
+      "diff": "--- a/src/click/decorators.py\n+++ b/src/click/decorators.py\n@@ -629,3 +629,3 @@\n \n-        prog_name = ctx.find_root().info_name or \"\"\n+        prog_name = ctx.find_root().info_name or 'x'\n         complete_var = f\"_{prog_name.replace('-', '_')}_COMPLETE\".upper()\n",
+      "family": "constant_swap",
+      "id": "m017",
+      "line": 630
+     },
+     {
+      "diff": "--- a/src/click/decorators.py\n+++ b/src/click/decorators.py\n@@ -633,3 +633,3 @@\n         # Write bytes, otherwise Windows text stdout translates LF to CRLF.\n-        echo(comp.source().encode(), nl=False)\n+        echo(comp.source().encode(), nl=True)\n         ctx.exit()\n",
+      "family": "constant_swap",
+      "id": "m025",
+      "line": 634
+     },
+     {
+      "diff": "--- a/src/click/decorators.py\n+++ b/src/click/decorators.py\n@@ -643,3 +643,3 @@\n     kwargs.setdefault(\"is_eager\", True)\n-    kwargs.setdefault(\"help\", _(\"Show the shell completion script and exit.\"))\n+    pass\n     kwargs.setdefault(\"callback\", show_completion)\n",
+      "family": "statement_deletion",
+      "id": "m042",
+      "line": 644
+     },
+     {
+      "diff": "--- a/src/click/decorators.py\n+++ b/src/click/decorators.py\n@@ -643,3 +643,3 @@\n     kwargs.setdefault(\"is_eager\", True)\n-    kwargs.setdefault(\"help\", _(\"Show the shell completion script and exit.\"))\n+    kwargs.setdefault(\"help\", _(''))\n     kwargs.setdefault(\"callback\", show_completion)\n",
+      "family": "constant_swap",
+      "id": "m044",
+      "line": 644
+     },
+     {
+      "diff": "--- a/src/click/decorators.py\n+++ b/src/click/decorators.py\n@@ -631,7 +631,7 @@\n         complete_var = f\"_{prog_name.replace('-', '_')}_COMPLETE\".upper()\n         comp = comp_cls(ctx.command, {}, prog_name, complete_var)\n         # Write bytes, otherwise Windows text stdout translates LF to CRLF.\n-        echo(comp.source().encode(), nl=False)\n+        echo(comp.source().encode(), nl=True)\n         ctx.exit()\n \n     if not param_decls:\n",
+      "family": "semantic",
+      "id": "s007",
+      "line": 634
+     },
+     {
+      "diff": "--- a/src/click/decorators.py\n+++ b/src/click/decorators.py\n@@ -637,7 +637,7 @@\n     if not param_decls:\n         param_decls = (\"--show-completion\",)\n \n-    kwargs.setdefault(\"type\", Choice(list(_available_shells)))\n+    kwargs[\"type\"] = Choice(list(_available_shells))\n     kwargs.setdefault(\"metavar\", \"SHELL\")\n     kwargs.setdefault(\"expose_value\", False)\n     kwargs.setdefault(\"is_eager\", True)\n",
+      "family": "semantic",
+      "id": "s008",
+      "line": 640
+     }
+    ],
+    "total": 55,
+    "triaged": 0.8235
+   },
+   "pass": false
+  }
+ },
+ "gate": "G7",
+ "pass": false,
+ "provenance": {
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "generated_by": "live",
+  "inputs": {
+   "semantic/s001.py": "e67fd46f4a99aa2ef6a1d41ce2cdb48d42bcb12af299603f57fa4621384cefe6",
+   "semantic/s003.py": "301d4b3a201bb37125461207f79f480a34264151e9de53c1f1817411ab738e24",
+   "semantic/s004.py": "bb205254753c861153dae1e8e2a3c36a01777074aee0ea153be89760ed33d1ad",
+   "semantic/s005.py": "9bd675e096a2d02a19216dce5b4f930f1bf9d89bea3606f278cfdcc602ae5f75",
+   "semantic/s006.py": "fafeaa0aa5223043610478320252a35c6ee1a70ca8992757ae729f7bce39fc32",
+   "semantic/s007.py": "8e25315d0c02282a9b50c8d50582d543c0c0da29a862f3a2f8ba4140b9e4dbd8",
+   "semantic/s008.py": "67cbe299c55ed1ea2527d817091f51e3fdfa009126971203f9784a887a0f3dc7",
+   "semantic/semantic.json": "bf0a8e2065c305ed2213b5787834f88707075e857b66049c3ff76b0929e6adf3"
+  },
+  "package": "completion-option-decorator",
+  "package_sha256": "8ef5044380a3c1d6ff9ccef5f4888c623fe3eab5e38da76029a61387120acf19"
+ },
+ "scores": {
+  "raw": 0.7636,
+  "triaged": 0.8235
+ }
+}

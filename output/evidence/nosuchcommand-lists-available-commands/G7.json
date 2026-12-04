@@ -1,0 +1,145 @@
+{
+ "checks": {
+  "baseline_passes": {
+   "detail": {},
+   "pass": true
+  },
+  "every_new_test_function_fails_a_stub": {
+   "detail": {},
+   "pass": true
+  },
+  "mutants_generated": {
+   "detail": {
+    "equivalent": 5,
+    "total": 86
+   },
+   "pass": true
+  },
+  "triaged_kill_rate_meets_threshold": {
+   "detail": {
+    "equivalent": 5,
+    "killed": 66,
+    "raw": 0.7674,
+    "survivors": [
+     {
+      "diff": "--- a/src/click/exceptions.py\n+++ b/src/click/exceptions.py\n@@ -279,3 +279,3 @@\n     if ctx is None:\n-        return \"\"\n+        return None\n \n",
+      "family": "return_replacement",
+      "id": "m008",
+      "line": 280
+     },
+     {
+      "diff": "--- a/src/click/exceptions.py\n+++ b/src/click/exceptions.py\n@@ -279,3 +279,3 @@\n     if ctx is None:\n-        return \"\"\n+        pass\n \n",
+      "family": "statement_deletion",
+      "id": "m009",
+      "line": 280
+     },
+     {
+      "diff": "--- a/src/click/exceptions.py\n+++ b/src/click/exceptions.py\n@@ -279,3 +279,3 @@\n     if ctx is None:\n-        return \"\"\n+        return 'x'\n \n",
+      "family": "constant_swap",
+      "id": "m010",
+      "line": 280
+     },
+     {
+      "diff": "--- a/src/click/exceptions.py\n+++ b/src/click/exceptions.py\n@@ -285,3 +285,3 @@\n \n-    if list_commands is None or get_command is None:\n+    if list_commands is None and get_command is None:\n         return \"\"\n",
+      "family": "boolean_negation",
+      "id": "m017",
+      "line": 286
+     },
+     {
+      "diff": "--- a/src/click/exceptions.py\n+++ b/src/click/exceptions.py\n@@ -286,3 +286,3 @@\n     if list_commands is None or get_command is None:\n-        return \"\"\n+        return None\n \n",
+      "family": "return_replacement",
+      "id": "m021",
+      "line": 287
+     },
+     {
+      "diff": "--- a/src/click/exceptions.py\n+++ b/src/click/exceptions.py\n@@ -286,3 +286,3 @@\n     if list_commands is None or get_command is None:\n-        return \"\"\n+        pass\n \n",
+      "family": "statement_deletion",
+      "id": "m022",
+      "line": 287
+     },
+     {
+      "diff": "--- a/src/click/exceptions.py\n+++ b/src/click/exceptions.py\n@@ -286,3 +286,3 @@\n     if list_commands is None or get_command is None:\n-        return \"\"\n+        return 'x'\n \n",
+      "family": "constant_swap",
+      "id": "m023",
+      "line": 287
+     },
+     {
+      "diff": "--- a/src/click/exceptions.py\n+++ b/src/click/exceptions.py\n@@ -299,3 +299,3 @@\n     if not names:\n-        return \"\"\n+        return None\n \n",
+      "family": "return_replacement",
+      "id": "m033",
+      "line": 300
+     },
+     {
+      "diff": "--- a/src/click/exceptions.py\n+++ b/src/click/exceptions.py\n@@ -338,3 +338,3 @@\n \n-        self._listed = False\n+        self._listed = True\n \n",
+      "family": "constant_swap",
+      "id": "m048",
+      "line": 339
+     },
+     {
+      "diff": "--- a/src/click/exceptions.py\n+++ b/src/click/exceptions.py\n@@ -340,3 +340,3 @@\n \n-        if not possibilities_ and ctx is not None:\n+        if not possibilities_ and ctx is None:\n             available = _format_available_commands(ctx)\n",
+      "family": "comparison_flip",
+      "id": "m052",
+      "line": 341
+     },
+     {
+      "diff": "--- a/src/click/exceptions.py\n+++ b/src/click/exceptions.py\n@@ -355,3 +355,3 @@\n \n-        if not self._listed and self.ctx is not None:\n+        if not self._listed and self.ctx is None:\n             available = _format_available_commands(self.ctx)\n",
+      "family": "comparison_flip",
+      "id": "m069",
+      "line": 356
+     },
+     {
+      "diff": "--- a/src/click/exceptions.py\n+++ b/src/click/exceptions.py\n@@ -359,3 +359,3 @@\n             if available:\n-                return f\"{self.message} {available}\"\n+                return ''\n \n",
+      "family": "return_replacement",
+      "id": "m072",
+      "line": 360
+     },
+     {
+      "diff": "--- a/src/click/exceptions.py\n+++ b/src/click/exceptions.py\n@@ -359,3 +359,3 @@\n             if available:\n-                return f\"{self.message} {available}\"\n+                return None\n \n",
+      "family": "return_replacement",
+      "id": "m073",
+      "line": 360
+     },
+     {
+      "diff": "--- a/src/click/exceptions.py\n+++ b/src/click/exceptions.py\n@@ -359,3 +359,3 @@\n             if available:\n-                return f\"{self.message} {available}\"\n+                pass\n \n",
+      "family": "statement_deletion",
+      "id": "m074",
+      "line": 360
+     },
+     {
+      "diff": "--- a/src/click/exceptions.py\n+++ b/src/click/exceptions.py\n@@ -359,3 +359,3 @@\n             if available:\n-                return f\"{self.message} {available}\"\n+                return f\"{self.message}''{available}\"\n \n",
+      "family": "constant_swap",
+      "id": "m075",
+      "line": 360
+     }
+    ],
+    "total": 86,
+    "triaged": 0.8148
+   },
+   "pass": false
+  }
+ },
+ "gate": "G7",
+ "pass": false,
+ "provenance": {
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "generated_by": "live",
+  "inputs": {
+   "semantic/s001.py": "2e3214c9a446e325a5e148ec8906cb4c318d3be0ae4744e4ab55c4eac4854143",
+   "semantic/s002.py": "dd660be286e364c2f6584c407de7d41481751f09973550268bf91743caa3d20c",
+   "semantic/s003.py": "0a271fecdf06161bcb54d5c34822034b960180e85c38948a7cdc885c46050df7",
+   "semantic/s004.py": "9a25d13778836a750e63e18ecca15a8a761503c8a59a03e91b7d99931cc88a08",
+   "semantic/s005.py": "2d9fb44f75ec4008e6235e4f1899fab17168e86cfc557429cbe5cc713716ef68",
+   "semantic/s006.py": "cc288db172d70678f78f3414fa5887e80bd6146fe6ded50f34803acbb2ad4d92",
+   "semantic/s007.py": "d7cc2eafab71cf2926cf56e0fd5c0ce2a460eaae522658c135969b165c994868",
+   "semantic/s008.py": "edd95233a0c3779ada10c18b10f64ef0dff345ccc00c0cb4cc5aa79ed0f93505",
+   "semantic/semantic.json": "bb42736ee4c3f68f3034c3f8923ea3031e7d6a0904670d75c010ae834f675862"
+  },
+  "package": "nosuchcommand-lists-available-commands",
+  "package_sha256": "c0f08a39f5ca6a413fd9537d116703c3f62f9e9ba77b7fc74c7e6b135a20f8a7"
+ },
+ "scores": {
+  "raw": 0.7674,
+  "triaged": 0.8148
+ }
+}

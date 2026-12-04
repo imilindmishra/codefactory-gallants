@@ -1,0 +1,173 @@
+{
+ "agent": "oracle",
+ "collection_errors": [],
+ "exception": null,
+ "fail_to_pass": {
+  "tests/test_factory_hex_colors.py::test_r1_hex_fg_and_bg_together_with_ordering": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_hex_colors.py::test_r1_hex_through_secho": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_hex_colors.py::test_r1_six_digit_hex_equals_tuple[black-bg]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_hex_colors.py::test_r1_six_digit_hex_equals_tuple[black-fg]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_hex_colors.py::test_r1_six_digit_hex_equals_tuple[edges-bg]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_hex_colors.py::test_r1_six_digit_hex_equals_tuple[edges-fg]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_hex_colors.py::test_r1_six_digit_hex_equals_tuple[mixed-bg]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_hex_colors.py::test_r1_six_digit_hex_equals_tuple[mixed-fg]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_hex_colors.py::test_r1_six_digit_hex_equals_tuple[white-bg]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_hex_colors.py::test_r1_six_digit_hex_equals_tuple[white-fg]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_hex_colors.py::test_r1_six_digit_hex_exact_output": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_hex_colors.py::test_r2_three_digit_equals_six_digit_form": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_hex_colors.py::test_r2_three_digit_hex_doubles_digits[black-bg]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_hex_colors.py::test_r2_three_digit_hex_doubles_digits[black-fg]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_hex_colors.py::test_r2_three_digit_hex_doubles_digits[digits-bg]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_hex_colors.py::test_r2_three_digit_hex_doubles_digits[digits-fg]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_hex_colors.py::test_r2_three_digit_hex_doubles_digits[mixed-bg]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_hex_colors.py::test_r2_three_digit_hex_doubles_digits[mixed-fg]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_hex_colors.py::test_r2_three_digit_hex_doubles_digits[white-bg]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_hex_colors.py::test_r2_three_digit_hex_doubles_digits[white-fg]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_hex_colors.py::test_r3_case_insensitive[six-bg]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_hex_colors.py::test_r3_case_insensitive[six-fg]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_hex_colors.py::test_r3_case_insensitive[three-bg]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_hex_colors.py::test_r3_case_insensitive[three-fg]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_hex_colors.py::test_r3_uppercase_exact_value": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_hex_colors.py::test_r4_malformed_hex_does_not_break_valid_neighbour": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_hex_colors.py::test_r4_malformed_hex_raises_type_error[five-bg]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_hex_colors.py::test_r4_malformed_hex_raises_type_error[five-fg]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_hex_colors.py::test_r4_malformed_hex_raises_type_error[four-bg]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_hex_colors.py::test_r4_malformed_hex_raises_type_error[four-fg]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_hex_colors.py::test_r4_malformed_hex_raises_type_error[hash-only-bg]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_hex_colors.py::test_r4_malformed_hex_raises_type_error[hash-only-fg]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_hex_colors.py::test_r4_malformed_hex_raises_type_error[non-hex-six-bg]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_hex_colors.py::test_r4_malformed_hex_raises_type_error[non-hex-six-fg]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_hex_colors.py::test_r4_malformed_hex_raises_type_error[non-hex-three-bg]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_hex_colors.py::test_r4_malformed_hex_raises_type_error[non-hex-three-fg]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_hex_colors.py::test_r4_malformed_hex_raises_type_error[one-bg]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_hex_colors.py::test_r4_malformed_hex_raises_type_error[one-fg]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_hex_colors.py::test_r4_malformed_hex_raises_type_error[seven-bg]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_hex_colors.py::test_r4_malformed_hex_raises_type_error[seven-fg]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_hex_colors.py::test_r4_malformed_hex_raises_type_error[space-bg]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_hex_colors.py::test_r4_malformed_hex_raises_type_error[space-fg]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_hex_colors.py::test_r4_malformed_hex_raises_type_error[trailing-newline-bg]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_hex_colors.py::test_r4_malformed_hex_raises_type_error[trailing-newline-fg]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_hex_colors.py::test_r4_malformed_hex_raises_type_error[two-bg]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_hex_colors.py::test_r4_malformed_hex_raises_type_error[two-fg]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_hex_colors.py::test_r4_property_random_malformed_raise": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_hex_colors.py::test_r4_property_random_valid_hex_matches_tuple": {
+   "outcome": "passed"
+  }
+ },
+ "fail_to_pass_counts": {
+  "passed": 48
+ },
+ "harbor_exit_code": 0,
+ "junit_found": true,
+ "label": "G3 oracle 1",
+ "pass_to_pass_counts": {
+  "passed": 2391
+ },
+ "pass_to_pass_not_passed": {},
+ "provenance": {
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "generated_by": "live",
+  "package": "hex-colour-strings-in-style",
+  "package_sha256": "bc0497fa917364bff92e659fdec3b21033ed96a58dc89d0da18d94f706465826"
+ },
+ "reported_ids_sha256": "69fb9549fa5f871f7678c16950f9bd821e6a6c9fd125c44d0db30fdce8eaaf79",
+ "reward": 1.0,
+ "reward_consistent": true,
+ "reward_recomputed": 1.0,
+ "task": "hex-colour-strings-in-style"
+}

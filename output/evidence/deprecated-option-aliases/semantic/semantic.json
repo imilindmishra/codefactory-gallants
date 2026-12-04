@@ -1,0 +1,230 @@
+{
+ "cache_key": "c0898b97b463e983bba2140e0546cb98622fedd928378396b1695f3c737254f1",
+ "discarded": [
+  {
+   "description": "The last deprecated alias is never registered with the parser (off-by-one in the loop).",
+   "id": "s008",
+   "reason": "src/click/core.py: SEARCH text matches 0 times (must match once)"
+  }
+ ],
+ "mutants": [
+  {
+   "description": "The alias deprecation message goes to stdout instead of stderr.",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3824,7 +3824,7 @@\n                     \"DeprecationWarning: The option {name!r} is deprecated,\"\n                     \" use {new_name!r} instead.\"\n                 ).format(name=alias, new_name=self.opts[0])\n-                echo(style(message, fg=\"red\"), err=True)\n+                echo(style(message, fg=\"red\"))\n \n             process(value, state)\n \n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s001",
+   "line": 3827,
+   "mutated": "echo(style(message, fg=\"red\"))",
+   "original": "echo(style(message, fg=\"red\"), err=True)",
+   "path": "src/click/core.py",
+   "source_file": "s001.py",
+   "source_sha256": "fba960f17df26a215f2a5ae1162559ec44a2ba965bd01cf4a3ae5d3db78ea6e7",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "c47776d336668d292abf5e8d0a2528dc1c6d94e5778d2cc12237564adbcd5797",
+     "triage_b": "3d5cdb8648ecc7f29cabeda2c7a848d7072aea743f057941c84b230bb3192a8d"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "Passing a deprecated alias such as ['--old-name','1'] makes the mutant print the warning to stdout instead of stderr, violating R2."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant writes the deprecation message to stdout instead of stderr, so invoking a command with a deprecated alias such as `['--old-name', '1']` produces the DeprecationWarning line on stdout, which R2 forbids and the original does not do."
+     }
+    }
+   }
+  },
+  {
+   "description": "The alias is never recorded as warned, so repeated use prints the message every time.",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3819,7 +3819,7 @@\n \n         def process_with_warning(value: t.Any, state: t.Any) -> None:\n             if alias not in warned and not ctx.resilient_parsing:\n-                warned.add(alias)\n+                warned.discard(alias)\n                 message = _(\n                     \"DeprecationWarning: The option {name!r} is deprecated,\"\n                     \" use {new_name!r} instead.\"\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s002",
+   "line": 3822,
+   "mutated": "warned.discard(alias)",
+   "original": "warned.add(alias)",
+   "path": "src/click/core.py",
+   "source_file": "s002.py",
+   "source_sha256": "e1ed843bd310b73101d1f2253f6bd06467aea49f439ab2ccf146e2ee02b568b0",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "f62e32cd5d6de3d95d37b6ecb98ffb18a936ab5f677813b5bedcdc3c996a9695",
+     "triage_b": "e355ff2b595d8ce348e16ed4e28c2ebaa44a6414c91c94c379dccb193ff415a0"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "With discard, the alias is never recorded as warned, so passing the same alias twice (e.g. ['--old-name','1','--old-name','2']) prints the deprecation message twice instead of once, violating R2."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "With the mutant, `warned.discard(alias)` never records the alias, so passing the same deprecated alias twice in one invocation, e.g. `['--old-name', '1', '--old-name', '2']`, writes the DeprecationWarning line to stderr twice instead of once as R2 requires."
+     }
+    }
+   }
+  },
+  {
+   "description": "The replacement name in the message is the last declared opt instead of the primary (first) one.",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3823,7 +3823,7 @@\n                 message = _(\n                     \"DeprecationWarning: The option {name!r} is deprecated,\"\n                     \" use {new_name!r} instead.\"\n-                ).format(name=alias, new_name=self.opts[0])\n+                ).format(name=alias, new_name=self.opts[-1])\n                 echo(style(message, fg=\"red\"), err=True)\n \n             process(value, state)\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s003",
+   "line": 3826,
+   "mutated": ").format(name=alias, new_name=self.opts[-1])",
+   "original": ").format(name=alias, new_name=self.opts[0])",
+   "path": "src/click/core.py",
+   "source_file": "s003.py",
+   "source_sha256": "1313022f29a6315e965198d5f1be61713172419b543847b070f3d0f00d700025",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "7744dfdb30539dbf3beabc67dad5e8a170545666a2f70c83ee1f275cf59824ca",
+     "triage_b": "23f461a39259aa094662688834587d1c37829ab1f124703c5055fdeadf4966ee"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "With multiple declared spellings, e.g. `@click.option('--new-name', '-n', deprecated_aliases=['--old-name'])`, `self.opts` is `['--new-name', '-n']`. Passing `--old-name 1` then prints \"use '-n' instead\" in the mutant, but the original prints \"use '--new-name' instead\"."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "Declare `@click.option('--new-name', '-n', deprecated_aliases=['--old-name'])` and invoke with `['--old-name', '1']`: the original writes \"use '--new-name' instead\" to stderr, while the mutant uses `opts[-1]` and writes \"use '-n' instead\"."
+     }
+    }
+   }
+  },
+  {
+   "description": "The conflict check ignores secondary (negative) spellings, so an alias equal to one no longer raises ValueError.",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3748,7 +3748,7 @@\n         super().__init__(param_decls, *args, **attrs)\n \n         aliases = list(deprecated_aliases) if deprecated_aliases else []\n-        declared = {*self.opts, *self.secondary_opts}\n+        declared = {*self.opts}\n         seen: set[str] = set()\n \n         for alias in aliases:\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s004",
+   "line": 3751,
+   "mutated": "declared = {*self.opts}",
+   "original": "declared = {*self.opts, *self.secondary_opts}",
+   "path": "src/click/core.py",
+   "source_file": "s004.py",
+   "source_sha256": "bc7438ad838bbc1366c045286addeae8d038ce8b82e9b527c3d45e4c09762392",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "2d47941be4bc5d93f7bd3d6811e6e50b35ea6288754f07d885417a7074ac9f22",
+     "triage_b": "2f2c197889103647c483a5b501f0bbab5409db8c05cd42f9da97aeb2c7377aa1"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "The mutant drops `secondary_opts` from the declared-name check, so `@click.option('--flag/--no-flag', deprecated_aliases=['--no-flag'])` no longer raises the `ValueError` that R6 requires for an alias matching a secondary/negative spelling."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant drops `secondary_opts` from the R6 check, so `Option(['--shout/--no-shout'], is_flag=True, deprecated_aliases=['--no-shout'])` raises ValueError in the original but is silently accepted by the mutant."
+     }
+    }
+   }
+  },
+  {
+   "description": "Duplicate detection records a truncated alias, so aliases repeated within deprecated_aliases are not rejected.",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3770,7 +3770,7 @@\n                     f\" option {self.name!r}.\"\n                 )\n \n-            seen.add(alias)\n+            seen.add(alias[:-1])\n \n         self.deprecated_aliases = aliases\n \n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s005",
+   "line": 3773,
+   "mutated": "seen.add(alias[:-1])",
+   "original": "seen.add(alias)",
+   "path": "src/click/core.py",
+   "source_file": "s005.py",
+   "source_sha256": "f408e2a75c063fecdcb8bd4e9c82c72fb918fd20c3e58f6014adae56b81459a3",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "2772197f332294b25da155c85612d662d27c6be2900ba876547c8e69f7dc2d5b",
+     "triage_b": "779cb70648820321e58f44457237aedd037cd37cc0aa99ab83bffed32fe794c1"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "The mutant adds `alias[:-1]` to `seen` instead of `alias`, so a duplicate such as `deprecated_aliases=['--old','--old']` no longer raises ValueError, which R6 requires; I inferred the surrounding code since only the diff was shown, but a false error also occurs for something like `['--ab','--a']`."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "Passing duplicate aliases such as `click.Option(['--new'], deprecated_aliases=['--old', '--old'])` makes the original raise ValueError (R6), but the mutant stores '--ol' in `seen`, so the second '--old' passes the duplicate check and no error is raised."
+     }
+    }
+   }
+  },
+  {
+   "description": "to_info_dict reports only the first deprecated alias instead of all of them.",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3776,7 +3776,7 @@\n \n     def to_info_dict(self) -> dict[str, t.Any]:\n         info_dict = super().to_info_dict()\n-        info_dict[\"deprecated_aliases\"] = list(self.deprecated_aliases)\n+        info_dict[\"deprecated_aliases\"] = list(self.deprecated_aliases[:1])\n         return _OptionInfoDict(info_dict)\n \n     def add_to_parser(self, parser: _OptionParser, ctx: Context) -> None:\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s006",
+   "line": 3779,
+   "mutated": "info_dict[\"deprecated_aliases\"] = list(self.deprecated_aliases[:1])",
+   "original": "info_dict[\"deprecated_aliases\"] = list(self.deprecated_aliases)",
+   "path": "src/click/core.py",
+   "source_file": "s006.py",
+   "source_sha256": "083057a2f503e943611f1b51ae4839009809bafae756b79ab1d6ef45028a73ae",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "b6254210754ab5f61ef1106af8b182a7527a5438f840381adf94558e12c1dd7d",
+     "triage_b": "0c31b1383710a22c5adeb0a73925e1fe51bd2cc837824e0693f0739b57516038"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "An Option with two or more deprecated aliases, e.g. deprecated_aliases=['--a','--b'], returns ['--a','--b'] from to_info_dict() in the original but only ['--a'] in the mutant."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant truncates `to_info_dict()['deprecated_aliases']` to its first element, so an option declared with `deprecated_aliases=['--old-a', '--old-b']` returns `['--old-a']` instead of `['--old-a', '--old-b']`, violating R5."
+     }
+    }
+   }
+  },
+  {
+   "description": "The message has the names swapped, naming the primary option as deprecated and the alias as the replacement.",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3823,7 +3823,7 @@\n                 message = _(\n                     \"DeprecationWarning: The option {name!r} is deprecated,\"\n                     \" use {new_name!r} instead.\"\n-                ).format(name=alias, new_name=self.opts[0])\n+                ).format(name=self.opts[0], new_name=alias)\n                 echo(style(message, fg=\"red\"), err=True)\n \n             process(value, state)\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s007",
+   "line": 3826,
+   "mutated": ").format(name=self.opts[0], new_name=alias)",
+   "original": ").format(name=alias, new_name=self.opts[0])",
+   "path": "src/click/core.py",
+   "source_file": "s007.py",
+   "source_sha256": "237430faedb76623d1eeaa496746fb380b3c0204fea321d8418650d5811ee4f2",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "a49c7966bc7a634c058424ea12193bd50b3d9d536920eaeb752bc8e1c5d0111b",
+     "triage_b": "588387acc476fca675a101497f82e2ebed155c17893f2b7b9c05d4213444fd9d"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "Invoking with ['--old-name','1'] prints \"The option '--new-name' is deprecated, use '--old-name' instead.\" instead of the required \"The option '--old-name' is deprecated, use '--new-name' instead.\""
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutation swaps the `name` and `new_name` arguments in the deprecation message, so invoking a command with `--old-name 1` (where `--new-name` is primary) writes `The option '--new-name' is deprecated, use '--old-name' instead.` to stderr instead of the required `The option '--old-name' is deprecated, use '--new-name' instead.`"
+     }
+    }
+   }
+  }
+ ],
+ "provenance": {
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "generated_by": "live",
+  "package": "deprecated-option-aliases",
+  "package_sha256": "3654685372af1a31c2235543b0d9ec59139e8873864dcfc00ddbc0de1bec1382"
+ },
+ "runner": "live"
+}

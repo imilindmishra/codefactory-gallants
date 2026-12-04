@@ -1,0 +1,27 @@
+{
+ "checks": {
+  "independent_solver_scores_one": {
+   "detail": {
+    "classification": null,
+    "rewards": [
+     1.0
+    ]
+   },
+   "pass": true
+  },
+  "within_three_attempts": {
+   "detail": 1,
+   "pass": true
+  }
+ },
+ "gate": "G8",
+ "pass": true,
+ "provenance": {
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "generated_by": "live",
+  "package": "duplicate-command-name-detection-in-group",
+  "package_sha256": "d3e4d48882d135defc52168003b85a81c7c219ef997ebcaa901a3c34819a106b",
+  "runner": "live"
+ }
+}

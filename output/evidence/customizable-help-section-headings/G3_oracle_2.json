@@ -1,0 +1,113 @@
+{
+ "agent": "oracle",
+ "collection_errors": [],
+ "exception": null,
+ "fail_to_pass": {
+  "tests/test_factory_help_headings.py::test_r1_all_keys_optional[all-keys]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_help_headings.py::test_r1_all_keys_optional[empty]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_help_headings.py::test_r1_all_keys_optional[one-key]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_help_headings.py::test_r1_all_keys_optional[two-keys]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_help_headings.py::test_r1_attribute_stored_on_context": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_help_headings.py::test_r1_context_settings_reach_context": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_help_headings.py::test_r2_group_options_heading_only_touches_options": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_help_headings.py::test_r2_heading_read_from_context_attribute": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_help_headings.py::test_r2_no_extra_colon_added": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_help_headings.py::test_r2_options_heading_replaced": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_help_headings.py::test_r2_r5_property_random_headings": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_help_headings.py::test_r3_arguments_heading_replaced": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_help_headings.py::test_r3_no_extra_colon_added": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_help_headings.py::test_r4_commands_heading_replaced": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_help_headings.py::test_r4_no_extra_colon_added": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_help_headings.py::test_r5_group_usage": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_help_headings.py::test_r5_usage_in_get_usage_and_single_space": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_help_headings.py::test_r5_usage_replaced": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_help_headings.py::test_r6_raised_through_context_settings": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_help_headings.py::test_r6_unknown_key_raises[capitalised]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_help_headings.py::test_r6_unknown_key_raises[epilog]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_help_headings.py::test_r6_unknown_key_raises[singular-command]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_help_headings.py::test_r6_unknown_key_raises[singular-option]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_help_headings.py::test_r6_unknown_key_raises[unknown-word]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_help_headings.py::test_r6_valid_plus_invalid_names_offender": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_help_headings.py::test_r7_child_context_inherits": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_help_headings.py::test_r7_child_own_value_wins": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_help_headings.py::test_r7_subcommand_help_uses_parent_headings": {
+   "outcome": "passed"
+  }
+ },
+ "fail_to_pass_counts": {
+  "passed": 28
+ },
+ "harbor_exit_code": 0,
+ "junit_found": true,
+ "label": "G3 oracle 2",
+ "pass_to_pass_counts": {
+  "passed": 2375
+ },
+ "pass_to_pass_not_passed": {},
+ "provenance": {
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "generated_by": "live",
+  "package": "customizable-help-section-headings",
+  "package_sha256": "2d747979ebaf01deccf8ed0ea5ba36ff57859e5118920e7e37a0d08c54ea889b"
+ },
+ "reported_ids_sha256": "1dc0a5cbd9eb996e74d3c6d20f799b7836acd06998f81ad42c905d303a7c9d23",
+ "reward": 1.0,
+ "reward_consistent": true,
+ "reward_recomputed": 1.0,
+ "task": "customizable-help-section-headings"
+}

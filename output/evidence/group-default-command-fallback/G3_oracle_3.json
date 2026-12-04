@@ -1,0 +1,73 @@
+{
+ "agent": "oracle",
+ "collection_errors": [],
+ "exception": null,
+ "fail_to_pass": {
+  "tests/test_factory_group_default_command.py::test_r1_constructor_accepts_default_command": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_group_default_command.py::test_r1_decorator_forwards_default_command": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_group_default_command.py::test_r1_no_args_runs_default_command": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_group_default_command.py::test_r2_default_command_bad_value_reports_its_error": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_group_default_command.py::test_r2_leading_unknown_option_goes_to_default": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_group_default_command.py::test_r2_random_counts_forwarded_property": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_group_default_command.py::test_r2_remaining_args_all_forwarded": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_group_default_command.py::test_r3_invoked_subcommand_is_default_name": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_group_default_command.py::test_r3_sub_context_info_name_and_parent": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_group_default_command.py::test_r4_missing_default_construction_ok_and_usage_error_no_args": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_group_default_command.py::test_r4_missing_default_with_option_args": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_group_default_command.py::test_r4_usage_error_raised_when_not_standalone": {
+   "outcome": "passed"
+  }
+ },
+ "fail_to_pass_counts": {
+  "passed": 12
+ },
+ "harbor_exit_code": 0,
+ "junit_found": true,
+ "label": "G3 oracle 3",
+ "pass_to_pass_counts": {
+  "failed:assertion": 1,
+  "passed": 2384
+ },
+ "pass_to_pass_not_passed": {
+  "tests/test_factory_group_default_command.py::test_r8_no_default_unknown_option": {
+   "kind": "assertion",
+   "message": "assert 'No such option: --count' in \"Usage: g [OPTIONS] COMMAND [ARGS]...\\nTry 'g --help' for help.\\n\\nError: No such option '--count'.\\n\"",
+   "outcome": "failed",
+   "type": "AssertionError"
+  }
+ },
+ "provenance": {
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "generated_by": "live",
+  "package": "group-default-command-fallback",
+  "package_sha256": "df21593a937a69a685cf9be7e00562fb2685be11dc5de6f09905a8d03b7393a5"
+ },
+ "reported_ids_sha256": "039bf9f2c2d37f51d2921e877695d54fdb87c2be60fd00b3d0ab30f7366df78d",
+ "reward": 0.0,
+ "reward_consistent": true,
+ "reward_recomputed": 0.0,
+ "task": "group-default-command-fallback"
+}

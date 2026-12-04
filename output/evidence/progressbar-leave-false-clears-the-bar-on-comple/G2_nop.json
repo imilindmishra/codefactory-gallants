@@ -1,0 +1,186 @@
+{
+ "agent": "nop",
+ "collection_errors": [],
+ "exception": null,
+ "fail_to_pass": {
+  "tests/test_factory_progressbar_leave.py::test_r1_all_overloads_accept_flag": {
+   "kind": "assertion",
+   "message": "assert 'leave' in mappingproxy(OrderedDict({'length': <Parameter \"length: 'int'\">, 'label': <Parameter \"label: 'str | None' = None\">, 'h...>, 'color': <Parameter \"color: 'bool | None' = None\">, 'update_min_steps': <Parameter \"update_min_steps: 'int' = 1\">}))",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_progressbar_leave.py::test_r1_call_forms_accept_flag[off-count-form]": {
+   "kind": "exception",
+   "message": "TypeError: progressbar() got an unexpected keyword argument 'leave'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_progressbar_leave.py::test_r1_call_forms_accept_flag[off-seq-form]": {
+   "kind": "exception",
+   "message": "TypeError: progressbar() got an unexpected keyword argument 'leave'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_progressbar_leave.py::test_r1_call_forms_accept_flag[on-count-form]": {
+   "kind": "exception",
+   "message": "TypeError: progressbar() got an unexpected keyword argument 'leave'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_progressbar_leave.py::test_r1_call_forms_accept_flag[on-seq-form]": {
+   "kind": "exception",
+   "message": "TypeError: progressbar() got an unexpected keyword argument 'leave'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_progressbar_leave.py::test_r1_explicit_true_keeps_line_and_newline": {
+   "kind": "exception",
+   "message": "TypeError: progressbar() got an unexpected keyword argument 'leave'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_progressbar_leave.py::test_r1_explicit_true_matches_omitted": {
+   "kind": "exception",
+   "message": "TypeError: progressbar() got an unexpected keyword argument 'leave'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_progressbar_leave.py::test_r1_in_progress_rendering_same_for_both_modes": {
+   "kind": "exception",
+   "message": "TypeError: progressbar() got an unexpected keyword argument 'leave'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_progressbar_leave.py::test_r1_progressbar_class_accepts_flag": {
+   "kind": "assertion",
+   "message": "assert 'leave' in mappingproxy(OrderedDict({'iterable': <Parameter \"iterable: 'cabc.Iterable[V] | None'\">, 'length': <Parameter \"length:...e' = None\">, 'update_min_steps': <Parameter \"update_min_steps: 'int' = 1\">, 'width': <Parameter \"width: 'int' = 30\">}))",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_progressbar_leave.py::test_r1_signature_keyword_only_default_true": {
+   "kind": "assertion",
+   "message": "assert 'leave' in mappingproxy(OrderedDict({'iterable': <Parameter \"iterable: 'cabc.Iterable[V] | None' = None\">, 'length': <Parameter \"...>, 'color': <Parameter \"color: 'bool | None' = None\">, 'update_min_steps': <Parameter \"update_min_steps: 'int' = 1\">}))",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_progressbar_leave.py::test_r2_cursor_not_left_hidden": {
+   "kind": "exception",
+   "message": "TypeError: progressbar() got an unexpected keyword argument 'leave'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_progressbar_leave.py::test_r2_erase_sequence_count_form": {
+   "kind": "exception",
+   "message": "TypeError: progressbar() got an unexpected keyword argument 'leave'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_progressbar_leave.py::test_r2_erase_sequence_seq_form": {
+   "kind": "exception",
+   "message": "TypeError: progressbar() got an unexpected keyword argument 'leave'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_progressbar_leave.py::test_r2_erase_width_matches_last_line_count_form": {
+   "kind": "exception",
+   "message": "TypeError: progressbar() got an unexpected keyword argument 'leave'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_progressbar_leave.py::test_r2_erase_width_matches_last_line_seq_form": {
+   "kind": "exception",
+   "message": "TypeError: progressbar() got an unexpected keyword argument 'leave'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_progressbar_leave.py::test_r2_no_trailing_newline": {
+   "kind": "exception",
+   "message": "TypeError: progressbar() got an unexpected keyword argument 'leave'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_progressbar_leave.py::test_r2_nothing_written_after_erase": {
+   "kind": "exception",
+   "message": "TypeError: progressbar() got an unexpected keyword argument 'leave'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_progressbar_leave.py::test_r2_property_random_configs": {
+   "kind": "exception",
+   "message": "TypeError: progressbar() got an unexpected keyword argument 'leave'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_progressbar_leave.py::test_r3_exception_during_iteration": {
+   "kind": "exception",
+   "message": "TypeError: progressbar() got an unexpected keyword argument 'leave'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_progressbar_leave.py::test_r3_exception_still_erases_and_propagates[key-error]": {
+   "kind": "exception",
+   "message": "TypeError: progressbar() got an unexpected keyword argument 'leave'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_progressbar_leave.py::test_r3_exception_still_erases_and_propagates[runtime-error]": {
+   "kind": "exception",
+   "message": "TypeError: progressbar() got an unexpected keyword argument 'leave'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_progressbar_leave.py::test_r3_exception_still_erases_and_propagates[value-error]": {
+   "kind": "exception",
+   "message": "TypeError: progressbar() got an unexpected keyword argument 'leave'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_progressbar_leave.py::test_r4_exception_non_tty_no_erase": {
+   "kind": "exception",
+   "message": "TypeError: progressbar() got an unexpected keyword argument 'leave'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_progressbar_leave.py::test_r4_hidden_not_tty_identical": {
+   "kind": "exception",
+   "message": "TypeError: progressbar() got an unexpected keyword argument 'leave'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_progressbar_leave.py::test_r4_hidden_on_tty_writes_nothing": {
+   "kind": "exception",
+   "message": "TypeError: progressbar() got an unexpected keyword argument 'leave'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_progressbar_leave.py::test_r4_not_a_tty_identical_to_default": {
+   "kind": "exception",
+   "message": "TypeError: progressbar() got an unexpected keyword argument 'leave'",
+   "outcome": "failed",
+   "type": "TypeError"
+  }
+ },
+ "fail_to_pass_counts": {
+  "failed:assertion": 3,
+  "failed:exception": 23
+ },
+ "harbor_exit_code": 0,
+ "junit_found": true,
+ "label": "G2 nop",
+ "pass_to_pass_counts": {
+  "passed": 2374
+ },
+ "pass_to_pass_not_passed": {},
+ "provenance": {
+  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
+  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "generated_by": "live",
+  "package": "progressbar-leave-false-clears-the-bar-on-comple",
+  "package_sha256": "4240ba984c28158ae5fb2fd49ab6e7ff5dd4f83d5920ca15eda11e98e596d413"
+ },
+ "reported_ids_sha256": "b45b3f1e6afcc6f1934aa5fb4f66bfe1d94985537db61f13deff335ff7079498",
+ "reward": 0.0,
+ "reward_consistent": true,
+ "reward_recomputed": 0.0,
+ "task": "progressbar-leave-false-clears-the-bar-on-comple"
+}

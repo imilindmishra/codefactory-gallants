@@ -1,0 +1,123 @@
+diff --git a/src/click/testing.py b/src/click/testing.py
+index 58696e9..151a4af 100644
+--- a/src/click/testing.py
++++ b/src/click/testing.py
+@@ -209,8 +209,25 @@ class _NamedTextIOWrapper(io.TextIOWrapper):
+ 
+ 
+ def make_input_stream(
+-    input: str | bytes | t.IO[t.Any] | None, charset: str
++    input: str
++    | bytes
++    | list[str | bytes]
++    | tuple[str | bytes, ...]
++    | t.IO[t.Any]
++    | None,
++    charset: str,
+ ) -> t.BinaryIO:
++    """Build the binary stream used as ``sys.stdin`` from ``input``.
++
++    :param input: A string, bytes, a list or tuple of strings and/or bytes,
++        a file-like object, or ``None``. Strings and bytes are used
++        verbatim. Each item of a list or tuple is one line, terminated by
++        a single ``"\\n"`` unless it already ends with one.
++    :param charset: The encoding used for strings.
++
++    .. versionchanged:: 8.5.0
++        ``input`` can be a list or tuple of lines.
++    """
+     # Is already an input stream.
+     if hasattr(input, "read"):
+         rv = _find_binary_reader(t.cast("t.IO[t.Any]", input))
+@@ -222,6 +239,22 @@ def make_input_stream(
+ 
+     if input is None:
+         input = b""
++    elif isinstance(input, (list, tuple)):
++        chunks: list[bytes] = []
++
++        for item in input:
++            if isinstance(item, str):
++                if not item.endswith("\n"):
++                    item += "\n"
++
++                chunks.append(item.encode("utf-8"))
++            else:
++                if not item.endswith(b"\n"):
++                    item += b"\n"
++
++                chunks.append(item)
++
++        input = b"".join(chunks)
+     elif isinstance(input, str):
+         input = input.encode(charset)
+ 
+@@ -397,7 +430,12 @@ class CliRunner:
+     @contextlib.contextmanager
+     def isolation(
+         self,
+-        input: str | bytes | t.IO[t.Any] | None = None,
++        input: str
++        | bytes
++        | list[str | bytes]
++        | tuple[str | bytes, ...]
++        | t.IO[t.Any]
++        | None = None,
+         env: cabc.Mapping[str, str | None] | None = None,
+         color: bool = False,
+     ) -> cabc.Generator[tuple[io.BytesIO, io.BytesIO, io.BytesIO]]:
+@@ -409,11 +447,17 @@ class CliRunner:
+ 
+         This is automatically done in the :meth:`invoke` method.
+ 
+-        :param input: the input stream to put into `sys.stdin`.
++        :param input: the input stream to put into `sys.stdin`. It may be a
++                      string, bytes, a file-like object, or a list or tuple
++                      of strings and/or bytes, where each item is one line.
+         :param env: the environment overrides as dictionary.
+         :param color: whether the output should contain color codes. The
+                       application can still override this explicitly.
+ 
++        .. versionchanged:: 8.5.0
++            ``input`` can be a list or tuple of lines. Each item is
++            terminated by a newline if it does not already end with one.
++
+         .. versionadded:: 8.2
+             An additional output stream is returned, which is a mix of
+             `<stdout>` and `<stderr>` streams.
+@@ -596,7 +640,12 @@ class CliRunner:
+         self,
+         cli: Command,
+         args: str | cabc.Sequence[str] | None = None,
+-        input: str | bytes | t.IO[t.Any] | None = None,
++        input: str
++        | bytes
++        | list[str | bytes]
++        | tuple[str | bytes, ...]
++        | t.IO[t.Any]
++        | None = None,
+         env: cabc.Mapping[str, str | None] | None = None,
+         catch_exceptions: bool | None = None,
+         color: bool = False,
+@@ -614,7 +663,9 @@ class CliRunner:
+                      or a string. When given as string it will be interpreted
+                      as a Unix shell command. More details at
+                      :func:`shlex.split`.
+-        :param input: the input data for `sys.stdin`.
++        :param input: the input data for `sys.stdin`. It may be a string,
++                      bytes, a file-like object, or a list or tuple of
++                      strings and/or bytes, where each item is one line.
+         :param env: the environment overrides.
+         :param catch_exceptions: Whether to catch any other exceptions than
+                                  ``SystemExit``. If :data:`None`, the value
+@@ -623,6 +674,10 @@ class CliRunner:
+         :param color: whether the output should contain color codes. The
+                       application can still override this explicitly.
+ 
++        .. versionchanged:: 8.5.0
++            ``input`` can be a list or tuple of lines. Each item is
++            terminated by a newline if it does not already end with one.
++
+         .. versionadded:: 8.2
+             The result object has the ``output_bytes`` attribute with
+             the mix of ``stdout_bytes`` and ``stderr_bytes``, as the user would
