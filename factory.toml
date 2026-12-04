@@ -152,7 +152,7 @@ usd = 25.0
 count = 20
 min_cards = 15
 # Proposal rounds while the selector lacks enough tasks; later rounds exclude earlier titles.
-rounds = 4
+rounds = 10
 excluded = ["duration", "mutually exclusive", "conflicting option", "option group",
             "subcommand alias", "command alias"]
 
