@@ -389,3 +389,15 @@ def test_a_timed_out_call_is_cached_as_timed_out_and_replays_the_same_way(tmp_pa
             runner.run("propose", MSGS)
         assert len(runner.used) == 1
     assert t.calls == []
+
+
+def test_a_time_limit_stops_paid_calls_like_the_budget(tmp_path):
+    """FACTORY_STOP_AT ends a live run cleanly (what shipped is still selected); cached replies
+    are still served."""
+    t = FakeTransport()
+    make(tmp_path, t).run("propose", MSGS)
+    late = make(tmp_path, t, env={"KEY_A": SECRET, "FACTORY_STOP_AT": "1"})
+    assert late.run("propose", MSGS).cached
+    with pytest.raises(ar.BudgetExceeded, match="time limit"):
+        late.run("propose", [{"role": "user", "content": "new"}])
+    assert len(t.calls) == 1

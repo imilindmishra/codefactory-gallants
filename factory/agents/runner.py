@@ -243,6 +243,12 @@ class AgentRunner:
         if not api_key:
             raise AgentError(f"environment variable {route.api_key_env} is not set")
         estimate = self.estimate_usd(route.model, messages, params)
+        stop_at = self.env.get("FACTORY_STOP_AT")  # epoch seconds: a time limit, like the budget
+        if stop_at and time.time() > float(stop_at):
+            self._record_budget_stop()
+            raise BudgetExceeded(
+                f"time limit FACTORY_STOP_AT={stop_at} reached; no more paid calls"
+            )
         with self._lock:
             spent, budget = self.spent_usd() + self._reserved, self.budget_usd()
             if spent + estimate > budget:
