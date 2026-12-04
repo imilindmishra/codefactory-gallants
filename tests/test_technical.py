@@ -98,7 +98,7 @@ def test_manual_fixes_match_the_log():
 
 # The cost log as committed when rows began to name their writer (8.8): every row without a
 # `source` must be one of these, unchanged (M8 review 2: 12; no hard-coded count).
-LEGACY_COMMIT = "9d64bb4"
+LEGACY_COMMIT = "3931988"
 
 
 def test_the_cost_log_is_machine_written():

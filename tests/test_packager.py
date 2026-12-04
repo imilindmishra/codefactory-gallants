@@ -138,17 +138,14 @@ def world(tmp_path, image):
             "git config --system --add safe.directory '*'; bash /tests/test.sh;"
             f" sleep {linger}; chown -R {uid} /work /logs"
         )
-        p = subprocess.run(
+        cid = subprocess.run(
             [
                 "docker",
-                "run",
-                "--rm",
+                "create",
                 "--network",
                 "none",
                 "-v",
                 f"{app}:/work",
-                "-v",
-                f"{task / 'tests'}:/tests",
                 "-v",
                 f"{logs}:/logs",
                 image,
@@ -158,7 +155,17 @@ def world(tmp_path, image):
             ],
             capture_output=True,
             text=True,
-        )
+            check=True,
+        ).stdout.strip()
+        try:
+            subprocess.run(
+                ["docker", "cp", f"{task / 'tests'}/.", f"{cid}:/tests"],
+                capture_output=True,
+                check=True,
+            )
+            p = subprocess.run(["docker", "start", "-a", cid], capture_output=True, text=True)
+        finally:
+            subprocess.run(["docker", "rm", "-f", cid], capture_output=True)
         print(p.stdout[-3000:], p.stderr[-3000:])  # pytest shows this only when a test fails
         reward_file = logs / "verifier" / "reward.txt"
         return reward_file.read_text().strip() if reward_file.is_file() else f"none: {p.stderr}"
