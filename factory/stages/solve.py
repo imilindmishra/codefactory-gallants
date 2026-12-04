@@ -132,6 +132,7 @@ def check_in_container(
             ],
             capture_output=True,
             text=True,
+            errors="replace",
         )
         if p.returncode == 3 or not (out / "solution.patch").exists():
             return {"ok": False, "patch": "", "error": f"could not make the patch: {p.stderr}"}

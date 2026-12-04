@@ -203,6 +203,7 @@ def g1(task: Path, adapter, workdir: str) -> dict:
         + ["-v", f"{(task / 'solution').resolve()}:/solution:ro", tag, "bash", "-c", script],
         capture_output=True,
         text=True,
+        errors="replace",
     )
     code = apply_exit(p.stdout)
     checks["patch_applies_to_clean_checkout"] = _check(
@@ -259,6 +260,7 @@ def run_alone(task: Path, adapter, workdir: str, f2p: list[str]) -> dict[str, di
             + ["bash", "-c", script],
             capture_output=True,
             text=True,
+            errors="replace",
         )
         if p.returncode in (3, 4):
             raise RuntimeError(f"isolated runs could not set up (exit {p.returncode}): {p.stderr}")

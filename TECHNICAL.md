@@ -67,17 +67,17 @@ this log; see "Manual fixes" below, which the budget also counts.
 | Role | Model | Entries | USD |
 | --- | --- | --- | --- |
 | propose | claude-sonnet-5-5 | 7 | 1.33 |
-| spec | claude-sonnet-5-5 | 34 | 0.63 |
-| solver_a (agent A) | claude-sonnet-5-5 | 53 | 4.15 |
-| testgen_b (agent B) | claude-sonnet-5-5 | 140 | 12.76 |
-| repair | claude-sonnet-5-5 | 22 | 3.03 |
-| wrong_impl (G6) | claude-sonnet-5-5 | 258 | 23.46 |
-| mutant (G7) | claude-sonnet-5-5 | 20 | 1.88 |
-| triage_a (G7) | claude-sonnet-5-5 | 154 | 1.10 |
-| triage_b (G7) | claude-haiku-5-5 | 154 | 0.06 |
-| solver_c (agent C, G8) | claude-haiku-5-5 | 7 | 0.03 |
+| spec | claude-sonnet-5-5 | 36 | 0.66 |
+| solver_a (agent A) | claude-sonnet-5-5 | 58 | 4.49 |
+| testgen_b (agent B) | claude-sonnet-5-5 | 151 | 13.82 |
+| repair | claude-sonnet-5-5 | 23 | 3.07 |
+| wrong_impl (G6) | claude-sonnet-5-5 | 279 | 25.06 |
+| mutant (G7) | claude-sonnet-5-5 | 22 | 2.05 |
+| triage_a (G7) | claude-sonnet-5-5 | 170 | 1.23 |
+| triage_b (G7) | claude-haiku-5-5 | 170 | 0.07 |
+| solver_c (agent C, G8) | claude-haiku-5-5 | 8 | 0.03 |
 | g12 (`harbor check`, claude-code agent) | claude-sonnet-5-5 | 2 | 0.06 |
-| total | | 851 | 48.49 |
+| total | | 926 | 51.87 |
 
 Agent C runs on a different model from agent A (Haiku vs Sonnet) and every result says so ("same
 vendor, different model"); with a single vendor's key there is no different-vendor option. The two

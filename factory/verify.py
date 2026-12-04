@@ -76,6 +76,7 @@ def _git(root: Path, *args: str) -> str:
         ["git", "-c", f"safe.directory={root}", "-C", str(root), *args],
         capture_output=True,
         text=True,
+        errors="replace",
     )
     return p.stdout if p.returncode == 0 else ""
 

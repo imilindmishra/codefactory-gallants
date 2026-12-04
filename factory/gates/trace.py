@@ -80,6 +80,7 @@ def collect_feature_tests(task: Path, adapter, workdir: str, image: str) -> dict
         + ["-v", f"{(task / 'solution').resolve()}:/solution:ro", image, "bash", "-c", script],
         capture_output=True,
         text=True,
+        errors="replace",
     )
     parts, codes, current = [], [], []
     for line in p.stdout.splitlines():

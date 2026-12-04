@@ -113,7 +113,9 @@ def _run_test_sh(image: str, task: Path, patch: str, env: dict[str, str]) -> dic
         for key, value in env.items():
             cmd += ["-e", f"{key}={value}"]
         script = f"bash /tests/test.sh; chmod -R u+rwX /tests; chown -R {owner} /tests /logs"
-        subprocess.run([*cmd, image, "bash", "-c", script], capture_output=True, text=True)
+        subprocess.run(
+            [*cmd, image, "bash", "-c", script], capture_output=True, text=True, errors="replace"
+        )
         reward = logs / "verifier" / "reward.txt"
         junit = logs / "verifier" / "junit.xml"
         effects = logs / "verifier" / Path(EFFECTS_FILE).name
@@ -166,6 +168,7 @@ def _run_feature_files(
             ],
             capture_output=True,
             text=True,
+            errors="replace",
         )
         junit = out / "junit.xml"
         return {"reward": None, "junit": junit.read_text() if junit.exists() else None}

@@ -260,6 +260,7 @@ def collect(image: str, workdir: str, adapter, files: dict[str, str]) -> tuple[l
             ],
             capture_output=True,
             text=True,
+            errors="replace",
         )
     ids = testrun.parse_collected(adapter, p.stdout, workdir)
     return ids, "" if p.returncode == 0 and ids else p.stdout[-2000:] + p.stderr[-1000:]

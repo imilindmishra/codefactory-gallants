@@ -82,6 +82,7 @@ def script_mutants(image: str, workdir: str, files: list[dict]) -> list[dict]:
         input=json.dumps(files),
         capture_output=True,
         text=True,
+        errors="replace",
     )
     if p.returncode:
         raise RuntimeError(f"ts_mutator failed (exit {p.returncode}): {p.stderr[-2000:]}")
@@ -162,6 +163,7 @@ def run_mutants(task: Path, adapter, workdir: str, image: str, found: list[dict]
             ],
             capture_output=True,
             text=True,
+            errors="replace",
         )
         baseline = determinism._outcomes(
             (out / "baseline.xml").read_text() if (out / "baseline.xml").exists() else None, ids

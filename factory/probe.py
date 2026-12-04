@@ -143,6 +143,7 @@ def _docker(
         + [image, "bash", "-c", body, "probe", *args],
         capture_output=True,
         text=True,
+        errors="replace",
     )
 
 
