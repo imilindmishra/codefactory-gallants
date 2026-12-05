@@ -580,16 +580,27 @@ def cmd_report(root: Path, tasks_dir: Path, evidence_dir: Path, reports_dir: Pat
 def cmd_calibrate(
     root: Path, task_dir: Path, evidence_dir: Path, agents: list[str] | None, attempts: int
 ) -> int:
+    from factory import harbor
     from factory.evidence import provenance
-    from factory.gates import calibration
+    from factory.gates import advisory, calibration
 
     if not (task_dir / "task.toml").is_file():
         raise UsageError(f"{task_dir} is not a task package (no task.toml)")
-    agents = agents or environment.load_config(root).get("calibration", {}).get("agents", [])
+    config = environment.load_config(root).get("calibration", {})
+    agents = agents or config.get("agents", [])
     if not agents:
         raise UsageError("no agents: pass --agent NAME[:MODEL] or set [calibration] agents")
     _require_evidence_identity()
-    result = calibration.run(task_dir, agents, attempts)
+    extra = [f for h in config.get("setup_hosts", []) for f in ("--allow-environment-host", h)]
+    extra += ["--agent-setup-timeout-multiplier", str(config.get("setup_timeout_multiplier", 1.0))]
+
+    def trial(task: Path, agent: str, job_dir: Path, model: str | None) -> dict:
+        t = harbor.run_trial(task, agent, job_dir, model, tuple(extra))
+        if t.get("cost_usd") is not None:
+            advisory.log_cost(root, model, t["cost_usd"], role="g11", label="harbor run")
+        return t
+
+    result = calibration.run(task_dir, agents, attempts, trial)
     prov = provenance.provenance(task_dir)
     gate = calibration.judge(result) | {"provenance": prov}
     evidence = root / evidence_dir / task_dir.name

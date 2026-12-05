@@ -138,7 +138,9 @@ setup_timeout_multiplier = 4.0
 # G11 calibration (`factory calibrate`): Harbor agents as "name" or "name:model", at least two
 # real ones (nop and oracle are baselines and never count). Empty until a human picks them.
 [calibration]
-agents = []
+agents = ["claude-code:claude-sonnet-5-5", "terminus-2:anthropic/claude-sonnet-5-5"]
+setup_hosts = ["deb.debian.org", "downloads.claude.ai"]
+setup_timeout_multiplier = 4.0
 
 # Paid calls stop once reports/cost.jsonl reaches this; the FACTORY_BUDGET_USD environment
 # variable overrides it.
