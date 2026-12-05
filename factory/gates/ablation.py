@@ -69,7 +69,37 @@ def judge(result: dict) -> dict:
         "each_requirement_is_needed": check(not unneeded, unneeded),
         "nothing_else_breaks": check(not collateral, collateral),
     }
-    return {"gate": "G9", "pass": all(c["pass"] for c in checks.values()), "checks": checks}
+    needed = sum(1 for v in reqs.values() if v["graded"] and v["own_tests_failed"])
+    return {
+        "gate": "G9",
+        "pass": all(c["pass"] for c in checks.values()),
+        "checks": checks,
+        "independence": {"needed": needed, "ablated": len(reqs)},
+    }
+
+
+def spec_repair(runner, instruction: str, result: dict) -> dict:
+    from factory.gates import independent, trace
+
+    reqs = result["requirements"]
+    unneeded = [f"- {r}" for r, v in reqs.items() if v["graded"] and not v["own_tests_failed"]]
+    collateral = [
+        f"- {r}: tests of "
+        + ", ".join(sorted({trace.requirement_of(t) or "existing tests" for t in other}))
+        + " failed"
+        for r, v in reqs.items()
+        if (other := v["other_tests_failed"])
+    ]
+    prompt = (
+        (independent.PROMPTS / "g9_spec_repair.md")
+        .read_text()
+        .format(
+            instruction=instruction,
+            unneeded="\n".join(unneeded) or "(none)",
+            collateral="\n".join(collateral) or "(none)",
+        )
+    )
+    return independent.rewrite(runner, instruction, prompt)
 
 
 def write(task: Path, evidence: Path, result: dict, runner_kind: str) -> dict:

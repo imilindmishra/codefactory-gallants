@@ -107,7 +107,7 @@ def stubbed(tmp_path, monkeypatch):
 
     monkeypatch.setattr(g.packager, "package", package)
 
-    def ships(*args):
+    def ships(*args, **kwargs):
         card, task, ledger = args[4], args[7], args[-1]
         ledger.passed(card["id"], "gates", task=task.name, level="L4")
         return True
@@ -147,6 +147,7 @@ def test_passing_candidate_ships_and_the_funnel_counts_every_stage(stubbed):
     funnel = json.loads((stubbed.reports / "funnel.json").read_text())
     assert funnel["passed"]["gates"] == 1 and funnel["rejected"]["valid_card"] == 1
     assert stubbed.packaged[0].pass_to_pass == ["tests/test_a.py::test_old"]
+    assert funnel["started"] <= funnel["finished"]
 
 
 def test_gate_failure_is_repaired_then_ships(stubbed):
@@ -402,7 +403,9 @@ def upper(tmp_path, monkeypatch):
     evidence = tmp_path / "ev"
     task = tmp_path / "out" / "widget-borders"
     task.mkdir(parents=True)
-    monkeypatch.setattr(g, "_g8_step", lambda *a: (a[7], a[-1]))  # tested on its own (7.1b)
+    monkeypatch.setattr(g, "_g8_step", lambda *a: (a[7], a[-1], a[6]))  # tested on its own (7.1b)
+    g9_steps = []
+    monkeypatch.setattr(g, "_g9_step", lambda *a: g9_steps.append(a[6]) or (a[6], a[-1]))
     wrong_rounds = []
     monkeypatch.setattr(
         g.wrong, "make", lambda *a: wrong_rounds.append(a[3]) or {"R1": {"ok": True}}
@@ -471,7 +474,7 @@ def upper(tmp_path, monkeypatch):
         pass_to_pass=[],
     )
 
-    def call():
+    def call(**kw):
         return g._upper_levels(
             tmp_path,
             None,
@@ -490,9 +493,11 @@ def upper(tmp_path, monkeypatch):
             b"",
             b"",
             ledger,
+            **kw,
         )
 
     return SimpleNamespace(
+        g9_steps=g9_steps,
         semantic_made=semantic_made,
         evidence=evidence,
         wrong_rounds=wrong_rounds,
@@ -902,7 +907,7 @@ def failed_with(cls):
 
 def test_g8_pass_keeps_the_task_without_repair(g8):
     g8.outcomes.append({"passed": True, "attempts": [{"reward": 1.0}]})
-    task, cert = g8.call()
+    task, cert, spec = g8.call()
     assert g8.calls["spec"] == g8.calls["repair"] == g8.calls["packaged"] == []
     assert cert["ships"]
 
@@ -910,43 +915,44 @@ def test_g8_pass_keeps_the_task_without_repair(g8):
 def test_an_ambiguous_spec_is_rewritten_and_regated(g8):
     g8.outcomes += [failed_with("ambiguous_spec"), {"passed": True, "attempts": []}]
     g8.level_of["clearer|['tests/test_f.py']"] = "L5"
-    task, cert = g8.call()
+    task, cert, spec = g8.call()
     assert g8.calls["spec"] == ["orig"] and g8.calls["packaged"][0].instruction == "clearer"
     assert g8.calls["validated"] == [["G1", "G2", "G3", "G4", "G5", "G6", "G7"]]
-    assert len(g8.calls["g8"]) == 2 and cert["level"] == "L5"
+    assert len(g8.calls["g8"]) == 2 and cert["level"] == "L5" and spec.instruction == "clearer"
 
 
 def test_an_over_strict_test_goes_to_test_repair_with_only_the_g8_check(g8):
     g8.outcomes += [failed_with("over_strict_test"), {"passed": True, "attempts": []}]
-    task, cert = g8.call()
+    task, cert, spec = g8.call()
     (results,) = g8.calls["repair"]
     assert [r["gate"] for r in results] == ["G8"]
     assert list(results[0]["checks"]) == ["over_strict_test"]
     assert "patch" not in str(results[0]["checks"]["over_strict_test"]["detail"])  # never C's patch
     assert g8.calls["packaged"][0].feature_tests == {"tests/test_f.py": "relaxed"}
     assert g8.calls["packaged"][0].pass_to_pass == ["tests/test_a.py::test_old"]
+    assert spec == g8.calls["packaged"][0]
 
 
 def test_a_solver_error_keeps_the_l4_task_unrepaired(g8):
     g8.outcomes.append(failed_with("solver_error"))
-    task, cert = g8.call()
+    task, cert, spec = g8.call()
     assert g8.calls["spec"] == g8.calls["repair"] == [] and cert["ships"]
 
 
 def test_a_repair_that_breaks_the_task_restores_the_original(g8):
     g8.outcomes += [failed_with("ambiguous_spec"), failed_with("solver_error")]
     g8.level_of["clearer|['tests/test_f.py']"] = "L1"  # the rewrite broke G2, say
-    task, cert = g8.call()
+    task, cert, spec = g8.call()
     instructions = [s.instruction for s in g8.calls["packaged"]]
     assert instructions == ["clearer", "orig"]  # repaired, then the original rebuilt
-    assert cert["ships"] and cert["level"] == "L4"
+    assert cert["ships"] and cert["level"] == "L4" and spec.instruction == "orig"
 
 
 def test_a_crash_inside_the_upper_gates_leaves_no_package_behind(stubbed):
     """7.12 (M5 review 3: 2): the reviewer's leftover test. The package being gated when the
     run crashed is removed, so out/ is empty."""
 
-    def crash(*a):
+    def crash(*a, **k):
         raise RuntimeError("docker died in G6")
 
     stubbed.monkeypatch.setattr(generate.gates_core, "validate", lambda *a: ([gate(True)], []))
@@ -1204,3 +1210,179 @@ def test_evidence_an_earlier_run_left_for_the_task_is_removed_first(stubbed):
     stubbed.monkeypatch.setattr(generate.gates_core, "validate", validate)
     assert stubbed.run()["built"] == ["widget-borders"]
     assert seen == [[]]
+
+
+def test_a_rebuild_from_a_runs_candidates_makes_only_calls_that_run_made(stubbed):
+    rounds = [["Widget", "Gadget", "Widget"], ["Gizmo", "Doohickey"], ["Never"]]
+    calls, failing = [], set()
+
+    def propose(runner, config, adapter, mined):
+        excluded = tuple(config["propose"].get("excluded", []))
+        calls.append(("propose", excluded))
+        titles = rounds[sum(c[0] == "propose" for c in calls) - 1]
+        cards = [{**CARD, "id": f"card-0{i}", "title": t} for i, t in enumerate(titles, 1)]
+        return {"cards": cards, "rejected": [], "parse_error": None, "enough": False}
+
+    def write_spec(runner, config, adapter, card, files):
+        calls.append(("spec", card["id"]))
+        ok = card["id"] in {"card-03", "r2-card-01"} and card["id"] not in failing
+        return SPEC_OK if ok else {**SPEC_OK, "ok": False, "problems": ["no R-ids"]}
+
+    config = generate.environment.load_config(None)
+    stubbed.monkeypatch.setattr(
+        generate.environment, "load_config",
+        lambda root: {**config, "generate": {"workers": 2}, "propose": {"rounds": 3}},
+    )  # fmt: skip
+    stubbed.monkeypatch.setattr(generate.propose, "propose", propose)
+    stubbed.monkeypatch.setattr(generate.spec, "write_spec", write_spec)
+    stubbed.monkeypatch.setattr(generate.gates_core, "validate", lambda *a: ([gate(True)], []))
+
+    def run(only=None):
+        calls.clear()
+        out = generate.generate(
+            stubbed.tmp, None, tasks=2, out_dir=stubbed.tmp / "out",
+            evidence_dir=stubbed.tmp / "ev", reports_dir=stubbed.reports, only=only,
+        )  # fmt: skip
+        return out["built"], sorted(calls)
+
+    built, recorded = run()
+    assert built == ["widget-2", "gizmo"]
+    rebuilt, made = run(only=set(built))
+    assert rebuilt == built
+    assert made == [c for c in recorded if c[0] == "propose" or c[1] in {"card-03", "r2-card-01"}]
+    failing.add("card-03")
+    _, made = run(only=set(built))
+    assert set(made) <= set(recorded)
+
+
+@pytest.fixture
+def g9(tmp_path, monkeypatch):
+    from factory.evidence.ledger import Ledger
+    from factory.gates import ablation, independent
+    from factory.packager import TaskSpec
+
+    g = generate
+    out, ev = tmp_path / "out", tmp_path / "ev"
+    calls = {"packaged": [], "validated": [], "repair": [], "g8": [], "g9": []}
+    needed = []
+    level_of = {"orig": "L5", "clearer": "L5"}
+
+    def package(spec, out_dir, **k):
+        calls["packaged"].append(spec.instruction)
+        task = out_dir / spec.task_id
+        task.mkdir(parents=True, exist_ok=True)
+        (task / "instruction.md").write_text(spec.instruction)
+        return task
+
+    def validate(root, task, gates, evidence_dir):
+        calls["validated"].append(gates)
+        (evidence_dir / task.name / "G1.json").write_text((task / "instruction.md").read_text())
+        return [], []
+
+    def ablate(runner, adapter, task, files, grade, make_patch):
+        calls["g9"].append((task / "instruction.md").read_text())
+        n = needed.pop(0)
+        return {"requirements": {
+            f"R{i}": {"graded": True, "own_tests_failed": ["t"] * (i <= n),
+                      "other_tests_failed": []}
+            for i in (1, 2, 3)
+        }}  # fmt: skip
+
+    def spec_repair(runner, instruction, result):
+        calls["repair"].append(instruction)
+        return {"ok": True, "instruction": "clearer", "problems": []}
+
+    monkeypatch.setattr(g.packager, "package", package)
+    monkeypatch.setattr(g.gates_core, "validate", validate)
+    monkeypatch.setattr(
+        g.levels, "certify", lambda t, e: {"level": level_of[(t / "instruction.md").read_text()]}
+    )
+    monkeypatch.setattr(independent, "tools", lambda *a: (None, None))
+    monkeypatch.setattr(independent, "run", lambda *a: calls["g8"].append(1) or {})
+    monkeypatch.setattr(independent, "write", lambda *a: {})
+    monkeypatch.setattr(ablation, "run", ablate)
+    monkeypatch.setattr(ablation, "write", lambda task, ev, result, kind: ablation.judge(result))
+    monkeypatch.setattr(ablation, "spec_repair", spec_repair)
+    spec = TaskSpec("t", "d", "orig", "p", {}, [], [])
+    task = package(spec, out)
+    calls["packaged"].clear()
+    (ev / "t").mkdir(parents=True)
+    (ev / "t" / "G1.json").write_text("orig")
+
+    def call():
+        return g._g9_step(
+            tmp_path, "runner", {"environment": {"workdir": "/app"}},
+            SimpleNamespace(SOURCE_DIR="src/pkg"), {"id": "c1"}, spec, task, out, ev, {}, "img",
+            b"", b"", Ledger(tmp_path / "reports"), {"level": "L5"},
+        )  # fmt: skip
+
+    return SimpleNamespace(
+        call=call, calls=calls, needed=needed, level_of=level_of, evidence=ev / "t"
+    )
+
+
+def test_g9_with_every_requirement_needed_asks_for_no_repair(g9):
+    g9.needed.append(3)
+    task, cert = g9.call()
+    assert g9.calls["repair"] == g9.calls["packaged"] == [] and cert["level"] == "L5"
+
+
+def test_a_g9_repair_is_kept_when_more_requirements_are_needed_at_the_same_level(g9):
+    g9.needed += [1, 2]
+    task, cert = g9.call()
+    assert (task / "instruction.md").read_text() == "clearer" and cert["level"] == "L5"
+    assert g9.calls["repair"] == ["orig"] and g9.calls["packaged"] == ["clearer"]
+    assert g9.calls["validated"] == [["G1", "G2", "G3", "G4", "G5", "G6", "G7"]]
+    assert g9.calls["g8"] == [1] and g9.calls["g9"] == ["orig", "clearer"]
+
+
+@pytest.mark.parametrize(
+    ("after", "level", "g9_runs"), [(1, "L5", 2), (3, "L4", 1)], ids=["no-rise", "level-lost"]
+)
+def test_a_g9_repair_that_does_not_help_restores_the_package_and_its_evidence(
+    g9, after, level, g9_runs
+):
+    g9.needed += [1, after]
+    g9.level_of["clearer"] = level
+    task, cert = g9.call()
+    assert g9.calls["packaged"] == ["clearer", "orig"] and len(g9.calls["g9"]) == g9_runs
+    assert (task / "instruction.md").read_text() == "orig" and cert["level"] == "L5"
+    assert (g9.evidence / "G1.json").read_text() == "orig"
+
+
+def test_a_g9_repair_that_fails_the_spec_rules_is_not_packaged(g9, monkeypatch):
+    from factory.gates import ablation
+
+    monkeypatch.setattr(
+        ablation, "spec_repair", lambda *a: {"ok": False, "instruction": "x", "problems": ["p"]}
+    )
+    g9.needed.append(1)
+    task, cert = g9.call()
+    assert g9.calls["packaged"] == [] and (task / "instruction.md").read_text() == "orig"
+
+
+@pytest.mark.parametrize(
+    ("level", "g9_repair", "steps"),
+    [("L5", True, 1), ("L4", True, 0), ("L5", False, 0)],
+    ids=["l5", "l4", "switched-off"],
+)
+def test_the_g9_step_runs_on_l5_tasks_only_and_can_be_switched_off(upper, level, g9_repair, steps):
+    upper.level["value"] = level
+    assert upper.call(g9_repair=g9_repair) is True
+    assert len(upper.g9_steps) == steps
+
+
+def test_candidates_from_takes_a_runs_gate_passers_and_the_switch(tmp_path, monkeypatch):
+    from factory import cli
+
+    seen = {}
+    result = {"funnel": {"passed": {}, "rejected": {}}, "enough": False, "shipped": []}
+    monkeypatch.setattr(cli, "_require_evidence_identity", lambda: None)
+    monkeypatch.setattr(cli.generate, "generate", lambda *a, **k: seen.update(k) or result)
+    selection = tmp_path / "selection.json"
+    selection.write_text(
+        json.dumps({"selected": ["a"], "candidates": [{"name": "a"}, {"name": "b"}]})
+    )
+    monkeypatch.chdir(Path(__file__).resolve().parent.parent)
+    cli.main(["generate", "--candidates-from", str(selection), "--no-g9-repair"])
+    assert seen["only"] == {"a", "b"} and seen["g9_repair"] is False
