@@ -40,18 +40,26 @@ def read_trial(job_dir: Path) -> dict:
     return {
         "reward": rewards.get("reward"),
         "exception": exc["exception_type"] if exc else None,
+        "cost_usd": (data.get("agent_result") or {}).get("cost_usd"),
         "dir": str(results[0].parent),
     }
 
 
-def run_trial(task_dir: Path, agent: str, job_dir: Path, model: str | None = None) -> dict:
+def run_trial(
+    task_dir: Path, agent: str, job_dir: Path, model: str | None = None, extra: tuple[str, ...] = ()
+) -> dict:
     """The guide's validation command, verbatim, then read_trial plus the exit code."""
     cmd = [harbor_exe(), "run", "-p", str(task_dir), "-a", agent, "-k", "1"]
     cmd += ["-m", model] if model else []
-    cmd += ["-o", str(job_dir), "--no-delete", "-y"]
-    p = subprocess.run(cmd, capture_output=True, text=True, timeout=1800)
+    cmd += [*extra, "-o", str(job_dir), "--no-delete", "-y"]
+    try:
+        code = subprocess.run(cmd, capture_output=True, text=True, timeout=3 * 3600).returncode
+    except subprocess.TimeoutExpired:
+        code = None
     trial = read_trial(job_dir)
-    trial["exit_code"] = p.returncode
+    trial["exit_code"] = code
+    if code is None:
+        trial |= {"reward": None, "exception": "TimeoutExpired"}
     if trial["dir"]:
         # --no-delete keeps the trial's images (agent, and verifier in separate mode); remove
         # them so runs do not pile up.

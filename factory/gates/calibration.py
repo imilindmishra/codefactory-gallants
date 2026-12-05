@@ -42,7 +42,7 @@ def run(task: Path, agents: list[str], attempts: int, trial=None) -> dict:
         for i in range(attempts):
             with tempfile.TemporaryDirectory() as tmp:
                 t = trial(task, agent["name"], Path(tmp) / f"jobs_{i}", agent["model"])
-            trials.append({k: t.get(k) for k in ("reward", "exception", "exit_code")})
+            trials.append({k: t.get(k) for k in ("reward", "exception", "exit_code", "cost_usd")})
         out[spec] = agent | {"trials": trials}
     return {"agents": out, "attempts": attempts}
 

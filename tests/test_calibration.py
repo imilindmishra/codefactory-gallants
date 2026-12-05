@@ -1,7 +1,13 @@
 """G11 calibration (7.3): pass@1/pass@k, the two-real-agent rule, flags, every trial graded."""
 
+import json
+import subprocess
+from pathlib import Path
+from types import SimpleNamespace
+
 import pytest
 
+from factory import cli, harbor
 from factory.gates import calibration
 
 
@@ -78,3 +84,37 @@ def test_the_badge_fails_and_flags(rewards, fails, flags):
 def test_fewer_than_three_attempts_fail():
     gate, _ = judged({"a": [1.0, 0], "b": [0, 0]}, attempts=2)
     assert failing(gate) == ["three_attempts_each"]
+
+
+def test_calibrate_opens_the_setup_hosts_and_logs_each_known_cost(tmp_path, monkeypatch):
+    (tmp_path / "factory.toml").write_text(
+        '[calibration]\nagents = ["a:m1", "b:m2"]\nsetup_timeout_multiplier = 4.0\n'
+        'setup_hosts = ["deb.debian.org", "downloads.claude.ai"]\n'
+    )
+    (tmp_path / "task").mkdir()
+    (tmp_path / "task" / "task.toml").write_text("")
+    cost, commands = {"a": 0.25, "b": None}, []
+
+    def run(cmd, **kwargs):
+        if cmd[0] != "docker":
+            commands.append(cmd)
+            agent, trial = cmd[cmd.index("-a") + 1], Path(cmd[cmd.index("-o") + 1]) / "job" / "t__1"
+            trial.mkdir(parents=True)
+            (trial / "result.json").write_text(json.dumps({
+                "verifier_result": {"rewards": {"reward": 0.0}},
+                "agent_result": {"cost_usd": cost[agent]},
+            }))  # fmt: skip
+        return subprocess.CompletedProcess(cmd, 0)
+
+    fake = SimpleNamespace(run=run, TimeoutExpired=subprocess.TimeoutExpired)
+    monkeypatch.setattr(harbor, "subprocess", fake)
+    monkeypatch.setattr(cli, "_require_evidence_identity", lambda: None)
+    monkeypatch.chdir(tmp_path)
+    cli.main(["calibrate", "task", "--attempts", "1", "--evidence-dir", "ev"])
+    flags = ["--allow-environment-host", "deb.debian.org", "--allow-environment-host",
+             "downloads.claude.ai", "--agent-setup-timeout-multiplier", "4.0"]  # fmt: skip
+    assert [c[c.index("-o") - len(flags) : c.index("-o")] for c in commands] == [flags, flags]
+    log = (tmp_path / "reports" / "cost.jsonl").read_text().splitlines()
+    assert [(r["model"], r["cost_usd"]) for r in map(json.loads, log)] == [("m1", 0.25)]
+    trials = json.loads((tmp_path / "ev" / "task" / "G11_trials.json").read_text())["agents"]
+    assert [a["trials"][0]["cost_usd"] for a in trials.values()] == [0.25, None]
