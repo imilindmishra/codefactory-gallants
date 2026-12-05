@@ -65,7 +65,7 @@ def selection(root: Path, tasks: list[Path], evidence: Path, k: int, config: dic
     raw = environment.export_files(image, config["environment"]["workdir"], [adapter.SOURCE_DIR])
     base = {key: value.decode("utf-8", "replace") for key, value in raw.items()}
     min_distance = config.get("select", {}).get("min_jaccard_distance", 0.5)
-    return select.run(tasks, base, evidence, k=k, min_distance=min_distance)
+    return select.run(tasks, base, evidence, k=k, min_distance=min_distance, adapter=adapter)
 
 
 FACTORY_MADE = ("live", "replay")
@@ -135,6 +135,8 @@ def semantic_problems(
 
     out_dir = evidence_root / task.name / "semantic"
     if not (out_dir / "semantic.json").exists():
+        if not getattr(adapter, "SEMANTIC_MUTANTS", True):
+            return []
         return [f"{task.name} has no semantic/semantic.json"]
     record = json.loads((out_dir / "semantic.json").read_text())
     if record.get("runner") not in FACTORY_MADE:

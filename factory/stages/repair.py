@@ -15,12 +15,11 @@ packaged and gated again: nothing here weakens a gate.
 from __future__ import annotations
 
 import re
-from pathlib import Path
 
+from factory import prompts, testrun
 from factory.agents.runner import stable_text
 from factory.stages import solve, testgen
 
-PROMPTS = Path(__file__).resolve().parent.parent / "prompts"
 MAX_ROUNDS = 2  # PROMPT.md section 4
 NO_CHANGE = "NO CHANGE"
 SOURCE_CHECKS = {("G1", "patch_applies_to_clean_checkout")}
@@ -60,19 +59,20 @@ def needs(gate_results: list[dict]) -> tuple[bool, bool]:
     return source, tests
 
 
-def _block(files: dict[str, str]) -> str:
-    return "\n\n".join(f"### {p}\n```python\n{t}\n```" for p, t in sorted(files.items()))
+def _block(adapter, files: dict[str, str]) -> str:
+    fence = testrun.code_fence(adapter)
+    return "\n\n".join(f"### {p}\n```{fence}\n{t}\n```" for p, t in sorted(files.items()))
 
 
 def source_messages(adapter, state: dict, report: str) -> list[dict]:
     prompt = (
-        (PROMPTS / "repair.md")
+        prompts.path(adapter, "repair")
         .read_text()
         .format(
             package=adapter.PACKAGE,
             report=report,
             instruction=state["instruction"],
-            sources=_block(state["src"]) or "(none)",
+            sources=_block(adapter, state["src"]) or "(none)",
         )
     )
     return [{"role": "user", "content": prompt}]
@@ -84,14 +84,14 @@ def test_messages(
     base = testgen.messages(config, adapter, state["instruction"], card, base_files)[0]
     sources = base["content"].split("## Current source of the modules involved", 1)[-1].strip()
     prompt = (
-        (PROMPTS / "repair_tests.md")
+        prompts.path(adapter, "repair_tests")
         .read_text()
         .format(
             package=adapter.PACKAGE,
             report=report,
             instruction=state["instruction"],
             sources=sources,
-            tests=_block(state["tests"]) or "(none)",
+            tests=_block(adapter, state["tests"]) or "(none)",
         )
     )
     return [{"role": "user", "content": prompt}]
@@ -133,7 +133,7 @@ def repair(
         return {"ok": False, "problems": ["no failed check that repair can address"]}
     report = report_text(gate_results)
     tests_dir = adapter.TESTS_DIR
-    protected = (adapter.VENV_BIN.split("/", 1)[0],)
+    protected = testrun.protected(adapter)
     src, tests, patch = dict(state["src"]), dict(state["tests"]), state["patch"]
     changed_src = changed_tests = False
     try:

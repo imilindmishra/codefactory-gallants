@@ -23,6 +23,7 @@ import re
 from pathlib import Path
 from types import ModuleType
 
+from factory import testrun
 from factory.gates import mutator
 from factory.stages import wrong
 
@@ -90,26 +91,35 @@ def removed_lines(patch: str) -> dict[str, set[int]]:
     return removed
 
 
-def touched_functions(patch: str, base: dict[str, str]) -> set[str]:
+def touched_functions(
+    patch: str, base: dict[str, str], adapter: ModuleType | None = None
+) -> set[str]:
     """`path::Class.function` (or `path::Class` for class-body lines, `path::<module>` outside
     any) for every Python unit the patch adds lines to or removes lines from. Non-Python files
     (CHANGES.md, docs) touch no code and are skipped (M5 review 6)."""
+    sections = _sections(patch)
+    modules = (
+        set(testrun.module_files(adapter, list(sections)))
+        if adapter
+        else {p for p in sections if p.endswith(".py")}
+    )
+    owners = getattr(adapter, "owners", _owners)
     py = {
         path: part
-        for path, part in _sections(patch).items()
-        if path.endswith(".py") and (path in base or "new file mode" in part)
+        for path, part in sections.items()
+        if path in modules and (path in base or "new file mode" in part)
     }
     if not py:
         return set()
     py_patch = "".join(py.values())
     after = wrong.patched_files(base, py_patch)
     touched: set[str] = set()
-    for path, lines in mutator.added_lines(py_patch).items():
+    for path, lines in mutator.added_lines(py_patch, None).items():
         if path in after:
-            touched |= {f"{path}::{o}" for o in _owners(after[path], lines)}
+            touched |= {f"{path}::{o}" for o in owners(after[path], lines)}
     for path, lines in removed_lines(py_patch).items():
         if path in base:
-            touched |= {f"{path}::{o}" for o in _owners(base[path], lines)}
+            touched |= {f"{path}::{o}" for o in owners(base[path], lines)}
     return touched
 
 
@@ -267,7 +277,7 @@ def run(
     candidates = [candidate(t, evidence_root) for t in tasks]
     shipping = [c for c in candidates if c["ships"]]
     touched = {
-        t.name: touched_functions((t / "solution" / "solution.patch").read_text(), base)
+        t.name: touched_functions((t / "solution" / "solution.patch").read_text(), base, adapter)
         for t in tasks
     }
     matrix = cross_matrix([t for t in tasks if t.name in {c["name"] for c in shipping}], cells)

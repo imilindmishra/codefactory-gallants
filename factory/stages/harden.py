@@ -8,12 +8,9 @@ caller then reruns G2-G4 (and G7) on the re-packaged task.
 
 from __future__ import annotations
 
-from pathlib import Path
-
+from factory import prompts, testrun
 from factory.agents.runner import stable_text
 from factory.stages import testgen
-
-PROMPT = Path(__file__).resolve().parent.parent / "prompts" / "harden.md"
 
 
 def messages(
@@ -31,8 +28,10 @@ def messages(
         f"`{s['mutated']}`"
         for s in survivors
     )
-    tests = "\n\n".join(f"### {p}\n```python\n{t}\n```" for p, t in sorted(state["tests"].items()))
-    prompt = PROMPT.read_text().format(
+    fence = testrun.code_fence(adapter)
+    tests = "\n\n".join(f"### {p}\n```{fence}\n{t}\n```" for p, t in sorted(state["tests"].items()))
+    template = prompts.path(adapter, "harden").read_text()
+    prompt = template.format(
         package=adapter.PACKAGE,
         tests_dir=adapter.TESTS_DIR,
         survivors=stable_text(lines),
