@@ -12,6 +12,8 @@ import re
 from pathlib import Path
 from types import ModuleType
 
+from factory import testrun
+
 _HEADING = re.compile(r"^(#{1,6})\s+(.+?)\s*#*$")
 
 
@@ -36,6 +38,8 @@ def symbols(
     adapter: ModuleType | None = None,
 ) -> list[dict]:
     """Public top-level functions and classes (with public methods) of every public module."""
+    if hasattr(adapter, "symbols"):
+        return adapter.symbols(files, source_dir, package)
     found = []
     prefix = source_dir.rstrip("/") + "/"
     for path in sorted(files):
@@ -87,10 +91,11 @@ def docs_index(
 ) -> list[dict]:
     """Every documentation file under doc_paths with its Markdown headings."""
     index = []
+    suffixes = testrun.doc_suffixes(adapter)
     for path in sorted(files):
         if not any(path == d or path.startswith(d.rstrip("/") + "/") for d in doc_paths):
             continue
-        if not path.endswith((".md", ".rst", ".txt", ".py")) and "/" in path:
+        if not path.endswith(suffixes) and "/" in path:
             continue
         text = files[path].decode("utf-8", errors="replace")
         headings = [m[2] for line in text.splitlines() if (m := _HEADING.match(line))]
@@ -120,8 +125,8 @@ def run(root: Path) -> int:
     files = environment.export_files(
         tag, config["environment"]["workdir"], [adapter.SOURCE_DIR, *adapter.DOC_PATHS]
     )
-    syms = symbols(files, adapter.SOURCE_DIR, adapter.PACKAGE)
-    index = docs_index(files, adapter.DOC_PATHS)
+    syms = symbols(files, adapter.SOURCE_DIR, adapter.PACKAGE, adapter=adapter)
+    index = docs_index(files, adapter.DOC_PATHS, adapter=adapter)
     out = root / "reports" / "mine.json"
     out.parent.mkdir(exist_ok=True)
     out.write_text(

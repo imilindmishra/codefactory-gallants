@@ -30,6 +30,8 @@ from collections.abc import Callable
 from pathlib import Path
 from types import ModuleType
 
+from factory import testrun
+
 Fetch = Callable[[str], bytes]
 RANK = {"novel": 0, "unverified": 1, "third_party": 2}
 USER_AGENT = "task-factory-novelty-gate"
@@ -76,11 +78,16 @@ def _pattern(name: str) -> re.Pattern:
     )
 
 
-def search(names: list[str], files: dict[str, str], limit: int = 5) -> dict[str, list[str]]:
+def search(
+    names: list[str],
+    files: dict[str, str],
+    limit: int = 5,
+    pattern: Callable[[str], re.Pattern] = _pattern,
+) -> dict[str, list[str]]:
     """For each name, up to `limit` 'path:line: text' hits as a whole word."""
     hits: dict[str, list[str]] = {}
     for name in names:
-        word = _pattern(name)
+        word = pattern(name)
         found = []
         for path in sorted(files):
             for n, line in enumerate(files[path].splitlines(), 1):
@@ -95,9 +102,15 @@ def search(names: list[str], files: dict[str, str], limit: int = 5) -> dict[str,
     return hits
 
 
-def verdict(card: dict, sources: dict[str, dict[str, str]], known: set[str] = frozenset()) -> dict:
-    names = new_names(card, known)
-    hits = {where: search(names, files) for where, files in sources.items()}
+def verdict(
+    card: dict,
+    sources: dict[str, dict[str, str]],
+    known: set[str] = frozenset(),
+    names_of: Callable[[dict, set[str]], list[str]] = new_names,
+    pattern: Callable[[str], re.Pattern] = _pattern,
+) -> dict:
+    names = names_of(card, known)
+    hits = {where: search(names, files, pattern=pattern) for where, files in sources.items()}
     upstream = {w: h for w, h in hits.items() if w != "third" and h}
     if not names:
         decision = "unverified"
@@ -118,7 +131,7 @@ def verdict(card: dict, sources: dict[str, dict[str, str]], known: set[str] = fr
 
 
 # -- sources -------------------------------------------------------------------------------
-def _tar_texts(blob: bytes, paths: tuple[str, ...]) -> dict[str, str]:
+def _tar_texts(blob: bytes, paths: tuple[str, ...], suffixes: tuple[str, ...]) -> dict[str, str]:
     """Text files under paths from a GitHub tarball (its top-level folder is stripped)."""
     files = {}
     with tarfile.open(fileobj=io.BytesIO(blob)) as tar:
@@ -129,7 +142,7 @@ def _tar_texts(blob: bytes, paths: tuple[str, ...]) -> dict[str, str]:
                 and (
                     not paths or any(rel == p or rel.startswith(p.rstrip("/") + "/") for p in paths)
                 )
-                and rel.endswith((".py", ".md", ".rst", ".txt", ".toml", ".cfg"))
+                and rel.endswith(suffixes)
             ):
                 files[rel] = tar.extractfile(member).read().decode("utf-8", "replace")
     return files
@@ -170,12 +183,13 @@ def upstream_sources(
     cfg, cache = config["novelty"], root / "cache" / "upstream"
     repo = cfg["upstream"]
     paths = (adapter.SOURCE_DIR, *adapter.DOC_PATHS)
+    suffixes = testrun.text_suffixes(adapter)
     notes: dict = {}
 
     def main() -> dict:
         commit = head(repo)
         blob = fetch(f"https://codeload.github.com/{repo}/tar.gz/{commit}")
-        return {"commit": commit, "files": _tar_texts(blob, paths)}
+        return {"commit": commit, "files": _tar_texts(blob, paths, suffixes)}
 
     def pulls() -> dict:
         titles = []
@@ -194,7 +208,7 @@ def upstream_sources(
         files = {}
         for other in cfg["third_party"]:
             for rel, text in _tar_texts(
-                fetch(f"https://codeload.github.com/{other}/tar.gz/HEAD"), ()
+                fetch(f"https://codeload.github.com/{other}/tar.gz/HEAD"), (), suffixes
             ).items():
                 files[f"{other}/{rel}"] = text
         for org in cfg.get("third_party_orgs", []):
@@ -241,7 +255,12 @@ def judge(
     adapter: ModuleType | None = None,
 ) -> dict:
     """The verdict for one card, written with its provenance to out_dir/<card_key>.json."""
-    result = verdict(card, sources, known) | {
+    hooks = {
+        arg: getattr(adapter, hook)
+        for arg, hook in (("names_of", "new_names"), ("pattern", "name_pattern"))
+        if hasattr(adapter, hook)
+    }
+    result = verdict(card, sources, known, **hooks) | {
         "card": card,
         "sources": notes,
         "base_commit": base_commit,
@@ -257,7 +276,8 @@ def known_names(raw: dict[str, bytes], adapter) -> set[str]:
     from factory.stages import mine
 
     return {
-        s["name"].split(".")[-1] for s in mine.symbols(raw, adapter.SOURCE_DIR, adapter.PACKAGE)
+        s["name"].split(".")[-1]
+        for s in mine.symbols(raw, adapter.SOURCE_DIR, adapter.PACKAGE, adapter=adapter)
     }
 
 
@@ -280,7 +300,16 @@ def run_cards(
     sources, notes = upstream_sources(root, config, adapter, base, fetch)
     known = known_names(raw, adapter)
     return [
-        judge(card, sources, notes, config["repo"]["base_commit"], known, out_dir, runner_kind)
+        judge(
+            card,
+            sources,
+            notes,
+            config["repo"]["base_commit"],
+            known,
+            out_dir,
+            runner_kind,
+            adapter=adapter,
+        )
         for card in cards
     ]
 

@@ -9,9 +9,9 @@ from __future__ import annotations
 
 import ast
 import re
-from pathlib import Path
 
-PROMPT = Path(__file__).resolve().parent.parent / "prompts" / "spec.md"
+from factory import prompts, testrun
+
 TAGS = ("NEW", "CHANGED", "PRESERVED")
 MAX_CODE_LINES = 3
 _REQ = re.compile(r"^- \*\*R(\d+) \(([A-Z]+)\)\.\*\*\s*(.*)$")
@@ -42,15 +42,18 @@ def symbol_source(files: dict[str, str], name: str, source_dir: str, package: st
 
 
 def messages(config: dict, adapter, card: dict, files: dict[str, str], limit: int = 12_000):
+    source_of = getattr(adapter, "symbol_source", symbol_source)
+    fence = testrun.code_fence(adapter)
     chunks = []
     for name in card["touched_symbols"]:
-        src = symbol_source(files, name, adapter.SOURCE_DIR, adapter.PACKAGE)
+        src = source_of(files, name, adapter.SOURCE_DIR, adapter.PACKAGE)
         if src:
-            chunks.append(f"### {name}\n```python\n{src}\n```")
+            chunks.append(f"### {name}\n```{fence}\n{src}\n```")
     sources = "\n\n".join(chunks)
     if len(sources) > limit:
         sources = sources[:limit] + "\n[truncated]"
-    prompt = PROMPT.read_text().format(
+    template = prompts.path(adapter, "spec").read_text()
+    prompt = template.format(
         package=adapter.PACKAGE,
         base_commit=config["repo"]["base_commit"],
         sources=sources or "(not found)",

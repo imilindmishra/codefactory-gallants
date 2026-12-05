@@ -184,7 +184,7 @@ def test_testgen_collects_through_the_collect_hook(monkeypatch):
 
 
 def test_solve_runs_the_suite_through_the_run_hook(monkeypatch):
-    calls = _capture(monkeypatch, solve)
+    calls = _capture(monkeypatch, environment)
     solve.check_in_container("img", "/app", zod, {"packages/zod/src/a.ts": "x"}, [])
     script = calls[0][-1]
     assert "vitest run --configLoader runner --project zod --reporter=junit" in script

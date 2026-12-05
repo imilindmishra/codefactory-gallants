@@ -13,15 +13,13 @@ import ast
 import json
 import re
 import shlex
-import subprocess
 import tempfile
 from pathlib import Path, PurePosixPath
 
-from factory import packager, patch_guard, testrun
+from factory import environment, packager, patch_guard, prompts, testrun
 from factory.agents.runner import stable_text
 from factory.evidence import trials
 
-PROMPT = Path(__file__).resolve().parent.parent / "prompts" / "solve.md"
 _BLOCK = re.compile(
     r"^FILE:\s*(?P<path>\S+)\s*\n<<<<<<< SEARCH\n(?P<search>.*?)^=======\n"
     r"(?P<replace>.*?)^>>>>>>> REPLACE\s*$",
@@ -53,7 +51,9 @@ def _check_path(
     if pure.is_absolute() or ".." in pure.parts or not pure.parts:
         raise EditError(f"{path}: path must be relative and inside the repository")
     top = pure.parts[0]
-    if top == tests_dir or top == ".git" or testrun.is_protected(protected, pure.as_posix()):
+    if testrun.is_protected((tests_dir,), pure.as_posix()):
+        raise EditError(f"{path}: edits under {tests_dir}/ are not allowed")
+    if top == ".git" or testrun.is_protected(protected, pure.as_posix()):
         raise EditError(f"{path}: edits under {top}/ are not allowed")
     if pure.as_posix() in forbidden:
         raise EditError(f"{path}: the test configuration is not editable")
@@ -96,6 +96,7 @@ def check_in_container(
     """Write the changed files into the image's checkout, make the patch, run the whole suite as
     the unprivileged user and report every stable test that did not pass."""
     uid = packager.RUN_UID
+    run_args = testrun.run_args(adapter, "/out/junit.xml", testrun.solve_targets(adapter))
     with tempfile.TemporaryDirectory() as tmp:
         edits_dir, out = Path(tmp) / "edits", Path(tmp) / "out"
         for rel, text in changed.items():
@@ -108,14 +109,12 @@ def check_in_container(
             f"cp -R /edits/. {workdir}/ && git add -A && git diff --cached --binary"
             f" --no-ext-diff --no-textconv > /out/solution.patch || exit 3;"
             f" setpriv --reuid={uid} --regid={uid} --clear-groups -- env HOME=/tmp"
-            f" {shlex.join([*adapter.TEST_CMD, *testrun.run_args(adapter, '/out/junit.xml')])}"
+            f" {shlex.join([*adapter.TEST_CMD, *run_args])}"
             " > /out/pytest.txt 2>&1;"
             f" chmod -R a+rwX /out"
         )
-        p = subprocess.run(
+        p = environment.docker_run(
             [
-                "docker",
-                "run",
                 "--rm",
                 "--network",
                 "none",
@@ -130,9 +129,7 @@ def check_in_container(
                 "-c",
                 script,
             ],
-            capture_output=True,
-            text=True,
-            errors="replace",
+            timeout=900,
         )
         if p.returncode == 3 or not (out / "solution.patch").exists():
             return {"ok": False, "patch": "", "error": f"could not make the patch: {p.stderr}"}
@@ -153,14 +150,18 @@ def check_in_container(
 
 
 def messages(
-    config: dict, adapter, instruction: str, card: dict, files: dict[str, str], limit: int = 60_000
+    config: dict, adapter, instruction: str, card: dict, files: dict[str, str]
 ) -> list[dict]:
     """The instruction plus the full source of every module holding a touched symbol."""
+    suffix = testrun.source_suffix(adapter)
     modules = []
     for name in card.get("touched_symbols", []):
         parts = name.split(".")[1:]
         for i in range(len(parts), 0, -1):
-            for candidate in ("/".join(parts[:i]) + ".py", "/".join(parts[:i]) + "/__init__.py"):
+            for candidate in (
+                "/".join(parts[:i]) + suffix,
+                "/".join(parts[:i]) + "/__init__" + suffix,
+            ):
                 path = f"{adapter.SOURCE_DIR}/{candidate}"
                 if path in files and path not in modules:
                     modules.append(path)
@@ -168,10 +169,13 @@ def messages(
             else:
                 continue
             break
-    sources = "\n\n".join(f"### {p}\n```python\n{files[p]}\n```" for p in modules)
+    fence = testrun.code_fence(adapter)
+    sources = "\n\n".join(f"### {p}\n```{fence}\n{files[p]}\n```" for p in modules)
+    limit = testrun.source_limit(adapter)
     if len(sources) > limit:
         sources = sources[:limit] + "\n[truncated]"
-    prompt = PROMPT.read_text().format(
+    template = prompts.path(adapter, "solve").read_text()
+    prompt = template.format(
         package=adapter.PACKAGE,
         base_commit=config["repo"]["base_commit"],
         tests_dir=adapter.TESTS_DIR,
