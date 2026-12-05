@@ -1,6 +1,7 @@
 """G7: the mutator, the verdict (planted failures) and the hardening stage."""
 
 import ast
+import subprocess
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -350,3 +351,28 @@ def test_mutant_ids_are_unique_across_files(monkeypatch, tmp_path):
     mutation.run(task, None, "/app", "img", {"a.py": "x = 1\n", "b.py": "y = 1\n"})
     ids = [m["id"] for m in seen]
     assert {m["path"] for m in seen} == {"a.py", "b.py"} and len(ids) == len(set(ids))
+
+
+def test_the_mutant_run_budget_covers_each_mutant_and_a_kill_reads_nothing(tmp_path, monkeypatch):
+    task = tmp_path / "task"
+    (task / "tests" / "feature" / "tests").mkdir(parents=True)
+    (task / "tests" / "feature" / "tests" / "test_f.py").write_text("")
+    (task / "tests" / "fail_to_pass.json").write_text('["tests/test_f.py::test_r1_a"]')
+    (task / "tests" / "pass_to_pass.json").write_text("[]")
+    passing = '<testsuite><testcase classname="tests.test_f" name="test_r1_a"/></testsuite>'
+    found = [{"id": f"m{i:03d}", "path": "a.py", "source": "x = 2\n"} for i in range(1, 11)]
+    seen = {}
+
+    def docker_run(args, *, timeout, input=None):
+        out = Path(next(arg.split(":")[0] for arg in args if arg.endswith(":/out")))
+        for name in ("baseline", "m001"):
+            (out / f"{name}.xml").write_text(passing)
+        seen["timeout"] = timeout
+        return subprocess.CompletedProcess(args, mutation.determinism.KILLED, "", "")
+
+    monkeypatch.setattr(mutation.environment, "docker_run", docker_run)
+    adapter = SimpleNamespace(TEST_CMD=("python", "-m", "pytest"), TEST_CONFIG="pyproject.toml")
+    result = mutation.run_mutants(task, adapter, "/app", "img", found)
+    assert result["baseline"] == {"tests/test_f.py::test_r1_a": "missing"}
+    assert all(m.get("no_report") for m in result["mutants"])
+    assert seen["timeout"] > (len(found) + 1) * mutation.PER_MUTANT_TIMEOUT

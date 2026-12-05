@@ -20,11 +20,11 @@ from __future__ import annotations
 import json
 import re
 import shlex
-import subprocess
 from pathlib import Path
 
-from factory import packager, testrun
+from factory import environment, packager, testrun
 from factory.evidence import provenance
+from factory.gates import determinism
 from factory.stages import spec
 
 _TEST = re.compile(r"^(?:test_r(\d+)_|r(\d+) )")
@@ -74,13 +74,11 @@ def collect_feature_tests(task: Path, adapter, workdir: str, image: str) -> dict
         f" {collect([adapter.TESTS_DIR])}; rc=$?; echo; echo {MARK} $rc;"
         + (f" {collect(files)}; rc=$?; echo; echo {MARK} $rc" if files else f" echo {MARK} 5")
     )
-    p = subprocess.run(
-        ["docker", "run", "--rm", "--network", "none", "-w", workdir]
+    p = environment.docker_run(
+        ["--rm", "--network", "none", "-w", workdir]
         + ["-v", f"{(task / 'tests').resolve()}:/tests:ro"]
         + ["-v", f"{(task / 'solution').resolve()}:/solution:ro", image, "bash", "-c", script],
-        capture_output=True,
-        text=True,
-        errors="replace",
+        timeout=determinism.RUN_TIMEOUT,
     )
     parts, codes, current = [], [], []
     for line in p.stdout.splitlines():

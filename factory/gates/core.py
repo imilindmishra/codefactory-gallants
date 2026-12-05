@@ -9,7 +9,6 @@ import hashlib
 import json
 import re
 import shlex
-import subprocess
 import tempfile
 import tomllib
 from pathlib import Path
@@ -197,13 +196,11 @@ def g1(task: Path, adapter, workdir: str) -> dict:
         f"tar -xf /tests/pristine_tests.tar -C {workdir} && cp -R /tests/feature/. {workdir}/ && "
         f"{shlex.join(collect)}"
     )
-    p = subprocess.run(
-        ["docker", "run", "--rm", "--network", "none", "-w", workdir]
+    p = environment.docker_run(
+        ["--rm", "--network", "none", "-w", workdir]
         + ["-v", f"{(task / 'tests').resolve()}:/tests:ro"]
         + ["-v", f"{(task / 'solution').resolve()}:/solution:ro", tag, "bash", "-c", script],
-        capture_output=True,
-        text=True,
-        errors="replace",
+        timeout=determinism.RUN_TIMEOUT,
     )
     code = apply_exit(p.stdout)
     checks["patch_applies_to_clean_checkout"] = _check(
@@ -250,17 +247,15 @@ def run_alone(task: Path, adapter, workdir: str, f2p: list[str]) -> dict[str, di
         f" || exit 3; {each('nop')}git apply --binary /solution/solution.patch"
         f" || exit 4; {each('oracle')}"
     )
-    with tempfile.TemporaryDirectory() as tmp:
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         out = Path(tmp)
         out.chmod(0o777)
-        p = subprocess.run(
-            ["docker", "run", "--rm", "--network", "none", "-w", workdir, "-v", f"{out}:/out"]
+        p = environment.docker_run(
+            ["--rm", "--network", "none", "-w", workdir, "-v", f"{out}:/out"]
             + ["-v", f"{(task / 'tests').resolve()}:/tests:ro"]
             + ["-v", f"{(task / 'solution').resolve()}:/solution:ro", tag]
             + ["bash", "-c", script],
-            capture_output=True,
-            text=True,
-            errors="replace",
+            timeout=determinism.RUN_TIMEOUT,
         )
         if p.returncode in (3, 4):
             raise RuntimeError(f"isolated runs could not set up (exit {p.returncode}): {p.stderr}")
@@ -271,7 +266,7 @@ def run_alone(task: Path, adapter, workdir: str, f2p: list[str]) -> dict[str, di
                 junit = out / f"{phase}_{i}.xml"
                 record = (
                     trials.classify(junit.read_text(), [nodeid])[0][nodeid]
-                    if junit.exists()
+                    if junit.exists() and p.returncode != determinism.KILLED
                     else {"outcome": "missing"}
                 )
                 results[nodeid][phase] = record
