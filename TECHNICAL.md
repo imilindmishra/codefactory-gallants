@@ -76,9 +76,9 @@ this log; see "Manual fixes" below, which the budget also counts.
 | triage_a (G7) | claude-sonnet-5-5 | 309 | 2.38 |
 | triage_b (G7) | claude-haiku-5-5 | 309 | 0.13 |
 | solver_c (agent C, G8) | claude-haiku-5-5 | 39 | 0.19 |
-| redteam (G10) | claude-sonnet-5-5 | 10 | 0.86 |
+| redteam (G10) | claude-sonnet-5-5 | 15 | 1.28 |
 | g12 (`harbor check`, claude-code agent) | claude-sonnet-5-5 | 2 | 0.06 |
-| total | | 1699 | 89.16 |
+| total | | 1704 | 89.58 |
 
 Agent C runs on a different model from agent A (Haiku vs Sonnet) and every result says so ("same
 vendor, different model"); with a single vendor's key there is no different-vendor option. The two
