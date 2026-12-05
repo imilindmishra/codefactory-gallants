@@ -16,7 +16,8 @@ Rules (each is checked automatically):
   is in. Do not assert on types (`expectTypeOf`, `assertType`).
 - Use inputs different from the examples in the instruction.
 - Include at least one property-style test driven by a seeded generator written in the file
-  (for example mulberry32 started from a fixed integer seed); never `Math.random()`.
+  and bound to a name containing `random`, `rng` or `seed` (for example
+  `const random = mulberry32(20261203)`); never `Math.random()`.
 - Never call `console` methods: the suite fails a test that writes to the console. No
   snapshots (`toMatchSnapshot`, `toMatchInlineSnapshot`): the run never writes them.
 - Do not depend on the current date, the time zone or the locale (build dates from fixed UTC
