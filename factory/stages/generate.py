@@ -10,7 +10,9 @@ import dataclasses
 import json
 import re
 import shutil
+import tempfile
 from concurrent.futures import ThreadPoolExecutor
+from datetime import UTC, datetime
 from pathlib import Path
 
 from factory import environment, packager
@@ -155,12 +157,12 @@ def _g8_step(
     result = run_g8(task)
     cls = (result.get("classification") or {}).get("class")
     if result["passed"] or cls not in independent.REPAIRABLE:
-        return task, levels.certify(task, evidence_dir / task.name)
+        return task, levels.certify(task, evidence_dir / task.name), task_spec
     if cls == "ambiguous_spec":
         fixed = independent.spec_repair(runner, state["instruction"], result)
         if not fixed["ok"]:
             ledger.passed(cid, "packaged", g8_repair=cls, g8_repair_problems=fixed["problems"])
-            return task, cert
+            return task, cert, task_spec
         new_spec = dataclasses.replace(task_spec, instruction=fixed["instruction"])
     else:  # over_strict_test: test repair (testgen_b, base files only)
         fixed = repair.repair(
@@ -169,7 +171,7 @@ def _g8_step(
         )  # fmt: skip
         if not fixed["ok"]:
             ledger.passed(cid, "packaged", g8_repair=cls, g8_repair_problems=fixed["problems"])
-            return task, cert
+            return task, cert, task_spec
         new_spec = dataclasses.replace(
             task_spec,
             feature_tests=fixed["state"]["tests"],
@@ -183,12 +185,61 @@ def _g8_step(
     run_g8(repaired)
     new_cert = levels.certify(repaired, evidence_dir / repaired.name)
     if new_cert["ships"]:
-        return repaired, new_cert
+        return repaired, new_cert, new_spec
     # The repair broke the task: restore and re-prove the original L4 package.
     original = packager.package(task_spec, out_dir, **pack)
     gates_core.validate(root, original, LOWER + ["G4", "G5", "G6", "G7"], evidence_dir)
     ledger.passed(cid, "packaged", g8_repair=cls, g8_repair_reverted=True)
-    return original, levels.certify(original, evidence_dir / original.name)
+    return original, levels.certify(original, evidence_dir / original.name), task_spec
+
+
+def _level(cert: dict) -> int:
+    return int(cert["level"][1:]) if cert["level"] else -1
+
+
+def _g9_step(
+    root, runner, config, adapter, card, task_spec, task, out_dir, evidence_dir, files, image,
+    tar, test_config, ledger, cert,
+):  # fmt: skip
+    from factory.gates import ablation, independent
+
+    cid, workdir = card["id"], config["environment"]["workdir"]
+    source = {p: t for p, t in files.items() if p.startswith(adapter.SOURCE_DIR.rstrip("/") + "/")}
+    kind = getattr(runner, "kind", "live")
+    evidence = evidence_dir / task.name
+
+    def run_g9(pkg):
+        grade, make_patch = independent.tools(pkg, adapter, workdir, image)
+        result = ablation.run(runner, adapter, pkg, source, grade, make_patch)
+        return result, ablation.write(pkg, evidence, result, kind)
+
+    result, gate = run_g9(task)
+    cert = levels.certify(task, evidence)
+    if gate["checks"]["each_requirement_is_needed"]["pass"]:
+        return task, cert
+    fixed = ablation.spec_repair(runner, task_spec.instruction, result)
+    if not fixed["ok"]:
+        ledger.passed(cid, "packaged", g9_repair_problems=fixed["problems"])
+        return task, cert
+    pack = dict(config=config, adapter=adapter, pristine_tests_tar=tar, test_config=test_config)
+    with tempfile.TemporaryDirectory() as tmp:
+        kept = shutil.copytree(evidence, Path(tmp) / "evidence")
+        new_spec = dataclasses.replace(task_spec, instruction=fixed["instruction"])
+        repaired = packager.package(new_spec, out_dir, **pack)
+        ledger.passed(cid, "packaged", g9_repair=True)
+        gates_core.validate(root, repaired, LOWER + ["G4", "G5", "G6", "G7"], evidence_dir)
+        grade, make_patch = independent.tools(repaired, adapter, workdir, image)
+        g8 = independent.run(runner, adapter, repaired, source, image, workdir, grade, make_patch)
+        independent.write(repaired, evidence, g8, kind)
+        if _level(levels.certify(repaired, evidence)) >= _level(cert):
+            _, new_gate = run_g9(repaired)
+            if new_gate["independence"]["needed"] > gate["independence"]["needed"]:
+                return repaired, levels.certify(repaired, evidence)
+        original = packager.package(task_spec, out_dir, **pack)
+        shutil.rmtree(evidence)
+        shutil.copytree(kept, evidence)
+    ledger.passed(cid, "packaged", g9_repair_reverted=True)
+    return original, cert
 
 
 def _upper_levels(
@@ -209,6 +260,7 @@ def _upper_levels(
     tar,
     test_config,
     ledger,
+    g9_repair=True,
 ) -> bool:
     """After G1-G3: wrong implementations, G4-G7, the G7 hardening loop (new tests from agent B,
     then G1-G3, wrong implementations and G4-G7 again), then the level. Ships only at
@@ -331,10 +383,15 @@ def _upper_levels(
     cert = levels.certify(task, evidence)
     if cert["ships"]:
         if getattr(adapter, "INDEPENDENT_SOLVER", True):
-            task, cert = _g8_step(
+            task, cert, task_spec = _g8_step(
                 root, runner, config, adapter, card, state, task_spec, task, out_dir,
                 evidence_dir, files, known, image, regressions, tar, test_config, ledger, cert,
             )  # fmt: skip
+            if g9_repair and _level(cert) >= 5:
+                task, cert = _g9_step(
+                    root, runner, config, adapter, card, task_spec, task, out_dir, evidence_dir,
+                    files, image, tar, test_config, ledger, cert,
+                )  # fmt: skip
         ledger.passed(cid, "gates", task=task.name, level=cert["level"])
         return True
     ledger.rejected(
@@ -358,7 +415,10 @@ def generate(
     reports_dir: Path,
     gates: tuple[str, ...] = ("G1", "G2", "G3"),
     runner_kind: str | None = None,
+    only: set[str] | None = None,
+    g9_repair: bool = True,
 ) -> dict:
+    started = datetime.now(UTC).isoformat(timespec="seconds")
     config = environment.load_config(root)
     adapter = environment.load_adapter(config)
     workdir = config["environment"]["workdir"]
@@ -384,6 +444,10 @@ def generate(
     cells: dict = {}  # cross-matrix cells, graded once per run
     selected: list[str] = []
     proposal = {"enough": False}
+    seen: set[str] = set()
+
+    def finished() -> bool:
+        return bool(selection and selection["enough"]) or (only is not None and only <= seen)
 
     try:
         sources, notes = novelty.upstream_sources(root, config, adapter, files)
@@ -394,7 +458,7 @@ def generate(
         # round of cards often has too few novel ones (first live five-task run: 6 of 19).
         # Each later round excludes every title already proposed, so it asks for new ideas.
         for round_no in range(int(config.get("propose", {}).get("rounds", 1))):
-            if selection and selection["enough"]:
+            if finished():
                 break
             round_config = config
             if round_no:
@@ -451,6 +515,8 @@ def generate(
             def build(card, task_id, card_ledger) -> bool:
                 """One card from spec to shipped (True) or rejected (False); its ledger events
                 go to `card_ledger`, which the caller merges in rank order."""
+                if only is not None and task_id not in only:
+                    return False
                 # Files an earlier run left for this task (wrong patches, hardening, G4-G8) must
                 # not feed this run: a stale wrong patch was graded as new and failed G6.
                 shutil.rmtree(evidence_dir / task_id, ignore_errors=True)
@@ -552,6 +618,7 @@ def generate(
                             tar,
                             test_config,
                             card_ledger,
+                            g9_repair=g9_repair,
                         ):
                             return True
                         return False
@@ -589,12 +656,13 @@ def generate(
             for start in range(0, len(ranked), workers):
                 # Generate until the selector holds `tasks` mutually independent tasks, not merely
                 # until `tasks` packages ship (M5 review 1).
-                if selection and selection["enough"]:
+                if finished():
                     break
                 batch = [
                     (card, slug(card["title"], taken), Ledger(reports_dir, runner_kind))
                     for _, card in ranked[start : start + workers]
                 ]
+                seen.update(task_id for _, task_id, _ in batch)
                 with ThreadPoolExecutor(max_workers=workers) as pool:
                     futures = [pool.submit(build, *job) for job in batch]
                 error = None
@@ -654,6 +722,10 @@ def generate(
         for name in made - set(shipped):
             shutil.rmtree(out_dir / name, ignore_errors=True)
         ledger.write()
+        times = {"started": started, "finished": datetime.now(UTC).isoformat(timespec="seconds")}
+        (reports_dir / "funnel.json").write_text(
+            json.dumps(ledger.funnel() | times, indent=1, sort_keys=True) + "\n"
+        )
         _write_cache_used(root, runner, reports_dir)
         try:  # quality cards and funnel page (8.1); never hides the run's own outcome
             from factory import report

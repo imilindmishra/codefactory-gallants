@@ -210,8 +210,6 @@ def write(task: Path, evidence: Path, result: dict, runner_kind: str) -> dict:
 def spec_repair(runner, instruction: str, result: dict) -> dict:
     """An ambiguous spec, rewritten by the `repair` role to remove the ambiguity: the same
     requirement ids and tags, checked by the spec stage's own rules."""
-    from factory.stages import spec
-
     attempts = result["attempts"]
     prompt = (
         (PROMPTS / "g8_spec_repair.md")
@@ -222,6 +220,12 @@ def spec_repair(runner, instruction: str, result: dict) -> dict:
             failing="\n".join(attempts[-1].get("failing", [])) or "(none recorded)",
         )
     )
+    return rewrite(runner, instruction, prompt)
+
+
+def rewrite(runner, instruction: str, prompt: str) -> dict:
+    from factory.stages import spec
+
     reply = runner.run("repair", [{"role": "user", "content": prompt}])
     new = spec.strip_fence(reply.text)
     before = [(r["id"], r["tag"]) for r in spec.parse_requirements(instruction)]

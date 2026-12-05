@@ -198,11 +198,20 @@ def cmd_generate(
     evidence_dir: Path,
     reports_dir: Path,
     scripted: Path | None,
+    candidates_from: Path | None,
+    g9_repair: bool,
 ) -> int:
     config = environment.load_config(root)
     base = config["repo"]["base_commit"]
     if commit and commit != base:
         raise UsageError(f"--commit {commit} differs from [repo].base_commit {base}")
+    only = None
+    if candidates_from:
+        try:
+            recorded = json.loads((root / candidates_from).read_text())
+            only = {c["name"] for c in recorded["candidates"]}
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            raise UsageError(f"--candidates-from {candidates_from}: {exc!r}") from exc
     _require_evidence_identity()
     if repo is not None:
         _check_repo(root / repo, config["repo"]["url"], base)
@@ -219,6 +228,8 @@ def cmd_generate(
             out_dir=root / out,
             evidence_dir=root / evidence_dir,
             reports_dir=root / reports_dir,
+            only=only,
+            g9_repair=g9_repair,
         )
     except (AgentError, FileNotFoundError) as exc:
         raise UsageError(str(exc)) from exc
@@ -437,7 +448,8 @@ def cmd_g9(root: Path, task_dir: Path, evidence_dir: Path, scripted: Path | None
         own, other = len(r["own_tests_failed"]), len(r["other_tests_failed"])
         print(f"  without {rid}: own tests failed {own}/{len(r['tests'])}, others failed {other}")
     failing = [n for n, c in gate["checks"].items() if not c["pass"]]
-    print(f"G9: {'PASS' if gate['pass'] else 'FAIL ' + ','.join(failing)}")
+    needed = "needed={needed}/{ablated}".format(**gate["independence"])
+    print(f"G9: {'PASS' if gate['pass'] else 'FAIL ' + ','.join(failing)} {needed}")
     return 0 if gate["pass"] else 1
 
 
@@ -744,6 +756,19 @@ def build_parser() -> argparse.ArgumentParser:
         type=Path,
         help="JSON of hand-written replies per role; demonstrates the pipeline "
         "without a model; output defaults to build/scripted/ and is never shipped",
+    )
+    gen.add_argument(
+        "--candidates-from",
+        type=Path,
+        help="a run's selection.json: build only its candidates; every other card keeps its "
+        "place in its batch, so a replay makes the recorded run's calls",
+    )
+    gen.add_argument(
+        "--no-g9-repair",
+        dest="g9_repair",
+        action="store_false",
+        help="skip the G9 run and spec repair after G8, so a rebuild makes only the calls of "
+        "the run it rebuilds",
     )
     gen.set_defaults(func=cmd_generate)
     wr = sub.add_parser("wrong", help="write wrong implementations for G6 into <evidence>/wrong/")

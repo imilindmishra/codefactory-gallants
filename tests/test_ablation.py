@@ -82,28 +82,51 @@ def test_each_tested_requirement_ablated_once_and_the_gate_passes(task):
     assert list(result["requirements"]) == ["R1", "R2"]  # R3 has no feature tests
     assert result["requirements"]["R1"]["own_tests_failed"] == ["t.py::test_r1_odd"]
     assert failing(result) == []
+    assert ablation.judge(result)["independence"] == {"needed": 2, "ablated": 2}
     # C never sees the requirement it is ablating, nor its continuation line, but sees the rest.
     assert "above zero" not in seen[0] and "and odd" not in seen[0] and "below ten" in seen[0]
     assert "below ten" not in seen[1] and "above zero" in seen[1]
 
 
 @pytest.mark.parametrize(
-    ("replies", "fails"),
+    ("replies", "fails", "needed"),
     [
         # C met R1 without being told it: R1 carries nothing the tests need.
-        ([edit(3), edit(11)], ["each_requirement_is_needed"]),
+        ([edit(3), edit(11)], ["each_requirement_is_needed"], 1),
         # Without R2, C broke an R1 test too.
-        ([edit(2), edit(12)], ["nothing_else_breaks"]),
+        ([edit(2), edit(12)], ["nothing_else_breaks"], 2),
         # An edit that does not apply is not a pass.
         ([edit(2), "FILE: src/pkg/core.py\n<<<<<<< SEARCH\nnope\n=======\nx\n>>>>>>> REPLACE\n"],
-         ["every_ablation_graded"]),
+         ["every_ablation_graded"], 1),
     ],
     ids=["requirement-not-needed", "collateral-failure", "unappliable-edit"],
 )  # fmt: skip
-def test_the_gate_fails(task, replies, fails):
-    assert failing(run(task, replies)) == fails
+def test_the_gate_fails(task, replies, fails, needed):
+    result = run(task, replies)
+    assert failing(result) == fails
+    assert ablation.judge(result)["independence"] == {"needed": needed, "ablated": 2}
 
 
 def test_no_tested_requirement_fails(task):
     (task / "tests" / "fail_to_pass.json").write_text(json.dumps(["t.py::test_other"]))
     assert failing(run(task, [])) == ["some_requirement_ablated"]
+
+
+def test_the_g9_repair_names_the_unneeded_requirements_and_keeps_ids_and_tags(task):
+    result = run(task, [edit(3), edit(12)])
+    seen = []
+
+    class Recording(ScriptedRunner):
+        def run(self, role, messages):
+            seen.append(messages[0]["content"])
+            return super().run(role, messages)
+
+    reworded = INSTRUCTION.replace("above zero", "at least one")
+    dropped = INSTRUCTION.replace("- **R3 (PRESERVED).** Nothing else changes.\n", "")
+    runner = Recording({"repair": [reworded, dropped]})
+    assert ablation.spec_repair(runner, INSTRUCTION, result) == {
+        "ok": True, "instruction": reworded, "problems": []
+    }  # fmt: skip
+    assert "them\n- R1\n\n" in seen[0] and "- R2: tests of R1 failed\n" in seen[0]
+    refused = ablation.spec_repair(runner, INSTRUCTION, result)
+    assert not refused["ok"] and refused["problems"][0].startswith("requirements changed")
