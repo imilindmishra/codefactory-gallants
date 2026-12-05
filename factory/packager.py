@@ -114,7 +114,7 @@ as_runner env HOME="$OUT" @RUNNER@ @RUN_ARGS@
 
 # Nothing the test run started may outlive it, and no reward it planted may count.
 as_runner bash -c 'kill -9 -1' 2>/dev/null  # bash builtin; signals all but itself
-rm -rf "$REWARD"
+rm -rf "$REWARD" @LOGS@/verifier/reward.json
 cp "$OUT/junit.xml" @LOGS@/verifier/junit.xml 2>/dev/null
 @PYTHON@ -I -S "$GRADER/reward.py" --junit "$OUT/junit.xml" \
   --fail-to-pass "$GRADER/fail_to_pass.json" --pass-to-pass "$GRADER/pass_to_pass.json" \
