@@ -1,0 +1,149 @@
+{
+ "checks": {
+  "baseline_passes": {
+   "detail": {},
+   "pass": true
+  },
+  "every_new_test_function_fails_a_stub": {
+   "detail": {},
+   "pass": true
+  },
+  "mutants_generated": {
+   "detail": {
+    "equivalent": 0,
+    "total": 50
+   },
+   "pass": true
+  },
+  "triaged_kill_rate_meets_threshold": {
+   "detail": {
+    "equivalent": 0,
+    "killed": 33,
+    "raw": 0.66,
+    "survivors": [
+     {
+      "diff": "--- a/packages/zod/src/v4/classic/schemas.ts\n+++ b/packages/zod/src/v4/classic/schemas.ts\n@@ -1912,3 +1912,3 @@\n function _isKeyCountable(value: unknown): boolean {\n-  return typeof value === \"object\" && value !== null;\n+  return undefined;\n }\n",
+      "family": "return_replacement",
+      "id": "t001",
+      "line": 1913
+     },
+     {
+      "diff": "--- a/packages/zod/src/v4/classic/schemas.ts\n+++ b/packages/zod/src/v4/classic/schemas.ts\n@@ -1912,3 +1912,3 @@\n function _isKeyCountable(value: unknown): boolean {\n-  return typeof value === \"object\" && value !== null;\n+  ;\n }\n",
+      "family": "statement_deletion",
+      "id": "t002",
+      "line": 1913
+     },
+     {
+      "diff": "--- a/packages/zod/src/v4/classic/schemas.ts\n+++ b/packages/zod/src/v4/classic/schemas.ts\n@@ -1912,3 +1912,3 @@\n function _isKeyCountable(value: unknown): boolean {\n-  return typeof value === \"object\" && value !== null;\n+  return typeof value === \"object\" || value !== null;\n }\n",
+      "family": "boolean_negation",
+      "id": "t003",
+      "line": 1913
+     },
+     {
+      "diff": "--- a/packages/zod/src/v4/classic/schemas.ts\n+++ b/packages/zod/src/v4/classic/schemas.ts\n@@ -1912,3 +1912,3 @@\n function _isKeyCountable(value: unknown): boolean {\n-  return typeof value === \"object\" && value !== null;\n+  return typeof value !== \"object\" && value !== null;\n }\n",
+      "family": "comparison_flip",
+      "id": "t004",
+      "line": 1913
+     },
+     {
+      "diff": "--- a/packages/zod/src/v4/classic/schemas.ts\n+++ b/packages/zod/src/v4/classic/schemas.ts\n@@ -1912,3 +1912,3 @@\n function _isKeyCountable(value: unknown): boolean {\n-  return typeof value === \"object\" && value !== null;\n+  return typeof value === \"\" && value !== null;\n }\n",
+      "family": "constant_swap",
+      "id": "t005",
+      "line": 1913
+     },
+     {
+      "diff": "--- a/packages/zod/src/v4/classic/schemas.ts\n+++ b/packages/zod/src/v4/classic/schemas.ts\n@@ -1912,3 +1912,3 @@\n function _isKeyCountable(value: unknown): boolean {\n-  return typeof value === \"object\" && value !== null;\n+  return typeof value === \"object\" && value === null;\n }\n",
+      "family": "comparison_flip",
+      "id": "t006",
+      "line": 1913
+     },
+     {
+      "diff": "--- a/packages/zod/src/v4/classic/schemas.ts\n+++ b/packages/zod/src/v4/classic/schemas.ts\n@@ -1917,3 +1917,3 @@\n   const ch = new core.$ZodCheck<any>({\n-    check: \"min_keys\",\n+    check: \"\",\n     ...(util.normalizeParams(params as any) as any),\n",
+      "family": "constant_swap",
+      "id": "t008",
+      "line": 1918
+     },
+     {
+      "diff": "--- a/packages/zod/src/v4/classic/schemas.ts\n+++ b/packages/zod/src/v4/classic/schemas.ts\n@@ -1920,3 +1920,3 @@\n   });\n-  ch._zod.when = (payload) => _isKeyCountable(payload.value);\n+  ;\n   ch._zod.check = (payload) => {\n",
+      "family": "statement_deletion",
+      "id": "t009",
+      "line": 1921
+     },
+     {
+      "diff": "--- a/packages/zod/src/v4/classic/schemas.ts\n+++ b/packages/zod/src/v4/classic/schemas.ts\n@@ -1931,3 +1931,3 @@\n       inst: ch,\n-      continue: !ch._zod.def.abort,\n+      continue: ch._zod.def.abort,\n     } as any);\n",
+      "family": "boolean_negation",
+      "id": "t020",
+      "line": 1932
+     },
+     {
+      "diff": "--- a/packages/zod/src/v4/classic/schemas.ts\n+++ b/packages/zod/src/v4/classic/schemas.ts\n@@ -1939,3 +1939,3 @@\n   const ch = new core.$ZodCheck<any>({\n-    check: \"max_keys\",\n+    check: \"\",\n     ...(util.normalizeParams(params as any) as any),\n",
+      "family": "constant_swap",
+      "id": "t024",
+      "line": 1940
+     },
+     {
+      "diff": "--- a/packages/zod/src/v4/classic/schemas.ts\n+++ b/packages/zod/src/v4/classic/schemas.ts\n@@ -1942,3 +1942,3 @@\n   });\n-  ch._zod.when = (payload) => _isKeyCountable(payload.value);\n+  ;\n   ch._zod.check = (payload) => {\n",
+      "family": "statement_deletion",
+      "id": "t025",
+      "line": 1943
+     },
+     {
+      "diff": "--- a/packages/zod/src/v4/classic/schemas.ts\n+++ b/packages/zod/src/v4/classic/schemas.ts\n@@ -1953,3 +1953,3 @@\n       inst: ch,\n-      continue: !ch._zod.def.abort,\n+      continue: ch._zod.def.abort,\n     } as any);\n",
+      "family": "boolean_negation",
+      "id": "t036",
+      "line": 1954
+     },
+     {
+      "diff": "--- a/packages/zod/src/v4/classic/schemas.ts\n+++ b/packages/zod/src/v4/classic/schemas.ts\n@@ -1960,3 +1960,3 @@\n export const ZodRecord: core.$constructor<ZodRecord> = /*@__PURE__*/ core.$constructor<ZodRecord>(\n-  \"ZodRecord\",\n+  \"\",\n   (inst, def) => {\n",
+      "family": "constant_swap",
+      "id": "t040",
+      "line": 1961
+     },
+     {
+      "diff": "--- a/packages/zod/src/v4/classic/schemas.ts\n+++ b/packages/zod/src/v4/classic/schemas.ts\n@@ -1962,3 +1962,3 @@\n   (inst, def) => {\n-    _ensureDefaultMemoizer();\n+    ;\n     core.$ZodRecord.init(inst, def);\n",
+      "family": "statement_deletion",
+      "id": "t041",
+      "line": 1963
+     },
+     {
+      "diff": "--- a/packages/zod/src/v4/classic/schemas.ts\n+++ b/packages/zod/src/v4/classic/schemas.ts\n@@ -1965,3 +1965,3 @@\n     ZodType.init(inst, def);\n-    inst._zod.processJSONSchema = (ctx, json, params) => processors.recordProcessor(inst, ctx, json, params);\n+    ;\n \n",
+      "family": "statement_deletion",
+      "id": "t044",
+      "line": 1966
+     },
+     {
+      "diff": "--- a/packages/zod/src/v4/classic/schemas.ts\n+++ b/packages/zod/src/v4/classic/schemas.ts\n@@ -1967,3 +1967,3 @@\n \n-    inst.keyType = def.keyType;\n+    ;\n     inst.valueType = def.valueType;\n",
+      "family": "statement_deletion",
+      "id": "t045",
+      "line": 1968
+     },
+     {
+      "diff": "--- a/packages/zod/src/v4/classic/schemas.ts\n+++ b/packages/zod/src/v4/classic/schemas.ts\n@@ -1968,3 +1968,3 @@\n     inst.keyType = def.keyType;\n-    inst.valueType = def.valueType;\n+    ;\n   },\n",
+      "family": "statement_deletion",
+      "id": "t046",
+      "line": 1969
+     }
+    ],
+    "total": 50,
+    "triaged": 0.66
+   },
+   "pass": false
+  }
+ },
+ "gate": "G7",
+ "pass": false,
+ "provenance": {
+  "factory_commit": "ebd18da1e0673b7f261dd0fc44697c4050c93544",
+  "factory_source_sha256": "f7beec9f354bbc918c6ee173bf7d5db0253f586d829257989d6b8178b5632765",
+  "generated_by": "live",
+  "inputs": {
+   "semantic/semantic.json": null
+  },
+  "package": "record-minkeys-maxkeys",
+  "package_sha256": "238710d03ad6e5860b156c62e117ab23e9431b6470d8c8ca86f6726b476afa0b"
+ },
+ "scores": {
+  "raw": 0.66,
+  "triaged": 0.66
+ }
+}

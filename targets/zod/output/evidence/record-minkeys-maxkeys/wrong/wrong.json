@@ -1,0 +1,94 @@
+{
+ "provenance": {
+  "factory_commit": "ebd18da1e0673b7f261dd0fc44697c4050c93544",
+  "factory_source_sha256": "f7beec9f354bbc918c6ee173bf7d5db0253f586d829257989d6b8178b5632765",
+  "generated_by": "live",
+  "package": "record-minkeys-maxkeys",
+  "package_sha256": "d2910959fa2d9ee2b3716f17440006f7a05213a97d4ef05909d2e42a16fd99b0"
+ },
+ "results": {
+  "R1": {
+   "attempts": [
+    {
+     "cache_key": "a1ca88d81c251bfc3bcfb72e52a3c359994ab34c47a6b150b8c9a2242a484e17",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R1.patch",
+   "patch_sha256": "b44643ce9c54ef1d5454dced07f1429b139168b2f673cafed26929fcc93fd5d5",
+   "requirement": "R1"
+  },
+  "R2": {
+   "attempts": [
+    {
+     "cache_key": "813a9ee091680a5f2c8ba85ddec307ac586a52d5487126311e054e644fafe577",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R2\": {\"packages/zod/src/v4/classic/tests/factory-record-keys.test.ts::r1 r2 r3 random seeded key counts match bounds\": \"failed\", \"packages/zod/src/v4/classic/tests/factory-record-keys.test.ts::r3 chained maxKeys then minKeys behaves the same\": \"failed\", \"packages/zod/src/v4/classic/tests/factory-record-keys.test.ts::r3 chained minKeys then maxKeys applies both\": \"failed\", \"packages/zod/src/v4/classic/tests/factory-record-keys.test.ts::r4 inherited enumerable properties are not counted\": \"failed\", \"packages/zod/src/v4/classic/tests/factory-record-keys.test.ts::r4 symbol keys are not counted\":",
+      "each_wrong_patch_partly_implements_its_requirement: {\"R2\": {\"packages/zod/src/v4/classic/tests/factory-record-keys.test.ts::r2 maxKeys accepts the boundary and below\": [\"failed\"], \"packages/zod/src/v4/classic/tests/factory-record-keys.test.ts::r2 maxKeys rejects records with too many keys\": [\"failed\"]}}"
+     ]
+    },
+    {
+     "cache_key": "d1cfae23f7d38612cb1d38b725fc84eb1aaf0009248a937575f5abb41f0a14fc",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R2.patch",
+   "patch_sha256": "882255f5ecac95adb18dc568fd00a4c6419f8b272c7c19b9d5e3739316cd4f09",
+   "requirement": "R2"
+  },
+  "R3": {
+   "attempts": [
+    {
+     "cache_key": "c9e20cd0503020765338f1594919e47cf28b0bca7f8108e379fd87bf50f9bdab",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R3\": {\"packages/zod/src/v4/classic/tests/factory-record-keys.test.ts::r1 r2 r3 random seeded key counts match bounds\": \"failed\"}}"
+     ]
+    },
+    {
+     "cache_key": "d95d6c52261a97975fbe24e83349a773974a6cc7ac736a5dab009d5b7a5a3615",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R3\": {\"packages/zod/src/v4/classic/tests/factory-record-keys.test.ts::r1 r2 r3 random seeded key counts match bounds\": \"failed\"}}"
+     ]
+    },
+    {
+     "cache_key": "f5a607ea7076e0f7afa0677cdcbde4266942372d9fb733451254670c8b9e9b75",
+     "problems": [
+      "each_wrong_patch_is_caught_by_its_requirement: {\"R3\": {\"its_tests\": {\"packages/zod/src/v4/classic/tests/factory-record-keys.test.ts::r3 chained maxKeys then minKeys behaves the same\": \"passed\", \"packages/zod/src/v4/classic/tests/factory-record-keys.test.ts::r3 chained minKeys then maxKeys applies both\": \"passed\", \"packages/zod/src/v4/classic/tests/factory-record-keys.test.ts::r3 each call returns a new schema and leaves the original unchanged\": \"passed\"}, \"reward\": 1.0}}"
+     ]
+    }
+   ],
+   "ok": false,
+   "problems": [
+    "each_wrong_patch_is_caught_by_its_requirement: {\"R3\": {\"its_tests\": {\"packages/zod/src/v4/classic/tests/factory-record-keys.test.ts::r3 chained maxKeys then minKeys behaves the same\": \"passed\", \"packages/zod/src/v4/classic/tests/factory-record-keys.test.ts::r3 chained minKeys then maxKeys applies both\": \"passed\", \"packages/zod/src/v4/classic/tests/factory-record-keys.test.ts::r3 each call returns a new schema and leaves the original unchanged\": \"passed\"}, \"reward\": 1.0}}"
+   ],
+   "requirement": "R3"
+  },
+  "R4": {
+   "attempts": [
+    {
+     "cache_key": "54dda747045bea33f3cecbf0814aecd7b2739d45716985d902a2243220b9be65",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R4.patch",
+   "patch_sha256": "c7de25284f05b6f000b80c57c3e649c2a310b2a94f816194cabc89c0a341b39a",
+   "requirement": "R4"
+  },
+  "R5": {
+   "attempts": [
+    {
+     "cache_key": "e0861b3217acd39bc70252ba324005615d16a55c2f762505a3ac97408c5436a7",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R5.patch",
+   "patch_sha256": "146c85e38a34c2078b6b6ee2c2d756a488ab015516753540a008d38465e80d3d",
+   "requirement": "R5"
+  }
+ },
+ "runner": "live"
+}

@@ -1,0 +1,65 @@
+{
+ "checks": {
+  "baseline_passes": {
+   "detail": {},
+   "pass": true
+  },
+  "every_new_test_function_fails_a_stub": {
+   "detail": {},
+   "pass": true
+  },
+  "mutants_generated": {
+   "detail": {
+    "equivalent": 0,
+    "total": 25
+   },
+   "pass": true
+  },
+  "triaged_kill_rate_meets_threshold": {
+   "detail": {
+    "equivalent": 0,
+    "killed": 22,
+    "raw": 0.88,
+    "survivors": [
+     {
+      "diff": "--- a/packages/zod/src/v4/classic/schemas.ts\n+++ b/packages/zod/src/v4/classic/schemas.ts\n@@ -1507,3 +1507,3 @@\n         const seen = new Set<unknown>();\n-        for (let i = 0; i < arr.length; i++) {\n+        for (let i = 0; i >= arr.length; i++) {\n           const key = selector ? selector(arr[i]) : arr[i];\n",
+      "family": "comparison_flip",
+      "id": "t007",
+      "line": 1508
+     },
+     {
+      "diff": "--- a/packages/zod/src/v4/classic/schemas.ts\n+++ b/packages/zod/src/v4/classic/schemas.ts\n@@ -1512,3 +1512,3 @@\n             let message: unknown = errorFn?.(issue);\n-            if (message && typeof message === \"object\") message = (message as any).message;\n+            if (message && typeof message === \"\") message = (message as any).message;\n             issue.message = typeof message === \"string\" ? message : \"Duplicate item\";\n",
+      "family": "constant_swap",
+      "id": "t017",
+      "line": 1513
+     },
+     {
+      "diff": "--- a/packages/zod/src/v4/classic/schemas.ts\n+++ b/packages/zod/src/v4/classic/schemas.ts\n@@ -1512,3 +1512,3 @@\n             let message: unknown = errorFn?.(issue);\n-            if (message && typeof message === \"object\") message = (message as any).message;\n+            if (message && typeof message === \"object\") ;\n             issue.message = typeof message === \"string\" ? message : \"Duplicate item\";\n",
+      "family": "statement_deletion",
+      "id": "t018",
+      "line": 1513
+     }
+    ],
+    "total": 25,
+    "triaged": 0.88
+   },
+   "pass": false
+  }
+ },
+ "gate": "G7",
+ "pass": false,
+ "provenance": {
+  "factory_commit": "ebd18da1e0673b7f261dd0fc44697c4050c93544",
+  "factory_source_sha256": "f7beec9f354bbc918c6ee173bf7d5db0253f586d829257989d6b8178b5632765",
+  "generated_by": "live",
+  "inputs": {
+   "semantic/semantic.json": null
+  },
+  "package": "array-unique-check-with-optional-key-selector",
+  "package_sha256": "d6834a61ae9347135231966e4c5217da3920c8756a2b8bcb240cda3f93291358"
+ },
+ "scores": {
+  "raw": 0.88,
+  "triaged": 0.88
+ }
+}

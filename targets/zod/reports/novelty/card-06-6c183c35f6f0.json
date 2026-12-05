@@ -1,0 +1,39 @@
+{
+ "card_id": "card-06",
+ "new_names": [
+  "nonnullable"
+ ],
+ "hits": {
+  "base": {},
+  "main": {},
+  "pulls": {},
+  "third": {}
+ },
+ "verdict": "novel",
+ "rejected": false,
+ "rank": 0,
+ "card": {
+  "title": "nonnullable() wrapper",
+  "kind": "new",
+  "subsystem": "zod.schemas.ZodType",
+  "behaviour_today": "There is `.nonoptional()` for undefined but nothing that rejects null while delegating to the inner schema. `.nonnullable()` does not exist and throws a TypeError.",
+  "new_behaviour": "Add `ZodType.nonnullable(params?)` and `z.nonnullable(inner)`. They return a wrapper schema with `type === 'nonnullable'` and `.unwrap()` returning the inner schema. Input `null` fails with an `invalid_type` issue (`expected: 'nonnullable'`, `input` null) and the message 'Invalid input: expected nonnullable, received null'. Any other input, including undefined, is delegated to the inner schema unchanged. `z.string().nullable().nonnullable()` therefore rejects null even though the inner schema accepts it.",
+  "demo_command": "const s = z.string().nullable().nonnullable(); const r = s.safeParse(null); console.log(r.success, r.success?null:r.error.issues[0].message, s.parse('x'))",
+  "target_mistake": "Implementing it as a refine, which gives a `custom` code and a different message. Another mistake is also rejecting undefined, or stripping the nullable from the inner schema instead of wrapping it.",
+  "touched_symbols": [
+   "zod.schemas.ZodType",
+   "zod.schemas.ZodType.nonoptional",
+   "zod.schemas.nonoptional",
+   "zod.schemas.ZodNonOptional"
+  ],
+  "id": "card-06"
+ },
+ "sources": {
+  "main_commit": "9758cb66f47e82328f80ca59974dad0707f9ed48",
+  "open_pulls": 17,
+  "third_party_files": 246
+ },
+ "base_commit": "e8e206fa33ac5fe7ce20a2beb12d57b1cb3df653",
+ "runner": "live",
+ "file": "card-06-6c183c35f6f0.json"
+}

@@ -1,0 +1,42 @@
+diff --git a/packages/zod/src/v4/classic/schemas.ts b/packages/zod/src/v4/classic/schemas.ts
+index 90a05df..5dd9f54 100644
+--- a/packages/zod/src/v4/classic/schemas.ts
++++ b/packages/zod/src/v4/classic/schemas.ts
+@@ -1469,6 +1469,11 @@ export interface ZodArray<T extends core.SomeType = core.$ZodType>
+   nonempty(params?: string | core.$ZodCheckMinLengthParams): this;
+   max(maxLength: number, params?: string | core.$ZodCheckMaxLengthParams): this;
+   length(len: number, params?: string | core.$ZodCheckLengthEqualsParams): this;
++  /**
++   * Rejects duplicate items. Each item that duplicates an earlier one produces its own issue at `[index]`.
++   * Items are compared with SameValueZero, either directly or on the value returned by `selector`.
++   */
++  unique(selector?: (item: core.output<T>) => unknown, params?: string | core.$ZodCustomParams): this;
+ 
+   unwrap(): T;
+   "~standard": ZodStandardSchemaWithJSON<this>;
+@@ -1496,6 +1501,25 @@ export const ZodArray: core.$constructor<ZodArray> = /*@__PURE__*/ core.$constru
+     length(n, params) {
+       return this.check(checks.length(n, params));
+     },
++    unique(selector, params) {
++      const errorFn = (util.normalizeParams(params as any) as any).error as ((iss: any) => unknown) | undefined;
++      return this.superRefine((arr: any[], ctx) => {
++        const seen = new Set<unknown>();
++        for (let i = 0; i < arr.length; i++) {
++          if (!selector && arr[i] !== null && typeof arr[i] === "object") continue;
++          const key = selector ? selector(arr[i]) : arr[i];
++          if (seen.has(key)) {
++            const issue: any = { code: "custom", path: [i], input: arr[i] };
++            let message: unknown = errorFn?.(issue);
++            if (message && typeof message === "object") message = (message as any).message;
++            issue.message = typeof message === "string" ? message : "Duplicate item";
++            ctx.addIssue(issue);
++          } else {
++            seen.add(key);
++          }
++        }
++      });
++    },
+     unwrap() {
+       return this.element;
+     },

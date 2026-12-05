@@ -1,0 +1,77 @@
+{
+ "checks": {
+  "baseline_passes": {
+   "detail": {},
+   "pass": true
+  },
+  "every_new_test_function_fails_a_stub": {
+   "detail": {},
+   "pass": true
+  },
+  "mutants_generated": {
+   "detail": {
+    "equivalent": 0,
+    "total": 37
+   },
+   "pass": true
+  },
+  "triaged_kill_rate_meets_threshold": {
+   "detail": {
+    "equivalent": 0,
+    "killed": 32,
+    "raw": 0.8649,
+    "survivors": [
+     {
+      "diff": "--- a/packages/zod/src/v4/classic/schemas.ts\n+++ b/packages/zod/src/v4/classic/schemas.ts\n@@ -1450,3 +1450,3 @@\n function _relativeDateCheck(kind: \"past\" | \"future\", params?: string | core.$ZodCheckLessThanParams): core.$ZodCheck<any> {\n-  const def: any = { check: \"custom\", ...util.normalizeParams(params as any) };\n+  const def: any = { check: \"\", ...util.normalizeParams(params as any) };\n   const ch = new core.$ZodCheck(def);\n",
+      "family": "constant_swap",
+      "id": "t002",
+      "line": 1451
+     },
+     {
+      "diff": "--- a/packages/zod/src/v4/classic/schemas.ts\n+++ b/packages/zod/src/v4/classic/schemas.ts\n@@ -1454,3 +1454,3 @@\n     const input = payload.value;\n-    if (!(input instanceof Date)) return;\n+    if (!(input instanceof Date)) ;\n     const now = Date.now();\n",
+      "family": "statement_deletion",
+      "id": "t008",
+      "line": 1455
+     },
+     {
+      "diff": "--- a/packages/zod/src/v4/classic/schemas.ts\n+++ b/packages/zod/src/v4/classic/schemas.ts\n@@ -1466,3 +1466,3 @@\n         inst: ch,\n-        continue: !def.abort,\n+        continue: def.abort,\n       } as any);\n",
+      "family": "boolean_negation",
+      "id": "t022",
+      "line": 1467
+     },
+     {
+      "diff": "--- a/packages/zod/src/v4/classic/schemas.ts\n+++ b/packages/zod/src/v4/classic/schemas.ts\n@@ -1477,3 +1477,3 @@\n         inst: ch,\n-        continue: !def.abort,\n+        continue: def.abort,\n       } as any);\n",
+      "family": "boolean_negation",
+      "id": "t031",
+      "line": 1478
+     },
+     {
+      "diff": "--- a/packages/zod/src/v4/classic/schemas.ts\n+++ b/packages/zod/src/v4/classic/schemas.ts\n@@ -1493,3 +1493,3 @@\n   inst.past = (params) => inst.check(_relativeDateCheck(\"past\", params));\n-  inst.future = (params) => inst.check(_relativeDateCheck(\"future\", params as any));\n+  inst.future = (params) => inst.check(_relativeDateCheck(\"\", params as any));\n \n",
+      "family": "constant_swap",
+      "id": "t037",
+      "line": 1494
+     }
+    ],
+    "total": 37,
+    "triaged": 0.8649
+   },
+   "pass": false
+  }
+ },
+ "gate": "G7",
+ "pass": false,
+ "provenance": {
+  "factory_commit": "ebd18da1e0673b7f261dd0fc44697c4050c93544",
+  "factory_source_sha256": "f7beec9f354bbc918c6ee173bf7d5db0253f586d829257989d6b8178b5632765",
+  "generated_by": "live",
+  "inputs": {
+   "semantic/semantic.json": null
+  },
+  "package": "date-past-future-relative-checks",
+  "package_sha256": "f05fadae257be5b8f4a6f9eaf68b031072c6fd083243562a3c21e3f9d17e145a"
+ },
+ "scores": {
+  "raw": 0.8649,
+  "triaged": 0.8649
+ }
+}

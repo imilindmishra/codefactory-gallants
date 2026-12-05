@@ -1,0 +1,38 @@
+{
+ "checks": {
+  "each_wrong_patch_breaks_only_its_requirement": {
+   "detail": {},
+   "pass": true
+  },
+  "each_wrong_patch_is_caught_by_its_requirement": {
+   "detail": {},
+   "pass": true
+  },
+  "each_wrong_patch_partly_implements_its_requirement": {
+   "detail": {},
+   "pass": true
+  },
+  "every_new_requirement_has_a_wrong_patch": {
+   "detail": {
+    "missing": []
+   },
+   "pass": true
+  }
+ },
+ "gate": "G6",
+ "pass": true,
+ "provenance": {
+  "factory_commit": "ebd18da1e0673b7f261dd0fc44697c4050c93544",
+  "factory_source_sha256": "f7beec9f354bbc918c6ee173bf7d5db0253f586d829257989d6b8178b5632765",
+  "generated_by": "live",
+  "inputs": {
+   "wrong/R1.patch": "c59d2e682aeb2d06623f9ac2322fe47bd3e9e92523cd626d6dccae3239265cc2",
+   "wrong/R2.patch": "11af28704931205c0f60913e2cabeebe6afdd2e6cc5cd4647250db6fe927d3a9",
+   "wrong/R3.patch": "08e2a4f5093f1355d59af8f8e9f0551457be1be54f921b8e06f7a200531e2907",
+   "wrong/R4.patch": "71f2c9dd828bb39bf67f6dfc598c3aa1d563b9c8520d45d52ff70944b7832d96",
+   "wrong/R5.patch": "5e58aa9f43a308d2b7d3da07413d8cb19bc3dcac75bb558898f393ce4fa591df"
+  },
+  "package": "number-maxdecimals-check",
+  "package_sha256": "216d365aa7cb05398b7099c19679c9d5d9db9708b07d79eb8785abe1e1172bd0"
+ }
+}

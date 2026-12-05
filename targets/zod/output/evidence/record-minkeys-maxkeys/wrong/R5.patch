@@ -1,0 +1,105 @@
+diff --git a/packages/zod/src/v4/classic/schemas.ts b/packages/zod/src/v4/classic/schemas.ts
+index 90a05df..ed4b745 100644
+--- a/packages/zod/src/v4/classic/schemas.ts
++++ b/packages/zod/src/v4/classic/schemas.ts
+@@ -1903,22 +1903,91 @@ export interface ZodRecord<
+   "~standard": ZodStandardSchemaWithJSON<this>;
+   keyType: Key;
+   valueType: Value;
++  /** Require the record to have at least `minimum` own enumerable string keys. */
++  minKeys(minimum: number, params?: string | core.$ZodCheckMinSizeParams): this;
++  /** Require the record to have at most `maximum` own enumerable string keys. */
++  maxKeys(maximum: number, params?: string | core.$ZodCheckMaxSizeParams): this;
+ }
+-export const ZodRecord: core.$constructor<ZodRecord> = /*@__PURE__*/ core.$constructor("ZodRecord", (inst, def) => {
+-  _ensureDefaultMemoizer();
+-  core.$ZodRecord.init(inst, def);
+-  ZodType.init(inst, def);
+-  inst._zod.processJSONSchema = (ctx, json, params) => processors.recordProcessor(inst, ctx, json, params);
+ 
+-  inst.keyType = def.keyType;
+-  inst.valueType = def.valueType;
+-});
++function _isKeyCountable(value: unknown): boolean {
++  return typeof value === "object" && value !== null;
++}
++
++function _minKeys(minimum: number, params?: string | core.$ZodCheckMinSizeParams): core.$ZodCheck<any> {
++  const ch = new core.$ZodCheck<any>({
++    check: "min_keys",
++    ...(typeof params === "string" ? (util.normalizeParams(params as any) as any) : {}),
++  });
++  ch._zod.when = (payload) => _isKeyCountable(payload.value);
++  ch._zod.check = (payload) => {
++    const input = payload.value;
++    if (Object.keys(input).length >= minimum) return;
++    payload.issues.push({
++      origin: "record",
++      code: "too_small",
++      minimum,
++      inclusive: true,
++      input,
++      inst: ch,
++      continue: !ch._zod.def.abort,
++    } as any);
++  };
++  return ch;
++}
++
++function _maxKeys(maximum: number, params?: string | core.$ZodCheckMaxSizeParams): core.$ZodCheck<any> {
++  const ch = new core.$ZodCheck<any>({
++    check: "max_keys",
++    ...(typeof params === "string" ? (util.normalizeParams(params as any) as any) : {}),
++  });
++  ch._zod.when = (payload) => _isKeyCountable(payload.value);
++  ch._zod.check = (payload) => {
++    const input = payload.value;
++    if (Object.keys(input).length <= maximum) return;
++    payload.issues.push({
++      origin: "record",
++      code: "too_big",
++      maximum,
++      inclusive: true,
++      input,
++      inst: ch,
++      continue: !ch._zod.def.abort,
++    } as any);
++  };
++  return ch;
++}
++
++export const ZodRecord: core.$constructor<ZodRecord> = /*@__PURE__*/ core.$constructor<ZodRecord>(
++  "ZodRecord",
++  (inst, def) => {
++    _ensureDefaultMemoizer();
++    core.$ZodRecord.init(inst, def);
++    ZodType.init(inst, def);
++    inst._zod.processJSONSchema = (ctx, json, params) => processors.recordProcessor(inst, ctx, json, params);
++
++    inst.keyType = def.keyType;
++    inst.valueType = def.valueType;
++  },
++  {
++    minKeys(minimum, params) {
++      return this.check(_minKeys(minimum, params));
++    },
++    maxKeys(maximum, params) {
++      return this.check(_maxKeys(maximum, params));
++    },
++  }
++);
+ 
+ export function record<Key extends core.$ZodRecordKey, Value extends core.SomeType>(
+   keyType: Key,
+   valueType: Value,
+   params?: string | core.$ZodRecordParams
+-): ZodRecord<Key, Value> {
++): ZodRecord<Key, Value>;
++export function record<Value extends core.SomeType>(
++  valueType: Value,
++  params?: string | core.$ZodRecordParams
++): ZodRecord<ZodString, Value>;
++export function record(keyType: any, valueType?: any, params?: string | core.$ZodRecordParams): any {
+   // v3-compat: z.record(valueType, params?) — defaults keyType to z.string()
+   if (!valueType || !(valueType as any)._zod) {
+     return new ZodRecord({

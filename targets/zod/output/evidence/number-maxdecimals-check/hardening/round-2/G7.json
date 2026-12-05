@@ -1,0 +1,83 @@
+{
+ "checks": {
+  "baseline_passes": {
+   "detail": {},
+   "pass": true
+  },
+  "every_new_test_function_fails_a_stub": {
+   "detail": {},
+   "pass": true
+  },
+  "mutants_generated": {
+   "detail": {
+    "equivalent": 0,
+    "total": 47
+   },
+   "pass": true
+  },
+  "triaged_kill_rate_meets_threshold": {
+   "detail": {
+    "equivalent": 0,
+    "killed": 41,
+    "raw": 0.8723,
+    "survivors": [
+     {
+      "diff": "--- a/packages/zod/src/v4/classic/schemas.ts\n+++ b/packages/zod/src/v4/classic/schemas.ts\n@@ -1132,3 +1132,3 @@\n   const eIdx = s.search(/e/i);\n-  const mantissa = eIdx === -1 ? s : s.slice(0, eIdx);\n+  const mantissa = eIdx === -1 ? s : s.slice(1, eIdx);\n   const exp = eIdx === -1 ? 0 : Number(s.slice(eIdx + 1));\n",
+      "family": "constant_swap",
+      "id": "t007",
+      "line": 1133
+     },
+     {
+      "diff": "--- a/packages/zod/src/v4/classic/schemas.ts\n+++ b/packages/zod/src/v4/classic/schemas.ts\n@@ -1141,3 +1141,3 @@\n   const ch = new core.$ZodCheck({\n-    check: \"max_decimals\",\n+    check: \"\",\n     ...(util.normalizeParams(params) as any),\n",
+      "family": "constant_swap",
+      "id": "t026",
+      "line": 1142
+     },
+     {
+      "diff": "--- a/packages/zod/src/v4/classic/schemas.ts\n+++ b/packages/zod/src/v4/classic/schemas.ts\n@@ -1146,3 +1146,3 @@\n     const x = payload.value as unknown;\n-    if (typeof x !== \"number\" || !Number.isFinite(x)) return;\n+    if (typeof x !== \"number\" && !Number.isFinite(x)) return;\n     if (_countDecimals(x) <= n) return;\n",
+      "family": "boolean_negation",
+      "id": "t030",
+      "line": 1147
+     },
+     {
+      "diff": "--- a/packages/zod/src/v4/classic/schemas.ts\n+++ b/packages/zod/src/v4/classic/schemas.ts\n@@ -1146,3 +1146,3 @@\n     const x = payload.value as unknown;\n-    if (typeof x !== \"number\" || !Number.isFinite(x)) return;\n+    if (typeof x !== \"number\" || !Number.isFinite(x)) ;\n     if (_countDecimals(x) <= n) return;\n",
+      "family": "statement_deletion",
+      "id": "t034",
+      "line": 1147
+     },
+     {
+      "diff": "--- a/packages/zod/src/v4/classic/schemas.ts\n+++ b/packages/zod/src/v4/classic/schemas.ts\n@@ -1149,3 +1149,3 @@\n     payload.issues.push({\n-      origin: \"number\",\n+      origin: \"\",\n       code: \"invalid_format\",\n",
+      "family": "constant_swap",
+      "id": "t040",
+      "line": 1150
+     },
+     {
+      "diff": "--- a/packages/zod/src/v4/classic/schemas.ts\n+++ b/packages/zod/src/v4/classic/schemas.ts\n@@ -1154,3 +1154,3 @@\n       inst: ch,\n-      continue: !ch._zod.def.abort,\n+      continue: ch._zod.def.abort,\n     } as any);\n",
+      "family": "boolean_negation",
+      "id": "t043",
+      "line": 1155
+     }
+    ],
+    "total": 47,
+    "triaged": 0.8723
+   },
+   "pass": false
+  }
+ },
+ "gate": "G7",
+ "pass": false,
+ "provenance": {
+  "factory_commit": "ebd18da1e0673b7f261dd0fc44697c4050c93544",
+  "factory_source_sha256": "f7beec9f354bbc918c6ee173bf7d5db0253f586d829257989d6b8178b5632765",
+  "generated_by": "live",
+  "inputs": {
+   "semantic/semantic.json": null
+  },
+  "package": "number-maxdecimals-check",
+  "package_sha256": "216d365aa7cb05398b7099c19679c9d5d9db9708b07d79eb8785abe1e1172bd0"
+ },
+ "scores": {
+  "raw": 0.8723,
+  "triaged": 0.8723
+ }
+}

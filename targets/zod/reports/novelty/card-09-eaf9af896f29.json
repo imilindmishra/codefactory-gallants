@@ -1,0 +1,39 @@
+{
+ "card_id": "card-09",
+ "new_names": [
+  "ZodISOWeek",
+  "week"
+ ],
+ "hits": {
+  "base": {},
+  "main": {},
+  "pulls": {},
+  "third": {}
+ },
+ "verdict": "novel",
+ "rejected": false,
+ "rank": 0,
+ "card": {
+  "title": "z.iso.week() ISO 8601 week dates",
+  "kind": "new",
+  "subsystem": "zod.iso",
+  "behaviour_today": "zod.iso offers datetime, date, time and duration only. Week dates such as `2024-W05` can only be matched with a hand-written regex, and `z.iso.week` is undefined.",
+  "new_behaviour": "Add `z.iso.week(params?)`, returning a `ZodISOWeek` string-format schema with `format === 'iso_week'`. It accepts `YYYY-Www` and `YYYY-Www-D` (D in 1..7). Weeks must be 01..52, and week 53 is accepted only in ISO years that have 53 weeks (for example 2020 and 2026 are valid, 2021 and 2023 are not). Week 00 and week 54 are rejected. Failures emit `invalid_format` with `format: 'iso_week'`.",
+  "demo_command": "const s = z.iso.week(); console.log(s.safeParse('2020-W53').success, s.safeParse('2021-W53').success, s.safeParse('2024-W05-3').success, s.safeParse('2024-W00').success)",
+  "target_mistake": "Using a regex that allows 01\u201353 for every year, so week 53 is accepted in years that have only 52 weeks. Another mistake is forgetting the optional day suffix or the 1\u20137 range.",
+  "touched_symbols": [
+   "zod.iso.date",
+   "zod.schemas.ZodISODate",
+   "zod.schemas.ZodStringFormat"
+  ],
+  "id": "card-09"
+ },
+ "sources": {
+  "main_commit": "9758cb66f47e82328f80ca59974dad0707f9ed48",
+  "open_pulls": 17,
+  "third_party_files": 246
+ },
+ "base_commit": "e8e206fa33ac5fe7ce20a2beb12d57b1cb3df653",
+ "runner": "live",
+ "file": "card-09-eaf9af896f29.json"
+}

@@ -1,0 +1,68 @@
+{
+ "agent": "oracle",
+ "collection_errors": [],
+ "exception": null,
+ "fail_to_pass": {
+  "packages/zod/src/v4/classic/tests/factory-record-keys.test.ts::r1 minKeys accepts records at or above the minimum": {
+   "outcome": "passed"
+  },
+  "packages/zod/src/v4/classic/tests/factory-record-keys.test.ts::r1 minKeys rejects records with too few keys": {
+   "outcome": "passed"
+  },
+  "packages/zod/src/v4/classic/tests/factory-record-keys.test.ts::r1 r2 r3 random seeded key counts match bounds": {
+   "outcome": "passed"
+  },
+  "packages/zod/src/v4/classic/tests/factory-record-keys.test.ts::r2 maxKeys accepts the boundary and below": {
+   "outcome": "passed"
+  },
+  "packages/zod/src/v4/classic/tests/factory-record-keys.test.ts::r2 maxKeys rejects records with too many keys": {
+   "outcome": "passed"
+  },
+  "packages/zod/src/v4/classic/tests/factory-record-keys.test.ts::r3 chained maxKeys then minKeys behaves the same": {
+   "outcome": "passed"
+  },
+  "packages/zod/src/v4/classic/tests/factory-record-keys.test.ts::r3 chained minKeys then maxKeys applies both": {
+   "outcome": "passed"
+  },
+  "packages/zod/src/v4/classic/tests/factory-record-keys.test.ts::r3 each call returns a new schema and leaves the original unchanged": {
+   "outcome": "passed"
+  },
+  "packages/zod/src/v4/classic/tests/factory-record-keys.test.ts::r4 inherited enumerable properties are not counted": {
+   "outcome": "passed"
+  },
+  "packages/zod/src/v4/classic/tests/factory-record-keys.test.ts::r4 inherited properties do not satisfy minKeys": {
+   "outcome": "passed"
+  },
+  "packages/zod/src/v4/classic/tests/factory-record-keys.test.ts::r4 symbol keys are not counted": {
+   "outcome": "passed"
+  },
+  "packages/zod/src/v4/classic/tests/factory-record-keys.test.ts::r5 object params with error or message customize the message": {
+   "outcome": "passed"
+  },
+  "packages/zod/src/v4/classic/tests/factory-record-keys.test.ts::r5 string params customize the message": {
+   "outcome": "passed"
+  }
+ },
+ "fail_to_pass_counts": {
+  "passed": 13
+ },
+ "harbor_exit_code": 0,
+ "junit_found": true,
+ "label": "G3 oracle 3",
+ "pass_to_pass_counts": {
+  "passed": 1508
+ },
+ "pass_to_pass_not_passed": {},
+ "provenance": {
+  "factory_commit": "ebd18da1e0673b7f261dd0fc44697c4050c93544",
+  "factory_source_sha256": "f7beec9f354bbc918c6ee173bf7d5db0253f586d829257989d6b8178b5632765",
+  "generated_by": "live",
+  "package": "record-minkeys-maxkeys",
+  "package_sha256": "d2910959fa2d9ee2b3716f17440006f7a05213a97d4ef05909d2e42a16fd99b0"
+ },
+ "reported_ids_sha256": "a7eff7bc9cf49ffa5602f7effc0de14a7502222e99e628639d170d56110c9c54",
+ "reward": 1.0,
+ "reward_consistent": true,
+ "reward_recomputed": 1.0,
+ "task": "record-minkeys-maxkeys"
+}

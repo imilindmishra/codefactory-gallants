@@ -1,0 +1,139 @@
+{
+ "provenance": {
+  "factory_commit": "ebd18da1e0673b7f261dd0fc44697c4050c93544",
+  "factory_source_sha256": "f7beec9f354bbc918c6ee173bf7d5db0253f586d829257989d6b8178b5632765",
+  "generated_by": "live",
+  "package": "date-past-future-relative-checks",
+  "package_sha256": "fc2d5be7960805e8628793b00bfb56dd6e2cca751bc1a5bfda285869cb6001f5"
+ },
+ "results": {
+  "R1": {
+   "attempts": [
+    {
+     "cache_key": "11eb5e85b67757327d1b52796de4e6e23ec8c7c287426e7d188ab52487eeb431",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R1.patch",
+   "patch_sha256": "f39a9345f2bffaa6c3a0ec3d0033783cfa080717471276647b4d6811c1705aca",
+   "requirement": "R1"
+  },
+  "R2": {
+   "attempts": [
+    {
+     "cache_key": "485f75f8d1f02e323a70f877619a0f74e09dfd232897b11a983ce37da71d05c1",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R2\": {\"packages/zod/src/v4/classic/tests/factory-relative-dates.test.ts::r1 r2 r3 r4 random seeded offsets agree with the strict comparison\": \"failed\", \"packages/zod/src/v4/classic/tests/factory-relative-dates.test.ts::r6 object params with error and message\": \"failed\"}}"
+     ]
+    },
+    {
+     "cache_key": "2b131e91ea677572c239226a1dde220fd658367f039f0cf27edb3d53ee7bc1b8",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R2.patch",
+   "patch_sha256": "7c5c6dd3e1a4dfd0f10ef2f5b8456cee2303039efa2bcdecdf3bb15ee1728f75",
+   "requirement": "R2"
+  },
+  "R3": {
+   "attempts": [
+    {
+     "cache_key": "0e67d6f5dd94c038f4e12e62418435e6a1c7ddce776900bbaaa561d32cf18984",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R3\": {\"packages/zod/src/v4/classic/tests/factory-relative-dates.test.ts::r1 r2 r3 r4 random seeded offsets agree with the strict comparison\": \"failed\", \"packages/zod/src/v4/classic/tests/factory-relative-dates.test.ts::r5 schema built before fake time sees system time set later\": \"failed\"}}"
+     ]
+    },
+    {
+     "cache_key": "0bf99a717bc1d49c1870414bc781b798f98a68b7cb3dc7748f7d1056fd4cd4f4",
+     "problems": [
+      "each_wrong_patch_is_caught_by_its_requirement: {\"R3\": {\"its_tests\": {\"packages/zod/src/v4/classic/tests/factory-relative-dates.test.ts::r3 future accepts a real-clock future date\": \"passed\", \"packages/zod/src/v4/classic/tests/factory-relative-dates.test.ts::r3 future accepts dates strictly after now\": \"passed\"}, \"reward\": 0.9444444444444444}}",
+      "each_wrong_patch_breaks_only_its_requirement: {\"R3\": {\"packages/zod/src/v4/classic/tests/factory-relative-dates.test.ts::r5 time is read lazily: one future schema across moving clock\": \"failed\"}}"
+     ]
+    },
+    {
+     "cache_key": "b8a8c60f3317780049a8eb755ec961ae8b4b7612093844475df77c3a381575e4",
+     "problems": [
+      "breaks the repo's own tests: ['packages/zod/src/v4/classic/tests/to-json-schema.test.ts::a registry of records with numeric keys converts in linear time']"
+     ]
+    }
+   ],
+   "ok": false,
+   "problems": [
+    "breaks the repo's own tests: ['packages/zod/src/v4/classic/tests/to-json-schema.test.ts::a registry of records with numeric keys converts in linear time']"
+   ],
+   "requirement": "R3"
+  },
+  "R4": {
+   "attempts": [
+    {
+     "cache_key": "154785e7f50e84b43571f40f5008806217e45a60ab26427c07bc111d77a0d86d",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R4\": {\"packages/zod/src/v4/classic/tests/factory-relative-dates.test.ts::r1 r2 r3 r4 random seeded offsets agree with the strict comparison\": \"failed\", \"packages/zod/src/v4/classic/tests/factory-relative-dates.test.ts::r6 object params with error and message\": \"failed\"}}"
+     ]
+    },
+    {
+     "cache_key": "6369574a1f362f753d2a48d650a2667d400f088e59b9ad6a04ba246aac01a46d",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R4\": {\"packages/zod/src/v4/classic/tests/factory-relative-dates.test.ts::r1 r2 r3 r4 random seeded offsets agree with the strict comparison\": \"failed\", \"packages/zod/src/v4/classic/tests/factory-relative-dates.test.ts::r5 time is read lazily: one future schema across moving clock\": \"failed\"}}"
+     ]
+    },
+    {
+     "cache_key": "ce2f97ed4dc06ee2fd49bb05a23774e2de2a9ed911901c04210850b352ebb3dc",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R4\": {\"packages/zod/src/v4/classic/tests/to-json-schema.test.ts::a registry of records with numeric keys converts in linear time\": \"failed\"}}",
+      "each_wrong_patch_partly_implements_its_requirement: {\"R4\": {\"packages/zod/src/v4/classic/tests/factory-relative-dates.test.ts::r4 future rejects now exactly with too_small, exclusive, minimum=now\": [\"failed\"], \"packages/zod/src/v4/classic/tests/factory-relative-dates.test.ts::r4 future rejects past dates\": [\"failed\"]}}"
+     ]
+    }
+   ],
+   "ok": false,
+   "problems": [
+    "each_wrong_patch_breaks_only_its_requirement: {\"R4\": {\"packages/zod/src/v4/classic/tests/to-json-schema.test.ts::a registry of records with numeric keys converts in linear time\": \"failed\"}}",
+    "each_wrong_patch_partly_implements_its_requirement: {\"R4\": {\"packages/zod/src/v4/classic/tests/factory-relative-dates.test.ts::r4 future rejects now exactly with too_small, exclusive, minimum=now\": [\"failed\"], \"packages/zod/src/v4/classic/tests/factory-relative-dates.test.ts::r4 future rejects past dates\": [\"failed\"]}}"
+   ],
+   "requirement": "R4"
+  },
+  "R5": {
+   "attempts": [
+    {
+     "cache_key": "c76b39b034dce908c4be60e7eef7295c41e4d84b6921049a42417f5d15dd46fc",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R5\": {\"packages/zod/src/v4/classic/tests/factory-relative-dates.test.ts::r1 r2 r3 r4 random seeded offsets agree with the strict comparison\": \"failed\"}}",
+      "each_wrong_patch_partly_implements_its_requirement: {\"R5\": {\"packages/zod/src/v4/classic/tests/factory-relative-dates.test.ts::r5 schema built before fake time sees system time set later\": [\"failed\"], \"packages/zod/src/v4/classic/tests/factory-relative-dates.test.ts::r5 time is read lazily: one future schema across moving clock\": [\"failed\"], \"packages/zod/src/v4/classic/tests/factory-relative-dates.test.ts::r5 time is read lazily: one past schema across moving clock\": [\"failed\"]}}"
+     ]
+    },
+    {
+     "cache_key": "aaac9ad1829cb5e2c61d9b8db036a586c369d2c40d77435617246d0447b88e75",
+     "problems": [
+      "packages/zod/src/v4/classic/schemas.ts: SEARCH text matches 0 times (must match once)"
+     ]
+    },
+    {
+     "cache_key": "32c09e30c5c0fe8cc188f77203fcaf0aab3bdc19d7abca3043327b851a82ce4f",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R5\": {\"packages/zod/src/v4/classic/tests/factory-relative-dates.test.ts::r1 r2 r3 r4 random seeded offsets agree with the strict comparison\": \"failed\"}}"
+     ]
+    }
+   ],
+   "ok": false,
+   "problems": [
+    "each_wrong_patch_breaks_only_its_requirement: {\"R5\": {\"packages/zod/src/v4/classic/tests/factory-relative-dates.test.ts::r1 r2 r3 r4 random seeded offsets agree with the strict comparison\": \"failed\"}}"
+   ],
+   "requirement": "R5"
+  },
+  "R6": {
+   "attempts": [
+    {
+     "cache_key": "d2e27464288cc7bccc834c0038c8d1dc6bc723a6e09288f16b56c1e2eb9a4539",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R6.patch",
+   "patch_sha256": "af085c4f60cf02055b4038f6a78e2afd107f1e0f1da7b7e321b8627ad5c6f28a",
+   "requirement": "R6"
+  }
+ },
+ "runner": "live"
+}

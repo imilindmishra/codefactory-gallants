@@ -1,0 +1,38 @@
+{
+ "card_id": "card-08",
+ "new_names": [
+  "deepRequired"
+ ],
+ "hits": {
+  "base": {},
+  "main": {},
+  "pulls": {},
+  "third": {}
+ },
+ "verdict": "novel",
+ "rejected": false,
+ "rank": 0,
+ "card": {
+  "title": "deepRequired()",
+  "kind": "new",
+  "subsystem": "zod.deep-partial",
+  "behaviour_today": "`z.deepPartial` makes every nested object property optional, but there is no inverse. `ZodObject.required()` only affects the top level, and `z.deepRequired` does not exist.",
+  "new_behaviour": "Add `z.deepRequired(schema)`, returning a copy of the schema in which every property of every nested object is required. It recurses through objects, arrays, tuples, nullable, default, readonly and optional wrappers. An optional wrapper is removed, so undefined is rejected. A nullable wrapper is kept, so null is still accepted. The strict/loose/strip config of each object is preserved. The original schema is not mutated. Missing keys at any depth produce `invalid_type` issues with the correct nested path.",
+  "demo_command": "const s = z.deepRequired(z.object({a: z.object({b: z.string().optional()}).optional(), l: z.array(z.object({c: z.number().optional()}))})); console.log(s.safeParse({a:{}, l:[{}]}).success, s.safeParse({a:{b:'x'}, l:[{c:1}]}).success)",
+  "target_mistake": "Only converting the top level, or failing to recurse into arrays, tuples and wrappers. Another mistake is mutating the input schema's shape, or dropping the strict/loose config.",
+  "touched_symbols": [
+   "zod.deep-partial.deepPartial",
+   "zod.deep-partial.DeepPartial",
+   "zod.schemas.ZodObject.required"
+  ],
+  "id": "card-08"
+ },
+ "sources": {
+  "main_commit": "9758cb66f47e82328f80ca59974dad0707f9ed48",
+  "open_pulls": 17,
+  "third_party_files": 246
+ },
+ "base_commit": "e8e206fa33ac5fe7ce20a2beb12d57b1cb3df653",
+ "runner": "live",
+ "file": "card-08-4e509d25919f.json"
+}

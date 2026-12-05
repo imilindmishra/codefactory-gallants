@@ -1,0 +1,51 @@
+{
+ "checks": {
+  "every_variant_takes_effect": {
+   "detail": {},
+   "pass": true
+  },
+  "g2_holds_in_every_variant": {
+   "detail": [],
+   "pass": true
+  },
+  "g3_holds_in_every_variant": {
+   "detail": [
+    {
+     "problems": [
+      "packages/zod/src/v4/classic/tests/to-json-schema.test.ts::a registry of records with numeric keys converts in linear time: failed",
+      "reward 0.0"
+     ],
+     "variant": "seed-1"
+    }
+   ],
+   "pass": false
+  },
+  "variants_ran": {
+   "detail": [
+    "feature-files-only",
+    "seed-1",
+    "seed-2",
+    "seed-3"
+   ],
+   "pass": true
+  },
+  "zero_flakes": {
+   "detail": {
+    "oracle: packages/zod/src/v4/classic/tests/to-json-schema.test.ts::a registry of records with numeric keys converts in linear time": [
+     "failed",
+     "passed"
+    ]
+   },
+   "pass": false
+  }
+ },
+ "gate": "G4",
+ "pass": false,
+ "provenance": {
+  "factory_commit": "ebd18da1e0673b7f261dd0fc44697c4050c93544",
+  "factory_source_sha256": "f7beec9f354bbc918c6ee173bf7d5db0253f586d829257989d6b8178b5632765",
+  "generated_by": "live",
+  "package": "array-unique-check-with-optional-key-selector",
+  "package_sha256": "d6834a61ae9347135231966e4c5217da3920c8756a2b8bcb240cda3f93291358"
+ }
+}

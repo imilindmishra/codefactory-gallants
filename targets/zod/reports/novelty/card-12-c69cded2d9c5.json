@@ -1,0 +1,49 @@
+{
+ "card_id": "card-12",
+ "new_names": [
+  "dependentRequired",
+  "missingKey"
+ ],
+ "hits": {
+  "base": {
+   "dependentRequired": [
+    "packages/zod/src/v4/classic/from-json-schema.ts:99: \"dependentRequired\",",
+    "packages/zod/src/v4/classic/from-json-schema.ts:217: if (schema.dependentSchemas !== undefined || schema.dependentRequired !== undefined) {",
+    "packages/zod/src/v4/classic/from-json-schema.ts:218: throw new Error(\"dependentSchemas and dependentRequired are not supported\");"
+   ]
+  },
+  "main": {
+   "dependentRequired": [
+    "packages/zod/src/v4/classic/from-json-schema.ts:98: \"dependentRequired\",",
+    "packages/zod/src/v4/classic/from-json-schema.ts:414: if (schema.dependentSchemas !== undefined || schema.dependentRequired !== undefined) {",
+    "packages/zod/src/v4/classic/from-json-schema.ts:415: throw new Error(\"dependentSchemas and dependentRequired are not supported\");"
+   ]
+  },
+  "pulls": {},
+  "third": {}
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "fromJSONSchema support for dependentRequired",
+  "kind": "new",
+  "subsystem": "zod.from-json-schema",
+  "behaviour_today": "`z.fromJSONSchema` ignores the `dependentRequired` keyword on object schemas, so a conversion accepts inputs that violate the dependency.",
+  "new_behaviour": "When an object JSON Schema has `dependentRequired: { a: ['b', 'c'] }`, the converted Zod schema additionally enforces that whenever property `a` is present (`!== undefined`) in the input, `b` and `c` must also be present. Each missing dependency yields one issue with `path: [missingKey]`. Absent trigger properties impose no requirement. The existing property types and required handling are unchanged.",
+  "demo_command": "const s = z.fromJSONSchema({type:'object',properties:{a:{type:'string'},b:{type:'string'}},dependentRequired:{a:['b']}}); console.log(s.safeParse({a:'x'}).success, s.safeParse({a:'x',b:'y'}).success, s.safeParse({}).success)",
+  "target_mistake": "Putting the issue at the root path instead of the missing key's path. Another mistake is treating a key whose value is explicitly undefined as present, or rewriting the object schema so that strict/loose handling changes.",
+  "touched_symbols": [
+   "zod.from-json-schema.fromJSONSchema"
+  ],
+  "id": "card-12"
+ },
+ "sources": {
+  "main_commit": "9758cb66f47e82328f80ca59974dad0707f9ed48",
+  "open_pulls": 17,
+  "third_party_files": 246
+ },
+ "base_commit": "e8e206fa33ac5fe7ce20a2beb12d57b1cb3df653",
+ "runner": "live",
+ "file": "card-12-c69cded2d9c5.json"
+}

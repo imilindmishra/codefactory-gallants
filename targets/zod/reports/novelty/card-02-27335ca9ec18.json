@@ -1,0 +1,37 @@
+{
+ "card_id": "card-02",
+ "new_names": [
+  "maxDecimals"
+ ],
+ "hits": {
+  "base": {},
+  "main": {},
+  "pulls": {},
+  "third": {}
+ },
+ "verdict": "novel",
+ "rejected": false,
+ "rank": 0,
+ "card": {
+  "title": "Number maxDecimals check",
+  "kind": "new",
+  "subsystem": "zod.schemas._ZodNumber",
+  "behaviour_today": "`z.number()` has no way to limit decimal places. `multipleOf(0.01)` is the common workaround, but it depends on floating-point remainder. `.maxDecimals` does not exist and throws a TypeError.",
+  "new_behaviour": "Add `.maxDecimals(n, params?)` to number schemas. It passes when the shortest round-trip decimal representation of the number (`String(x)`, expanded if in exponent form) has at most n fractional digits. Otherwise it emits an `invalid_format` issue with `format: 'max_decimals'`. `19.99` passes at n=2, `1.005` fails at n=2, and `1.5e-7` has 8 decimals. `0.1 + 0.2` fails at n=2 and passes at n=17.",
+  "demo_command": "console.log(z.number().maxDecimals(2).safeParse(19.99).success, z.number().maxDecimals(2).safeParse(1.005).success, z.number().maxDecimals(2).safeParse(0.1+0.2).success)",
+  "target_mistake": "Implementing it with `Math.round(x*100)/100 === x` or `x*10**n % 1`, which hits floating-point errors. It may also fail to handle exponent notation such as 1e-7.",
+  "touched_symbols": [
+   "zod.schemas._ZodNumber",
+   "zod.schemas._ZodNumber.multipleOf"
+  ],
+  "id": "card-02"
+ },
+ "sources": {
+  "main_commit": "9758cb66f47e82328f80ca59974dad0707f9ed48",
+  "open_pulls": 17,
+  "third_party_files": 246
+ },
+ "base_commit": "e8e206fa33ac5fe7ce20a2beb12d57b1cb3df653",
+ "runner": "live",
+ "file": "card-02-27335ca9ec18.json"
+}

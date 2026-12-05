@@ -1,0 +1,71 @@
+diff --git a/packages/zod/src/v4/classic/schemas.ts b/packages/zod/src/v4/classic/schemas.ts
+index 90a05df..3ebb7c2 100644
+--- a/packages/zod/src/v4/classic/schemas.ts
++++ b/packages/zod/src/v4/classic/schemas.ts
+@@ -1100,6 +1100,17 @@ export interface _ZodNumber<Internals extends core.$ZodNumberInternals = core.$Z
+   multipleOf(value: number, params?: string | core.$ZodCheckMultipleOfParams): this;
+   /** @deprecated Use `.multipleOf()` instead. */
+   step(value: number, params?: string | core.$ZodCheckMultipleOfParams): this;
++  /**
++   * Limits the number of decimal places. The check inspects the shortest round-trip decimal
++   * string of the number (exponent notation expanded), not floating-point arithmetic.
++   * Integers have 0 decimals; negative numbers are measured by magnitude.
++   *
++   * ```ts
++   * z.number().maxDecimals(2).parse(19.99); // ok
++   * z.number().maxDecimals(2).parse(1.005); // throws
++   * ```
++   */
++  maxDecimals(n: number, params?: string | core.$ZodCheckNumberFormatParams): this;
+ 
+   /** @deprecated In v4 and later, z.number() does not allow infinite values by default. This is a no-op. */
+   finite(params?: unknown): this;
+@@ -1115,6 +1126,38 @@ export interface _ZodNumber<Internals extends core.$ZodNumberInternals = core.$Z
+ 
+ export interface ZodNumber extends _ZodNumber<core.$ZodNumberInternals<number>> {}
+ 
++/** Counts the fractional digits of a finite number's shortest round-trip decimal representation. */
++function _countDecimals(x: number): number {
++  const s = String(Math.abs(x));
++  const eIdx = s.search(/e/i);
++  const mantissa = eIdx === -1 ? s : s.slice(0, eIdx);
++  const exp = eIdx === -1 ? 0 : Number(s.slice(eIdx + 1));
++  const dot = mantissa.indexOf(".");
++  const fracLen = dot === -1 ? 0 : mantissa.length - dot - 1;
++  return Math.max(0, fracLen - exp);
++}
++
++function _maxDecimals(n: number, params?: string | core.$ZodCheckNumberFormatParams): core.$ZodCheck<number> {
++  const ch = new core.$ZodCheck({
++    check: "max_decimals",
++    ...(typeof params === "string" ? (util.normalizeParams(params) as any) : {}),
++  }) as core.$ZodCheck<number>;
++  ch._zod.check = (payload) => {
++    const x = payload.value as unknown;
++    if (typeof x !== "number" || !Number.isFinite(x)) return;
++    if (_countDecimals(x) <= n) return;
++    payload.issues.push({
++      origin: "number",
++      code: "invalid_format",
++      format: "max_decimals",
++      input: x,
++      inst: ch,
++      continue: !ch._zod.def.abort,
++    } as any);
++  };
++  return ch;
++}
++
+ export const ZodNumber: core.$constructor<ZodNumber> = /*@__PURE__*/ core.$constructor<ZodNumber>(
+   "ZodNumber",
+   (inst, def) => {
+@@ -1176,6 +1219,9 @@ export const ZodNumber: core.$constructor<ZodNumber> = /*@__PURE__*/ core.$const
+     step(value, params) {
+       return this.check(checks.multipleOf(value, params));
+     },
++    maxDecimals(n, params) {
++      return this.check(_maxDecimals(n, params));
++    },
+     finite() {
+       return this;
+     },

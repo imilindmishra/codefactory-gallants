@@ -1,0 +1,39 @@
+{
+ "card_id": "card-03",
+ "new_names": [
+  "future",
+  "past"
+ ],
+ "hits": {
+  "base": {},
+  "main": {},
+  "pulls": {},
+  "third": {}
+ },
+ "verdict": "novel",
+ "rejected": false,
+ "rank": 0,
+ "card": {
+  "title": "Date past() / future() relative checks",
+  "kind": "new",
+  "subsystem": "zod.schemas._ZodDate",
+  "behaviour_today": "Date schemas only support fixed bounds through `.min(date)` and `.max(date)`. There is no check relative to the current time, and `.past()` / `.future()` do not exist.",
+  "new_behaviour": "Add `.past(params?)` and `.future(params?)` to date schemas. The current time is read at parse time with `Date.now()`, not when the schema is built. `.past()` requires `date.getTime() < now` and otherwise emits `too_big` with `origin: 'date'` and `inclusive: false`. `.future()` requires `date.getTime() > now` and otherwise emits `too_small`. A schema created before `vi.setSystemTime` or `vi.useFakeTimers` sees the faked time when parsed.",
+  "demo_command": "const s = z.date().past(); console.log(s.safeParse(new Date(Date.now()-1000)).success, s.safeParse(new Date(Date.now()+60000)).success)",
+  "target_mistake": "Capturing `new Date()` once when `.past()` is called, so the schema goes stale. Another mistake is using the wrong inclusive/exclusive comparison, or mixing up too_big and too_small.",
+  "touched_symbols": [
+   "zod.schemas._ZodDate",
+   "zod.schemas._ZodDate.min",
+   "zod.schemas._ZodDate.max"
+  ],
+  "id": "card-03"
+ },
+ "sources": {
+  "main_commit": "9758cb66f47e82328f80ca59974dad0707f9ed48",
+  "open_pulls": 17,
+  "third_party_files": 246
+ },
+ "base_commit": "e8e206fa33ac5fe7ce20a2beb12d57b1cb3df653",
+ "runner": "live",
+ "file": "card-03-c88efa4e52a2.json"
+}

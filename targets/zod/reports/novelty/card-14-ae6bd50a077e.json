@@ -1,0 +1,38 @@
+{
+ "card_id": "card-14",
+ "new_names": [
+  "atLeastOneOf"
+ ],
+ "hits": {
+  "base": {},
+  "main": {},
+  "pulls": {},
+  "third": {}
+ },
+ "verdict": "novel",
+ "rejected": false,
+ "rank": 0,
+ "card": {
+  "title": "ZodObject.atLeastOneOf(keys)",
+  "kind": "new",
+  "subsystem": "zod.schemas.ZodObject",
+  "behaviour_today": "Requiring that at least one of several optional properties is present needs a hand-written refine or superRefine on the object. `.atLeastOneOf` does not exist.",
+  "new_behaviour": "Add `ZodObject.atLeastOneOf(keys, params?)`, returning the same ZodObject type with an added check on the parsed output. At least one listed key must have a value `!== undefined`. A `null` value counts as present. If none are present it emits one `custom` issue with `path: []` and message 'At least one of the following keys is required: a, b'. Keys not present in the shape make the call throw immediately. Checks are not run if property parsing already failed.",
+  "demo_command": "const s = z.object({a:z.string().optional(), b:z.string().nullable().optional()}).atLeastOneOf(['a','b']); console.log(s.safeParse({}).success, s.safeParse({b:null}).success, s.safeParse({a:undefined}).success)",
+  "target_mistake": "Using `key in obj` or `Object.keys(obj).length`, which treats explicit undefined as present. Another mistake is counting null as missing, or returning a wrapper that is no longer a ZodObject.",
+  "touched_symbols": [
+   "zod.schemas.ZodObject",
+   "zod.schemas.ZodObject.partial",
+   "zod.schemas.ZodObject.pick"
+  ],
+  "id": "card-14"
+ },
+ "sources": {
+  "main_commit": "9758cb66f47e82328f80ca59974dad0707f9ed48",
+  "open_pulls": 17,
+  "third_party_files": 246
+ },
+ "base_commit": "e8e206fa33ac5fe7ce20a2beb12d57b1cb3df653",
+ "runner": "live",
+ "file": "card-14-ae6bd50a077e.json"
+}

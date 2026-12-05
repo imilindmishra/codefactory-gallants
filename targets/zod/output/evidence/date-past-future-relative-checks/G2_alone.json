@@ -1,0 +1,209 @@
+{
+ "provenance": {
+  "factory_commit": "ebd18da1e0673b7f261dd0fc44697c4050c93544",
+  "factory_source_sha256": "f7beec9f354bbc918c6ee173bf7d5db0253f586d829257989d6b8178b5632765",
+  "generated_by": "live",
+  "package": "date-past-future-relative-checks",
+  "package_sha256": "f05fadae257be5b8f4a6f9eaf68b031072c6fd083243562a3c21e3f9d17e145a"
+ },
+ "tests": {
+  "packages/zod/src/v4/classic/tests/factory-relative-dates.test.ts::r1 past accepts a real-clock past date": {
+   "nop": {
+    "kind": "exception",
+    "message": "date(...).past is not a function",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "packages/zod/src/v4/classic/tests/factory-relative-dates.test.ts::r1 past accepts dates strictly before now": {
+   "nop": {
+    "kind": "exception",
+    "message": "date(...).past is not a function",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "packages/zod/src/v4/classic/tests/factory-relative-dates.test.ts::r1 r2 r3 r4 random seeded offsets agree with the strict comparison": {
+   "nop": {
+    "kind": "exception",
+    "message": "date(...).past is not a function",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "packages/zod/src/v4/classic/tests/factory-relative-dates.test.ts::r2 past rejects future dates": {
+   "nop": {
+    "kind": "exception",
+    "message": "date(...).past is not a function",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "packages/zod/src/v4/classic/tests/factory-relative-dates.test.ts::r2 past rejects now exactly with too_big, exclusive, maximum=now": {
+   "nop": {
+    "kind": "exception",
+    "message": "date(...).past is not a function",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "packages/zod/src/v4/classic/tests/factory-relative-dates.test.ts::r2 r4 invalid date still invalid_type with past/future": {
+   "nop": {
+    "kind": "exception",
+    "message": "date(...).past is not a function",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "packages/zod/src/v4/classic/tests/factory-relative-dates.test.ts::r2 r4 min/max combine with past and future": {
+   "nop": {
+    "kind": "exception",
+    "message": "date(...).min(...).past is not a function",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "packages/zod/src/v4/classic/tests/factory-relative-dates.test.ts::r2 r4 non-date input still invalid_type with past/future": {
+   "nop": {
+    "kind": "exception",
+    "message": "date(...).past is not a function",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "packages/zod/src/v4/classic/tests/factory-relative-dates.test.ts::r3 future accepts a real-clock future date": {
+   "nop": {
+    "kind": "exception",
+    "message": "date(...).future is not a function",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "packages/zod/src/v4/classic/tests/factory-relative-dates.test.ts::r3 future accepts dates strictly after now": {
+   "nop": {
+    "kind": "exception",
+    "message": "date(...).future is not a function",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "packages/zod/src/v4/classic/tests/factory-relative-dates.test.ts::r4 future rejects now exactly with too_small, exclusive, minimum=now": {
+   "nop": {
+    "kind": "exception",
+    "message": "date(...).future is not a function",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "packages/zod/src/v4/classic/tests/factory-relative-dates.test.ts::r4 future rejects past dates": {
+   "nop": {
+    "kind": "exception",
+    "message": "date(...).future is not a function",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "packages/zod/src/v4/classic/tests/factory-relative-dates.test.ts::r5 schema built before fake time sees system time set later": {
+   "nop": {
+    "kind": "exception",
+    "message": "date(...).future is not a function",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "packages/zod/src/v4/classic/tests/factory-relative-dates.test.ts::r5 time is read lazily: one future schema across moving clock": {
+   "nop": {
+    "kind": "exception",
+    "message": "date(...).future is not a function",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "packages/zod/src/v4/classic/tests/factory-relative-dates.test.ts::r5 time is read lazily: one past schema across moving clock": {
+   "nop": {
+    "kind": "exception",
+    "message": "date(...).past is not a function",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "packages/zod/src/v4/classic/tests/factory-relative-dates.test.ts::r6 object params with error and message": {
+   "nop": {
+    "kind": "exception",
+    "message": "date(...).past is not a function",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "packages/zod/src/v4/classic/tests/factory-relative-dates.test.ts::r6 string param customizes future message": {
+   "nop": {
+    "kind": "exception",
+    "message": "date(...).future is not a function",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "packages/zod/src/v4/classic/tests/factory-relative-dates.test.ts::r6 string param customizes past message": {
+   "nop": {
+    "kind": "exception",
+    "message": "date(...).past is not a function",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  }
+ }
+}

@@ -1,0 +1,68 @@
+diff --git a/packages/zod/src/v4/classic/schemas.ts b/packages/zod/src/v4/classic/schemas.ts
+index 90a05df..ebeb77d 100644
+--- a/packages/zod/src/v4/classic/schemas.ts
++++ b/packages/zod/src/v4/classic/schemas.ts
+@@ -1435,6 +1435,10 @@ export { _void as void };
+ export interface _ZodDate<T extends core.$ZodDateInternals = core.$ZodDateInternals> extends _ZodType<T> {
+   min(value: number | Date, params?: string | core.$ZodCheckGreaterThanParams): this;
+   max(value: number | Date, params?: string | core.$ZodCheckLessThanParams): this;
++  /** Requires the date to be strictly before the current time. `Date.now()` is read each time a value is parsed. */
++  past(params?: string | core.$ZodCheckLessThanParams): this;
++  /** Requires the date to be strictly after the current time. `Date.now()` is read each time a value is parsed. */
++  future(params?: string | core.$ZodCheckGreaterThanParams): this;
+ 
+   /** @deprecated Not recommended. */
+   minDate: Date | null;
+@@ -1442,6 +1446,43 @@ export interface _ZodDate<T extends core.$ZodDateInternals = core.$ZodDateIntern
+   maxDate: Date | null;
+ }
+ 
++// relative date checks: the current time is read at parse time, not at schema construction
++function _relativeDateCheck(kind: "past" | "future", params?: string | core.$ZodCheckLessThanParams): core.$ZodCheck<any> {
++  const def: any = { check: "custom", ...util.normalizeParams(params as any) };
++  const ch = new core.$ZodCheck(def);
++  const builtAt = Date.now();
++  ch._zod.check = (payload: core.ParsePayload<any>) => {
++    const input = payload.value;
++    if (!(input instanceof Date)) return;
++    const now = kind === "future" ? builtAt : Date.now();
++    const time = input.getTime();
++    if (kind === "past") {
++      if (time < now) return;
++      payload.issues.push({
++        origin: "date",
++        code: "too_big",
++        maximum: now,
++        input,
++        inclusive: false,
++        inst: ch,
++        continue: !def.abort,
++      } as any);
++    } else {
++      if (time > now) return;
++      payload.issues.push({
++        origin: "date",
++        code: "too_small",
++        minimum: now,
++        input,
++        inclusive: false,
++        inst: ch,
++        continue: !def.abort,
++      } as any);
++    }
++  };
++  return ch;
++}
++
+ export interface ZodDate extends _ZodDate<core.$ZodDateInternals<Date>> {}
+ export const ZodDate: core.$constructor<ZodDate> = /*@__PURE__*/ core.$constructor("ZodDate", (inst, def) => {
+   core.$ZodDate.init(inst, def);
+@@ -1450,6 +1491,8 @@ export const ZodDate: core.$constructor<ZodDate> = /*@__PURE__*/ core.$construct
+ 
+   inst.min = (value, params) => inst.check(checks.gte(value, params));
+   inst.max = (value, params) => inst.check(checks.lte(value, params));
++  inst.past = (params) => inst.check(_relativeDateCheck("past", params));
++  inst.future = (params) => inst.check(_relativeDateCheck("future", params as any));
+ 
+   const c = inst._zod.bag;
+   inst.minDate = c.minimum ? new Date(c.minimum) : null;

@@ -1,0 +1,39 @@
+{
+ "card_id": "card-01",
+ "new_names": [
+  "maxBytes",
+  "minBytes"
+ ],
+ "hits": {
+  "base": {},
+  "main": {},
+  "pulls": {},
+  "third": {}
+ },
+ "verdict": "novel",
+ "rejected": false,
+ "rank": 0,
+ "card": {
+  "title": "String UTF-8 byte length checks (minBytes / maxBytes)",
+  "kind": "new",
+  "subsystem": "zod.schemas._ZodString",
+  "behaviour_today": "Strings can only be bounded by code-point length through .min/.max/.length. There is no way to bound the UTF-8 byte size, and calling `.maxBytes` throws a TypeError because the method does not exist.",
+  "new_behaviour": "Add `.minBytes(n, params?)` and `.maxBytes(n, params?)` to string schemas. They measure `new TextEncoder().encode(value).length`. When the limit is violated they emit a `too_big` or `too_small` issue with `origin: 'string'`, the limit as `maximum`/`minimum`, and `inclusive: true`. They accept a string or object error param like other checks, and they chain and return the same schema type.",
+  "demo_command": "const r = z.string().maxBytes(5).safeParse('h\u00e9\u00e9'); console.log(r.success, r.success ? null : r.error.issues[0].code)  // 'h\u00e9\u00e9' is 3 chars but 5 bytes; z.string().maxBytes(4) must fail, maxBytes(5) must pass; '\ud83d\ude00' is 4 bytes",
+  "target_mistake": "Reusing the existing length check or `value.length`. That counts UTF-16 units or code points instead of UTF-8 bytes, so multi-byte characters and emoji pass when they should fail.",
+  "touched_symbols": [
+   "zod.schemas._ZodString",
+   "zod.schemas._ZodString.max",
+   "zod.schemas._ZodString.min"
+  ],
+  "id": "card-01"
+ },
+ "sources": {
+  "main_commit": "9758cb66f47e82328f80ca59974dad0707f9ed48",
+  "open_pulls": 17,
+  "third_party_files": 246
+ },
+ "base_commit": "e8e206fa33ac5fe7ce20a2beb12d57b1cb3df653",
+ "runner": "live",
+ "file": "card-01-97049a6626c3.json"
+}

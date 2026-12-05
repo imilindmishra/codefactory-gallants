@@ -1,0 +1,116 @@
+{
+ "agent": "oracle",
+ "collection_errors": [],
+ "exception": null,
+ "fail_to_pass": {
+  "packages/zod/src/v4/classic/tests/factory-array-unique.test.ts::r1 accepts distinct numbers and returns them unchanged": {
+   "outcome": "passed"
+  },
+  "packages/zod/src/v4/classic/tests/factory-array-unique.test.ts::r1 accepts distinct strings, empty arrays and single items in order": {
+   "outcome": "passed"
+  },
+  "packages/zod/src/v4/classic/tests/factory-array-unique.test.ts::r1 compares primitives strictly so 1 and '1' are distinct": {
+   "outcome": "passed"
+  },
+  "packages/zod/src/v4/classic/tests/factory-array-unique.test.ts::r1 unique returns a schema that can be chained further": {
+   "outcome": "passed"
+  },
+  "packages/zod/src/v4/classic/tests/factory-array-unique.test.ts::r2 does not report the first occurrence": {
+   "outcome": "passed"
+  },
+  "packages/zod/src/v4/classic/tests/factory-array-unique.test.ts::r2 duplicate in nested array has full path": {
+   "outcome": "passed"
+  },
+  "packages/zod/src/v4/classic/tests/factory-array-unique.test.ts::r2 parse throws a ZodError for duplicates": {
+   "outcome": "passed"
+  },
+  "packages/zod/src/v4/classic/tests/factory-array-unique.test.ts::r2 reports each later duplicate as its own issue": {
+   "outcome": "passed"
+  },
+  "packages/zod/src/v4/classic/tests/factory-array-unique.test.ts::r2 seeded random arrays report exactly the later duplicates": {
+   "outcome": "passed"
+  },
+  "packages/zod/src/v4/classic/tests/factory-array-unique.test.ts::r3 seeded random selector arrays match expected duplicates": {
+   "outcome": "passed"
+  },
+  "packages/zod/src/v4/classic/tests/factory-array-unique.test.ts::r3 selector compares selected values for distinct references": {
+   "outcome": "passed"
+  },
+  "packages/zod/src/v4/classic/tests/factory-array-unique.test.ts::r3 selector derived key treats strings with same length as duplicates": {
+   "outcome": "passed"
+  },
+  "packages/zod/src/v4/classic/tests/factory-array-unique.test.ts::r3 selector returning fresh objects never produces duplicates": {
+   "outcome": "passed"
+  },
+  "packages/zod/src/v4/classic/tests/factory-array-unique.test.ts::r3 selector with all distinct selected values passes even if items equal otherwise": {
+   "outcome": "passed"
+  },
+  "packages/zod/src/v4/classic/tests/factory-array-unique.test.ts::r4 distinct references of equal content pass through z.any": {
+   "outcome": "passed"
+  },
+  "packages/zod/src/v4/classic/tests/factory-array-unique.test.ts::r4 same object reference appearing twice is a duplicate": {
+   "outcome": "passed"
+  },
+  "packages/zod/src/v4/classic/tests/factory-array-unique.test.ts::r4 structurally equal parsed objects are unique without selector": {
+   "outcome": "passed"
+  },
+  "packages/zod/src/v4/classic/tests/factory-array-unique.test.ts::r5 NaN equals NaN": {
+   "outcome": "passed"
+  },
+  "packages/zod/src/v4/classic/tests/factory-array-unique.test.ts::r5 seeded random mix of special values follows SameValueZero": {
+   "outcome": "passed"
+  },
+  "packages/zod/src/v4/classic/tests/factory-array-unique.test.ts::r5 three NaN values with z.nan yield issues at indexes 1 and 2": {
+   "outcome": "passed"
+  },
+  "packages/zod/src/v4/classic/tests/factory-array-unique.test.ts::r5 zero and negative zero are equal": {
+   "outcome": "passed"
+  },
+  "packages/zod/src/v4/classic/tests/factory-array-unique.test.ts::r6 distinct inputs with distinct transformed output pass and output is transformed": {
+   "outcome": "passed"
+  },
+  "packages/zod/src/v4/classic/tests/factory-array-unique.test.ts::r6 inputs that differ but transform equal collide through selector on transformed value": {
+   "outcome": "passed"
+  },
+  "packages/zod/src/v4/classic/tests/factory-array-unique.test.ts::r6 selector receives transformed items": {
+   "outcome": "passed"
+  },
+  "packages/zod/src/v4/classic/tests/factory-array-unique.test.ts::r6 transforms apply before comparison": {
+   "outcome": "passed"
+  },
+  "packages/zod/src/v4/classic/tests/factory-array-unique.test.ts::r7 error param function supplies the message": {
+   "outcome": "passed"
+  },
+  "packages/zod/src/v4/classic/tests/factory-array-unique.test.ts::r7 error param string replaces the message with selector given": {
+   "outcome": "passed"
+  },
+  "packages/zod/src/v4/classic/tests/factory-array-unique.test.ts::r7 message param object replaces the message on every issue": {
+   "outcome": "passed"
+  },
+  "packages/zod/src/v4/classic/tests/factory-array-unique.test.ts::r7 string params replace the message": {
+   "outcome": "passed"
+  }
+ },
+ "fail_to_pass_counts": {
+  "passed": 29
+ },
+ "harbor_exit_code": 0,
+ "junit_found": true,
+ "label": "G3 oracle 2",
+ "pass_to_pass_counts": {
+  "passed": 1512
+ },
+ "pass_to_pass_not_passed": {},
+ "provenance": {
+  "factory_commit": "ebd18da1e0673b7f261dd0fc44697c4050c93544",
+  "factory_source_sha256": "f7beec9f354bbc918c6ee173bf7d5db0253f586d829257989d6b8178b5632765",
+  "generated_by": "live",
+  "package": "array-unique-check-with-optional-key-selector",
+  "package_sha256": "d6834a61ae9347135231966e4c5217da3920c8756a2b8bcb240cda3f93291358"
+ },
+ "reported_ids_sha256": "07c3a2373918f4fa0f25fbd589e5eb9e151a4822b7cf201069e686ce75b208f8",
+ "reward": 1.0,
+ "reward_consistent": true,
+ "reward_recomputed": 1.0,
+ "task": "array-unique-check-with-optional-key-selector"
+}

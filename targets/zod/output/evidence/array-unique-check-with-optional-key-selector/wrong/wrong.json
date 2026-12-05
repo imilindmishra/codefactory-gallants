@@ -1,0 +1,135 @@
+{
+ "provenance": {
+  "factory_commit": "ebd18da1e0673b7f261dd0fc44697c4050c93544",
+  "factory_source_sha256": "f7beec9f354bbc918c6ee173bf7d5db0253f586d829257989d6b8178b5632765",
+  "generated_by": "live",
+  "package": "array-unique-check-with-optional-key-selector",
+  "package_sha256": "d6834a61ae9347135231966e4c5217da3920c8756a2b8bcb240cda3f93291358"
+ },
+ "results": {
+  "R1": {
+   "attempts": [
+    {
+     "cache_key": "524888cd8e74cf6019e6f7fb93e29c66bf0005d42afb0134ff35017036dbd320",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R1\": {\"packages/zod/src/v4/classic/tests/factory-array-unique.test.ts::r5 seeded random mix of special values follows SameValueZero\": \"failed\"}}"
+     ]
+    },
+    {
+     "cache_key": "4b77c78fe0be6110c7379813a31b380ba33c6476f67fd4def5481ac02e9b4233",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R1\": {\"packages/zod/src/v4/classic/tests/factory-array-unique.test.ts::r2 seeded random arrays report exactly the later duplicates\": \"failed\"}}"
+     ]
+    },
+    {
+     "cache_key": "ac040dae475ce5d21cba3d3978ee31f46880b37426fabf6b214cd98365415ed9",
+     "problems": [
+      "each_wrong_patch_is_caught_by_its_requirement: {\"R1\": {\"its_tests\": {\"packages/zod/src/v4/classic/tests/factory-array-unique.test.ts::r1 accepts distinct numbers and returns them unchanged\": \"passed\", \"packages/zod/src/v4/classic/tests/factory-array-unique.test.ts::r1 accepts distinct strings, empty arrays and single items in order\": \"passed\", \"packages/zod/src/v4/classic/tests/factory-array-unique.test.ts::r1 compares primitives strictly so 1 and '1' are distinct\": \"passed\", \"packages/zod/src/v4/classic/tests/factory-array-unique.test.ts::r1 unique returns a schema that can be chained further\": \"passed\"}, \"reward\": 1.0}}"
+     ]
+    }
+   ],
+   "ok": false,
+   "problems": [
+    "each_wrong_patch_is_caught_by_its_requirement: {\"R1\": {\"its_tests\": {\"packages/zod/src/v4/classic/tests/factory-array-unique.test.ts::r1 accepts distinct numbers and returns them unchanged\": \"passed\", \"packages/zod/src/v4/classic/tests/factory-array-unique.test.ts::r1 accepts distinct strings, empty arrays and single items in order\": \"passed\", \"packages/zod/src/v4/classic/tests/factory-array-unique.test.ts::r1 compares primitives strictly so 1 and '1' are distinct\": \"passed\", \"packages/zod/src/v4/classic/tests/factory-array-unique.test.ts::r1 unique returns a schema that can be chained further\": \"passed\"}, \"reward\": 1.0}}"
+   ],
+   "requirement": "R1"
+  },
+  "R2": {
+   "attempts": [
+    {
+     "cache_key": "ea156db5614e05a3788a80b7ddea561272d8ba038cfcd73faf7aa5ade49ee13f",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R2\": {\"packages/zod/src/v4/classic/tests/factory-array-unique.test.ts::r3 seeded random selector arrays match expected duplicates\": \"failed\", \"packages/zod/src/v4/classic/tests/factory-array-unique.test.ts::r3 selector derived key treats strings with same length as duplicates\": \"failed\", \"packages/zod/src/v4/classic/tests/factory-array-unique.test.ts::r5 seeded random mix of special values follows SameValueZero\": \"failed\", \"packages/zod/src/v4/classic/tests/factory-array-unique.test.ts::r5 three NaN values with z.nan yield issues at indexes 1 and 2\": \"failed\", \"packages/zod/src/v4/classic/te"
+     ]
+    },
+    {
+     "cache_key": "3414ea4ff5f5fa41f85c75a81a3a6c7b35a3097486d51ad769f50dedf12d3c44",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R2.patch",
+   "patch_sha256": "86e48346fa1fd879ac021c640b288f6e3e458452470c54cee722b1f183033111",
+   "requirement": "R2"
+  },
+  "R3": {
+   "attempts": [
+    {
+     "cache_key": "5acce50e10fcd46e8791a4647b2418b998e8ff693b3d753a8d7cbc9e515ddecb",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R3\": {\"packages/zod/src/v4/classic/tests/factory-array-unique.test.ts::r6 inputs that differ but transform equal collide through selector on transformed value\": \"failed\", \"packages/zod/src/v4/classic/tests/factory-array-unique.test.ts::r7 error param string replaces the message with selector given\": \"failed\"}}"
+     ]
+    },
+    {
+     "cache_key": "31b30da98962130f814e3b59af52d7bf0f0d5e0a4721c31393121cfc52397228",
+     "problems": [
+      "each_wrong_patch_is_caught_by_its_requirement: {\"R3\": {\"its_tests\": {\"packages/zod/src/v4/classic/tests/factory-array-unique.test.ts::r3 seeded random selector arrays match expected duplicates\": \"passed\", \"packages/zod/src/v4/classic/tests/factory-array-unique.test.ts::r3 selector compares selected values for distinct references\": \"passed\", \"packages/zod/src/v4/classic/tests/factory-array-unique.test.ts::r3 selector derived key treats strings with same length as duplicates\": \"passed\", \"packages/zod/src/v4/classic/tests/factory-array-unique.test.ts::r3 selector returning fresh objects never produces duplicates\": \"passed\", \"packages/zod/src/"
+     ]
+    },
+    {
+     "cache_key": "a287159d43299a2ca96e92c068af3f1f95bab4cf268217ab8d1f3715f4012151",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R3.patch",
+   "patch_sha256": "0ea0ce889f8eeae984109497dbc5aa36b9df6829b648e035199052e9b6e1044b",
+   "requirement": "R3"
+  },
+  "R4": {
+   "attempts": [
+    {
+     "cache_key": "7326aea6a32605fddd500727378cf36c0f5f578bca15d9e828b55c00effcddd7",
+     "problems": [
+      "each_wrong_patch_partly_implements_its_requirement: {\"R4\": {\"packages/zod/src/v4/classic/tests/factory-array-unique.test.ts::r4 distinct references of equal content pass through z.any\": [\"failed\"], \"packages/zod/src/v4/classic/tests/factory-array-unique.test.ts::r4 same object reference appearing twice is a duplicate\": [\"failed\"], \"packages/zod/src/v4/classic/tests/factory-array-unique.test.ts::r4 structurally equal parsed objects are unique without selector\": [\"failed\"]}}"
+     ]
+    },
+    {
+     "cache_key": "bf8d7895b4568099ac9c3916e4c962343f247466c49131f943dc2e921b9caf48",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R4.patch",
+   "patch_sha256": "d7798bc52de14a5051f16a81f448c6b276c546ef8e5787ec682445594c6596e7",
+   "requirement": "R4"
+  },
+  "R5": {
+   "attempts": [
+    {
+     "cache_key": "85a7bc1c01f145b33afcc5f71b61ccd526e8e5eee1132a580c22c8b4725b4e05",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R5.patch",
+   "patch_sha256": "9c3b672a7058ea52ac156a0c5a9e9b23d71c564afa3ccf9c1415b40414a84708",
+   "requirement": "R5"
+  },
+  "R6": {
+   "attempts": [
+    {
+     "cache_key": "d599aa6088687c15d9d4b6d7471d99b093b0803d1b166da4d83819416109fa96",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R6.patch",
+   "patch_sha256": "aa79d33da4043606eae710bdd45ecc042dd305743f3681767f9113387cbc868e",
+   "requirement": "R6"
+  },
+  "R7": {
+   "attempts": [
+    {
+     "cache_key": "b535d05bc8d1e36c3480db9af800137e8bbd3ce7e5d68a970b1ab841b4911abd",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R7.patch",
+   "patch_sha256": "9d9fe90678ab2c197f46666aa00b45a3b68cd258c29fa99990fcc7e9eb3c7e5d",
+   "requirement": "R7"
+  }
+ },
+ "runner": "live"
+}

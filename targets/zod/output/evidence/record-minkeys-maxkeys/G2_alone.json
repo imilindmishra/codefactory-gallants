@@ -1,0 +1,154 @@
+{
+ "provenance": {
+  "factory_commit": "ebd18da1e0673b7f261dd0fc44697c4050c93544",
+  "factory_source_sha256": "f7beec9f354bbc918c6ee173bf7d5db0253f586d829257989d6b8178b5632765",
+  "generated_by": "live",
+  "package": "record-minkeys-maxkeys",
+  "package_sha256": "d2910959fa2d9ee2b3716f17440006f7a05213a97d4ef05909d2e42a16fd99b0"
+ },
+ "tests": {
+  "packages/zod/src/v4/classic/tests/factory-record-keys.test.ts::r1 minKeys accepts records at or above the minimum": {
+   "nop": {
+    "kind": "exception",
+    "message": "base(...).minKeys is not a function",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "packages/zod/src/v4/classic/tests/factory-record-keys.test.ts::r1 minKeys rejects records with too few keys": {
+   "nop": {
+    "kind": "exception",
+    "message": "base(...).minKeys is not a function",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "packages/zod/src/v4/classic/tests/factory-record-keys.test.ts::r1 r2 r3 random seeded key counts match bounds": {
+   "nop": {
+    "kind": "exception",
+    "message": "base(...).minKeys is not a function",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "packages/zod/src/v4/classic/tests/factory-record-keys.test.ts::r2 maxKeys accepts the boundary and below": {
+   "nop": {
+    "kind": "exception",
+    "message": "base(...).maxKeys is not a function",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "packages/zod/src/v4/classic/tests/factory-record-keys.test.ts::r2 maxKeys rejects records with too many keys": {
+   "nop": {
+    "kind": "exception",
+    "message": "base(...).maxKeys is not a function",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "packages/zod/src/v4/classic/tests/factory-record-keys.test.ts::r3 chained maxKeys then minKeys behaves the same": {
+   "nop": {
+    "kind": "exception",
+    "message": "base(...).maxKeys is not a function",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "packages/zod/src/v4/classic/tests/factory-record-keys.test.ts::r3 chained minKeys then maxKeys applies both": {
+   "nop": {
+    "kind": "exception",
+    "message": "base(...).minKeys is not a function",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "packages/zod/src/v4/classic/tests/factory-record-keys.test.ts::r3 each call returns a new schema and leaves the original unchanged": {
+   "nop": {
+    "kind": "exception",
+    "message": "original.minKeys is not a function",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "packages/zod/src/v4/classic/tests/factory-record-keys.test.ts::r4 inherited enumerable properties are not counted": {
+   "nop": {
+    "kind": "exception",
+    "message": "base(...).maxKeys is not a function",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "packages/zod/src/v4/classic/tests/factory-record-keys.test.ts::r4 inherited properties do not satisfy minKeys": {
+   "nop": {
+    "kind": "exception",
+    "message": "base(...).minKeys is not a function",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "packages/zod/src/v4/classic/tests/factory-record-keys.test.ts::r4 symbol keys are not counted": {
+   "nop": {
+    "kind": "exception",
+    "message": "record(...).maxKeys is not a function",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "packages/zod/src/v4/classic/tests/factory-record-keys.test.ts::r5 object params with error or message customize the message": {
+   "nop": {
+    "kind": "exception",
+    "message": "base(...).minKeys is not a function",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "packages/zod/src/v4/classic/tests/factory-record-keys.test.ts::r5 string params customize the message": {
+   "nop": {
+    "kind": "exception",
+    "message": "base(...).minKeys is not a function",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  }
+ }
+}

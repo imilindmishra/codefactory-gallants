@@ -1,0 +1,40 @@
+{
+ "card_id": "card-15",
+ "new_names": [
+  "maxIssues"
+ ],
+ "hits": {
+  "base": {},
+  "main": {},
+  "pulls": {},
+  "third": {}
+ },
+ "verdict": "novel",
+ "rejected": false,
+ "rank": 0,
+ "card": {
+  "title": "maxIssues parse option",
+  "kind": "new",
+  "subsystem": "zod.parse",
+  "behaviour_today": "Parse always reports every issue found. The parse context accepts `error`, `reportInput` and `jitless`, and `maxIssues` is ignored, so a three-field failure reports three issues.",
+  "new_behaviour": "Support `{ maxIssues: n }` in the params of `schema.parse`, `safeParse`, `parseAsync` and `safeParseAsync`, and in `z.parse`, `z.safeParse` and the async variants. When n is a positive integer, the resulting ZodError holds only the first n issues in the order they would otherwise appear. Both thrown errors and safeParse errors are truncated. A missing, zero, negative or non-integer value is ignored. Behaviour for successful parses is unchanged.",
+  "demo_command": "const r = z.object({a:z.string(),b:z.string(),c:z.string()}).safeParse({}, {maxIssues: 2}); console.log(r.success ? null : r.error.issues.length)  // 2 (3 today)",
+  "target_mistake": "Handling only the sync safeParse path, so parse() throws or the async variants still report all issues. Another mistake is truncating after building the error message, or applying the limit per object rather than to the whole result.",
+  "touched_symbols": [
+   "zod.parse.safeParse",
+   "zod.parse.parse",
+   "zod.parse.safeParseAsync",
+   "zod.schemas.ZodType.safeParse",
+   "zod.schemas.ZodType.parse"
+  ],
+  "id": "card-15"
+ },
+ "sources": {
+  "main_commit": "9758cb66f47e82328f80ca59974dad0707f9ed48",
+  "open_pulls": 17,
+  "third_party_files": 246
+ },
+ "base_commit": "e8e206fa33ac5fe7ce20a2beb12d57b1cb3df653",
+ "runner": "live",
+ "file": "card-15-c9916e6e05e5.json"
+}

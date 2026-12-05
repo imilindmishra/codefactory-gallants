@@ -1,0 +1,38 @@
+{
+ "card_id": "card-13",
+ "new_names": [
+  "issuesAt"
+ ],
+ "hits": {
+  "base": {},
+  "main": {},
+  "pulls": {},
+  "third": {}
+ },
+ "verdict": "novel",
+ "rejected": false,
+ "rank": 0,
+ "card": {
+  "title": "ZodError.issuesAt(path)",
+  "kind": "new",
+  "subsystem": "zod.errors",
+  "behaviour_today": "To find the issues for one field you must filter `err.issues` yourself, or use treeifyError/flatten and navigate their structures. `ZodError.issuesAt` does not exist.",
+  "new_behaviour": "Add `ZodError.issuesAt(path: PropertyKey[], opts?: { descendants?: boolean })`. By default it returns the issues whose `path` is element-wise strictly equal to the given path, so 0 and '0' are different. With `descendants: true` it also returns issues whose path starts with the given path. An empty path with `descendants: true` returns all issues. It returns a new array and does not mutate `issues`.",
+  "demo_command": "const r = z.object({u: z.object({n: z.string(), e: z.string()})}).safeParse({u:{}}); console.log(r.error.issuesAt(['u','n']).length, r.error.issuesAt(['u']).length, r.error.issuesAt(['u'],{descendants:true}).length)  // 1, 0, 2",
+  "target_mistake": "Matching with `join('.')` string comparison, so 0 and '0' collide. Another mistake is treating prefix matching as the default, or comparing array references.",
+  "touched_symbols": [
+   "zod.errors.ZodError",
+   "zod.errors.ZodError.flatten",
+   "zod.errors.ZodRealError"
+  ],
+  "id": "card-13"
+ },
+ "sources": {
+  "main_commit": "9758cb66f47e82328f80ca59974dad0707f9ed48",
+  "open_pulls": 17,
+  "third_party_files": 246
+ },
+ "base_commit": "e8e206fa33ac5fe7ce20a2beb12d57b1cb3df653",
+ "runner": "live",
+ "file": "card-13-34740bdfc21d.json"
+}

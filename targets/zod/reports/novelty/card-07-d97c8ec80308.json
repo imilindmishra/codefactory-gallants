@@ -1,0 +1,36 @@
+{
+ "card_id": "card-07",
+ "new_names": [],
+ "hits": {
+  "base": {},
+  "main": {},
+  "pulls": {},
+  "third": {}
+ },
+ "verdict": "unverified",
+ "rejected": false,
+ "rank": 1,
+ "card": {
+  "title": "schema.not() negation",
+  "kind": "new",
+  "subsystem": "zod.schemas.ZodType",
+  "behaviour_today": "Zod has no negation combinator. Exclusion is only possible through hand-written refinements or enum exclude. `.not()` does not exist.",
+  "new_behaviour": "Add `ZodType.not(params?)`. The resulting schema succeeds only if the inner schema fails on the input, and then returns the original input untouched, not any transformed value. If the inner schema succeeds, it fails with one `custom` issue (message 'Invalid input: value must not match schema', empty path) and no inner issues leak. Async inner schemas are awaited under `safeParseAsync`, and sync `parse` on an async inner schema throws the usual async error.",
+  "demo_command": "const s = z.string().transform(x=>x.length).not(); console.log(s.safeParse(5), s.safeParse('abc').success)  // 5 is returned as-is; 'abc' fails",
+  "target_mistake": "Returning the inner schema's transformed output on success. Another mistake is forwarding inner issues, or ignoring the async path so that async refinements are not awaited.",
+  "touched_symbols": [
+   "zod.schemas.ZodType",
+   "zod.schemas.ZodType.transform",
+   "zod.schemas.ZodType.safeParseAsync"
+  ],
+  "id": "card-07"
+ },
+ "sources": {
+  "main_commit": "9758cb66f47e82328f80ca59974dad0707f9ed48",
+  "open_pulls": 17,
+  "third_party_files": 246
+ },
+ "base_commit": "e8e206fa33ac5fe7ce20a2beb12d57b1cb3df653",
+ "runner": "live",
+ "file": "card-07-d97c8ec80308.json"
+}

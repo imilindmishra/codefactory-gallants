@@ -1,0 +1,96 @@
+{
+ "provenance": {
+  "factory_commit": "ebd18da1e0673b7f261dd0fc44697c4050c93544",
+  "factory_source_sha256": "f7beec9f354bbc918c6ee173bf7d5db0253f586d829257989d6b8178b5632765",
+  "generated_by": "live",
+  "package": "number-maxdecimals-check",
+  "package_sha256": "216d365aa7cb05398b7099c19679c9d5d9db9708b07d79eb8785abe1e1172bd0"
+ },
+ "results": {
+  "R1": {
+   "attempts": [
+    {
+     "cache_key": "54686d19104859d20cac900093254559faa9a7049ba4c0527ff2eadf370732ef",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R1\": {\"packages/zod/src/v4/classic/tests/factory-maxdecimals.test.ts::r3 more small exponent cases\": \"failed\"}}"
+     ]
+    },
+    {
+     "cache_key": "56c3877d11503a71ad94fadbbf10bed339e22cc539e02790fbf5f4c50ee035c7",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R1.patch",
+   "patch_sha256": "c59d2e682aeb2d06623f9ac2322fe47bd3e9e92523cd626d6dccae3239265cc2",
+   "requirement": "R1"
+  },
+  "R2": {
+   "attempts": [
+    {
+     "cache_key": "f5aa67108a77546e60d28b0a896ff0a6620f1d95f279e831de5cd09eed2b62b4",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R2\": {\"packages/zod/src/v4/classic/tests/factory-maxdecimals.test.ts::r5 custom message does not affect passing values and keeps issue shape\": \"failed\"}}"
+     ]
+    },
+    {
+     "cache_key": "28d7a07457969d40a2bb5beaef2a8492bec1f3c816da737e39f2df102512a2ca",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R2\": {\"packages/zod/src/v4/classic/tests/factory-maxdecimals.test.ts::r5 custom message does not affect passing values and keeps issue shape\": \"failed\"}}"
+     ]
+    },
+    {
+     "cache_key": "0be21717daed53132e5774cbf9753ac44e07b527a0ad49e0cf4d50f44724c17f",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R2.patch",
+   "patch_sha256": "11af28704931205c0f60913e2cabeebe6afdd2e6cc5cd4647250db6fe927d3a9",
+   "requirement": "R2"
+  },
+  "R3": {
+   "attempts": [
+    {
+     "cache_key": "440428a4086e24a22300483dcc464523c08d5086aff9649edb59f023d02887aa",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R3\": {\"packages/zod/src/v4/classic/tests/to-json-schema.test.ts::a registry of records with numeric keys converts in linear time\": \"failed\"}}"
+     ]
+    },
+    {
+     "cache_key": "22fca4face361c1b4168f47cdf5089430544af391ed4e284dca8a53bbf517793",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R3.patch",
+   "patch_sha256": "08e2a4f5093f1355d59af8f8e9f0551457be1be54f921b8e06f7a200531e2907",
+   "requirement": "R3"
+  },
+  "R4": {
+   "attempts": [
+    {
+     "cache_key": "8c7a3d26037a26ff7fa7b5f771099042a41f72186cd8984d3c391b7ff9ef0635",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R4.patch",
+   "patch_sha256": "71f2c9dd828bb39bf67f6dfc598c3aa1d563b9c8520d45d52ff70944b7832d96",
+   "requirement": "R4"
+  },
+  "R5": {
+   "attempts": [
+    {
+     "cache_key": "a600fdc9f0ad4922bbcbe18fef6daac64f36018164f1f7c00464097797ab67af",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R5.patch",
+   "patch_sha256": "5e58aa9f43a308d2b7d3da07413d8cb19bc3dcac75bb558898f393ce4fa591df",
+   "requirement": "R5"
+  }
+ },
+ "runner": "live"
+}

@@ -1,0 +1,98 @@
+{
+ "agent": "oracle",
+ "collection_errors": [],
+ "exception": null,
+ "fail_to_pass": {
+  "packages/zod/src/v4/classic/tests/factory-maxdecimals.test.ts::r1 accepts numbers with at most n fractional digits": {
+   "outcome": "passed"
+  },
+  "packages/zod/src/v4/classic/tests/factory-maxdecimals.test.ts::r1 integers pass for any n >= 0": {
+   "outcome": "passed"
+  },
+  "packages/zod/src/v4/classic/tests/factory-maxdecimals.test.ts::r1 negative numbers are measured by magnitude": {
+   "outcome": "passed"
+  },
+  "packages/zod/src/v4/classic/tests/factory-maxdecimals.test.ts::r1 random values with k decimals pass at k (random seeded)": {
+   "outcome": "passed"
+  },
+  "packages/zod/src/v4/classic/tests/factory-maxdecimals.test.ts::r1 still rejects non-numbers, NaN and Infinity": {
+   "outcome": "passed"
+  },
+  "packages/zod/src/v4/classic/tests/factory-maxdecimals.test.ts::r1 zero decimals rejects any fraction": {
+   "outcome": "passed"
+  },
+  "packages/zod/src/v4/classic/tests/factory-maxdecimals.test.ts::r2 chains with other number methods and keeps this-type behavior": {
+   "outcome": "passed"
+  },
+  "packages/zod/src/v4/classic/tests/factory-maxdecimals.test.ts::r2 issue has the format code and kind with input and path": {
+   "outcome": "passed"
+  },
+  "packages/zod/src/v4/classic/tests/factory-maxdecimals.test.ts::r2 negative numbers with too many decimals fail": {
+   "outcome": "passed"
+  },
+  "packages/zod/src/v4/classic/tests/factory-maxdecimals.test.ts::r2 parse throws ZodError containing the issue": {
+   "outcome": "passed"
+  },
+  "packages/zod/src/v4/classic/tests/factory-maxdecimals.test.ts::r2 random values with k+1 decimals fail at k (random seeded)": {
+   "outcome": "passed"
+  },
+  "packages/zod/src/v4/classic/tests/factory-maxdecimals.test.ts::r2 too many decimals fails safeParse": {
+   "outcome": "passed"
+  },
+  "packages/zod/src/v4/classic/tests/factory-maxdecimals.test.ts::r2 works on number format schemas": {
+   "outcome": "passed"
+  },
+  "packages/zod/src/v4/classic/tests/factory-maxdecimals.test.ts::r3 large values have zero decimals": {
+   "outcome": "passed"
+  },
+  "packages/zod/src/v4/classic/tests/factory-maxdecimals.test.ts::r3 more small exponent cases": {
+   "outcome": "passed"
+  },
+  "packages/zod/src/v4/classic/tests/factory-maxdecimals.test.ts::r3 random tiny numbers expand to mantissa digits plus exponent (random seeded)": {
+   "outcome": "passed"
+  },
+  "packages/zod/src/v4/classic/tests/factory-maxdecimals.test.ts::r3 small exponent numbers are expanded before counting": {
+   "outcome": "passed"
+  },
+  "packages/zod/src/v4/classic/tests/factory-maxdecimals.test.ts::r4 0.1 + 0.2 is judged by its shortest representation": {
+   "outcome": "passed"
+  },
+  "packages/zod/src/v4/classic/tests/factory-maxdecimals.test.ts::r4 boundary exact: n passes and n+1 fails": {
+   "outcome": "passed"
+  },
+  "packages/zod/src/v4/classic/tests/factory-maxdecimals.test.ts::r4 values that multipleOf(0.01) handles unreliably are judged by string form": {
+   "outcome": "passed"
+  },
+  "packages/zod/src/v4/classic/tests/factory-maxdecimals.test.ts::r5 custom message does not affect passing values and keeps issue shape": {
+   "outcome": "passed"
+  },
+  "packages/zod/src/v4/classic/tests/factory-maxdecimals.test.ts::r5 object with error or message is honored": {
+   "outcome": "passed"
+  },
+  "packages/zod/src/v4/classic/tests/factory-maxdecimals.test.ts::r5 string param becomes the issue message": {
+   "outcome": "passed"
+  }
+ },
+ "fail_to_pass_counts": {
+  "passed": 23
+ },
+ "harbor_exit_code": 0,
+ "junit_found": true,
+ "label": "G3 oracle 1",
+ "pass_to_pass_counts": {
+  "passed": 1507
+ },
+ "pass_to_pass_not_passed": {},
+ "provenance": {
+  "factory_commit": "ebd18da1e0673b7f261dd0fc44697c4050c93544",
+  "factory_source_sha256": "f7beec9f354bbc918c6ee173bf7d5db0253f586d829257989d6b8178b5632765",
+  "generated_by": "live",
+  "package": "number-maxdecimals-check",
+  "package_sha256": "216d365aa7cb05398b7099c19679c9d5d9db9708b07d79eb8785abe1e1172bd0"
+ },
+ "reported_ids_sha256": "92b0cef3bf277f968174cffc0a9f9aa1071f9d2150ea70fd7400e30a294252e9",
+ "reward": 1.0,
+ "reward_consistent": true,
+ "reward_recomputed": 1.0,
+ "task": "number-maxdecimals-check"
+}

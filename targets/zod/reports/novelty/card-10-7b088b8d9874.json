@@ -1,0 +1,54 @@
+{
+ "card_id": "card-10",
+ "new_names": [
+  "stringToNumber"
+ ],
+ "hits": {
+  "base": {
+   "stringToNumber": [
+    "packages/docs/content/api.mdx:2826: - [**`stringToNumber`**](/codecs#stringtonumber)",
+    "packages/docs/content/codecs.mdx:346: ### `stringToNumber`",
+    "packages/docs/content/codecs.mdx:351: const stringToNumber = z.codec(z.string().regex(z.regexes.number), z.number(), {",
+    "packages/docs/content/codecs.mdx:356: stringToNumber.decode(\"42.5\");  // => 42.5",
+    "packages/docs/content/codecs.mdx:357: stringToNumber.encode(42.5);    // => \"42.5\""
+   ]
+  },
+  "main": {
+   "stringToNumber": [
+    "packages/docs/content/api.mdx:2931: - [**`stringToNumber`**](/codecs#stringtonumber)",
+    "packages/docs/content/codecs.mdx:346: ### `stringToNumber`",
+    "packages/docs/content/codecs.mdx:351: const stringToNumber = z.codec(z.string().regex(z.regexes.number), z.number(), {",
+    "packages/docs/content/codecs.mdx:356: stringToNumber.decode(\"42.5\");  // => 42.5",
+    "packages/docs/content/codecs.mdx:357: stringToNumber.encode(42.5);    // => \"42.5\""
+   ]
+  },
+  "pulls": {},
+  "third": {}
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "z.stringToNumber() codec",
+  "kind": "new",
+  "subsystem": "zod.schemas",
+  "behaviour_today": "Codec recipes for stringToNumber exist only in the docs. There is no built-in `z.stringToNumber`. `z.coerce.number()` is one-way and accepts '' as 0.",
+  "new_behaviour": "Add `z.stringToNumber(params?)`, returning a `ZodCodec<ZodString, ZodNumber>`. Decoding accepts strictly numeric decimal strings such as '42', '-3.14', '1e3' and '.5'. It rejects '', whitespace-only strings, '0x10', 'NaN', 'Infinity' and 'abc' with an `invalid_format` issue. Encoding uses `String(n)`, and `z.encode` of NaN or Infinity fails. The result is a ZodCodec, so `invertCodec` works on it and `parse` of a string still behaves like `decode`.",
+  "demo_command": "const c = z.stringToNumber(); console.log(z.decode(c,'3.5'), z.encode(c, 7), c.safeDecode('').success, c.safeDecode('0x10').success)",
+  "target_mistake": "Using `Number(str)`, which turns '' and '  ' into 0 and accepts hex. Another mistake is omitting the encode direction or building a one-way transform.",
+  "touched_symbols": [
+   "zod.schemas.codec",
+   "zod.schemas.ZodCodec",
+   "zod.schemas.invertCodec"
+  ],
+  "id": "card-10"
+ },
+ "sources": {
+  "main_commit": "9758cb66f47e82328f80ca59974dad0707f9ed48",
+  "open_pulls": 17,
+  "third_party_files": 246
+ },
+ "base_commit": "e8e206fa33ac5fe7ce20a2beb12d57b1cb3df653",
+ "runner": "live",
+ "file": "card-10-7b088b8d9874.json"
+}

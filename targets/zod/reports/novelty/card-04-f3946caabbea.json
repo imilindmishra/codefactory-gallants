@@ -1,0 +1,39 @@
+{
+ "card_id": "card-04",
+ "new_names": [
+  "SameValueZero",
+  "selector"
+ ],
+ "hits": {
+  "base": {},
+  "main": {},
+  "pulls": {},
+  "third": {}
+ },
+ "verdict": "novel",
+ "rejected": false,
+ "rank": 0,
+ "card": {
+  "title": "Array unique() check with optional key selector",
+  "kind": "new",
+  "subsystem": "zod.schemas.ZodArray",
+  "behaviour_today": "ZodArray supports min/max/length/nonempty only. Duplicate detection needs a hand-written superRefine, and `.unique()` is not a function.",
+  "new_behaviour": "Add `ZodArray.unique(selector?, params?)`. Items are compared by SameValueZero on `selector(item)`, defaulting to the item itself. For each item that duplicates an earlier one, push one `custom` issue with message 'Duplicate item' and `path: [index of the later duplicate]`. Valid arrays are returned unchanged. The check runs on the parsed output array, so transforms inside the element schema are applied first. `NaN` equals `NaN`. Distinct object references are unique unless a selector is given.",
+  "demo_command": "const r = z.array(z.object({id:z.number()})).unique(x=>x.id).safeParse([{id:1},{id:2},{id:1}]); console.log(r.success, r.success?null:r.error.issues.map(i=>i.path))  // expect [[2]]",
+  "target_mistake": "Using `new Set(arr).size !== arr.length` and reporting one array-level issue with an empty path. This also gets selector semantics and object-reference handling wrong.",
+  "touched_symbols": [
+   "zod.schemas.ZodArray",
+   "zod.schemas.ZodArray.max",
+   "zod.schemas.ZodArray.nonempty"
+  ],
+  "id": "card-04"
+ },
+ "sources": {
+  "main_commit": "9758cb66f47e82328f80ca59974dad0707f9ed48",
+  "open_pulls": 17,
+  "third_party_files": 246
+ },
+ "base_commit": "e8e206fa33ac5fe7ce20a2beb12d57b1cb3df653",
+ "runner": "live",
+ "file": "card-04-f3946caabbea.json"
+}
