@@ -45,7 +45,8 @@ The selection keeps tasks that touch different code, so the five are independent
 - A fresh `git clone` in a new directory, with the README steps (`make install`, `make verify`) and
   no key, printed the same PASS line at 4f7849a and at 6251260. The clone stayed clean.
 - To check it yourself: `make install && make verify` (no key needed). For one task's gates and
-  level: `.venv/bin/factory certify output/tasks/<task>`.
+  level, certify a copy of its evidence, so `output/evidence` stays clean:
+  `mkdir -p build/certify && cp -R output/evidence/<task> build/certify/ && .venv/bin/factory certify output/tasks/<task> --evidence-dir build/certify`.
 
 ## Spend
 

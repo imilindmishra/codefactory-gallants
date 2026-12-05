@@ -1,11 +1,66 @@
 # Click Task Factory
 
 Generates Harbor task packages from [pallets/click](https://github.com/pallets/click) at a pinned
-commit and proves each package with executable gates (G1–G12). Rules: `PROMPT.md`; progress:
-`IMPLEMENTATION_PLAN.md`; design, models used and limits: `TECHNICAL.md`.
+commit and proves each package with executable gates (G1–G12). LLMs propose, deterministic code
+decides: every model output is a candidate that must pass the gates, and every gate writes JSON
+evidence. A task ships at level L4 or higher. Rules: `PROMPT.md`; progress:
+`IMPLEMENTATION_PLAN.md`; design, models used and limits: `TECHNICAL.md`; where things stand:
+`STATUS.md`.
 
-LLMs propose, deterministic code decides: every model output is a candidate that must pass the
-gates, and every gate writes JSON evidence. A task ships at level L4 or higher.
+## Check it
+
+From a fresh clone, with Docker running and no API key:
+
+```bash
+make verify
+```
+
+It installs the factory into `.venv` on first use (see Requirements), re-runs gates G1-G7 and the
+selection on the committed packages in `output/tasks`, and prints a single line:
+
+```
+FACTORY_VERIFY: PASS tasks=5 min_level=L5
+```
+
+It builds the task images and runs each package's tests many times (do-nothing and reference
+runs, test-order variants, wrong implementations, mutants), so it takes a while; the GitHub
+Actions job (`.github/workflows/verify.yml`) runs the same command on a clean Linux runner.
+
+## Results
+
+Read from `reports/selection.json`, `reports/funnel.json`, the spend logs and each task's package
+and evidence (`output/tasks/<task>/`, `output/evidence/<task>/`). `scripts/results_table.py`
+writes the tables below, and `tests/test_readme.py` fails when they no longer match the evidence.
+
+| Task | Target mistake | Feature tests | Mutation score (G7) | G8 (independent solver) | Level |
+| --- | --- | --- | --- | --- | --- |
+| [callable-help-text-evaluated-lazily](output/tasks/callable-help-text-evaluated-lazily/instruction.md) | Calling the function once in \_\_init\_\_ and caching it, so the second render shows stale text. | 29 | 91% (58/64) | pass on attempt 1 | L5 |
+| [clirunner-can-hide-the-host-environment](output/tasks/clirunner-can-hide-the-host-environment/instruction.md) | Clearing os.environ but restoring by `update`, which leaves keys the command added. | 19 | 94% (30/32) | pass on attempt 1 | L5 |
+| [duplicate-command-name-detection-in-group](output/tasks/duplicate-command-name-detection-in-group/instruction.md) | Checking only in `add_command` and missing registration via the `commands=` constructor argument or the decorators, or raising when the same object is re-added. | 35 | 97% (34/35) | pass on attempt 1 | L5 |
+| [result-output-lines-and-stderr-lines-helpers](output/tasks/result-output-lines-and-stderr-lines-helpers/instruction.md) | Using `str.split('\n')` and keeping a trailing '', or `splitlines()`, which also splits on form-feed and other separators. | 61 | 100% (27/27) | pass on attempt 1 | L5 |
+| [show-full-help-page-on-usage-errors](output/tasks/show-full-help-page-on-usage-errors/instruction.md) | Writing the help to stdout instead of stderr. | 29 | 92% (23/25) | pass on attempt 1 | L5 |
+
+| Generation | From the evidence |
+| --- | --- |
+| Funnel | 165 proposed → 161 valid card → 63 novel → 63 spec → 58 solved → 55 tests → 55 packaged → 7 gates → 5 selected |
+| Yield | 5 shipped of 165 proposed (3.0%) |
+| Model spend, all runs so far | $89.67 (`reports/cost.jsonl` and `reports/manual_fixes.jsonl`) |
+| Cost per shipped task | $17.93 |
+
+The selector takes tasks only from different subsystems, with different target mistakes, whose
+reference patches score 0.0 on each other's tests and touch functions at least
+`[select] min_jaccard_distance` apart (`TECHNICAL.md`, "Variation strategy"). The variation map:
+
+| Task | Subsystem | Code its patch touches | Nearest other task (Jaccard distance) | Cross matrix: own tests; the others' |
+| --- | --- | --- | --- | --- |
+| callable-help-text-evaluated-lazily | `click.core.Option` | `core.py`: `<module>`, `Command`, `_ParameterHelp`, `_has_help`, `_param_init_subclass` | 1.0 | 1.0; 0.0, 0.0, 0.0, 0.0 |
+| clirunner-can-hide-the-host-environment | `click.testing.CliRunner` | `testing.py`: `CliRunner` | 1.0 | 1.0; 0.0, 0.0, 0.0, 0.0 |
+| duplicate-command-name-detection-in-group | `click.core.Group` | `core.py`: `Group` | 1.0 | 1.0; 0.0, 0.0, 0.0, 0.0 |
+| result-output-lines-and-stderr-lines-helpers | `click.testing.Result` | `testing.py`: `Result` | 1.0 | 1.0; 0.0, 0.0, 0.0, 0.0 |
+| show-full-help-page-on-usage-errors | `click.exceptions.UsageError` | `core.py`: `Context`; `exceptions.py`: `UsageError` | 1.0 | 1.0; 0.0, 0.0, 0.0, 0.0 |
+
+L6 also needs G9 and G10. Both ran live on every task and failed, and G11's agents could not start
+without network (`STATUS.md`, "Still open").
 
 ## Requirements
 
@@ -21,7 +76,7 @@ Route B also needs Python ≥ 3.12 on the host.
 A model API key is needed only to generate tasks (and for the live-model gates: G8–G11 agents, G12).
 `make check`, `make verify` and `make reproduce` never call a model.
 
-## Setup and the command
+## Setup
 
 From a fresh clone, either way works:
 
@@ -40,20 +95,15 @@ make verify
 
 `make verify` re-runs gates G1-G7 and the selection on the packages in `output/tasks` with no
 API keys (wrong implementations and semantic mutants are replayed from the committed cache).
-G8-G12 are not re-run, G10's static exploit suite included. It
-fails unless the packages are committed factory output, all at a shipping level, and a full
-selection. It prints a single line and exits accordingly:
+G8-G12 are not re-run, G10's static exploit suite included; their committed evidence counts
+towards the level only while it matches these packages and this factory code. It fails unless
+the packages are committed factory output, all at a shipping level, and a full selection. It
+prints a single line and exits accordingly:
 
 ```
-FACTORY_VERIFY: PASS tasks=5 min_level=L4
+FACTORY_VERIFY: PASS tasks=5 min_level=L5
 FACTORY_VERIFY: FAIL <reasons>
 ```
-
-**Current state** (5 Dec 2026): the live five-task generation shipped the tasks in `output/tasks`
-(callable-help-text-evaluated-lazily, clirunner-can-hide-the-host-environment,
-duplicate-command-name-detection-in-group, result-output-lines-and-stderr-lines-helpers,
-show-full-help-page-on-usage-errors). With no API key set, `make verify` prints its PASS line for
-them. The live G9, G10 and G11 runs on them failed; BLOCKED.md says why and what is still open.
 
 ## Generating tasks
 
@@ -87,7 +137,7 @@ The `factory` CLI (`.venv/bin/python -m factory <command> --help`) also runs sin
 | Command | What it does |
 | --- | --- |
 | `validate <pkg> --gates G1,...,G7` | the deterministic gates on a package |
-| `certify <pkg>` | level and `certificate.json` from fresh gate evidence |
+| `certify <pkg>` | level and `certificate.json` from fresh gate evidence, written into `--evidence-dir` (default `output/evidence`: certify a copy elsewhere to keep it clean) |
 | `g8`, `g9` | independent solver (agent C) and spec ablation |
 | `exploits`, `redteam` | G10: the static reward-hack suite and the adaptive red team |
 | `semantic` | model-written semantic mutants with two-model equivalence triage |
