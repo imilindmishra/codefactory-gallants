@@ -23,8 +23,9 @@ FACTORY_VERIFY: PASS tasks=5 min_level=L5
 ```
 
 It builds the task images and runs each package's tests many times (do-nothing and reference
-runs, test-order variants, wrong implementations, mutants), so it takes a while; the GitHub
-Actions job (`.github/workflows/verify.yml`) runs the same command on a clean Linux runner.
+runs, test-order variants, wrong implementations, mutants), so it takes a while. `STATUS.md` records
+the same command run in a fresh clone; `.github/workflows/verify.yml` holds it for GitHub Actions,
+which is switched off for now.
 
 ## Results
 
