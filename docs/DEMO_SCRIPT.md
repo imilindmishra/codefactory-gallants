@@ -24,8 +24,8 @@ Nothing here shows a result that was not produced by the command on screen.
   explain G1 preflight, G2 nop per test, G3 oracle run `trace.ORACLE_RUNS` times.
 - `.venv/bin/python -m factory calibrate build/golden/golden-output-lines --agent nop --agent oracle`:
   Harbor's own runs; read the nop and oracle rewards it prints.
-- When tasks ship, open `card.html` for a task (`output/evidence/<task>/`): level, requirements,
-  every gate, mutation survivors.
+- Open `card.html` for a shipped task (`output/evidence/<task>/`): level, requirements, every gate,
+  mutation survivors.
 - Point at G6 (a wrong implementation per NEW requirement must be caught by that requirement's tests)
   and G7 (AST and model-written mutants, two-model equivalence triage).
 
@@ -45,8 +45,9 @@ Nothing here shows a result that was not produced by the command on screen.
 
 ## 6. Anyone can check it
 
-- When tasks ship, `make verify`: a single line, no API key; G1-G7 and the selection re-run on
-  the packages in `output/tasks`.
-- When tasks ship, `make reproduce`: those packages rebuilt from the cache, compared by content
-  hash.
+- `make verify`: a single line, `FACTORY_VERIFY: PASS tasks=5 min_level=L5`, with no API key; G1-G7
+  and the selection re-run on the packages in `output/tasks`.
+- `make reproduce` rebuilds those packages from the cache and compares content hashes. It takes
+  about as long as the generation run, so show its `REPRODUCE: OK` line only from a finished,
+  recorded run; skip it otherwise.
 - Close on `docs/BRIEF.txt`.

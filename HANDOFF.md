@@ -12,8 +12,8 @@ steps below, in order, and do not refactor, explore or "improve" anything.
   them for free; only new calls cost money. Never delete `cache/`.
 - `reports/cost.jsonl` is the spend log; the budget counts it. Total so far: see
   `python -c "from factory.evidence import spend; from pathlib import Path; print(spend.total(Path('reports')))"`.
-- The two tasks in `output/tasks/` were made by older factory code, so `make verify` on them is
-  stale. The run below rebuilds everything; that is expected.
+- The five tasks in `output/tasks/` (run 3, committed in 4f7849a) pass `make verify` at L5
+  (STATUS.md). The run below rebuilds everything; that is expected.
 
 ## Hard rules (from PROMPT.md, unchanged)
 
@@ -73,7 +73,8 @@ FACTORY_STOP_AT=<STOP_AT> FACTORY_BUDGET_USD=<BUDGET> nohup .venv/bin/factory ge
 
 ```bash
 .venv/bin/python scripts/cost_table.py     # refresh TECHNICAL.md's cost table from the log
-git add -A                                  # output/, reports/, cache/llm/, TECHNICAL.md
+.venv/bin/python scripts/results_table.py  # refresh README's results tables from the evidence
+git add -A                                  # output/, reports/, cache/llm/, TECHNICAL.md, README.md
 make check && git commit -m "Live run: <N> tasks shipped (<names>); funnel, evidence, cache and cost"
 ```
 
@@ -83,9 +84,9 @@ make check && git commit -m "Live run: <N> tasks shipped (<names>); funnel, evid
 env -u ANTHROPIC_API_KEY FACTORY_REPLAY=1 make verify
 ```
 
-It must print `FACTORY_VERIFY: PASS tasks=<N> min_level=L4` and exit 0. If it fails, read the
-reason; never ship a failing verify (fall back to fewer tasks only by rerunning generate, never by
-deleting files by hand).
+It must print `FACTORY_VERIFY: PASS tasks=<N> min_level=L<k>` with k at least 4 (the five shipped
+tasks give L5) and exit 0. If it fails, read the reason; never ship a failing verify (fall back to
+fewer tasks only by rerunning generate, never by deleting files by hand).
 
 Optional, only if at least as much time is left as the generate run took:
 `rm -rf build/reproduce; env -u ANTHROPIC_API_KEY FACTORY_REPLAY=1 make reproduce` must print

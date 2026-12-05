@@ -1,16 +1,13 @@
 {
  "README.md": {
+  "exempt": {
+   "## Results": "tests/test_readme.py::test_the_results_tables_match_the_evidence"
+  },
   "phrases": [
    {
     "phrase": "Python ≥ 3.12",
     "sources": [
      "config:pyproject.toml:project.requires-python"
-    ]
-   },
-   {
-    "phrase": "five-task generation",
-    "sources": [
-     "config:factory.toml:select.tasks"
     ]
    },
    {
@@ -28,7 +25,13 @@
    {
     "phrase": "FACTORY_VERIFY: PASS tasks=5",
     "sources": [
-     "config:factory.toml:select.tasks"
+     "reports/selection.json#len(selected)"
+    ]
+   },
+   {
+    "phrase": "score 0.0 on each other's tests",
+    "sources": [
+     "spec:PROMPT.md:0.0 on every other task's"
     ]
    }
   ]
@@ -103,9 +106,9 @@
     ]
    },
    {
-    "phrase": "the full five-task run",
+    "phrase": "on all five shipped tasks",
     "sources": [
-     "config:factory.toml:select.tasks"
+     "reports/selection.json#len(selected)"
     ]
    },
    {
@@ -194,6 +197,12 @@
     "sources": [
      "spec:PROMPT.md:none beats 0.0",
      "spec:PROMPT.md:gives reward 1.0"
+    ]
+   },
+   {
+    "phrase": "FACTORY_VERIFY: PASS tasks=5",
+    "sources": [
+     "reports/selection.json#len(selected)"
     ]
    }
   ]
