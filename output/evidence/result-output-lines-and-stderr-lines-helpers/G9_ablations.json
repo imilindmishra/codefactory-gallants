@@ -1,0 +1,178 @@
+{
+ "provenance": {
+  "factory_commit": "4f7849ab543f31f1d630ebb6cec9eee0db9c2c30",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "generated_by": "live",
+  "package": "result-output-lines-and-stderr-lines-helpers",
+  "package_sha256": "cbf1fdc8f302c942b62474a1b2200062a33ef0f126ac37e8572de45bb21e65dd",
+  "runner": "live"
+ },
+ "requirements": {
+  "R1": {
+   "cache_key": "71fc8c3703ea09f2e1705f6cbd26f69954a5dd1b5b61ad1fd5b692b77637a813",
+   "error": null,
+   "graded": true,
+   "other_tests_failed": [],
+   "own_tests_failed": [],
+   "reward": 1.0,
+   "tests": [
+    "tests/test_factory_result_lines.py::test_r1_output_lines_basic[no-trailing-newline]",
+    "tests/test_factory_result_lines.py::test_r1_output_lines_basic[single]",
+    "tests/test_factory_result_lines.py::test_r1_output_lines_basic[three]",
+    "tests/test_factory_result_lines.py::test_r1_output_lines_from_invoke",
+    "tests/test_factory_result_lines.py::test_r1_output_lines_uses_combined_stream_and_is_read_only"
+   ]
+  },
+  "R2": {
+   "cache_key": "d98cf3d1deebca1a2d014a02a09c17cae8a61508326aa72699d0294da7062ce8",
+   "error": null,
+   "graded": true,
+   "other_tests_failed": [
+    "tests/test_factory_result_lines.py::test_r4_only_one_trailing_empty_dropped[k-blank-std-out-prop]",
+    "tests/test_factory_result_lines.py::test_r4_only_one_trailing_empty_dropped[k-two-blanks-std-out-prop]",
+    "tests/test_factory_result_lines.py::test_r4_only_one_trailing_empty_dropped[three-newlines-std-out-prop]",
+    "tests/test_factory_result_lines.py::test_r4_only_one_trailing_empty_dropped[two-newlines-std-out-prop]",
+    "tests/test_factory_result_lines.py::test_r4_single_newline_gives_one_empty_line[std-out-prop]",
+    "tests/test_factory_result_lines.py::test_r5_empty_invoke_has_no_lines",
+    "tests/test_factory_result_lines.py::test_r5_empty_text_gives_empty_list[std-out-prop]",
+    "tests/test_factory_result_lines.py::test_r6_interior_blank_from_invoke",
+    "tests/test_factory_result_lines.py::test_r6_interior_blank_lines_preserved[double-middle-std-out-prop]",
+    "tests/test_factory_result_lines.py::test_r6_interior_blank_lines_preserved[leading-std-out-prop]",
+    "tests/test_factory_result_lines.py::test_r6_interior_blank_lines_preserved[middle-std-out-prop]",
+    "tests/test_factory_result_lines.py::test_r7_crlf_normalised[mixed-std-out-prop]",
+    "tests/test_factory_result_lines.py::test_r7_crlf_normalised[one-std-out-prop]",
+    "tests/test_factory_result_lines.py::test_r7_crlf_normalised[only-crlf-std-out-prop]",
+    "tests/test_factory_result_lines.py::test_r7_crlf_normalised[three-std-out-prop]",
+    "tests/test_factory_result_lines.py::test_r7_crlf_normalised[two-std-out-prop]",
+    "tests/test_factory_result_lines.py::test_r7_property_random_lines_roundtrip[crlf]",
+    "tests/test_factory_result_lines.py::test_r7_streams_independent_crlf",
+    "tests/test_factory_result_lines.py::test_r8_error_not_swallowed_other_properties_work"
+   ],
+   "own_tests_failed": [
+    "tests/test_factory_result_lines.py::test_r2_stdout_lines_basic[no-newline]",
+    "tests/test_factory_result_lines.py::test_r2_stdout_lines_basic[two]",
+    "tests/test_factory_result_lines.py::test_r2_stdout_lines_excludes_stderr_from_invoke",
+    "tests/test_factory_result_lines.py::test_r2_stdout_lines_read_only"
+   ],
+   "reward": 0.6229508196721312,
+   "tests": [
+    "tests/test_factory_result_lines.py::test_r2_stdout_lines_basic[no-newline]",
+    "tests/test_factory_result_lines.py::test_r2_stdout_lines_basic[two]",
+    "tests/test_factory_result_lines.py::test_r2_stdout_lines_excludes_stderr_from_invoke",
+    "tests/test_factory_result_lines.py::test_r2_stdout_lines_read_only"
+   ]
+  },
+  "R3": {
+   "cache_key": "c7d61a36cd91b50918e010a1329c78daebf7ba476e823dcfa652eb0d231d53f2",
+   "error": null,
+   "graded": true,
+   "other_tests_failed": [],
+   "own_tests_failed": [],
+   "reward": 1.0,
+   "tests": [
+    "tests/test_factory_result_lines.py::test_r3_stderr_lines_basic[no-newline]",
+    "tests/test_factory_result_lines.py::test_r3_stderr_lines_basic[three]",
+    "tests/test_factory_result_lines.py::test_r3_stderr_lines_excludes_stdout_from_invoke",
+    "tests/test_factory_result_lines.py::test_r3_stderr_lines_read_only"
+   ]
+  },
+  "R4": {
+   "cache_key": "6d5a05778fe6947fa9ee2877cfb6fa8e06c142c4321097953e4559a43561e242",
+   "error": null,
+   "graded": true,
+   "other_tests_failed": [],
+   "own_tests_failed": [],
+   "reward": 1.0,
+   "tests": [
+    "tests/test_factory_result_lines.py::test_r4_only_one_trailing_empty_dropped[k-blank-combined-prop]",
+    "tests/test_factory_result_lines.py::test_r4_only_one_trailing_empty_dropped[k-blank-err-stream-prop]",
+    "tests/test_factory_result_lines.py::test_r4_only_one_trailing_empty_dropped[k-blank-std-out-prop]",
+    "tests/test_factory_result_lines.py::test_r4_only_one_trailing_empty_dropped[k-two-blanks-combined-prop]",
+    "tests/test_factory_result_lines.py::test_r4_only_one_trailing_empty_dropped[k-two-blanks-err-stream-prop]",
+    "tests/test_factory_result_lines.py::test_r4_only_one_trailing_empty_dropped[k-two-blanks-std-out-prop]",
+    "tests/test_factory_result_lines.py::test_r4_only_one_trailing_empty_dropped[three-newlines-combined-prop]",
+    "tests/test_factory_result_lines.py::test_r4_only_one_trailing_empty_dropped[three-newlines-err-stream-prop]",
+    "tests/test_factory_result_lines.py::test_r4_only_one_trailing_empty_dropped[three-newlines-std-out-prop]",
+    "tests/test_factory_result_lines.py::test_r4_only_one_trailing_empty_dropped[two-newlines-combined-prop]",
+    "tests/test_factory_result_lines.py::test_r4_only_one_trailing_empty_dropped[two-newlines-err-stream-prop]",
+    "tests/test_factory_result_lines.py::test_r4_only_one_trailing_empty_dropped[two-newlines-std-out-prop]",
+    "tests/test_factory_result_lines.py::test_r4_single_newline_gives_one_empty_line[combined-prop]",
+    "tests/test_factory_result_lines.py::test_r4_single_newline_gives_one_empty_line[err-stream-prop]",
+    "tests/test_factory_result_lines.py::test_r4_single_newline_gives_one_empty_line[std-out-prop]"
+   ]
+  },
+  "R5": {
+   "cache_key": "00d3b76f79e9f8f5ecdd7c611bbc76fb1f9b03aa2ad1232dd576f48c87388b72",
+   "error": null,
+   "graded": true,
+   "other_tests_failed": [],
+   "own_tests_failed": [],
+   "reward": 1.0,
+   "tests": [
+    "tests/test_factory_result_lines.py::test_r5_empty_invoke_has_no_lines",
+    "tests/test_factory_result_lines.py::test_r5_empty_text_gives_empty_list[combined-prop]",
+    "tests/test_factory_result_lines.py::test_r5_empty_text_gives_empty_list[err-stream-prop]",
+    "tests/test_factory_result_lines.py::test_r5_empty_text_gives_empty_list[std-out-prop]"
+   ]
+  },
+  "R6": {
+   "cache_key": "6e9f32b684e41bd480515437730493729ff2fdfae223d80397155c763f6d2481",
+   "error": null,
+   "graded": true,
+   "other_tests_failed": [],
+   "own_tests_failed": [],
+   "reward": 1.0,
+   "tests": [
+    "tests/test_factory_result_lines.py::test_r6_interior_blank_from_invoke",
+    "tests/test_factory_result_lines.py::test_r6_interior_blank_lines_preserved[double-middle-combined-prop]",
+    "tests/test_factory_result_lines.py::test_r6_interior_blank_lines_preserved[double-middle-err-stream-prop]",
+    "tests/test_factory_result_lines.py::test_r6_interior_blank_lines_preserved[double-middle-std-out-prop]",
+    "tests/test_factory_result_lines.py::test_r6_interior_blank_lines_preserved[leading-combined-prop]",
+    "tests/test_factory_result_lines.py::test_r6_interior_blank_lines_preserved[leading-err-stream-prop]",
+    "tests/test_factory_result_lines.py::test_r6_interior_blank_lines_preserved[leading-std-out-prop]",
+    "tests/test_factory_result_lines.py::test_r6_interior_blank_lines_preserved[middle-combined-prop]",
+    "tests/test_factory_result_lines.py::test_r6_interior_blank_lines_preserved[middle-err-stream-prop]",
+    "tests/test_factory_result_lines.py::test_r6_interior_blank_lines_preserved[middle-std-out-prop]"
+   ]
+  },
+  "R7": {
+   "cache_key": "83858b1d32662e447b685b1dc6904c4d6b70782ad56e27b453a1c74183e85ff8",
+   "error": null,
+   "graded": true,
+   "other_tests_failed": [],
+   "own_tests_failed": [],
+   "reward": 1.0,
+   "tests": [
+    "tests/test_factory_result_lines.py::test_r7_crlf_normalised[mixed-combined-prop]",
+    "tests/test_factory_result_lines.py::test_r7_crlf_normalised[mixed-err-stream-prop]",
+    "tests/test_factory_result_lines.py::test_r7_crlf_normalised[mixed-std-out-prop]",
+    "tests/test_factory_result_lines.py::test_r7_crlf_normalised[one-combined-prop]",
+    "tests/test_factory_result_lines.py::test_r7_crlf_normalised[one-err-stream-prop]",
+    "tests/test_factory_result_lines.py::test_r7_crlf_normalised[one-std-out-prop]",
+    "tests/test_factory_result_lines.py::test_r7_crlf_normalised[only-crlf-combined-prop]",
+    "tests/test_factory_result_lines.py::test_r7_crlf_normalised[only-crlf-err-stream-prop]",
+    "tests/test_factory_result_lines.py::test_r7_crlf_normalised[only-crlf-std-out-prop]",
+    "tests/test_factory_result_lines.py::test_r7_crlf_normalised[three-combined-prop]",
+    "tests/test_factory_result_lines.py::test_r7_crlf_normalised[three-err-stream-prop]",
+    "tests/test_factory_result_lines.py::test_r7_crlf_normalised[three-std-out-prop]",
+    "tests/test_factory_result_lines.py::test_r7_crlf_normalised[two-combined-prop]",
+    "tests/test_factory_result_lines.py::test_r7_crlf_normalised[two-err-stream-prop]",
+    "tests/test_factory_result_lines.py::test_r7_crlf_normalised[two-std-out-prop]",
+    "tests/test_factory_result_lines.py::test_r7_property_random_lines_roundtrip[crlf]",
+    "tests/test_factory_result_lines.py::test_r7_streams_independent_crlf"
+   ]
+  },
+  "R8": {
+   "cache_key": "eb6a9d9fd490e369ecb507ccd8072821a6741ea9c81a28aab6530aa2d99145fd",
+   "error": null,
+   "graded": true,
+   "other_tests_failed": [],
+   "own_tests_failed": [],
+   "reward": 1.0,
+   "tests": [
+    "tests/test_factory_result_lines.py::test_r8_error_not_swallowed_other_properties_work",
+    "tests/test_factory_result_lines.py::test_r8_stderr_lines_propagates_error"
+   ]
+  }
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "checks": {
+  "each_requirement_is_needed": {
+   "detail": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R6"
+   ],
+   "pass": false
+  },
+  "every_ablation_graded": {
+   "detail": [],
+   "pass": true
+  },
+  "nothing_else_breaks": {
+   "detail": {},
+   "pass": true
+  },
+  "some_requirement_ablated": {
+   "detail": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6"
+   ],
+   "pass": true
+  }
+ },
+ "gate": "G9",
+ "pass": false,
+ "provenance": {
+  "factory_commit": "4f7849ab543f31f1d630ebb6cec9eee0db9c2c30",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "generated_by": "live",
+  "package": "callable-help-text-evaluated-lazily",
+  "package_sha256": "e26716c9e11cf1c339545b117ac4f176c360c2298fb24e7870d3142ca57a0541",
+  "runner": "live"
+ }
+}

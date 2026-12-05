@@ -1,0 +1,122 @@
+{
+ "provenance": {
+  "factory_commit": "4f7849ab543f31f1d630ebb6cec9eee0db9c2c30",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "generated_by": "live",
+  "package": "show-full-help-page-on-usage-errors",
+  "package_sha256": "7533e71891ddbb0fdf5eae019c0fa78a617796856eacbb1a8ddc8ab6782c654f",
+  "runner": "live"
+ },
+ "requirements": {
+  "R1": {
+   "cache_key": "836ac77cd70043c5f56be199c476c91bac6147161b163e5b62aa8c6099ba8f8f",
+   "error": null,
+   "graded": true,
+   "other_tests_failed": [
+    "tests/test_factory_help_on_error.py::test_r2_help_blank_line_error",
+    "tests/test_factory_help_on_error.py::test_r2_no_usage_hint",
+    "tests/test_factory_help_on_error.py::test_r2_property_random_inputs",
+    "tests/test_factory_help_on_error.py::test_r2_show_writes_to_given_file",
+    "tests/test_factory_help_on_error.py::test_r3_child_inherits_parent",
+    "tests/test_factory_help_on_error.py::test_r3_explicit_overrides[f-f]",
+    "tests/test_factory_help_on_error.py::test_r3_explicit_overrides[f-none]",
+    "tests/test_factory_help_on_error.py::test_r3_explicit_overrides[f-t]",
+    "tests/test_factory_help_on_error.py::test_r3_explicit_overrides[t-f]",
+    "tests/test_factory_help_on_error.py::test_r3_explicit_overrides[t-none]",
+    "tests/test_factory_help_on_error.py::test_r3_explicit_overrides[t-t]",
+    "tests/test_factory_help_on_error.py::test_r3_group_setting_reaches_subcommand_error",
+    "tests/test_factory_help_on_error.py::test_r3_property_random_chain",
+    "tests/test_factory_help_on_error.py::test_r3_subcommand_false_overrides_group",
+    "tests/test_factory_help_on_error.py::test_r4_group_error_shows_group_help",
+    "tests/test_factory_help_on_error.py::test_r4_subcommand_help_shown",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[bad-option]",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[bad-parameter]",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[missing-parameter]",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[no-such-option]",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[usage]",
+    "tests/test_factory_help_on_error.py::test_r5_subclasses_via_invocation[bad-parameter]",
+    "tests/test_factory_help_on_error.py::test_r5_subclasses_via_invocation[missing-parameter]",
+    "tests/test_factory_help_on_error.py::test_r5_subclasses_via_invocation[no-such-option]",
+    "tests/test_factory_help_on_error.py::test_r5_user_raised_usage_error_with_ctx"
+   ],
+   "own_tests_failed": [
+    "tests/test_factory_help_on_error.py::test_r1_constructor_keyword",
+    "tests/test_factory_help_on_error.py::test_r1_context_settings_on_command",
+    "tests/test_factory_help_on_error.py::test_r1_context_settings_on_group",
+    "tests/test_factory_help_on_error.py::test_r1_default_is_false"
+   ],
+   "reward": 0.0,
+   "tests": [
+    "tests/test_factory_help_on_error.py::test_r1_constructor_keyword",
+    "tests/test_factory_help_on_error.py::test_r1_context_settings_on_command",
+    "tests/test_factory_help_on_error.py::test_r1_context_settings_on_group",
+    "tests/test_factory_help_on_error.py::test_r1_default_is_false"
+   ]
+  },
+  "R2": {
+   "cache_key": "be45b96821eb08499150f8b27ed648d50efb3f5203f0b4d0e615f2b40c5dcd5d",
+   "error": null,
+   "graded": true,
+   "other_tests_failed": [],
+   "own_tests_failed": [],
+   "reward": 1.0,
+   "tests": [
+    "tests/test_factory_help_on_error.py::test_r2_help_blank_line_error",
+    "tests/test_factory_help_on_error.py::test_r2_no_usage_hint",
+    "tests/test_factory_help_on_error.py::test_r2_property_random_inputs",
+    "tests/test_factory_help_on_error.py::test_r2_show_writes_to_given_file"
+   ]
+  },
+  "R3": {
+   "cache_key": "cb8c0d08545f01aaba2b40564c8609e94b5c44b3ec56d6f64c0d9ba82a6cec78",
+   "error": null,
+   "graded": true,
+   "other_tests_failed": [],
+   "own_tests_failed": [],
+   "reward": 1.0,
+   "tests": [
+    "tests/test_factory_help_on_error.py::test_r3_child_inherits_parent",
+    "tests/test_factory_help_on_error.py::test_r3_explicit_overrides[f-f]",
+    "tests/test_factory_help_on_error.py::test_r3_explicit_overrides[f-none]",
+    "tests/test_factory_help_on_error.py::test_r3_explicit_overrides[f-t]",
+    "tests/test_factory_help_on_error.py::test_r3_explicit_overrides[t-f]",
+    "tests/test_factory_help_on_error.py::test_r3_explicit_overrides[t-none]",
+    "tests/test_factory_help_on_error.py::test_r3_explicit_overrides[t-t]",
+    "tests/test_factory_help_on_error.py::test_r3_group_setting_reaches_subcommand_error",
+    "tests/test_factory_help_on_error.py::test_r3_property_random_chain",
+    "tests/test_factory_help_on_error.py::test_r3_subcommand_false_overrides_group"
+   ]
+  },
+  "R4": {
+   "cache_key": "a94045694f1a965ec45a5c7ce792e167263426a48dbf953824b8620a49a5ff7a",
+   "error": null,
+   "graded": true,
+   "other_tests_failed": [],
+   "own_tests_failed": [],
+   "reward": 1.0,
+   "tests": [
+    "tests/test_factory_help_on_error.py::test_r4_group_error_shows_group_help",
+    "tests/test_factory_help_on_error.py::test_r4_subcommand_help_shown"
+   ]
+  },
+  "R5": {
+   "cache_key": "83422cba3563c266048d53a6546d73739572fe657d3c8d5389068451ab5ac652",
+   "error": null,
+   "graded": true,
+   "other_tests_failed": [],
+   "own_tests_failed": [],
+   "reward": 1.0,
+   "tests": [
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[bad-option]",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[bad-parameter]",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[missing-parameter]",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[no-such-option]",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[usage]",
+    "tests/test_factory_help_on_error.py::test_r5_subclasses_via_invocation[bad-parameter]",
+    "tests/test_factory_help_on_error.py::test_r5_subclasses_via_invocation[missing-parameter]",
+    "tests/test_factory_help_on_error.py::test_r5_subclasses_via_invocation[no-such-option]",
+    "tests/test_factory_help_on_error.py::test_r5_user_raised_usage_error_with_ctx"
+   ]
+  }
+ }
+}

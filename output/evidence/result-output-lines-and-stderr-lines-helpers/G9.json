@@ -1,0 +1,69 @@
+{
+ "checks": {
+  "each_requirement_is_needed": {
+   "detail": [
+    "R1",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
+    "R8"
+   ],
+   "pass": false
+  },
+  "every_ablation_graded": {
+   "detail": [],
+   "pass": true
+  },
+  "nothing_else_breaks": {
+   "detail": {
+    "R2": [
+     "tests/test_factory_result_lines.py::test_r4_only_one_trailing_empty_dropped[k-blank-std-out-prop]",
+     "tests/test_factory_result_lines.py::test_r4_only_one_trailing_empty_dropped[k-two-blanks-std-out-prop]",
+     "tests/test_factory_result_lines.py::test_r4_only_one_trailing_empty_dropped[three-newlines-std-out-prop]",
+     "tests/test_factory_result_lines.py::test_r4_only_one_trailing_empty_dropped[two-newlines-std-out-prop]",
+     "tests/test_factory_result_lines.py::test_r4_single_newline_gives_one_empty_line[std-out-prop]",
+     "tests/test_factory_result_lines.py::test_r5_empty_invoke_has_no_lines",
+     "tests/test_factory_result_lines.py::test_r5_empty_text_gives_empty_list[std-out-prop]",
+     "tests/test_factory_result_lines.py::test_r6_interior_blank_from_invoke",
+     "tests/test_factory_result_lines.py::test_r6_interior_blank_lines_preserved[double-middle-std-out-prop]",
+     "tests/test_factory_result_lines.py::test_r6_interior_blank_lines_preserved[leading-std-out-prop]",
+     "tests/test_factory_result_lines.py::test_r6_interior_blank_lines_preserved[middle-std-out-prop]",
+     "tests/test_factory_result_lines.py::test_r7_crlf_normalised[mixed-std-out-prop]",
+     "tests/test_factory_result_lines.py::test_r7_crlf_normalised[one-std-out-prop]",
+     "tests/test_factory_result_lines.py::test_r7_crlf_normalised[only-crlf-std-out-prop]",
+     "tests/test_factory_result_lines.py::test_r7_crlf_normalised[three-std-out-prop]",
+     "tests/test_factory_result_lines.py::test_r7_crlf_normalised[two-std-out-prop]",
+     "tests/test_factory_result_lines.py::test_r7_property_random_lines_roundtrip[crlf]",
+     "tests/test_factory_result_lines.py::test_r7_streams_independent_crlf",
+     "tests/test_factory_result_lines.py::test_r8_error_not_swallowed_other_properties_work"
+    ]
+   },
+   "pass": false
+  },
+  "some_requirement_ablated": {
+   "detail": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
+    "R8"
+   ],
+   "pass": true
+  }
+ },
+ "gate": "G9",
+ "pass": false,
+ "provenance": {
+  "factory_commit": "4f7849ab543f31f1d630ebb6cec9eee0db9c2c30",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "generated_by": "live",
+  "package": "result-output-lines-and-stderr-lines-helpers",
+  "package_sha256": "cbf1fdc8f302c942b62474a1b2200062a33ef0f126ac37e8572de45bb21e65dd",
+  "runner": "live"
+ }
+}

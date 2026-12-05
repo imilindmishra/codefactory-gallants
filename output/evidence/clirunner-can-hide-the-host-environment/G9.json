@@ -1,0 +1,40 @@
+{
+ "checks": {
+  "each_requirement_is_needed": {
+   "detail": [
+    "R1",
+    "R2",
+    "R3",
+    "R4"
+   ],
+   "pass": false
+  },
+  "every_ablation_graded": {
+   "detail": [],
+   "pass": true
+  },
+  "nothing_else_breaks": {
+   "detail": {},
+   "pass": true
+  },
+  "some_requirement_ablated": {
+   "detail": [
+    "R1",
+    "R2",
+    "R3",
+    "R4"
+   ],
+   "pass": true
+  }
+ },
+ "gate": "G9",
+ "pass": false,
+ "provenance": {
+  "factory_commit": "4f7849ab543f31f1d630ebb6cec9eee0db9c2c30",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "generated_by": "live",
+  "package": "clirunner-can-hide-the-host-environment",
+  "package_sha256": "19196a82950f4c8a086c7719cf2ee31303b9b2961da932f0e7a41a989ea3e5ea",
+  "runner": "live"
+ }
+}

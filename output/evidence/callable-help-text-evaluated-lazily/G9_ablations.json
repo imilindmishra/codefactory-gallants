@@ -1,0 +1,108 @@
+{
+ "provenance": {
+  "factory_commit": "4f7849ab543f31f1d630ebb6cec9eee0db9c2c30",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "generated_by": "live",
+  "package": "callable-help-text-evaluated-lazily",
+  "package_sha256": "e26716c9e11cf1c339545b117ac4f176c360c2298fb24e7870d3142ca57a0541",
+  "runner": "live"
+ },
+ "requirements": {
+  "R1": {
+   "cache_key": "ad179a6c80dac968fab20a3d3d14b04a05e1339f427afbdd9a65adf62a09ddde",
+   "error": null,
+   "graded": true,
+   "other_tests_failed": [],
+   "own_tests_failed": [],
+   "reward": 1.0,
+   "tests": [
+    "tests/test_factory_callable_help.py::test_r1_called_once_per_get_help_record",
+    "tests/test_factory_callable_help.py::test_r1_not_called_by_decorator",
+    "tests/test_factory_callable_help.py::test_r1_not_called_on_construction",
+    "tests/test_factory_callable_help.py::test_r1_not_called_on_construction_when_deprecated",
+    "tests/test_factory_callable_help.py::test_r1_two_help_invocations_show_each_value"
+   ]
+  },
+  "R2": {
+   "cache_key": "42a517a4ffa166de79cb9ccc70723d589d5bd196e0dee8d77c1edc14acc5366e",
+   "error": null,
+   "graded": true,
+   "other_tests_failed": [],
+   "own_tests_failed": [],
+   "reward": 1.0,
+   "tests": [
+    "tests/test_factory_callable_help.py::test_r2_none_result_gives_empty_description",
+    "tests/test_factory_callable_help.py::test_r2_none_result_in_help_output_has_no_none_text",
+    "tests/test_factory_callable_help.py::test_r2_none_result_with_extras_only_shows_extras"
+   ]
+  },
+  "R3": {
+   "cache_key": "c94748d8762a4bbaea0c2fe75473d12247479c0e5577720b426e305eeea26b02",
+   "error": null,
+   "graded": true,
+   "other_tests_failed": [],
+   "own_tests_failed": [],
+   "reward": 1.0,
+   "tests": [
+    "tests/test_factory_callable_help.py::test_r3_default_suffix",
+    "tests/test_factory_callable_help.py::test_r3_default_suffix_with_other_text",
+    "tests/test_factory_callable_help.py::test_r3_envvar_suffix",
+    "tests/test_factory_callable_help.py::test_r3_property_matches_plain_string",
+    "tests/test_factory_callable_help.py::test_r3_range_suffix",
+    "tests/test_factory_callable_help.py::test_r3_required_suffix"
+   ]
+  },
+  "R4": {
+   "cache_key": "7a513b396512e0ddb2a5528a4f1ae9fa80e102b7a07e91aafeadbae445c06507",
+   "error": null,
+   "graded": true,
+   "other_tests_failed": [],
+   "own_tests_failed": [],
+   "reward": 1.0,
+   "tests": [
+    "tests/test_factory_callable_help.py::test_r4_deprecated_label_appended[flag]",
+    "tests/test_factory_callable_help.py::test_r4_deprecated_label_appended[msg]",
+    "tests/test_factory_callable_help.py::test_r4_deprecated_message_text",
+    "tests/test_factory_callable_help.py::test_r4_deprecated_with_extras",
+    "tests/test_factory_callable_help.py::test_r4_none_result_label_alone"
+   ]
+  },
+  "R5": {
+   "cache_key": "0cb63e5558867b5541185f7d7b6d4cf5cc39deb9326d33cf03e25ec35437db12",
+   "error": null,
+   "graded": true,
+   "other_tests_failed": [],
+   "own_tests_failed": [
+    "tests/test_factory_callable_help.py::test_r5_argument_info_dict",
+    "tests/test_factory_callable_help.py::test_r5_argument_info_dict_none",
+    "tests/test_factory_callable_help.py::test_r5_option_info_dict_deprecated_label",
+    "tests/test_factory_callable_help.py::test_r5_option_info_dict_invoked_each_call",
+    "tests/test_factory_callable_help.py::test_r5_option_info_dict_none",
+    "tests/test_factory_callable_help.py::test_r5_option_info_dict_reports_current_value"
+   ],
+   "reward": 0.7931034482758621,
+   "tests": [
+    "tests/test_factory_callable_help.py::test_r5_argument_info_dict",
+    "tests/test_factory_callable_help.py::test_r5_argument_info_dict_none",
+    "tests/test_factory_callable_help.py::test_r5_option_info_dict_deprecated_label",
+    "tests/test_factory_callable_help.py::test_r5_option_info_dict_invoked_each_call",
+    "tests/test_factory_callable_help.py::test_r5_option_info_dict_none",
+    "tests/test_factory_callable_help.py::test_r5_option_info_dict_reports_current_value"
+   ]
+  },
+  "R6": {
+   "cache_key": "4cebcab34a1d9199774cfe23151332eca04d47fd9fff0dc19bb58cf05599e0a5",
+   "error": null,
+   "graded": true,
+   "other_tests_failed": [],
+   "own_tests_failed": [],
+   "reward": 1.0,
+   "tests": [
+    "tests/test_factory_callable_help.py::test_r6_argument_get_help_record_calls_each_time",
+    "tests/test_factory_callable_help.py::test_r6_argument_in_help_output",
+    "tests/test_factory_callable_help.py::test_r6_argument_none_gives_empty_text",
+    "tests/test_factory_callable_help.py::test_r6_argument_not_called_at_construction"
+   ]
+  }
+ }
+}

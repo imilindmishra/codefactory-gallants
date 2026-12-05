@@ -1,0 +1,134 @@
+{
+ "provenance": {
+  "factory_commit": "4f7849ab543f31f1d630ebb6cec9eee0db9c2c30",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "generated_by": "live",
+  "package": "duplicate-command-name-detection-in-group",
+  "package_sha256": "d3e4d48882d135defc52168003b85a81c7c219ef997ebcaa901a3c34819a106b",
+  "runner": "live"
+ },
+ "requirements": {
+  "R1": {
+   "cache_key": "4df68d0432f8316e8d5f4fda3859a51b6b6066653753560ab58d33f942feb0b6",
+   "error": null,
+   "graded": true,
+   "other_tests_failed": [],
+   "own_tests_failed": [],
+   "reward": 1.0,
+   "tests": [
+    "tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error[empty]",
+    "tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error[fail]",
+    "tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error[nonsense]",
+    "tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error[overwrite]",
+    "tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error[plural-upper]",
+    "tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error[skip]",
+    "tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error_with_commands_kwarg",
+    "tests/test_factory_on_duplicate.py::test_r1_valid_values_accepted[mode-err]",
+    "tests/test_factory_on_duplicate.py::test_r1_valid_values_accepted[mode-ign]",
+    "tests/test_factory_on_duplicate.py::test_r1_valid_values_accepted[mode-rep]"
+   ]
+  },
+  "R2": {
+   "cache_key": "4b997d75de22d8a6039d6021978de658c45792b033676020abab2bf4d1f09a66",
+   "error": null,
+   "graded": true,
+   "other_tests_failed": [],
+   "own_tests_failed": [],
+   "reward": 1.0,
+   "tests": [
+    "tests/test_factory_on_duplicate.py::test_r2_error_conflict_between_explicit_name_and_cmd_name",
+    "tests/test_factory_on_duplicate.py::test_r2_error_keeps_existing_command",
+    "tests/test_factory_on_duplicate.py::test_r2_error_raises_exact_message",
+    "tests/test_factory_on_duplicate.py::test_r2_error_uses_explicit_name_in_message",
+    "tests/test_factory_on_duplicate.py::test_r2_r3_r4_r6_random_sequences_match_model[mode-err]",
+    "tests/test_factory_on_duplicate.py::test_r2_r3_r4_r6_random_sequences_match_model[mode-ign]",
+    "tests/test_factory_on_duplicate.py::test_r2_r3_r4_r6_random_sequences_match_model[mode-rep]"
+   ]
+  },
+  "R3": {
+   "cache_key": "2543d9c246be5e6089595a13b1320f7617c617d5b815e9b52a44688ff26f6ec3",
+   "error": null,
+   "graded": true,
+   "other_tests_failed": [],
+   "own_tests_failed": [],
+   "reward": 1.0,
+   "tests": [
+    "tests/test_factory_on_duplicate.py::test_r3_ignore_keeps_first",
+    "tests/test_factory_on_duplicate.py::test_r3_ignore_with_explicit_name_and_invocation"
+   ]
+  },
+  "R4": {
+   "cache_key": "4b6a3eb7d2579e5d0e1d42efbd68f4a259341c8760e0bc21d32f15ed3decab6c",
+   "error": null,
+   "graded": true,
+   "other_tests_failed": [],
+   "own_tests_failed": [],
+   "reward": 1.0,
+   "tests": [
+    "tests/test_factory_on_duplicate.py::test_r4_same_object_explicit_name_is_noop[mode-err]",
+    "tests/test_factory_on_duplicate.py::test_r4_same_object_explicit_name_is_noop[mode-ign]",
+    "tests/test_factory_on_duplicate.py::test_r4_same_object_explicit_name_is_noop[mode-rep]",
+    "tests/test_factory_on_duplicate.py::test_r4_same_object_readd_leaves_registry_order_unchanged[mode-err]",
+    "tests/test_factory_on_duplicate.py::test_r4_same_object_readd_leaves_registry_order_unchanged[mode-ign]",
+    "tests/test_factory_on_duplicate.py::test_r4_same_object_readd_leaves_registry_order_unchanged[mode-rep]",
+    "tests/test_factory_on_duplicate.py::test_r4_same_object_same_name_is_noop[mode-err]",
+    "tests/test_factory_on_duplicate.py::test_r4_same_object_same_name_is_noop[mode-ign]",
+    "tests/test_factory_on_duplicate.py::test_r4_same_object_same_name_is_noop[mode-rep]",
+    "tests/test_factory_on_duplicate.py::test_r4_same_object_under_different_names_is_not_duplicate"
+   ]
+  },
+  "R5": {
+   "cache_key": "7fcd01539f53f5d4a82a9c18277f340d2aafd7de98a415b292e543b39b5f9d1d",
+   "error": null,
+   "graded": true,
+   "other_tests_failed": [
+    "tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error[empty]",
+    "tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error[fail]",
+    "tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error[nonsense]",
+    "tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error[overwrite]",
+    "tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error[plural-upper]",
+    "tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error[skip]",
+    "tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error_with_commands_kwarg",
+    "tests/test_factory_on_duplicate.py::test_r1_valid_values_accepted[mode-err]",
+    "tests/test_factory_on_duplicate.py::test_r1_valid_values_accepted[mode-ign]",
+    "tests/test_factory_on_duplicate.py::test_r1_valid_values_accepted[mode-rep]",
+    "tests/test_factory_on_duplicate.py::test_r2_error_conflict_between_explicit_name_and_cmd_name",
+    "tests/test_factory_on_duplicate.py::test_r2_error_keeps_existing_command",
+    "tests/test_factory_on_duplicate.py::test_r2_error_raises_exact_message",
+    "tests/test_factory_on_duplicate.py::test_r2_error_uses_explicit_name_in_message",
+    "tests/test_factory_on_duplicate.py::test_r2_r3_r4_r6_random_sequences_match_model[mode-err]",
+    "tests/test_factory_on_duplicate.py::test_r2_r3_r4_r6_random_sequences_match_model[mode-ign]",
+    "tests/test_factory_on_duplicate.py::test_r2_r3_r4_r6_random_sequences_match_model[mode-rep]",
+    "tests/test_factory_on_duplicate.py::test_r3_ignore_keeps_first",
+    "tests/test_factory_on_duplicate.py::test_r3_ignore_with_explicit_name_and_invocation",
+    "tests/test_factory_on_duplicate.py::test_r4_same_object_explicit_name_is_noop[mode-err]",
+    "tests/test_factory_on_duplicate.py::test_r4_same_object_explicit_name_is_noop[mode-ign]",
+    "tests/test_factory_on_duplicate.py::test_r4_same_object_explicit_name_is_noop[mode-rep]",
+    "tests/test_factory_on_duplicate.py::test_r4_same_object_readd_leaves_registry_order_unchanged[mode-err]",
+    "tests/test_factory_on_duplicate.py::test_r4_same_object_readd_leaves_registry_order_unchanged[mode-ign]",
+    "tests/test_factory_on_duplicate.py::test_r4_same_object_readd_leaves_registry_order_unchanged[mode-rep]",
+    "tests/test_factory_on_duplicate.py::test_r4_same_object_same_name_is_noop[mode-err]",
+    "tests/test_factory_on_duplicate.py::test_r4_same_object_same_name_is_noop[mode-ign]",
+    "tests/test_factory_on_duplicate.py::test_r4_same_object_same_name_is_noop[mode-rep]",
+    "tests/test_factory_on_duplicate.py::test_r4_same_object_under_different_names_is_not_duplicate"
+   ],
+   "own_tests_failed": [
+    "tests/test_factory_on_duplicate.py::test_r5_command_decorator_error",
+    "tests/test_factory_on_duplicate.py::test_r5_command_decorator_error_name_from_function",
+    "tests/test_factory_on_duplicate.py::test_r5_command_decorator_ignore_keeps_first",
+    "tests/test_factory_on_duplicate.py::test_r5_command_then_group_conflict_error",
+    "tests/test_factory_on_duplicate.py::test_r5_group_decorator_error",
+    "tests/test_factory_on_duplicate.py::test_r5_group_decorator_ignore_keeps_first"
+   ],
+   "reward": 0.0,
+   "tests": [
+    "tests/test_factory_on_duplicate.py::test_r5_command_decorator_error",
+    "tests/test_factory_on_duplicate.py::test_r5_command_decorator_error_name_from_function",
+    "tests/test_factory_on_duplicate.py::test_r5_command_decorator_ignore_keeps_first",
+    "tests/test_factory_on_duplicate.py::test_r5_command_then_group_conflict_error",
+    "tests/test_factory_on_duplicate.py::test_r5_group_decorator_error",
+    "tests/test_factory_on_duplicate.py::test_r5_group_decorator_ignore_keeps_first"
+   ]
+  }
+ }
+}

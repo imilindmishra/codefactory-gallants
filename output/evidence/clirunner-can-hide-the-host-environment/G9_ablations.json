@@ -1,0 +1,71 @@
+{
+ "provenance": {
+  "factory_commit": "4f7849ab543f31f1d630ebb6cec9eee0db9c2c30",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "generated_by": "live",
+  "package": "clirunner-can-hide-the-host-environment",
+  "package_sha256": "19196a82950f4c8a086c7719cf2ee31303b9b2961da932f0e7a41a989ea3e5ea",
+  "runner": "live"
+ },
+ "requirements": {
+  "R1": {
+   "cache_key": "94fe38695451d48337c24fdd0295f8200474e4c374b63129f8e0dd80f2f0461c",
+   "error": null,
+   "graded": true,
+   "other_tests_failed": [],
+   "own_tests_failed": [],
+   "reward": 1.0,
+   "tests": [
+    "tests/test_factory_inherit_env.py::test_r1_empty_environment_when_nothing_supplied",
+    "tests/test_factory_inherit_env.py::test_r1_environment_contains_only_supplied_entries",
+    "tests/test_factory_inherit_env.py::test_r1_host_variable_hidden_during_invoke",
+    "tests/test_factory_inherit_env.py::test_r1_isolation_hides_host_variables",
+    "tests/test_factory_inherit_env.py::test_r1_random_property"
+   ]
+  },
+  "R2": {
+   "cache_key": "3a7a1d2789e7a54b0309f4944b940df71e396f3f0cbea6a5ae2620a4b455a964",
+   "error": null,
+   "graded": true,
+   "other_tests_failed": [],
+   "own_tests_failed": [],
+   "reward": 1.0,
+   "tests": [
+    "tests/test_factory_inherit_env.py::test_r2_call_env_overrides_runner_env",
+    "tests/test_factory_inherit_env.py::test_r2_override_in_isolation",
+    "tests/test_factory_inherit_env.py::test_r2_runner_value_used_when_call_does_not_override"
+   ]
+  },
+  "R3": {
+   "cache_key": "63b1d2261648f234905a8e9e3a898325c89efb32b7aec420db6534c034b3f6c5",
+   "error": null,
+   "graded": true,
+   "other_tests_failed": [],
+   "own_tests_failed": [],
+   "reward": 1.0,
+   "tests": [
+    "tests/test_factory_inherit_env.py::test_r3_call_null_removes_runner_value",
+    "tests/test_factory_inherit_env.py::test_r3_call_value_overrides_runner_null",
+    "tests/test_factory_inherit_env.py::test_r3_null_in_isolation",
+    "tests/test_factory_inherit_env.py::test_r3_null_values_are_omitted[both-unset]",
+    "tests/test_factory_inherit_env.py::test_r3_null_values_are_omitted[call-unset]",
+    "tests/test_factory_inherit_env.py::test_r3_null_values_are_omitted[runner-unset]"
+   ]
+  },
+  "R4": {
+   "cache_key": "4ee2618f4ffc8e87ed76c4b2c196c711c0afabf5b18224eb41421f15a00a4770",
+   "error": null,
+   "graded": true,
+   "other_tests_failed": [],
+   "own_tests_failed": [],
+   "reward": 1.0,
+   "tests": [
+    "tests/test_factory_inherit_env.py::test_r4_environment_restored_after_invoke",
+    "tests/test_factory_inherit_env.py::test_r4_restored_after_exception_caught",
+    "tests/test_factory_inherit_env.py::test_r4_restored_after_isolation",
+    "tests/test_factory_inherit_env.py::test_r4_restored_after_isolation_error",
+    "tests/test_factory_inherit_env.py::test_r4_restored_when_exception_propagates"
+   ]
+  }
+ }
+}
