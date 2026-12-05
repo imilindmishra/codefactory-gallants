@@ -1,0 +1,47 @@
+{
+ "card_id": "r2-card-01",
+ "new_names": [
+  "default_command"
+ ],
+ "hits": {
+  "base": {},
+  "main": {},
+  "pulls": {},
+  "third": {
+   "default_command": [
+    "kdeldycke/click-extra/tests/test_commands.py:959: def default_command():",
+    "kdeldycke/click-extra/tests/test_config.py:542: def default_command(int_param):",
+    "kdeldycke/click-extra/tests/test_config.py:3720: def default_command(int_param):",
+    "kdeldycke/click-extra/tests/test_config.py:3758: def default_command():",
+    "kdeldycke/click-extra/tests/test_config.py:4054: def default_command(int_param):"
+   ]
+  }
+ },
+ "verdict": "third_party",
+ "rejected": false,
+ "rank": 2,
+ "card": {
+  "title": "Group default_command fallback",
+  "kind": "new",
+  "subsystem": "click.core.Group",
+  "behaviour_today": "A Group with invoke_without_command=False and no subcommand prints usage/help and exits (code 2). An unknown first token gives \"No such command\". There is no way to name a command that runs when none is given.",
+  "new_behaviour": "Group accepts default_command='name'. When the group is invoked with no subcommand tokens, or the first remaining token is an option the group itself does not define, the named command is resolved and invoked with all remaining args. An explicitly given, valid subcommand name still wins. A bare unknown word that is not a command and not an option still raises NoSuchCommand. If default_command names an unregistered command, a clear error is raised at invocation time.",
+  "demo_command": "python -c \"import click\nfrom click.testing import CliRunner\n@click.group(default_command='run')\ndef cli(): pass\n@cli.command()\n@click.option('--n', default=1)\ndef run(n): click.echo(f'run {n}')\n@cli.command()\ndef other(): click.echo('other')\nr=CliRunner()\nfor a in ([], ['--n','3'], ['other'], ['bogus']):\n    x=r.invoke(cli,a); print(a, x.exit_code, x.output)\"",
+  "target_mistake": "Handling only the empty-args case and not the option-forwarding case, or letting the default command swallow a legitimate subcommand name or an unknown-word error. Also prepending the default name in a way that breaks ctx.protected_args / chain mode.",
+  "touched_symbols": [
+   "click.core.Group.__init__",
+   "click.core.Group.parse_args",
+   "click.core.Group.resolve_command",
+   "click.core.Group.invoke"
+  ],
+  "id": "r2-card-01"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r2-card-01-fa9dfafd73ac.json"
+}

@@ -1,0 +1,39 @@
+{
+ "card_id": "r7-card-15",
+ "new_names": [
+  "inherit_env"
+ ],
+ "hits": {
+  "base": {},
+  "main": {},
+  "pulls": {},
+  "third": {}
+ },
+ "verdict": "novel",
+ "rejected": false,
+ "rank": 0,
+ "card": {
+  "title": "CliRunner can hide the host environment",
+  "kind": "new",
+  "subsystem": "click.testing.CliRunner",
+  "behaviour_today": "CliRunner.invoke applies `env` overrides on top of the real `os.environ`. Tests that depend on envvar-driven options can be influenced by variables on the developer's or CI machine.",
+  "new_behaviour": "`CliRunner(inherit_env: bool = True)`. When False, during `invoke`/`isolation` `os.environ` contains only the runner's `env` and per-call `env` entries. Per-call values override runner-level values, and `None` values are omitted. The original environment is restored exactly afterwards, even if the command raises, including variables that were set before and keys the command added.",
+  "demo_command": "FOO=host python -c \"import click,os;from click.testing import CliRunner\n@click.command()\ndef c(): click.echo(os.environ.get('FOO','none'))\nprint(CliRunner(inherit_env=False).invoke(c).output); print(os.environ['FOO'])\"",
+  "target_mistake": "Clearing os.environ but restoring by `update`, which leaves keys the command added. Or replacing the os.environ object instead of mutating it in place.",
+  "touched_symbols": [
+   "click.testing.CliRunner.__init__",
+   "click.testing.CliRunner.isolation",
+   "click.testing.CliRunner.make_env",
+   "click.testing.CliRunner.invoke"
+  ],
+  "id": "r7-card-15"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r7-card-15-86f483ef489c.json"
+}

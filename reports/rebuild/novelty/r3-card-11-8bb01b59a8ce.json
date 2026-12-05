@@ -1,0 +1,76 @@
+{
+ "card_id": "r3-card-11",
+ "new_names": [
+  "ensure",
+  "required"
+ ],
+ "hits": {
+  "base": {
+   "ensure": [
+    "docs/commands.md:188: pass_ns = click.make_pass_decorator(dict, ensure=True)",
+    "docs/complex.md:195: {func}`make_pass_decorator` by passing `ensure=True`:",
+    "docs/complex.md:198: pass_repo = click.make_pass_decorator(Repo, ensure=True)",
+    "examples/aliases/aliases.py:34: pass_config = click.make_pass_decorator(Config, ensure=True)",
+    "examples/complex/complex/cli.py:27: pass_environment = click.make_pass_decorator(Environment, ensure=True)"
+   ],
+   "required": [
+    "CHANGES.md:691: - A flag option with `required=True` requires that the flag is",
+    "CHANGES.md:1224: - Document that options can be `required=True`. {issue}`514`,",
+    "docs/arguments.md:58: `required=True`. It is not recommended since we think command line",
+    "docs/complex.md:122: @click.argument('dest', required=False)",
+    "docs/complex.md:137: @click.argument('dest', required=False)"
+   ]
+  },
+  "main": {
+   "ensure": [
+    "docs/commands.md:188: pass_ns = click.make_pass_decorator(dict, ensure=True)",
+    "docs/complex.md:195: {func}`make_pass_decorator` by passing `ensure=True`:",
+    "docs/complex.md:198: pass_repo = click.make_pass_decorator(Repo, ensure=True)",
+    "examples/aliases/aliases.py:34: pass_config = click.make_pass_decorator(Config, ensure=True)",
+    "examples/complex/complex/cli.py:27: pass_environment = click.make_pass_decorator(Environment, ensure=True)"
+   ],
+   "required": [
+    "CHANGES.md:722: - A flag option with `required=True` requires that the flag is",
+    "CHANGES.md:1255: - Document that options can be `required=True`. {issue}`514`,",
+    "docs/arguments.md:58: `required=True`. It is not recommended since we think command line",
+    "docs/complex.md:122: @click.argument('dest', required=False)",
+    "docs/complex.md:137: @click.argument('dest', required=False)"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "required": [
+    "click-contrib/click-option-group/src/click_option_group/_core.py:286: return [\"required\"]",
+    "click-contrib/click-option-group/src/click_option_group/_core.py:309: msg = f\"At least one of the following options from {group_name} option group is required:\\n{option_info}\"",
+    "click-contrib/click-option-group/src/click_option_group/_core.py:324: return [\"required\", \"hidden\"]",
+    "click-contrib/click-option-group/src/click_option_group/_core.py:354: return [\"required\"]",
+    "click-contrib/click-option-group/src/click_option_group/_core.py:385: return [*super().name_extra, \"required\"]"
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "make_pass_decorator optional lookup",
+  "kind": "new",
+  "subsystem": "click.decorators.make_pass_decorator",
+  "behaviour_today": "A decorator from `make_pass_decorator` raises RuntimeError when no object of that type exists in the context chain, unless `ensure=True`, which creates one.",
+  "new_behaviour": "Add `required: bool = True` to `make_pass_decorator`. With `required=False`, the decorated function receives None when `find_object` finds nothing, and no RuntimeError is raised. `ensure=True` still creates the object and takes precedence. `required=False` combined with `ensure=True` is allowed.",
+  "demo_command": "python -c \"import click\npass_cfg=click.make_pass_decorator(dict, required=False)\n@click.command()\n@pass_cfg\ndef c(cfg): click.echo(repr(cfg))\nc([],standalone_mode=False)\"",
+  "target_mistake": "Returning None only for the outermost context while still raising from a nested one, or letting `ensure` get ignored when `required=False`.",
+  "touched_symbols": [
+   "click.decorators.make_pass_decorator",
+   "click.core.Context.find_object"
+  ],
+  "id": "r3-card-11"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r3-card-11-8bb01b59a8ce.json"
+}

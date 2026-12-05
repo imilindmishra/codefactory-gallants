@@ -1,0 +1,84 @@
+{
+ "card_id": "r7-card-18",
+ "new_names": [
+  "commands",
+  "name"
+ ],
+ "hits": {
+  "base": {
+   "commands": [
+    "docs/extending-click.md:31: def __init__(self, name=None, plugin_folder=\"commands\", **kwargs):",
+    "docs/extending-click.md:53: plugin_folder=os.path.join(os.path.dirname(__file__), \"commands\")",
+    "docs/extending-click.md:65: plugin_folder=os.path.join(os.path.dirname(__file__), \"commands\")",
+    "docs/standalone-apps-briefcase.md:124: To create a distributable executable, run the following commands:",
+    "docs/standalone-apps-nuitka.md:207: ``--include-package=hello_cli.commands``. ``--include-package`` adds every"
+   ],
+   "name": [
+    "CHANGES.md:196: - {attr}`Parameter.name` is now `str` instead of `str | None`.",
+    "CHANGES.md:458: - Show the `types.ParamType.name` for `types.Choice` options within",
+    "CHANGES.md:803: `command.name`, fixing an unintended change to help text and",
+    "README.md:40: Your name: Click",
+    "docs/commands-and-groups.md:416: click.echo(f\"Port came from {source.name}\")"
+   ]
+  },
+  "main": {
+   "commands": [
+    "docs/extending-click.md:31: def __init__(self, name=None, plugin_folder=\"commands\", **kwargs):",
+    "docs/extending-click.md:53: plugin_folder=os.path.join(os.path.dirname(__file__), \"commands\")",
+    "docs/extending-click.md:65: plugin_folder=os.path.join(os.path.dirname(__file__), \"commands\")",
+    "docs/standalone-apps-briefcase.md:124: To create a distributable executable, run the following commands:",
+    "docs/standalone-apps-nuitka.md:207: ``--include-package=hello_cli.commands``. ``--include-package`` adds every"
+   ],
+   "name": [
+    "CHANGES.md:227: - {attr}`Parameter.name` is now `str` instead of `str | None`.",
+    "CHANGES.md:489: - Show the `types.ParamType.name` for `types.Choice` options within",
+    "CHANGES.md:834: `command.name`, fixing an unintended change to help text and",
+    "README.md:40: Your name: Click",
+    "docs/commands-and-groups.md:416: click.echo(f\"Port came from {source.name}\")"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "commands": [
+    "janluke/cloup/docs/pages/sections.rst:35: from .commands import (  # import your subcommands",
+    "janluke/cloup/docs/pages/sections.rst:78: Other commands:",
+    "janluke/cloup/scripts/generate_git_example.py:104: commands = []",
+    "janluke/cloup/scripts/generate_git_example.py:127: for cmd_name, desc in commands:",
+    "janluke/cloup/scripts/generate_git_example.py:139: for cmd_name, _ in commands:"
+   ],
+   "name": [
+    "click-contrib/click-option-group/docs/api.rst:51: :param name: Group name or None for default name",
+    "click-contrib/click-option-group/pyproject.toml:6: name = \"click-option-group\"",
+    "click-contrib/click-option-group/pyproject.toml:8: { name = \"Eugene Prilepin\", email = \"esp.home@gmail.com\" },",
+    "click-contrib/click-option-group/src/click_option_group/_core.py:51: msg = f\"'{attr}' attribute is not allowed for '{type(group).__name__}' option `{self.name}'.\"",
+    "click-contrib/click-option-group/src/click_option_group/_core.py:117: :param name: the group name. If it is not set the default group name will be used"
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "Reject unusable command names in Group.add_command",
+  "kind": "change",
+  "subsystem": "click.core.Group",
+  "behaviour_today": "`Group.add_command(cmd, name)` accepts any string, including '', names with whitespace and names starting with '-'. Such commands can never be invoked correctly (a leading dash is parsed as an option, and spaces break command paths and completion), and the mistake only surfaces at runtime.",
+  "new_behaviour": "`add_command` (and so `@group.command(name=...)` and the `commands=` constructor mapping) raises `ValueError(f'Invalid command name {name!r}: ...')` when the effective name is empty, contains any whitespace character, or starts with '-'. Names that are valid today (letters, digits, `_`, `-` not at the start, `:` and `.`) are unaffected. The check uses the final name after defaulting to `cmd.name`.",
+  "demo_command": "python -c \"import click\n@click.group()\ndef g(): pass\n@click.command()\ndef x(): pass\ng.add_command(x,name='bad name')\"",
+  "target_mistake": "Validating only the explicit `name` argument and not `cmd.name` fallbacks, or only in add_command and not in the constructor `commands=` mapping.",
+  "touched_symbols": [
+   "click.core.Group.add_command",
+   "click.core.Group.__init__",
+   "click.core.Group.command"
+  ],
+  "id": "r7-card-18"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r7-card-18-491a0ebd9ebe.json"
+}

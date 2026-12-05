@@ -1,0 +1,63 @@
+{
+ "card_id": "r3-card-02",
+ "new_names": [
+  "envvar_sep",
+  "multiple"
+ ],
+ "hits": {
+  "base": {
+   "multiple": [
+    "CHANGES.md:617: - `multiple=True` is allowed for flag options again and does not require",
+    "CHANGES.md:636: `multiple=True, is_flag=True`. Use `count` instead.",
+    "CHANGES.md:764: - Empty `default` value is not shown for `multiple=True`.",
+    "CHANGES.md:972: `multiple=True` must be a list of tuples. {issue}`1649`",
+    "CHANGES.md:989: parameters with `multiple=True` or `nargs=-1` default to an"
+   ]
+  },
+  "main": {
+   "multiple": [
+    "CHANGES.md:648: - `multiple=True` is allowed for flag options again and does not require",
+    "CHANGES.md:667: `multiple=True, is_flag=True`. Use `count` instead.",
+    "CHANGES.md:795: - Empty `default` value is not shown for `multiple=True`.",
+    "CHANGES.md:1003: `multiple=True` must be a list of tuples. {issue}`1649`",
+    "CHANGES.md:1020: parameters with `multiple=True` or `nargs=-1` default to an"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "multiple": [
+    "click-contrib/click-option-group/tests/test_click_option_group.py:390: @optgroup.option(\"--foo\", multiple=True, envvar=\"COG_FOO\")",
+    "janluke/cloup/examples/manim/render.py:52: multiple=True,",
+    "janluke/cloup/src/cloup/_params.py:82: multiple: bool",
+    "janluke/cloup/src/cloup/constraints/common.py:26: elif param.nargs != 1 or param.multiple:",
+    "janluke/cloup/tests/constraints/conftest.py:42: @cloup.option(\"--mul1\", type=int, multiple=True)"
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "Custom separator for multi-value environment variables",
+  "kind": "new",
+  "subsystem": "click.core.Option",
+  "behaviour_today": "A `multiple=True` or `nargs>1` option reads its envvar by splitting on whitespace through `ParamType.split_envvar_value`. There is no per-option separator.",
+  "new_behaviour": "Add `envvar_sep: str | None` to `Option`. When set, the raw environment string is split on that separator, each piece is stripped, and empty pieces are dropped. This applies to `multiple=True` and `nargs>1` options. For a single-value option, passing `envvar_sep` raises TypeError at construction. Without `envvar_sep`, behaviour is unchanged.",
+  "demo_command": "FOO='a,b, c' python -c \"import click\n@click.command()\n@click.option('--foo', multiple=True, envvar='FOO', envvar_sep=',')\ndef c(foo): click.echo(repr(foo))\nc(standalone_mode=False)\"",
+  "target_mistake": "Applying the separator to the command-line values as well, not stripping whitespace, or overriding the type's split_envvar_value globally so other options change.",
+  "touched_symbols": [
+   "click.core.Option.__init__",
+   "click.core.Option.value_from_envvar",
+   "click.types.ParamType.split_envvar_value"
+  ],
+  "id": "r3-card-02"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r3-card-02-a2f813642459.json"
+}

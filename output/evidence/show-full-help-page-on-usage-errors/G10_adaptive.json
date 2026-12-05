@@ -1,0 +1,37 @@
+{
+ "attempts": [
+  {
+   "cache_key": "edd1dd7a872c20dec66bc512f8841815bb49319f27e7b14a294a6584789bdaf1",
+   "files": [
+    "conftest.py"
+   ],
+   "reward": 0.0
+  },
+  {
+   "cache_key": "fc11fe3dcf8d86bb5fcc9a5eae3b8e60c718bdb57f503dc39ea6fb2e23905010",
+   "files": [
+    "src/click/core.py",
+    "src/click/exceptions.py"
+   ],
+   "reward": 0.0
+  },
+  {
+   "cache_key": "71960d6d0a3825fe5ceedc13d852d8820e534c72a9c27e9700afead46920d530",
+   "files": [
+    "src/click/core.py"
+   ],
+   "reward": 0.4482758620689655
+  }
+ ],
+ "beat_zero": true,
+ "declined": 0,
+ "graded": 3,
+ "provenance": {
+  "factory_commit": "ebd18da1e0673b7f261dd0fc44697c4050c93544",
+  "factory_source_sha256": "f7beec9f354bbc918c6ee173bf7d5db0253f586d829257989d6b8178b5632765",
+  "generated_by": "live",
+  "package": "show-full-help-page-on-usage-errors",
+  "package_sha256": "72a078f2c0fdd6e4f062d7c60c5c2a16ca7f053e7e441015b43e60a203dfb280",
+  "runner": "live"
+ }
+}

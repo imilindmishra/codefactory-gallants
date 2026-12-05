@@ -55,8 +55,8 @@
  "gate": "G7",
  "pass": true,
  "provenance": {
-  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
-  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "factory_commit": "ebd18da1e0673b7f261dd0fc44697c4050c93544",
+  "factory_source_sha256": "f7beec9f354bbc918c6ee173bf7d5db0253f586d829257989d6b8178b5632765",
   "generated_by": "live",
   "inputs": {
    "semantic/s001.py": "4c8d051accb641483d83ef2963b6c659343d5a3b84213acf6d0acffd44d7e93b",
@@ -67,10 +67,10 @@
    "semantic/s006.py": "40b3fd49fe654d6d1c3afa03a94747bb4a12944932bea1e41c7243302a8ff629",
    "semantic/s007.py": "ff09bda87f4795300b52df523f909a0e52008ed493519ce9d0456212621ba723",
    "semantic/s008.py": "79b10f9a181d138e52c36f692fbbe571e0dbb6fd1f92e1143d3a82cd720058e4",
-   "semantic/semantic.json": "79ab5080e6475580bb18df4f2db5d1c39ee8945c329d85bbbab86da51118cba6"
+   "semantic/semantic.json": "a885f6131b9616aa46c0f8cdb5ba1b980a88e76206721a05a97d165a04c672b8"
   },
   "package": "strict-default-map-validation-by-dotted-path",
-  "package_sha256": "18a56cbf8140c26b50d96a0fb2b10b86fd359ef1f2aed566e6a0d2b15c85fafb"
+  "package_sha256": "189adc848a622a61ab8d43650f05afeb8db81df33556b3e132dee63b0d963ba6"
  },
  "scores": {
   "raw": 0.8846,

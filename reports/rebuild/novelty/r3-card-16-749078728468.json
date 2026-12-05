@@ -1,0 +1,61 @@
+{
+ "card_id": "r3-card-16",
+ "new_names": [
+  "show_default"
+ ],
+ "hits": {
+  "base": {
+   "show_default": [
+    "CHANGES.md:310: - Show custom `show_default` string in prompts, matching the existing",
+    "CHANGES.md:462: - Do not display default values in prompts when `Option.show_default` is",
+    "CHANGES.md:675: - Single options boolean flags with `show_default=True` only show",
+    "CHANGES.md:684: - `Command.show_default` overrides `Context.show_default`, instead",
+    "CHANGES.md:873: - Help for boolean flags with `show_default=True` shows the flag"
+   ]
+  },
+  "main": {
+   "show_default": [
+    "CHANGES.md:341: - Show custom `show_default` string in prompts, matching the existing",
+    "CHANGES.md:493: - Do not display default values in prompts when `Option.show_default` is",
+    "CHANGES.md:706: - Single options boolean flags with `show_default=True` only show",
+    "CHANGES.md:715: - `Command.show_default` overrides `Context.show_default`, instead",
+    "CHANGES.md:904: - Help for boolean flags with `show_default=True` shows the flag"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "show_default": [
+    "janluke/cloup/src/cloup/_context.py:201: show_default: Possibly[bool] = MISSING,",
+    "janluke/cloup/src/cloup/_context.py:256: :param show_default: Show defaults for all options. If not set,",
+    "janluke/cloup/src/cloup/_context.py:258: option's ``show_default`` argument.",
+    "janluke/cloup/src/cloup/_params.py:76: show_default: bool | str | None",
+    "janluke/cloup/tests/test_typing.py:100: @cloup.option(\"--value\", type=(convert, cloup.INT), show_default=\"hex and int\")"
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "Help text placeholders for default and envvar",
+  "kind": "new",
+  "subsystem": "click.core.Option",
+  "behaviour_today": "Option `help` text is shown verbatim. Writing a default or envvar name in it means duplicating the value by hand.",
+  "new_behaviour": "In an Option's help text, the placeholders `{default}`, `{envvar}` and `{choices}` are expanded when help is rendered. `{default}` is the same string `show_default` would display, `{envvar}` is the first envvar name, and `{choices}` is the choices joined with ', '. Unknown placeholders and literal braces like '{{' are left intact. A placeholder with no value expands to ''. Expansion happens in `get_help_record`, and `help` itself is unchanged.",
+  "demo_command": "python -c \"import click\n@click.command()\n@click.option('--n', default=3, help='Count (default {default}).')\ndef c(n): pass\nc(['--help'])\"",
+  "target_mistake": "Using `str.format`, which raises KeyError on unknown placeholders or user braces, or expanding before the default is resolved from default_map.",
+  "touched_symbols": [
+   "click.core.Option.get_help_record",
+   "click.core.Option.get_help_extra"
+  ],
+  "id": "r3-card-16"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r3-card-16-749078728468.json"
+}

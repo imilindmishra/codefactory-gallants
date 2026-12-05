@@ -1,0 +1,60 @@
+{
+ "card_id": "r6-card-11",
+ "new_names": [
+  "invoked_subcommand",
+  "invoked_subcommands"
+ ],
+ "hits": {
+  "base": {
+   "invoked_subcommand": [
+    "CHANGES.md:856: `Context.invoked_subcommand` consistent when using patterns like",
+    "CHANGES.md:1540: - Restored the functionality of `invoked_subcommand` which was",
+    "docs/commands-and-groups.md:147: if ctx.invoked_subcommand is None:",
+    "docs/commands-and-groups.md:150: click.echo(f\"I am about to invoke {ctx.invoked_subcommand}\")",
+    "docs/commands.md:172: - The {attr}`Context.invoked_subcommand` attribute will be `'*'` because the"
+   ],
+   "invoked_subcommands": [
+    "CHANGES.md:1537: - Removed the `invoked_subcommands` attribute largely. It is not"
+   ]
+  },
+  "main": {
+   "invoked_subcommand": [
+    "CHANGES.md:887: `Context.invoked_subcommand` consistent when using patterns like",
+    "CHANGES.md:1571: - Restored the functionality of `invoked_subcommand` which was",
+    "docs/commands-and-groups.md:147: if ctx.invoked_subcommand is None:",
+    "docs/commands-and-groups.md:150: click.echo(f\"I am about to invoke {ctx.invoked_subcommand}\")",
+    "docs/commands.md:172: - The {attr}`Context.invoked_subcommand` attribute will be `'*'` because the"
+   ],
+   "invoked_subcommands": [
+    "CHANGES.md:1568: - Removed the `invoked_subcommands` attribute largely. It is not"
+   ]
+  },
+  "pulls": {},
+  "third": {}
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "Context.invoked_subcommands for chained groups",
+  "kind": "new",
+  "subsystem": "click.core.Context",
+  "behaviour_today": "For chain=True groups, ctx.invoked_subcommand is the literal string '*'. The real names of the chained commands are not exposed.",
+  "new_behaviour": "Add the attribute `Context.invoked_subcommands: list[str]` (default []). For a non-chain group it is [name] and is set before the group callback runs. For a chain group the group callback sees [], but all names (in order, repeats included) are set after all subcommand contexts are created, so they are visible to subcommand callbacks via ctx.parent and to the result callback. `invoked_subcommand` keeps its current value. When the group is invoked without a subcommand the list is empty.",
+  "demo_command": "python -c \"import click\n@click.group(chain=True)\n@click.pass_context\ndef g(ctx): print('group sees', ctx.invoked_subcommands)\n@g.command()\n@click.pass_context\ndef a(ctx): print('a sees', ctx.parent.invoked_subcommands)\n@g.command()\ndef b(): pass\ng(['a','b','a'], standalone_mode=False)\"",
+  "target_mistake": "Populating the list in the group callback timing for chain mode (names unknown yet) or overwriting invoked_subcommand with the list. Also dropping duplicates when a command is repeated.",
+  "touched_symbols": [
+   "click.core.Group.invoke",
+   "click.core.Context.__init__"
+  ],
+  "id": "r6-card-11"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r6-card-11-bb6c89450de9.json"
+}

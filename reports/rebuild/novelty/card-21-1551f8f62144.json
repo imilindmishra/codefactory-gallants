@@ -1,0 +1,38 @@
+{
+ "card_id": "card-21",
+ "new_names": [
+  "usage_exit_code"
+ ],
+ "hits": {
+  "base": {},
+  "main": {},
+  "pulls": {},
+  "third": {}
+ },
+ "verdict": "novel",
+ "rejected": false,
+ "rank": 0,
+ "card": {
+  "title": "Unknown-option and command exit code override",
+  "kind": "change",
+  "subsystem": "click.core.Command",
+  "behaviour_today": "Every UsageError subclass exits with code 2 via the class attribute exit_code, and Command.main has no way to change it per application.",
+  "new_behaviour": "Command.main(usage_exit_code=N) (and the same key in context_settings) makes every UsageError raised in that invocation, including BadParameter, MissingParameter, NoSuchOption and NoSuchCommand, exit with code N in standalone mode. Other ClickException subclasses (e.g. FileError) keep exit code 1, and Abort keeps 1. It must not mutate the class attribute UsageError.exit_code, so a second main() call without the option exits with 2 again.",
+  "demo_command": "python -c \"import click\n@click.command()\n@click.option('--n', type=int)\ndef f(n): pass\nf(['--n','x'], usage_exit_code=64)\"; echo $?",
+  "target_mistake": "Sets UsageError.exit_code = N globally, so later invocations and other tests are affected. Or misses the subclasses that override exit_code, or changes FileError exit codes too.",
+  "touched_symbols": [
+   "click.core.Command.main",
+   "click.exceptions.UsageError",
+   "click.exceptions.ClickException.show"
+  ],
+  "id": "card-21"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "card-21-1551f8f62144.json"
+}

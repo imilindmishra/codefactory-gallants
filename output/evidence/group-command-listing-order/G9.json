@@ -1,0 +1,67 @@
+{
+ "checks": {
+  "each_requirement_is_needed": {
+   "detail": [
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6"
+   ],
+   "pass": false
+  },
+  "every_ablation_graded": {
+   "detail": [],
+   "pass": true
+  },
+  "nothing_else_breaks": {
+   "detail": {
+    "R1": [
+     "tests/test_factory_sort_commands.py::test_r2_add_command_keeps_order",
+     "tests/test_factory_sort_commands.py::test_r2_constructor_commands_keep_order",
+     "tests/test_factory_sort_commands.py::test_r2_decorators_keep_call_order",
+     "tests/test_factory_sort_commands.py::test_r2_mixed_registration_styles",
+     "tests/test_factory_sort_commands.py::test_r2_property_random_group_orders",
+     "tests/test_factory_sort_commands.py::test_r3_help_hidden_omitted",
+     "tests/test_factory_sort_commands.py::test_r3_help_registration_order",
+     "tests/test_factory_sort_commands.py::test_r4_completion_prefix_filter_keeps_order",
+     "tests/test_factory_sort_commands.py::test_r4_completion_registration_order",
+     "tests/test_factory_sort_commands.py::test_r5_accepts_option_and_attribute",
+     "tests/test_factory_sort_commands.py::test_r5_collection_unsorted_uses_source_list_commands_order",
+     "tests/test_factory_sort_commands.py::test_r5_duplicate_listed_once_at_first_position",
+     "tests/test_factory_sort_commands.py::test_r5_union_first_seen_order",
+     "tests/test_factory_sort_commands.py::test_r6_collection_default_sorts_unsorted_sources",
+     "tests/test_factory_sort_commands.py::test_r6_collection_unsorted_with_unsorted_source_and_own",
+     "tests/test_factory_sort_commands.py::test_r6_own_commands_first_in_collection_order",
+     "tests/test_factory_sort_commands.py::test_r6_property_random_collection_union"
+    ]
+   },
+   "pass": false
+  },
+  "some_requirement_ablated": {
+   "detail": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6"
+   ],
+   "pass": true
+  }
+ },
+ "gate": "G9",
+ "independence": {
+  "ablated": 6,
+  "needed": 1
+ },
+ "pass": false,
+ "provenance": {
+  "factory_commit": "ebd18da1e0673b7f261dd0fc44697c4050c93544",
+  "factory_source_sha256": "f7beec9f354bbc918c6ee173bf7d5db0253f586d829257989d6b8178b5632765",
+  "generated_by": "live",
+  "package": "group-command-listing-order",
+  "package_sha256": "35d4a0649bd1c88a433fe70cd71d4a3417158b25e744b511ad87e3ccb417c9ea",
+  "runner": "live"
+ }
+}

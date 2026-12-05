@@ -1,0 +1,35 @@
+{
+ "card_id": "r2-card-15",
+ "new_names": [],
+ "hits": {
+  "base": {},
+  "main": {},
+  "pulls": {},
+  "third": {}
+ },
+ "verdict": "unverified",
+ "rejected": false,
+ "rank": 1,
+ "card": {
+  "title": "typing.Literal as a parameter type",
+  "kind": "new",
+  "subsystem": "click.types.convert_type",
+  "behaviour_today": "type=typing.Literal['a','b'] falls through to FuncParamType(Literal[...]), which fails at conversion time with an unhelpful TypeError wrapped as a bad value.",
+  "new_behaviour": "convert_type recognises typing.Literal[...] (str, int, bool and None members) and returns a Choice over the literal's values. Non-string members are matched against the command-line string by str(value) and returned as the original typed member, so Literal[1, 2] yields the int 1. The metavar and the error show str forms. A Literal with mixed members works. Option(type=Literal[...]) with no default is therefore a choice option. Literals with unsupported member kinds (e.g. enums) raise TypeError at declaration.",
+  "demo_command": "python -c \"import click\nfrom typing import Literal\nfrom click.testing import CliRunner\n@click.command()\n@click.option('--n', type=Literal[1,2,3])\n@click.option('--m', type=Literal['x','y'])\ndef f(n,m): click.echo(repr((n,m)))\nr=CliRunner()\nprint(r.invoke(f,['--n','2','--m','y']).output, r.invoke(f,['--n','9']).output)\"",
+  "target_mistake": "Returning the string '2' instead of the int member, or including the type repr in the metavar. Also rejecting Literal containing ints/None, or not handling the Python 3.9+ typing/typing_extensions origin check correctly.",
+  "touched_symbols": [
+   "click.types.convert_type",
+   "click.types.Choice.__init__"
+  ],
+  "id": "r2-card-15"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r2-card-15-2d63c172e2d4.json"
+}

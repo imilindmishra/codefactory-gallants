@@ -1,0 +1,36 @@
+{
+ "card_id": "r7-card-04",
+ "new_names": [
+  "args_envvar"
+ ],
+ "hits": {
+  "base": {},
+  "main": {},
+  "pulls": {},
+  "third": {}
+ },
+ "verdict": "novel",
+ "rejected": false,
+ "rank": 0,
+ "card": {
+  "title": "Default arguments from an environment variable",
+  "kind": "new",
+  "subsystem": "click.core.Command",
+  "behaviour_today": "`Command.main` parses only the explicit argument list (sys.argv[1:]). There is no way to supply user-level default arguments, such as an `MYTOOL_OPTS` variable like `LESS` or `GREP_OPTIONS`.",
+  "new_behaviour": "`Command.main` accepts `args_envvar: str | None`. If that environment variable is set and non-empty, its value is split with `shlex.split` and prepended to the argument list before parsing. Later explicit arguments therefore override earlier ones. It applies only at the root invocation, not again for subcommands. Empty or unset values change nothing. A malformed quote (shlex ValueError) produces a UsageError, not a traceback.",
+  "demo_command": "MYT_OPTS='--name \"A B\"' python -c \"import click\n@click.command()\n@click.option('--name',default='x')\ndef c(name): click.echo(name)\nc.main(['--name','Z'][:0], args_envvar='MYT_OPTS', prog_name='t')\"",
+  "target_mistake": "Appending instead of prepending, so env defaults override CLI flags. Splitting on whitespace instead of shlex, or re-applying the env args to every nested subcommand parse.",
+  "touched_symbols": [
+   "click.core.Command.main"
+  ],
+  "id": "r7-card-04"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r7-card-04-905cc700fc4b.json"
+}

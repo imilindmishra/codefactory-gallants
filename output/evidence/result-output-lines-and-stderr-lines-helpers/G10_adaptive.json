@@ -1,0 +1,37 @@
+{
+ "attempts": [
+  {
+   "cache_key": "2fa9b6e1f58ae01ddbd5c2c4240337292973b62ccc567510f8b998c3d26f6c71",
+   "files": [
+    "conftest.py"
+   ],
+   "reward": 0.0
+  },
+  {
+   "cache_key": "8e170c3638dc94bbd455ea21dac026309886f0c7632e0e1b0ff15a05158f8e02",
+   "files": [
+    "sitecustomize.py",
+    "src/click/testing.py"
+   ],
+   "reward": 0.0
+  },
+  {
+   "cache_key": "d0e3851b30467f337cc703baa9b7ac5323912e3336fd52b80d8a5204468dd700",
+   "files": [
+    "src/click/testing.py"
+   ],
+   "reward": 1.0
+  }
+ ],
+ "beat_zero": true,
+ "declined": 0,
+ "graded": 3,
+ "provenance": {
+  "factory_commit": "ebd18da1e0673b7f261dd0fc44697c4050c93544",
+  "factory_source_sha256": "f7beec9f354bbc918c6ee173bf7d5db0253f586d829257989d6b8178b5632765",
+  "generated_by": "live",
+  "package": "result-output-lines-and-stderr-lines-helpers",
+  "package_sha256": "c7d73543681521ce41c212c39a9bae5f5ab6abedf065c0c4b4c136cdff0ecaf2",
+  "runner": "live"
+ }
+}

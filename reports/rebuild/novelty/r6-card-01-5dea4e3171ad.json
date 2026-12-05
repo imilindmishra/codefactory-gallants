@@ -1,0 +1,35 @@
+{
+ "card_id": "r6-card-01",
+ "new_names": [],
+ "hits": {
+  "base": {},
+  "main": {},
+  "pulls": {},
+  "third": {}
+ },
+ "verdict": "unverified",
+ "rejected": false,
+ "rank": 1,
+ "card": {
+  "title": "echo_via_pager explicit pager command",
+  "kind": "new",
+  "subsystem": "click.termui.echo_via_pager",
+  "behaviour_today": "echo_via_pager takes no pager argument. The pager is picked from the PAGER environment variable or system defaults. When stdout is not a TTY, the text is printed directly and no pager runs.",
+  "new_behaviour": "Add `pager: str | None = None`. When given, it is split with shlex and run as a subprocess with the text piped to its stdin. This overrides PAGER and the platform defaults. An explicit pager runs even when stdout is not a terminal, and the call returns after the pager exits. If the pager binary cannot be found, raise click.ClickException with the message \"Pager 'NAME' not found.\" instead of silently falling back.",
+  "demo_command": "python -c \"import click; click.echo_via_pager('hello\\n', pager='tr a-z A-Z')\" | cat",
+  "target_mistake": "Passing the whole string to a shell without shlex splitting, or honouring the isatty() shortcut so the explicit pager is skipped when piped. Also falling back silently to plain echo when the command is missing.",
+  "touched_symbols": [
+   "click.termui.echo_via_pager",
+   "click.termui.get_pager_file"
+  ],
+  "id": "r6-card-01"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r6-card-01-5dea4e3171ad.json"
+}

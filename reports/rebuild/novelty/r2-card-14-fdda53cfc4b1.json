@@ -1,0 +1,36 @@
+{
+ "card_id": "r2-card-14",
+ "new_names": [],
+ "hits": {
+  "base": {},
+  "main": {},
+  "pulls": {},
+  "third": {}
+ },
+ "verdict": "unverified",
+ "rejected": false,
+ "rank": 1,
+ "card": {
+  "title": "NoSuchCommand lists available commands",
+  "kind": "change",
+  "subsystem": "click.exceptions.NoSuchCommand",
+  "behaviour_today": "An unknown subcommand with no close match gives only \"Error: No such command 'xyz'.\" The user has to rerun --help to find out what exists.",
+  "new_behaviour": "When no close-match 'Did you mean' suggestion exists, the message appends \" Available commands: a, b, c.\" listing the group's non-hidden commands in list_commands order. If the group has no visible commands the sentence is omitted. When a close match exists, only the 'Did you mean' text is shown (unchanged). Hidden commands never appear. Commands whose name is more than 10 in number are truncated to the first 10 followed by ', ...'.",
+  "demo_command": "python -c \"import click\nfrom click.testing import CliRunner\n@click.group()\ndef cli(): pass\n@cli.command()\ndef start(): pass\n@cli.command(hidden=True)\ndef secret(): pass\nprint(CliRunner().invoke(cli,['zzzzzz']).output)\"",
+  "target_mistake": "Leaking hidden commands, or adding the list in addition to the 'Did you mean' suggestion. Also building the list in the exception without the group context, so it is empty when raised from resolve_command.",
+  "touched_symbols": [
+   "click.exceptions.NoSuchCommand.__init__",
+   "click.exceptions.NoSuchCommand.format_message",
+   "click.core.Group.resolve_command"
+  ],
+  "id": "r2-card-14"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r2-card-14-fdda53cfc4b1.json"
+}

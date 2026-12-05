@@ -1,0 +1,247 @@
+{
+ "selected": [
+  "callable-help-text-evaluated-lazily",
+  "clirunner-can-hide-the-host-environment",
+  "duplicate-command-name-detection-in-group",
+  "result-output-lines-and-stderr-lines-helpers",
+  "show-full-help-page-on-usage-errors"
+ ],
+ "rejected": {
+  "group-command-listing-order": [
+   "subsystem 'click.core.Group' is taken by duplicate-command-name-detection-in-group",
+   "touches ['src/click/core.py::Group'] like duplicate-command-name-detection-in-group (same subsystem in code)"
+  ],
+  "strict-default-map-validation-by-dotted-path": [
+   "selection already has 5 tasks",
+   "touches ['src/click/core.py::Command'] like callable-help-text-evaluated-lazily (same subsystem in code)",
+   "touches ['src/click/core.py::Context'] like show-full-help-page-on-usage-errors (same subsystem in code)"
+  ]
+ },
+ "enough": true,
+ "jaccard_distance": {
+  "strict-default-map-validation-by-dotted-path": {
+   "strict-default-map-validation-by-dotted-path": 0.0,
+   "group-command-listing-order": 1.0,
+   "duplicate-command-name-detection-in-group": 1.0,
+   "result-output-lines-and-stderr-lines-helpers": 1.0,
+   "clirunner-can-hide-the-host-environment": 1.0,
+   "callable-help-text-evaluated-lazily": 1.0,
+   "show-full-help-page-on-usage-errors": 0.6
+  },
+  "group-command-listing-order": {
+   "strict-default-map-validation-by-dotted-path": 1.0,
+   "group-command-listing-order": 0.0,
+   "duplicate-command-name-detection-in-group": 0.75,
+   "result-output-lines-and-stderr-lines-helpers": 1.0,
+   "clirunner-can-hide-the-host-environment": 1.0,
+   "callable-help-text-evaluated-lazily": 1.0,
+   "show-full-help-page-on-usage-errors": 1.0
+  },
+  "duplicate-command-name-detection-in-group": {
+   "strict-default-map-validation-by-dotted-path": 1.0,
+   "group-command-listing-order": 0.75,
+   "duplicate-command-name-detection-in-group": 0.0,
+   "result-output-lines-and-stderr-lines-helpers": 1.0,
+   "clirunner-can-hide-the-host-environment": 1.0,
+   "callable-help-text-evaluated-lazily": 1.0,
+   "show-full-help-page-on-usage-errors": 1.0
+  },
+  "result-output-lines-and-stderr-lines-helpers": {
+   "strict-default-map-validation-by-dotted-path": 1.0,
+   "group-command-listing-order": 1.0,
+   "duplicate-command-name-detection-in-group": 1.0,
+   "result-output-lines-and-stderr-lines-helpers": 0.0,
+   "clirunner-can-hide-the-host-environment": 1.0,
+   "callable-help-text-evaluated-lazily": 1.0,
+   "show-full-help-page-on-usage-errors": 1.0
+  },
+  "clirunner-can-hide-the-host-environment": {
+   "strict-default-map-validation-by-dotted-path": 1.0,
+   "group-command-listing-order": 1.0,
+   "duplicate-command-name-detection-in-group": 1.0,
+   "result-output-lines-and-stderr-lines-helpers": 1.0,
+   "clirunner-can-hide-the-host-environment": 0.0,
+   "callable-help-text-evaluated-lazily": 1.0,
+   "show-full-help-page-on-usage-errors": 1.0
+  },
+  "callable-help-text-evaluated-lazily": {
+   "strict-default-map-validation-by-dotted-path": 1.0,
+   "group-command-listing-order": 1.0,
+   "duplicate-command-name-detection-in-group": 1.0,
+   "result-output-lines-and-stderr-lines-helpers": 1.0,
+   "clirunner-can-hide-the-host-environment": 1.0,
+   "callable-help-text-evaluated-lazily": 0.0,
+   "show-full-help-page-on-usage-errors": 1.0
+  },
+  "show-full-help-page-on-usage-errors": {
+   "strict-default-map-validation-by-dotted-path": 0.6,
+   "group-command-listing-order": 1.0,
+   "duplicate-command-name-detection-in-group": 1.0,
+   "result-output-lines-and-stderr-lines-helpers": 1.0,
+   "clirunner-can-hide-the-host-environment": 1.0,
+   "callable-help-text-evaluated-lazily": 1.0,
+   "show-full-help-page-on-usage-errors": 0.0
+  }
+ },
+ "candidates": [
+  {
+   "name": "strict-default-map-validation-by-dotted-path",
+   "subsystem": "click.core.Context",
+   "target_mistake": "Validates the whole nested map at the root, which forces lazy subcommands to load and wrongly rejects keys for commands not invoked. Or reports the path without the parent prefix.",
+   "level": 5,
+   "ships": true
+  },
+  {
+   "name": "group-command-listing-order",
+   "subsystem": "click.core.Group",
+   "target_mistake": "Changes only format_commands, so shell completion and list_commands still sort. Or breaks CommandCollection, which re-sorts the union of its sources, or deduplicates unstably.",
+   "level": 5,
+   "ships": true
+  },
+  {
+   "name": "duplicate-command-name-detection-in-group",
+   "subsystem": "click.core.Group",
+   "target_mistake": "Checking only in `add_command` and missing registration via the `commands=` constructor argument or the decorators, or raising when the same object is re-added.",
+   "level": 5,
+   "ships": true
+  },
+  {
+   "name": "result-output-lines-and-stderr-lines-helpers",
+   "subsystem": "click.testing.Result",
+   "target_mistake": "Using `str.split('\\n')` and keeping a trailing '', or `splitlines()`, which also splits on form-feed and other separators. Or silently returning [] for uncaptured stderr.",
+   "level": 5,
+   "ships": true
+  },
+  {
+   "name": "clirunner-can-hide-the-host-environment",
+   "subsystem": "click.testing.CliRunner",
+   "target_mistake": "Clearing os.environ but restoring by `update`, which leaves keys the command added. Or replacing the os.environ object instead of mutating it in place.",
+   "level": 5,
+   "ships": true
+  },
+  {
+   "name": "callable-help-text-evaluated-lazily",
+   "subsystem": "click.core.Option",
+   "target_mistake": "Calling the function once in __init__ and caching it, so the second render shows stale text. Also forgetting to_info_dict, or crashing on `inspect.cleandoc(callable)`.",
+   "level": 5,
+   "ships": true
+  },
+  {
+   "name": "show-full-help-page-on-usage-errors",
+   "subsystem": "click.exceptions.UsageError",
+   "target_mistake": "Writing the help to stdout instead of stderr. Using the root context's help for subcommand errors. Not inheriting the setting into child contexts. Dropping the Error line.",
+   "level": 5,
+   "ships": true
+  }
+ ],
+ "cross_matrix": {
+  "strict-default-map-validation-by-dotted-path": {
+   "strict-default-map-validation-by-dotted-path": 1.0,
+   "group-command-listing-order": 0.0,
+   "duplicate-command-name-detection-in-group": 0.0,
+   "result-output-lines-and-stderr-lines-helpers": 0.0,
+   "clirunner-can-hide-the-host-environment": 0.0,
+   "callable-help-text-evaluated-lazily": 0.0,
+   "show-full-help-page-on-usage-errors": 0.0
+  },
+  "group-command-listing-order": {
+   "strict-default-map-validation-by-dotted-path": 0.0,
+   "group-command-listing-order": 1.0,
+   "duplicate-command-name-detection-in-group": 0.0,
+   "result-output-lines-and-stderr-lines-helpers": 0.0,
+   "clirunner-can-hide-the-host-environment": 0.0,
+   "callable-help-text-evaluated-lazily": 0.0,
+   "show-full-help-page-on-usage-errors": 0.0
+  },
+  "duplicate-command-name-detection-in-group": {
+   "strict-default-map-validation-by-dotted-path": 0.0,
+   "group-command-listing-order": 0.0,
+   "duplicate-command-name-detection-in-group": 1.0,
+   "result-output-lines-and-stderr-lines-helpers": 0.0,
+   "clirunner-can-hide-the-host-environment": 0.0,
+   "callable-help-text-evaluated-lazily": 0.0,
+   "show-full-help-page-on-usage-errors": 0.0
+  },
+  "result-output-lines-and-stderr-lines-helpers": {
+   "strict-default-map-validation-by-dotted-path": 0.0,
+   "group-command-listing-order": 0.0,
+   "duplicate-command-name-detection-in-group": 0.0,
+   "result-output-lines-and-stderr-lines-helpers": 1.0,
+   "clirunner-can-hide-the-host-environment": 0.0,
+   "callable-help-text-evaluated-lazily": 0.0,
+   "show-full-help-page-on-usage-errors": 0.0
+  },
+  "clirunner-can-hide-the-host-environment": {
+   "strict-default-map-validation-by-dotted-path": 0.0,
+   "group-command-listing-order": 0.0,
+   "duplicate-command-name-detection-in-group": 0.0,
+   "result-output-lines-and-stderr-lines-helpers": 0.0,
+   "clirunner-can-hide-the-host-environment": 1.0,
+   "callable-help-text-evaluated-lazily": 0.0,
+   "show-full-help-page-on-usage-errors": 0.0
+  },
+  "callable-help-text-evaluated-lazily": {
+   "strict-default-map-validation-by-dotted-path": 0.0,
+   "group-command-listing-order": 0.0,
+   "duplicate-command-name-detection-in-group": 0.0,
+   "result-output-lines-and-stderr-lines-helpers": 0.0,
+   "clirunner-can-hide-the-host-environment": 0.0,
+   "callable-help-text-evaluated-lazily": 1.0,
+   "show-full-help-page-on-usage-errors": 0.0
+  },
+  "show-full-help-page-on-usage-errors": {
+   "strict-default-map-validation-by-dotted-path": 0.0,
+   "group-command-listing-order": 0.0,
+   "duplicate-command-name-detection-in-group": 0.0,
+   "result-output-lines-and-stderr-lines-helpers": 0.0,
+   "clirunner-can-hide-the-host-environment": 0.0,
+   "callable-help-text-evaluated-lazily": 0.0,
+   "show-full-help-page-on-usage-errors": 1.0
+  }
+ },
+ "touched_functions": {
+  "strict-default-map-validation-by-dotted-path": [
+   "src/click/core.py::Command.parse_args",
+   "src/click/core.py::Context",
+   "src/click/core.py::Context.__init__",
+   "src/click/core.py::Context._validate_default_map"
+  ],
+  "group-command-listing-order": [
+   "src/click/core.py::CommandCollection.list_commands",
+   "src/click/core.py::Group.__init__",
+   "src/click/core.py::Group.list_commands"
+  ],
+  "duplicate-command-name-detection-in-group": [
+   "src/click/core.py::Group.__init__",
+   "src/click/core.py::Group.add_command"
+  ],
+  "result-output-lines-and-stderr-lines-helpers": [
+   "src/click/testing.py::Result._split_lines",
+   "src/click/testing.py::Result.output_lines",
+   "src/click/testing.py::Result.stderr_lines",
+   "src/click/testing.py::Result.stdout_lines"
+  ],
+  "clirunner-can-hide-the-host-environment": [
+   "src/click/testing.py::CliRunner",
+   "src/click/testing.py::CliRunner.__init__",
+   "src/click/testing.py::CliRunner.isolation"
+  ],
+  "callable-help-text-evaluated-lazily": [
+   "src/click/core.py::<module>",
+   "src/click/core.py::Command.format_arguments",
+   "src/click/core.py::_ParameterHelp",
+   "src/click/core.py::_ParameterHelp.__get__",
+   "src/click/core.py::_ParameterHelp.__set__",
+   "src/click/core.py::_has_help",
+   "src/click/core.py::_param_init_subclass",
+   "src/click/core.py::_param_init_subclass.__init__"
+  ],
+  "show-full-help-page-on-usage-errors": [
+   "src/click/core.py::Context",
+   "src/click/core.py::Context.__init__",
+   "src/click/exceptions.py::UsageError.show"
+  ]
+ },
+ "k": 5,
+ "min_jaccard_distance": 0.5
+}

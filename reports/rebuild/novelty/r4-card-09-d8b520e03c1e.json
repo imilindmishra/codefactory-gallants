@@ -1,0 +1,83 @@
+{
+ "card_id": "r4-card-09",
+ "new_names": [
+  "auto",
+  "get_terminal_size"
+ ],
+ "hits": {
+  "base": {
+   "auto": [
+    "docs/parameter-types.md:38: MD5 = enum.auto()",
+    "docs/parameter-types.md:39: SHA1 = enum.auto()",
+    "pyproject.toml:38: docs-auto = [",
+    "src/click/core.py:201: PROMPT = enum.auto()",
+    "src/click/core.py:203: COMMANDLINE = enum.auto()"
+   ],
+   "get_terminal_size": [
+    "CHANGES.md:667: - `get_terminal_size` is removed, use",
+    "CHANGES.md:668: `shutil.get_terminal_size` instead.",
+    "CHANGES.md:1032: - `click.get_terminal_size()` is deprecated and will be removed in",
+    "CHANGES.md:1033: 8.1. Use {func}`shutil.get_terminal_size` instead. {issue}`1736`",
+    "src/click/_termui_impl.py:269: new_width = max(0, shutil.get_terminal_size().columns - clutter_length)"
+   ]
+  },
+  "main": {
+   "auto": [
+    "docs/parameter-types.md:38: MD5 = enum.auto()",
+    "docs/parameter-types.md:39: SHA1 = enum.auto()",
+    "src/click/core.py:224: PROMPT = enum.auto()",
+    "src/click/core.py:226: COMMANDLINE = enum.auto()",
+    "src/click/core.py:228: ENVIRONMENT = enum.auto()"
+   ],
+   "get_terminal_size": [
+    "CHANGES.md:698: - `get_terminal_size` is removed, use",
+    "CHANGES.md:699: `shutil.get_terminal_size` instead.",
+    "CHANGES.md:1063: - `click.get_terminal_size()` is deprecated and will be removed in",
+    "CHANGES.md:1064: 8.1. Use {func}`shutil.get_terminal_size` instead. {issue}`1736`",
+    "src/click/_termui_impl.py:269: new_width = max(0, shutil.get_terminal_size().columns - clutter_length)"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "auto": [
+    "kdeldycke/click-extra/changelog.md:384: - Stop `Spinner` and `OperationTrail` from drawing under `--no-progress` and `--accessible` when left at `live=\"auto\"`, as `progressbar` already did.",
+    "kdeldycke/click-extra/changelog.md:482: - **Deprecated:** Replace the `enabled` argument of `Spinner` with `live` (`\"auto\"`, `\"always\"` or `\"never\"`), and that of `OperationTrail` with `visible` and `",
+    "kdeldycke/click-extra/changelog.md:553: - Animated captures now take `hold=\"auto\"` (and `:screenshot-hold: auto`), pausing the loop on the final screen for as long as its line count asks; a `:screensh",
+    "kdeldycke/click-extra/click_extra/_utils.py:39: AUTO: Final = \"auto\"",
+    "kdeldycke/click-extra/click_extra/capture/screenshot.py:92: TColumns: TypeAlias = int | Literal[\"auto\"]"
+   ],
+   "get_terminal_size": [
+    "janluke/cloup/src/cloup/formatting/_formatter.py:158: or min(max_width, shutil.get_terminal_size((80, 100)).columns - 1)",
+    "kdeldycke/click-extra/click_extra/command_doc.py:1518: width = shutil.get_terminal_size().columns",
+    "kdeldycke/click-extra/click_extra/table.py:823: return shutil.get_terminal_size().columns",
+    "kdeldycke/click-extra/click_extra/version.py:274: if needed > shutil.get_terminal_size().columns:",
+    "kdeldycke/click-extra/tests/test_version.py:1850: `shutil.get_terminal_size` reads that variable before it measures the"
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "echo_via_pager skips the pager when output fits",
+  "kind": "new",
+  "subsystem": "click.termui.echo_via_pager",
+  "behaviour_today": "`echo_via_pager` always launches the pager, even for a two-line text. Users must decide themselves whether to page.",
+  "new_behaviour": "Add `echo_via_pager(..., auto=False)`. With `auto=True` and stdout a TTY, the text is split into lines and compared with the terminal height from `shutil.get_terminal_size()` (minus one for the prompt). If it fits, it is printed with `echo` and no pager runs. Otherwise it goes to the pager as before. For a generator or callable, items are buffered only up to height+1 lines. If the limit is exceeded, the already-buffered lines and the rest of the stream are handed to the pager without re-evaluating the generator. Non-TTY behaviour is unchanged.",
+  "demo_command": "python -c \"import click;click.echo_via_pager('a\\nb\\n', auto=True)\"",
+  "target_mistake": "Materialising the whole generator, which defeats streaming. Re-running the callable after peeking, so items are lost or duplicated. Counting wrapped visual lines inconsistently, or forgetting the trailing-newline edge case.",
+  "touched_symbols": [
+   "click.termui.echo_via_pager",
+   "click.termui.get_pager_file"
+  ],
+  "id": "r4-card-09"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r4-card-09-d8b520e03c1e.json"
+}

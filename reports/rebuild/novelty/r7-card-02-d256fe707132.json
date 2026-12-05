@@ -1,0 +1,39 @@
+{
+ "card_id": "r7-card-02",
+ "new_names": [
+  "unconsumed_input"
+ ],
+ "hits": {
+  "base": {},
+  "main": {},
+  "pulls": {},
+  "third": {}
+ },
+ "verdict": "novel",
+ "rejected": false,
+ "rank": 0,
+ "card": {
+  "title": "Result.unconsumed_input reports unread stdin",
+  "kind": "new",
+  "subsystem": "click.testing.CliRunner",
+  "behaviour_today": "CliRunner.invoke feeds `input` to the command through a text-wrapped BytesIO. Nothing tells the test whether the command read all of it, so a test that provides three answers to a command that only prompts twice passes silently.",
+  "new_behaviour": "`Result` gains an `unconsumed_input: str` attribute holding the portion of the supplied input that the command never read (decoded with the runner charset). It is the empty string when everything was consumed or when no input was given. Consumption is measured in characters or lines actually requested by the command, not by how far the underlying buffer was read ahead. For example, input 'a\\nb\\nc\\n' with a command that calls `input()` twice gives unconsumed_input == 'c\\n'.",
+  "demo_command": "python -c \"import click;from click.testing import CliRunner\n@click.command()\ndef c():\n    click.prompt('x'); click.prompt('y')\nr=CliRunner().invoke(c,input='a\\nb\\nc\\n'); print(repr(r.unconsumed_input))\"",
+  "target_mistake": "Using the raw BytesIO position after the run. TextIOWrapper reads ahead in chunks, so everything looks consumed. Also forgetting the input=None and file-like cases.",
+  "touched_symbols": [
+   "click.testing.CliRunner.invoke",
+   "click.testing.CliRunner.isolation",
+   "click.testing.Result.__init__",
+   "click.testing.EchoingStdin"
+  ],
+  "id": "r7-card-02"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r7-card-02-d256fe707132.json"
+}

@@ -1,0 +1,38 @@
+{
+ "card_id": "r2-card-20",
+ "new_names": [
+  "choice_menu"
+ ],
+ "hits": {
+  "base": {},
+  "main": {},
+  "pulls": {},
+  "third": {}
+ },
+ "verdict": "novel",
+ "rejected": false,
+ "rank": 0,
+ "card": {
+  "title": "Prompt choices selectable by number",
+  "kind": "new",
+  "subsystem": "click.termui.prompt",
+  "behaviour_today": "When prompt() gets a Choice type, the choices are shown as '(a, b, c)' and the user must type the exact name.",
+  "new_behaviour": "A new argument prompt(..., choice_menu=False). When True and the type is a Choice, the prompt first prints a numbered list ('1) a', '2) b', ...) to the same stream as the prompt, then accepts either a 1-based index or a choice name. Index and name resolve to the same original choice. An out-of-range number or a bad name is rejected with the usual invalid-choice error and re-prompts. If a choice's text is itself numeric (e.g. choices '1','2'), an exact name match takes precedence over an index. The default is displayed by name. Option(prompt=True, choice_menu=True) is passed through by Option.prompt_for_value.",
+  "demo_command": "python -c \"import click\nfrom click.testing import CliRunner\n@click.command()\n@click.option('--c', prompt=True, type=click.Choice(['red','green','blue']), choice_menu=True)\ndef f(c): click.echo(c)\nprint(CliRunner().invoke(f,input='9\\n2\\n').output)\"",
+  "target_mistake": "Treating a numeric string as an index even when it equals a numeric-named choice, using 0-based indices, or printing the menu to stdout when err=True is requested. Also not threading the flag through Option.",
+  "touched_symbols": [
+   "click.termui.prompt",
+   "click.core.Option.prompt_for_value",
+   "click.core.Option.__init__"
+  ],
+  "id": "r2-card-20"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r2-card-20-697f7ec5f7d4.json"
+}

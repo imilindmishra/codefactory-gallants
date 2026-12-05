@@ -1,0 +1,36 @@
+{
+ "card_id": "r2-card-19",
+ "new_names": [],
+ "hits": {
+  "base": {},
+  "main": {},
+  "pulls": {},
+  "third": {}
+ },
+ "verdict": "unverified",
+ "rejected": false,
+ "rank": 1,
+ "card": {
+  "title": "Option prompt re-asks when callback rejects the answer",
+  "kind": "change",
+  "subsystem": "click.core.Option",
+  "behaviour_today": "With prompt=True, only type conversion is retried. If the option's callback raises BadParameter on the prompted answer, the command aborts with a usage error instead of asking again.",
+  "new_behaviour": "When a value comes from the interactive prompt, a BadParameter raised by the option's callback is shown as 'Error: <message>' (to stderr, same style as conversion errors) and the prompt is asked again. The callback is invoked exactly once per accepted answer. Values from the command line or envvar still fail the whole command with a usage error. Other exception types still propagate.",
+  "demo_command": "python -c \"import click\nfrom click.testing import CliRunner\ndef cb(ctx,p,v):\n    if len(v)<3: raise click.BadParameter('too short')\n    click.echo('cb-ran'); return v\n@click.command()\n@click.option('--name', prompt=True, callback=cb)\ndef f(name): click.echo(name)\nr=CliRunner().invoke(f,input='ab\\nabcd\\n'); print(r.exit_code); print(r.output)\"",
+  "target_mistake": "Running the callback inside the prompt loop and then again in handle_parse_result, so it fires twice with side effects. Also catching BadParameter for non-prompt sources, writing the error to stdout, or retrying forever on EOF.",
+  "touched_symbols": [
+   "click.core.Option.prompt_for_value",
+   "click.core.Option.consume_value",
+   "click.core.Parameter.handle_parse_result"
+  ],
+  "id": "r2-card-19"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r2-card-19-df8b5a5f8a6d.json"
+}

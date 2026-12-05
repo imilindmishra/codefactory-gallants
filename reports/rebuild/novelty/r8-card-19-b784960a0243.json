@@ -1,0 +1,60 @@
+{
+ "card_id": "r8-card-19",
+ "new_names": [
+  "clamp",
+  "round_to"
+ ],
+ "hits": {
+  "base": {
+   "clamp": [
+    "docs/parameter-types.md:98: @click.option(\"--count\", type=click.IntRange(0, 20, clamp=True))",
+    "src/click/types.py:621: clamp: bool",
+    "src/click/types.py:629: clamp: bool",
+    "src/click/types.py:640: clamp: bool",
+    "src/click/types.py:648: clamp: bool = False,"
+   ]
+  },
+  "main": {
+   "clamp": [
+    "docs/parameter-types.md:98: @click.option(\"--count\", type=click.IntRange(0, 20, clamp=True))",
+    "src/click/types.py:600: clamp: bool",
+    "src/click/types.py:611: clamp: bool",
+    "src/click/types.py:619: clamp: bool = False,",
+    "src/click/types.py:625: self.clamp = clamp"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "clamp": [
+    "kdeldycke/click-extra/click_extra/cli.py:331: type=FloatRange(min=0, clamp=True),",
+    "kdeldycke/click-extra/tests/test_jobs.py:700: \"\"\"0 disables parallelism and negatives clamp: both run 1 job with a warning.\"\"\""
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "FloatRange round_to digits",
+  "kind": "new",
+  "subsystem": "click.types.FloatRange",
+  "behaviour_today": "FloatRange validates min/max but returns the float exactly as parsed. A value like 0.123456 stays unrounded.",
+  "new_behaviour": "FloatRange(min, max, ..., round_to=None). When set to an int N, the converted value is round(value, N). Rounding happens before the range check, so 0.999 with max=1.0, min_open/max_open semantics and round_to=2 is judged as 1.0. With clamp=True the clamped bound is returned unrounded-compatible (bounds are returned as-is). round_to must be an int >= 0, otherwise TypeError/ValueError at construction. to_info_dict includes `round_to`.",
+  "demo_command": "python -c \"import click\nfrom click.testing import CliRunner\n@click.command()\n@click.option('--x',type=click.FloatRange(0,1,max_open=True,round_to=2))\ndef c(x): click.echo(x)\nprint(CliRunner().invoke(c,['--x','0.999']).output)\"",
+  "target_mistake": "Rounding after the range check, which gives the wrong accept/reject outcome. Rounding the clamped bound or default values inconsistently. Omitting it from to_info_dict and repr.",
+  "touched_symbols": [
+   "click.types.FloatRange.__init__",
+   "click.types.FloatRange",
+   "click.types.ParamType.to_info_dict"
+  ],
+  "id": "r8-card-19"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r8-card-19-b784960a0243.json"
+}

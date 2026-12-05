@@ -1,0 +1,40 @@
+{
+ "card_id": "r5-card-07",
+ "new_names": [
+  "AnyOf"
+ ],
+ "hits": {
+  "base": {},
+  "main": {},
+  "pulls": {},
+  "third": {}
+ },
+ "verdict": "novel",
+ "rejected": false,
+ "rank": 0,
+ "card": {
+  "title": "AnyOf union parameter type",
+  "kind": "new",
+  "subsystem": "click.types.ParamType",
+  "behaviour_today": "A parameter has exactly one type. Accepting either an integer or a keyword such as 'auto' requires a custom ParamType or a FuncParamType hack.",
+  "new_behaviour": "Add `click.AnyOf(types)`, a ParamType that tries each member in order and returns the first successful conversion. If a member raises BadParameter, move on to the next. If all fail, raise \"<value!r> does not match any of: <metavar>\". The metavar is the members' metavars joined by '|', and `name` is 'any_of'. `shell_complete` returns the de-duplicated union of the members' completions, in order. `to_info_dict` lists the member infos. Members may be classes or instances and are normalized via `convert_type`.",
+  "demo_command": "python -c \"import click\\n@click.command()\\n@click.option('--jobs',type=click.AnyOf([click.INT,click.Choice(['auto'])]))\\ndef c(jobs): print(repr(jobs))\\nc(['--jobs','4'],standalone_mode=False); c(['--jobs','auto'],standalone_mode=False); c(['--jobs','x'])\"",
+  "target_mistake": "Catching all exceptions instead of BadParameter, or returning the string unchanged when no member matches. Another is returning completions from only the first member.",
+  "touched_symbols": [
+   "click.types.ParamType.convert",
+   "click.types.ParamType.get_metavar",
+   "click.types.ParamType.shell_complete",
+   "click.types.convert_type",
+   "click.types.ParamType.to_info_dict"
+  ],
+  "id": "r5-card-07"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r5-card-07-7f5fa4659d9a.json"
+}

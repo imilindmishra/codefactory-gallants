@@ -1,0 +1,71 @@
+{
+ "card_id": "r8-card-17",
+ "new_names": [
+  "case_sensitive",
+  "normalize"
+ ],
+ "hits": {
+  "base": {
+   "case_sensitive": [
+    "CHANGES.md:1023: - Respect `case_sensitive=False` when doing shell completion for",
+    "CHANGES.md:1236: - Add `case_sensitive=False` as an option to Choice. {issue}`569`",
+    "CHANGES.md:1305: - Add `case_sensitive=False` as an option to `Choice` types.",
+    "docs/parameter-types.md:26: the command line. Token normalization functions and `case_sensitive=False` can cause the two to be different but still",
+    "docs/parameter-types.md:43: type=click.Choice(HashType, case_sensitive=False))"
+   ]
+  },
+  "main": {
+   "case_sensitive": [
+    "CHANGES.md:1054: - Respect `case_sensitive=False` when doing shell completion for",
+    "CHANGES.md:1267: - Add `case_sensitive=False` as an option to Choice. {issue}`569`",
+    "CHANGES.md:1336: - Add `case_sensitive=False` as an option to `Choice` types.",
+    "docs/parameter-types.md:26: the command line. Token normalization functions and `case_sensitive=False` can cause the two to be different but still",
+    "docs/parameter-types.md:43: type=click.Choice(HashType, case_sensitive=False))"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "case_sensitive": [
+    "janluke/cloup/examples/manim/config.py:20: type=cloup.Choice([\"user\", \"cwd\"], case_sensitive=False),",
+    "janluke/cloup/examples/manim/render.py:36: case_sensitive=False,",
+    "janluke/cloup/examples/manim/render.py:92: type=cloup.Choice([\"png\", \"gif\", \"mp4\"], case_sensitive=False),",
+    "janluke/cloup/examples/manim/render.py:99: type=cloup.Choice([\"l\", \"m\", \"h\", \"p\", \"k\"], case_sensitive=False),",
+    "janluke/cloup/examples/manim/render.py:124: type=cloup.Choice([\"cairo\", \"opengl\", \"webgl\"], case_sensitive=False),"
+   ],
+   "normalize": [
+    "kdeldycke/click-extra/click_extra/config/schema.py:963: hint, strict=strict, normalize=do_normalize, warn_unknown=warn_unknown",
+    "kdeldycke/click-extra/click_extra/config/schema.py:976: normalize: bool = True,",
+    "kdeldycke/click-extra/click_extra/config/schema.py:1076: normalize: bool = True,",
+    "kdeldycke/click-extra/click_extra/config/schema.py:1115: :param normalize: If `False`, skip `normalize_config_keys` on",
+    "kdeldycke/click-extra/click_extra/config/schema.py:1127: normalize=normalize,"
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "Choice normalize callable for custom matching",
+  "kind": "new",
+  "subsystem": "click.types.Choice",
+  "behaviour_today": "Choice can only compare exactly or case-insensitively through case_sensitive=False. Treating `dry-run` and `dry_run` as equal needs a subclass overriding normalize_choice.",
+  "new_behaviour": "Choice(choices, case_sensitive=True, normalize=None) accepts a callable str->str applied to both the user's value and each choice before comparison (after case folding when case_sensitive=False). The returned value is always the original choice, not the normalised form. Shell completion uses the same normalisation for prefix matching. Choice.to_info_dict is unchanged, and the invalid-choice message still lists the original choices.",
+  "demo_command": "python -c \"import click\nfrom click.testing import CliRunner\n@click.command()\n@click.option('--m',type=click.Choice(['dry_run','real'],normalize=lambda s:s.replace('-','_')))\ndef c(m): click.echo(m)\nprint(CliRunner().invoke(c,['--m','dry-run']).output)\"",
+  "target_mistake": "Returning the normalised value instead of the original choice. Normalising only the input and not the choices. Ignoring it in shell_complete. Showing normalised names in the error message.",
+  "touched_symbols": [
+   "click.types.Choice.__init__",
+   "click.types.Choice.normalize_choice",
+   "click.types.Choice.convert",
+   "click.types.Choice.shell_complete"
+  ],
+  "id": "r8-card-17"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r8-card-17-3e6e5d06c8e7.json"
+}

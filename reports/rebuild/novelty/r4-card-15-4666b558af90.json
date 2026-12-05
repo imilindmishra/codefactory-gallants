@@ -1,0 +1,62 @@
+{
+ "card_id": "r4-card-15",
+ "new_names": [
+  "show_default"
+ ],
+ "hits": {
+  "base": {
+   "show_default": [
+    "CHANGES.md:310: - Show custom `show_default` string in prompts, matching the existing",
+    "CHANGES.md:462: - Do not display default values in prompts when `Option.show_default` is",
+    "CHANGES.md:675: - Single options boolean flags with `show_default=True` only show",
+    "CHANGES.md:684: - `Command.show_default` overrides `Context.show_default`, instead",
+    "CHANGES.md:873: - Help for boolean flags with `show_default=True` shows the flag"
+   ]
+  },
+  "main": {
+   "show_default": [
+    "CHANGES.md:341: - Show custom `show_default` string in prompts, matching the existing",
+    "CHANGES.md:493: - Do not display default values in prompts when `Option.show_default` is",
+    "CHANGES.md:706: - Single options boolean flags with `show_default=True` only show",
+    "CHANGES.md:715: - `Command.show_default` overrides `Context.show_default`, instead",
+    "CHANGES.md:904: - Help for boolean flags with `show_default=True` shows the flag"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "show_default": [
+    "janluke/cloup/src/cloup/_context.py:201: show_default: Possibly[bool] = MISSING,",
+    "janluke/cloup/src/cloup/_context.py:256: :param show_default: Show defaults for all options. If not set,",
+    "janluke/cloup/src/cloup/_context.py:258: option's ``show_default`` argument.",
+    "janluke/cloup/src/cloup/_params.py:76: show_default: bool | str | None",
+    "janluke/cloup/tests/test_typing.py:100: @cloup.option(\"--value\", type=(convert, cloup.INT), show_default=\"hex and int\")"
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "show_default for arguments in help",
+  "kind": "new",
+  "subsystem": "click.core.Argument",
+  "behaviour_today": "`Argument.__init__` forwards `show_default` to the base class, which ignores it. An optional argument's default never appears in the help rows of the Arguments section.",
+  "new_behaviour": "Add `Argument(..., show_default=None)`. When True (or a str, used as the display text), `Argument.get_help_record` appends \"[default: <value>]\" to the help text, in the same format as options, and an argument with no help text gets just the default tag. `Context.show_default=True` enables it for arguments that have a default as well. `None`/`False` defaults never show. Arguments without a help text are still omitted from the section unless a default is shown.",
+  "demo_command": "python -c \"import click\n@click.command()\n@click.argument('mode',default='fast',show_default=True,help='Run mode.')\ndef c(mode): pass\nc(['--help'])\"",
+  "target_mistake": "Showing the default for required arguments, or formatting the default differently from options (for example repr instead of the option style). Forgetting that the section is only printed when at least one argument has help.",
+  "touched_symbols": [
+   "click.core.Argument.__init__",
+   "click.core.Argument.get_help_record",
+   "click.core.Command.format_arguments"
+  ],
+  "id": "r4-card-15"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r4-card-15-4666b558af90.json"
+}

@@ -1,0 +1,40 @@
+{
+ "card_id": "r4-card-08",
+ "new_names": [
+  "leave"
+ ],
+ "hits": {
+  "base": {},
+  "main": {},
+  "pulls": {},
+  "third": {
+   "leave": [
+    "janluke/cloup/examples/manim/render.py:152: type=cloup.Choice([\"display\", \"leave\", \"none\"], case_sensitive=False),"
+   ]
+  }
+ },
+ "verdict": "third_party",
+ "rejected": false,
+ "rank": 2,
+ "card": {
+  "title": "progressbar leave=False clears the bar on completion",
+  "kind": "new",
+  "subsystem": "click.termui.progressbar",
+  "behaviour_today": "When a progress bar finishes, its final line stays on screen and a newline is written.",
+  "new_behaviour": "Add `leave=True` to `progressbar()`. With `leave=False`, on exit the bar line is erased by writing a carriage return, spaces covering the last rendered width, and a carriage return, and no trailing newline is emitted. With `leave=True` behaviour is unchanged. When output is not a TTY or the bar is hidden, nothing extra is written either way. An exception inside the `with` block still cleans up the line.",
+  "demo_command": "python -c \"import click\nwith click.progressbar(range(3),leave=False,file=open('/dev/stdout','w')) as b:\n  [None for _ in b]\"",
+  "target_mistake": "Erasing with a fixed width instead of the last rendered line length. Emitting a newline anyway. Skipping the cleanup when the loop raises, or writing escape codes to a non-TTY.",
+  "touched_symbols": [
+   "click.termui.progressbar"
+  ],
+  "id": "r4-card-08"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r4-card-08-638a0ff13ba2.json"
+}

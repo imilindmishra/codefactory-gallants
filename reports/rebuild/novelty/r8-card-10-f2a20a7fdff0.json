@@ -1,0 +1,77 @@
+{
+ "card_id": "r8-card-10",
+ "new_names": [
+  "dir_okay",
+  "mkdir"
+ ],
+ "hits": {
+  "base": {
+   "dir_okay": [
+    "docs/handling-files.md:53: - `file_okay` and `dir_okay` allow specifying whether files/directories are accepted.",
+    "examples/aliases/aliases.py:92: type=click.Path(exists=True, dir_okay=False),",
+    "examples/aliases/aliases.py:137: \"--config_file\", type=click.Path(exists=True, dir_okay=False), default=\"aliases.ini\"",
+    "src/click/types.py:1053: dir_okay: bool",
+    "src/click/types.py:1068: :param dir_okay: Allow a directory as a value."
+   ],
+   "mkdir": [
+    "tests/test_basic.py:446: example.mkdir()",
+    "tests/test_basic.py:465: non_lazy.mkdir()",
+    "tests/test_basic.py:479: test_dir.mkdir()",
+    "tests/test_types/test_Path.py:63: test_dir.mkdir()",
+    "tests/test_types/test_Path.py:107: path.mkdir()"
+   ]
+  },
+  "main": {
+   "dir_okay": [
+    "docs/handling-files.md:56: - `file_okay` and `dir_okay` allow specifying whether files/directories are accepted.",
+    "examples/aliases/aliases.py:92: type=click.Path(exists=True, dir_okay=False),",
+    "examples/aliases/aliases.py:137: \"--config_file\", type=click.Path(exists=True, dir_okay=False), default=\"aliases.ini\"",
+    "src/click/types.py:1024: dir_okay: bool",
+    "src/click/types.py:1039: :param dir_okay: Allow a directory as a value."
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "dir_okay": [
+    "janluke/cloup/CHANGELOG.rst:123: - ``cloup.file_path`` (``dir_okay=False``)",
+    "janluke/cloup/src/cloup/types.py:16: dir_okay: bool = True,",
+    "janluke/cloup/src/cloup/types.py:53: ``dir_okay=False, path_type=pathlib.Path``.\"\"\"",
+    "janluke/cloup/src/cloup/types.py:54: return click.Path(**locals(), dir_okay=False)",
+    "janluke/cloup/tests/test_types.py:19: assert p.dir_okay"
+   ],
+   "mkdir": [
+    "janluke/cloup/tests/test_i18n.py:24: path.parent.mkdir(parents=True)",
+    "kdeldycke/click-extra/click_extra/bug_report.py:347: folder.mkdir(parents=True, exist_ok=True)",
+    "kdeldycke/click-extra/click_extra/carapace.py:721: path.parent.mkdir(parents=True, exist_ok=True)",
+    "kdeldycke/click-extra/click_extra/command_doc.py:1251: target.mkdir(parents=True, exist_ok=True)",
+    "kdeldycke/click-extra/click_extra/mkdocs.py:187: css_path.parent.mkdir(parents=True, exist_ok=True)"
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "Path(mkdir=True) creates directory on conversion",
+  "kind": "new",
+  "subsystem": "click.types.Path",
+  "behaviour_today": "Path(exists=True, file_okay=False) rejects a missing directory. Creating one is left to the callback.",
+  "new_behaviour": "Path(mkdir=True) creates the directory (with parents) when the value does not exist, then validates as usual. mkdir=True requires dir_okay=True and is incompatible with file_okay-only use. It is skipped during resilient parsing and shell completion, and for '-' when allow_dash is set. If the path exists as a file, it fails with the normal 'is a file' error. A creation failure (OSError) becomes a BadParameter. to_info_dict includes `mkdir`.",
+  "demo_command": "python -c \"import click,os,tempfile\nfrom click.testing import CliRunner\nd=os.path.join(tempfile.mkdtemp(),'a','b')\n@click.command()\n@click.argument('p',type=click.Path(file_okay=False,mkdir=True))\ndef c(p): click.echo(os.path.isdir(p))\nprint(CliRunner().invoke(c,[d]).output)\"",
+  "target_mistake": "Creating the directory during completion or --help/resilient parsing. Using os.mkdir without parents. Creating a directory at a path that already exists as a file. Omitting the OSError wrapping.",
+  "touched_symbols": [
+   "click.types.Path.__init__",
+   "click.types.Path.convert",
+   "click.types.Path.to_info_dict"
+  ],
+  "id": "r8-card-10"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r8-card-10-f2a20a7fdff0.json"
+}

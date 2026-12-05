@@ -1,0 +1,35 @@
+{
+ "card_id": "r4-card-04",
+ "new_names": [],
+ "hits": {
+  "base": {},
+  "main": {},
+  "pulls": {},
+  "third": {}
+ },
+ "verdict": "unverified",
+ "rejected": false,
+ "rank": 1,
+ "card": {
+  "title": "Abort with a custom message",
+  "kind": "change",
+  "subsystem": "click.exceptions.Abort",
+  "behaviour_today": "`Abort` takes no meaningful message. `Command.main` always prints \"Aborted!\" to stderr and exits 1, so `raise click.Abort('Cancelled by user')` still prints 'Aborted!'.",
+  "new_behaviour": "When `Abort` is raised with a non-empty first argument, `Command.main` in standalone mode prints that message to stderr instead of 'Aborted!', still followed by a newline and exit code 1. `Abort()` with no args keeps printing 'Aborted!'. `ctx.abort()` is unchanged. Keyboard interrupt and EOF handling still print 'Aborted!'. In non-standalone mode the exception is re-raised unchanged.",
+  "demo_command": "python -c \"import click\n@click.command()\ndef c(): raise click.Abort('Cancelled by user')\nc()\"",
+  "target_mistake": "Printing the message to stdout, or the same message in both places. Changing the KeyboardInterrupt path as well. Returning exit code 130, or leaving `str(exc)` empty for the default case so the empty message is printed.",
+  "touched_symbols": [
+   "click.exceptions.Abort",
+   "click.core.Command.main"
+  ],
+  "id": "r4-card-04"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r4-card-04-b9e61f472a8b.json"
+}

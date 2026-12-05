@@ -1,0 +1,1039 @@
+[
+ {
+  "card_id": "proposal-1-1",
+  "ok": false,
+  "reasons": [
+   "unknown symbols: ['click.core.Option.get_usage_pieces']"
+  ],
+  "runner": "live",
+  "stage": "valid_card"
+ },
+ {
+  "card_id": "card-02",
+  "novelty_file": "card-02-36824cc67e82.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['case_sensitive', 'deprecated'], 'main': ['case_sensitive', 'deprecated'], 'third': ['case_sensitive', 'deprecated']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "card-03",
+  "novelty_file": "card-03-e86564763d73.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['allow_dash'], 'main': ['allow_dash'], 'third': ['allow_dash']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "card-05",
+  "novelty_file": "card-05-c15e18831f65.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['terminal_width'], 'main': ['terminal_width'], 'third': ['terminal_width']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "card-07",
+  "novelty_file": "card-07-dcc387d1c728.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['multiple'], 'main': ['multiple'], 'third': ['multiple']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "card-09",
+  "novelty_file": "card-09-035c9888514c.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['case_sensitive'], 'main': ['case_sensitive'], 'third': ['case_sensitive']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "card-10",
+  "novelty_file": "card-10-303e0f17ed6d.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['clamp'], 'main': ['clamp'], 'third': ['clamp']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "card-12",
+  "novelty_file": "card-12-cec729d8f0d3.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['allow_dash', 'exists'], 'main': ['allow_dash', 'exists'], 'third': ['allow_dash', 'exists']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "card-13",
+  "novelty_file": "card-13-21151d8eb958.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['kind'], 'main': ['kind'], 'third': ['kind']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "card-14",
+  "novelty_file": "card-14-4df6d24dd392.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['expose_value'], 'main': ['expose_value'], 'third': ['expose_value']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "card-15",
+  "novelty_file": "card-15-b763003d614f.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['color', 'link'], 'main': ['color'], 'third': ['color', 'link']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "card-16",
+  "novelty_file": "card-16-6bc03ed4bc6d.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['requires'], 'main': ['requires'], 'third': ['requires']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "card-17",
+  "novelty_file": "card-17-1c7ecb16869d.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['context_settings'], 'main': ['context_settings'], 'third': ['context_settings']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "card-19",
+  "novelty_file": "card-19-6ac0a0cb3fa5.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['multiple', 'names'], 'main': ['multiple', 'names'], 'third': ['multiple', 'names']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "card-20",
+  "novelty_file": "card-20-9a897dad3290.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['color'], 'main': ['color'], 'third': ['color']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "proposal-2-1",
+  "ok": false,
+  "reasons": [
+   "excluded idea: ['duration']"
+  ],
+  "runner": "live",
+  "stage": "valid_card"
+ },
+ {
+  "card_id": "r2-card-03",
+  "novelty_file": "r2-card-03-1198bb8e264b.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['case_sensitive'], 'main': ['case_sensitive'], 'third': ['case_sensitive']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r2-card-04",
+  "novelty_file": "r2-card-04-3174e5fe4954.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['case_sensitive'], 'main': ['case_sensitive'], 'third': ['case_sensitive']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r2-card-05",
+  "novelty_file": "r2-card-05-a072c6fecf79.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['allow_dash'], 'main': ['allow_dash'], 'third': ['allow_dash', 'base_dir']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r2-card-06",
+  "novelty_file": "r2-card-06-92db1814c90d.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['expanduser', 'expandvars'], 'main': ['expanduser', 'expandvars'], 'third': ['expanduser']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r2-card-10",
+  "novelty_file": "r2-card-10-cb03b94e50a1.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['case_sensitive', 'multiple'], 'main': ['case_sensitive', 'multiple'], 'third': ['case_sensitive', 'multiple']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r2-card-13",
+  "novelty_file": "r2-card-13-1cc2c69013b3.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['standalone_mode'], 'main': ['standalone_mode'], 'third': ['standalone_mode']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r2-card-16",
+  "novelty_file": "r2-card-16-de3e56498b0d.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['version'], 'main': ['version'], 'third': ['version']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r2-card-17",
+  "novelty_file": "r2-card-17-ae221567264c.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['formats'], 'main': ['formats'], 'third': ['formats']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r2-card-18",
+  "novelty_file": "r2-card-18-2296ba1baeae.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['strict'], 'main': ['strict'], 'third': ['strict']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "proposal-3-1",
+  "ok": false,
+  "reasons": [
+   "excluded idea: ['duration']"
+  ],
+  "runner": "live",
+  "stage": "valid_card"
+ },
+ {
+  "card_id": "r3-card-02",
+  "novelty_file": "r3-card-02-a2f813642459.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['multiple'], 'main': ['multiple'], 'third': ['multiple']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r3-card-03",
+  "novelty_file": "r3-card-03-7870d3805374.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['show_choices', 'show_default'], 'main': ['show_choices', 'show_default'], 'third': ['show_choices', 'show_default']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r3-card-05",
+  "novelty_file": "r3-card-05-d8cfe837d233.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['max_length'], 'main': ['max_length']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r3-card-06",
+  "novelty_file": "r3-card-06-892913278177.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['confirmation_prompt', 'hide_input'], 'main': ['confirmation_prompt', 'hide_input'], 'third': ['allow_empty', 'confirmation_prompt', 'hide_input']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r3-card-08",
+  "novelty_file": "r3-card-08-90dc3a267d6a.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['allow_dash', 'resolve_path'], 'main': ['allow_dash', 'resolve_path'], 'third': ['allow_dash', 'resolve_path']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r3-card-09",
+  "novelty_file": "r3-card-09-ec443e10c02e.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['base', 'to_info_dict'], 'main': ['base', 'to_info_dict'], 'third': ['base', 'to_info_dict']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r3-card-10",
+  "novelty_file": "r3-card-10-bd55cc9f5c07.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['count', 'expose_value', 'param_decls'], 'main': ['count', 'expose_value', 'param_decls'], 'third': ['count', 'expose_value', 'param_decls', 'verbose_option']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r3-card-11",
+  "novelty_file": "r3-card-11-8bb01b59a8ce.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['ensure', 'required'], 'main': ['ensure', 'required'], 'third': ['required']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r3-card-13",
+  "novelty_file": "r3-card-13-488f2d58493d.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['is_flag'], 'main': ['is_flag'], 'third': ['is_flag']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r3-card-16",
+  "novelty_file": "r3-card-16-749078728468.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['show_default'], 'main': ['show_default'], 'third': ['show_default']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r3-card-18",
+  "novelty_file": "r3-card-18-ac4dd47ffecc.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['is_flag'], 'main': ['is_flag'], 'third': ['is_flag']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r3-card-19",
+  "novelty_file": "r3-card-19-5f818dbee8e6.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['bar_template'], 'main': ['bar_template']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r3-card-20",
+  "novelty_file": "r3-card-20-6e0780d02eac.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['param'], 'main': ['param'], 'third': ['param']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r4-card-01",
+  "novelty_file": "r4-card-01-e3d541cb5123.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['binary', 'to_info_dict'], 'main': ['binary', 'to_info_dict'], 'third': ['binary', 'to_info_dict']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r4-card-02",
+  "novelty_file": "r4-card-02-47534b1b3302.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['flags', 'group'], 'main': ['flags', 'group'], 'third': ['flags', 'group']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r4-card-03",
+  "novelty_file": "r4-card-03-68fded563236.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['allow_dash', 'resolve_path', 'writable'], 'main': ['allow_dash', 'resolve_path', 'writable'], 'third': ['allow_dash', 'resolve_path', 'writable']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r4-card-05",
+  "novelty_file": "r4-card-05-4487d04b444b.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['color'], 'main': ['color'], 'third': ['color']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r4-card-06",
+  "novelty_file": "r4-card-06-ad7211d16f9d.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['width'], 'main': ['width'], 'third': ['width', 'wrap']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r4-card-07",
+  "novelty_file": "r4-card-07-5684fb549376.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['hide_input', 'mask'], 'main': ['hide_input', 'mask'], 'third': ['hide_input']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r4-card-09",
+  "novelty_file": "r4-card-09-d8b520e03c1e.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['auto', 'get_terminal_size'], 'main': ['auto', 'get_terminal_size'], 'third': ['auto', 'get_terminal_size']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r4-card-11",
+  "novelty_file": "r4-card-11-d28f8abafb5b.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['files', 'temp_dir'], 'main': ['files', 'temp_dir'], 'third': ['files', 'temp_dir']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r4-card-13",
+  "novelty_file": "r4-card-13-42d161608eab.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['call', 'show_default'], 'main': ['call', 'show_default'], 'third': ['call', 'show_default']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r4-card-14",
+  "novelty_file": "r4-card-14-12341bf2db07.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['color', 'param_decls'], 'main': ['color', 'param_decls'], 'third': ['color', 'color_option', 'param_decls']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r4-card-15",
+  "novelty_file": "r4-card-15-4666b558af90.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['show_default'], 'main': ['show_default'], 'third': ['show_default']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r4-card-17",
+  "novelty_file": "r4-card-17-e5526329a297.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['call'], 'main': ['call'], 'third': ['call']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r4-card-18",
+  "novelty_file": "r4-card-18-fc0de9d11b9a.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['default_map', 'dir_okay', 'exists', 'loader', 'param_decls'], 'main': ['default_map', 'dir_okay', 'exists', 'loader', 'param_decls'], 'third': ['config_option', 'default_map', 'dir_okay', 'exists', 'loader', 'param_decls']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r4-card-19",
+  "novelty_file": "r4-card-19-f0fae92459ce.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['preserve_paragraphs'], 'main': ['preserve_paragraphs'], 'third': ['preserve_paragraphs']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r4-card-20",
+  "novelty_file": "r4-card-20-674c2aa96183.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['command_path', 'usage'], 'main': ['command_path', 'usage'], 'third': ['command_path', 'usage']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "proposal-5-1",
+  "ok": false,
+  "reasons": [
+   "excluded idea: ['duration']"
+  ],
+  "runner": "live",
+  "stage": "valid_card"
+ },
+ {
+  "card_id": "r5-card-01",
+  "novelty_file": "r5-card-01-a56c03b4bef5.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['import_path', 'short_help'], 'main': ['import_path', 'short_help'], 'third': ['import_path', 'short_help']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r5-card-02",
+  "novelty_file": "r5-card-02-4dafb556b091.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['category', 'list_commands'], 'main': ['list_commands'], 'third': ['category', 'list_commands']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r5-card-05",
+  "novelty_file": "r5-card-05-294f70284f65.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['multiple'], 'main': ['multiple'], 'third': ['multiple']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r5-card-06",
+  "novelty_file": "r5-card-06-70a2eecba1ed.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['bold'], 'main': ['bold'], 'third': ['bold']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r5-card-10",
+  "novelty_file": "r5-card-10-890aab64867a.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['allow_dash'], 'main': ['allow_dash'], 'third': ['allow_dash']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r5-card-11",
+  "novelty_file": "r5-card-11-27b95f568dfe.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['strip', 'to_info_dict'], 'main': ['strip', 'to_info_dict'], 'third': ['strip', 'to_info_dict']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r5-card-12",
+  "novelty_file": "r5-card-12-4a9fe068af00.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['multiple'], 'main': ['multiple'], 'third': ['multiple']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r5-card-13",
+  "novelty_file": "r5-card-13-5896c1ea070b.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['nargs'], 'main': ['nargs'], 'third': ['nargs']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r5-card-14",
+  "novelty_file": "r5-card-14-0aa3784f8ca1.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['param', 'param_hint'], 'main': ['param', 'param_hint'], 'third': ['param', 'param_hint']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r5-card-15",
+  "novelty_file": "r5-card-15-9c88ad0cf151.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['exit_code'], 'main': ['exit_code'], 'third': ['exit_code']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r5-card-16",
+  "novelty_file": "r5-card-16-aa27080eddb4.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['update_min_steps'], 'main': ['update_min_steps'], 'third': ['update_min_steps']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r5-card-17",
+  "novelty_file": "r5-card-17-14768797f120.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['PathLike', 'shorten'], 'main': ['PathLike', 'shorten'], 'third': ['PathLike', 'relative_to', 'shorten']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r5-card-18",
+  "novelty_file": "r5-card-18-779a0547efa2.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['case_sensitive', 'multiple', 'nargs', 'normalize_choice'], 'main': ['case_sensitive', 'multiple', 'nargs', 'normalize_choice'], 'third': ['case_sensitive', 'multiple', 'nargs', 'normalize_choice']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r6-card-03",
+  "novelty_file": "r6-card-03-1dca9db01ec1.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['PathLike'], 'main': ['PathLike'], 'third': ['PathLike']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r6-card-06",
+  "novelty_file": "r6-card-06-11d2f957e6bb.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['multiple'], 'main': ['multiple'], 'third': ['multiple', 'separator']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r6-card-07",
+  "novelty_file": "r6-card-07-bf014324436e.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['exists'], 'main': ['exists'], 'third': ['exists']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r6-card-08",
+  "novelty_file": "r6-card-08-27c26a099c9b.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['count'], 'main': ['count'], 'third': ['count']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r6-card-09",
+  "novelty_file": "r6-card-09-e9f2f094f2ee.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['default', 'show_default'], 'main': ['default', 'show_default'], 'third': ['default', 'show_default']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r6-card-11",
+  "novelty_file": "r6-card-11-bb6c89450de9.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['invoked_subcommand', 'invoked_subcommands'], 'main': ['invoked_subcommand', 'invoked_subcommands']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r6-card-12",
+  "novelty_file": "r6-card-12-06baf4ded11a.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['default_map'], 'main': ['default_map'], 'third': ['default_map']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r6-card-15",
+  "novelty_file": "r6-card-15-933a3f8c575b.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['color'], 'main': ['color'], 'third': ['color']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r6-card-17",
+  "novelty_file": "r6-card-17-12a01576afd3.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['expose_value', 'pass_context', 'pass_obj'], 'main': ['expose_value', 'pass_context', 'pass_obj'], 'third': ['SimpleNamespace', 'expose_value', 'pass_context', 'pass_obj']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r6-card-20",
+  "novelty_file": "r6-card-20-2ff4d3375a6c.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['hint'], 'main': ['hint'], 'third': ['hint']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r7-card-03",
+  "novelty_file": "r7-card-03-b9568f37b963.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['standalone_mode'], 'main': ['standalone_mode'], 'third': ['standalone_mode']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r7-card-05",
+  "novelty_file": "r7-card-05-7860d0eaf93a.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['token_normalize_func'], 'main': ['token_normalize_func'], 'third': ['token_normalize_func']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r7-card-07",
+  "novelty_file": "r7-card-07-1956afd4c36a.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['default', 'path_type'], 'main': ['default', 'path_type'], 'third': ['default', 'path_type']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r7-card-08",
+  "novelty_file": "r7-card-08-8ae4af610d9d.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['clamp'], 'main': ['clamp'], 'third': ['clamp']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r7-card-09",
+  "novelty_file": "r7-card-09-36f387cc9573.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['absolute', 'allow_dash', 'path_type', 'resolve_path'], 'main': ['absolute', 'allow_dash', 'path_type', 'resolve_path'], 'third': ['absolute', 'allow_dash', 'path_type', 'resolve_path']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r7-card-10",
+  "novelty_file": "r7-card-10-c9a54d94036c.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['recursive'], 'main': ['recursive'], 'third': ['recursive']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r7-card-11",
+  "novelty_file": "r7-card-11-6f567c6a8075.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['confirmation_option'], 'main': ['confirmation_option'], 'third': ['confirmation_option']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r7-card-13",
+  "novelty_file": "r7-card-13-b13e142fa982.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['hide_input'], 'main': ['hide_input'], 'third': ['hide_input']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r7-card-14",
+  "novelty_file": "r7-card-14-c1e7e3876845.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['nargs'], 'main': ['nargs'], 'third': ['nargs']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r7-card-16",
+  "novelty_file": "r7-card-16-427c0b937892.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['prog_name'], 'main': ['prog_name'], 'third': ['prog_name']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r7-card-17",
+  "novelty_file": "r7-card-17-7ce37effd226.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['convert_type', 'metavar'], 'main': ['convert_type', 'metavar'], 'third': ['convert_type', 'metavar']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r7-card-18",
+  "novelty_file": "r7-card-18-491a0ebd9ebe.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['commands', 'name'], 'main': ['commands', 'name'], 'third': ['commands', 'name']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r7-card-20",
+  "novelty_file": "r7-card-20-ffe903e01815.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['color', 'flag', 'is_flag'], 'main': ['color', 'flag', 'is_flag'], 'third': ['color', 'flag', 'is_flag']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r8-card-01",
+  "novelty_file": "r8-card-01-d114d6ba826c.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['multiple'], 'main': ['multiple'], 'third': ['multiple']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r8-card-06",
+  "novelty_file": "r8-card-06-596444940039.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['strict', 'version'], 'main': ['strict', 'version'], 'third': ['network', 'strict', 'version']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r8-card-08",
+  "novelty_file": "r8-card-08-1f5419e37041.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['width'], 'main': ['width'], 'third': ['width']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r8-card-10",
+  "novelty_file": "r8-card-10-f2a20a7fdff0.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['dir_okay', 'mkdir'], 'main': ['dir_okay'], 'third': ['dir_okay', 'mkdir']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r8-card-11",
+  "novelty_file": "r8-card-11-0089a5fe3a64.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['count'], 'main': ['count'], 'third': ['count']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r8-card-12",
+  "novelty_file": "r8-card-12-9775dfe52386.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['mode'], 'main': ['mode'], 'third': ['create', 'mode']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r8-card-13",
+  "novelty_file": "r8-card-13-03564bc6d098.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['PathLike', 'quote', 'shorten'], 'main': ['PathLike', 'quote', 'shorten'], 'third': ['PathLike', 'quote', 'shorten']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r8-card-16",
+  "novelty_file": "r8-card-16-98b9456fc554.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['chain'], 'main': ['chain'], 'third': ['chain']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r8-card-17",
+  "novelty_file": "r8-card-17-3e6e5d06c8e7.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['case_sensitive'], 'main': ['case_sensitive'], 'third': ['case_sensitive', 'normalize']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r8-card-18",
+  "novelty_file": "r8-card-18-d7eda57aabed.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['nargs', 'required', 'stdin'], 'main': ['nargs', 'required', 'stdin'], 'third': ['nargs', 'required', 'stdin']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "r8-card-19",
+  "novelty_file": "r8-card-19-b784960a0243.json",
+  "ok": false,
+  "reasons": [
+   "upstream hit: {'base': ['clamp'], 'main': ['clamp'], 'third': ['clamp']}"
+  ],
+  "runner": "live",
+  "stage": "novel"
+ },
+ {
+  "card_id": "card-04",
+  "ok": false,
+  "reasons": [
+   "selection already has 5 tasks",
+   "touches ['src/click/core.py::Command'] like callable-help-text-evaluated-lazily (same subsystem in code)",
+   "touches ['src/click/core.py::Context'] like show-full-help-page-on-usage-errors (same subsystem in code)"
+  ],
+  "runner": "live",
+  "stage": "selected"
+ },
+ {
+  "card_id": "card-08",
+  "ok": false,
+  "reasons": [
+   "subsystem 'click.core.Group' is taken by duplicate-command-name-detection-in-group",
+   "touches ['src/click/core.py::Group'] like duplicate-command-name-detection-in-group (same subsystem in code)"
+  ],
+  "runner": "live",
+  "stage": "selected"
+ }
+]

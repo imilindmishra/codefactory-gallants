@@ -1,0 +1,86 @@
+{
+ "card_id": "r3-card-06",
+ "new_names": [
+  "allow_empty",
+  "confirmation_prompt",
+  "hide_input"
+ ],
+ "hits": {
+  "base": {
+   "confirmation_prompt": [
+    "CHANGES.md:704: `confirmation_prompt=True` and `default=\"\"`. {issue}`2157`",
+    "CHANGES.md:1045: - `confirmation_prompt` can be set to a custom string. {issue}`723`",
+    "docs/option-decorators.md:27: confirmation_prompt=True",
+    "src/click/core.py:2911: :param confirmation_prompt: Prompt a second time to confirm the",
+    "src/click/core.py:2966: confirmation_prompt: bool | str"
+   ],
+   "hide_input": [
+    "CHANGES.md:248: `hide_input=True` fails validation, instead of always showing a",
+    "CHANGES.md:838: - If validation fails for a prompt with `hide_input=True`, the value",
+    "CHANGES.md:1466: - `prompt(hide_input=True)` now prints a newline on `^C`.",
+    "docs/option-decorators.md:26: \"--password\", prompt=True, hide_input=True,",
+    "src/click/core.py:2917: :param hide_input: If this is ``True`` then the input on the prompt"
+   ]
+  },
+  "main": {
+   "confirmation_prompt": [
+    "CHANGES.md:735: `confirmation_prompt=True` and `default=\"\"`. {issue}`2157`",
+    "CHANGES.md:1076: - `confirmation_prompt` can be set to a custom string. {issue}`723`",
+    "docs/option-decorators.md:27: confirmation_prompt=True",
+    "src/click/core.py:3061: :param confirmation_prompt: Prompt a second time to confirm the",
+    "src/click/core.py:3116: confirmation_prompt: bool | str"
+   ],
+   "hide_input": [
+    "CHANGES.md:279: `hide_input=True` fails validation, instead of always showing a",
+    "CHANGES.md:869: - If validation fails for a prompt with `hide_input=True`, the value",
+    "CHANGES.md:1497: - `prompt(hide_input=True)` now prints a newline on `^C`.",
+    "docs/option-decorators.md:26: \"--password\", prompt=True, hide_input=True,",
+    "src/click/core.py:3067: :param hide_input: If this is ``True`` then the input on the prompt"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "allow_empty": [
+    "kdeldycke/click-extra/click_extra/version_facts.py:131: allow_empty: bool = False,",
+    "kdeldycke/click-extra/click_extra/version_facts.py:145: `allow_empty` to keep the empty string, which some commands use",
+    "kdeldycke/click-extra/click_extra/version_facts.py:175: if output or allow_empty:",
+    "kdeldycke/click-extra/click_extra/version_facts.py:188: run with `allow_empty` to tell it apart from a failure.",
+    "kdeldycke/click-extra/click_extra/version_facts.py:190: status = run_git(\"status\", \"--porcelain\", cwd=cwd, allow_empty=True)"
+   ],
+   "confirmation_prompt": [
+    "janluke/cloup/src/cloup/_params.py:85: confirmation_prompt: bool | str",
+    "kdeldycke/click-extra/changelog.md:251: - Fix `--params` drawing a cross for a custom `confirmation_prompt` string, and the grammar of its warning on a plain Click command.",
+    "kdeldycke/click-extra/click_extra/show_params.py:100: `nargs`, `prompt`, and `confirmation_prompt`.",
+    "kdeldycke/click-extra/click_extra/show_params.py:103: `flag_value`, `is_bool_flag`, `prompt`, `confirmation_prompt`)",
+    "kdeldycke/click-extra/click_extra/show_params.py:125: confirmation_prompt = getattr(param, \"confirmation_prompt\", None)"
+   ],
+   "hide_input": [
+    "janluke/cloup/src/cloup/_params.py:87: hide_input: bool"
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "prompt allow_empty",
+  "kind": "new",
+  "subsystem": "click.termui.prompt",
+  "behaviour_today": "With no default, an empty answer makes `prompt()` re-ask forever. The only way to accept an empty string is `default=''`, which is a workaround.",
+  "new_behaviour": "Add `allow_empty: bool = False` to `prompt()`. When True and there is no default, empty input returns '' for str types, passed through the type's conversion. For types that cannot convert '', such as int, it returns None rather than failing. With `hide_input` and `confirmation_prompt`, two empty answers count as matching. The prompt text does not change, and no default is displayed.",
+  "demo_command": "echo '' | python -c \"import click;print(repr(click.prompt('x', allow_empty=True)))\"",
+  "target_mistake": "Implementing it as `default=''`, which shows `[]` in the prompt and changes the confirmation flow. Or returning '' for int types and crashing in conversion.",
+  "touched_symbols": [
+   "click.termui.prompt"
+  ],
+  "id": "r3-card-06"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r3-card-06-892913278177.json"
+}

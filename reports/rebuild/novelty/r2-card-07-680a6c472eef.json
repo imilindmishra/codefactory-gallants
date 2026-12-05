@@ -1,0 +1,34 @@
+{
+ "card_id": "r2-card-07",
+ "new_names": [],
+ "hits": {
+  "base": {},
+  "main": {},
+  "pulls": {},
+  "third": {}
+ },
+ "verdict": "unverified",
+ "rejected": false,
+ "rank": 1,
+ "card": {
+  "title": "Hex colour strings in style()",
+  "kind": "new",
+  "subsystem": "click.termui.style",
+  "behaviour_today": "style(fg=...) accepts colour names, ints 0-255 and (r,g,b) tuples. fg='#ff8800' raises TypeError (unknown color).",
+  "new_behaviour": "fg and bg accept '#rrggbb' and '#rgb' strings, case-insensitive. They are converted to the same 24-bit sequence as the equivalent RGB tuple, e.g. style('x', fg='#f80') == style('x', fg=(255,136,0)). '#rgb' expands each digit by doubling it. Malformed hex ('#12', '#gggggg', '#1234567') raises TypeError with the existing 'Unknown color' style message. Named colours are unaffected.",
+  "demo_command": "python -c \"import click; print(repr(click.style('x', fg='#f80', bg='#00FF00')), click.style('x', fg='#f80')==click.style('x', fg=(255,136,0)))\"",
+  "target_mistake": "Mishandling the 3-digit shorthand (not doubling digits, or reading '#f80' as 0xf80), accepting uppercase only, or letting a bad hex silently produce wrong colours instead of an error.",
+  "touched_symbols": [
+   "click.termui.style"
+  ],
+  "id": "r2-card-07"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r2-card-07-680a6c472eef.json"
+}

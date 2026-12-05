@@ -1,0 +1,36 @@
+{
+ "card_id": "r2-card-08",
+ "new_names": [
+  "show_rate"
+ ],
+ "hits": {
+  "base": {},
+  "main": {},
+  "pulls": {},
+  "third": {}
+ },
+ "verdict": "novel",
+ "rejected": false,
+ "rank": 0,
+ "card": {
+  "title": "Progress bar show_rate",
+  "kind": "new",
+  "subsystem": "click.termui.progressbar",
+  "behaviour_today": "The bar's info section can show position, percent and ETA but never the throughput.",
+  "new_behaviour": "progressbar(..., show_rate=False). When True, the info section includes the average rate as '12.3 it/s' (or '2.1 s/it' when rate < 1 item/s), placed after position and before ETA, joined by info_sep. Rate is items completed divided by elapsed seconds. Before any time has elapsed or any item completed the segment is empty (no ZeroDivisionError and no 'inf'). The rate is also exposed to custom bar_template via a %(rate)s field. Hidden bars print nothing.",
+  "demo_command": "python -c \"import click,time\nwith click.progressbar(range(5), show_rate=True, width=10, file=__import__('sys').stdout) as b:\n    for _ in b: time.sleep(0.05)\"",
+  "target_mistake": "Dividing by zero or printing 'inf'/'0.0' on the first render, or putting the rate in the wrong place. Also not exposing %(rate)s in templates, or showing it when the bar is hidden.",
+  "touched_symbols": [
+   "click.termui.progressbar"
+  ],
+  "id": "r2-card-08"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r2-card-08-43bcbdd4150b.json"
+}

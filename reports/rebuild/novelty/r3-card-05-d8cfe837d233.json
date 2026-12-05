@@ -1,0 +1,51 @@
+{
+ "card_id": "r3-card-05",
+ "new_names": [
+  "max_length"
+ ],
+ "hits": {
+  "base": {
+   "max_length": [
+    "src/click/utils.py:62: def _make_default_short_help(help: str, max_length: int = 45) -> str:",
+    "src/click/utils.py:89: if len(text) <= max_length:",
+    "src/click/utils.py:93: if max_length < len(\"...\"):",
+    "src/click/utils.py:100: return textwrap.shorten(text, max_length, placeholder=\"...\", break_on_hyphens=False)",
+    "tests/test_utils/test_make_default_short_help.py:7: (\"value\", \"max_length\", \"expect\"),"
+   ]
+  },
+  "main": {
+   "max_length": [
+    "src/click/utils.py:58: def _make_default_short_help(help: str, max_length: int = 45) -> str:",
+    "src/click/utils.py:85: if len(text) <= max_length:",
+    "src/click/utils.py:89: if max_length < len(\"...\"):",
+    "src/click/utils.py:96: return textwrap.shorten(text, max_length, placeholder=\"...\", break_on_hyphens=False)"
+   ]
+  },
+  "pulls": {},
+  "third": {}
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "format_filename max_length with middle ellipsis",
+  "kind": "new",
+  "subsystem": "click.utils.format_filename",
+  "behaviour_today": "`format_filename` can only reduce a path to its basename with `shorten=True`. There is no length cap.",
+  "new_behaviour": "Add `max_length: int | None = None`. If the formatted string is longer than `max_length`, replace the middle with a single '\u2026' so the result has exactly `max_length` characters. The result keeps the start and the end, with the end getting the extra character when the split is odd. `max_length < 1` raises ValueError. Truncation is applied after `shorten` and after surrogate-safe decoding, and counts characters, not bytes.",
+  "demo_command": "python -c \"import click;print(click.format_filename('/very/long/path/to/file.txt', max_length=11))\"",
+  "target_mistake": "Truncating the raw bytes or str before the surrogate-escape decoding, an off-by-one in the length, and not counting the ellipsis inside `max_length`.",
+  "touched_symbols": [
+   "click.utils.format_filename"
+  ],
+  "id": "r3-card-05"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r3-card-05-d8cfe837d233.json"
+}

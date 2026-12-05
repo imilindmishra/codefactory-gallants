@@ -1,0 +1,83 @@
+{
+ "card_id": "r4-card-20",
+ "new_names": [
+  "command_path",
+  "usage"
+ ],
+ "hits": {
+  "base": {
+   "command_path": [
+    "src/click/core.py:719: def command_path(self) -> str:",
+    "src/click/core.py:728: parent_command_path = [self.parent.command_path]",
+    "src/click/core.py:1165: formatter.write_usage(ctx.command_path, \" \".join(pieces))",
+    "src/click/exceptions.py:100: command=self.ctx.command_path,"
+   ],
+   "usage": [
+    "docs/arguments.md:105: Example usage:",
+    "docs/commands-and-groups.md:277: Example usage:",
+    "docs/commands-and-groups.md:340: Example usage:",
+    "docs/commands.md:320: Example usage:",
+    "docs/documentation.md:312: # Example usage:"
+   ]
+  },
+  "main": {
+   "command_path": [
+    "src/click/core.py:742: def command_path(self) -> str:",
+    "src/click/core.py:751: parent_command_path = [self.parent.command_path]",
+    "src/click/core.py:1188: formatter.write_usage(ctx.command_path, \" \".join(pieces))",
+    "src/click/exceptions.py:100: command=self.ctx.command_path,"
+   ],
+   "usage": [
+    "docs/arguments.md:105: Example usage:",
+    "docs/commands-and-groups.md:277: Example usage:",
+    "docs/commands-and-groups.md:340: Example usage:",
+    "docs/commands.md:320: Example usage:",
+    "docs/documentation.md:314: # Example usage:"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "command_path": [
+    "kdeldycke/click-extra/click_extra/carapace.py:268: def _dynamic_action(command_path: tuple[str, ...], option: str | None = None) -> str:",
+    "kdeldycke/click-extra/click_extra/carapace.py:282: - `command_path`: the chain of command names from the root program down to",
+    "kdeldycke/click-extra/click_extra/carapace.py:298: $*`. The env var and the invoked binary stay rooted at `command_path[0]`,",
+    "kdeldycke/click-extra/click_extra/carapace.py:302: root = command_path[0]",
+    "kdeldycke/click-extra/click_extra/carapace.py:303: comp_words = \" \".join(command_path) + \" $*\""
+   ],
+   "usage": [
+    "click-contrib/click-option-group/docs/api.rst:32: The example of usage::",
+    "click-contrib/click-option-group/src/click_option_group/_decorators.py:51: The example of usage::",
+    "janluke/cloup/tests/test_i18n.py:41: \"Custom usage:\": \"Uso personalizzato:\",",
+    "janluke/cloup/tests/test_i18n.py:132: \"prefix, expected\", [(None, \"Uso:\"), (\"Custom usage:\", \"Custom usage:\")]"
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "Command usage override",
+  "kind": "new",
+  "subsystem": "click.core.Command",
+  "behaviour_today": "The usage line is always generated as 'Usage: prog [OPTIONS] ARGS...'. Authors can only change `options_metavar` or override `collect_usage_pieces` in a subclass.",
+  "new_behaviour": "Add `Command(..., usage=None)`. When it is a str or list of str, `format_usage` writes each as its own 'Usage: <command path> <text>' line, or 'or:' style continuation lines, in place of the generated pieces. The command path is `ctx.command_path`, and the text is not re-wrapped. The same string appears in `UsageError` output (\"Usage: ...\"), `Context.get_usage`, and `to_info_dict` ('usage'). With `None`, behaviour is unchanged. Groups also honour it.",
+  "demo_command": "python -c \"import click\n@click.command(usage=['[-v] FILE','--list'])\ndef c(): pass\nc(['--help'],prog_name='tool')\"",
+  "target_mistake": "Replacing only the help page and not the usage shown in error messages. Writing the prefix once for each list item, or hard-coding the program name instead of `ctx.command_path`. Forgetting to update `to_info_dict`.",
+  "touched_symbols": [
+   "click.core.Command.__init__",
+   "click.core.Command.format_usage",
+   "click.core.Command.collect_usage_pieces",
+   "click.core.Command.to_info_dict",
+   "click.core.Context.get_usage"
+  ],
+  "id": "r4-card-20"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r4-card-20-674c2aa96183.json"
+}

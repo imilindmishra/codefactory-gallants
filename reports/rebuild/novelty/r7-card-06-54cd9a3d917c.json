@@ -1,0 +1,38 @@
+{
+ "card_id": "r7-card-06",
+ "new_names": [],
+ "hits": {
+  "base": {},
+  "main": {},
+  "pulls": {},
+  "third": {}
+ },
+ "verdict": "unverified",
+ "rejected": false,
+ "rank": 1,
+ "card": {
+  "title": "Callable help text evaluated lazily",
+  "kind": "new",
+  "subsystem": "click.core.Option",
+  "behaviour_today": "`help=` must be a str, or None. A callable is not supported and would be treated as text, so deferred, translatable or dynamic help can only be computed at decoration time.",
+  "new_behaviour": "`Option(help=...)` and `Argument(help=...)` accept a zero-argument callable returning str. It is called each time help is rendered (`get_help_record`) and in `to_info_dict`, never at construction. A callable that returns None means no help. Deprecated and default suffixes are appended to the result as for plain strings. Plain strings behave as before.",
+  "demo_command": "python -c \"import click\nn=[0]\ndef h():\n    n[0]+=1; return f'call {n[0]}'\n@click.command()\n@click.option('--x',help=h)\ndef c(x): pass\nfrom click.testing import CliRunner\nr=CliRunner(); print(r.invoke(c,['--help']).output); print(r.invoke(c,['--help']).output)\"",
+  "target_mistake": "Calling the function once in __init__ and caching it, so the second render shows stale text. Also forgetting to_info_dict, or crashing on `inspect.cleandoc(callable)`.",
+  "touched_symbols": [
+   "click.core.Option.__init__",
+   "click.core.Option.get_help_record",
+   "click.core.Option.to_info_dict",
+   "click.core.Argument.get_help_record",
+   "click.core.Parameter.__init__"
+  ],
+  "id": "r7-card-06"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r7-card-06-54cd9a3d917c.json"
+}

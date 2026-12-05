@@ -1,0 +1,42 @@
+{
+ "card_id": "r8-card-04",
+ "new_names": [
+  "help_on_error"
+ ],
+ "hits": {
+  "base": {},
+  "main": {},
+  "pulls": {},
+  "third": {
+   "help_on_error": [
+    "kdeldycke/click-extra/docs/benchmark.md:84: | [Concise help when arguments are missing](commands.md#missing-arguments) |   [\u2705](commands.md#missing-arguments)    |     [\u2705](https://click.palletsprojects.com"
+   ]
+  }
+ },
+ "verdict": "third_party",
+ "rejected": false,
+ "rank": 2,
+ "card": {
+  "title": "Show full help page on usage errors",
+  "kind": "new",
+  "subsystem": "click.exceptions.UsageError",
+  "behaviour_today": "UsageError.show prints the usage line, a `Try 'cmd --help' for help.` hint and `Error: ...` to stderr.",
+  "new_behaviour": "A context setting `help_on_error=True` makes UsageError.show print the command's full help text (ctx.get_help()), then a blank line, then `Error: <message>`, all to stderr. Exit code stays 2. It applies to subclasses (BadParameter, MissingParameter, NoSuchOption) and uses the help of the context that raised the error, so a subcommand error shows the subcommand help. The setting is inherited by child contexts. When it is off, output is unchanged.",
+  "demo_command": "python -c \"import click\nfrom click.testing import CliRunner\n@click.command(context_settings={'help_on_error': True})\n@click.option('--n', type=int, help='A number')\ndef c(n): pass\nr=CliRunner().invoke(c,['--n','x']);print(r.output)\"",
+  "target_mistake": "Writing the help to stdout instead of stderr. Using the root context's help for subcommand errors. Not inheriting the setting into child contexts. Dropping the Error line.",
+  "touched_symbols": [
+   "click.exceptions.UsageError.show",
+   "click.core.Context.__init__",
+   "click.core.Context.get_help"
+  ],
+  "id": "r8-card-04"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r8-card-04-5604f16b83e4.json"
+}

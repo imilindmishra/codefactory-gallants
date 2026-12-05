@@ -1,0 +1,61 @@
+{
+ "card_id": "r5-card-16",
+ "new_names": [
+  "update_min_interval",
+  "update_min_steps"
+ ],
+ "hits": {
+  "base": {
+   "update_min_steps": [
+    "CHANGES.md:106: - {func}`progressbar` settles on its final position when `update_min_steps`",
+    "CHANGES.md:1021: iterators by setting `update_min_steps`. {issue}`676`",
+    "src/click/_termui_impl.py:60: update_min_steps: int = 1,",
+    "src/click/_termui_impl.py:84: self.update_min_steps = update_min_steps",
+    "src/click/_termui_impl.py:143: # Steps stay pending until they add up to update_min_steps, so a length"
+   ]
+  },
+  "main": {
+   "update_min_steps": [
+    "CHANGES.md:137: - {func}`progressbar` settles on its final position when `update_min_steps`",
+    "CHANGES.md:1052: iterators by setting `update_min_steps`. {issue}`676`",
+    "src/click/_termui_impl.py:60: update_min_steps: int = 1,",
+    "src/click/_termui_impl.py:84: self.update_min_steps = update_min_steps",
+    "src/click/_termui_impl.py:143: # Steps stay pending until they add up to update_min_steps, so a length"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "update_min_steps": [
+    "kdeldycke/click-extra/changelog.md:758: - Work around [pallets/click#3571](https://github.com/pallets/click/issues/3571) in `click_extra.progressbar`: a bar with `show_pos=True` and an `update_min_ste",
+    "kdeldycke/click-extra/click_extra/progress.py:64: of a spinner's frames, unless the caller passed `update_min_steps`. Click",
+    "kdeldycke/click-extra/click_extra/progress.py:101: Click's default `update_min_steps` of one, so {meth}`update` moves",
+    "kdeldycke/click-extra/click_extra/progress.py:181: frames, unless `update_min_steps` says otherwise. Its position still moves on",
+    "kdeldycke/click-extra/click_extra/progress.py:208: # A caller stating `update_min_steps` keeps Click's own gate on a count."
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "progressbar update_min_interval throttling",
+  "kind": "new",
+  "subsystem": "click.termui.progressbar",
+  "behaviour_today": "Redraws are throttled only by step count (`update_min_steps`), so a fast loop with many steps re-renders constantly.",
+  "new_behaviour": "`progressbar(..., update_min_interval=0.0)` takes seconds. When above 0, a redraw triggered by an update is skipped if less than that many seconds (monotonic clock) have elapsed since the last render. The first render and the final render on exit are always drawn. It combines with `update_min_steps`, and a redraw happens only when both thresholds allow it. A negative value raises ValueError.",
+  "demo_command": "python -c \"import io,click\\nclass T(io.StringIO):\\n    def isatty(self): return True\\nf=T()\\nwith click.progressbar(range(50),file=f,update_min_interval=1000) as b:\\n    for _ in b: pass\\nprint(f.getvalue().count('\\\\r'))\"",
+  "target_mistake": "Skipping the final 100% render, using wall-clock time (time.time) instead of monotonic, or applying the interval to the first render.",
+  "touched_symbols": [
+   "click.termui.progressbar"
+  ],
+  "id": "r5-card-16"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r5-card-16-aa27080eddb4.json"
+}

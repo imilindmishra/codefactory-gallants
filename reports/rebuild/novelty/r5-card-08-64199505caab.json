@@ -1,0 +1,38 @@
+{
+ "card_id": "r5-card-08",
+ "new_names": [
+  "metavar_limit"
+ ],
+ "hits": {
+  "base": {},
+  "main": {},
+  "pulls": {},
+  "third": {}
+ },
+ "verdict": "novel",
+ "rejected": false,
+ "rank": 0,
+ "card": {
+  "title": "Choice metavar truncation for long choice lists",
+  "kind": "new",
+  "subsystem": "click.types.Choice",
+  "behaviour_today": "`Choice.get_metavar` always renders every choice as `[a|b|c|...]`, so a 40-choice option makes usage and help unreadable.",
+  "new_behaviour": "`Choice.__init__` accepts `metavar_limit: int | None = None`. When the number of choices exceeds the limit, `get_metavar` shows the first N choices followed by a literal '...', for example `[a|b|c|...]`. The 'Invalid value' error message still lists all choices. `to_info_dict` includes 'metavar_limit'. A limit of 0 shows `[...]`.",
+  "demo_command": "python -c \"import click\\n@click.command()\\n@click.option('--c',type=click.Choice(list('abcdef'),metavar_limit=3))\\ndef cmd(c): pass\\ncmd(['--help'])\\ncmd(['--c','z'])\"",
+  "target_mistake": "Also truncating the error message's choice list, off-by-one when len == limit, or breaking `show_choices=False` / `case_sensitive` behaviour.",
+  "touched_symbols": [
+   "click.types.Choice.__init__",
+   "click.types.Choice.get_metavar",
+   "click.types.Choice.to_info_dict"
+  ],
+  "id": "r5-card-08"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r5-card-08-64199505caab.json"
+}

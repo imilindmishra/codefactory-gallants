@@ -1,0 +1,62 @@
+{
+ "card_id": "r5-card-05",
+ "new_names": [
+  "multiple"
+ ],
+ "hits": {
+  "base": {
+   "multiple": [
+    "CHANGES.md:617: - `multiple=True` is allowed for flag options again and does not require",
+    "CHANGES.md:636: `multiple=True, is_flag=True`. Use `count` instead.",
+    "CHANGES.md:764: - Empty `default` value is not shown for `multiple=True`.",
+    "CHANGES.md:972: `multiple=True` must be a list of tuples. {issue}`1649`",
+    "CHANGES.md:989: parameters with `multiple=True` or `nargs=-1` default to an"
+   ]
+  },
+  "main": {
+   "multiple": [
+    "CHANGES.md:648: - `multiple=True` is allowed for flag options again and does not require",
+    "CHANGES.md:667: `multiple=True, is_flag=True`. Use `count` instead.",
+    "CHANGES.md:795: - Empty `default` value is not shown for `multiple=True`.",
+    "CHANGES.md:1003: `multiple=True` must be a list of tuples. {issue}`1649`",
+    "CHANGES.md:1020: parameters with `multiple=True` or `nargs=-1` default to an"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "multiple": [
+    "click-contrib/click-option-group/tests/test_click_option_group.py:390: @optgroup.option(\"--foo\", multiple=True, envvar=\"COG_FOO\")",
+    "janluke/cloup/examples/manim/render.py:52: multiple=True,",
+    "janluke/cloup/src/cloup/_params.py:82: multiple: bool",
+    "janluke/cloup/src/cloup/constraints/common.py:26: elif param.nargs != 1 or param.multiple:",
+    "janluke/cloup/tests/constraints/conftest.py:42: @cloup.option(\"--mul1\", type=int, multiple=True)"
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "Item position in conversion errors for multi-value parameters",
+  "kind": "change",
+  "subsystem": "click.core.Parameter",
+  "behaviour_today": "For `multiple=True` or `nargs>1`, a bad item reports a plain message such as \"Invalid value for '--n': 'x' is not a valid integer.\" It does not say which item failed.",
+  "new_behaviour": "When conversion fails for an item of a multi-value parameter, the error hint includes a 1-based position. `multiple=True` alone gives \"Invalid value for '--n' (item 2): ...\". `nargs>1` alone gives (item K) for the K-th element. Both together give (item V.E), for example (item 2.1). Scalar parameters keep the current message. BadParameter.format_message composes the hint.",
+  "demo_command": "python -c \"import click\\n@click.command()\\n@click.option('--n',type=int,multiple=True)\\ndef c(n): pass\\nc(['--n','1','--n','x'])\"",
+  "target_mistake": "Using 0-based indices, applying the suffix to scalar parameters, or mis-nesting the V.E indices when multiple and nargs are combined.",
+  "touched_symbols": [
+   "click.core.Parameter.type_cast_value",
+   "click.exceptions.BadParameter.format_message",
+   "click.types.Tuple.convert"
+  ],
+  "id": "r5-card-05"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r5-card-05-294f70284f65.json"
+}

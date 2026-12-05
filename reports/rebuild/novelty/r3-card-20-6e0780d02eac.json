@@ -1,0 +1,61 @@
+{
+ "card_id": "r3-card-20",
+ "new_names": [
+  "param"
+ ],
+ "hits": {
+  "base": {
+   "param": [
+    "docs/support-multiple-versions.md:60: def get_metavar(self, param: click.Parameter, ctx: click.Context | None) -> str:",
+    "src/click/core.py:130: ctx: Context, param: Parameter | None = None",
+    "src/click/core.py:138: if param is not None and e.param is None:",
+    "src/click/core.py:139: e.param = param",
+    "src/click/core.py:2462: metavar = self.type.get_metavar(param=self, ctx=ctx)"
+   ]
+  },
+  "main": {
+   "param": [
+    "docs/support-multiple-versions.md:60: def get_metavar(self, param: click.Parameter, ctx: click.Context | None) -> str:",
+    "src/click/core.py:153: ctx: Context, param: Parameter | None = None",
+    "src/click/core.py:161: if param is not None and e.param is None:",
+    "src/click/core.py:162: e.param = param",
+    "src/click/core.py:2612: metavar = self.type.get_metavar(param=self, ctx=ctx)"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "param": [
+    "click-contrib/click-option-group/src/click_option_group/_core.py:70: with augment_usage_errors(ctx, param=self):",
+    "janluke/cloup/docs/pages/constraints.rst:129: # If parameter with name \"param\" is set,",
+    "janluke/cloup/docs/pages/constraints.rst:131: If('param', then=require_all, else_=accept_none)",
+    "janluke/cloup/docs/pages/constraints.rst:134: If(IsSet('param'), then=require_all, else_=accept_none)",
+    "janluke/cloup/docs/pages/constraints.rst:140: If(Equal('param', 'value'), then=RequireAtLeast(1))"
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "Command-level default for parameter callbacks error context",
+  "kind": "change",
+  "subsystem": "click.core.Context",
+  "behaviour_today": "`Context.fail(message)` raises a UsageError carrying only the message. Callers must construct BadParameter themselves to attach a parameter name.",
+  "new_behaviour": "`Context.fail(message, param=None)` accepts an optional `param` (a Parameter or its name). When given, it raises `BadParameter(message, ctx=self, param=param)`, so the error reads \"Invalid value for '--x': message\". With no `param`, behaviour is unchanged. A string name is resolved against `self.command.params`, and an unknown name raises KeyError.",
+  "demo_command": "python -c \"import click\n@click.command()\n@click.option('--x')\n@click.pass_context\ndef c(ctx,x): ctx.fail('bad', param='x')\nc(['--x','1'])\"",
+  "target_mistake": "Raising BadParameter without `ctx` (so the usage line vanishes), matching a param name against option flags instead of the Python name, or changing the exception class for the no-param case.",
+  "touched_symbols": [
+   "click.core.Context.fail",
+   "click.exceptions.BadParameter.__init__"
+  ],
+  "id": "r3-card-20"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r3-card-20-6e0780d02eac.json"
+}

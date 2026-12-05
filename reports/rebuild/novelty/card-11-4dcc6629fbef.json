@@ -1,0 +1,43 @@
+{
+ "card_id": "card-11",
+ "new_names": [
+  "tzinfo"
+ ],
+ "hits": {
+  "base": {},
+  "main": {},
+  "pulls": {},
+  "third": {
+   "tzinfo": [
+    "kdeldycke/click-extra/click_extra/types.py:537: if ts.tzinfo is None:",
+    "kdeldycke/click-extra/tests/test_types.py:1326: expected = datetime.now(tz=UTC) - datetime(2024, 5, 1, tzinfo=UTC)"
+   ]
+  }
+ },
+ "verdict": "third_party",
+ "rejected": false,
+ "rank": 2,
+ "card": {
+  "title": "DateTime timezone attachment",
+  "kind": "new",
+  "subsystem": "click.types.DateTime",
+  "behaviour_today": "click.DateTime returns naive datetime objects unless the format itself contains %z, and has no way to attach a timezone.",
+  "new_behaviour": "DateTime(formats, tz=datetime.timezone.utc) returns timezone-aware datetimes. A naive parse gets tzinfo=tz attached via replace, without shifting the wall-clock time. A parse that already carries an offset via %z is converted with astimezone(tz). tz must be a tzinfo instance or None. The default of None leaves the current behaviour. The info dict gains a 'tz' key holding str(tz) or None.",
+  "demo_command": "python -c \"import click, datetime as d\nfrom click.testing import CliRunner\n@click.command()\n@click.option('--t', type=click.DateTime(['%Y-%m-%d %H:%M','%Y-%m-%d %H:%M%z'], tz=d.timezone.utc))\ndef f(t): click.echo(repr(t))\nprint(CliRunner().invoke(f,['--t','2024-01-02 03:04+0200']).output)\nprint(CliRunner().invoke(f,['--t','2024-01-02 03:04']).output)\"",
+  "target_mistake": "Always calls replace(tzinfo=tz), which silently relabels already-offset values instead of converting them. Or converts naive values with astimezone using the local zone.",
+  "touched_symbols": [
+   "click.types.DateTime.__init__",
+   "click.types.DateTime.convert",
+   "click.types.DateTime.to_info_dict"
+  ],
+  "id": "card-11"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "card-11-4dcc6629fbef.json"
+}

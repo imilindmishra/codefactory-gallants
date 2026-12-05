@@ -1,0 +1,46 @@
+{
+ "card_id": "r5-card-19",
+ "new_names": [
+  "get_type_hints"
+ ],
+ "hits": {
+  "base": {},
+  "main": {},
+  "pulls": {},
+  "third": {
+   "get_type_hints": [
+    "janluke/cloup/tests/test_typing.py:5: from typing import TYPE_CHECKING, Any, get_type_hints",
+    "janluke/cloup/tests/test_typing.py:153: assert get_type_hints(cloup.pass_context)[\"return\"] is not None",
+    "kdeldycke/click-extra/click_extra/config/schema.py:35: from typing import NamedTuple, get_origin, get_type_hints",
+    "kdeldycke/click-extra/click_extra/config/schema.py:708: \"\"\"{func}`typing.get_type_hints` of `cls`, cached per class.",
+    "kdeldycke/click-extra/click_extra/config/schema.py:719: return get_type_hints(cls)"
+   ]
+  }
+ },
+ "verdict": "third_party",
+ "rejected": false,
+ "rank": 2,
+ "card": {
+  "title": "Infer parameter types from callback annotations",
+  "kind": "new",
+  "subsystem": "click.decorators.command",
+  "behaviour_today": "Without `type=`, a parameter's type is inferred only from its default value. Annotations like `count: int` are ignored, so the value arrives as a str.",
+  "new_behaviour": "When a command is built from a function, any parameter with no explicit `type` and no default-derived type is typed from the callback's annotation, resolved with `typing.get_type_hints` so string annotations work. Supported: int, float, str, bool, pathlib.Path, and Optional[X] / X | None (unwrapped to X). Unsupported annotations are ignored. Precedence: explicit type, then default, then annotation. A `bool` annotation on a non-flag option gives click.BOOL, and unannotated parameters are unchanged.",
+  "demo_command": "python -c \"import click,pathlib\\n@click.command()\\n@click.option('--n')\\n@click.option('--p')\\n@click.option('--r')\\ndef c(n: int, p: pathlib.Path|None, r: 'float'): print(repr(n),repr(p),repr(r))\\nc(['--n','3','--p','x','--r','1.5'],standalone_mode=False)\"",
+  "target_mistake": "Overriding explicit `type=` or default-derived types with the annotation, or failing on `from __future__ import annotations` string annotations and Optional/union forms.",
+  "touched_symbols": [
+   "click.decorators.command",
+   "click.core.Command.__init__",
+   "click.types.convert_type"
+  ],
+  "id": "r5-card-19"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r5-card-19-3f082dc333a9.json"
+}

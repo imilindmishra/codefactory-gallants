@@ -1,0 +1,135 @@
+{
+ "provenance": {
+  "factory_commit": "ebd18da1e0673b7f261dd0fc44697c4050c93544",
+  "factory_source_sha256": "f7beec9f354bbc918c6ee173bf7d5db0253f586d829257989d6b8178b5632765",
+  "generated_by": "live",
+  "package": "strict-default-map-validation-by-dotted-path",
+  "package_sha256": "997a0354b9ebd51adf6bd29f95d150884912a926cacfb8215fbb787de0eed3a0",
+  "runner": "live"
+ },
+ "requirements": {
+  "R1": {
+   "cache_key": "5750cc6cde9b5354844c9777b869fc0060b1164f722bb604d544da05e6136654",
+   "error": null,
+   "graded": true,
+   "other_tests_failed": [],
+   "own_tests_failed": [],
+   "reward": 1.0,
+   "tests": [
+    "tests/test_factory_strict_default_map.py::test_r1_attribute_default_false",
+    "tests/test_factory_strict_default_map.py::test_r1_constructor_stores_true",
+    "tests/test_factory_strict_default_map.py::test_r1_context_settings_accepted",
+    "tests/test_factory_strict_default_map.py::test_r1_explicit_false_ignores_unknown",
+    "tests/test_factory_strict_default_map.py::test_r1_main_kwarg_raises_usage_error",
+    "tests/test_factory_strict_default_map.py::test_r1_make_context_kwarg",
+    "tests/test_factory_strict_default_map.py::test_r1_runner_invoke_kwarg_reaches_context"
+   ]
+  },
+  "R2": {
+   "cache_key": "0b30cd7e89f7767692882f753c03dcbe75f458a06e4177a5fba300e5c37cc79a",
+   "error": null,
+   "graded": true,
+   "other_tests_failed": [],
+   "own_tests_failed": [],
+   "reward": 1.0,
+   "tests": [
+    "tests/test_factory_strict_default_map.py::test_r2_argument_name_is_valid_key",
+    "tests/test_factory_strict_default_map.py::test_r2_defaults_applied_in_strict_mode",
+    "tests/test_factory_strict_default_map.py::test_r2_exit_code_and_stderr",
+    "tests/test_factory_strict_default_map.py::test_r2_group_param_name_not_valid_in_subcommand_map",
+    "tests/test_factory_strict_default_map.py::test_r2_group_subcommand_name_is_valid_key",
+    "tests/test_factory_strict_default_map.py::test_r2_group_unknown_key_rejected_even_if_subcommand_runs",
+    "tests/test_factory_strict_default_map.py::test_r2_key_is_param_name_not_option_flag",
+    "tests/test_factory_strict_default_map.py::test_r2_known_param_key_ok",
+    "tests/test_factory_strict_default_map.py::test_r2_non_exposed_param_name_is_valid_key",
+    "tests/test_factory_strict_default_map.py::test_r2_plain_command_own_name_not_valid_key",
+    "tests/test_factory_strict_default_map.py::test_r2_property_valid_maps_pass_in_strict_mode",
+    "tests/test_factory_strict_default_map.py::test_r2_subcommand_map_looked_up_by_info_name_in_strict_mode",
+    "tests/test_factory_strict_default_map.py::test_r2_subcommand_name_not_valid_in_leaf_map",
+    "tests/test_factory_strict_default_map.py::test_r2_subcommand_param_name_not_valid_in_group_map",
+    "tests/test_factory_strict_default_map.py::test_r2_unknown_key_raises_usage_error"
+   ]
+  },
+  "R3": {
+   "cache_key": "16cfad2e7887ad6a3e22f15548b070a4578913f04b47a2a181e5c239c3d2bc4f",
+   "error": null,
+   "graded": true,
+   "other_tests_failed": [
+    "tests/test_factory_strict_default_map.py::test_r1_main_kwarg_raises_usage_error",
+    "tests/test_factory_strict_default_map.py::test_r2_exit_code_and_stderr",
+    "tests/test_factory_strict_default_map.py::test_r2_group_param_name_not_valid_in_subcommand_map",
+    "tests/test_factory_strict_default_map.py::test_r2_group_unknown_key_rejected_even_if_subcommand_runs",
+    "tests/test_factory_strict_default_map.py::test_r2_key_is_param_name_not_option_flag",
+    "tests/test_factory_strict_default_map.py::test_r2_plain_command_own_name_not_valid_key",
+    "tests/test_factory_strict_default_map.py::test_r2_subcommand_name_not_valid_in_leaf_map",
+    "tests/test_factory_strict_default_map.py::test_r2_subcommand_param_name_not_valid_in_group_map",
+    "tests/test_factory_strict_default_map.py::test_r2_unknown_key_raises_usage_error",
+    "tests/test_factory_strict_default_map.py::test_r4_invocation_inherits_and_fails",
+    "tests/test_factory_strict_default_map.py::test_r5_invoked_subcommand_inner_keys_checked"
+   ],
+   "own_tests_failed": [
+    "tests/test_factory_strict_default_map.py::test_r3_property_random_dotted_paths",
+    "tests/test_factory_strict_default_map.py::test_r3_root_level_path",
+    "tests/test_factory_strict_default_map.py::test_r3_subcommand_level_path",
+    "tests/test_factory_strict_default_map.py::test_r3_three_level_path_excludes_root",
+    "tests/test_factory_strict_default_map.py::test_r3_usage_error_message_via_exception"
+   ],
+   "reward": 0.5555555555555556,
+   "tests": [
+    "tests/test_factory_strict_default_map.py::test_r3_property_random_dotted_paths",
+    "tests/test_factory_strict_default_map.py::test_r3_root_level_path",
+    "tests/test_factory_strict_default_map.py::test_r3_subcommand_level_path",
+    "tests/test_factory_strict_default_map.py::test_r3_three_level_path_excludes_root",
+    "tests/test_factory_strict_default_map.py::test_r3_usage_error_message_via_exception"
+   ]
+  },
+  "R4": {
+   "cache_key": "df839921c4bc39fa99130f00169f2b4e761d1475d2010e885b7ca8cdf777899c",
+   "error": null,
+   "graded": true,
+   "other_tests_failed": [
+    "tests/test_factory_strict_default_map.py::test_r1_main_kwarg_raises_usage_error",
+    "tests/test_factory_strict_default_map.py::test_r2_exit_code_and_stderr",
+    "tests/test_factory_strict_default_map.py::test_r2_group_param_name_not_valid_in_subcommand_map",
+    "tests/test_factory_strict_default_map.py::test_r2_group_unknown_key_rejected_even_if_subcommand_runs",
+    "tests/test_factory_strict_default_map.py::test_r2_key_is_param_name_not_option_flag",
+    "tests/test_factory_strict_default_map.py::test_r2_plain_command_own_name_not_valid_key",
+    "tests/test_factory_strict_default_map.py::test_r2_subcommand_name_not_valid_in_leaf_map",
+    "tests/test_factory_strict_default_map.py::test_r2_subcommand_param_name_not_valid_in_group_map",
+    "tests/test_factory_strict_default_map.py::test_r2_unknown_key_raises_usage_error",
+    "tests/test_factory_strict_default_map.py::test_r3_property_random_dotted_paths",
+    "tests/test_factory_strict_default_map.py::test_r3_root_level_path",
+    "tests/test_factory_strict_default_map.py::test_r3_subcommand_level_path",
+    "tests/test_factory_strict_default_map.py::test_r3_three_level_path_excludes_root",
+    "tests/test_factory_strict_default_map.py::test_r3_usage_error_message_via_exception",
+    "tests/test_factory_strict_default_map.py::test_r5_invoked_subcommand_inner_keys_checked"
+   ],
+   "own_tests_failed": [
+    "tests/test_factory_strict_default_map.py::test_r4_child_inherits_from_parent",
+    "tests/test_factory_strict_default_map.py::test_r4_invocation_inherits_and_fails"
+   ],
+   "reward": 0.5277777777777778,
+   "tests": [
+    "tests/test_factory_strict_default_map.py::test_r4_child_default_without_strict_parent",
+    "tests/test_factory_strict_default_map.py::test_r4_child_inherits_from_parent",
+    "tests/test_factory_strict_default_map.py::test_r4_explicit_child_false_overrides",
+    "tests/test_factory_strict_default_map.py::test_r4_invocation_inherits_and_fails",
+    "tests/test_factory_strict_default_map.py::test_r4_subcommand_context_settings_can_opt_out"
+   ]
+  },
+  "R5": {
+   "cache_key": "155a2e6a5b35aacbb62757c2cf6807f95de055c81765ee31d84a4683bf5df452",
+   "error": null,
+   "graded": true,
+   "other_tests_failed": [],
+   "own_tests_failed": [],
+   "reward": 1.0,
+   "tests": [
+    "tests/test_factory_strict_default_map.py::test_r5_invoked_subcommand_inner_keys_checked",
+    "tests/test_factory_strict_default_map.py::test_r5_root_context_does_not_validate_nested_eagerly",
+    "tests/test_factory_strict_default_map.py::test_r5_sub_key_valid_without_invoking_it",
+    "tests/test_factory_strict_default_map.py::test_r5_uninvoked_subcommand_inner_keys_not_checked"
+   ]
+  }
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "card_id": "r7-card-11",
+ "new_names": [
+  "confirmation_option"
+ ],
+ "hits": {
+  "base": {
+   "confirmation_option": [
+    "docs/api.md:37: .. autofunction:: confirmation_option",
+    "docs/option-decorators.md:74: replaced with the :func:`confirmation_option` decorator:",
+    "docs/option-decorators.md:79: @click.confirmation_option(prompt='Are you sure you want to drop the db?')",
+    "examples/repo/repo.py:89: @click.confirmation_option()",
+    "src/click/__init__.py:20: from .decorators import confirmation_option as confirmation_option"
+   ]
+  },
+  "main": {
+   "confirmation_option": [
+    "docs/api.md:37: .. autofunction:: confirmation_option",
+    "docs/option-decorators.md:74: replaced with the :func:`confirmation_option` decorator:",
+    "docs/option-decorators.md:79: @click.confirmation_option(prompt='Are you sure you want to drop the db?')",
+    "examples/repo/repo.py:89: @click.confirmation_option()",
+    "src/click/__init__.py:20: from .decorators import confirmation_option as confirmation_option"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "confirmation_option": [
+    "janluke/cloup/CHANGELOG.rst:358: ``confirmation_option``, ``help_option``, ``pass_context``, ``pass_obj``,",
+    "janluke/cloup/src/cloup/__init__.py:22: confirmation_option,",
+    "janluke/cloup/src/cloup/__init__.py:187: \"confirmation_option\",",
+    "kdeldycke/click-extra/click_extra/__init__.py:534: \"confirmation_option\",",
+    "kdeldycke/click-extra/docs/commands.md:351: `confirmation_option` asks before a dangerous action, and adds a `--yes` flag that skips the question."
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "Non-interactive contexts disable prompting",
+  "kind": "new",
+  "subsystem": "click.core.Context",
+  "behaviour_today": "Options with `prompt=True` and `click.prompt`/`click.confirm` always read from stdin. In CI with no input this raises Abort ('Aborted!') with exit code 1, and there is no distinction between a missing value and EOF.",
+  "new_behaviour": "`Context(interactive: bool = True)` (inherited by child contexts; also settable via context_settings). When False: (1) `Option.prompt_for_value` is skipped, so the option falls back to its default or, if required, raises MissingParameter ('Missing option --name') with exit code 2. (2) `click.prompt` and `click.confirm` called while the current context is non-interactive raise `UsageError('Cannot prompt in non-interactive mode: <text>')`, unless `default` is given for prompt, in which case the default is returned without reading input. `confirmation_option` therefore fails with that UsageError unless `--yes` is passed.",
+  "demo_command": "python -c \"import click;from click.testing import CliRunner\n@click.command(context_settings={'interactive':False})\n@click.option('--name',prompt=True)\ndef c(name): click.echo(name)\nr=CliRunner().invoke(c,[],input='bob\\n');print(r.exit_code,r.output)\"",
+  "target_mistake": "Only skipping Option prompts and forgetting standalone click.prompt/confirm and confirmation_option, or not propagating the flag to child contexts.",
+  "touched_symbols": [
+   "click.core.Context.__init__",
+   "click.core.Option.prompt_for_value",
+   "click.core.Option.consume_value",
+   "click.termui.prompt",
+   "click.termui.confirm"
+  ],
+  "id": "r7-card-11"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r7-card-11-6f567c6a8075.json"
+}

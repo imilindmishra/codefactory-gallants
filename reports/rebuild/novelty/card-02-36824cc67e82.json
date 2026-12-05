@@ -1,0 +1,86 @@
+{
+ "card_id": "card-02",
+ "new_names": [
+  "case_sensitive",
+  "deprecated"
+ ],
+ "hits": {
+  "base": {
+   "case_sensitive": [
+    "CHANGES.md:1023: - Respect `case_sensitive=False` when doing shell completion for",
+    "CHANGES.md:1236: - Add `case_sensitive=False` as an option to Choice. {issue}`569`",
+    "CHANGES.md:1305: - Add `case_sensitive=False` as an option to `Choice` types.",
+    "docs/parameter-types.md:26: the command line. Token normalization functions and `case_sensitive=False` can cause the two to be different but still",
+    "docs/parameter-types.md:43: type=click.Choice(HashType, case_sensitive=False))"
+   ],
+   "deprecated": [
+    "CHANGES.md:520: - `deprecated: bool | str` can now be used on options and arguments. This",
+    "CHANGES.md:524: - `Command.deprecated` formatting in `--help` changed from",
+    "docs/commands-and-groups.md:57: To mark a command as deprecated pass in `deprecated=True`",
+    "docs/commands-and-groups.md:62: @click.command('say-hello', deprecated=True)",
+    "src/click/core.py:107: def _format_deprecated_label(deprecated: bool | str) -> str:"
+   ]
+  },
+  "main": {
+   "case_sensitive": [
+    "CHANGES.md:1054: - Respect `case_sensitive=False` when doing shell completion for",
+    "CHANGES.md:1267: - Add `case_sensitive=False` as an option to Choice. {issue}`569`",
+    "CHANGES.md:1336: - Add `case_sensitive=False` as an option to `Choice` types.",
+    "docs/parameter-types.md:26: the command line. Token normalization functions and `case_sensitive=False` can cause the two to be different but still",
+    "docs/parameter-types.md:43: type=click.Choice(HashType, case_sensitive=False))"
+   ],
+   "deprecated": [
+    "CHANGES.md:551: - `deprecated: bool | str` can now be used on options and arguments. This",
+    "CHANGES.md:555: - `Command.deprecated` formatting in `--help` changed from",
+    "docs/commands-and-groups.md:57: To mark a command as deprecated pass in `deprecated=True`",
+    "docs/commands-and-groups.md:62: @click.command('say-hello', deprecated=True)",
+    "src/click/core.py:130: def _format_deprecated_label(deprecated: bool | str) -> str:"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "case_sensitive": [
+    "janluke/cloup/examples/manim/config.py:20: type=cloup.Choice([\"user\", \"cwd\"], case_sensitive=False),",
+    "janluke/cloup/examples/manim/render.py:36: case_sensitive=False,",
+    "janluke/cloup/examples/manim/render.py:92: type=cloup.Choice([\"png\", \"gif\", \"mp4\"], case_sensitive=False),",
+    "janluke/cloup/examples/manim/render.py:99: type=cloup.Choice([\"l\", \"m\", \"h\", \"p\", \"k\"], case_sensitive=False),",
+    "janluke/cloup/examples/manim/render.py:124: type=cloup.Choice([\"cairo\", \"opengl\", \"webgl\"], case_sensitive=False),"
+   ],
+   "deprecated": [
+    "janluke/cloup/src/cloup/_commands.py:323: deprecated: bool | str = False,",
+    "janluke/cloup/src/cloup/_commands.py:345: deprecated: bool | str = False,",
+    "janluke/cloup/src/cloup/_commands.py:366: deprecated: bool | str = False,",
+    "janluke/cloup/src/cloup/_commands.py:441: deprecated: bool | str = False,",
+    "janluke/cloup/src/cloup/_commands.py:464: deprecated: bool | str = False,"
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "Deprecated Choice values warn once",
+  "kind": "new",
+  "subsystem": "click.types.Choice",
+  "behaviour_today": "Choice has no notion of deprecated values. Every member of choices is accepted silently and listed in the metavar.",
+  "new_behaviour": "Choice(choices, deprecated={'old': 'use new'}) accepts a mapping from deprecated value to an optional message. Using a deprecated value still succeeds and returns the original choice. It emits 'DeprecationWarning: ...' on stderr via click.echo(err=True), once per process per (param, value), not on every conversion. Matching honours case_sensitive=False, so 'OLD' triggers the warning too. Deprecated values are hidden from the metavar and from shell completion. Values in deprecated that are not in choices raise ValueError.",
+  "demo_command": "python -c \"import click\nfrom click.testing import CliRunner\n@click.command()\n@click.option('--m', type=click.Choice(['new','old'], case_sensitive=False, deprecated={'old':'use new'}))\ndef f(m): click.echo(m)\nr=CliRunner()\nfor a in (['--m','OLD'],['--m','old']): x=r.invoke(f,a); print(repr(x.stderr), x.stdout)\"",
+  "target_mistake": "Warns on every convert call, including repeated calls during completion or default processing. Or the case-insensitive match misses the deprecated lookup. Or the warning goes to stdout, or the message is formatted differently from Parameter deprecation.",
+  "touched_symbols": [
+   "click.types.Choice.__init__",
+   "click.types.Choice.convert",
+   "click.types.Choice.get_metavar",
+   "click.types.Choice.shell_complete",
+   "click.types.Choice.to_info_dict"
+  ],
+  "id": "card-02"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "card-02-36824cc67e82.json"
+}

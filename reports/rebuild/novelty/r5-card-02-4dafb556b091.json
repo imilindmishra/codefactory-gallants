@@ -1,0 +1,71 @@
+{
+ "card_id": "r5-card-02",
+ "new_names": [
+  "category",
+  "list_commands"
+ ],
+ "hits": {
+  "base": {
+   "category": [
+    "tests/test_stream_lifecycle.py:13: The tests are organized by category:"
+   ],
+   "list_commands": [
+    "docs/complex.md:226: {meth}`Group.list_commands` and {meth}`Group.get_command`. A custom",
+    "docs/complex.md:261: def list_commands(self, ctx):",
+    "docs/complex.md:262: base = super().list_commands(ctx)",
+    "docs/extending-click.md:20: The most common methods to override are {meth}`~click.Group.get_command` and {meth}`~click.Group.list_commands`.",
+    "docs/extending-click.md:35: def list_commands(self, ctx):"
+   ]
+  },
+  "main": {
+   "list_commands": [
+    "docs/complex.md:226: {meth}`Group.list_commands` and {meth}`Group.get_command`. A custom",
+    "docs/complex.md:261: def list_commands(self, ctx):",
+    "docs/complex.md:262: base = super().list_commands(ctx)",
+    "docs/extending-click.md:20: The most common methods to override are {meth}`~click.Group.get_command` and {meth}`~click.Group.list_commands`.",
+    "docs/extending-click.md:35: def list_commands(self, ctx):"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "category": [
+    "janluke/cloup/tests/test_context.py:39: assert warning.category is UserWarning",
+    "kdeldycke/click-extra/tests/test_highlight.py:846: (\"category\", \"keyword\"),",
+    "kdeldycke/click-extra/tests/test_highlight.py:862: its closing parenthesis. One case per keyword category: the passes run in"
+   ],
+   "list_commands": [
+    "janluke/cloup/src/cloup/_sections.py:36: if True, ``list_commands()`` returns the commands in lexicographic order",
+    "janluke/cloup/src/cloup/_sections.py:69: def list_commands(self) -> list[tuple[str, click.Command]]:",
+    "janluke/cloup/src/cloup/_sections.py:239: visible_subcommands = section.list_commands()",
+    "kdeldycke/click-extra/changelog.md:265: - Fix `click:tree` missing lazy subcommands and ignoring the `list_commands()` order: it walks like `--tree` and skips hidden subcommands.",
+    "kdeldycke/click-extra/click_extra/command_doc.py:32: {meth}`click.Group.list_commands` / {meth}`click.Group.get_command` with a"
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "Command categories in group help listing",
+  "kind": "new",
+  "subsystem": "click.core.Group",
+  "behaviour_today": "Group help shows every visible subcommand in one 'Commands:' section.",
+  "new_behaviour": "`Command.__init__` accepts `category: str | None`, and `@group.command(category='Admin')` passes it through. `Group.format_commands` writes uncategorized commands under 'Commands:' first. It then writes one section per category, titled '<Category> Commands:', ordered by first appearance in `list_commands`. Hidden commands are skipped, and a category whose commands are all hidden gets no section. `Command.to_info_dict` includes a 'category' key.",
+  "demo_command": "python -c \"import click\\n@click.group()\\ndef g(): pass\\n@g.command()\\ndef a(): pass\\n@g.command(category='Admin')\\ndef b(): pass\\ng(['--help'])\"",
+  "target_mistake": "Showing an empty heading for an all-hidden category, or putting uncategorized commands after the categorized ones. Another is forgetting to expose the category in info dicts.",
+  "touched_symbols": [
+   "click.core.Command.__init__",
+   "click.core.Group.format_commands",
+   "click.core.Command.to_info_dict"
+  ],
+  "id": "r5-card-02"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r5-card-02-4dafb556b091.json"
+}

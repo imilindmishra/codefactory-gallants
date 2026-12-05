@@ -1,0 +1,63 @@
+{
+ "card_id": "card-03",
+ "new_names": [
+  "allow_dash",
+  "suffixes"
+ ],
+ "hits": {
+  "base": {
+   "allow_dash": [
+    "CHANGES.md:52: - {class}`Path` with `allow_dash=True` no longer triggers a `BytesWarning`,",
+    "src/click/types.py:1056: allow_dash: bool",
+    "src/click/types.py:1075: :param allow_dash: Allow a single dash as a value, which indicates",
+    "src/click/types.py:1092: Added the ``allow_dash`` parameter.",
+    "src/click/types.py:1104: allow_dash: bool"
+   ]
+  },
+  "main": {
+   "allow_dash": [
+    "CHANGES.md:83: - {class}`Path` with `allow_dash=True` no longer triggers a `BytesWarning`,",
+    "src/click/types.py:1027: allow_dash: bool",
+    "src/click/types.py:1046: :param allow_dash: Allow a single dash as a value, which indicates",
+    "src/click/types.py:1063: Added the ``allow_dash`` parameter.",
+    "src/click/types.py:1075: allow_dash: bool"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "allow_dash": [
+    "janluke/cloup/src/cloup/types.py:21: allow_dash: bool = False,",
+    "janluke/cloup/src/cloup/types.py:35: allow_dash: bool = False,",
+    "janluke/cloup/src/cloup/types.py:50: allow_dash: bool = False,",
+    "kdeldycke/click-extra/click_extra/cli_capture.py:255: type=file_path(writable=True, resolve_path=True, allow_dash=True),",
+    "kdeldycke/click-extra/click_extra/cli_capture.py:874: type=file_path(exists=True, readable=True, allow_dash=True),"
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "Path suffixes allow-list",
+  "kind": "new",
+  "subsystem": "click.types.Path",
+  "behaviour_today": "click.Path has no way to restrict file extensions. Any name passes the type's checks.",
+  "new_behaviour": "Path(suffixes=['.tar.gz', '.json']) rejects values whose name does not end in one of the suffixes. Matching is case-insensitive and works on the full multi-part suffix, so 'a.TAR.GZ' passes and 'a.gz' fails. A bare '.gz' name with no stem is not treated as having a suffix. The '-' value is still accepted when allow_dash=True. Failure is a BadParameter listing the allowed suffixes. suffixes appears in to_info_dict.",
+  "demo_command": "python -c \"import click\nfrom click.testing import CliRunner\n@click.command()\n@click.argument('p', type=click.Path(suffixes=['.tar.gz','.json'], allow_dash=True))\ndef f(p): click.echo(p)\nfor a in ['a.TAR.GZ','a.gz','-','.json']: r=CliRunner().invoke(f,[a]); print(a, r.exit_code, r.output)\"",
+  "target_mistake": "Uses os.path.splitext or Path.suffix, which only sees '.gz'. Or uses a case-sensitive endswith, or breaks the allow_dash '-' exemption, or checks suffixes before the str/PathLike coercion.",
+  "touched_symbols": [
+   "click.types.Path.__init__",
+   "click.types.Path.convert",
+   "click.types.Path.to_info_dict"
+  ],
+  "id": "card-03"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "card-03-e86564763d73.json"
+}

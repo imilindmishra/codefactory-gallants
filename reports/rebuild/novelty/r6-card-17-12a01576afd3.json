@@ -1,0 +1,112 @@
+{
+ "card_id": "r6-card-17",
+ "new_names": [
+  "SimpleNamespace",
+  "expose_value",
+  "param_namespace",
+  "pass_context",
+  "pass_obj"
+ ],
+ "hits": {
+  "base": {
+   "expose_value": [
+    "CHANGES.md:197: When `expose_value=False`, the name is set to `\"\"` instead",
+    "CHANGES.md:627: - Argument with `expose_value=False` do not cause completion to fail. {issue}`2336`",
+    "docs/advanced.md:50: expose_value=False, is_eager=True)",
+    "docs/advanced.md:63: The `expose_value` parameter prevents the pretty pointless `version`",
+    "docs/advanced.md:120: to the callback is the `expose_value` argument to a parameter which hides"
+   ],
+   "pass_context": [
+    "docs/advanced.md:239: @click.pass_context",
+    "docs/advanced.md:276: 1. You can use {func}`pass_context` to get the context passed. This will",
+    "docs/advanced.md:387: @click.pass_context",
+    "docs/advanced.md:407: @click.pass_context",
+    "docs/api.md:53: .. autofunction:: pass_context"
+   ],
+   "pass_obj": [
+    "CHANGES.md:1446: - Fix a bug in `pass_obj` that would accidentally pass the context",
+    "docs/advanced.md:392: @click.pass_obj",
+    "docs/api.md:57: .. autofunction:: pass_obj",
+    "docs/commands.md:113: For instance, the {func}`pass_obj` decorator can be implemented like this:",
+    "docs/commands.md:120: def pass_obj(f):"
+   ]
+  },
+  "main": {
+   "expose_value": [
+    "CHANGES.md:228: When `expose_value=False`, the name is set to `\"\"` instead",
+    "CHANGES.md:658: - Argument with `expose_value=False` do not cause completion to fail. {issue}`2336`",
+    "docs/advanced.md:50: expose_value=False, is_eager=True)",
+    "docs/advanced.md:63: The `expose_value` parameter prevents the pretty pointless `version`",
+    "docs/advanced.md:120: to the callback is the `expose_value` argument to a parameter which hides"
+   ],
+   "pass_context": [
+    "docs/advanced.md:239: @click.pass_context",
+    "docs/advanced.md:276: 1. You can use {func}`pass_context` to get the context passed. This will",
+    "docs/advanced.md:387: @click.pass_context",
+    "docs/advanced.md:407: @click.pass_context",
+    "docs/api.md:53: .. autofunction:: pass_context"
+   ],
+   "pass_obj": [
+    "CHANGES.md:1477: - Fix a bug in `pass_obj` that would accidentally pass the context",
+    "docs/advanced.md:392: @click.pass_obj",
+    "docs/api.md:57: .. autofunction:: pass_obj",
+    "docs/commands.md:113: For instance, the {func}`pass_obj` decorator can be implemented like this:",
+    "docs/commands.md:120: def pass_obj(f):"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "SimpleNamespace": [
+    "kdeldycke/click-extra/tests/test_version.py:526: frame = types.SimpleNamespace("
+   ],
+   "expose_value": [
+    "click-contrib/click-option-group/src/click_option_group/_core.py:100: super().__init__(param_decls, hidden=True, expose_value=False, help=group.help, **attrs)",
+    "click-contrib/click-option-group/src/click_option_group/_decorators.py:31: super().__init__(param_decls, expose_value=False, hidden=False, is_eager=True, **attrs)",
+    "click-contrib/click-option-group/src/click_option_group/_decorators.py:187: attrs.setdefault(\"expose_value\", False)",
+    "janluke/cloup/src/cloup/_params.py:48: expose_value: bool",
+    "janluke/cloup/src/cloup/constraints/common.py:39: \"Hint: `param.name` is None only when `parameter.expose_value` is False, \""
+   ],
+   "pass_context": [
+    "janluke/cloup/CHANGELOG.rst:358: ``confirmation_option``, ``help_option``, ``pass_context``, ``pass_obj``,",
+    "janluke/cloup/src/cloup/__init__.py:111: from ._context import Context, get_current_context, pass_context",
+    "janluke/cloup/src/cloup/__init__.py:210: \"pass_context\",",
+    "janluke/cloup/src/cloup/_context.py:48: def pass_context(f: Callable[Concatenate[Context, P], R]) -> Callable[P, R]:",
+    "janluke/cloup/src/cloup/_context.py:50: argument. Equivalent to :func:`click.pass_context` but assumes the current context"
+   ],
+   "pass_obj": [
+    "janluke/cloup/CHANGELOG.rst:358: ``confirmation_option``, ``help_option``, ``pass_context``, ``pass_obj``,",
+    "janluke/cloup/src/cloup/__init__.py:26: pass_obj,",
+    "janluke/cloup/src/cloup/__init__.py:211: \"pass_obj\",",
+    "kdeldycke/click-extra/click_extra/__init__.py:614: \"pass_obj\",",
+    "kdeldycke/click-extra/docs/conf.py:273: # click.decorators.pass_obj."
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "Command parameters delivered as a single namespace",
+  "kind": "new",
+  "subsystem": "click.core.Command",
+  "behaviour_today": "A command callback always receives one keyword argument per exposed parameter. There is no way to receive them bundled.",
+  "new_behaviour": "Add `Command(param_namespace: bool = False)` (usable as `@click.command(param_namespace=True)`). When true, the callback is called with a single positional `types.SimpleNamespace` whose attributes are the parameter values (after any `pass_context` or `pass_obj` positional argument). ctx.params stays a dict. `ctx.invoke(cmd, x=1)` and `ctx.forward` on such a command also build the namespace, with defaults filled in. Parameters with expose_value=False are not included.",
+  "demo_command": "python -c \"import click\n@click.command(param_namespace=True)\n@click.option('--a', default=1)\n@click.option('--b-c', default=2)\ndef c(p): click.echo(f'{p.a} {p.b_c}')\nc(['--a','5'], standalone_mode=False)\"",
+  "target_mistake": "Only wrapping in Command.invoke and forgetting Context.invoke/forward paths, which still call the callback with kwargs. Putting the namespace before the ctx when combined with pass_context.",
+  "touched_symbols": [
+   "click.core.Command.__init__",
+   "click.core.Command.invoke",
+   "click.core.Context.invoke",
+   "click.core.Context.forward"
+  ],
+  "id": "r6-card-17"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r6-card-17-12a01576afd3.json"
+}

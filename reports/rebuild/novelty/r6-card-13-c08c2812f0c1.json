@@ -1,0 +1,36 @@
+{
+ "card_id": "r6-card-13",
+ "new_names": [],
+ "hits": {
+  "base": {},
+  "main": {},
+  "pulls": {},
+  "third": {}
+ },
+ "verdict": "unverified",
+ "rejected": false,
+ "rank": 1,
+ "card": {
+  "title": "Hidden arguments",
+  "kind": "new",
+  "subsystem": "click.core.Argument",
+  "behaviour_today": "Only options accept `hidden`. `click.argument('x', hidden=True)` raises TypeError, and arguments always appear in the usage line.",
+  "new_behaviour": "Argument accepts `hidden: bool = False`. A hidden argument is omitted from the usage line and from the Arguments help section, but is still parsed, validated and passed to the callback. A required hidden argument still gives a normal 'Missing argument' error. Hidden is reported in to_info_dict.",
+  "demo_command": "python -c \"import click\n@click.command()\n@click.argument('token', hidden=True)\n@click.argument('name', help='who')\ndef c(token, name): click.echo(token+name)\nc(['--help'])\"",
+  "target_mistake": "Hiding it only from help_record but leaving it in the usage pieces. Or hiding it from the parser so the value is never collected.",
+  "touched_symbols": [
+   "click.core.Argument.__init__",
+   "click.core.Argument.get_usage_pieces",
+   "click.core.Argument.get_help_record"
+  ],
+  "id": "r6-card-13"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r6-card-13-c08c2812f0c1.json"
+}

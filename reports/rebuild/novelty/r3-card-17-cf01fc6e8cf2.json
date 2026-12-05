@@ -1,0 +1,37 @@
+{
+ "card_id": "r3-card-17",
+ "new_names": [],
+ "hits": {
+  "base": {},
+  "main": {},
+  "pulls": {},
+  "third": {}
+ },
+ "verdict": "unverified",
+ "rejected": false,
+ "rank": 1,
+ "card": {
+  "title": "Command examples section in help",
+  "kind": "new",
+  "subsystem": "click.core.Command",
+  "behaviour_today": "Usage examples must be embedded in the help text or epilog and manually kept with `\\b` blocks.",
+  "new_behaviour": "Add `examples: list[str | tuple[str, str]] | None` to `Command.__init__`. `format_help` writes an 'Examples:' section after the options/commands and before the epilog. A bare str is a command line. A (description, command) tuple renders the description as a comment line above the command. Lines are indented and never re-wrapped. `to_info_dict` includes `examples`. Nothing is written when it is empty.",
+  "demo_command": "python -c \"import click\n@click.command(examples=[('Greet','hello --name x')])\n@click.option('--name')\ndef hello(name): pass\nhello(['--help'])\"",
+  "target_mistake": "Letting HelpFormatter re-wrap long example lines, putting the section after the epilog, or forgetting that Group subclasses use their own `format_options`/`format_help` order.",
+  "touched_symbols": [
+   "click.core.Command.__init__",
+   "click.core.Command.format_help",
+   "click.core.Command.to_info_dict",
+   "click.formatting.HelpFormatter.write_dl"
+  ],
+  "id": "r3-card-17"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r3-card-17-cf01fc6e8cf2.json"
+}

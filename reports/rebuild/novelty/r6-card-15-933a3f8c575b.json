@@ -1,0 +1,65 @@
+{
+ "card_id": "r6-card-15",
+ "new_names": [
+  "color",
+  "heading_style",
+  "help_heading_style"
+ ],
+ "hits": {
+  "base": {
+   "color": [
+    "CHANGES.md:559: - Fix `click.echo(color=...)` passing `color` to coloroma so it can be",
+    "docs/_static/click-logo.svg:16: <linearGradient id=\"_Linear1\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\" gradientUnits=\"userSpaceOnUse\" gradientTransform=\"matrix(3.06162e-14,500,-500,3.06162e-14,267.59,0)\"><",
+    "docs/_static/click-name.svg:22: <linearGradient id=\"_Linear1\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\" gradientUnits=\"userSpaceOnUse\" gradientTransform=\"matrix(1.83697e-14,300,-300,1.83697e-14,160.554,0)\">",
+    "docs/commands.md:367: \"color\": \"red\",  # passed as-is for nargs=1",
+    "src/click/_compat.py:503: stream: t.IO[t.Any] | None = None, color: bool | None = None"
+   ]
+  },
+  "main": {
+   "color": [
+    "CHANGES.md:590: - Fix `click.echo(color=...)` passing `color` to coloroma so it can be",
+    "docs/commands.md:367: \"color\": \"red\",  # passed as-is for nargs=1",
+    "docs/testing.md:124: passed this way. This is the case of `color`: `invoke(color=True)` tells that the",
+    "docs/testing.md:147: result = runner.invoke(greet, context_settings={'color': True})",
+    "src/click/_compat.py:503: stream: t.IO[t.Any] | None = None, color: bool | None = None"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "color": [
+    "click-contrib/click-option-group/src/click_option_group/_decorators.py:195: click.echo(ctx.get_help(), color=ctx.color)",
+    "janluke/cloup/examples/manim/main.py:24: # color=False,",
+    "janluke/cloup/src/cloup/_context.py:200: color: Possibly[bool] = MISSING,",
+    "janluke/cloup/src/cloup/_context.py:251: :param color:",
+    "janluke/cloup/tests/test_commands.py:144: result = runner.invoke(example, [\"--help\"], color=True)"
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "Styled help headings",
+  "kind": "new",
+  "subsystem": "click.formatting.HelpFormatter",
+  "behaviour_today": "Headings such as 'Usage:', 'Options:' and 'Commands:' are written as plain text, and there is no way to style them without overriding format_* methods.",
+  "new_behaviour": "Add a Context setting `help_heading_style: dict | None` (kwargs for click.style) and a matching HelpFormatter(heading_style=...) argument, which Context.make_formatter passes through. write_heading and the 'Usage:' prefix in write_usage apply style() to the whole heading text including its colon. Visible width and wrapping must be computed on the unstyled text. Because output goes through echo, ANSI codes are stripped when not a terminal unless color=True. With no setting, output is unchanged.",
+  "demo_command": "python -c \"import click\nfrom click.testing import CliRunner\n@click.command(context_settings={'help_heading_style': {'fg':'yellow','bold':True}})\n@click.option('--x', help='an option')\ndef c(x): pass\nprint(repr(CliRunner().invoke(c,['--help'],color=True).output))\"",
+  "target_mistake": "Styling the heading string before measuring its width, so wrapping or the usage prefix indent is miscomputed. Styling only 'Options:' but not 'Usage:'. Leaking ANSI codes when color is off.",
+  "touched_symbols": [
+   "click.formatting.HelpFormatter.__init__",
+   "click.formatting.HelpFormatter.write_heading",
+   "click.formatting.HelpFormatter.write_usage",
+   "click.core.Context.make_formatter"
+  ],
+  "id": "r6-card-15"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r6-card-15-933a3f8c575b.json"
+}

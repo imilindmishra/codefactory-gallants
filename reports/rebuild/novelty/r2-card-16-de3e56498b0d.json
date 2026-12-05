@@ -1,0 +1,61 @@
+{
+ "card_id": "r2-card-16",
+ "new_names": [
+  "version"
+ ],
+ "hits": {
+  "base": {
+   "version": [
+    "CHANGES.md:432: `importlib.metadata.version(\"click\")`, instead. {issue}`2598`",
+    "docs/_static/click-icon.svg:1: <?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>",
+    "docs/_static/click-icon.svg:3: <svg width=\"100%\" height=\"100%\" viewBox=\"0 0 500 500\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" xml:space=\"pre",
+    "docs/_static/click-logo.svg:1: <?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>",
+    "docs/_static/click-logo.svg:3: <svg width=\"100%\" height=\"100%\" viewBox=\"0 0 500 500\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" xml:space=\"pre"
+   ]
+  },
+  "main": {
+   "version": [
+    "CHANGES.md:463: `importlib.metadata.version(\"click\")`, instead. {issue}`2598`",
+    "docs/conf.py:9: release, version = get_version(\"Click\")",
+    "docs/entry-points.md:51: version = \"1.0.0\"",
+    "docs/standalone-apps-briefcase.md:65: version = \"0.0.1\"",
+    "docs/standalone-apps-nuitka.md:73: version = \"0.0.1\""
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "version": [
+    "click-contrib/click-option-group/pyproject.toml:36: dynamic = [\"version\"]",
+    "click-contrib/click-option-group/pyproject.toml:68: build.hooks.vcs.version-file = \"src/click_option_group/_version.py\"",
+    "janluke/cloup/README.rst:40: .. |dev-docs| image:: https://readthedocs.org/projects/cloup/badge/?version=latest",
+    "janluke/cloup/README.rst:44: .. |release-docs| image:: https://readthedocs.org/projects/cloup/badge/?version=stable",
+    "janluke/cloup/docs/conf.py:35: version = '.'.join(_version[:2])"
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "UUID version constraint",
+  "kind": "new",
+  "subsystem": "click.types.UUIDParameterType",
+  "behaviour_today": "click.UUID is a singleton instance of UUIDParameterType and accepts any well-formed UUID of any version.",
+  "new_behaviour": "UUIDParameterType(version=4) (also accepting an iterable of versions) is a new parametrised type. Only UUIDs whose .version is in the set pass. Others fail with \"'<value>' is not a valid UUIDv4.\" (versions joined by ' or '). The nil UUID, which has version None, is rejected whenever a version constraint exists. UUID instances passed as defaults are also validated. The existing click.UUID singleton and its behaviour are unchanged, and to_info_dict gains a 'versions' key only when constrained.",
+  "demo_command": "python -c \"import click,uuid\nt=click.types.UUIDParameterType(version=4)\nprint(t.convert(str(uuid.uuid4()),None,None))\ntry: t.convert(str(uuid.uuid1()),None,None)\nexcept click.BadParameter as e: print(e.message)\ntry: t.convert(str(uuid.UUID(int=0)),None,None)\nexcept click.BadParameter as e: print(e.message)\"",
+  "target_mistake": "Comparing the version string instead of the int, accepting the nil UUID because its version attribute is None, or changing the shared singleton's behaviour/constructor so existing uses break.",
+  "touched_symbols": [
+   "click.types.UUIDParameterType.convert",
+   "click.types.convert_type"
+  ],
+  "id": "r2-card-16"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r2-card-16-de3e56498b0d.json"
+}

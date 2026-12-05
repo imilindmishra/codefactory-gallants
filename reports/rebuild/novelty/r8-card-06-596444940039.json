@@ -1,0 +1,93 @@
+{
+ "card_id": "r8-card-06",
+ "new_names": [
+  "network",
+  "strict",
+  "version"
+ ],
+ "hits": {
+  "base": {
+   "strict": [
+    "docs/faqs.md:92: This is not a bug in Click. When `<stdout>` is a console, Click relies on the Windows console API, which supports full Unicode rendering. But when `<stdout>` is",
+    "pyproject.toml:112: strict = true",
+    "src/click/_compat.py:378: errors: str | None = \"strict\",",
+    "src/click/_winconsole.py:226: \"strict\",",
+    "src/click/_winconsole.py:236: \"strict\","
+   ],
+   "version": [
+    "CHANGES.md:432: `importlib.metadata.version(\"click\")`, instead. {issue}`2598`",
+    "docs/_static/click-icon.svg:1: <?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>",
+    "docs/_static/click-icon.svg:3: <svg width=\"100%\" height=\"100%\" viewBox=\"0 0 500 500\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" xml:space=\"pre",
+    "docs/_static/click-logo.svg:1: <?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>",
+    "docs/_static/click-logo.svg:3: <svg width=\"100%\" height=\"100%\" viewBox=\"0 0 500 500\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" xml:space=\"pre"
+   ]
+  },
+  "main": {
+   "strict": [
+    "docs/faqs.md:106: This is not a bug in Click. When `<stdout>` is a console, Click relies on the Windows console API, which supports full Unicode rendering. But when `<stdout>` is",
+    "src/click/_compat.py:378: errors: str | None = \"strict\",",
+    "src/click/_winconsole.py:226: \"strict\",",
+    "src/click/_winconsole.py:236: \"strict\",",
+    "src/click/_winconsole.py:246: \"strict\","
+   ],
+   "version": [
+    "CHANGES.md:463: `importlib.metadata.version(\"click\")`, instead. {issue}`2598`",
+    "docs/conf.py:9: release, version = get_version(\"Click\")",
+    "docs/entry-points.md:51: version = \"1.0.0\"",
+    "docs/standalone-apps-briefcase.md:65: version = \"0.0.1\"",
+    "docs/standalone-apps-nuitka.md:73: version = \"0.0.1\""
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "network": [
+    "kdeldycke/click-extra/pyproject.toml:551: \"network: Tests that require network access (excluded with -m 'not network').\",",
+    "kdeldycke/click-extra/tests/test_carapace.py:893: @pytest.mark.network",
+    "kdeldycke/click-extra/tests/test_pygments.py:119: @pytest.mark.network",
+    "kdeldycke/click-extra/tests/test_pyproject.py:148: @pytest.mark.network",
+    "kdeldycke/click-extra/tests/test_sphinx_crossrefs.py:54: pytest.mark.network,"
+   ],
+   "strict": [
+    "kdeldycke/click-extra/changelog.md:1062: - **Breaking:** Unify configuration-loading errors under `ValidationError`. Unknown CLI-parameter keys (`strict=True`) and unknown schema fields (`schema_strict",
+    "kdeldycke/click-extra/click_extra/capture/screenshot.py:708: for number, (row, measured) in enumerate(zip(rows, widths, strict=True), 1):",
+    "kdeldycke/click-extra/click_extra/capture/svg.py:2332: for layer, pieces in zip(showing, row, strict=True):",
+    "kdeldycke/click-extra/click_extra/capture/svg.py:2342: for groups, layer in zip(passes, showing, strict=True):",
+    "kdeldycke/click-extra/click_extra/config/option.py:383: strict: bool = False,"
+   ],
+   "version": [
+    "click-contrib/click-option-group/pyproject.toml:36: dynamic = [\"version\"]",
+    "click-contrib/click-option-group/pyproject.toml:68: build.hooks.vcs.version-file = \"src/click_option_group/_version.py\"",
+    "janluke/cloup/README.rst:40: .. |dev-docs| image:: https://readthedocs.org/projects/cloup/badge/?version=latest",
+    "janluke/cloup/README.rst:44: .. |release-docs| image:: https://readthedocs.org/projects/cloup/badge/?version=stable",
+    "janluke/cloup/docs/conf.py:35: version = '.'.join(_version[:2])"
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "IPAddress parameter type with version and network support",
+  "kind": "new",
+  "subsystem": "click.types",
+  "behaviour_today": "There is no IP type. Users write a FuncParamType around ipaddress.ip_address and get generic error text.",
+  "new_behaviour": "A new `click.IPAddress(version=None, network=False)` converts strings to ipaddress objects. With version=4 or 6, an address of the other family fails with `'::1' is not a valid IPv4 address`. With network=True it returns ip_network objects and accepts CIDR notation, with strict=False semantics so host bits are allowed. Invalid input fails through self.fail. The metavar is IPV4, IPV6 or IP, and to_info_dict includes `version` and `network`.",
+  "demo_command": "python -c \"import click\nfrom click.testing import CliRunner\n@click.command()\n@click.option('--ip', type=click.IPAddress(version=4))\ndef c(ip): click.echo(repr(ip))\nprint(CliRunner().invoke(c,['--ip','::1']).output)\"",
+  "target_mistake": "Ignoring the version constraint for network mode. Using strict network parsing that rejects `10.0.0.5/24`. Not re-validating already-converted ipaddress objects. Leaving the metavar generic.",
+  "touched_symbols": [
+   "click.types.ParamType",
+   "click.types.ParamType.convert",
+   "click.types.ParamType.to_info_dict",
+   "click.types.convert_type"
+  ],
+  "id": "r8-card-06"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r8-card-06-596444940039.json"
+}

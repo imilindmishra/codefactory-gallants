@@ -1,0 +1,61 @@
+{
+ "card_id": "r2-card-13",
+ "new_names": [
+  "standalone_mode"
+ ],
+ "hits": {
+  "base": {
+   "standalone_mode": [
+    "CHANGES.md:614: `standalone_mode` is disabled. {issue}`2380`",
+    "docs/commands.md:467: `standalone_mode` is disabled in which case it's bubbled through.",
+    "docs/exceptions.md:26: {meth}`Command.main` runs with ``standalone_mode=False``, which the next",
+    "docs/exceptions.md:29: | How the command ends | Standalone mode | ``standalone_mode=False`` |",
+    "docs/exceptions.md:68: standalone_mode=False,"
+   ]
+  },
+  "main": {
+   "standalone_mode": [
+    "CHANGES.md:645: `standalone_mode` is disabled. {issue}`2380`",
+    "docs/commands.md:467: `standalone_mode` is disabled in which case it's bubbled through.",
+    "docs/exceptions.md:26: {meth}`Command.main` runs with ``standalone_mode=False``, which the next",
+    "docs/exceptions.md:29: | How the command ends | Standalone mode | ``standalone_mode=False`` |",
+    "docs/exceptions.md:68: standalone_mode=False,"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "standalone_mode": [
+    "janluke/cloup/tests/test_commands.py:199: cmd.main([\"inst\"], prog_name=\"cmd\", standalone_mode=False)",
+    "kdeldycke/click-extra/click_extra/commands.py:1074: _owning_abort_notice(self, kwargs.get(\"standalone_mode\", True)),",
+    "kdeldycke/click-extra/tests/test_commands.py:271: \"hello.main(['--help'], prog_name='hello', standalone_mode=False)\\n\"",
+    "kdeldycke/click-extra/tests/test_commands.py:1548: \"demo.main(['--help'], standalone_mode=False)\\n\"",
+    "kdeldycke/click-extra/tests/test_config_discovery.py:515: \"hello.main([], prog_name='hello', standalone_mode=False)\\n\""
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "Ctrl-C exits with status 130",
+  "kind": "change",
+  "subsystem": "click.core.Command",
+  "behaviour_today": "In standalone mode, KeyboardInterrupt and EOFError are turned into Abort, which prints 'Aborted!' to stderr and exits with code 1. This is identical to ctx.abort().",
+  "new_behaviour": "In standalone mode KeyboardInterrupt exits with code 130 (128+SIGINT), still printing 'Aborted!' to stderr. EOFError (e.g. input closed during a prompt) and an explicit ctx.abort() / raise click.Abort keep exit code 1. With standalone_mode=False, behaviour is unchanged (Abort is raised). The code is carried on the Abort so that CliRunner reports exit_code 130 for a callback raising KeyboardInterrupt.",
+  "demo_command": "python -c \"import click\nfrom click.testing import CliRunner\n@click.command()\n@click.argument('k')\ndef f(k):\n    if k=='int': raise KeyboardInterrupt\n    if k=='abort': raise click.Abort()\nr=CliRunner()\nprint([r.invoke(f,[k]).exit_code for k in ('int','abort')])\"",
+  "target_mistake": "Changing the exit code for every Abort including explicit aborts and EOFError, or changing the exit code of non-standalone mode. Also forgetting that prompts convert KeyboardInterrupt to Abort internally, so the 130 code is lost.",
+  "touched_symbols": [
+   "click.core.Command.main",
+   "click.exceptions.Abort"
+  ],
+  "id": "r2-card-13"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r2-card-13-1cc2c69013b3.json"
+}

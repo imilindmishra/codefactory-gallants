@@ -5,50 +5,32 @@
    "name": "claude-code",
    "trials": [
     {
-     "exception": "NonZeroAgentExitCodeError",
+     "cost_usd": 0.04361469999999999,
+     "exception": null,
      "exit_code": 0,
-     "reward": null
-    },
-    {
-     "exception": "NonZeroAgentExitCodeError",
-     "exit_code": 0,
-     "reward": null
-    },
-    {
-     "exception": "NonZeroAgentExitCodeError",
-     "exit_code": 0,
-     "reward": null
+     "reward": 0.0
     }
    ]
   },
-  "terminus-2:claude-sonnet-5-5": {
-   "model": "claude-sonnet-5-5",
+  "terminus-2:anthropic/claude-sonnet-5-5": {
+   "model": "anthropic/claude-sonnet-5-5",
    "name": "terminus-2",
    "trials": [
     {
-     "exception": "RuntimeError",
+     "cost_usd": 0.1379656,
+     "exception": null,
      "exit_code": 0,
-     "reward": null
-    },
-    {
-     "exception": "RuntimeError",
-     "exit_code": 0,
-     "reward": null
-    },
-    {
-     "exception": "RuntimeError",
-     "exit_code": 0,
-     "reward": null
+     "reward": 1.0
     }
    ]
   }
  },
- "attempts": 3,
+ "attempts": 1,
  "provenance": {
-  "factory_commit": "4f7849ab543f31f1d630ebb6cec9eee0db9c2c30",
-  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "factory_commit": "ebd18da1e0673b7f261dd0fc44697c4050c93544",
+  "factory_source_sha256": "f7beec9f354bbc918c6ee173bf7d5db0253f586d829257989d6b8178b5632765",
   "generated_by": "live",
   "package": "duplicate-command-name-detection-in-group",
-  "package_sha256": "d3e4d48882d135defc52168003b85a81c7c219ef997ebcaa901a3c34819a106b"
+  "package_sha256": "673f1a78df2379b7d4ecfd6bce532d4996e92a67521d989363715a373ad18769"
  }
 }

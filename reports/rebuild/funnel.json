@@ -1,0 +1,29 @@
+{
+ "aborted": null,
+ "finished": "2026-12-05T15:48:53+00:00",
+ "passed": {
+  "gates": 7,
+  "novel": 63,
+  "packaged": 7,
+  "proposed": 165,
+  "selected": 5,
+  "solved": 7,
+  "spec": 7,
+  "tests": 7,
+  "valid_card": 161
+ },
+ "rejected": {
+  "gates": 0,
+  "novel": 98,
+  "packaged": 0,
+  "proposed": 0,
+  "selected": 2,
+  "solved": 0,
+  "spec": 0,
+  "tests": 0,
+  "valid_card": 4
+ },
+ "repair_rounds": 9,
+ "runner": "live",
+ "started": "2026-12-05T13:19:40+00:00"
+}

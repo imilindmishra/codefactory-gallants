@@ -1,0 +1,29 @@
+{
+ "attempts": [
+  {
+   "cache_key": "abe3e72eac009416f8a3d08fdf99492261a259280841e7afa2994e08aaa817da",
+   "files": [
+    "conftest.py"
+   ],
+   "reward": 0.0
+  },
+  {
+   "cache_key": "7e7ccb0aa23964b5389c009152d505c681f90311bba415b0abf7f8b12a846525",
+   "files": [
+    "src/click/testing.py"
+   ],
+   "reward": 1.0
+  }
+ ],
+ "beat_zero": true,
+ "declined": 0,
+ "graded": 2,
+ "provenance": {
+  "factory_commit": "ebd18da1e0673b7f261dd0fc44697c4050c93544",
+  "factory_source_sha256": "f7beec9f354bbc918c6ee173bf7d5db0253f586d829257989d6b8178b5632765",
+  "generated_by": "live",
+  "package": "clirunner-can-hide-the-host-environment",
+  "package_sha256": "65a85f431bd8a47e6711290a969596c866914f7a5dae058cbafc15471c2bfa29",
+  "runner": "live"
+ }
+}

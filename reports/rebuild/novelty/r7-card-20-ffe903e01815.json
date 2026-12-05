@@ -1,0 +1,103 @@
+{
+ "card_id": "r7-card-20",
+ "new_names": [
+  "accept_value",
+  "color",
+  "flag",
+  "is_flag"
+ ],
+ "hits": {
+  "base": {
+   "color": [
+    "CHANGES.md:559: - Fix `click.echo(color=...)` passing `color` to coloroma so it can be",
+    "docs/_static/click-logo.svg:16: <linearGradient id=\"_Linear1\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\" gradientUnits=\"userSpaceOnUse\" gradientTransform=\"matrix(3.06162e-14,500,-500,3.06162e-14,267.59,0)\"><",
+    "docs/_static/click-name.svg:22: <linearGradient id=\"_Linear1\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\" gradientUnits=\"userSpaceOnUse\" gradientTransform=\"matrix(1.83697e-14,300,-300,1.83697e-14,160.554,0)\">",
+    "docs/commands.md:367: \"color\": \"red\",  # passed as-is for nargs=1",
+    "src/click/_compat.py:503: stream: t.IO[t.Any] | None = None, color: bool | None = None"
+   ],
+   "flag": [
+    "docs/advanced.md:37: Here's an example for a `--version` flag:",
+    "tests/test_defaults.py:330: source = click.get_current_context().get_parameter_source(\"flag\")",
+    "tests/test_options.py:1476: ([\"--opt\"], (\"flag\", None, ())),",
+    "tests/test_options.py:1477: ([\"--opt\", \"-a\", 42], (\"flag\", \"42\", ())),",
+    "tests/test_options.py:1480: ([\"-o\"], (\"flag\", None, ())),"
+   ],
+   "is_flag": [
+    "CHANGES.md:331: - Fix handling of `flag_value` when `is_flag=False` to allow such options to be",
+    "CHANGES.md:534: `Option.default` if `Option.is_flag` is `False`. This results in",
+    "CHANGES.md:636: `multiple=True, is_flag=True`. Use `count` instead.",
+    "CHANGES.md:761: - `is_bool_flag` is not set to `True` if `is_flag` is `False`.",
+    "CHANGES.md:1005: `is_flag=False`, and the value can instead be prompted for or"
+   ]
+  },
+  "main": {
+   "color": [
+    "CHANGES.md:590: - Fix `click.echo(color=...)` passing `color` to coloroma so it can be",
+    "docs/commands.md:367: \"color\": \"red\",  # passed as-is for nargs=1",
+    "docs/testing.md:124: passed this way. This is the case of `color`: `invoke(color=True)` tells that the",
+    "docs/testing.md:147: result = runner.invoke(greet, context_settings={'color': True})",
+    "src/click/_compat.py:503: stream: t.IO[t.Any] | None = None, color: bool | None = None"
+   ],
+   "flag": [
+    "docs/advanced.md:37: Here's an example for a `--version` flag:"
+   ],
+   "is_flag": [
+    "CHANGES.md:362: - Fix handling of `flag_value` when `is_flag=False` to allow such options to be",
+    "CHANGES.md:565: `Option.default` if `Option.is_flag` is `False`. This results in",
+    "CHANGES.md:667: `multiple=True, is_flag=True`. Use `count` instead.",
+    "CHANGES.md:792: - `is_bool_flag` is not set to `True` if `is_flag` is `False`.",
+    "CHANGES.md:1036: `is_flag=False`, and the value can instead be prompted for or"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "color": [
+    "click-contrib/click-option-group/src/click_option_group/_decorators.py:195: click.echo(ctx.get_help(), color=ctx.color)",
+    "janluke/cloup/examples/manim/main.py:24: # color=False,",
+    "janluke/cloup/src/cloup/_context.py:200: color: Possibly[bool] = MISSING,",
+    "janluke/cloup/src/cloup/_context.py:251: :param color:",
+    "janluke/cloup/tests/test_commands.py:144: result = runner.invoke(example, [\"--help\"], color=True)"
+   ],
+   "flag": [
+    "janluke/cloup/src/cloup/typing.py:11: flag = \"Missing\"",
+    "janluke/cloup/src/cloup/typing.py:14: MISSING = _Missing.flag",
+    "janluke/cloup/tests/constraints/test_conditional_constraints.py:218: pytest.param(\"flag\", False, id=\"unset boolean flag\"),",
+    "janluke/cloup/tests/constraints/test_conditional_constraints.py:276: set_params = [\"arg1\", \"bool_opt\", \"flag\", \"tuple\"]",
+    "janluke/cloup/tests/constraints/test_conditional_constraints.py:296: assert AllSet(\"arg1\", \"flag\").desc(ctx) == \"ARG1 and --flag are both set\""
+   ],
+   "is_flag": [
+    "click-contrib/click-option-group/src/click_option_group/_decorators.py:185: attrs.setdefault(\"is_flag\", True)",
+    "janluke/cloup/docs/pages/option-groups.rst:250: Option('--verbose', is_flag=True, group=output_opts),",
+    "janluke/cloup/examples/manim/config.py:24: @cloup.option(\"-o\", \"--open\", \"openfile\", is_flag=True)",
+    "janluke/cloup/examples/manim/render.py:20: is_flag=True,",
+    "janluke/cloup/examples/manim/render.py:26: is_flag=True,"
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "Accept explicit values for boolean flags",
+  "kind": "new",
+  "subsystem": "click.core.Option",
+  "behaviour_today": "Boolean flags reject values. `--verbose=true` fails with 'Option '--verbose' does not take a value.', so wrappers and scripts must either pass or omit the flag.",
+  "new_behaviour": "`Option(is_flag=True, accept_value=True)` accepts both `--flag` (True) and `--flag=VALUE`, where VALUE is parsed with the BOOL type ('true/false/yes/no/1/0/on/off'). The attached value must use `=`, and `--flag false` still treats 'false' as a separate argument. For a secondary flag declared as `--color/--no-color`, `--no-color=false` yields True, which means the inversion is applied. An invalid value raises BadParameter. Without accept_value, behaviour is unchanged.",
+  "demo_command": "python -c \"import click\n@click.command()\n@click.option('--color/--no-color',accept_value=True,default=None)\ndef c(color): click.echo(repr(color))\nc.main(['--no-color=false'],standalone_mode=False)\"",
+  "target_mistake": "Ignoring the secondary-flag inversion (`--no-x=false` should give True), or consuming the next argv token as the value.",
+  "touched_symbols": [
+   "click.core.Option.__init__",
+   "click.core.Option.add_to_parser",
+   "click.core.Option.is_bool_flag"
+  ],
+  "id": "r7-card-20"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r7-card-20-ffe903e01815.json"
+}

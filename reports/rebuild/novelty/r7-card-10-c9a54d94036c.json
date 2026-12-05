@@ -1,0 +1,51 @@
+{
+ "card_id": "r7-card-10",
+ "new_names": [
+  "recursive"
+ ],
+ "hits": {
+  "base": {
+   "recursive": [
+    "src/click/utils.py:645: matches = glob(arg, recursive=glob_recursive)"
+   ]
+  },
+  "main": {
+   "recursive": [
+    "src/click/utils.py:641: matches = glob(arg, recursive=glob_recursive)"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "recursive": [
+    "janluke/cloup/scripts/remove.py:25: glob(arg, recursive=args.recursive)"
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "Recursive help tree via help_option(recursive=True)",
+  "kind": "new",
+  "subsystem": "click.decorators.help_option",
+  "behaviour_today": "`--help` on a group lists only direct subcommands with short help. Seeing nested groups requires running help on each level.",
+  "new_behaviour": "`help_option(..., recursive=True)` (and the equivalent `Group` context-less usage) makes `--help` on a Group additionally print a `Command tree:` section after the normal help. The section lists every non-hidden descendant command, indented by 2 spaces per depth level, as `name  short help`. It is sorted by `list_commands` order and stops at depth 5. Hidden commands and their subtrees are omitted. Subcommands are resolved with `get_command` using a child context, so lazy groups work. A non-group command's help is unchanged.",
+  "demo_command": "python -c \"import click\n@click.group()\n@click.help_option(recursive=True)\ndef g(): pass\n@g.group(help='db tools')\ndef db(): pass\n@db.command(help='migrate it')\ndef migrate(): pass\nfrom click.testing import CliRunner\nprint(CliRunner().invoke(g,['--help']).output)\"",
+  "target_mistake": "Walking `group.commands` directly, which skips CommandCollection and lazy groups and includes hidden commands, instead of list_commands and get_command with contexts.",
+  "touched_symbols": [
+   "click.decorators.help_option",
+   "click.core.Group.format_commands",
+   "click.core.Group.list_commands",
+   "click.core.Group.get_command"
+  ],
+  "id": "r7-card-10"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r7-card-10-c9a54d94036c.json"
+}

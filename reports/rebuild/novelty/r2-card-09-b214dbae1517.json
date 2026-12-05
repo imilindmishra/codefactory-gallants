@@ -1,0 +1,36 @@
+{
+ "card_id": "r2-card-09",
+ "new_names": [
+  "strip_comments"
+ ],
+ "hits": {
+  "base": {},
+  "main": {},
+  "pulls": {},
+  "third": {}
+ },
+ "verdict": "novel",
+ "rejected": false,
+ "rank": 0,
+ "card": {
+  "title": "edit() strip_comments",
+  "kind": "new",
+  "subsystem": "click.termui.edit",
+  "behaviour_today": "edit() returns the text exactly as saved, so helper instructions such as '# Enter your message' that you pre-load stay in the result. Callers must filter them by hand.",
+  "new_behaviour": "edit(..., strip_comments='#') removes every line of the edited result whose first non-whitespace characters equal the prefix. Other lines are kept verbatim, including inline '# x' trailing a code line and the newline structure of the remainder. It is None by default, meaning no stripping. When stripping is requested and the remaining text is empty or only whitespace, edit() returns None, as if it had been unsaved. Works for str text only; bytes input with strip_comments raises TypeError.",
+  "demo_command": "EDITOR=\"sed -i s/foo/bar/\" python -c \"import click; print(repr(click.edit('# note\\nfoo # keep\\n  # indented\\n', strip_comments='#')))\"",
+  "target_mistake": "Using startswith on the raw line, so indented comments survive, or stripping inline comments from code lines. Also mishandling the all-comments result and applying it to bytes.",
+  "touched_symbols": [
+   "click.termui.edit"
+  ],
+  "id": "r2-card-09"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r2-card-09-b214dbae1517.json"
+}

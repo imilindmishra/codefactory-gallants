@@ -43,8 +43,8 @@
  "gate": "G7",
  "pass": true,
  "provenance": {
-  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
-  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "factory_commit": "ebd18da1e0673b7f261dd0fc44697c4050c93544",
+  "factory_source_sha256": "f7beec9f354bbc918c6ee173bf7d5db0253f586d829257989d6b8178b5632765",
   "generated_by": "live",
   "inputs": {
    "semantic/s001.py": "08aa1fc63f76a83b022c6d658b3566619e89db6b5af749f117150a64a7bcf29b",
@@ -55,10 +55,10 @@
    "semantic/s006.py": "997c4351ffdb89b07be236fee214c60fa95e932aa69ba96666cf936f9f7c6f40",
    "semantic/s007.py": "a91fce6f50a6d94dee15ade5776dfac1013be5aa8fd4cd4cb7316d4f5fa86b38",
    "semantic/s008.py": "299fdb8e120deeee4fe5a370e997e4dd78ee7e32d3289fa9f3598f026d18fc2b",
-   "semantic/semantic.json": "b1fc056a90217e8150585470f7e65ddf95bac46ab242279227e3b3c09644ef3e"
+   "semantic/semantic.json": "d8df89e3b6d22f8db49dc122d9205596b058320c098cab8115a6154a301e069c"
   },
   "package": "show-full-help-page-on-usage-errors",
-  "package_sha256": "7533e71891ddbb0fdf5eae019c0fa78a617796856eacbb1a8ddc8ab6782c654f"
+  "package_sha256": "72a078f2c0fdd6e4f062d7c60c5c2a16ca7f053e7e441015b43e60a203dfb280"
  },
  "scores": {
   "raw": 0.92,

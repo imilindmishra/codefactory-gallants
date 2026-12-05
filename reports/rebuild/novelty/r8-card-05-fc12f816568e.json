@@ -1,0 +1,39 @@
+{
+ "card_id": "r8-card-05",
+ "new_names": [
+  "schema_type"
+ ],
+ "hits": {
+  "base": {},
+  "main": {},
+  "pulls": {},
+  "third": {}
+ },
+ "verdict": "novel",
+ "rejected": false,
+ "rank": 0,
+ "card": {
+  "title": "click.JSON parameter type",
+  "kind": "new",
+  "subsystem": "click.types",
+  "behaviour_today": "Passing structured data requires a custom FuncParamType around json.loads. Errors then show the raw json message with no parameter context, and there is no built-in type.",
+  "new_behaviour": "A new `click.JSON` type (class `JSONParamType`, optionally `JSON(schema_type=dict)`) parses a string with json.loads. Invalid JSON fails with `Invalid value for '--x': invalid JSON (line L column C): <msg>`. If `schema_type` is given and the parsed top-level value is not an instance of it, it fails with a message naming the expected type. Already-parsed Python values pass through. The metavar is JSON, and it is exposed in to_info_dict as name 'json'. convert_type does not map any Python class to it.",
+  "demo_command": "python -c \"import click\nfrom click.testing import CliRunner\n@click.command()\n@click.option('--cfg', type=click.JSON(dict))\ndef c(cfg): click.echo(repr(cfg))\nprint(CliRunner().invoke(c,['--cfg','[1]']).output)\"",
+  "target_mistake": "Not catching json.JSONDecodeError, so a traceback appears. Not accepting already-parsed values (defaults). Omitting line/column in the error. Forgetting to_info_dict and metavar.",
+  "touched_symbols": [
+   "click.types.ParamType",
+   "click.types.ParamType.convert",
+   "click.types.ParamType.get_metavar",
+   "click.types.ParamType.to_info_dict"
+  ],
+  "id": "r8-card-05"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r8-card-05-fc12f816568e.json"
+}

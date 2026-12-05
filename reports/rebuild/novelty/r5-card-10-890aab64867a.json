@@ -1,0 +1,64 @@
+{
+ "card_id": "r5-card-10",
+ "new_names": [
+  "allow_dash"
+ ],
+ "hits": {
+  "base": {
+   "allow_dash": [
+    "CHANGES.md:52: - {class}`Path` with `allow_dash=True` no longer triggers a `BytesWarning`,",
+    "src/click/types.py:1056: allow_dash: bool",
+    "src/click/types.py:1075: :param allow_dash: Allow a single dash as a value, which indicates",
+    "src/click/types.py:1092: Added the ``allow_dash`` parameter.",
+    "src/click/types.py:1104: allow_dash: bool"
+   ]
+  },
+  "main": {
+   "allow_dash": [
+    "CHANGES.md:83: - {class}`Path` with `allow_dash=True` no longer triggers a `BytesWarning`,",
+    "src/click/types.py:1027: allow_dash: bool",
+    "src/click/types.py:1046: :param allow_dash: Allow a single dash as a value, which indicates",
+    "src/click/types.py:1063: Added the ``allow_dash`` parameter.",
+    "src/click/types.py:1075: allow_dash: bool"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "allow_dash": [
+    "janluke/cloup/src/cloup/types.py:21: allow_dash: bool = False,",
+    "janluke/cloup/src/cloup/types.py:35: allow_dash: bool = False,",
+    "janluke/cloup/src/cloup/types.py:50: allow_dash: bool = False,",
+    "kdeldycke/click-extra/click_extra/cli_capture.py:255: type=file_path(writable=True, resolve_path=True, allow_dash=True),",
+    "kdeldycke/click-extra/click_extra/cli_capture.py:874: type=file_path(exists=True, readable=True, allow_dash=True),"
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "File type allow_dash=False",
+  "kind": "new",
+  "subsystem": "click.types.File",
+  "behaviour_today": "File (and open_file) always treats the filename '-' as stdin/stdout. It is impossible to open an actual file named '-'. Path has `allow_dash` but File does not.",
+  "new_behaviour": "`File.__init__` and `open_file` accept `allow_dash: bool = True`. With `allow_dash=False`, '-' is an ordinary filename. It is opened as a real file, with lazy and atomic semantics applied as for any other name. `resolve_lazy_flag` therefore applies the normal write-mode laziness to '-'. `File.to_info_dict` gains an 'allow_dash' key.",
+  "demo_command": "cd $(mktemp -d) && python -c \"import click\\n@click.command()\\n@click.argument('f',type=click.File('w',allow_dash=False))\\ndef c(f): f.write('x'); click.echo('done')\\nc(['-'],standalone_mode=False)\" && ls",
+  "target_mistake": "Only passing the flag to open_file but leaving `resolve_lazy_flag` returning False for '-', so the file is opened eagerly and not lazily. Another is leaving the info dict out of date.",
+  "touched_symbols": [
+   "click.types.File.__init__",
+   "click.types.File.convert",
+   "click.types.File.resolve_lazy_flag",
+   "click.types.File.to_info_dict",
+   "click.utils.open_file"
+  ],
+  "id": "r5-card-10"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r5-card-10-890aab64867a.json"
+}

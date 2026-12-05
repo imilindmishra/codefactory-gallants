@@ -1,0 +1,37 @@
+{
+ "card_id": "r6-card-04",
+ "new_names": [
+  "DecimalParamType"
+ ],
+ "hits": {
+  "base": {},
+  "main": {},
+  "pulls": {},
+  "third": {}
+ },
+ "verdict": "novel",
+ "rejected": false,
+ "rank": 0,
+ "card": {
+  "title": "Decimal parameter type",
+  "kind": "new",
+  "subsystem": "click.types.convert_type",
+  "behaviour_today": "There is no decimal type. `type=decimal.Decimal` is wrapped as a generic FuncParamType, so the error message is generic and 'NaN'/'Infinity' are accepted. The type name in help and to_info_dict is the function name.",
+  "new_behaviour": "Add click.DECIMAL (class DecimalParamType, name 'decimal'). It converts strings via decimal.Decimal(str) without going through float, and passes Decimal values through unchanged. 'NaN', 'sNaN' and 'Infinity' are rejected, as is any invalid text, with \"'abc' is not a valid decimal.\". convert_type(decimal.Decimal) returns DECIMAL, and a Decimal default infers DECIMAL. The metavar is DECIMAL.",
+  "demo_command": "python -c \"import click,decimal\n@click.command()\n@click.option('--p', type=decimal.Decimal, default=decimal.Decimal('1.10'))\ndef c(p): click.echo(repr(p))\nc(['--p','0.1000000000000000055511151231257827'], standalone_mode=False)\"",
+  "target_mistake": "Converting via float and losing precision, or letting decimal.Decimal accept 'NaN'/'Infinity'. Also forgetting to register the python type in convert_type so type inference from a Decimal default still yields a generic type.",
+  "touched_symbols": [
+   "click.types.convert_type",
+   "click.types.ParamType.fail"
+  ],
+  "id": "r6-card-04"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r6-card-04-0d6e52eda667.json"
+}

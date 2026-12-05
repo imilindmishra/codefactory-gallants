@@ -1,0 +1,69 @@
+{
+ "card_id": "r4-card-06",
+ "new_names": [
+  "width",
+  "wrap"
+ ],
+ "hits": {
+  "base": {
+   "width": [
+    "docs/_static/click-icon.svg:3: <svg width=\"100%\" height=\"100%\" viewBox=\"0 0 500 500\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" xml:space=\"pre",
+    "docs/_static/click-icon.svg:4: <rect id=\"Icon\" x=\"0\" y=\"0\" width=\"500\" height=\"500\" style=\"fill:none;\"/>",
+    "docs/_static/click-logo.svg:3: <svg width=\"100%\" height=\"100%\" viewBox=\"0 0 500 500\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" xml:space=\"pre",
+    "docs/_static/click-logo.svg:4: <rect id=\"Logo\" x=\"0\" y=\"0\" width=\"500\" height=\"500\" style=\"fill:none;\"/>",
+    "docs/_static/click-name.svg:3: <svg width=\"100%\" height=\"100%\" viewBox=\"0 0 679 300\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" xml:space=\"pre"
+   ]
+  },
+  "main": {
+   "width": [
+    "examples/termui/termui.py:81: width=0,",
+    "src/click/_termui_impl.py:61: width: int = 30,",
+    "src/click/_termui_impl.py:86: self.width: int = width",
+    "src/click/_termui_impl.py:206: bar_length = int(self.pct * self.width)",
+    "src/click/_termui_impl.py:208: bar += self.empty_char * (self.width - bar_length)"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "width": [
+    "janluke/cloup/README.rst:6: width=\"50%\" />",
+    "janluke/cloup/docs/pages/formatting.rst:252: - or a function ``(width: int) -> str`` that generates such a string based",
+    "janluke/cloup/examples/manim/main.py:27: # width=None,",
+    "janluke/cloup/src/cloup/_context.py:159: \"terminal_width\", \"width\", ctx_kwargs, formatter_settings",
+    "janluke/cloup/src/cloup/_context.py:176: \"width\": self.terminal_width,"
+   ],
+   "wrap": [
+    "kdeldycke/click-extra/changelog.md:986: - **Breaking:** Rename the `click_extra.wrap` module to `click_extra.cli_wrapper`; update any `from click_extra.wrap import ...` accordingly.",
+    "kdeldycke/click-extra/changelog.md:1164: - Add a `wrap` subcommand: `click-extra wrap SCRIPT [ARGS]...` applies help colorization to any installed Click CLI without modifying it. Supports `--theme` and",
+    "kdeldycke/click-extra/click_extra/cli_capture.py:644: wrap: bool,",
+    "kdeldycke/click-extra/click_extra/cli_capture.py:747: if wrap:",
+    "kdeldycke/click-extra/click_extra/cli_capture.py:765: prompt = shlex.join((\"click-extra\", \"wrap\", \"--\", *command_line))"
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "echo wrap option that ignores ANSI codes",
+  "kind": "new",
+  "subsystem": "click.utils.echo",
+  "behaviour_today": "`echo` prints the message as-is. Wrapping to the terminal width needs `wrap_text` or `textwrap`, which count ANSI escape bytes as visible characters, so styled text wraps too early.",
+  "new_behaviour": "Add `echo(..., wrap=False, width=None)`. With `wrap=True`, the message is word-wrapped to `width`, defaulting to the terminal width capped at 78 (as `HelpFormatter` does). Visible width ignores ANSI SGR sequences, so styled text wraps where the plain text would. The styling is preserved. Existing newlines are kept and each paragraph is wrapped separately. Non-str messages are converted first, and bytes are never wrapped.",
+  "demo_command": "python -c \"import click;click.echo(click.style('word ','red')*20, wrap=True, width=30, color=True)\" | cat -v",
+  "target_mistake": "Measuring line length with `len()` on the raw string so escape codes shrink the lines. Splitting an escape sequence across lines. Collapsing existing newlines into spaces.",
+  "touched_symbols": [
+   "click.utils.echo",
+   "click.formatting.wrap_text"
+  ],
+  "id": "r4-card-06"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r4-card-06-ad7211d16f9d.json"
+}

@@ -1,0 +1,62 @@
+{
+ "card_id": "r7-card-16",
+ "new_names": [
+  "prog_name"
+ ],
+ "hits": {
+  "base": {
+   "prog_name": [
+    "CHANGES.md:1245: - Allow setting `prog_name` as extra in `CliRunner.invoke`.",
+    "docs/advanced.md:209: invoke(cli, prog_name='cli', args=['--NAME=Pete'])",
+    "docs/advanced.md:248: invoke(cli, prog_name='cli', args=['dist'])",
+    "docs/advanced.md:310: invoke(cli, prog_name='cli', args=['--help'])",
+    "docs/advanced.md:312: invoke(cli, prog_name='cli', args=['-n', '100', 'a = 1; b = 2; a * b'])"
+   ]
+  },
+  "main": {
+   "prog_name": [
+    "CHANGES.md:1276: - Allow setting `prog_name` as extra in `CliRunner.invoke`.",
+    "docs/advanced.md:209: invoke(cli, prog_name='cli', args=['--NAME=Pete'])",
+    "docs/advanced.md:248: invoke(cli, prog_name='cli', args=['dist'])",
+    "docs/advanced.md:310: invoke(cli, prog_name='cli', args=['--help'])",
+    "docs/advanced.md:312: invoke(cli, prog_name='cli', args=['-n', '100', 'a = 1; b = 2; a * b'])"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "prog_name": [
+    "janluke/cloup/README.rst:149: cmd(prog_name='invoked-command')",
+    "janluke/cloup/examples/manim/main.py:67: main(prog_name=\"manim\")",
+    "janluke/cloup/tests/constraints/test_support.py:120: result = runner.invoke(cmd, args=[\"--help\"], catch_exceptions=False, prog_name=\"test\")",
+    "janluke/cloup/tests/example_command.py:185: [\"--help\"], prog_name=\"clouptest\"",
+    "janluke/cloup/tests/example_group.py:113: make_example_group(align_sections=False)([\"--help\"], prog_name=\"git\")"
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "CliRunner.invoke sets sys.argv during the call",
+  "kind": "change",
+  "subsystem": "click.testing.CliRunner",
+  "behaviour_today": "`CliRunner.invoke` passes args directly to `cli.main(args=...)`. `sys.argv` keeps the pytest process's value, so callback code that inspects `sys.argv` (for example to re-exec or print usage) sees the test runner's arguments.",
+  "new_behaviour": "While `invoke` runs, `sys.argv` is set to `[prog_name, *args]`, where prog_name is `extra['prog_name']` or `get_default_prog_name(cli)` and args is the final list (a str `args` is shlex-split first). The original `sys.argv` object is restored afterwards, even on exceptions, SystemExit or Abort.",
+  "demo_command": "python -c \"import click,sys;from click.testing import CliRunner\n@click.command()\n@click.argument('x')\ndef c(x): click.echo(sys.argv)\nprint(CliRunner().invoke(c,'hello',prog_name='tool').output)\"",
+  "target_mistake": "Setting sys.argv before shlex-splitting a string args value, which leaves a single element, or failing to restore it when the command exits via SystemExit.",
+  "touched_symbols": [
+   "click.testing.CliRunner.invoke",
+   "click.testing.CliRunner.isolation",
+   "click.testing.CliRunner.get_default_prog_name"
+  ],
+  "id": "r7-card-16"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r7-card-16-427c0b937892.json"
+}

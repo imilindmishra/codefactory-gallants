@@ -1,0 +1,62 @@
+{
+ "card_id": "r8-card-08",
+ "new_names": [
+  "width"
+ ],
+ "hits": {
+  "base": {
+   "width": [
+    "docs/_static/click-icon.svg:3: <svg width=\"100%\" height=\"100%\" viewBox=\"0 0 500 500\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" xml:space=\"pre",
+    "docs/_static/click-icon.svg:4: <rect id=\"Icon\" x=\"0\" y=\"0\" width=\"500\" height=\"500\" style=\"fill:none;\"/>",
+    "docs/_static/click-logo.svg:3: <svg width=\"100%\" height=\"100%\" viewBox=\"0 0 500 500\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" xml:space=\"pre",
+    "docs/_static/click-logo.svg:4: <rect id=\"Logo\" x=\"0\" y=\"0\" width=\"500\" height=\"500\" style=\"fill:none;\"/>",
+    "docs/_static/click-name.svg:3: <svg width=\"100%\" height=\"100%\" viewBox=\"0 0 679 300\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" xml:space=\"pre"
+   ]
+  },
+  "main": {
+   "width": [
+    "examples/termui/termui.py:81: width=0,",
+    "src/click/_termui_impl.py:61: width: int = 30,",
+    "src/click/_termui_impl.py:86: self.width: int = width",
+    "src/click/_termui_impl.py:206: bar_length = int(self.pct * self.width)",
+    "src/click/_termui_impl.py:208: bar += self.empty_char * (self.width - bar_length)"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "width": [
+    "janluke/cloup/README.rst:6: width=\"50%\" />",
+    "janluke/cloup/docs/pages/formatting.rst:252: - or a function ``(width: int) -> str`` that generates such a string based",
+    "janluke/cloup/examples/manim/main.py:27: # width=None,",
+    "janluke/cloup/src/cloup/_context.py:159: \"terminal_width\", \"width\", ctx_kwargs, formatter_settings",
+    "janluke/cloup/src/cloup/_context.py:176: \"width\": self.terminal_width,"
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "Display-width aware text wrapping for wide (CJK) characters",
+  "kind": "change",
+  "subsystem": "click.formatting.wrap_text",
+  "behaviour_today": "wrap_text and the help table layout measure width with len() minus ANSI codes, so each CJK character counts as 1 column even though it occupies 2. Lines wrap too late and write_dl columns misalign.",
+  "new_behaviour": "Widths are measured in terminal cells. Characters with unicodedata.east_asian_width in ('W','F') count as 2, and combining marks count as 0. wrap_text(width=10) never produces a line wider than 10 cells. measure_table and HelpFormatter.write_dl use the same measure, so the second column is aligned by cell width. ASCII text is unchanged.",
+  "demo_command": "python -c \"from click.formatting import wrap_text\nprint(wrap_text('\u65e5\u672c\u8a9e\u65e5\u672c\u8a9e\u65e5\u672c\u8a9e\u65e5\u672c\u8a9e', width=10))\"",
+  "target_mistake": "Fixing only wrap_text and not measure_table/write_dl padding. Counting combining characters as 1. Breaking ANSI-stripping width logic. Changing results for plain ASCII.",
+  "touched_symbols": [
+   "click.formatting.wrap_text",
+   "click.formatting.measure_table",
+   "click.formatting.HelpFormatter.write_dl"
+  ],
+  "id": "r8-card-08"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r8-card-08-1f5419e37041.json"
+}

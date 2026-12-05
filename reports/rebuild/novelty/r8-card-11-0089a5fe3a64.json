@@ -1,0 +1,64 @@
+{
+ "card_id": "r8-card-11",
+ "new_names": [
+  "count",
+  "show_multiple"
+ ],
+ "hits": {
+  "base": {
+   "count": [
+    "CHANGES.md:776: - An option with `count=True` will not show \"[x>=0]\" in help text.",
+    "README.md:39: $ python hello.py --count=3",
+    "docs/advanced.md:242: ctx.invoke(test, count=42)",
+    "docs/documentation.md:20: def hello(name: str, count: int):",
+    "docs/documentation.md:84: def greet(name: str, count: int, greeting: str) -> None:"
+   ]
+  },
+  "main": {
+   "count": [
+    "CHANGES.md:807: - An option with `count=True` will not show \"[x>=0]\" in help text.",
+    "README.md:39: $ python hello.py --count=3",
+    "docs/advanced.md:242: ctx.invoke(test, count=42)",
+    "docs/documentation.md:20: def hello(name: str, count: int):",
+    "docs/documentation.md:84: def greet(name: str, count: int, greeting: str) -> None:"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "count": [
+    "janluke/cloup/src/cloup/_params.py:80: count: bool",
+    "janluke/cloup/src/cloup/_util.py:71: count: int,",
+    "janluke/cloup/src/cloup/_util.py:80: return many.format(count=count)",
+    "janluke/cloup/src/cloup/constraints/_core.py:558: count=n,",
+    "janluke/cloup/tests/test_i18n.py:14: count = len(entries)"
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "[multiple] marker in option help",
+  "kind": "new",
+  "subsystem": "click.core.Option",
+  "behaviour_today": "Help for an option with multiple=True gives no hint that it can be repeated. Only the default, envvar, range and required markers are shown.",
+  "new_behaviour": "Option(show_multiple=True) appends `[multiple]` to the help text, in the same bracketed extras group as `[default: ...]` and `[required]`. Order is envvar, default, range, multiple, required. count=True options with show_multiple show `[repeatable]`. It is ignored for options that are neither multiple nor count. Hidden options are unaffected, and get_help_extra exposes a `multiple` key.",
+  "demo_command": "python -c \"import click\nfrom click.testing import CliRunner\n@click.command()\n@click.option('-t','--tag',multiple=True,show_multiple=True,help='Tag.')\ndef c(tag): pass\nprint(CliRunner().invoke(c,['--help']).output)\"",
+  "target_mistake": "Adding the marker for non-multiple options. Putting it in the wrong order relative to default/required. Not adding it to get_help_extra / OptionHelpExtra. Overlooking count options.",
+  "touched_symbols": [
+   "click.core.Option.__init__",
+   "click.core.Option.get_help_extra",
+   "click.core.Option.get_help_record",
+   "click.types.OptionHelpExtra"
+  ],
+  "id": "r8-card-11"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r8-card-11-0089a5fe3a64.json"
+}

@@ -1,0 +1,39 @@
+{
+ "card_id": "r2-card-02",
+ "new_names": [
+  "on_conflict"
+ ],
+ "hits": {
+  "base": {},
+  "main": {},
+  "pulls": {},
+  "third": {}
+ },
+ "verdict": "novel",
+ "rejected": false,
+ "rank": 0,
+ "card": {
+  "title": "CommandCollection conflict policy",
+  "kind": "new",
+  "subsystem": "click.core.CommandCollection",
+  "behaviour_today": "When several source groups define the same command name, CommandCollection silently returns the one from the first source that has it. list_commands returns the deduplicated sorted union.",
+  "new_behaviour": "CommandCollection(..., on_conflict='first'|'last'|'error') with 'first' as the default, which keeps today's behaviour. 'last' makes the last source win in get_command. 'error' makes get_command and list_commands raise a RuntimeError naming the duplicated command and both sources' names. This applies when the same name maps to different Command objects; the same object in two sources is not a conflict. add_source respects the policy.",
+  "demo_command": "python -c \"import click\n@click.group()\ndef a(): pass\n@click.group()\ndef b(): pass\n@a.command('x')\ndef xa(): click.echo('a')\n@b.command('x')\ndef xb(): click.echo('b')\ncli=click.CommandCollection(sources=[a,b], on_conflict='last')\ncli(['x'], standalone_mode=False)\"",
+  "target_mistake": "Implementing the policy only in get_command so list_commands/help silently disagrees, or flagging the same command object in two sources as a conflict. Also getting the precedence order wrong for 'last'.",
+  "touched_symbols": [
+   "click.core.CommandCollection.__init__",
+   "click.core.CommandCollection.get_command",
+   "click.core.CommandCollection.list_commands",
+   "click.core.CommandCollection.add_source"
+  ],
+  "id": "r2-card-02"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r2-card-02-5903f7a38794.json"
+}

@@ -1,0 +1,84 @@
+{
+ "card_id": "r4-card-02",
+ "new_names": [
+  "flags",
+  "group"
+ ],
+ "hits": {
+  "base": {
+   "flags": [
+    "docs/faqs.md:119: Note that the check we recommend here is against `sys.stdout.encoding`, not `sys.flags.utf8_mode`: only the former reports UTF-8 for all three options listed be",
+    "docs/faqs.md:121: | Invocation                              | `sys.flags.utf8_mode` | `sys.stdout.encoding` |",
+    "docs/faqs.md:142: You can set the `EDITOR` in your environment with its appropriate flags:",
+    "docs/options.md:423: But there is a special case for **non-boolean** flags: if a",
+    "src/click/_compat.py:424: flags = os.O_RDWR | os.O_CREAT | os.O_EXCL"
+   ],
+   "group": [
+    "CHANGES.md:587: - Fix an issue with type hints for `@click.group()`. {issue}`2558`",
+    "CHANGES.md:894: with `@group.group()`. Setting it to `type` will create",
+    "docs/advanced.md:385: @click.group()",
+    "docs/advanced.md:405: @click.group()",
+    "docs/commands-and-groups.md:83: @click.group()"
+   ]
+  },
+  "main": {
+   "flags": [
+    "docs/faqs.md:133: Note that the check we recommend here is against `sys.stdout.encoding`, not `sys.flags.utf8_mode`: only the former reports UTF-8 for all three options listed be",
+    "docs/faqs.md:135: | Invocation                              | `sys.flags.utf8_mode` | `sys.stdout.encoding` |",
+    "docs/faqs.md:156: You can set the `EDITOR` in your environment with its appropriate flags:",
+    "docs/options.md:423: But there is a special case for **non-boolean** flags: if a",
+    "src/click/_compat.py:424: flags = os.O_RDWR | os.O_CREAT | os.O_EXCL"
+   ],
+   "group": [
+    "CHANGES.md:618: - Fix an issue with type hints for `@click.group()`. {issue}`2558`",
+    "CHANGES.md:925: with `@group.group()`. Setting it to `type` will create",
+    "docs/advanced.md:385: @click.group()",
+    "docs/advanced.md:405: @click.group()",
+    "docs/commands-and-groups.md:83: @click.group()"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "flags": [
+    "kdeldycke/click-extra/click_extra/carapace.py:470: flags: dict[str, str] = field(default_factory=dict)",
+    "kdeldycke/click-extra/click_extra/carapace.py:505: if self.flags:",
+    "kdeldycke/click-extra/click_extra/carapace.py:506: out[\"flags\"] = self.flags",
+    "kdeldycke/click-extra/click_extra/carapace.py:583: node.flags[",
+    "kdeldycke/click-extra/click_extra/carapace.py:595: node.flags[_flag_key(secondary, value=False, hidden=hidden)] = description"
+   ],
+   "group": [
+    "click-contrib/REPOSITORIES:5: click-default-group: Extends click.Group to invoke a command without explicit subcommand name.",
+    "click-contrib/REPOSITORIES:17: click-option-group: Option groups missing in Click",
+    "click-contrib/click-option-group/README.md:57: @optgroup.group('Server configuration',",
+    "click-contrib/click-option-group/README.md:63: @optgroup.group('Input data sources', cls=RequiredMutuallyExclusiveOptionGroup,",
+    "click-contrib/click-option-group/docs/api.rst:40: @optgroup.group('Group 2', help='option group 2')"
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "Regex parameter type with group extraction",
+  "kind": "new",
+  "subsystem": "click.types.ParamType",
+  "behaviour_today": "Pattern validation needs a custom callback or `FuncParamType`. Nothing validates against a regex, and errors cannot show the expected pattern.",
+  "new_behaviour": "Add `click.types.Regex(pattern, flags=0, group=None)`. It uses `re.fullmatch` and returns the full string. If `group` is an int or name, it returns that capture group instead. On mismatch it fails with \"'<value>' does not match pattern '<pattern>'\". If the pattern has no such group, the constructor raises ValueError. `to_info_dict` includes `pattern` and `flags`. `get_metavar` returns 'REGEX'.",
+  "demo_command": "python -c \"import click;t=click.types.Regex(r'(\\w+)@(\\w+)\\.com',group=2);print(t.convert('bob@acme.com',None,None))\"",
+  "target_mistake": "Using `re.match` or `re.search` instead of `fullmatch`, so 'bob@acme.com.evil' passes. Also dropping flags in `to_info_dict`, or deferring the invalid-group error to convert time.",
+  "touched_symbols": [
+   "click.types.ParamType",
+   "click.types.ParamType.to_info_dict",
+   "click.types.ParamType.get_metavar"
+  ],
+  "id": "r4-card-02"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r4-card-02-47534b1b3302.json"
+}

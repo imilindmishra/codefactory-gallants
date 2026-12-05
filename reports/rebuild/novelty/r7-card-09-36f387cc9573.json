@@ -1,0 +1,121 @@
+{
+ "card_id": "r7-card-09",
+ "new_names": [
+  "absolute",
+  "allow_dash",
+  "path_type",
+  "resolve_path"
+ ],
+ "hits": {
+  "base": {
+   "absolute": [
+    "src/click/_termui_impl.py:446: return Path(cmd_filepath).absolute(), cmd_parts[1:]"
+   ],
+   "allow_dash": [
+    "CHANGES.md:52: - {class}`Path` with `allow_dash=True` no longer triggers a `BytesWarning`,",
+    "src/click/types.py:1056: allow_dash: bool",
+    "src/click/types.py:1075: :param allow_dash: Allow a single dash as a value, which indicates",
+    "src/click/types.py:1092: Added the ``allow_dash`` parameter.",
+    "src/click/types.py:1104: allow_dash: bool"
+   ],
+   "path_type": [
+    "CHANGES.md:19: - `path_type` narrows the converted value's type for `convert` and `prompt`.",
+    "CHANGES.md:1063: - The `Path` param type can be passed `path_type=pathlib.Path` to",
+    "CHANGES.md:1283: - Update doc to match arg name for `path_type`. {pr}`801`",
+    "src/click/types.py:1078: :param path_type: Convert the incoming path value to this type. If",
+    "src/click/types.py:1089: Allow passing ``path_type=pathlib.Path``."
+   ],
+   "resolve_path": [
+    "CHANGES.md:750: - Fix issue with `Path(resolve_path=True)` type creating invalid",
+    "CHANGES.md:768: - `Path` type with `resolve_path=True` resolves relative symlinks",
+    "CHANGES.md:1073: - `Path` `resolve_path` resolves symlinks on Windows Python < 3.8.",
+    "examples/complex/complex/cli.py:51: type=click.Path(exists=True, file_okay=False, resolve_path=True),",
+    "examples/complex/complex/commands/cmd_init.py:7: @click.argument(\"path\", required=False, type=click.Path(resolve_path=True))"
+   ]
+  },
+  "main": {
+   "absolute": [
+    "src/click/_termui_impl.py:446: return Path(cmd_filepath).absolute(), cmd_parts[1:]"
+   ],
+   "allow_dash": [
+    "CHANGES.md:83: - {class}`Path` with `allow_dash=True` no longer triggers a `BytesWarning`,",
+    "src/click/types.py:1027: allow_dash: bool",
+    "src/click/types.py:1046: :param allow_dash: Allow a single dash as a value, which indicates",
+    "src/click/types.py:1063: Added the ``allow_dash`` parameter.",
+    "src/click/types.py:1075: allow_dash: bool"
+   ],
+   "path_type": [
+    "CHANGES.md:50: - `path_type` narrows the converted value's type for `convert` and `prompt`.",
+    "CHANGES.md:1094: - The `Path` param type can be passed `path_type=pathlib.Path` to",
+    "CHANGES.md:1314: - Update doc to match arg name for `path_type`. {pr}`801`",
+    "src/click/types.py:1049: :param path_type: Convert the incoming path value to this type. If",
+    "src/click/types.py:1060: Allow passing ``path_type=pathlib.Path``."
+   ],
+   "resolve_path": [
+    "CHANGES.md:781: - Fix issue with `Path(resolve_path=True)` type creating invalid",
+    "CHANGES.md:799: - `Path` type with `resolve_path=True` resolves relative symlinks",
+    "CHANGES.md:1104: - `Path` `resolve_path` resolves symlinks on Windows Python < 3.8.",
+    "examples/complex/complex/cli.py:51: type=click.Path(exists=True, file_okay=False, resolve_path=True),",
+    "examples/complex/complex/commands/cmd_init.py:7: @click.argument(\"path\", required=False, type=click.Path(resolve_path=True))"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "absolute": [
+    "click-contrib/click-option-group/docs/conf.py:20: sys.path.insert(0, str(Path().absolute()))",
+    "kdeldycke/click-extra/click_extra/sphinx/click.py:908: relative, absolute = self.env.relfn2path(scheme, self.env.docname)",
+    "kdeldycke/click-extra/click_extra/test_suite.py:543: # Check the binary exists and is executable. `.absolute()`, not",
+    "kdeldycke/click-extra/click_extra/test_suite.py:550: binary = Path(command).absolute()",
+    "kdeldycke/click-extra/tests/test_test_suite.py:547: `run_cli_test` resolves a `PATH` name (and `.absolute()`s a path) against the"
+   ],
+   "allow_dash": [
+    "janluke/cloup/src/cloup/types.py:21: allow_dash: bool = False,",
+    "janluke/cloup/src/cloup/types.py:35: allow_dash: bool = False,",
+    "janluke/cloup/src/cloup/types.py:50: allow_dash: bool = False,",
+    "kdeldycke/click-extra/click_extra/cli_capture.py:255: type=file_path(writable=True, resolve_path=True, allow_dash=True),",
+    "kdeldycke/click-extra/click_extra/cli_capture.py:874: type=file_path(exists=True, readable=True, allow_dash=True),"
+   ],
+   "path_type": [
+    "janluke/cloup/CHANGELOG.rst:120: as ``path_type`` by default:",
+    "janluke/cloup/src/cloup/types.py:13: path_type: type[Any] = pathlib.Path,",
+    "janluke/cloup/src/cloup/types.py:23: \"\"\"Shortcut for :class:`click.Path` with ``path_type=pathlib.Path``.\"\"\"",
+    "janluke/cloup/src/cloup/types.py:29: path_type: type[Any] = pathlib.Path,",
+    "janluke/cloup/src/cloup/types.py:38: ``file_okay=False, path_type=pathlib.Path``.\"\"\""
+   ],
+   "resolve_path": [
+    "janluke/cloup/src/cloup/types.py:20: resolve_path: bool = False,",
+    "janluke/cloup/src/cloup/types.py:34: resolve_path: bool = False,",
+    "janluke/cloup/src/cloup/types.py:49: resolve_path: bool = False,",
+    "kdeldycke/click-extra/click_extra/cli.py:287: type=file_path(exists=True, readable=True, resolve_path=True),",
+    "kdeldycke/click-extra/click_extra/cli.py:338: type=dir_path(exists=True, readable=True, resolve_path=True),"
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "Path(absolute=True) without resolving symlinks",
+  "kind": "new",
+  "subsystem": "click.types.Path",
+  "behaviour_today": "`resolve_path=True` calls `os.path.realpath`, which follows symlinks and changes the apparent path. There is no way to get an absolute path while preserving symlinks and without normalising away the user's spelling.",
+  "new_behaviour": "`Path(absolute=True)` makes the converted value absolute using `os.path.abspath`, which joins with cwd and collapses `..` lexically, without following symlinks. The dash `-` is left unchanged when allow_dash=True. If both `resolve_path` and `absolute` are given, resolve_path wins. The existence and permission checks run on the absolute path. The `absolute` flag appears in `to_info_dict`, and `path_type` coercion is applied after absolutising.",
+  "demo_command": "cd /tmp && mkdir -p a && ln -sfn a link && python -c \"import click;print(click.Path(absolute=True).convert('link/../x',None,None))\"",
+  "target_mistake": "Implementing it with realpath, which follows the symlink. Or absolutising '-' into '/cwd/-' and breaking stdin handling.",
+  "touched_symbols": [
+   "click.types.Path",
+   "click.types.Path.__init__",
+   "click.types.Path.convert",
+   "click.types.Path.to_info_dict"
+  ],
+  "id": "r7-card-09"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r7-card-09-36f387cc9573.json"
+}

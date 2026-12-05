@@ -2,67 +2,61 @@
  "agents": {
   "claude-code:claude-sonnet-5-5": {
    "baseline": false,
-   "pass@1": 0.0,
-   "pass@3": 0.0,
+   "pass@1": 1.0,
    "rewards": [
-    null,
-    null,
-    null
+    1.0
    ],
-   "solved": false,
-   "ungraded": 3
+   "solved": true,
+   "ungraded": 0
   },
-  "terminus-2:claude-sonnet-5-5": {
+  "terminus-2:anthropic/claude-sonnet-5-5": {
    "baseline": false,
-   "pass@1": 0.0,
-   "pass@3": 0.0,
+   "pass@1": 1.0,
    "rewards": [
-    null,
-    null,
-    null
+    1.0
    ],
-   "solved": false,
-   "ungraded": 3
+   "solved": true,
+   "ungraded": 0
   }
  },
  "checks": {
   "at_least_two_real_agents": {
    "detail": [
     "claude-code:claude-sonnet-5-5",
-    "terminus-2:claude-sonnet-5-5"
+    "terminus-2:anthropic/claude-sonnet-5-5"
    ],
    "pass": true
   },
   "every_attempt_graded": {
-   "detail": {
-    "claude-code:claude-sonnet-5-5": 3,
-    "terminus-2:claude-sonnet-5-5": 3
-   },
-   "pass": false
+   "detail": {},
+   "pass": true
   },
   "neither_trivial_nor_unsolved": {
    "detail": [
-    "no_agent_solves"
+    "every_agent_solves"
    ],
    "pass": false
   },
   "three_attempts_each": {
    "detail": {
-    "short": []
+    "short": [
+     "claude-code:claude-sonnet-5-5",
+     "terminus-2:anthropic/claude-sonnet-5-5"
+    ]
    },
-   "pass": true
+   "pass": false
   }
  },
  "flags": [
-  "no_agent_solves"
+  "every_agent_solves"
  ],
  "gate": "G11",
  "pass": false,
  "provenance": {
-  "factory_commit": "4f7849ab543f31f1d630ebb6cec9eee0db9c2c30",
-  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "factory_commit": "ebd18da1e0673b7f261dd0fc44697c4050c93544",
+  "factory_source_sha256": "f7beec9f354bbc918c6ee173bf7d5db0253f586d829257989d6b8178b5632765",
   "generated_by": "live",
   "package": "result-output-lines-and-stderr-lines-helpers",
-  "package_sha256": "cbf1fdc8f302c942b62474a1b2200062a33ef0f126ac37e8572de45bb21e65dd"
+  "package_sha256": "c7d73543681521ce41c212c39a9bae5f5ab6abedf065c0c4b4c136cdff0ecaf2"
  }
 }

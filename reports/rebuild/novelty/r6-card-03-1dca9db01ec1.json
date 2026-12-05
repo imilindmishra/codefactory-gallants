@@ -1,0 +1,60 @@
+{
+ "card_id": "r6-card-03",
+ "new_names": [
+  "PathLike"
+ ],
+ "hits": {
+  "base": {
+   "PathLike": [
+    "CHANGES.md:125: - {func}`edit` accepts `os.PathLike` values for `filename`, in addition to",
+    "src/click/_compat.py:362: file: str | os.PathLike[str] | int,",
+    "src/click/_compat.py:375: filename: str | os.PathLike[str],",
+    "src/click/_termui_impl.py:711: def edit_files(self, filenames: cabc.Iterable[str | os.PathLike[str]]) -> None:",
+    "src/click/termui.py:842: | os.PathLike[str]"
+   ]
+  },
+  "main": {
+   "PathLike": [
+    "CHANGES.md:156: - {func}`edit` accepts `os.PathLike` values for `filename`, in addition to",
+    "src/click/_compat.py:362: file: str | os.PathLike[str] | int,",
+    "src/click/_compat.py:375: filename: str | os.PathLike[str],",
+    "src/click/_termui_impl.py:711: def edit_files(self, filenames: cabc.Iterable[str | os.PathLike[str]]) -> None:",
+    "src/click/termui.py:842: | os.PathLike[str]"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "PathLike": [
+    "kdeldycke/click-extra/click_extra/_utils.py:227: def shrinkuser(path: str | os.PathLike[str], home: str = \"~\") -> str:",
+    "kdeldycke/click-extra/click_extra/bug_report.py:168: value, os.PathLike",
+    "kdeldycke/click-extra/click_extra/testing.py:259: temp_dir: str | os.PathLike[str] | None = None,",
+    "kdeldycke/click-extra/click_extra/testing.py:425: self, temp_dir: str | os.PathLike[str] | None = None"
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "CliRunner.invoke cwd parameter",
+  "kind": "new",
+  "subsystem": "click.testing.CliRunner",
+  "behaviour_today": "invoke() runs in the process's current directory. Tests must wrap the call in isolated_filesystem or call os.chdir themselves.",
+  "new_behaviour": "Add `cwd: str | os.PathLike | None = None` to invoke() and isolation(). The command runs with os.getcwd() equal to that directory, and the previous cwd is restored afterwards, even if the command raises or exits non-zero. A nonexistent cwd raises FileNotFoundError from invoke rather than being captured into Result.exception.",
+  "demo_command": "python -c \"import click,os,tempfile\nfrom click.testing import CliRunner\n@click.command()\ndef c(): click.echo(os.getcwd())\nd=tempfile.mkdtemp(); before=os.getcwd()\nprint(CliRunner().invoke(c, cwd=d).output.strip()==os.path.realpath(d), os.getcwd()==before)\"",
+  "target_mistake": "Not restoring the cwd in a finally block when the command raises. Also catching the chdir failure into Result.exception instead of surfacing it to the test.",
+  "touched_symbols": [
+   "click.testing.CliRunner.invoke",
+   "click.testing.CliRunner.isolation"
+  ],
+  "id": "r6-card-03"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r6-card-03-1dca9db01ec1.json"
+}

@@ -17,11 +17,11 @@
  "gate": "G8",
  "pass": true,
  "provenance": {
-  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
-  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "factory_commit": "ebd18da1e0673b7f261dd0fc44697c4050c93544",
+  "factory_source_sha256": "f7beec9f354bbc918c6ee173bf7d5db0253f586d829257989d6b8178b5632765",
   "generated_by": "live",
   "package": "show-full-help-page-on-usage-errors",
-  "package_sha256": "7533e71891ddbb0fdf5eae019c0fa78a617796856eacbb1a8ddc8ab6782c654f",
+  "package_sha256": "72a078f2c0fdd6e4f062d7c60c5c2a16ca7f053e7e441015b43e60a203dfb280",
   "runner": "live"
  }
 }

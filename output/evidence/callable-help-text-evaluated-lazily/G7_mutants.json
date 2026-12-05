@@ -2098,8 +2098,8 @@
   }
  ],
  "provenance": {
-  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
-  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "factory_commit": "ebd18da1e0673b7f261dd0fc44697c4050c93544",
+  "factory_source_sha256": "f7beec9f354bbc918c6ee173bf7d5db0253f586d829257989d6b8178b5632765",
   "generated_by": "live",
   "inputs": {
    "semantic/s001.py": "5dcea6341c884a37d930347ed2363b86cd7247988790bb50ecde10cf16ec9c9b",
@@ -2110,9 +2110,9 @@
    "semantic/s006.py": "32049c432021afed137d8787039870eb0b90fd4eb55a4614696c20db131ff0e5",
    "semantic/s007.py": "0ea6293851dc121b4232cdf44a3a63320585cc96cdaaa95dcb29ea24014e4a62",
    "semantic/s008.py": "f10eb01aabc5b14f95b0ea571583b5f87aec42c39f402efc950e87a049f94dbf",
-   "semantic/semantic.json": "352824b61fef18831224c5a93e7f83b0489ce9da55ecfb0955c0d7b961bbdb70"
+   "semantic/semantic.json": "ceede10df3a78b8f660012c2d71c085e4b909bcaed8e395026c7b763e0a7f21d"
   },
   "package": "callable-help-text-evaluated-lazily",
-  "package_sha256": "e26716c9e11cf1c339545b117ac4f176c360c2298fb24e7870d3142ca57a0541"
+  "package_sha256": "399c9f115e2d65f6f4c7e7864eacbc98f824552ef8bd08f39a625671826bf7d8"
  }
 }

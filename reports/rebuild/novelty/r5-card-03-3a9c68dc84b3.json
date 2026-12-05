@@ -1,0 +1,39 @@
+{
+ "card_id": "r5-card-03",
+ "new_names": [
+  "add_help_command"
+ ],
+ "hits": {
+  "base": {},
+  "main": {},
+  "pulls": {},
+  "third": {}
+ },
+ "verdict": "novel",
+ "rejected": false,
+ "rank": 0,
+ "card": {
+  "title": "Built-in `help` subcommand for groups",
+  "kind": "new",
+  "subsystem": "click.core.Group",
+  "behaviour_today": "Users must write `cli SUB --help`. A group has no `help SUB` subcommand unless the author writes one.",
+  "new_behaviour": "`Group.__init__` accepts `add_help_command: bool = False`. When True, the group exposes a `help` subcommand. `cli help` prints the group's help and `cli help SUB [SUBSUB...]` prints the help of the nested command, using the correct command_path in its Usage line. `cli help nosuch` fails with a NoSuchCommand usage error (exit 2). A user-registered command named 'help' takes precedence. The built-in command appears in the group's command listing.",
+  "demo_command": "python -c \"import click\\n@click.group(add_help_command=True)\\ndef g(): pass\\n@g.command()\\ndef sub(): '''Sub help.'''\\ng(['help','sub'],prog_name='g')\"",
+  "target_mistake": "Printing sub's usage with the wrong prog name (missing the parent path), or silently overwriting a user-defined `help` command.",
+  "touched_symbols": [
+   "click.core.Group.__init__",
+   "click.core.Group.get_command",
+   "click.core.Group.list_commands",
+   "click.core.Group.resolve_command"
+  ],
+  "id": "r5-card-03"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r5-card-03-3a9c68dc84b3.json"
+}

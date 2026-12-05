@@ -1,0 +1,39 @@
+{
+ "card_id": "r6-card-10",
+ "new_names": [
+  "call_on_error",
+  "call_on_success"
+ ],
+ "hits": {
+  "base": {},
+  "main": {},
+  "pulls": {},
+  "third": {}
+ },
+ "verdict": "novel",
+ "rejected": false,
+ "rank": 0,
+ "card": {
+  "title": "Context.call_on_success and call_on_error",
+  "kind": "new",
+  "subsystem": "click.core.Context",
+  "behaviour_today": "Only call_on_close exists. It runs on teardown regardless of whether the command succeeded, with no access to the exception.",
+  "new_behaviour": "Add `Context.call_on_success(f)` and `Context.call_on_error(f)`, both returning f. On teardown of the context, success callbacks run (LIFO, no args) if the with-block exited without an exception or with Exit(0). Otherwise error callbacks run (LIFO) and receive the exception instance, which includes Abort, ClickException, Exit(non-zero) and arbitrary exceptions. Both sets run before close callbacks. Neither suppresses the exception.",
+  "demo_command": "python -c \"import click\n@click.command()\n@click.pass_context\ndef c(ctx):\n    ctx.call_on_success(lambda: click.echo('ok'))\n    ctx.call_on_error(lambda e: click.echo(f'err {e!r}'))\n    ctx.call_on_close(lambda: click.echo('closed'))\n    raise click.ClickException('boom')\nc(standalone_mode=False)\"",
+  "target_mistake": "Classifying Exit(0) (ctx.exit()) as an error. Running error callbacks before the exception info is available, since Context.close() has no exc info. Running them on every nested with-depth instead of only at the outermost exit.",
+  "touched_symbols": [
+   "click.core.Context.close",
+   "click.core.Context.call_on_close",
+   "click.core.Context.scope"
+  ],
+  "id": "r6-card-10"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r6-card-10-b4d37fe46b0b.json"
+}

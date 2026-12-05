@@ -1,0 +1,80 @@
+{
+ "card_id": "r5-card-11",
+ "new_names": [
+  "StringRange",
+  "strip",
+  "to_info_dict"
+ ],
+ "hits": {
+  "base": {
+   "strip": [
+    "docs/commands.md:253: @cli.command(\"strip\")",
+    "docs/commands.md:257: yield line.strip()",
+    "src/click/_textwrap.py:105: if self.drop_whitespace and chunks[-1].strip() == \"\" and lines:",
+    "src/click/_textwrap.py:122: if self.drop_whitespace and cur_line and cur_line[-1].strip() == \"\":",
+    "src/click/_textwrap.py:134: and not chunks[0].strip()"
+   ],
+   "to_info_dict": [
+    "CHANGES.md:22: inherits it. {meth}`Parameter.to_info_dict` now reports `help` for every kind of parameter.",
+    "CHANGES.md:64: {meth}`Command.to_info_dict` output. Parameters that overwrite each other's",
+    "CHANGES.md:76: {meth}`Parameter.to_info_dict` now resolves `default=True` on a feature",
+    "CHANGES.md:182: - {meth}`~ParamType.to_info_dict` returns specific",
+    "CHANGES.md:720: - `to_info_dict` will not fail if a `ParamType` doesn't define a"
+   ]
+  },
+  "main": {
+   "strip": [
+    "docs/commands.md:253: @cli.command(\"strip\")",
+    "docs/commands.md:257: yield line.strip()",
+    "src/click/_textwrap.py:54: if self.drop_whitespace and chunks[-1].strip() == \"\" and lines:",
+    "src/click/_textwrap.py:70: if self.drop_whitespace and cur_line and cur_line[-1].strip() == \"\":",
+    "src/click/core.py:1280: return text.strip()"
+   ],
+   "to_info_dict": [
+    "CHANGES.md:53: inherits it. {meth}`Parameter.to_info_dict` now reports `help` for every kind of parameter.",
+    "CHANGES.md:95: {meth}`Command.to_info_dict` output. Parameters that overwrite each other's",
+    "CHANGES.md:107: {meth}`Parameter.to_info_dict` now resolves `default=True` on a feature",
+    "CHANGES.md:213: - {meth}`~ParamType.to_info_dict` returns specific",
+    "CHANGES.md:751: - `to_info_dict` will not fail if a `ParamType` doesn't define a"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "strip": [
+    "janluke/cloup/scripts/generate_git_example.py:38: \"\"\".strip()",
+    "janluke/cloup/scripts/generate_git_example.py:102: title, *rows = map(str.strip, text.split('\\n'))",
+    "janluke/cloup/scripts/generate_git_example.py:103: title = title.strip().capitalize()",
+    "janluke/cloup/scripts/generate_git_example.py:106: cmd, desc = map(str.strip, row.split(' ', 1))",
+    "janluke/cloup/scripts/generate_git_example.py:132: commands_list = '\\n'.join(commands_buffer).strip()"
+   ],
+   "to_info_dict": [
+    "kdeldycke/click-extra/docs/benchmark.md:98: | [Machine-readable output](table.md#data-serialization)                   |    [\u2705](table.md#data-serialization)     |        [\ud83e\udeab](https://click.palletsprojects."
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "StringRange parameter type",
+  "kind": "new",
+  "subsystem": "click.types.StringParamType",
+  "behaviour_today": "click.STRING accepts any text. Length limits and whitespace stripping must be done in callbacks.",
+  "new_behaviour": "Add `click.StringRange(min=None, max=None, strip=False)`, a string type. If `strip` is True, surrounding whitespace is removed before measuring and the stripped value is returned. Length is counted in Unicode code points. A shorter value fails with \"length 2 is shorter than the minimum of 3\", and a longer one with \"length 9 is longer than the maximum of 8\". `min > max` or a negative bound raises ValueError at construction. `to_info_dict` reports min, max and strip.",
+  "demo_command": "python -c \"import click\\n@click.command()\\n@click.option('--n',type=click.StringRange(3,5,strip=True))\\ndef c(n): print(repr(n))\\nc(['--n','  abc '],standalone_mode=False); c(['--n','ab'])\"",
+  "target_mistake": "Measuring length before stripping, counting bytes rather than characters, or returning the unstripped value.",
+  "touched_symbols": [
+   "click.types.StringParamType.convert",
+   "click.types.convert_type"
+  ],
+  "id": "r5-card-11"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r5-card-11-27b95f568dfe.json"
+}

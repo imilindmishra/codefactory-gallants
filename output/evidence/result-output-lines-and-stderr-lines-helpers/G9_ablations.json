@@ -1,15 +1,15 @@
 {
  "provenance": {
-  "factory_commit": "4f7849ab543f31f1d630ebb6cec9eee0db9c2c30",
-  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "factory_commit": "ebd18da1e0673b7f261dd0fc44697c4050c93544",
+  "factory_source_sha256": "f7beec9f354bbc918c6ee173bf7d5db0253f586d829257989d6b8178b5632765",
   "generated_by": "live",
   "package": "result-output-lines-and-stderr-lines-helpers",
-  "package_sha256": "cbf1fdc8f302c942b62474a1b2200062a33ef0f126ac37e8572de45bb21e65dd",
+  "package_sha256": "c7d73543681521ce41c212c39a9bae5f5ab6abedf065c0c4b4c136cdff0ecaf2",
   "runner": "live"
  },
  "requirements": {
   "R1": {
-   "cache_key": "71fc8c3703ea09f2e1705f6cbd26f69954a5dd1b5b61ad1fd5b692b77637a813",
+   "cache_key": "600533d75e7b2c0d109cbb14c3366fd2b03159f80f7ce5ad236501300b01e996",
    "error": null,
    "graded": true,
    "other_tests_failed": [],
@@ -24,7 +24,7 @@
    ]
   },
   "R2": {
-   "cache_key": "d98cf3d1deebca1a2d014a02a09c17cae8a61508326aa72699d0294da7062ce8",
+   "cache_key": "834a8a3ba61f8dfadaee1494bf2c33a5100f9d4dc4829a11e34940541d46bb0c",
    "error": null,
    "graded": true,
    "other_tests_failed": [
@@ -63,7 +63,7 @@
    ]
   },
   "R3": {
-   "cache_key": "c7d61a36cd91b50918e010a1329c78daebf7ba476e823dcfa652eb0d231d53f2",
+   "cache_key": "8463e9fe09011b126292613c2ccad665cf8f3d6616d5061aef1602a1b565a425",
    "error": null,
    "graded": true,
    "other_tests_failed": [],
@@ -77,7 +77,7 @@
    ]
   },
   "R4": {
-   "cache_key": "6d5a05778fe6947fa9ee2877cfb6fa8e06c142c4321097953e4559a43561e242",
+   "cache_key": "181c86ec8443e592f11e01ee1e0d786a182031a8aee081be0264d56b5c6a1b93",
    "error": null,
    "graded": true,
    "other_tests_failed": [],
@@ -102,12 +102,19 @@
    ]
   },
   "R5": {
-   "cache_key": "00d3b76f79e9f8f5ecdd7c611bbc76fb1f9b03aa2ad1232dd576f48c87388b72",
+   "cache_key": "c237a68ded91bae6063015b8d823a79faf587691c6bcb7329357e949b58cf75c",
    "error": null,
    "graded": true,
-   "other_tests_failed": [],
-   "own_tests_failed": [],
-   "reward": 1.0,
+   "other_tests_failed": [
+    "tests/test_factory_result_lines.py::test_r6_interior_blank_from_invoke"
+   ],
+   "own_tests_failed": [
+    "tests/test_factory_result_lines.py::test_r5_empty_invoke_has_no_lines",
+    "tests/test_factory_result_lines.py::test_r5_empty_text_gives_empty_list[combined-prop]",
+    "tests/test_factory_result_lines.py::test_r5_empty_text_gives_empty_list[err-stream-prop]",
+    "tests/test_factory_result_lines.py::test_r5_empty_text_gives_empty_list[std-out-prop]"
+   ],
+   "reward": 0.9180327868852459,
    "tests": [
     "tests/test_factory_result_lines.py::test_r5_empty_invoke_has_no_lines",
     "tests/test_factory_result_lines.py::test_r5_empty_text_gives_empty_list[combined-prop]",
@@ -116,7 +123,7 @@
    ]
   },
   "R6": {
-   "cache_key": "6e9f32b684e41bd480515437730493729ff2fdfae223d80397155c763f6d2481",
+   "cache_key": "908d7a242ae499047231df9e19b07c414d8fab1e836ca3cce654b4e571375ccb",
    "error": null,
    "graded": true,
    "other_tests_failed": [],
@@ -136,7 +143,7 @@
    ]
   },
   "R7": {
-   "cache_key": "83858b1d32662e447b685b1dc6904c4d6b70782ad56e27b453a1c74183e85ff8",
+   "cache_key": "e7d76f22161e4305fa10fe2ec9e79b17fe2ea108e33064cd96e655d3e3c62628",
    "error": null,
    "graded": true,
    "other_tests_failed": [],
@@ -163,7 +170,7 @@
    ]
   },
   "R8": {
-   "cache_key": "eb6a9d9fd490e369ecb507ccd8072821a6741ea9c81a28aab6530aa2d99145fd",
+   "cache_key": "43140ccd99f2aa8ccbc5b1b4b391bd90e9b40de5ce7967d6022b1de8d031170f",
    "error": null,
    "graded": true,
    "other_tests_failed": [],

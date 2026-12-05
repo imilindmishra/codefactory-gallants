@@ -1,0 +1,62 @@
+{
+ "card_id": "r2-card-04",
+ "new_names": [
+  "case_sensitive"
+ ],
+ "hits": {
+  "base": {
+   "case_sensitive": [
+    "CHANGES.md:1023: - Respect `case_sensitive=False` when doing shell completion for",
+    "CHANGES.md:1236: - Add `case_sensitive=False` as an option to Choice. {issue}`569`",
+    "CHANGES.md:1305: - Add `case_sensitive=False` as an option to `Choice` types.",
+    "docs/parameter-types.md:26: the command line. Token normalization functions and `case_sensitive=False` can cause the two to be different but still",
+    "docs/parameter-types.md:43: type=click.Choice(HashType, case_sensitive=False))"
+   ]
+  },
+  "main": {
+   "case_sensitive": [
+    "CHANGES.md:1054: - Respect `case_sensitive=False` when doing shell completion for",
+    "CHANGES.md:1267: - Add `case_sensitive=False` as an option to Choice. {issue}`569`",
+    "CHANGES.md:1336: - Add `case_sensitive=False` as an option to `Choice` types.",
+    "docs/parameter-types.md:26: the command line. Token normalization functions and `case_sensitive=False` can cause the two to be different but still",
+    "docs/parameter-types.md:43: type=click.Choice(HashType, case_sensitive=False))"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "case_sensitive": [
+    "janluke/cloup/examples/manim/config.py:20: type=cloup.Choice([\"user\", \"cwd\"], case_sensitive=False),",
+    "janluke/cloup/examples/manim/render.py:36: case_sensitive=False,",
+    "janluke/cloup/examples/manim/render.py:92: type=cloup.Choice([\"png\", \"gif\", \"mp4\"], case_sensitive=False),",
+    "janluke/cloup/examples/manim/render.py:99: type=cloup.Choice([\"l\", \"m\", \"h\", \"p\", \"k\"], case_sensitive=False),",
+    "janluke/cloup/examples/manim/render.py:124: type=cloup.Choice([\"cairo\", \"opengl\", \"webgl\"], case_sensitive=False),"
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "Close-match suggestion in invalid Choice error",
+  "kind": "change",
+  "subsystem": "click.types.Choice",
+  "behaviour_today": "An invalid value gives \"Invalid value for '--x': 'grene' is not one of 'red', 'green', 'blue'.\" with no suggestion, unlike NoSuchOption and NoSuchCommand, which suggest close matches.",
+  "new_behaviour": "When the invalid value has one or more close matches among the choices (difflib.get_close_matches, cutoff 0.6, at most 3), the message gets an extra sentence \" Did you mean 'green'?\" (or \"Did you mean 'a' or 'b'?\"). With no close match the message is unchanged. Comparison respects case_sensitive=False, but suggestions are shown as the original choice spellings.",
+  "demo_command": "python -c \"import click\nfrom click.testing import CliRunner\n@click.command()\n@click.option('--c', type=click.Choice(['red','green','blue']))\ndef f(c): pass\nprint(CliRunner().invoke(f,['--c','grene']).output)\nprint(CliRunner().invoke(f,['--c','zzzz']).output)\"",
+  "target_mistake": "Appending a suggestion even when nothing is close, suggesting normalised (lowercased) values instead of the original choices, or breaking non-str choices such as enum members and ints that need str() before difflib.",
+  "touched_symbols": [
+   "click.types.Choice.get_invalid_choice_message",
+   "click.types.Choice.convert",
+   "click.types.Choice.normalize_choice"
+  ],
+  "id": "r2-card-04"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r2-card-04-3174e5fe4954.json"
+}

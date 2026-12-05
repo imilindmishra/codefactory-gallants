@@ -1,0 +1,63 @@
+{
+ "card_id": "r2-card-03",
+ "new_names": [
+  "case_sensitive"
+ ],
+ "hits": {
+  "base": {
+   "case_sensitive": [
+    "CHANGES.md:1023: - Respect `case_sensitive=False` when doing shell completion for",
+    "CHANGES.md:1236: - Add `case_sensitive=False` as an option to Choice. {issue}`569`",
+    "CHANGES.md:1305: - Add `case_sensitive=False` as an option to `Choice` types.",
+    "docs/parameter-types.md:26: the command line. Token normalization functions and `case_sensitive=False` can cause the two to be different but still",
+    "docs/parameter-types.md:43: type=click.Choice(HashType, case_sensitive=False))"
+   ]
+  },
+  "main": {
+   "case_sensitive": [
+    "CHANGES.md:1054: - Respect `case_sensitive=False` when doing shell completion for",
+    "CHANGES.md:1267: - Add `case_sensitive=False` as an option to Choice. {issue}`569`",
+    "CHANGES.md:1336: - Add `case_sensitive=False` as an option to `Choice` types.",
+    "docs/parameter-types.md:26: the command line. Token normalization functions and `case_sensitive=False` can cause the two to be different but still",
+    "docs/parameter-types.md:43: type=click.Choice(HashType, case_sensitive=False))"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "case_sensitive": [
+    "janluke/cloup/examples/manim/config.py:20: type=cloup.Choice([\"user\", \"cwd\"], case_sensitive=False),",
+    "janluke/cloup/examples/manim/render.py:36: case_sensitive=False,",
+    "janluke/cloup/examples/manim/render.py:92: type=cloup.Choice([\"png\", \"gif\", \"mp4\"], case_sensitive=False),",
+    "janluke/cloup/examples/manim/render.py:99: type=cloup.Choice([\"l\", \"m\", \"h\", \"p\", \"k\"], case_sensitive=False),",
+    "janluke/cloup/examples/manim/render.py:124: type=cloup.Choice([\"cairo\", \"opengl\", \"webgl\"], case_sensitive=False),"
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "Choice accepts a mapping of label to value",
+  "kind": "new",
+  "subsystem": "click.types.Choice",
+  "behaviour_today": "Choice takes an iterable of choices and returns the matching choice itself, so the callback always gets the label. Passing a dict just iterates its keys.",
+  "new_behaviour": "If Choice is given a Mapping, the keys are the user-facing choices (used in the metavar, error messages, completion and to_info_dict['choices']) and convert() returns the mapped value. case_sensitive=False matching still works on the keys. A default can be given as a key and is converted to the mapped value. A plain iterable behaves exactly as before.",
+  "demo_command": "python -c \"import click\nfrom click.testing import CliRunner\n@click.command()\n@click.option('--level', type=click.Choice({'low':10,'high':20}, case_sensitive=False), default='low')\ndef f(level): click.echo(repr(level))\nr=CliRunner()\nprint(r.invoke(f,['--level','HIGH']).output, r.invoke(f,[]).output, r.invoke(f,['--level','x']).output)\"",
+  "target_mistake": "Returning the key instead of the value, or showing the mapped values rather than the keys in the metavar and the invalid-choice message. Also forgetting that a default given as a key must be converted, or breaking case-insensitive normalisation.",
+  "touched_symbols": [
+   "click.types.Choice.__init__",
+   "click.types.Choice.convert",
+   "click.types.Choice.to_info_dict",
+   "click.types.Choice.get_invalid_choice_message"
+  ],
+  "id": "r2-card-03"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r2-card-03-1198bb8e264b.json"
+}

@@ -1,0 +1,39 @@
+{
+ "card_id": "r8-card-03",
+ "new_names": [
+  "return_as_exit_code"
+ ],
+ "hits": {
+  "base": {},
+  "main": {},
+  "pulls": {},
+  "third": {}
+ },
+ "verdict": "novel",
+ "rejected": false,
+ "rank": 0,
+ "card": {
+  "title": "Use integer callback return value as process exit code",
+  "kind": "new",
+  "subsystem": "click.core.Command",
+  "behaviour_today": "Command.main in standalone mode ignores the callback's return value and always exits 0 on success (the return value is only passed through in non-standalone mode).",
+  "new_behaviour": "A context setting `return_as_exit_code=True` makes standalone Command.main call sys.exit(rv) when the invoked callback returns an int. None, False and True are not treated as codes: None and True mean 0, and False means 1 only if explicitly documented. Groups use the final subcommand's return, and in chain mode the result_callback's return value. Non-int returns (str, list) exit 0 unchanged. Default behaviour is unchanged when the setting is off.",
+  "demo_command": "python -c \"import click\n@click.command(context_settings={'return_as_exit_code': True})\ndef c(): return 3\nc(['x'][:0], prog_name='c')\"; echo $?",
+  "target_mistake": "Treating bool as int (True -> exit 1). Applying it to the group's callback rather than the invoked leaf or result callback. Breaking standalone_mode=False return value passthrough.",
+  "touched_symbols": [
+   "click.core.Command.main",
+   "click.core.Context.__init__",
+   "click.core.Command.invoke",
+   "click.core.Group.invoke"
+  ],
+  "id": "r8-card-03"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r8-card-03-fffb8e02a642.json"
+}

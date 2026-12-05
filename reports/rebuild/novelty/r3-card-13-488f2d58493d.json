@@ -1,0 +1,63 @@
+{
+ "card_id": "r3-card-13",
+ "new_names": [
+  "is_flag",
+  "negatable"
+ ],
+ "hits": {
+  "base": {
+   "is_flag": [
+    "CHANGES.md:331: - Fix handling of `flag_value` when `is_flag=False` to allow such options to be",
+    "CHANGES.md:534: `Option.default` if `Option.is_flag` is `False`. This results in",
+    "CHANGES.md:636: `multiple=True, is_flag=True`. Use `count` instead.",
+    "CHANGES.md:761: - `is_bool_flag` is not set to `True` if `is_flag` is `False`.",
+    "CHANGES.md:1005: `is_flag=False`, and the value can instead be prompted for or"
+   ]
+  },
+  "main": {
+   "is_flag": [
+    "CHANGES.md:362: - Fix handling of `flag_value` when `is_flag=False` to allow such options to be",
+    "CHANGES.md:565: `Option.default` if `Option.is_flag` is `False`. This results in",
+    "CHANGES.md:667: `multiple=True, is_flag=True`. Use `count` instead.",
+    "CHANGES.md:792: - `is_bool_flag` is not set to `True` if `is_flag` is `False`.",
+    "CHANGES.md:1036: `is_flag=False`, and the value can instead be prompted for or"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "is_flag": [
+    "click-contrib/click-option-group/src/click_option_group/_decorators.py:185: attrs.setdefault(\"is_flag\", True)",
+    "janluke/cloup/docs/pages/option-groups.rst:250: Option('--verbose', is_flag=True, group=output_opts),",
+    "janluke/cloup/examples/manim/config.py:24: @cloup.option(\"-o\", \"--open\", \"openfile\", is_flag=True)",
+    "janluke/cloup/examples/manim/render.py:20: is_flag=True,",
+    "janluke/cloup/examples/manim/render.py:26: is_flag=True,"
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "Auto-generated negative flag via negatable=True",
+  "kind": "new",
+  "subsystem": "click.core.Option",
+  "behaviour_today": "A boolean on/off pair requires spelling both forms by hand, as in '--color/--no-color'. `is_flag=True` with a single name gives no negative form.",
+  "new_behaviour": "Add `negatable: bool = False` to `Option`. For a boolean flag with long names only, such as `'--color', is_flag=True, negatable=True`, the secondary names '--no-color' are generated automatically. Help shows '--color / --no-color'. Short names get no negative form. For a non-flag option or a count option, `negatable=True` raises TypeError. If '--no-color' is already declared as another option, it raises TypeError as well.",
+  "demo_command": "python -c \"import click\n@click.command()\n@click.option('--color', is_flag=True, default=True, negatable=True)\ndef c(color): click.echo(color)\nc(['--no-color'],standalone_mode=False)\"",
+  "target_mistake": "Generating a '--no-' name for short options, producing a wrong help record, or using the parameter name instead of the declared long-option text, which breaks names with dashes.",
+  "touched_symbols": [
+   "click.core.Option.__init__",
+   "click.core.Option.get_help_spec",
+   "click.core.Option.add_to_parser"
+  ],
+  "id": "r3-card-13"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r3-card-13-488f2d58493d.json"
+}

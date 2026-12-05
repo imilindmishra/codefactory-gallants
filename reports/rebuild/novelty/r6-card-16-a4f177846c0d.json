@@ -1,0 +1,38 @@
+{
+ "card_id": "r6-card-16",
+ "new_names": [
+  "deprecation_warnings"
+ ],
+ "hits": {
+  "base": {},
+  "main": {},
+  "pulls": {},
+  "third": {}
+ },
+ "verdict": "novel",
+ "rejected": false,
+ "rank": 0,
+ "card": {
+  "title": "Suppress deprecation warnings via context",
+  "kind": "new",
+  "subsystem": "click.core.Context",
+  "behaviour_today": "Invoking a deprecated command or passing a deprecated option always prints a 'DeprecationWarning: ...' line to stderr. It can't be turned off per application.",
+  "new_behaviour": "Add `Context(deprecation_warnings: bool | None = None)`, also usable in context_settings. None inherits from the parent context and defaults to True at the root. When False, neither the deprecated-command nor the deprecated-parameter warning is emitted, and help text still shows '(DEPRECATED)'. Execution and parsing are otherwise unchanged. Child contexts inherit the value.",
+  "demo_command": "python -c \"import click\n@click.group(context_settings={'deprecation_warnings': False})\ndef g(): pass\n@g.command(deprecated=True)\n@click.option('--old', deprecated=True)\ndef s(old): click.echo('ran')\ng(['s','--old','1'], standalone_mode=False)\" 2>&1",
+  "target_mistake": "Checking only the current context and not inheriting from the parent, so subcommands still warn. Suppressing only the command warning but not the parameter warning, which is emitted from a different code path.",
+  "touched_symbols": [
+   "click.core.Context.__init__",
+   "click.core.Command.invoke",
+   "click.core.Parameter.handle_parse_result"
+  ],
+  "id": "r6-card-16"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r6-card-16-a4f177846c0d.json"
+}

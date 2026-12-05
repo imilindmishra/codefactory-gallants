@@ -1,0 +1,60 @@
+{
+ "card_id": "r7-card-13",
+ "new_names": [
+  "hide_input",
+  "sensitive"
+ ],
+ "hits": {
+  "base": {
+   "hide_input": [
+    "CHANGES.md:248: `hide_input=True` fails validation, instead of always showing a",
+    "CHANGES.md:838: - If validation fails for a prompt with `hide_input=True`, the value",
+    "CHANGES.md:1466: - `prompt(hide_input=True)` now prints a newline on `^C`.",
+    "docs/option-decorators.md:26: \"--password\", prompt=True, hide_input=True,",
+    "src/click/core.py:2917: :param hide_input: If this is ``True`` then the input on the prompt"
+   ]
+  },
+  "main": {
+   "hide_input": [
+    "CHANGES.md:279: `hide_input=True` fails validation, instead of always showing a",
+    "CHANGES.md:869: - If validation fails for a prompt with `hide_input=True`, the value",
+    "CHANGES.md:1497: - `prompt(hide_input=True)` now prints a newline on `^C`.",
+    "docs/option-decorators.md:26: \"--password\", prompt=True, hide_input=True,",
+    "src/click/core.py:3067: :param hide_input: If this is ``True`` then the input on the prompt"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "hide_input": [
+    "janluke/cloup/src/cloup/_params.py:87: hide_input: bool"
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "Option(sensitive=True) redacts values in error messages",
+  "kind": "new",
+  "subsystem": "click.core.Option",
+  "behaviour_today": "Conversion failures echo the offending value, for example `Invalid value for '--pin': 'abc' is not a valid integer.` For secrets such as tokens and PINs this leaks them into logs.",
+  "new_behaviour": "`Option(sensitive=True)` replaces every occurrence of the raw user-supplied value (and its repr) in the BadParameter message raised while processing that option with `<redacted>`. The error then reads `Invalid value for '--pin': <redacted> is not a valid integer.` It applies to every type, including Choice and range errors, and to values from env vars and prompts. Options with `hide_input=True` are sensitive by default unless `sensitive=False` is passed explicitly. The flag is included in `to_info_dict`.",
+  "demo_command": "python -c \"import click;from click.testing import CliRunner\n@click.command()\n@click.option('--pin',type=int,sensitive=True)\ndef c(pin): pass\nprint(CliRunner().invoke(c,['--pin','abc123']).output)\"",
+  "target_mistake": "Redacting only the quoted `'value'` form so Choice messages (which list the value unquoted or differently) still leak, or mutating the shared exception for other parameters.",
+  "touched_symbols": [
+   "click.core.Option.__init__",
+   "click.core.Parameter.handle_parse_result",
+   "click.exceptions.BadParameter.format_message",
+   "click.core.Option.to_info_dict"
+  ],
+  "id": "r7-card-13"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r7-card-13-b13e142fa982.json"
+}

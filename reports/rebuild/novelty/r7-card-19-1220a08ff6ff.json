@@ -1,0 +1,35 @@
+{
+ "card_id": "r7-card-19",
+ "new_names": [],
+ "hits": {
+  "base": {},
+  "main": {},
+  "pulls": {},
+  "third": {}
+ },
+ "verdict": "unverified",
+ "rejected": false,
+ "rank": 1,
+ "card": {
+  "title": "DateTime time-only formats resolve to today's date",
+  "kind": "change",
+  "subsystem": "click.types.DateTime",
+  "behaviour_today": "`DateTime(formats=['%H:%M'])` converts '14:30' with `datetime.strptime`, producing `datetime(1900, 1, 1, 14, 30)`. A time-only value silently carries the year 1900.",
+  "new_behaviour": "When the format that matched contains no date directives (no %Y, %y, %m, %d, %j, %b, %B, %a, %A, %U, %W, %c or %x), the year, month and day of the result are replaced by today's local date (`datetime.now().date()`). Formats that contain any date directive, including date-only formats, are unchanged. Time zone and fold are preserved if present.",
+  "demo_command": "python -c \"import click;print(click.DateTime(['%H:%M']).convert('14:30',None,None))\"",
+  "target_mistake": "Substituting today's date for every parsed value with year 1900, which also breaks date-only formats, or detecting directives by naive `'%d' in fmt` and missing '%b' or '%j'.",
+  "touched_symbols": [
+   "click.types.DateTime",
+   "click.types.DateTime.convert"
+  ],
+  "id": "r7-card-19"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r7-card-19-1220a08ff6ff.json"
+}

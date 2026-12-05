@@ -1,0 +1,61 @@
+{
+ "card_id": "r6-card-08",
+ "new_names": [
+  "count"
+ ],
+ "hits": {
+  "base": {
+   "count": [
+    "CHANGES.md:776: - An option with `count=True` will not show \"[x>=0]\" in help text.",
+    "README.md:39: $ python hello.py --count=3",
+    "docs/advanced.md:242: ctx.invoke(test, count=42)",
+    "docs/documentation.md:20: def hello(name: str, count: int):",
+    "docs/documentation.md:84: def greet(name: str, count: int, greeting: str) -> None:"
+   ]
+  },
+  "main": {
+   "count": [
+    "CHANGES.md:807: - An option with `count=True` will not show \"[x>=0]\" in help text.",
+    "README.md:39: $ python hello.py --count=3",
+    "docs/advanced.md:242: ctx.invoke(test, count=42)",
+    "docs/documentation.md:20: def hello(name: str, count: int):",
+    "docs/documentation.md:84: def greet(name: str, count: int, greeting: str) -> None:"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "count": [
+    "janluke/cloup/src/cloup/_params.py:80: count: bool",
+    "janluke/cloup/src/cloup/_util.py:71: count: int,",
+    "janluke/cloup/src/cloup/_util.py:80: return many.format(count=count)",
+    "janluke/cloup/src/cloup/constraints/_core.py:558: count=n,",
+    "janluke/cloup/tests/test_i18n.py:14: count = len(entries)"
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "Counting option with decrementing secondary flag",
+  "kind": "new",
+  "subsystem": "click.core.Option",
+  "behaviour_today": "`count=True` options only increment. A `-v/-q` declaration is treated as a boolean flag pair, so `-q` cannot reduce a counter.",
+  "new_behaviour": "For `@click.option('-v/-q', count=True)` (or `--verbose/--quiet`), each primary flag adds 1 and each secondary flag subtracts 1 from the same integer. Order does not matter, and clustering such as `-qq` works. The default is 0 and the value is not clamped, so `-q -q` gives -2. Help shows both spellings joined with '/'.",
+  "demo_command": "python -c \"import click\n@click.command()\n@click.option('-v/-q', 'level', count=True)\ndef c(level): click.echo(level)\nc(['-v','-v','-q','-v'], standalone_mode=False); c(['-qq'], standalone_mode=False)\"",
+  "target_mistake": "Registering -q as a separate flag with a different destination, or clamping at zero. Also not routing both flags to the same parser destination, so counts reset or overwrite instead of accumulating.",
+  "touched_symbols": [
+   "click.core.Option.__init__",
+   "click.core.Option.add_to_parser"
+  ],
+  "id": "r6-card-08"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r6-card-08-27c26a099c9b.json"
+}

@@ -1,0 +1,61 @@
+{
+ "card_id": "r6-card-12",
+ "new_names": [
+  "default_map"
+ ],
+ "hits": {
+  "base": {
+   "default_map": [
+    "CHANGES.md:202: - Split string values from `default_map` for parameters with `nargs > 1`",
+    "CHANGES.md:299: - Treat `Sentinel.UNSET` values in a `default_map` as absent, so they fall",
+    "CHANGES.md:557: - Show correct value for flag default when using `default_map`.",
+    "CHANGES.md:804: `default_map` lookups. When using patterns like `AliasedGroup`,",
+    "CHANGES.md:996: - `Parameter.get_default()` checks `Context.default_map` to"
+   ]
+  },
+  "main": {
+   "default_map": [
+    "CHANGES.md:233: - Split string values from `default_map` for parameters with `nargs > 1`",
+    "CHANGES.md:330: - Treat `Sentinel.UNSET` values in a `default_map` as absent, so they fall",
+    "CHANGES.md:588: - Show correct value for flag default when using `default_map`.",
+    "CHANGES.md:835: `default_map` lookups. When using patterns like `AliasedGroup`,",
+    "CHANGES.md:1027: - `Parameter.get_default()` checks `Context.default_map` to"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "default_map": [
+    "janluke/cloup/src/cloup/_context.py:191: default_map: Possibly[dict[str, Any]] = MISSING,",
+    "janluke/cloup/src/cloup/_context.py:216: :param default_map:",
+    "kdeldycke/click-extra/changelog.md:123: - A subcommand section of a configuration file leaves the keys it does not set to `context_settings[\"default_map\"]`, as root keys do.",
+    "kdeldycke/click-extra/changelog.md:769: - Honor legacy `fallback_sections` when merging configuration values into `default_map`, not only in the schema path.",
+    "kdeldycke/click-extra/click_extra/accessibility.py:93: options, through the context's `default_map`. An explicit `--color` /"
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "Callable default_map",
+  "kind": "new",
+  "subsystem": "click.core.Context",
+  "behaviour_today": "default_map must be a mutable mapping. Subcommand contexts get `parent.default_map.get(info_name)`, and anything callable fails with AttributeError.",
+  "new_behaviour": "Context(default_map=...) and context_settings may also be a callable `f(path: str) -> Any`. It returns a default or None for 'unset'. `path` is the dotted path of command names below the root followed by the parameter name, for example 'name' for a root parameter and 'sub.name' for a subcommand parameter. Child contexts inherit a wrapper that prefixes their info_name, so nested groups produce 'grp.sub.name'. Callable return values are still invoked if callable, as lookup_default does today. Mappings behave as before.",
+  "demo_command": "python -c \"import click\n@click.group()\ndef g(): pass\n@g.command()\n@click.option('--n', default='x')\ndef s(n): click.echo(n)\nseen=[]\ndef dm(p): seen.append(p); return {'s.n':'from-map'}.get(p)\ng(['s'], default_map=dm, standalone_mode=False); print(seen)\"",
+  "target_mistake": "Only supporting the callable at the root context and breaking in child contexts, or passing only the bare parameter name so nested paths collide. Calling `.get` on the callable in the child-context construction.",
+  "touched_symbols": [
+   "click.core.Context.__init__",
+   "click.core.Context.lookup_default"
+  ],
+  "id": "r6-card-12"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r6-card-12-06baf4ded11a.json"
+}

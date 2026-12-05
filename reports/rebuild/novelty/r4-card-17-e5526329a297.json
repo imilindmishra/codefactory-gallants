@@ -1,0 +1,61 @@
+{
+ "card_id": "r4-card-17",
+ "new_names": [
+  "call"
+ ],
+ "hits": {
+  "base": {
+   "call": [
+    "src/click/_termui_impl.py:658: subprocess.call([str(cmd_path), *cmd_params, f.name])",
+    "src/click/_termui_impl.py:825: return subprocess.call(args)",
+    "src/click/_termui_impl.py:844: return subprocess.call(args)",
+    "src/click/core.py:781: self, name: str, call: t.Literal[True] = True",
+    "src/click/core.py:786: self, name: str, call: t.Literal[False] = ..."
+   ]
+  },
+  "main": {
+   "call": [
+    "src/click/_termui_impl.py:658: subprocess.call([str(cmd_path), *cmd_params, f.name])",
+    "src/click/_termui_impl.py:825: return subprocess.call(args)",
+    "src/click/_termui_impl.py:844: return subprocess.call(args)",
+    "src/click/core.py:804: self, name: str, call: t.Literal[True] = True",
+    "src/click/core.py:809: self, name: str, call: t.Literal[False] = ..."
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "call": [
+    "kdeldycke/click-extra/click_extra/cli_capture.py:762: # which is the wrap call: running the target on its own renders it",
+    "kdeldycke/click-extra/click_extra/commands.py:203: call: a section is one group instance, so filing a late arrival into a group",
+    "kdeldycke/click-extra/click_extra/execution.py:1291: Every kill path then signals the whole group in one call: the",
+    "kdeldycke/click-extra/click_extra/parameters.py:110: def get_default(self, ctx: click.Context, call: bool = True):",
+    "kdeldycke/click-extra/click_extra/sphinx/click_runner.py:21: too: the redirected `subprocess.call`, the program name read off a command line,"
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "default_map keys tolerate dashes vs underscores",
+  "kind": "change",
+  "subsystem": "click.core.Context",
+  "behaviour_today": "`default_map` lookup uses the exact parameter name. For `--dry-run` (name `dry_run`), `{'dry-run': True}` is silently ignored, which surprises users coming from TOML or YAML configs.",
+  "new_behaviour": "`Context.lookup_default` first tries the exact name, then the name with underscores replaced by hyphens. Subcommand lookup in `Context.__init__` (default_map sub-dicts) gets the same fallback for command names. If both spellings are present, the exact underscore name wins. Existing behaviour for exact names, callables and `call=False` is unchanged.",
+  "demo_command": "python -c \"import click\n@click.command(context_settings={'default_map':{'dry-run':True}})\n@click.option('--dry-run',is_flag=True)\ndef c(dry_run): click.echo(dry_run)\nc([])\"",
+  "target_mistake": "Only fixing parameter lookup and not sub-command dict lookup. Letting the hyphen key override an exact key. Normalising the whole map eagerly so lazily created values or callables get evaluated.",
+  "touched_symbols": [
+   "click.core.Context.lookup_default",
+   "click.core.Context.__init__"
+  ],
+  "id": "r4-card-17"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r4-card-17-e5526329a297.json"
+}
