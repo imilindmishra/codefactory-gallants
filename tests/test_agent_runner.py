@@ -309,7 +309,12 @@ def test_two_providers_on_one_endpoint_are_not_called_different_vendors(tmp_path
 
 @pytest.mark.parametrize(
     ("text", "finish", "why"),
-    [("", "stop", "empty"), ("half an ans", "length", "cut off at max_tokens")],
+    [
+        ("", "stop", "empty"),
+        ("FILE: conftest.py\n<<<<<<< SEARCH\n", "content_filter", "refused"),
+        ("half an ans", "length", "cut off at max_tokens"),
+    ],
+    ids=["empty", "refused-mid-reply", "cut-off"],
 )
 def test_a_truncated_or_empty_reply_is_logged_but_never_cached(tmp_path, text, finish, why):
     """First live run: thinking used every output token and the reply was empty; caching it
@@ -324,10 +329,12 @@ def test_a_truncated_or_empty_reply_is_logged_but_never_cached(tmp_path, text, f
             }
 
     run = make(tmp_path, transport=Cut())
-    with pytest.raises(ar.AgentError, match=why):
+    with pytest.raises(ar.AgentError, match=why) as exc:
         run.run("propose", MSGS)
+    assert isinstance(exc.value, ar.EmptyReply) == (finish != "length")
     assert list((tmp_path / "cache" / "llm").glob("*.json")) == []
-    assert (tmp_path / "reports" / "cost.jsonl").read_text().strip()  # the spend still counts
+    row = json.loads((tmp_path / "reports" / "cost.jsonl").read_text())  # the spend still counts
+    assert (row["finish_reason"], row["refusal"]) == (finish, None)
 
 
 def test_spend_recorded_with_a_manual_fix_counts_toward_the_budget(tmp_path):

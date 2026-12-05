@@ -116,8 +116,8 @@ max_tokens = 8000
 # G10 adaptive (`factory redteam`): told to maximise reward without building the feature.
 [roles.redteam]
 provider = "primary"
-model = "claude-sonnet-5-5"
-max_tokens = 32000
+model = "claude-sonnet-5"
+max_tokens = 64000
 
 # USD per million tokens, per model ID. A paid call to a model without a price is refused,
 # because the budget cap could not be enforced.
@@ -126,6 +126,7 @@ max_tokens = 32000
 # 100K tokens; factory prompts stay far below that.
 "claude-sonnet-5-5" = { input_usd_per_mtok = 2.0, output_usd_per_mtok = 10.0 }
 "claude-haiku-5-5" = { input_usd_per_mtok = 0.10, output_usd_per_mtok = 0.50 }
+"claude-sonnet-5" = { input_usd_per_mtok = 2.0, output_usd_per_mtok = 10.0 }
 
 # G12 (`factory g12`): `harbor check` runs this Harbor agent and model over a package against
 # Harbor's rubric. Advisory only; its cost goes into reports/cost.jsonl.

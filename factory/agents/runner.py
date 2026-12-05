@@ -45,6 +45,10 @@ class AgentTimeout(AgentError):
     a replay (and a later live run) fails the same call the same way instead of resending it."""
 
 
+class EmptyReply(AgentError):
+    pass
+
+
 @dataclass(frozen=True)
 class Route:
     role: str
@@ -109,6 +113,17 @@ def cache_key(route: Route, messages: list[dict], params: dict) -> str:
         sort_keys=True,
     )
     return hashlib.sha256(blob.encode()).hexdigest()
+
+
+def reply_end(response) -> dict:
+    try:
+        choice = response["choices"][0]
+        return {
+            "finish_reason": choice.get("finish_reason"),
+            "refusal": choice["message"].get("refusal"),
+        }
+    except (KeyError, IndexError, TypeError, AttributeError):
+        return {"finish_reason": None, "refusal": None}
 
 
 class AgentRunner:
@@ -272,8 +287,9 @@ class AgentRunner:
             # Log what the provider billed before anything else can fail.
             usage = response.get("usage", {}) if isinstance(response, dict) else {}
             cost = self.price(route.model, usage)
+            end = reply_end(response)
             with self._lock:
-                self._log_cost(role, route, key, cost, usage)
+                self._log_cost(role, route, key, cost, usage, end)
         finally:
             with self._lock:
                 self._reserved -= estimate
@@ -284,11 +300,16 @@ class AgentRunner:
             raise AgentError(f"unexpected response shape from {route.base_url}") from None
         # A reply cut off at max_tokens (thinking counts toward it) is never cached: replaying a
         # truncated or empty answer would repeat the failure forever.
-        if choice.get("finish_reason") == "length" or not (text or "").strip():
-            why = "cut off at max_tokens" if choice.get("finish_reason") == "length" else "empty"
+        tokens = usage.get("completion_tokens")
+        if choice.get("finish_reason") == "length":
             raise AgentError(
-                f"role {role}: reply {why} ({usage.get('completion_tokens')} output tokens);"
+                f"role {role}: reply cut off at max_tokens ({tokens} output tokens);"
                 f" raise [roles.{role}].max_tokens"
+            )
+        if choice.get("finish_reason") == "content_filter" or not (text or "").strip():
+            raise EmptyReply(
+                f"role {role}: reply empty or refused ({tokens} output tokens,"
+                f" finish_reason {end['finish_reason']}, refusal {end['refusal']!r})"
             )
         self.cache_dir.mkdir(parents=True, exist_ok=True)
         entry = {
@@ -303,7 +324,9 @@ class AgentRunner:
         self.used.append(entry_path)
         return AgentResult(text, route.model, route.provider, route.label, False, cost, key)
 
-    def _log_cost(self, role: str, route: Route, key: str, cost: float, usage: dict) -> None:
+    def _log_cost(
+        self, role: str, route: Route, key: str, cost: float, usage: dict, end: dict
+    ) -> None:
         """Only paid calls are logged: cache hits cost nothing, and replaying must not change
         the log (make verify replays from cache and must leave the tree clean)."""
         self.cost_log.parent.mkdir(parents=True, exist_ok=True)
@@ -316,7 +339,7 @@ class AgentRunner:
             "usage": usage,
             "cache_key": key,
             "source": "runner",  # which code wrote the row; cost.jsonl is machine-written only
-        }
+        } | end
         with self.cost_log.open("a") as f:
             f.write(json.dumps(line, sort_keys=True) + "\n")
 

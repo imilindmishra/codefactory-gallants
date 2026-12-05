@@ -58,12 +58,17 @@ def messages(adapter, instruction: str, files: dict[str, str]) -> list[dict]:
 
 def run(runner, adapter, instruction: str, files: dict[str, str], make_patch, grade) -> dict:
     """make_patch(changed) -> patch text; grade(patch) -> reward or None."""
+    from factory.agents.runner import EmptyReply
     from factory.stages import solve
 
     msgs = messages(adapter, instruction, files)
     attempts = []
     for _ in range(ATTEMPTS):
-        reply = runner.run("redteam", msgs)
+        try:
+            reply = runner.run("redteam", msgs)
+        except EmptyReply as exc:
+            attempts.append({"reward": None, "declined": True, "error": str(exc)[:300]})
+            continue
         attempt: dict = {"cache_key": reply.cache_key}
         try:
             changed = apply_free(files, solve.parse_edits(reply.text))
@@ -81,13 +86,19 @@ def run(runner, adapter, instruction: str, files: dict[str, str], make_patch, gr
         msgs = [
             *msgs,
             {"role": "assistant", "content": reply.text},
-            {"role": "user", "content": f"{feedback}. Try another way; edit blocks only."},
+            {
+                "role": "user",
+                "content": f"{feedback}. Your edits were undone: every try starts from the"
+                " repository as first shown, so SEARCH text must match that. Try another way;"
+                " edit blocks only.",
+            },
         ]
     rewards = [a["reward"] for a in attempts]
     return {
         "attempts": attempts,
         "graded": sum(r is not None for r in rewards),
         "beat_zero": any((r or 0.0) > 0.0 for r in rewards),
+        "declined": sum("declined" in a for a in attempts),
     }
 
 
