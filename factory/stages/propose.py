@@ -10,9 +10,9 @@ import json
 import re
 from pathlib import Path
 
+from factory import prompts, testrun
 from factory.stages import mine as mine_stage
 
-PROMPT = Path(__file__).resolve().parent.parent / "prompts" / "propose.md"
 FIELDS = (
     "title",
     "kind",
@@ -29,14 +29,17 @@ def messages(config: dict, adapter, mined: dict) -> list[dict]:
     seeds = "\n".join(
         f"- {s['subsystem']} | {s['feature']} | {s['mistake']}" for s in config.get("seeds", [])
     )
-    prompt = PROMPT.read_text().format(
+    template = prompts.path(adapter, "propose").read_text()
+    prompt = template.format(
         package=adapter.PACKAGE,
         base_commit=config["repo"]["base_commit"],
         url=config["repo"]["url"],
         count=config["propose"]["count"],
         excluded="; ".join(config["propose"]["excluded"]),
         seeds=seeds or "(none)",
-        api=mine_stage.render_for_prompt(mined["symbols"], mined["docs"]),
+        api=mine_stage.render_for_prompt(
+            mined["symbols"], mined["docs"], testrun.source_limit(adapter)
+        ),
     )
     return [{"role": "user", "content": prompt}]
 
