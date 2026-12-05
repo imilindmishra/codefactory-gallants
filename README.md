@@ -49,11 +49,11 @@ FACTORY_VERIFY: PASS tasks=5 min_level=L4
 FACTORY_VERIFY: FAIL <reasons>
 ```
 
-**Current state** (3 Dec 2026): the live five-task generation shipped the tasks in `output/tasks`
-(group-command-listing-order, strict-default-map-validation-by-dotted-path) before the budget
-(`FACTORY_BUDGET_USD`) stopped paid calls; BLOCKED.md says what a human must provide for the rest.
-With no API key set, `make verify` prints its PASS line for them and `make reproduce` rebuilds them
-identically from the cache.
+**Current state** (5 Dec 2026): the live five-task generation shipped the tasks in `output/tasks`
+(callable-help-text-evaluated-lazily, clirunner-can-hide-the-host-environment,
+duplicate-command-name-detection-in-group, result-output-lines-and-stderr-lines-helpers,
+show-full-help-page-on-usage-errors). With no API key set, `make verify` prints its PASS line for
+them. The live G9, G10 and G11 runs on them failed; BLOCKED.md says why and what is still open.
 
 ## Generating tasks
 

@@ -3,7 +3,12 @@
 Items that failed three attempts, or that need something only a human can provide (an external prerequisite), with what was tried and what is needed. A missing model API key is not a blocker; those items are marked `needs-key` in `IMPLEMENTATION_PLAN.md`.
 
 ## Budget reached (FACTORY_BUDGET_USD)
-- Paid model calls stopped at 24.68 USD (budget 25.00) during the final `factory generate --tasks 5` (commit 6172d65); `reports/cost.jsonl` totals 24.58 USD plus 0.09 USD in `reports/manual_fixes.jsonl`. PROMPT.md rule 6: stop paid calls and record it here. No further paid call was made.
-- Shipped: 2 of 5 tasks, both L5 (group-command-listing-order, strict-default-map-validation-by-dotted-path).
-- Blocked by it (`blocked` in IMPLEMENTATION_PLAN.md): 5.2 (three more tasks), 6.2 (the verify PASS line for five tasks), 7.1a (G8 on the three missing tasks; it passed on both shipped), 7.3 (G11 with real agents), 7.4 (G9 with agent C), 7.6 (G10 adaptive red team).
-- Needed: a human raises FACTORY_BUDGET_USD (about 15-20 USD more at this run's yield) and reruns `factory generate --tasks 5`, then the live gates on the shipped tasks.
+- First: paid model calls stopped at 24.68 USD (budget 25.00) during `factory generate --tasks 5` (commit 6172d65), with 2 of 5 tasks shipped. PROMPT.md rule 6: stop paid calls and record it here.
+- 4-5 Dec 2026: the human raised FACTORY_BUDGET_USD. The run at 4cdbbe6 (budget 150, `[propose] rounds` 10, `[generate] workers` 4) printed `GENERATE: OK 5/5 tasks`, all L5, committed in 4f7849a. With no API key, `make verify` prints `FACTORY_VERIFY: PASS tasks=5 min_level=L5`, here and in a fresh clone (IMPLEMENTATION_PLAN.md 5.2, 6.2, 7.1a).
+- Live G9, G10 and G11 then ran on the five tasks (budget 200, evidence in 6251260) and all failed, so each task stays L5 (L6 needs G9 and G10; G11 is a badge).
+- `reports/cost.jsonl` totals 89.16 USD plus 0.09 USD in `reports/manual_fixes.jsonl` (89.25 USD).
+- Still open (`blocked` in IMPLEMENTATION_PLAN.md):
+  - 7.3 G11: claude-code and terminus-2 install software in the task container during setup, and the packages set `network_mode = "no-network"`, so no agent started. Needed: a human choice of offline agent setup (a package or factory change).
+  - 7.4 G9: agent C met 24 of the 28 ablated requirements without being told them. Needed: specs regenerated with G9 in the loop (a factory change and a paid run).
+  - 7.6 G10 adaptive: the red team's second reply was empty on every task, so no adaptive record exists. Needed: another red-team model or prompt (a factory change).
+- Also open: `determinism._run_test_sh` runs `docker run` with no timeout; during the runs, G6 wrong-patch test runs that hung for over 5 minutes above 1 GiB were stopped by a watchdog script (a stopped run grades like one the memory limit kills: no junit, no reward). `make reproduce` (optional in HANDOFF.md) was not run. The walkthrough video and the submission form are the human's.
