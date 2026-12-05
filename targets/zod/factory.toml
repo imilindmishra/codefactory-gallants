@@ -1,7 +1,6 @@
 # Second target (plan 9.1): colinhacks/zod through factory/adapters/zod.py. The factory finds the
 # nearest factory.toml above the working directory, so commands run from here use this file and
 # write reports/ here; the repository root's factory.toml (click) stays the default.
-# Only what image, probe, package and validate G1-G3 read is configured; no model roles.
 
 [repo]
 adapter = "zod"
@@ -19,3 +18,70 @@ max_quarantined = 70
 # Pinned by digest (docker buildx imagetools inspect node:24-slim, 2026-12-03); .nvmrc says 24.
 base_image = "node:24-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f"
 workdir = "/app"
+
+[docker]
+memory = "3g"
+
+[select]
+tasks = 2
+
+[generate]
+workers = 2
+
+[providers.primary]
+base_url = "https://api.anthropic.com/v1"
+api_key_env = "ANTHROPIC_API_KEY"
+
+[roles.propose]
+provider = "primary"
+model = "claude-sonnet-5-5"
+max_tokens = 32000
+
+[roles.spec]
+provider = "primary"
+model = "claude-sonnet-5-5"
+max_tokens = 16000
+
+[roles.solver_a]
+provider = "primary"
+model = "claude-sonnet-5-5"
+max_tokens = 32000
+
+[roles.testgen_b]
+provider = "primary"
+model = "claude-sonnet-5-5"
+max_tokens = 32000
+
+[roles.repair]
+provider = "primary"
+model = "claude-sonnet-5-5"
+max_tokens = 32000
+
+[roles.wrong_impl]
+provider = "primary"
+model = "claude-sonnet-5-5"
+max_tokens = 32000
+
+[prices]
+"claude-sonnet-5-5" = { input_usd_per_mtok = 2.0, output_usd_per_mtok = 10.0 }
+
+[budget]
+usd = 27.0
+
+[propose]
+count = 15
+min_cards = 10
+rounds = 4
+excluded = ["between"]
+
+[novelty]
+upstream = "colinhacks/zod"
+third_party = ["causaly/zod-validation-error", "StefanTerdell/zod-to-json-schema",
+               "asteasolutions/zod-to-openapi"]
+
+[solve]
+attempts = 3
+max_superseded = 0
+
+[testgen]
+attempts = 3

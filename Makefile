@@ -5,7 +5,7 @@ PY = $(VENV)/bin/python
 FACTORY = $(PY) -m factory
 INSTALLED = $(VENV)/.installed
 
-.PHONY: install lock check status probe generate reproduce verify pipeline-image pipeline
+.PHONY: install lock check status probe generate reproduce verify verify-zod pipeline-image pipeline
 
 $(PY):
 	$(PYTHON) -m venv $(VENV)
@@ -40,6 +40,9 @@ reproduce: $(INSTALLED)
 
 verify: $(INSTALLED)
 	$(FACTORY) verify
+
+verify-zod: $(INSTALLED)
+	cd targets/zod && $(abspath $(PY)) -m factory verify --expect 2
 
 # The pipeline in a container that drives the host Docker daemon (6.2, 6.5): `make pipeline
 # TARGET=verify`. The repo is mounted at the same path inside and out, and the container's own

@@ -19,7 +19,7 @@ factory = "factory.cli:main"
 include = ["factory*"]
 
 [tool.setuptools.package-data]
-factory = ["prompts/*.md", "gates/*.cjs"]
+factory = ["prompts/*.md", "prompts/*/*.md", "gates/*.cjs"]
 
 [tool.ruff]
 line-length = 100
