@@ -65,11 +65,16 @@ def test_version_and_help_work_outside_a_project(tmp_path, monkeypatch):
 
 def test_pipeline_code_names_no_target_repository():
     """Hard rule 5: repo specifics live in factory/adapters/<repo>.py, config and prompts."""
-    assert "click" not in build_parser().description.lower()
+    targets = sorted(
+        p.stem for p in (REPO / "factory" / "adapters").glob("*.py") if p.stem != "__init__"
+    )
+    assert not any(t in build_parser().description.lower() for t in targets)
     offenders = [
-        str(p.relative_to(REPO))
+        f"{p.relative_to(REPO)}: {t}"
         for p in (REPO / "factory").rglob("*.py")
-        if "adapters" not in p.parts and re.search(r"\bclick\b", p.read_text(), re.I)
+        if "adapters" not in p.parts
+        for t in targets
+        if re.search(rf"\b{t}\b", p.read_text(), re.I)
     ]
     assert offenders == []
 

@@ -12,6 +12,7 @@ import subprocess
 import tarfile
 import tempfile
 import tomllib
+import uuid
 from pathlib import Path
 from types import ModuleType
 
@@ -50,6 +51,33 @@ def load_config(root: Path) -> dict:
 
 def load_adapter(config: dict) -> ModuleType:
     return importlib.import_module(f"factory.adapters.{config['repo']['adapter']}")
+
+
+def _memory_args() -> list[str]:
+    for directory in (Path.cwd(), *Path.cwd().parents):
+        if (directory / "factory.toml").is_file():
+            memory = load_config(directory).get("docker", {}).get("memory")
+            return ["--memory", str(memory)] if memory else []
+    return []
+
+
+def _text(output: str | bytes | None) -> str:
+    return output.decode("utf-8", "replace") if isinstance(output, bytes) else output or ""
+
+
+def docker_run(
+    args: list[str], *, timeout: float, input: str | None = None
+) -> subprocess.CompletedProcess:
+    name = f"factory-{uuid.uuid4().hex[:12]}"
+    cmd = ["docker", "run", "--name", name, *_memory_args(), *args]
+    try:
+        return subprocess.run(
+            cmd, input=input, capture_output=True, text=True, errors="replace", timeout=timeout
+        )
+    except subprocess.TimeoutExpired as exc:
+        subprocess.run(["docker", "kill", name], capture_output=True)
+        subprocess.run(["docker", "rm", "-f", name], capture_output=True)
+        return subprocess.CompletedProcess(cmd, 124, _text(exc.stdout), _text(exc.stderr))
 
 
 def render_dockerfile(config: dict, adapter: ModuleType) -> str:

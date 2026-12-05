@@ -39,7 +39,8 @@ SUPERSEDED_REASON = (
 def _selection(config, files, out_dir, shipped, evidence_dir, k, cells=None) -> dict:
     """The selector over every package shipped so far (PROMPT.md 4 select stage). It sees the
     source files only, as `verify` does, so both select over the same base."""
-    source_dir = environment.load_adapter(config).SOURCE_DIR.rstrip("/") + "/"
+    adapter = environment.load_adapter(config)
+    source_dir = adapter.SOURCE_DIR.rstrip("/") + "/"
     return select.run(
         [out_dir / t for t in shipped],
         {p: text for p, text in files.items() if p.startswith(source_dir)},
@@ -47,6 +48,7 @@ def _selection(config, files, out_dir, shipped, evidence_dir, k, cells=None) -> 
         k=k,
         min_distance=config.get("select", {}).get("min_jaccard_distance", 0.5),
         cells=cells,
+        adapter=adapter,
     )
 
 
@@ -215,7 +217,8 @@ def _upper_levels(
     evidence = evidence_dir / task.name
     # Semantic mutants and their triage (7.5b): made once, against the reference, which
     # hardening never changes; every G7 run below includes them.
-    semantic.make(runner, adapter, task, files, evidence / "semantic")
+    if getattr(adapter, "SEMANTIC_MUTANTS", True):
+        semantic.make(runner, adapter, task, files, evidence / "semantic")
     for hardening_round in range(MAX_HARDEN_ROUNDS + 1):
         # Every round: hardening adds tests, so wrong patches graded against the old tests may
         # no longer hold (M4 review 4); they are made and graded again for this package.
@@ -327,10 +330,11 @@ def _upper_levels(
             break
     cert = levels.certify(task, evidence)
     if cert["ships"]:
-        task, cert = _g8_step(
-            root, runner, config, adapter, card, state, task_spec, task, out_dir, evidence_dir,
-            files, known, image, regressions, tar, test_config, ledger, cert,
-        )  # fmt: skip
+        if getattr(adapter, "INDEPENDENT_SOLVER", True):
+            task, cert = _g8_step(
+                root, runner, config, adapter, card, state, task_spec, task, out_dir,
+                evidence_dir, files, known, image, regressions, tar, test_config, ledger, cert,
+            )  # fmt: skip
         ledger.passed(cid, "gates", task=task.name, level=cert["level"])
         return True
     ledger.rejected(
@@ -362,8 +366,8 @@ def generate(
     raw = environment.export_files(image, workdir, generation_paths(adapter))
     files = {k: v.decode("utf-8", "replace") for k, v in raw.items()}
     mined = {
-        "symbols": mine.symbols(raw, adapter.SOURCE_DIR, adapter.PACKAGE),
-        "docs": mine.docs_index(raw, adapter.DOC_PATHS),
+        "symbols": mine.symbols(raw, adapter.SOURCE_DIR, adapter.PACKAGE, adapter=adapter),
+        "docs": mine.docs_index(raw, adapter.DOC_PATHS, adapter=adapter),
     }
     known = {s["name"] for s in mined["symbols"]}
     stable = solve.stable_ids(root)
@@ -427,6 +431,7 @@ def generate(
                     known_short,
                     reports_dir / "novelty",
                     runner_kind,
+                    adapter=adapter,
                 )
                 if verdict["rejected"]:
                     hits = {w: sorted(h) for w, h in verdict["hits"].items() if h}

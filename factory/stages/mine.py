@@ -10,6 +10,7 @@ import ast
 import json
 import re
 from pathlib import Path
+from types import ModuleType
 
 _HEADING = re.compile(r"^(#{1,6})\s+(.+?)\s*#*$")
 
@@ -27,7 +28,13 @@ def _public(name: str) -> bool:
     return not name.startswith("_")
 
 
-def symbols(files: dict[str, bytes], source_dir: str, package: str) -> list[dict]:
+def symbols(
+    files: dict[str, bytes],
+    source_dir: str,
+    package: str,
+    *,
+    adapter: ModuleType | None = None,
+) -> list[dict]:
     """Public top-level functions and classes (with public methods) of every public module."""
     found = []
     prefix = source_dir.rstrip("/") + "/"
@@ -75,7 +82,9 @@ def symbols(files: dict[str, bytes], source_dir: str, package: str) -> list[dict
     return found
 
 
-def docs_index(files: dict[str, bytes], doc_paths: tuple[str, ...]) -> list[dict]:
+def docs_index(
+    files: dict[str, bytes], doc_paths: tuple[str, ...], *, adapter: ModuleType | None = None
+) -> list[dict]:
     """Every documentation file under doc_paths with its Markdown headings."""
     index = []
     for path in sorted(files):

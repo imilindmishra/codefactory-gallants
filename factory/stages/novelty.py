@@ -28,6 +28,7 @@ import tarfile
 import urllib.request
 from collections.abc import Callable
 from pathlib import Path
+from types import ModuleType
 
 Fetch = Callable[[str], bytes]
 RANK = {"novel": 0, "unverified": 1, "third_party": 2}
@@ -236,6 +237,8 @@ def judge(
     known: set[str],
     out_dir: Path,
     runner_kind: str = "live",
+    *,
+    adapter: ModuleType | None = None,
 ) -> dict:
     """The verdict for one card, written with its provenance to out_dir/<card_key>.json."""
     result = verdict(card, sources, known) | {

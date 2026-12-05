@@ -21,6 +21,7 @@ from __future__ import annotations
 import ast
 import re
 from pathlib import Path
+from types import ModuleType
 
 from factory.gates import mutator
 from factory.stages import wrong
@@ -260,6 +261,7 @@ def run(
     k: int,
     min_distance: float,
     cells: dict | None = None,
+    adapter: ModuleType | None = None,
 ) -> dict:
     """The selection over packages, with its cross matrix and touched functions."""
     candidates = [candidate(t, evidence_root) for t in tasks]

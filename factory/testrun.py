@@ -7,7 +7,7 @@ The image, probe, packager, gates G1-G7, testgen and solve go through here (plan
 
 from __future__ import annotations
 
-from collections.abc import Sequence
+from collections.abc import Iterable, Sequence
 from fnmatch import fnmatch
 from types import ModuleType
 
@@ -60,6 +60,39 @@ def python(adapter: ModuleType) -> str:
 
 def feature_suffix(adapter: ModuleType) -> str:
     return getattr(adapter, "FEATURE_SUFFIX", ".py")
+
+
+def source_suffix(adapter: ModuleType) -> str:
+    return getattr(adapter, "SOURCE_SUFFIX", ".py")
+
+
+def module_files(adapter: ModuleType, paths: Iterable[str]) -> list[str]:
+    if hasattr(adapter, "module_files"):
+        return adapter.module_files(paths)
+    prefix = adapter.SOURCE_DIR.rstrip("/") + "/"
+    suffix = source_suffix(adapter)
+    return [p for p in paths if p.startswith(prefix) and p.endswith(suffix)]
+
+
+def code_fence(adapter: ModuleType) -> str:
+    return getattr(adapter, "CODE_FENCE", "python")
+
+
+def source_limit(adapter: ModuleType) -> int:
+    return getattr(adapter, "SOURCE_LIMIT", 60_000)
+
+
+def doc_suffixes(adapter: ModuleType) -> tuple[str, ...]:
+    return tuple(getattr(adapter, "DOC_SUFFIXES", (".md", ".rst", ".txt", ".py")))
+
+
+def text_suffixes(adapter: ModuleType) -> tuple[str, ...]:
+    default = (".py", ".md", ".rst", ".txt", ".toml", ".cfg")
+    return tuple(getattr(adapter, "TEXT_SUFFIXES", default))
+
+
+def solve_targets(adapter: ModuleType) -> tuple[str, ...]:
+    return tuple(getattr(adapter, "SOLVE_TARGETS", ()))
 
 
 def pristine_extra(adapter: ModuleType) -> tuple[str, ...]:

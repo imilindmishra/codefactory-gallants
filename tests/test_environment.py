@@ -1,3 +1,4 @@
+import subprocess
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -96,3 +97,13 @@ def test_annotated_tag_object_is_found_only_when_it_differs_from_the_commit():
     lightweight = f"{commit}\trefs/tags/1.0\n"
     assert environment.annotated_tag_object(lightweight, "1.0", commit) is None
     assert environment.annotated_tag_object("", "1.0", commit) is None
+
+
+def test_docker_run_past_its_timeout_is_killed_and_removed():
+    image = environment.load_config(REPO)["environment"]["base_image"]
+    p = environment.docker_run(["--rm", image, "sleep", "60"], timeout=3)
+    name = p.args[p.args.index("--name") + 1]
+    left = subprocess.run(
+        ["docker", "ps", "-aq", "--filter", f"name={name}"], capture_output=True, text=True
+    ).stdout
+    assert (p.returncode, left.strip()) == (124, "")
