@@ -115,6 +115,8 @@ def test_calibrate_opens_the_setup_hosts_and_logs_each_known_cost(tmp_path, monk
              "downloads.claude.ai", "--agent-setup-timeout-multiplier", "4.0"]  # fmt: skip
     assert [c[c.index("-o") - len(flags) : c.index("-o")] for c in commands] == [flags, flags]
     log = (tmp_path / "reports" / "cost.jsonl").read_text().splitlines()
-    assert [(r["model"], r["cost_usd"]) for r in map(json.loads, log)] == [("m1", 0.25)]
+    assert [(r["role"], r["model"], r["cost_usd"]) for r in map(json.loads, log)] == [
+        ("g11", "m1", 0.25)
+    ]
     trials = json.loads((tmp_path / "ev" / "task" / "G11_trials.json").read_text())["agents"]
     assert [a["trials"][0]["cost_usd"] for a in trials.values()] == [0.25, None]

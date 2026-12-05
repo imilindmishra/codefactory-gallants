@@ -597,7 +597,7 @@ def cmd_calibrate(
     def trial(task: Path, agent: str, job_dir: Path, model: str | None) -> dict:
         t = harbor.run_trial(task, agent, job_dir, model, tuple(extra))
         if t.get("cost_usd") is not None:
-            advisory.log_cost(root, model, t["cost_usd"])
+            advisory.log_cost(root, model, t["cost_usd"], role="g11", label="harbor run")
         return t
 
     result = calibration.run(task_dir, agents, attempts, trial)
