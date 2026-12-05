@@ -4,7 +4,8 @@ checks something the instruction does not ask for, or fails for a reason unrelat
 feature, fix that test with the smallest change, keeping every test-writing rule you followed
 before. A `TypeCheckError` comes from the type check of the test file, not from running it.
 If the tests are right, reply exactly NO CHANGE: the implementation is repaired separately.
-Never weaken a test so that it passes without the feature.
+Never weaken a test so that it passes without the feature. Every test title must still start
+with `r<n> ` for the requirement it checks; do not add a test without one.
 
 You may edit only your test files below. Reply with edit blocks only:
 

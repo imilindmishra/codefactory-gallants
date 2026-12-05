@@ -513,7 +513,8 @@ _JS_WORDS = frozenset(
     "Array ArrayBuffer AggregateError BigInt Boolean DataView Date Error EvalError Function "
     "Infinity Intl JavaScript JSON Math Number Object Promise Proxy RangeError ReferenceError "
     "Reflect RegExp String Symbol SyntaxError TypeError TypeScript URIError Uint8Array WeakMap "
-    "WeakRef WeakSet".split()
+    "WeakRef WeakSet TextEncoder TextDecoder PropertyKey getTime useFakeTimers "
+    "setSystemTime".split()
 )
 
 
