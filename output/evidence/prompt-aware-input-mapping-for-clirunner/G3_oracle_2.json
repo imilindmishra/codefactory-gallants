@@ -1,0 +1,95 @@
+{
+ "agent": "oracle",
+ "collection_errors": [],
+ "exception": null,
+ "fail_to_pass": {
+  "tests/test_factory_prompt_input_map.py::test_r1_first_matching_key_in_insertion_order": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_prompt_input_map.py::test_r1_isolation_accepts_dict": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_prompt_input_map.py::test_r1_option_prompt_uses_dict": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_prompt_input_map.py::test_r1_property_random_dict_order_matches_prompts": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_prompt_input_map.py::test_r1_single_value_is_whole_answer_not_chars": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_prompt_input_map.py::test_r1_visible_prompt_order_independent": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_prompt_input_map.py::test_r2_hidden_first_matching_key": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_prompt_input_map.py::test_r2_hidden_prompt_uses_dict": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_prompt_input_map.py::test_r2_mixed_visible_and_hidden": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_prompt_input_map.py::test_r2_password_option_with_confirmation": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_prompt_input_map.py::test_r3_list_consumed_across_separate_prompts": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_prompt_input_map.py::test_r3_list_for_hidden_prompt": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_prompt_input_map.py::test_r3_list_values_consumed_in_order_on_reprompt": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_prompt_input_map.py::test_r3_lists_independent_per_key": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_prompt_input_map.py::test_r4_echo_in_isolation_output_stream": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_prompt_input_map.py::test_r4_hidden_answer_not_echoed": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_prompt_input_map.py::test_r4_visible_answer_echoed": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_prompt_input_map.py::test_r5_empty_dict_aborts": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_prompt_input_map.py::test_r5_exhausted_list_aborts": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_prompt_input_map.py::test_r5_hidden_no_match_aborts": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_prompt_input_map.py::test_r5_isolation_raises_abort": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_prompt_input_map.py::test_r5_no_matching_key_aborts": {
+   "outcome": "passed"
+  }
+ },
+ "fail_to_pass_counts": {
+  "passed": 22
+ },
+ "harbor_exit_code": 0,
+ "junit_found": true,
+ "label": "G3 oracle 2",
+ "pass_to_pass_counts": {
+  "passed": 2379
+ },
+ "pass_to_pass_not_passed": {},
+ "provenance": {
+  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "generated_by": "live",
+  "package": "prompt-aware-input-mapping-for-clirunner",
+  "package_sha256": "d0bf7fea78e24320360f140c607b4a1365dc0750fb7eb81c929ffb456054e522"
+ },
+ "reported_ids_sha256": "d79f94c756ac95b087e1df2386d77de5fb9c8ad6bb71a3c719d9ff52e2811cdc",
+ "reward": 1.0,
+ "reward_consistent": true,
+ "reward_recomputed": 1.0,
+ "task": "prompt-aware-input-mapping-for-clirunner"
+}

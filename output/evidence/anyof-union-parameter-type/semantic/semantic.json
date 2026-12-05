@@ -1,0 +1,230 @@
+{
+ "cache_key": "e5121d5df4c18be2d4c785d300d3701b804073aca0a7b0927b291e733da98fb4",
+ "discarded": [
+  {
+   "description": "to_info_dict lists member infos in reverse order",
+   "id": "s006",
+   "reason": "src/click/types.py: SEARCH text matches 0 times (must match once)"
+  }
+ ],
+ "mutants": [
+  {
+   "description": "The joined metavar uses \",\" instead of \"|\" in the error message only (get_metavar still correct)",
+   "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1370,7 +1370,7 @@\n \n         self.fail(\n             _(\"{value!r} does not match any of: {metavar}\").format(\n-                value=value, metavar=\"|\".join(self._metavars(param, ctx))\n+                value=value, metavar=\",\".join(self._metavars(param, ctx))\n             ),\n             param,\n             ctx,\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s001",
+   "line": 1373,
+   "mutated": "value=value, metavar=\",\".join(self._metavars(param, ctx))",
+   "original": "value=value, metavar=\"|\".join(self._metavars(param, ctx))",
+   "path": "src/click/types.py",
+   "source_file": "s001.py",
+   "source_sha256": "d9c15a9df928adc819b9f0eae8bb6abcce69a5ba92566450b82e87b39d1f428a",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "e204a6278eabb2c129b6f58140f31eeea1ea516dfca3f7ee2cd0fe9ebb2d0cbc",
+     "triage_b": "b276d6bc3ac2d3b3d8c81fee1b9e951afcc79ead5994a1850a5c2e0ffc442215"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "With two or more members, e.g. AnyOf([click.INT, click.Choice(['auto'])]).convert('x', None, None), the mutant's message is \"'x' does not match any of: INTEGER,[auto]\" instead of \"...INTEGER|[auto]\"."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutation changes the separator in the failure message from \"|\" to \",\", so `click.AnyOf([int, click.Choice([\"auto\"])]).convert('x', None, None)` raises a BadParameter reading `'x' does not match any of: INTEGER,[auto]` instead of the required `'x' does not match any of: INTEGER|[auto]`, which is visible in the usage error output."
+     }
+    }
+   }
+  },
+  {
+   "description": "The metavar fallback uses the member name without uppercasing",
+   "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1350,7 +1350,7 @@\n                 metavar = None\n \n             if metavar is None:\n-                metavar = ty.name.upper()\n+                metavar = ty.name\n \n             rv.append(metavar)\n \n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s002",
+   "line": 1353,
+   "mutated": "metavar = ty.name",
+   "original": "metavar = ty.name.upper()",
+   "path": "src/click/types.py",
+   "source_file": "s002.py",
+   "source_sha256": "f535f3d7cd47cb0cc84546003d781b9079bf55e0e4dd66ff374f8a79204dad32",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "d1f40e47ebbf26a0a79eab5252a58e3c0a7755929fa57ba2ffbb75607f575ec3",
+     "triage_b": "80aefae00dc11568c1527fe8778b52b6084ae1cca879d5698c62431fd74b3520"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "For a member whose `get_metavar` returns None, such as `click.INT`, the mutant uses the lowercase name instead of the uppercased one, so `AnyOf([click.INT, click.Choice(['auto'])]).get_metavar(...)` returns `integer|[auto]` instead of `INTEGER|[auto]`, and the failure message for `'x'` changes the same way."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant drops `.upper()` from the fallback metavar, so `AnyOf([click.INT, click.DateTime()]).get_metavar` gives `INTEGER|datetime` instead of `INTEGER|DATETIME`, and converting `'x'` fails with `'x' does not match any of: INTEGER|datetime` instead of `... INTEGER|DATETIME`."
+     }
+    }
+   }
+  },
+  {
+   "description": "convert tries members in reverse order",
+   "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1362,7 +1362,7 @@\n     def convert(\n         self, value: t.Any, param: Parameter | None, ctx: Context | None\n     ) -> t.Any:\n-        for ty in self.types:\n+        for ty in reversed(self.types):\n             try:\n                 return ty.convert(value, param, ctx)\n             except BadParameter:\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s003",
+   "line": 1365,
+   "mutated": "for ty in reversed(self.types):",
+   "original": "for ty in self.types:",
+   "path": "src/click/types.py",
+   "source_file": "s003.py",
+   "source_sha256": "0218db5f11b7ba1a7630f64455bf9a3929b7ef3317288c510ee8b9d1cbabb9e7",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "0ac1588a07b55ddab4b83c63eb23cd04f67ff2130df7b603528751a546a0eaa1",
+     "triage_b": "f1a1937f3eb9608128c9a4bdb44d2df69a78af04bab018103276cdda3455179b"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "convert tries members in reverse order, so AnyOf([click.STRING, click.INT]).convert('4') returns '4' in the original but 4 in the mutant (violating R2's ordering)."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant tries members in reverse order, so for `AnyOf([click.STRING, click.INT])` and input `\"4\"`, the original returns `\"4\"` (STRING succeeds first) while the mutant returns `4` (INT succeeds first)."
+     }
+    }
+   }
+  },
+  {
+   "description": "shell_complete keeps the last occurrence of duplicate values instead of the first",
+   "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1392,9 +1392,10 @@\n \n         for ty in self.types:\n             for item in ty.shell_complete(ctx, param, incomplete):\n-                if item.value not in seen:\n-                    seen.add(item.value)\n-                    rv.append(item)\n+                if item.value in seen:\n+                    rv = [r for r in rv if r.value != item.value]\n+                seen.add(item.value)\n+                rv.append(item)\n \n         return rv\n \n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s004",
+   "line": 1395,
+   "mutated": "if item.value in seen: / rv = [r for r in rv if r.value != item.value] / seen.add(item.value) / rv.append(item)",
+   "original": "if item.value not in seen: / seen.add(item.value) / rv.append(item)",
+   "path": "src/click/types.py",
+   "source_file": "s004.py",
+   "source_sha256": "381b6aab82423bf9825541e60d333acebed9b67506a2249acc231fc47bbd6588",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "ae37494bf690356b99ef99f16cb4fe4edd8156f9f91385f5109b1ac0caa219c3",
+     "triage_b": "dfd6046b3544790ef612deeaafc640d663c1f684f73d771f7208a9228ba1a244"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "With members Choice(['b','a']) and Choice(['b','c']), shell_complete returns values [b, a, c] in the original but [a, b, c] in the mutant, because the mutant keeps the last duplicate instead of the first."
+     },
+     "triage_b": {
+      "equivalent": null,
+      "reason": "unparsable: {\"equivalent\": false, \"reason\": \"Duplicate values change order: with `AnyOf([click.Choice([\"a\", \"b\"]), click.Choice([\"a\"])])` and `incomplete=\"\"`, the original returns `a, b` (first occurrence kept), "
+     }
+    }
+   }
+  },
+  {
+   "description": "shell_complete does not deduplicate at all",
+   "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1392,9 +1392,8 @@\n \n         for ty in self.types:\n             for item in ty.shell_complete(ctx, param, incomplete):\n-                if item.value not in seen:\n-                    seen.add(item.value)\n-                    rv.append(item)\n+                seen.add(item.value)\n+                rv.append(item)\n \n         return rv\n \n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s005",
+   "line": 1395,
+   "mutated": "seen.add(item.value) / rv.append(item)",
+   "original": "if item.value not in seen: / seen.add(item.value) / rv.append(item)",
+   "path": "src/click/types.py",
+   "source_file": "s005.py",
+   "source_sha256": "efe109bf6a82e9c848b3aa4aef09420b03b5db7fb3f657dfc6eac69e9555ce95",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "64297acc89b3a21e2e80bc1447b3957c3d7416aa276ad6b1b5aced516de40ac0",
+     "triage_b": "49927ce2266fb211a406e7543e586cc541b104bdbebe4d721f593d1ca073d1d9"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "Without the dedup check, shell_complete returns duplicate items: AnyOf([Choice(['a']), Choice(['a'])]).shell_complete(ctx, param, 'a') yields two 'a' items instead of one, violating R5."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant drops the duplicate check in `shell_complete`, so `AnyOf([click.Choice(['auto']), click.Choice(['auto'])]).shell_complete(ctx, param, '')` returns one `'auto'` item in the original but two in the mutant, which violates R5."
+     }
+    }
+   }
+  },
+  {
+   "description": "Metavar fallback to the name only happens when metavar is falsy-check replaced, and the name is used also... actually the fallback is applied only for the first member",
+   "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1353,6 +1353,8 @@\n                 metavar = ty.name.upper()\n \n             rv.append(metavar)\n+            if len(rv) == 1 and len(self.types) > 1 and metavar == ty.name.upper():\n+                rv[0] = ty.name\n \n         return rv\n \n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s007",
+   "line": 1356,
+   "mutated": "if len(rv) == 1 and len(self.types) > 1 and metavar == ty.name.upper(): / rv[0] = ty.name",
+   "original": "",
+   "path": "src/click/types.py",
+   "source_file": "s007.py",
+   "source_sha256": "2f088b9b44d70e8390305fa6b608a36450c0546e98ef2d758d3ab11de4ec9e4b",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "5053b8ba875adf0c6f89039c0cf7c85145fda06c46a5f109ea9e805cb29a2b59",
+     "triage_b": "1c553ff7276e0459db5345ae362367e34428fcb465a275ed15dc3d7134d1c391"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "I could only see the diff, not the surrounding code, so this assumes the loop builds the metavar list that `get_metavar` and the R3 message use. If so, for `AnyOf([click.INT, click.Choice([\"auto\"])])` the first member's fallback metavar `INTEGER` equals `ty.name.upper()`, so it becomes `integer`. `get_metavar` then returns `integer|[auto]` instead of `INTEGER|[auto]`, and the error message changes the same way."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant lowercases the first member's fallback metavar, so with `AnyOf([int, click.Choice([\"auto\"])])` the error for input `'x'` reads `'x' does not match any of: integer|[auto]` instead of `'x' does not match any of: INTEGER|[auto]`."
+     }
+    }
+   }
+  },
+  {
+   "description": "Members are not normalized for the first element only when it's not a ParamType... instead only the first member is dropped from conversion attempts when it fails with BadParameter and also other conversions' errors (ValueError-less) \u2014 here the final failure ignores the last member in the loop",
+   "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1362,7 +1362,7 @@\n     def convert(\n         self, value: t.Any, param: Parameter | None, ctx: Context | None\n     ) -> t.Any:\n-        for ty in self.types:\n+        for ty in self.types[:-1] if len(self.types) > 1 else self.types:\n             try:\n                 return ty.convert(value, param, ctx)\n             except BadParameter:\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s008",
+   "line": 1365,
+   "mutated": "for ty in self.types[:-1] if len(self.types) > 1 else self.types:",
+   "original": "for ty in self.types:",
+   "path": "src/click/types.py",
+   "source_file": "s008.py",
+   "source_sha256": "baeee19ec31c62de7c311cc53cc2a04a53e5e81e3ebc9c6bf835ccc517fdb896",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "47a4adee477b610ba4bb8621b7c043410f0cdf3e3526c23c66bcdf6e27ddcee9",
+     "triage_b": "0d5fba5f4e93dd3ab46dae4895c39f9fe147c2d290e3078abb6b0430fa266e1a"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "For two or more members the mutant never tries the last member in `convert`, so `AnyOf([click.INT, click.Choice([\"auto\"])]).convert(\"auto\", None, None)` raises BadParameter instead of returning \"auto\"."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant never tries the last member when there are two or more, so with `AnyOf([click.INT, click.Choice([\"auto\"])])` the input `\"auto\"` raises `BadParameter` (`'auto' does not match any of: INTEGER|[auto]`) instead of returning `\"auto\"` as the original does."
+     }
+    }
+   }
+  }
+ ],
+ "provenance": {
+  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "generated_by": "live",
+  "package": "anyof-union-parameter-type",
+  "package_sha256": "83eb7fb0268049bf5914d63fdce01b02b50bb3e48ba90e997af6b719797a9fe3"
+ },
+ "runner": "live"
+}

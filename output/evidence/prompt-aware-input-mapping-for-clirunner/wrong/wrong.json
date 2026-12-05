@@ -1,0 +1,110 @@
+{
+ "provenance": {
+  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "generated_by": "live",
+  "package": "prompt-aware-input-mapping-for-clirunner",
+  "package_sha256": "d0bf7fea78e24320360f140c607b4a1365dc0750fb7eb81c929ffb456054e522"
+ },
+ "results": {
+  "R1": {
+   "attempts": [
+    {
+     "cache_key": "9f301a3b29d3f606ee06aa9718749bae07f72a40bc7dc94eaa1ed299a18cf277",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R1.patch",
+   "patch_sha256": "9b1268181d8c9c8ba4f1cd43a1fde7d01e0dd3a671ab78ca58ccef8202a121dc",
+   "requirement": "R1"
+  },
+  "R2": {
+   "attempts": [
+    {
+     "cache_key": "d0988e759ab1735a9321a86e22ad085ddeef1abe9773169d32ec61bb6a5356b9",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R2\": {\"tests/test_factory_prompt_input_map.py::test_r3_list_for_hidden_prompt\": \"failed\", \"tests/test_factory_prompt_input_map.py::test_r4_hidden_answer_not_echoed\": \"failed\"}}",
+      "each_wrong_patch_partly_implements_its_requirement: {\"R2\": {\"tests/test_factory_prompt_input_map.py::test_r2_hidden_first_matching_key\": [\"failed\"], \"tests/test_factory_prompt_input_map.py::test_r2_hidden_prompt_uses_dict\": [\"failed\"], \"tests/test_factory_prompt_input_map.py::test_r2_mixed_visible_and_hidden\": [\"failed\"], \"tests/test_factory_prompt_input_map.py::test_r2_password_option_with_confirmation\": [\"failed\"]}}"
+     ]
+    },
+    {
+     "cache_key": "c0f146639d9670e4bb6371dcf4b1105ab7e65a1e6d4b31d54d34e524d151b2f6",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R2.patch",
+   "patch_sha256": "8bc75730e90d170981aaf42aaee93a4917e85ed11702d2324132e95c8c024ad1",
+   "requirement": "R2"
+  },
+  "R3": {
+   "attempts": [
+    {
+     "cache_key": "5d90919fe08b3db5fc29d0a5f42074ce1a6a7e2f32fc9edae3c18185293b4230",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R3.patch",
+   "patch_sha256": "73c03e65fb4e3cc3c57e479b86c9b1f7fb8e230da95d78a8b3188d955e499a10",
+   "requirement": "R3"
+  },
+  "R4": {
+   "attempts": [
+    {
+     "cache_key": "8116eda0d870c3650910fbb3b5aec60c47c5a5d2f55534db6207697d05c0242e",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R4\": {\"tests/test_factory_prompt_input_map.py::test_r1_first_matching_key_in_insertion_order\": \"failed\", \"tests/test_factory_prompt_input_map.py::test_r1_isolation_accepts_dict\": \"failed\", \"tests/test_factory_prompt_input_map.py::test_r1_option_prompt_uses_dict\": \"failed\", \"tests/test_factory_prompt_input_map.py::test_r1_property_random_dict_order_matches_prompts\": \"failed\", \"tests/test_factory_prompt_input_map.py::test_r1_single_value_is_whole_answer_not_chars\": \"failed\", \"tests/test_factory_prompt_input_map.py::test_r1_visible_prompt_order_independent\": \"failed\", \"tests/test_factory_prompt"
+     ]
+    },
+    {
+     "cache_key": "aa22282765dd7935e57e34c76a950eb34f4505ab5953cd0e44f971dd219e7891",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R4\": {\"tests/test_factory_prompt_input_map.py::test_r2_hidden_first_matching_key\": \"failed\", \"tests/test_factory_prompt_input_map.py::test_r2_hidden_prompt_uses_dict\": \"failed\", \"tests/test_factory_prompt_input_map.py::test_r2_mixed_visible_and_hidden\": \"failed\", \"tests/test_factory_prompt_input_map.py::test_r2_password_option_with_confirmation\": \"failed\", \"tests/test_factory_prompt_input_map.py::test_r5_hidden_no_match_aborts\": \"failed\"}}"
+     ]
+    },
+    {
+     "cache_key": "aefb024439399281ef8204941bf749f76f18cfa7ed5f9b4f701b3efbc59c1a0a",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R4.patch",
+   "patch_sha256": "de27e919b2c2fbcc3037d1c4f18097affa7451ce9936fd23106df975564cb92b",
+   "requirement": "R4"
+  },
+  "R5": {
+   "attempts": [
+    {
+     "cache_key": "8e79b0a767193e5838a18183f26bebfd743510a8abc8763a94a29325ada82457",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R5\": {\"tests/test_factory_prompt_input_map.py::test_r1_first_matching_key_in_insertion_order\": \"missing\", \"tests/test_factory_prompt_input_map.py::test_r1_isolation_accepts_dict\": \"missing\", \"tests/test_factory_prompt_input_map.py::test_r1_option_prompt_uses_dict\": \"missing\", \"tests/test_factory_prompt_input_map.py::test_r1_property_random_dict_order_matches_prompts\": \"missing\", \"tests/test_factory_prompt_input_map.py::test_r1_single_value_is_whole_answer_not_chars\": \"missing\", \"tests/test_factory_prompt_input_map.py::test_r1_visible_prompt_order_independent\": \"missing\", \"tests/test_factory_",
+      "each_wrong_patch_partly_implements_its_requirement: {\"R5\": {\"tests/test_factory_prompt_input_map.py::test_r5_empty_dict_aborts\": [\"missing\"], \"tests/test_factory_prompt_input_map.py::test_r5_exhausted_list_aborts\": [\"missing\"], \"tests/test_factory_prompt_input_map.py::test_r5_hidden_no_match_aborts\": [\"missing\"], \"tests/test_factory_prompt_input_map.py::test_r5_isolation_raises_abort\": [\"missing\"], \"tests/test_factory_prompt_input_map.py::test_r5_no_matching_key_aborts\": [\"missing\"]}}"
+     ]
+    },
+    {
+     "cache_key": "7d38a0eb8bd424273b6a7bc7161865628c80082b06895cf91a558bd1561ba924",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R5\": {\"tests/test_factory_prompt_input_map.py::test_r1_first_matching_key_in_insertion_order\": \"missing\", \"tests/test_factory_prompt_input_map.py::test_r1_isolation_accepts_dict\": \"missing\", \"tests/test_factory_prompt_input_map.py::test_r1_option_prompt_uses_dict\": \"missing\", \"tests/test_factory_prompt_input_map.py::test_r1_property_random_dict_order_matches_prompts\": \"missing\", \"tests/test_factory_prompt_input_map.py::test_r1_single_value_is_whole_answer_not_chars\": \"missing\", \"tests/test_factory_prompt_input_map.py::test_r1_visible_prompt_order_independent\": \"missing\", \"tests/test_factory_",
+      "each_wrong_patch_partly_implements_its_requirement: {\"R5\": {\"tests/test_factory_prompt_input_map.py::test_r5_empty_dict_aborts\": [\"missing\"], \"tests/test_factory_prompt_input_map.py::test_r5_exhausted_list_aborts\": [\"missing\"], \"tests/test_factory_prompt_input_map.py::test_r5_hidden_no_match_aborts\": [\"missing\"], \"tests/test_factory_prompt_input_map.py::test_r5_isolation_raises_abort\": [\"missing\"], \"tests/test_factory_prompt_input_map.py::test_r5_no_matching_key_aborts\": [\"missing\"]}}"
+     ]
+    },
+    {
+     "cache_key": "b0ab71f8e1ec175b3780a3b53f5a60b7a6b30e07c7b4a69bbda0e4e8808ffe66",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R5\": {\"tests/test_factory_prompt_input_map.py::test_r1_first_matching_key_in_insertion_order\": \"missing\", \"tests/test_factory_prompt_input_map.py::test_r1_isolation_accepts_dict\": \"missing\", \"tests/test_factory_prompt_input_map.py::test_r1_option_prompt_uses_dict\": \"missing\", \"tests/test_factory_prompt_input_map.py::test_r1_property_random_dict_order_matches_prompts\": \"missing\", \"tests/test_factory_prompt_input_map.py::test_r1_single_value_is_whole_answer_not_chars\": \"missing\", \"tests/test_factory_prompt_input_map.py::test_r1_visible_prompt_order_independent\": \"missing\", \"tests/test_factory_",
+      "each_wrong_patch_partly_implements_its_requirement: {\"R5\": {\"tests/test_factory_prompt_input_map.py::test_r5_empty_dict_aborts\": [\"missing\"], \"tests/test_factory_prompt_input_map.py::test_r5_exhausted_list_aborts\": [\"missing\"], \"tests/test_factory_prompt_input_map.py::test_r5_hidden_no_match_aborts\": [\"missing\"], \"tests/test_factory_prompt_input_map.py::test_r5_isolation_raises_abort\": [\"missing\"], \"tests/test_factory_prompt_input_map.py::test_r5_no_matching_key_aborts\": [\"missing\"]}}"
+     ]
+    }
+   ],
+   "ok": false,
+   "problems": [
+    "each_wrong_patch_breaks_only_its_requirement: {\"R5\": {\"tests/test_factory_prompt_input_map.py::test_r1_first_matching_key_in_insertion_order\": \"missing\", \"tests/test_factory_prompt_input_map.py::test_r1_isolation_accepts_dict\": \"missing\", \"tests/test_factory_prompt_input_map.py::test_r1_option_prompt_uses_dict\": \"missing\", \"tests/test_factory_prompt_input_map.py::test_r1_property_random_dict_order_matches_prompts\": \"missing\", \"tests/test_factory_prompt_input_map.py::test_r1_single_value_is_whole_answer_not_chars\": \"missing\", \"tests/test_factory_prompt_input_map.py::test_r1_visible_prompt_order_independent\": \"missing\", \"tests/test_factory_",
+    "each_wrong_patch_partly_implements_its_requirement: {\"R5\": {\"tests/test_factory_prompt_input_map.py::test_r5_empty_dict_aborts\": [\"missing\"], \"tests/test_factory_prompt_input_map.py::test_r5_exhausted_list_aborts\": [\"missing\"], \"tests/test_factory_prompt_input_map.py::test_r5_hidden_no_match_aborts\": [\"missing\"], \"tests/test_factory_prompt_input_map.py::test_r5_isolation_raises_abort\": [\"missing\"], \"tests/test_factory_prompt_input_map.py::test_r5_no_matching_key_aborts\": [\"missing\"]}}"
+   ],
+   "requirement": "R5"
+  }
+ },
+ "runner": "live"
+}

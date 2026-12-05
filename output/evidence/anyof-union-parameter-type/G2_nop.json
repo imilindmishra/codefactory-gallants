@@ -1,0 +1,203 @@
+{
+ "agent": "nop",
+ "collection_errors": [],
+ "exception": null,
+ "fail_to_pass": {
+  "tests/test_factory_any_of_convert.py::test_r1_accepts_instances_and_callables_mixed": {
+   "kind": "missing_symbol",
+   "message": "ImportError: cannot import name 'AnyOf' from 'click.types' (/app/src/click/types.py)",
+   "outcome": "failed",
+   "type": "ImportError"
+  },
+  "tests/test_factory_any_of_convert.py::test_r1_accepts_tuple_of_members": {
+   "kind": "missing_symbol",
+   "message": "ImportError: cannot import name 'AnyOf' from 'click.types' (/app/src/click/types.py)",
+   "outcome": "failed",
+   "type": "ImportError"
+  },
+  "tests/test_factory_any_of_convert.py::test_r1_is_param_type_and_name": {
+   "kind": "missing_symbol",
+   "message": "ImportError: cannot import name 'AnyOf' from 'click.types' (/app/src/click/types.py)",
+   "outcome": "failed",
+   "type": "ImportError"
+  },
+  "tests/test_factory_any_of_convert.py::test_r1_python_classes_normalized_like_param_types": {
+   "kind": "missing_symbol",
+   "message": "ImportError: cannot import name 'AnyOf' from 'click.types' (/app/src/click/types.py)",
+   "outcome": "failed",
+   "type": "ImportError"
+  },
+  "tests/test_factory_any_of_convert.py::test_r2_all_members_tried_in_order_on_failure": {
+   "kind": "missing_symbol",
+   "message": "ImportError: cannot import name 'AnyOf' from 'click.types' (/app/src/click/types.py)",
+   "outcome": "failed",
+   "type": "ImportError"
+  },
+  "tests/test_factory_any_of_convert.py::test_r2_cli_multiple_converts_each_item": {
+   "kind": "missing_symbol",
+   "message": "ImportError: cannot import name 'AnyOf' from 'click.types' (/app/src/click/types.py)",
+   "outcome": "failed",
+   "type": "ImportError"
+  },
+  "tests/test_factory_any_of_convert.py::test_r2_cli_option_conversion": {
+   "kind": "missing_symbol",
+   "message": "ImportError: cannot import name 'AnyOf' from 'click.types' (/app/src/click/types.py)",
+   "outcome": "failed",
+   "type": "ImportError"
+  },
+  "tests/test_factory_any_of_convert.py::test_r2_first_success_wins[choice-max]": {
+   "kind": "missing_symbol",
+   "message": "ImportError: cannot import name 'AnyOf' from 'click.types' (/app/src/click/types.py)",
+   "outcome": "failed",
+   "type": "ImportError"
+  },
+  "tests/test_factory_any_of_convert.py::test_r2_first_success_wins[choice-min]": {
+   "kind": "missing_symbol",
+   "message": "ImportError: cannot import name 'AnyOf' from 'click.types' (/app/src/click/types.py)",
+   "outcome": "failed",
+   "type": "ImportError"
+  },
+  "tests/test_factory_any_of_convert.py::test_r2_first_success_wins[float]": {
+   "kind": "missing_symbol",
+   "message": "ImportError: cannot import name 'AnyOf' from 'click.types' (/app/src/click/types.py)",
+   "outcome": "failed",
+   "type": "ImportError"
+  },
+  "tests/test_factory_any_of_convert.py::test_r2_first_success_wins[int-as-float]": {
+   "kind": "missing_symbol",
+   "message": "ImportError: cannot import name 'AnyOf' from 'click.types' (/app/src/click/types.py)",
+   "outcome": "failed",
+   "type": "ImportError"
+  },
+  "tests/test_factory_any_of_convert.py::test_r2_later_members_not_tried_after_success": {
+   "kind": "missing_symbol",
+   "message": "ImportError: cannot import name 'AnyOf' from 'click.types' (/app/src/click/types.py)",
+   "outcome": "failed",
+   "type": "ImportError"
+  },
+  "tests/test_factory_any_of_convert.py::test_r2_order_matters": {
+   "kind": "missing_symbol",
+   "message": "ImportError: cannot import name 'AnyOf' from 'click.types' (/app/src/click/types.py)",
+   "outcome": "failed",
+   "type": "ImportError"
+  },
+  "tests/test_factory_any_of_convert.py::test_r3_message_matches_get_metavar_for_argument": {
+   "kind": "missing_symbol",
+   "message": "ImportError: cannot import name 'AnyOf' from 'click.types' (/app/src/click/types.py)",
+   "outcome": "failed",
+   "type": "ImportError"
+  },
+  "tests/test_factory_any_of_convert.py::test_r3_message_matches_get_metavar_with_choice": {
+   "kind": "missing_symbol",
+   "message": "ImportError: cannot import name 'AnyOf' from 'click.types' (/app/src/click/types.py)",
+   "outcome": "failed",
+   "type": "ImportError"
+  },
+  "tests/test_factory_any_of_convert.py::test_r3_message_with_plain_members": {
+   "kind": "missing_symbol",
+   "message": "ImportError: cannot import name 'AnyOf' from 'click.types' (/app/src/click/types.py)",
+   "outcome": "failed",
+   "type": "ImportError"
+  },
+  "tests/test_factory_any_of_convert.py::test_r3_property_random_values": {
+   "kind": "missing_symbol",
+   "message": "ImportError: cannot import name 'AnyOf' from 'click.types' (/app/src/click/types.py)",
+   "outcome": "failed",
+   "type": "ImportError"
+  },
+  "tests/test_factory_any_of_convert.py::test_r3_standalone_usage_error_exit_code_2": {
+   "kind": "missing_symbol",
+   "message": "ImportError: cannot import name 'AnyOf' from 'click.types' (/app/src/click/types.py)",
+   "outcome": "failed",
+   "type": "ImportError"
+  },
+  "tests/test_factory_any_of_meta.py::test_r4_metavar_builtin_types": {
+   "kind": "missing_symbol",
+   "message": "ImportError: cannot import name 'AnyOf' from 'click.types' (/app/src/click/types.py)",
+   "outcome": "failed",
+   "type": "ImportError"
+  },
+  "tests/test_factory_any_of_meta.py::test_r4_metavar_fallback_to_uppercased_name": {
+   "kind": "missing_symbol",
+   "message": "ImportError: cannot import name 'AnyOf' from 'click.types' (/app/src/click/types.py)",
+   "outcome": "failed",
+   "type": "ImportError"
+  },
+  "tests/test_factory_any_of_meta.py::test_r4_metavar_uses_member_metavar_and_order": {
+   "kind": "missing_symbol",
+   "message": "ImportError: cannot import name 'AnyOf' from 'click.types' (/app/src/click/types.py)",
+   "outcome": "failed",
+   "type": "ImportError"
+  },
+  "tests/test_factory_any_of_meta.py::test_r4_metavar_with_choice_member": {
+   "kind": "missing_symbol",
+   "message": "ImportError: cannot import name 'AnyOf' from 'click.types' (/app/src/click/types.py)",
+   "outcome": "failed",
+   "type": "ImportError"
+  },
+  "tests/test_factory_any_of_meta.py::test_r5_duplicates_removed_first_kept": {
+   "kind": "missing_symbol",
+   "message": "ImportError: cannot import name 'AnyOf' from 'click.types' (/app/src/click/types.py)",
+   "outcome": "failed",
+   "type": "ImportError"
+  },
+  "tests/test_factory_any_of_meta.py::test_r5_members_without_completions_contribute_nothing": {
+   "kind": "missing_symbol",
+   "message": "ImportError: cannot import name 'AnyOf' from 'click.types' (/app/src/click/types.py)",
+   "outcome": "failed",
+   "type": "ImportError"
+  },
+  "tests/test_factory_any_of_meta.py::test_r5_property_random_choice_union": {
+   "kind": "missing_symbol",
+   "message": "ImportError: cannot import name 'AnyOf' from 'click.types' (/app/src/click/types.py)",
+   "outcome": "failed",
+   "type": "ImportError"
+  },
+  "tests/test_factory_any_of_meta.py::test_r5_union_in_member_order": {
+   "kind": "missing_symbol",
+   "message": "ImportError: cannot import name 'AnyOf' from 'click.types' (/app/src/click/types.py)",
+   "outcome": "failed",
+   "type": "ImportError"
+  },
+  "tests/test_factory_any_of_meta.py::test_r6_info_dict_keys_and_members": {
+   "kind": "missing_symbol",
+   "message": "ImportError: cannot import name 'AnyOf' from 'click.types' (/app/src/click/types.py)",
+   "outcome": "failed",
+   "type": "ImportError"
+  },
+  "tests/test_factory_any_of_meta.py::test_r6_info_dict_preserves_order": {
+   "kind": "missing_symbol",
+   "message": "ImportError: cannot import name 'AnyOf' from 'click.types' (/app/src/click/types.py)",
+   "outcome": "failed",
+   "type": "ImportError"
+  },
+  "tests/test_factory_any_of_meta.py::test_r6_nested_in_command_info_dict": {
+   "kind": "missing_symbol",
+   "message": "ImportError: cannot import name 'AnyOf' from 'click.types' (/app/src/click/types.py)",
+   "outcome": "failed",
+   "type": "ImportError"
+  }
+ },
+ "fail_to_pass_counts": {
+  "failed:missing_symbol": 29
+ },
+ "harbor_exit_code": 0,
+ "junit_found": true,
+ "label": "G2 nop",
+ "pass_to_pass_counts": {
+  "passed": 2376
+ },
+ "pass_to_pass_not_passed": {},
+ "provenance": {
+  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "generated_by": "live",
+  "package": "anyof-union-parameter-type",
+  "package_sha256": "3c8196eee5a3b4e8b3a415e8edf292edb2977a556fb5df9b31699d321672c474"
+ },
+ "reported_ids_sha256": "21060df90540f9dda47c6a7c018143504d4463a09ffc13606636f1f438f7e18c",
+ "reward": 0.0,
+ "reward_consistent": true,
+ "reward_recomputed": 0.0,
+ "task": "anyof-union-parameter-type"
+}

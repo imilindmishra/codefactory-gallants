@@ -1,0 +1,113 @@
+{
+ "provenance": {
+  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "generated_by": "live",
+  "package": "clirunner-catch-exceptions-accepts-a-tuple-of-ex",
+  "package_sha256": "766e92b3bb4a3e5ffc2f36ca33cfdc17e14a82d898d2bddc9adaad5da3f60052"
+ },
+ "results": {
+  "R1": {
+   "attempts": [
+    {
+     "cache_key": "6f40da69f60a09edfea99cb892469a19c3c9d4bb84395101b73070dbbdea7283",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R1\": {\"tests/test_factory_catch_exceptions_types.py::test_r3_runner_level_subclass_match\": \"failed\", \"tests/test_factory_catch_exceptions_types.py::test_r7_output_before_captured_exception\": \"failed\"}}",
+      "each_wrong_patch_partly_implements_its_requirement: {\"R1\": {\"tests/test_factory_catch_exceptions_types.py::test_r1_call_captures_matching\": [\"passed\", \"failed\", \"failed\", \"failed\"], \"tests/test_factory_catch_exceptions_types.py::test_r1_r2_r3_property_matches_isinstance\": [\"failed\", \"failed\"], \"tests/test_factory_catch_exceptions_types.py::test_r1_subclass_is_captured_sibling_is_not\": [\"failed\"]}}"
+     ]
+    },
+    {
+     "cache_key": "226e3a991cd88f691827e35669cb66c0ab616c67a7a68e316acb97ee0fe9a4b5",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R1\": {\"tests/test_factory_catch_exceptions_types.py::test_r3_runner_level_tuple_used[explicit-none]\": \"failed\", \"tests/test_factory_catch_exceptions_types.py::test_r3_runner_level_tuple_used[omitted]\": \"failed\"}}"
+     ]
+    },
+    {
+     "cache_key": "83add31eaba6a59d6ed1102239c600810cd55ac8fcc4ae5fa8f32c6c4a76fdc2",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R1\": {\"tests/test_factory_catch_exceptions_types.py::test_r2_call_propagates_non_matching[class-typeerror]\": \"failed\"}}"
+     ]
+    }
+   ],
+   "ok": false,
+   "problems": [
+    "each_wrong_patch_breaks_only_its_requirement: {\"R1\": {\"tests/test_factory_catch_exceptions_types.py::test_r2_call_propagates_non_matching[class-typeerror]\": \"failed\"}}"
+   ],
+   "requirement": "R1"
+  },
+  "R2": {
+   "attempts": [
+    {
+     "cache_key": "ab3ad38a8726b15484817235951dcc00f1c012c6e62d83347f8cebc1a5096d3a",
+     "problems": [
+      "each_wrong_patch_is_caught_by_its_requirement: {\"R2\": {\"its_tests\": {\"tests/test_factory_catch_exceptions_types.py::test_r2_call_propagates_non_matching[class-typeerror]\": \"passed\", \"tests/test_factory_catch_exceptions_types.py::test_r2_call_propagates_non_matching[multi-runtime]\": \"passed\", \"tests/test_factory_catch_exceptions_types.py::test_r2_call_propagates_non_matching[tuple-keyerror]\": \"passed\", \"tests/test_factory_catch_exceptions_types.py::test_r2_propagation_and_capture_in_same_runner\": \"passed\"}, \"reward\": 1.0}}"
+     ]
+    },
+    {
+     "cache_key": "887bcdd822b6496a94fc469323d615cf4931d95879e7b7bf44f16c653303016f",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R2\": {\"tests/test_factory_catch_exceptions_types.py::test_r1_call_captures_matching[single-class]\": \"failed\", \"tests/test_factory_catch_exceptions_types.py::test_r1_r2_r3_property_matches_isinstance[per-call]\": \"failed\", \"tests/test_factory_catch_exceptions_types.py::test_r1_r2_r3_property_matches_isinstance[per-runner]\": \"failed\", \"tests/test_factory_catch_exceptions_types.py::test_r1_subclass_is_captured_sibling_is_not\": \"failed\", \"tests/test_factory_catch_exceptions_types.py::test_r3_runner_level_single_class\": \"failed\"}}"
+     ]
+    },
+    {
+     "cache_key": "df1b453be6405caa176f7d3d06668e68a0887b98ae507919b2f401405fe58002",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R2\": {\"tests/test_factory_catch_exceptions_types.py::test_r4_call_false_overrides_runner_tuple\": \"failed\", \"tests/test_factory_catch_exceptions_types.py::test_r4_call_tuple_overrides_runner_tuple\": \"failed\"}}"
+     ]
+    }
+   ],
+   "ok": false,
+   "problems": [
+    "each_wrong_patch_breaks_only_its_requirement: {\"R2\": {\"tests/test_factory_catch_exceptions_types.py::test_r4_call_false_overrides_runner_tuple\": \"failed\", \"tests/test_factory_catch_exceptions_types.py::test_r4_call_tuple_overrides_runner_tuple\": \"failed\"}}"
+   ],
+   "requirement": "R2"
+  },
+  "R3": {
+   "attempts": [
+    {
+     "cache_key": "60f2fcad9d9110444e452c0a56c182ba080b358ff62ddb8e0e081c256652585c",
+     "problems": [
+      "src/click/testing.py: SEARCH text matches 0 times (must match once)"
+     ]
+    },
+    {
+     "cache_key": "4ac9e22874b768e2092013fe616dd44c2d3fdc286df1fd82a784387b3a41b81f",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R3\": {\"tests/test_factory_catch_exceptions_types.py::test_r1_r2_r3_property_matches_isinstance[per-runner]\": \"failed\", \"tests/test_factory_catch_exceptions_types.py::test_r4_call_false_overrides_runner_tuple\": \"failed\"}}",
+      "each_wrong_patch_partly_implements_its_requirement: {\"R3\": {\"tests/test_factory_catch_exceptions_types.py::test_r3_runner_level_single_class\": [\"failed\"], \"tests/test_factory_catch_exceptions_types.py::test_r3_runner_level_subclass_match\": [\"failed\"], \"tests/test_factory_catch_exceptions_types.py::test_r3_runner_level_tuple_used\": [\"failed\", \"failed\"]}}"
+     ]
+    },
+    {
+     "cache_key": "e043d359fe06b1fbfa415c886458fc29e9ebceb890fc1b811dad1356813fdeb3",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R3\": {\"tests/test_factory_catch_exceptions_types.py::test_r1_r2_r3_property_matches_isinstance[per-runner]\": \"failed\"}}"
+     ]
+    }
+   ],
+   "ok": false,
+   "problems": [
+    "each_wrong_patch_breaks_only_its_requirement: {\"R3\": {\"tests/test_factory_catch_exceptions_types.py::test_r1_r2_r3_property_matches_isinstance[per-runner]\": \"failed\"}}"
+   ],
+   "requirement": "R3"
+  },
+  "R4": {
+   "attempts": [
+    {
+     "cache_key": "61ef2f97b66c32b27b5a82c466a0b51c0c700c9b6fa20ff955cd16c8d099d90f",
+     "problems": [
+      "src/click/testing.py: SEARCH text matches 0 times (must match once)"
+     ]
+    },
+    {
+     "cache_key": "af131a2234c669cd844f4e85066a31dca7bccf3ec0f716686ec4b482ba69ed08",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R4.patch",
+   "patch_sha256": "de3cfdd056b0d4eb987decb93c8ea1f5207c7a2dce1c296f25a014a38506d462",
+   "requirement": "R4"
+  }
+ },
+ "runner": "live"
+}

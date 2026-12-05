@@ -1,0 +1,112 @@
+{
+ "provenance": {
+  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "generated_by": "live",
+  "package": "per-position-shell-completion-for-click-tuple-op",
+  "package_sha256": "9653b18d086cb2d39adae48b55be1faddb05d27401e3abbf714c715e931e6f51"
+ },
+ "results": {
+  "R1": {
+   "attempts": [
+    {
+     "cache_key": "8fe41434cbea574d32fd342752c9fe6dbe1e236c46b3d305204a15c0bb367ffe",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R1\": {\"tests/test_factory_tuple_completion.py::test_r2_property_random_positions_delegate_correctly\": \"failed\", \"tests/test_factory_tuple_completion.py::test_r4_argument_first_position\": \"failed\"}}"
+     ]
+    },
+    {
+     "cache_key": "27ef8a708e58c8599cb3312cca4c279d695063bfabb0567324d85453fc79e8ed",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R1.patch",
+   "patch_sha256": "588297511b303f3e7a1033762552779304c399881d0d76dc13de1caa252bbc19",
+   "requirement": "R1"
+  },
+  "R2": {
+   "attempts": [
+    {
+     "cache_key": "149eeedfa8fd8ae2f111c2ee6041d2a70ce3333d1c7abf444afa25109e84eda0",
+     "problems": [
+      "each_wrong_patch_partly_implements_its_requirement: {\"R2\": {\"tests/test_factory_tuple_completion.py::test_r2_mixed_path_second_position\": [\"failed\"], \"tests/test_factory_tuple_completion.py::test_r2_property_random_positions_delegate_correctly\": [\"failed\"], \"tests/test_factory_tuple_completion.py::test_r2_second_value_delegates_to_second_subtype\": [\"failed\"], \"tests/test_factory_tuple_completion.py::test_r2_second_value_incomplete_passed_through\": [\"failed\", \"failed\"], \"tests/test_factory_tuple_completion.py::test_r2_three_element_tuple_uses_each_position\": [\"failed\"]}}"
+     ]
+    },
+    {
+     "cache_key": "11056e44999b59e53fbc8ec312dc2ab1b695efc2ff506a6a2564b7946b02d3fc",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R2\": {\"tests/test_factory_tuple_completion.py::test_r3_three_element_exhausted\": \"failed\", \"tests/test_factory_tuple_completion.py::test_r4_argument_three_positions\": \"failed\"}}"
+     ]
+    },
+    {
+     "cache_key": "b6ec5d9dc33e9a62a6111bb79bf173d00cff00def928e3d5f3fbe91e36b57d12",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R2\": {\"tests/test_factory_tuple_completion.py::test_r3_three_element_exhausted\": \"failed\"}}"
+     ]
+    }
+   ],
+   "ok": false,
+   "problems": [
+    "each_wrong_patch_breaks_only_its_requirement: {\"R2\": {\"tests/test_factory_tuple_completion.py::test_r3_three_element_exhausted\": \"failed\"}}"
+   ],
+   "requirement": "R2"
+  },
+  "R3": {
+   "attempts": [
+    {
+     "cache_key": "af41cdf91f9e79b255036489c3f4f62bea9a5a5ba1509388c20705c7b386cb57",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R3\": {\"tests/test_factory_tuple_completion.py::test_r2_property_random_positions_delegate_correctly\": \"failed\"}}",
+      "each_wrong_patch_partly_implements_its_requirement: {\"R3\": {\"tests/test_factory_tuple_completion.py::test_r3_no_completions_after_all_values_supplied\": [\"failed\"], \"tests/test_factory_tuple_completion.py::test_r3_three_element_exhausted\": [\"failed\"]}}"
+     ]
+    },
+    {
+     "cache_key": "8c3d044a494cb8cc8d797da7d917ff44977744eccddffb90c1822352cec461fa",
+     "problems": [
+      "each_wrong_patch_is_caught_by_its_requirement: {\"R3\": {\"its_tests\": {\"tests/test_factory_tuple_completion.py::test_r3_no_completions_after_all_values_supplied\": \"passed\", \"tests/test_factory_tuple_completion.py::test_r3_three_element_exhausted\": \"passed\"}, \"reward\": 1.0}}"
+     ]
+    },
+    {
+     "cache_key": "9fd176c7e191e4dc425ad623e43e00bfaeccf94120a823f9da74a46b0f33fb05",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R3\": {\"tests/test_factory_tuple_completion.py::test_r2_property_random_positions_delegate_correctly\": \"failed\"}}"
+     ]
+    }
+   ],
+   "ok": false,
+   "problems": [
+    "each_wrong_patch_breaks_only_its_requirement: {\"R3\": {\"tests/test_factory_tuple_completion.py::test_r2_property_random_positions_delegate_correctly\": \"failed\"}}"
+   ],
+   "requirement": "R3"
+  },
+  "R4": {
+   "attempts": [
+    {
+     "cache_key": "9b919ebee42a753f4587cc8ea3b66170403124fb4bb4a20bb26d4c03f5802119",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R4\": {\"tests/test_factory_tuple_completion.py::test_r2_property_random_positions_delegate_correctly\": \"failed\"}}"
+     ]
+    },
+    {
+     "cache_key": "b93878f9a6b95f4eba661996ffb4efde42833b903289b75b1a5c9d8ec2ae7cd3",
+     "problems": [
+      "each_wrong_patch_is_caught_by_its_requirement: {\"R4\": {\"its_tests\": {\"tests/test_factory_tuple_completion.py::test_r4_argument_first_position\": \"passed\", \"tests/test_factory_tuple_completion.py::test_r4_argument_second_position\": \"passed\", \"tests/test_factory_tuple_completion.py::test_r4_argument_three_positions\": \"passed\"}, \"reward\": 1.0}}"
+     ]
+    },
+    {
+     "cache_key": "24aa10e406d64b1ec3665637fea663be266f57aa97cf274287e627de48e73934",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R4\": {\"tests/test_factory_tuple_completion.py::test_r2_property_random_positions_delegate_correctly\": \"failed\"}}"
+     ]
+    }
+   ],
+   "ok": false,
+   "problems": [
+    "each_wrong_patch_breaks_only_its_requirement: {\"R4\": {\"tests/test_factory_tuple_completion.py::test_r2_property_random_positions_delegate_correctly\": \"failed\"}}"
+   ],
+   "requirement": "R4"
+  }
+ },
+ "runner": "live"
+}

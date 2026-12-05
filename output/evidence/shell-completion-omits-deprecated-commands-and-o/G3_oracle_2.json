@@ -1,0 +1,89 @@
+{
+ "agent": "oracle",
+ "collection_errors": [],
+ "exception": null,
+ "fail_to_pass": {
+  "tests/test_factory_deprecated_completion.py::test_r1_false_and_empty_string_still_offered": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_deprecated_completion.py::test_r1_group_omits_flagged_subcommand[bool]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_deprecated_completion.py::test_r1_group_omits_flagged_subcommand[message]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_deprecated_completion.py::test_r1_group_omits_only_flagged_among_many": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_deprecated_completion.py::test_r2_command_omits_flagged_option": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_deprecated_completion.py::test_r2_omits_flagged_option_with_message_and_short_name": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_deprecated_completion.py::test_r2_omits_secondary_opts_of_flagged_flag": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_deprecated_completion.py::test_r2_property_random_options_follow_filter_rule": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_deprecated_completion.py::test_r3_exact_match_does_not_pull_in_longer_flagged_names": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_deprecated_completion.py::test_r3_exact_name_of_flagged_option_returned": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_deprecated_completion.py::test_r3_exact_name_of_flagged_subcommand_returned": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_deprecated_completion.py::test_r3_exact_secondary_name_of_flagged_flag_returned": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_deprecated_completion.py::test_r3_prefix_of_flagged_option_not_returned": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_deprecated_completion.py::test_r3_prefix_of_flagged_subcommand_not_returned[almost-full]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_deprecated_completion.py::test_r3_prefix_of_flagged_subcommand_not_returned[one-char]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_deprecated_completion.py::test_r3_prefix_of_flagged_subcommand_not_returned[three-chars]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_deprecated_completion.py::test_r3_property_random_groups_follow_filter_rule": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_deprecated_completion.py::test_r4_chain_sibling_exact_match_returned": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_deprecated_completion.py::test_r4_chain_sibling_prefix_not_returned": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_deprecated_completion.py::test_r4_chain_siblings_omit_flagged": {
+   "outcome": "passed"
+  }
+ },
+ "fail_to_pass_counts": {
+  "passed": 20
+ },
+ "harbor_exit_code": 0,
+ "junit_found": true,
+ "label": "G3 oracle 2",
+ "pass_to_pass_counts": {
+  "passed": 2382
+ },
+ "pass_to_pass_not_passed": {},
+ "provenance": {
+  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "generated_by": "live",
+  "package": "shell-completion-omits-deprecated-commands-and-o",
+  "package_sha256": "329c07eeab58a2d963032399e51fda8ae845d0690c75fee1fc2d3a21fc2448b8"
+ },
+ "reported_ids_sha256": "6f1c716581b931042cacb695deee920c0a042c2706b4da188a26f0b4c3db368c",
+ "reward": 1.0,
+ "reward_consistent": true,
+ "reward_recomputed": 1.0,
+ "task": "shell-completion-omits-deprecated-commands-and-o"
+}

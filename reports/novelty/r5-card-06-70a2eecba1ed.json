@@ -1,0 +1,61 @@
+{
+ "card_id": "r5-card-06",
+ "new_names": [
+  "bold"
+ ],
+ "hits": {
+  "base": {
+   "bold": [
+    "docs/utils.md:75: click.echo(click.style('ATTENTION', blink=True, bold=True))",
+    "docs/utils.md:83: click.secho('ATTENTION', blink=True, bold=True)",
+    "examples/colors/colors.py:34: click.echo(click.style(f\"I am colored {color} and bold\", fg=color, bold=True))",
+    "src/click/termui.py:645: bold: bool | None = None,",
+    "src/click/termui.py:700: :param bold: if provided this will enable or disable bold mode."
+   ]
+  },
+  "main": {
+   "bold": [
+    "docs/utils.md:75: click.echo(click.style('ATTENTION', blink=True, bold=True))",
+    "docs/utils.md:83: click.secho('ATTENTION', blink=True, bold=True)",
+    "examples/colors/colors.py:34: click.echo(click.style(f\"I am colored {color} and bold\", fg=color, bold=True))",
+    "src/click/termui.py:645: bold: bool | None = None,",
+    "src/click/termui.py:700: :param bold: if provided this will enable or disable bold mode."
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "bold": [
+    "janluke/cloup/README.rst:122: heading=Style(fg='bright_white', bold=True),",
+    "janluke/cloup/docs/pages/formatting.rst:152: heading=Style(fg='bright_white', bold=True),",
+    "janluke/cloup/src/cloup/styling.py:124: heading=Style(fg=\"bright_white\", bold=True),",
+    "janluke/cloup/src/cloup/styling.py:162: :param bold:",
+    "janluke/cloup/src/cloup/styling.py:178: bold: bool | None = None"
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "Styled 'Error:' prefix when colour is enabled",
+  "kind": "change",
+  "subsystem": "click.exceptions.ClickException",
+  "behaviour_today": "ClickException.show and UsageError.show print the plain text 'Error: <message>' with no styling.",
+  "new_behaviour": "When colour output is enabled, the 'Error:' prefix is rendered bold red (`style('Error:', fg='red', bold=True)`) and the message stays unstyled. Colour is enabled when `ctx.color` is True, or when the stream is a tty and colour is not disabled. The text is unchanged when colour is off, so ANSI codes are stripped as usual. The 'Usage:' and 'Try --help' lines are untouched. The same applies to UsageError's output.",
+  "demo_command": "python -c \"import click\\nfrom click.testing import CliRunner\\n@click.command()\\n@click.option('--n',type=int)\\ndef c(n): pass\\nprint(repr(CliRunner().invoke(c,['--n','x'],color=True).output))\"",
+  "target_mistake": "Styling unconditionally so piped output contains escape codes, or styling the whole message rather than only the prefix. Another is handling ClickException.show but missing the UsageError.show override.",
+  "touched_symbols": [
+   "click.exceptions.ClickException.show",
+   "click.exceptions.UsageError.show"
+  ],
+  "id": "r5-card-06"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r5-card-06-70a2eecba1ed.json"
+}

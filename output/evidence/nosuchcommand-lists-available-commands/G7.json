@@ -121,8 +121,8 @@
  "gate": "G7",
  "pass": false,
  "provenance": {
-  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
-  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
   "generated_by": "live",
   "inputs": {
    "semantic/s001.py": "2e3214c9a446e325a5e148ec8906cb4c318d3be0ae4744e4ab55c4eac4854143",
@@ -133,7 +133,7 @@
    "semantic/s006.py": "cc288db172d70678f78f3414fa5887e80bd6146fe6ded50f34803acbb2ad4d92",
    "semantic/s007.py": "d7cc2eafab71cf2926cf56e0fd5c0ce2a460eaae522658c135969b165c994868",
    "semantic/s008.py": "edd95233a0c3779ada10c18b10f64ef0dff345ccc00c0cb4cc5aa79ed0f93505",
-   "semantic/semantic.json": "bb42736ee4c3f68f3034c3f8923ea3031e7d6a0904670d75c010ae834f675862"
+   "semantic/semantic.json": "93549ddb6498942368074e0a6d0e24203c1efffd711b7415b4c7310980d71c03"
   },
   "package": "nosuchcommand-lists-available-commands",
   "package_sha256": "c0f08a39f5ca6a413fd9537d116703c3f62f9e9ba77b7fc74c7e6b135a20f8a7"

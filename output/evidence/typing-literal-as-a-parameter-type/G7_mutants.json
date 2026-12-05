@@ -1320,8 +1320,8 @@
   }
  ],
  "provenance": {
-  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
-  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
   "generated_by": "live",
   "inputs": {
    "semantic/s001.py": "20e7b4673fd49bd64a519b2d34ce3455b6b86c4b91d4f8ec2e3ebc62545f5ee0",
@@ -1331,7 +1331,7 @@
    "semantic/s006.py": "f22257ddf488839f05190869d3917cd1e0379bb20fb32216eb6a1d5ad60970f2",
    "semantic/s007.py": "921648f2ee2891cc0df81875ab4861f3422ce20bc0df070187bf81bfec3e8ada",
    "semantic/s008.py": "6e478113d6e8108ed60381f4ea1983dfc1d2f6fc81e632871ac823f4dd35a61b",
-   "semantic/semantic.json": "f5b1a4359fa8f7219111ec0fe960cbbad394a08c1628009cf90b19b47d0c39b9"
+   "semantic/semantic.json": "fd0a93c8878a462ff9b77473075d634e757e0f1f83578eaf4380504e55c26df8"
   },
   "package": "typing-literal-as-a-parameter-type",
   "package_sha256": "bf46a7616c65e5dd6db920a6fda3fa37e9150f0b12e5c21246fd16fde2e923e1"

@@ -1,0 +1,50 @@
+<!doctype html><html lang=en><meta charset=utf-8><title>Accept a callable for `help=` on `Option` and `Argument`</title><style>body{font:15px/1.5 system-ui,sans-serif;max-width:60rem;margin:2rem auto;padding:0 1rem;
+color:#1b1b1b}table{border-collapse:collapse;margin:.5rem 0 1.5rem}td,th{border:1px solid #ccc;
+padding:.25rem .6rem;text-align:left;vertical-align:top}th{background:#f3f3f3}.pass{color:#11632a}
+.fail{color:#a11}.muted{color:#666}code{font-size:90%}</style><body><h1>Accept a callable for <code>help=</code> on <code>Option</code> and <code>Argument</code></h1><table><tr><th></th><th></th></tr><tr><td>Task</td><td><code>callable-help-text-evaluated-lazily</code></td></tr><tr><td>Level</td><td>L5 (ships)</td></tr><tr><td>Subsystem</td><td>click.core.Option</td></tr><tr><td>Target mistake</td><td>Calling the function once in __init__ and caching it, so the second render shows stale text. Also forgetting to_info_dict, or crashing on `inspect.cleandoc(callable)`.</td></tr><tr><td>Made by</td><td>live</td></tr><tr><td>Base commit</td><td><code>cf19179e8e2fd54c601378cec9e0d21bb12b6fb1</code></td></tr><tr><td>Tests</td><td>29 fail-to-pass, 2377 pass-to-pass</td></tr><tr><td>Factory commit</td><td><code>4cdbbe6b509488432ca14cd677b1e69f33eb1337</code></td></tr></table><h2>Requirements</h2><table><tr><th>Id</th><th>Tag</th><th>Text</th></tr><tr><td>R1</td><td>NEW</td><td><code>Option(help=&lt;callable&gt;)</code> does not call the callable during construction or decoration. This holds even when <code>deprecated</code> is set. The callable is called once per <code>Option.get_help_record(ctx)</code> call. Two successive <code>--help</code> invocations call it twice, and each output shows that invocation&#x27;s return value. Example: a callable returning <code>f&quot;call {n}&quot;</code> with an incrementing counter gives <code>call 1</code>, then <code>call 2</code>.</td></tr><tr><td>R2</td><td>NEW</td><td>If the callable returns <code>None</code>, the option is treated as having no help. <code>get_help_record</code> uses an empty description, or only the bracketed extras such as <code>[default: 3]</code> if there are any. It must not raise, and it must not render the text <code>None</code>.</td></tr><tr><td>R3</td><td>NEW</td><td>For an <code>Option</code> with a callable <code>help</code>, the extras that <code>Option.get_help_record</code> appends to plain-string help are appended to the callable&#x27;s returned text in the same format. These are the default, env var, range and required items. Example: a callable returning <code>&quot;Count&quot;</code> with <code>default=3</code> and <code>show_default=True</code> yields <code>Count  [default: 3]</code>.</td></tr><tr><td>R4</td><td>NEW</td><td>When <code>deprecated</code> is truthy and <code>help</code> is a callable, the deprecated label is appended to the callable&#x27;s result at render time, in the same format used for plain strings (the existing label for <code>deprecated=True</code> or a custom message). If the callable returns <code>None</code>, the label alone is the help text.</td></tr><tr><td>R5</td><td>NEW</td><td><code>Option.to_info_dict()</code> and <code>Argument.to_info_dict()</code> report in their <code>&quot;help&quot;</code> entry the callable&#x27;s current return value, with the deprecated label appended as in R4 when applicable. The callable is invoked on each <code>to_info_dict</code> call, and <code>None</code> is reported as <code>None</code>.</td></tr><tr><td>R6</td><td>NEW</td><td><code>Argument(help=&lt;callable&gt;)</code> is accepted. The callable is not called at construction. <code>Argument.get_help_record(ctx)</code> still returns a <code>(metavar, text)</code> tuple, calls the callable on each invocation, and uses <code>&quot;&quot;</code> as the text when the callable returns <code>None</code>.</td></tr><tr><td>R7</td><td>PRESERVED</td><td>When <code>help</code> is a plain <code>str</code> or <code>None</code>, behaviour is unchanged. The string is dedented and cleaned as before, and the deprecated label is appended as before. <code>get_help_record</code> output and <code>to_info_dict()[&quot;help&quot;]</code> are the same as before, and <code>Argument.get_help_record</code> returns <code>&quot;&quot;</code> for no help.</td></tr></table><h2>Gates (freshness checked now)</h2><table><tr><th>Gate</th><th>Result</th><th>Failing checks</th><th></th></tr><tr><td>G1</td><td><span class="pass">pass</span></td><td><span class="muted">-</span></td><td></td></tr><tr><td>G2</td><td><span class="pass">pass</span></td><td><span class="muted">-</span></td><td></td></tr><tr><td>G3</td><td><span class="pass">pass</span></td><td><span class="muted">-</span></td><td></td></tr><tr><td>G4</td><td><span class="pass">pass</span></td><td><span class="muted">-</span></td><td></td></tr><tr><td>G5</td><td><span class="pass">pass</span></td><td><span class="muted">-</span></td><td></td></tr><tr><td>G6</td><td><span class="pass">pass</span></td><td><span class="muted">-</span></td><td></td></tr><tr><td>G7</td><td><span class="pass">pass</span></td><td><span class="muted">-</span></td><td></td></tr><tr><td>G8</td><td><span class="pass">pass</span></td><td><span class="muted">-</span></td><td></td></tr><tr><td>G9</td><td><span class="muted">not run</span></td><td><span class="muted">-</span></td><td></td></tr><tr><td>G10</td><td><span class="muted">not run</span></td><td><span class="muted">-</span></td><td></td></tr><tr><td>G11</td><td><span class="muted">not run</span></td><td><span class="muted">-</span></td><td>badge</td></tr><tr><td>G12</td><td><span class="muted">not run</span></td><td><span class="muted">-</span></td><td>advisory</td></tr></table><h2>Mutation (G7)</h2><p>raw 0.8286, triaged 0.9062: 58 of 70 killed, 6 equivalent.</p><table><tr><th>Survivor</th><th>Family</th><th>Diff</th></tr><tr><td>m014</td><td>return_replacement</td><td><pre>--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -144,3 +144,3 @@
+         if obj is None:
+-            return self
++            return None
+ 
+</pre></td></tr><tr><td>m015</td><td>statement_deletion</td><td><pre>--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -144,3 +144,3 @@
+         if obj is None:
+-            return self
++            pass
+ 
+</pre></td></tr><tr><td>m044</td><td>statement_deletion</td><td><pre>--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -173,3 +173,3 @@
+     &quot;&quot;&quot;
+-    super(Parameter, cls).__init_subclass__(**kwargs)
++    pass
+     init = cls.__dict__.get(&quot;__init__&quot;)
+</pre></td></tr><tr><td>m049</td><td>statement_deletion</td><td><pre>--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -177,3 +177,3 @@
+     if init is None:
+-        return
++        pass
+ 
+</pre></td></tr><tr><td>m058</td><td>statement_deletion</td><td><pre>--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -188,3 +188,3 @@
+ 
+-    update_wrapper(__init__, init)
++    pass
+     cls.__init__ = __init__  # type: ignore[method-assign]
+</pre></td></tr><tr><td>s005</td><td>semantic</td><td><pre>--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -129,7 +129,7 @@
+ 
+ def _has_help(param: Parameter) -&gt; bool:
+     &quot;&quot;&quot;Whether the parameter has help, without calling a help callable.&quot;&quot;&quot;
+-    return param.__dict__.get(&quot;_help_text&quot;) is not None
++    return param.help is not None
+ 
+ 
+ class _ParameterHelp:
+</pre></td></tr></table><h2>Independent solver (G8)</h2><p>agent C rewards [1.0] (live).</p></body></html>

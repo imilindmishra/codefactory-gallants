@@ -1,0 +1,259 @@
+{
+ "agent": "nop",
+ "collection_errors": [],
+ "exception": null,
+ "fail_to_pass": {
+  "tests/test_factory_url.py::test_r1_constructor_positional_and_keyword": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: Url",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_url.py::test_r1_default_accepts_https_and_http": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: Url",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_url.py::test_r1_url_is_param_type_exported": {
+   "kind": "missing_symbol",
+   "message": "ImportError: cannot import name 'Url' from 'click' (/app/src/click/__init__.py)",
+   "outcome": "failed",
+   "type": "ImportError"
+  },
+  "tests/test_factory_url.py::test_r1_usable_on_option_and_argument": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: Url",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_url.py::test_r2_r3_property_random_urls_roundtrip": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: Url",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_url.py::test_r2_unchanged_through_command": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: Url",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_url.py::test_r2_value_returned_unchanged[idna]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: Url",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_url.py::test_r2_value_returned_unchanged[mixed-case]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: Url",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_url.py::test_r2_value_returned_unchanged[trailing-space]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: Url",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_url.py::test_r2_value_returned_unchanged[userinfo-port]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: Url",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_url.py::test_r3_bad_scheme_message[ftp]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: Url",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_url.py::test_r3_bad_scheme_message[mailto]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: Url",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_url.py::test_r3_bad_scheme_message[no-scheme]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: Url",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_url.py::test_r3_bad_scheme_message[s3]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: Url",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_url.py::test_r3_bad_scheme_message[scheme-relative]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: Url",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_url.py::test_r3_message_lists_schemes_in_given_order": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: Url",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_url.py::test_r3_scheme_case_insensitive_both_sides": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: Url",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_url.py::test_r3_usage_error_on_stderr": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: Url",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_url.py::test_r4_missing_host[bare-slashes]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: Url",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_url.py::test_r4_missing_host[empty-netloc]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: Url",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_url.py::test_r4_missing_host[port-only]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: Url",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_url.py::test_r4_missing_host[triple-slash]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: Url",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_url.py::test_r4_missing_host_through_command_stderr": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: Url",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_url.py::test_r4_require_host_false_accepts[bare-scheme]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: Url",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_url.py::test_r4_require_host_false_accepts[triple-slash]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: Url",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_url.py::test_r4_require_host_false_accepts[upper]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: Url",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_url.py::test_r4_require_host_false_still_checks_scheme": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: Url",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_url.py::test_r4_scheme_checked_first": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: Url",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_url.py::test_r5_none_accepts_any_scheme[dot-dash]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: Url",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_url.py::test_r5_none_accepts_any_scheme[gopher]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: Url",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_url.py::test_r5_none_accepts_any_scheme[plus]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: Url",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_url.py::test_r5_none_empty_scheme_fails[bare-host]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: Url",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_url.py::test_r5_none_empty_scheme_fails[path]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: Url",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_url.py::test_r5_none_empty_scheme_fails[scheme-relative]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: Url",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_url.py::test_r5_none_still_requires_host_by_default": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: Url",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_url.py::test_r6_info_dict_custom_order_and_none": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: Url",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_url.py::test_r6_info_dict_default": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: Url",
+   "outcome": "failed",
+   "type": "AttributeError"
+  }
+ },
+ "fail_to_pass_counts": {
+  "failed:missing_symbol": 37
+ },
+ "harbor_exit_code": 0,
+ "junit_found": true,
+ "label": "G2 nop",
+ "pass_to_pass_counts": {
+  "failed:missing_symbol": 1,
+  "passed": 2374
+ },
+ "pass_to_pass_not_passed": {
+  "tests/test_factory_url.py::test_r7_none_returns_none": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: Url",
+   "outcome": "failed",
+   "type": "AttributeError"
+  }
+ },
+ "provenance": {
+  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "generated_by": "live",
+  "package": "url-parameter-type-with-scheme-allow-list",
+  "package_sha256": "a7c0c52639712fa449ea0e3143bc2e65d976fa497082515e7f145bf197d16f9c"
+ },
+ "reported_ids_sha256": "a935bb702bf9cb3f1b72ade09a5dcbea59e18bca2e65638e22110d8e7625867e",
+ "reward": 0.0,
+ "reward_consistent": true,
+ "reward_recomputed": 0.0,
+ "task": "url-parameter-type-with-scheme-allow-list"
+}

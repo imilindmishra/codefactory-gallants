@@ -1,0 +1,220 @@
+{
+ "provenance": {
+  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "generated_by": "live",
+  "package": "clirunner-catch-exceptions-accepts-a-tuple-of-ex",
+  "package_sha256": "766e92b3bb4a3e5ffc2f36ca33cfdc17e14a82d898d2bddc9adaad5da3f60052"
+ },
+ "tests": {
+  "tests/test_factory_catch_exceptions_types.py::test_r1_call_captures_matching[exact-subclass]": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: RuntimeError did not propagate",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_catch_exceptions_types.py::test_r1_call_captures_matching[multi-tuple]": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: RuntimeError did not propagate",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_catch_exceptions_types.py::test_r1_call_captures_matching[one-tuple]": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: RuntimeError did not propagate",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_catch_exceptions_types.py::test_r1_call_captures_matching[single-class]": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: RuntimeError did not propagate",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_catch_exceptions_types.py::test_r1_r2_r3_property_matches_isinstance[per-call]": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: KeyError did not propagate",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_catch_exceptions_types.py::test_r1_r2_r3_property_matches_isinstance[per-runner]": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: LookupError did not propagate",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_catch_exceptions_types.py::test_r1_subclass_is_captured_sibling_is_not": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: ValueError did not propagate",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_catch_exceptions_types.py::test_r2_call_propagates_non_matching[class-typeerror]": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: TypeError did not propagate",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_catch_exceptions_types.py::test_r2_call_propagates_non_matching[multi-runtime]": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: RuntimeError did not propagate",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_catch_exceptions_types.py::test_r2_call_propagates_non_matching[tuple-keyerror]": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: KeyError did not propagate",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_catch_exceptions_types.py::test_r2_propagation_and_capture_in_same_runner": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: KeyError did not propagate",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_catch_exceptions_types.py::test_r3_runner_level_single_class": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: AttributeError did not propagate",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_catch_exceptions_types.py::test_r3_runner_level_subclass_match": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: ValueError did not propagate",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_catch_exceptions_types.py::test_r3_runner_level_tuple_used[explicit-none]": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: ValueError did not propagate",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_catch_exceptions_types.py::test_r3_runner_level_tuple_used[omitted]": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: ValueError did not propagate",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_catch_exceptions_types.py::test_r4_call_false_overrides_runner_tuple": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: KeyError did not propagate",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_catch_exceptions_types.py::test_r4_call_overrides_runner_false[tuple]": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: KeyError did not propagate",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_catch_exceptions_types.py::test_r4_call_tuple_overrides_runner_true": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: OSError did not propagate",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_catch_exceptions_types.py::test_r4_call_tuple_overrides_runner_tuple": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: KeyError did not propagate",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  }
+ }
+}

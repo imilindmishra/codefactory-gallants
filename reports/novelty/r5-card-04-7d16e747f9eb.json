@@ -1,0 +1,38 @@
+{
+ "card_id": "r5-card-04",
+ "new_names": [
+  "usage_required_options"
+ ],
+ "hits": {
+  "base": {},
+  "main": {},
+  "pulls": {},
+  "third": {}
+ },
+ "verdict": "novel",
+ "rejected": false,
+ "rank": 0,
+ "card": {
+  "title": "Show required options in the usage line",
+  "kind": "new",
+  "subsystem": "click.core.Command",
+  "behaviour_today": "The usage line shows only `[OPTIONS]` followed by arguments. Required options are not visible there.",
+  "new_behaviour": "`Command.__init__` accepts `usage_required_options: bool = False`. When True, `collect_usage_pieces` emits `[OPTIONS]`, then each visible required option as '<first long name> <METAVAR>' in declaration order, then the arguments. Required flags with no value show just the name. Hidden options are never listed. Example: `Usage: cli [OPTIONS] --name TEXT FILE`.",
+  "demo_command": "python -c \"import click\\n@click.command(usage_required_options=True)\\n@click.option('--name',required=True)\\n@click.option('--hidden-req',required=True,hidden=True)\\n@click.argument('f')\\ndef c(name,hidden_req,f): pass\\nc(['--help'],prog_name='cli')\"",
+  "target_mistake": "Using the short name instead of the first long name, leaking hidden required options, or putting the options after the arguments.",
+  "touched_symbols": [
+   "click.core.Command.__init__",
+   "click.core.Command.collect_usage_pieces",
+   "click.core.Parameter.get_usage_pieces"
+  ],
+  "id": "r5-card-04"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r5-card-04-7d16e747f9eb.json"
+}

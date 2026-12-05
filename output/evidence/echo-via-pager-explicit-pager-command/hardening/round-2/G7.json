@@ -1,0 +1,121 @@
+{
+ "checks": {
+  "baseline_passes": {
+   "detail": {},
+   "pass": true
+  },
+  "every_new_test_function_fails_a_stub": {
+   "detail": {},
+   "pass": true
+  },
+  "mutants_generated": {
+   "detail": {
+    "equivalent": 0,
+    "total": 35
+   },
+   "pass": true
+  },
+  "triaged_kill_rate_meets_threshold": {
+   "detail": {
+    "equivalent": 0,
+    "killed": 24,
+    "raw": 0.6857,
+    "survivors": [
+     {
+      "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -411,3 +411,3 @@\n         try:\n-            sys.stdout.flush()\n+            pass\n         except Exception:\n",
+      "family": "statement_deletion",
+      "id": "m007",
+      "line": 412
+     },
+     {
+      "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -417,3 +417,3 @@\n             if not args:\n-                raise FileNotFoundError(name)\n+                raise RuntimeError(name)\n \n",
+      "family": "exception_swap",
+      "id": "m010",
+      "line": 418
+     },
+     {
+      "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -417,3 +417,3 @@\n             if not args:\n-                raise FileNotFoundError(name)\n+                pass\n \n",
+      "family": "statement_deletion",
+      "id": "m011",
+      "line": 418
+     },
+     {
+      "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -422,3 +422,3 @@\n                 stdin=subprocess.PIPE,\n-                text=True,\n+                text=False,\n                 encoding=_compat.get_best_encoding(sys.stdout),\n",
+      "family": "constant_swap",
+      "id": "m013",
+      "line": 423
+     },
+     {
+      "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -424,3 +424,3 @@\n                 encoding=_compat.get_best_encoding(sys.stdout),\n-                errors=\"replace\",\n+                errors='',\n             )\n",
+      "family": "constant_swap",
+      "id": "m014",
+      "line": 425
+     },
+     {
+      "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -431,3 +431,3 @@\n \n-        stdin = t.cast(\"t.TextIO\", proc.stdin)\n+        stdin = t.cast('', proc.stdin)\n \n",
+      "family": "constant_swap",
+      "id": "m019",
+      "line": 432
+     },
+     {
+      "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -436,3 +436,3 @@\n                 stdin.write(text)\n-                stdin.flush()\n+                pass\n         except BrokenPipeError:\n",
+      "family": "statement_deletion",
+      "id": "m022",
+      "line": 437
+     },
+     {
+      "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -448,3 +448,3 @@\n \n-        return\n+        pass\n \n",
+      "family": "statement_deletion",
+      "id": "m025",
+      "line": 449
+     },
+     {
+      "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -456,3 +456,3 @@\n             # fills (~8 KB).\n-            pager_file.flush()\n+            pass\n \n",
+      "family": "statement_deletion",
+      "id": "m027",
+      "line": 457
+     },
+     {
+      "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -400,7 +400,7 @@\n     # convert every element of i to a text type if necessary\n     text_generator = (el if isinstance(el, str) else str(el) for el in i)\n \n-    if pager is not None:\n+    if pager:\n         # Imported lazily to keep ``import click`` light.\n         import shlex\n         import subprocess\n",
+      "family": "semantic",
+      "id": "s001",
+      "line": 403
+     },
+     {
+      "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -409,7 +409,7 @@\n         name = args[0] if args else pager\n \n         try:\n-            sys.stdout.flush()\n+            sys.stderr.flush()\n         except Exception:\n             pass\n \n",
+      "family": "semantic",
+      "id": "s007",
+      "line": 412
+     }
+    ],
+    "total": 35,
+    "triaged": 0.6857
+   },
+   "pass": false
+  }
+ },
+ "gate": "G7",
+ "pass": false,
+ "provenance": {
+  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "generated_by": "live",
+  "inputs": {
+   "semantic/s001.py": "a79d460f5fa182d5d18c117c74617eb5248f46fe41feb915b8f0abc0b760fca6",
+   "semantic/s002.py": "d4417b23d90739813a7f3734e040ed55e11431a91393a7b7a890f4ccaae76f6a",
+   "semantic/s003.py": "f9e74ef93f06b7d102ca23d6f9245da5397df1b0d144a441c90ede998efe305a",
+   "semantic/s004.py": "faf36213e86c077f574dad4fe5976c03fe839d763ac28ffc6f6d19bf6408c8f4",
+   "semantic/s005.py": "4928bb8c024d8b60869d57e4850e392a45bbc84d76dbd352e7144caf222465ee",
+   "semantic/s006.py": "91d18d184ca734a8d30117d1072cafbd9663314288ecff59c03b05005f50c726",
+   "semantic/s007.py": "958c4095a1361677de035f97e6675f81d789234ab06a2f7830c388c5415ad802",
+   "semantic/s008.py": "c388788f7b392eeead09f064a4722e08b2c297345801549b22809a47b7015d02",
+   "semantic/semantic.json": "def8abfa8ec56904bbd20af939d28b2b9ec2bb8828dfda89e66c29b48b5ba33e"
+  },
+  "package": "echo-via-pager-explicit-pager-command",
+  "package_sha256": "aa63e810a1ebdb78a16b8555120fd4baba9ae7ba461d91c04dfe47a8dafcd0c5"
+ },
+ "scores": {
+  "raw": 0.6857,
+  "triaged": 0.6857
+ }
+}

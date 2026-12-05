@@ -1,0 +1,103 @@
+{
+ "provenance": {
+  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "generated_by": "live",
+  "package": "click-json-parameter-type",
+  "package_sha256": "2d0f031ae2386f8d885c21371f4a9946565a541840c35406daad34b01b9819b4"
+ },
+ "results": {
+  "R1": {
+   "attempts": [
+    {
+     "cache_key": "f61389da5083a25548d7b8bb20af4980643555e68881a5f4669eea02bd9ad71d",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R1\": {\"tests/test_factory_json_type.py::test_r3_no_schema_accepts_any_value[float]\": \"failed\"}}"
+     ]
+    },
+    {
+     "cache_key": "cef3b535f0cb66e3531bcb067ff4b02c7b6c36fad6ab860560d7323572d10a5e",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R1.patch",
+   "patch_sha256": "12e4e061870b95823c0f7efea45634c6bf91df76cd58caa2c59a962f808242a6",
+   "requirement": "R1"
+  },
+  "R2": {
+   "attempts": [
+    {
+     "cache_key": "81404d6703a8b6f08eb1d0d734813591c2ac04710d599f23018881d0972fedf4",
+     "problems": [
+      "each_wrong_patch_partly_implements_its_requirement: {\"R2\": {\"tests/test_factory_json_type.py::test_r2_cli_message_and_exit_code\": [\"failed\"], \"tests/test_factory_json_type.py::test_r2_cli_message_second_case\": [\"failed\"], \"tests/test_factory_json_type.py::test_r2_convert_raises_bad_parameter_with_position\": [\"failed\", \"failed\", \"failed\", \"failed\", \"failed\"], \"tests/test_factory_json_type.py::test_r2_property_truncated_documents_report_decoder_position\": [\"failed\"]}}"
+     ]
+    },
+    {
+     "cache_key": "a7c499b963be8fb95bb65cfe8e3014e0e5451cedac30c04f41f4889e902f088e",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R2.patch",
+   "patch_sha256": "a76f678b1a247ef4e7660f7ce69345bdf7db9a9bdb8d82607dc47f165d0ed20f",
+   "requirement": "R2"
+  },
+  "R3": {
+   "attempts": [
+    {
+     "cache_key": "d4e0201a069ff413750e72fb32f93d7e916bcdade5ade99f51d22b99306fecb7",
+     "problems": [
+      "each_wrong_patch_is_caught_by_its_requirement: {\"R3\": {\"its_tests\": {\"tests/test_factory_json_type.py::test_r3_call_leaves_original_unchanged\": \"passed\", \"tests/test_factory_json_type.py::test_r3_cli_schema_failure\": \"passed\", \"tests/test_factory_json_type.py::test_r3_cli_schema_success\": \"passed\", \"tests/test_factory_json_type.py::test_r3_no_schema_accepts_any_value[float]\": \"passed\", \"tests/test_factory_json_type.py::test_r3_no_schema_accepts_any_value[int]\": \"passed\", \"tests/test_factory_json_type.py::test_r3_no_schema_accepts_any_value[no]\": \"passed\", \"tests/test_factory_json_type.py::test_r3_no_schema_accepts_any_value[nothing]\": \"pas",
+      "each_wrong_patch_breaks_only_its_requirement: {\"R3\": {\"tests/test_factory_json_type.py::test_r1_r3_r4_property_roundtrip_and_schema\": \"failed\"}}"
+     ]
+    },
+    {
+     "cache_key": "69fea69e23750a3b574679a0e8d281740950102ccc4bcdee10a40ebb2145e8d9",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R3\": {\"tests/test_factory_json_type.py::test_r1_r3_r4_property_roundtrip_and_schema\": \"failed\"}}"
+     ]
+    },
+    {
+     "cache_key": "307c47195608dd65aaa6ae590a0bb737231de00b94a8750a2632f88055bc6fc6",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R3.patch",
+   "patch_sha256": "ebaa2cdce77297342ebc20151ece0ecc24b2e5435f69e8a2e5dffb6c5b5d1611",
+   "requirement": "R3"
+  },
+  "R4": {
+   "attempts": [
+    {
+     "cache_key": "635ae34e079e0187661b418b427fd8fde387c2ada3f82ce0bfc1419ceba5c6e4",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R4\": {\"tests/test_factory_json_type.py::test_r1_r3_r4_property_roundtrip_and_schema\": \"failed\"}}"
+     ]
+    },
+    {
+     "cache_key": "8653ad6d4092454d996f5b4b566d25a4c8c5e248089fcbf598e5b369447ceffd",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R4.patch",
+   "patch_sha256": "6d0fa591a1cc2cce137c240be2f9c9c9ed11261011ba88a54b081f92245cc3fd",
+   "requirement": "R4"
+  },
+  "R5": {
+   "attempts": [
+    {
+     "cache_key": "98f77b2a115fb4b855725c9b241649aa2c59cfb1cf20862d590509ab10e7a48b",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R5.patch",
+   "patch_sha256": "634d0fffe644cafcd55d3a560143c32958dc83a51b768d6dc8f258988d839552",
+   "requirement": "R5"
+  }
+ },
+ "runner": "live"
+}

@@ -1,0 +1,44 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..bec6b1e 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -64,7 +64,8 @@ def _complete_visible_commands(
+     ctx: Context, incomplete: str
+ ) -> cabc.Iterator[tuple[str, Command]]:
+     """List all the subcommands of a group that start with the
+-    incomplete value and aren't hidden.
++    incomplete value and aren't hidden. Deprecated subcommands are only
++    included if their name is exactly equal to the incomplete value.
+ 
+     :param ctx: Invocation context for the group.
+     :param incomplete: Value being completed. May be empty.
+@@ -75,7 +76,11 @@ def _complete_visible_commands(
+         if name.startswith(incomplete):
+             command = multi.get_command(ctx, name)
+ 
+-            if command is not None and not command.hidden:
++            if (
++                command is not None
++                and not command.hidden
++                and (not command.deprecated or name == incomplete)
++            ):
+                 yield name, command
+ 
+ 
+@@ -1446,6 +1451,7 @@ class Command:
+                     CompletionItem(name, help=param.help)
+                     for name in [*param.opts, *param.secondary_opts]
+                     if name.startswith(incomplete)
++                    and (not param.deprecated or name == incomplete)
+                 )
+ 
+         while ctx.parent is not None:
+@@ -1455,7 +1461,7 @@ class Command:
+                 results.extend(
+                     CompletionItem(name, help=command.get_short_help_str())
+                     for name, command in _complete_visible_commands(ctx, incomplete)
+-                    if name not in ctx._protected_args
++                    if name not in ctx._protected_args and not command.deprecated
+                 )
+ 
+         return results

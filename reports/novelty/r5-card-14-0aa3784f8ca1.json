@@ -1,0 +1,79 @@
+{
+ "card_id": "r5-card-14",
+ "new_names": [
+  "param",
+  "param_hint"
+ ],
+ "hits": {
+  "base": {
+   "param": [
+    "docs/support-multiple-versions.md:60: def get_metavar(self, param: click.Parameter, ctx: click.Context | None) -> str:",
+    "src/click/core.py:130: ctx: Context, param: Parameter | None = None",
+    "src/click/core.py:138: if param is not None and e.param is None:",
+    "src/click/core.py:139: e.param = param",
+    "src/click/core.py:2462: metavar = self.type.get_metavar(param=self, ctx=ctx)"
+   ],
+   "param_hint": [
+    "CHANGES.md:399: parameter `param_hint` that did not allow for a sequence of string where the",
+    "CHANGES.md:1241: - `param_hint` in errors now derived from param itself.",
+    "examples/validation/validation.py:44: param_hint=[\"--foo\"],",
+    "src/click/exceptions.py:19: def _join_param_hints(param_hint: cabc.Sequence[str] | str | None) -> str | None:",
+    "src/click/exceptions.py:20: if param_hint is not None and not isinstance(param_hint, str):"
+   ]
+  },
+  "main": {
+   "param": [
+    "docs/support-multiple-versions.md:60: def get_metavar(self, param: click.Parameter, ctx: click.Context | None) -> str:",
+    "src/click/core.py:153: ctx: Context, param: Parameter | None = None",
+    "src/click/core.py:161: if param is not None and e.param is None:",
+    "src/click/core.py:162: e.param = param",
+    "src/click/core.py:2612: metavar = self.type.get_metavar(param=self, ctx=ctx)"
+   ],
+   "param_hint": [
+    "CHANGES.md:430: parameter `param_hint` that did not allow for a sequence of string where the",
+    "CHANGES.md:1272: - `param_hint` in errors now derived from param itself.",
+    "examples/validation/validation.py:44: param_hint=[\"--foo\"],",
+    "src/click/exceptions.py:19: def _join_param_hints(param_hint: cabc.Sequence[str] | str | None) -> str | None:",
+    "src/click/exceptions.py:20: if param_hint is not None and not isinstance(param_hint, str):"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "param": [
+    "click-contrib/click-option-group/src/click_option_group/_core.py:70: with augment_usage_errors(ctx, param=self):",
+    "janluke/cloup/docs/pages/constraints.rst:129: # If parameter with name \"param\" is set,",
+    "janluke/cloup/docs/pages/constraints.rst:131: If('param', then=require_all, else_=accept_none)",
+    "janluke/cloup/docs/pages/constraints.rst:134: If(IsSet('param'), then=require_all, else_=accept_none)",
+    "janluke/cloup/docs/pages/constraints.rst:140: If(Equal('param', 'value'), then=RequireAtLeast(1))"
+   ],
+   "param_hint": [
+    "kdeldycke/click-extra/click_extra/cli_capture.py:964: param_hint=\"'SOURCE'\","
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "Context.fail attributes the error to a parameter",
+  "kind": "change",
+  "subsystem": "click.core.Context",
+  "behaviour_today": "`ctx.fail(message)` always raises a bare UsageError, so the message cannot reference the option or argument it concerns.",
+  "new_behaviour": "`Context.fail(message, param=None, param_hint=None)`. With neither argument, behaviour is unchanged. When `param` (a Parameter) or `param_hint` is given, it raises BadParameter with the context, so the output reads \"Error: Invalid value for '--port': <message>\". `param_hint` overrides the parameter's own hint, and the Usage line is still shown.",
+  "demo_command": "python -c \"import click\\n@click.command()\\n@click.option('--port',type=int)\\n@click.pass_context\\ndef c(ctx,port): ctx.fail('too low', param=ctx.command.params[0])\\nc(['--port','1'])\"",
+  "target_mistake": "Building the BadParameter without ctx (losing the Usage line), or ignoring `param_hint` when `param` is also supplied.",
+  "touched_symbols": [
+   "click.core.Context.fail",
+   "click.exceptions.BadParameter.__init__"
+  ],
+  "id": "r5-card-14"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r5-card-14-0aa3784f8ca1.json"
+}

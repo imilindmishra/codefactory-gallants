@@ -1,0 +1,85 @@
+{
+ "card_id": "r7-card-07",
+ "new_names": [
+  "PurePath",
+  "default",
+  "path_type"
+ ],
+ "hits": {
+  "base": {
+   "default": [
+    "CHANGES.md:76: {meth}`Parameter.to_info_dict` now resolves `default=True` on a feature",
+    "CHANGES.md:274: `default=` keyword wins over a sibling whose default was auto-derived.",
+    "CHANGES.md:313: - Fix `default=True` with boolean `flag_value` always returning the",
+    "CHANGES.md:314: `flag_value` instead of `True`. The `default=True` to `flag_value`",
+    "CHANGES.md:317: `default=True` is returned as a literal value. {issue}`3111` {pr}`3239`"
+   ],
+   "path_type": [
+    "CHANGES.md:19: - `path_type` narrows the converted value's type for `convert` and `prompt`.",
+    "CHANGES.md:1063: - The `Path` param type can be passed `path_type=pathlib.Path` to",
+    "CHANGES.md:1283: - Update doc to match arg name for `path_type`. {pr}`801`",
+    "src/click/types.py:1078: :param path_type: Convert the incoming path value to this type. If",
+    "src/click/types.py:1089: Allow passing ``path_type=pathlib.Path``."
+   ]
+  },
+  "main": {
+   "default": [
+    "CHANGES.md:107: {meth}`Parameter.to_info_dict` now resolves `default=True` on a feature",
+    "CHANGES.md:305: `default=` keyword wins over a sibling whose default was auto-derived.",
+    "CHANGES.md:344: - Fix `default=True` with boolean `flag_value` always returning the",
+    "CHANGES.md:345: `flag_value` instead of `True`. The `default=True` to `flag_value`",
+    "CHANGES.md:348: `default=True` is returned as a literal value. {issue}`3111` {pr}`3239`"
+   ],
+   "path_type": [
+    "CHANGES.md:50: - `path_type` narrows the converted value's type for `convert` and `prompt`.",
+    "CHANGES.md:1094: - The `Path` param type can be passed `path_type=pathlib.Path` to",
+    "CHANGES.md:1314: - Update doc to match arg name for `path_type`. {pr}`801`",
+    "src/click/types.py:1049: :param path_type: Convert the incoming path value to this type. If",
+    "src/click/types.py:1060: Allow passing ``path_type=pathlib.Path``."
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "default": [
+    "click-contrib/click-option-group/README.md:59: @optgroup.option('-h', '--host', default='localhost', help='Server host name')",
+    "click-contrib/click-option-group/README.md:60: @optgroup.option('-p', '--port', type=int, default=8888, help='Server port')",
+    "click-contrib/click-option-group/README.md:61: @optgroup.option('-n', '--attempts', type=int, default=3, help='The number of connection attempts')",
+    "click-contrib/click-option-group/README.md:62: @optgroup.option('-t', '--timeout', type=int, default=30, help='The server response timeout')",
+    "click-contrib/click-option-group/README.md:67: @click.option('--debug/--no-debug', default=False, help='Debug flag')"
+   ],
+   "path_type": [
+    "janluke/cloup/CHANGELOG.rst:120: as ``path_type`` by default:",
+    "janluke/cloup/src/cloup/types.py:13: path_type: type[Any] = pathlib.Path,",
+    "janluke/cloup/src/cloup/types.py:23: \"\"\"Shortcut for :class:`click.Path` with ``path_type=pathlib.Path``.\"\"\"",
+    "janluke/cloup/src/cloup/types.py:29: path_type: type[Any] = pathlib.Path,",
+    "janluke/cloup/src/cloup/types.py:38: ``file_okay=False, path_type=pathlib.Path``.\"\"\""
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "Native class types map to Click param types",
+  "kind": "change",
+  "subsystem": "click.types.convert_type",
+  "behaviour_today": "`type=pathlib.Path`, `type=uuid.UUID` and `type=datetime.datetime` fall through to `FuncParamType(callable)`. Metavar is the class name lower-cased, errors are generic ('... is not a valid Path'), and path completion and UUID/datetime validation messages are missing.",
+  "new_behaviour": "`convert_type` maps `pathlib.Path` (and subclasses) to `click.Path(path_type=<that class>)`, `uuid.UUID` to the UUID param type, and `datetime.datetime` to `click.DateTime()`. Existing mappings (int, str, bool, float, tuples, ParamType instances) are unchanged. A default value of those classes (for example `default=pathlib.Path('.')` with no type) also infers the matching type. `type=pathlib.PurePath` stays a FuncParamType.",
+  "demo_command": "python -c \"import click,pathlib,uuid;print(click.types.convert_type(pathlib.Path).name, click.types.convert_type(uuid.UUID).name, click.types.convert_type(pathlib.PurePath).name)\"",
+  "target_mistake": "Using `ty is pathlib.Path` so subclasses like PosixPath are missed, or building `click.Path()` without path_type so the value arrives as str.",
+  "touched_symbols": [
+   "click.types.convert_type",
+   "click.types.Path",
+   "click.types.DateTime"
+  ],
+  "id": "r7-card-07"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r7-card-07-1956afd4c36a.json"
+}

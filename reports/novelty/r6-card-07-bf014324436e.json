@@ -1,0 +1,64 @@
+{
+ "card_id": "r6-card-07",
+ "new_names": [
+  "exists",
+  "max_size",
+  "min_size"
+ ],
+ "hits": {
+  "base": {
+   "exists": [
+    "docs/faqs.md:170: source = click.prompt(\"File to convert\", type=click.Path(exists=True))",
+    "docs/faqs.md:207: @click.argument(\"source\", type=click.Path(exists=True))",
+    "docs/handling-files.md:64: @click.argument('filename', type=click.Path(exists=True))",
+    "examples/aliases/aliases.py:92: type=click.Path(exists=True, dir_okay=False),",
+    "examples/aliases/aliases.py:137: \"--config_file\", type=click.Path(exists=True, dir_okay=False), default=\"aliases.ini\""
+   ]
+  },
+  "main": {
+   "exists": [
+    "docs/faqs.md:184: source = click.prompt(\"File to convert\", type=click.Path(exists=True))",
+    "docs/faqs.md:221: @click.argument(\"source\", type=click.Path(exists=True))",
+    "docs/handling-files.md:67: @click.argument('filename', type=click.Path(exists=True))",
+    "examples/aliases/aliases.py:92: type=click.Path(exists=True, dir_okay=False),",
+    "examples/aliases/aliases.py:137: \"--config_file\", type=click.Path(exists=True, dir_okay=False), default=\"aliases.ini\""
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "exists": [
+    "janluke/cloup/src/cloup/types.py:14: exists: bool = False,",
+    "janluke/cloup/src/cloup/types.py:30: exists: bool = False,",
+    "janluke/cloup/src/cloup/types.py:45: exists: bool = False,",
+    "kdeldycke/click-extra/click_extra/cli.py:287: type=file_path(exists=True, readable=True, resolve_path=True),",
+    "kdeldycke/click-extra/click_extra/cli.py:338: type=dir_path(exists=True, readable=True, resolve_path=True),"
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "Path min_size and max_size",
+  "kind": "new",
+  "subsystem": "click.types.Path",
+  "behaviour_today": "click.Path can check existence, kind, readability and writability, but not file size.",
+  "new_behaviour": "Add `min_size: int | None = None` and `max_size: int | None = None` (bytes) to Path. The checks apply only when the path exists and is a regular file. Directories, nonexistent paths (exists=False) and '-' (allow_dash) are skipped. Failure messages are \"File 'x' is smaller than N bytes.\" and \"File 'x' is larger than N bytes.\" Both values appear in to_info_dict.",
+  "demo_command": "python -c \"import click,tempfile,os\nd=tempfile.mkdtemp(); p=os.path.join(d,'f'); open(p,'w').write('abcdef')\n@click.command()\n@click.argument('f', type=click.Path(max_size=3))\ndef c(f): pass\nc([p])\"",
+  "target_mistake": "Calling os.stat on nonexistent paths or '-' and crashing, or applying the size limit to directories. Forgetting to include the new keys in to_info_dict.",
+  "touched_symbols": [
+   "click.types.Path.__init__",
+   "click.types.Path.convert",
+   "click.types.Path.to_info_dict"
+  ],
+  "id": "r6-card-07"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r6-card-07-bf014324436e.json"
+}

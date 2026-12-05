@@ -1,0 +1,83 @@
+{
+ "card_id": "r6-card-09",
+ "new_names": [
+  "default",
+  "show_default"
+ ],
+ "hits": {
+  "base": {
+   "default": [
+    "CHANGES.md:76: {meth}`Parameter.to_info_dict` now resolves `default=True` on a feature",
+    "CHANGES.md:274: `default=` keyword wins over a sibling whose default was auto-derived.",
+    "CHANGES.md:313: - Fix `default=True` with boolean `flag_value` always returning the",
+    "CHANGES.md:314: `flag_value` instead of `True`. The `default=True` to `flag_value`",
+    "CHANGES.md:317: `default=True` is returned as a literal value. {issue}`3111` {pr}`3239`"
+   ],
+   "show_default": [
+    "CHANGES.md:310: - Show custom `show_default` string in prompts, matching the existing",
+    "CHANGES.md:462: - Do not display default values in prompts when `Option.show_default` is",
+    "CHANGES.md:675: - Single options boolean flags with `show_default=True` only show",
+    "CHANGES.md:684: - `Command.show_default` overrides `Context.show_default`, instead",
+    "CHANGES.md:873: - Help for boolean flags with `show_default=True` shows the flag"
+   ]
+  },
+  "main": {
+   "default": [
+    "CHANGES.md:107: {meth}`Parameter.to_info_dict` now resolves `default=True` on a feature",
+    "CHANGES.md:305: `default=` keyword wins over a sibling whose default was auto-derived.",
+    "CHANGES.md:344: - Fix `default=True` with boolean `flag_value` always returning the",
+    "CHANGES.md:345: `flag_value` instead of `True`. The `default=True` to `flag_value`",
+    "CHANGES.md:348: `default=True` is returned as a literal value. {issue}`3111` {pr}`3239`"
+   ],
+   "show_default": [
+    "CHANGES.md:341: - Show custom `show_default` string in prompts, matching the existing",
+    "CHANGES.md:493: - Do not display default values in prompts when `Option.show_default` is",
+    "CHANGES.md:706: - Single options boolean flags with `show_default=True` only show",
+    "CHANGES.md:715: - `Command.show_default` overrides `Context.show_default`, instead",
+    "CHANGES.md:904: - Help for boolean flags with `show_default=True` shows the flag"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "default": [
+    "click-contrib/click-option-group/README.md:59: @optgroup.option('-h', '--host', default='localhost', help='Server host name')",
+    "click-contrib/click-option-group/README.md:60: @optgroup.option('-p', '--port', type=int, default=8888, help='Server port')",
+    "click-contrib/click-option-group/README.md:61: @optgroup.option('-n', '--attempts', type=int, default=3, help='The number of connection attempts')",
+    "click-contrib/click-option-group/README.md:62: @optgroup.option('-t', '--timeout', type=int, default=30, help='The server response timeout')",
+    "click-contrib/click-option-group/README.md:67: @click.option('--debug/--no-debug', default=False, help='Debug flag')"
+   ],
+   "show_default": [
+    "janluke/cloup/src/cloup/_context.py:201: show_default: Possibly[bool] = MISSING,",
+    "janluke/cloup/src/cloup/_context.py:256: :param show_default: Show defaults for all options. If not set,",
+    "janluke/cloup/src/cloup/_context.py:258: option's ``show_default`` argument.",
+    "janluke/cloup/src/cloup/_params.py:76: show_default: bool | str | None",
+    "janluke/cloup/tests/test_typing.py:100: @cloup.option(\"--value\", type=(convert, cloup.INT), show_default=\"hex and int\")"
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "Callable show_default formatter",
+  "kind": "change",
+  "subsystem": "click.core.Option",
+  "behaviour_today": "`show_default` accepts a bool or a str. A str is shown verbatim as the default. There is no way to format the actual default value for help.",
+  "new_behaviour": "`show_default` may also be a callable taking the static default value and returning the text to display in `[default: ...]`. Returning None or an empty string omits the default. It is called only for static defaults. A callable `default=` still shows `(dynamic)`. For multiple or nargs>1 options it receives the whole tuple or list. Context.show_default is unaffected.",
+  "demo_command": "python -c \"import click\n@click.command()\n@click.option('--t', default=250, show_default=lambda v: f'{v} ms', help='Timeout')\ndef c(t): pass\nc(['--help'])\"",
+  "target_mistake": "Treating the callable as truthy and printing the lambda's repr, or calling it with the ctx or with a dynamic default. Also calling it per item for multiple options instead of once with the full tuple.",
+  "touched_symbols": [
+   "click.core.Option.get_help_extra",
+   "click.core.Option.__init__"
+  ],
+  "id": "r6-card-09"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r6-card-09-e9f2f094f2ee.json"
+}

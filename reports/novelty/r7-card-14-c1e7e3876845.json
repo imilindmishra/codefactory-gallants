@@ -1,0 +1,63 @@
+{
+ "card_id": "r7-card-14",
+ "new_names": [
+  "expand_glob",
+  "nargs"
+ ],
+ "hits": {
+  "base": {
+   "nargs": [
+    "CHANGES.md:376: - Allow `default` to be set on `Argument` for `nargs = -1`. {issue}`2164`",
+    "CHANGES.md:796: - Arguments with `nargs=-1` only use env var value if no command",
+    "CHANGES.md:989: parameters with `multiple=True` or `nargs=-1` default to an",
+    "CHANGES.md:1408: - Explicitly disallow `nargs=-1` with a set default.",
+    "CHANGES.md:1511: - Reject `nargs=-1` for options properly. Options cannot be"
+   ]
+  },
+  "main": {
+   "nargs": [
+    "CHANGES.md:407: - Allow `default` to be set on `Argument` for `nargs = -1`. {issue}`2164`",
+    "CHANGES.md:827: - Arguments with `nargs=-1` only use env var value if no command",
+    "CHANGES.md:1020: parameters with `multiple=True` or `nargs=-1` default to an",
+    "CHANGES.md:1439: - Explicitly disallow `nargs=-1` with a set default.",
+    "CHANGES.md:1542: - Reject `nargs=-1` for options properly. Options cannot be"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "nargs": [
+    "janluke/cloup/examples/manim/render.py:10: @argument(\"scene_names\", help=\"Name of the scenes.\", required=False, nargs=-1)",
+    "janluke/cloup/scripts/remove.py:15: parser.add_argument('paths', nargs='+')",
+    "janluke/cloup/src/cloup/_params.py:46: nargs: int | None",
+    "janluke/cloup/src/cloup/constraints/common.py:26: elif param.nargs != 1 or param.multiple:",
+    "janluke/cloup/tests/constraints/conftest.py:40: @cloup.option(\"--tuple\", nargs=2, type=int)"
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "Glob expansion for Arguments",
+  "kind": "new",
+  "subsystem": "click.core.Argument",
+  "behaviour_today": "Glob patterns are expanded only on Windows (via `windows_expand_args` in `main`). On other platforms, and in programmatic invocation, `*.txt` reaches the callback verbatim, and quoted patterns cannot be handled consistently.",
+  "new_behaviour": "`Argument(..., expand_glob=True)` is valid only with `nargs=-1` or `nargs=1` (otherwise TypeError at construction). After parsing, each value containing `*`, `?` or `[` is replaced by the sorted `glob.glob` matches relative to cwd. A pattern with no matches is kept literally. Values without magic characters and the dash `-` are untouched. Expansion happens before type conversion, so each match is converted individually, and the result is flattened into the final tuple.",
+  "demo_command": "cd $(mktemp -d) && touch a.txt b.txt && python -c \"import click\n@click.command()\n@click.argument('f',nargs=-1,expand_glob=True)\ndef c(f): click.echo(f)\nc.main(['*.txt','nomatch*'],standalone_mode=False)\"",
+  "target_mistake": "Dropping unmatched patterns instead of keeping them, or expanding after type conversion so Path/File conversion sees the pattern and fails.",
+  "touched_symbols": [
+   "click.core.Argument.__init__",
+   "click.core.Parameter.type_cast_value",
+   "click.core.Parameter.process_value"
+  ],
+  "id": "r7-card-14"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r7-card-14-c1e7e3876845.json"
+}

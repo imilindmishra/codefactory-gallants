@@ -1,0 +1,169 @@
+{
+ "checks": {
+  "baseline_passes": {
+   "detail": {},
+   "pass": true
+  },
+  "every_new_test_function_fails_a_stub": {
+   "detail": {},
+   "pass": true
+  },
+  "mutants_generated": {
+   "detail": {
+    "equivalent": 6,
+    "total": 70
+   },
+   "pass": true
+  },
+  "triaged_kill_rate_meets_threshold": {
+   "detail": {
+    "equivalent": 6,
+    "killed": 45,
+    "raw": 0.6429,
+    "survivors": [
+     {
+      "diff": "--- a/src/click/shell_completion.py\n+++ b/src/click/shell_completion.py\n@@ -412,3 +412,3 @@\n \n-                if param.param_type_name == \"argument\" and param.nargs > 0:\n+                if not (param.param_type_name == 'argument' and param.nargs > 0):\n                     consumed += param.nargs\n",
+      "family": "boolean_negation",
+      "id": "m034",
+      "line": 413
+     },
+     {
+      "diff": "--- a/src/click/shell_completion.py\n+++ b/src/click/shell_completion.py\n@@ -412,3 +412,3 @@\n \n-                if param.param_type_name == \"argument\" and param.nargs > 0:\n+                if param.param_type_name == 'argument' or param.nargs > 0:\n                     consumed += param.nargs\n",
+      "family": "boolean_negation",
+      "id": "m035",
+      "line": 413
+     },
+     {
+      "diff": "--- a/src/click/shell_completion.py\n+++ b/src/click/shell_completion.py\n@@ -412,3 +412,3 @@\n \n-                if param.param_type_name == \"argument\" and param.nargs > 0:\n+                if param.param_type_name != 'argument' and param.nargs > 0:\n                     consumed += param.nargs\n",
+      "family": "comparison_flip",
+      "id": "m036",
+      "line": 413
+     },
+     {
+      "diff": "--- a/src/click/shell_completion.py\n+++ b/src/click/shell_completion.py\n@@ -412,3 +412,3 @@\n \n-                if param.param_type_name == \"argument\" and param.nargs > 0:\n+                if param.param_type_name == '' and param.nargs > 0:\n                     consumed += param.nargs\n",
+      "family": "constant_swap",
+      "id": "m037",
+      "line": 413
+     },
+     {
+      "diff": "--- a/src/click/shell_completion.py\n+++ b/src/click/shell_completion.py\n@@ -412,3 +412,3 @@\n \n-                if param.param_type_name == \"argument\" and param.nargs > 0:\n+                if param.param_type_name == \"argument\" and param.nargs >= 0:\n                     consumed += param.nargs\n",
+      "family": "boundary_shift",
+      "id": "m038",
+      "line": 413
+     },
+     {
+      "diff": "--- a/src/click/shell_completion.py\n+++ b/src/click/shell_completion.py\n@@ -412,3 +412,3 @@\n \n-                if param.param_type_name == \"argument\" and param.nargs > 0:\n+                if param.param_type_name == \"argument\" and param.nargs <= 0:\n                     consumed += param.nargs\n",
+      "family": "comparison_flip",
+      "id": "m039",
+      "line": 413
+     },
+     {
+      "diff": "--- a/src/click/shell_completion.py\n+++ b/src/click/shell_completion.py\n@@ -412,3 +412,3 @@\n \n-                if param.param_type_name == \"argument\" and param.nargs > 0:\n+                if param.param_type_name == \"argument\" and param.nargs > 1:\n                     consumed += param.nargs\n",
+      "family": "constant_swap",
+      "id": "m040",
+      "line": 413
+     },
+     {
+      "diff": "--- a/src/click/shell_completion.py\n+++ b/src/click/shell_completion.py\n@@ -413,3 +413,3 @@\n                 if param.param_type_name == \"argument\" and param.nargs > 0:\n-                    consumed += param.nargs\n+                    pass\n \n",
+      "family": "statement_deletion",
+      "id": "m041",
+      "line": 414
+     },
+     {
+      "diff": "--- a/src/click/shell_completion.py\n+++ b/src/click/shell_completion.py\n@@ -417,3 +417,3 @@\n         else:\n-            return None\n+            pass\n \n",
+      "family": "statement_deletion",
+      "id": "m044",
+      "line": 418
+     },
+     {
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1322,3 +1322,3 @@\n         if not 0 <= index < len(self.types):\n-            return []\n+            return None\n \n",
+      "family": "return_replacement",
+      "id": "m052",
+      "line": 1323
+     },
+     {
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1322,3 +1322,3 @@\n         if not 0 <= index < len(self.types):\n-            return []\n+            pass\n \n",
+      "family": "statement_deletion",
+      "id": "m053",
+      "line": 1323
+     },
+     {
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1337,3 +1337,3 @@\n         \"\"\"\n-        return self._shell_complete_at(ctx, param, incomplete, 0)\n+        return None\n \n",
+      "family": "return_replacement",
+      "id": "m059",
+      "line": 1338
+     },
+     {
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1337,3 +1337,3 @@\n         \"\"\"\n-        return self._shell_complete_at(ctx, param, incomplete, 0)\n+        return []\n \n",
+      "family": "return_replacement",
+      "id": "m060",
+      "line": 1338
+     },
+     {
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1337,3 +1337,3 @@\n         \"\"\"\n-        return self._shell_complete_at(ctx, param, incomplete, 0)\n+        pass\n \n",
+      "family": "statement_deletion",
+      "id": "m061",
+      "line": 1338
+     },
+     {
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1337,3 +1337,3 @@\n         \"\"\"\n-        return self._shell_complete_at(ctx, param, incomplete, 0)\n+        return self._shell_complete_at(ctx, param, incomplete, 1)\n \n",
+      "family": "constant_swap",
+      "id": "m062",
+      "line": 1338
+     },
+     {
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1319,7 +1319,7 @@\n         :param incomplete: Value being completed. May be empty.\n         :param index: Zero-based position of the value being completed.\n         \"\"\"\n-        if not 0 <= index < len(self.types):\n+        if not 0 <= index <= len(self.types):\n             return []\n \n         return self.types[index].shell_complete(ctx, param, incomplete)\n",
+      "family": "semantic",
+      "id": "s001",
+      "line": 1322
+     },
+     {
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1335,7 +1335,7 @@\n         :param param: The parameter that is requesting completion.\n         :param incomplete: Value being completed. May be empty.\n         \"\"\"\n-        return self._shell_complete_at(ctx, param, incomplete, 0)\n+        return self._shell_complete_at(ctx, param, incomplete, 1)\n \n \n def _guess_type(\n",
+      "family": "semantic",
+      "id": "s003",
+      "line": 1338
+     },
+     {
+      "diff": "--- a/src/click/shell_completion.py\n+++ b/src/click/shell_completion.py\n@@ -410,7 +410,7 @@\n                 if param is obj:\n                     break\n \n-                if param.param_type_name == \"argument\" and param.nargs > 0:\n+                if param.param_type_name == \"argument\" and param.nargs > 1:\n                     consumed += param.nargs\n \n             given = max(len(ctx.args) - consumed, 0)\n",
+      "family": "semantic",
+      "id": "s006",
+      "line": 413
+     },
+     {
+      "diff": "--- a/src/click/shell_completion.py\n+++ b/src/click/shell_completion.py\n@@ -413,7 +413,7 @@\n                 if param.param_type_name == \"argument\" and param.nargs > 0:\n                     consumed += param.nargs\n \n-            given = max(len(ctx.args) - consumed, 0)\n+            given = max(len(ctx.args), 0)\n         else:\n             return None\n \n",
+      "family": "semantic",
+      "id": "s007",
+      "line": 416
+     }
+    ],
+    "total": 70,
+    "triaged": 0.7031
+   },
+   "pass": false
+  }
+ },
+ "gate": "G7",
+ "pass": false,
+ "provenance": {
+  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "generated_by": "live",
+  "inputs": {
+   "semantic/s001.py": "6b3615fe892d102c8f12a2ec855a45f9dff32d1719861e57b15ff83b6c59f85c",
+   "semantic/s002.py": "db5eaa541357837c4a8bc60e28bc796b8278b814d414067fe2646b0b48b38f16",
+   "semantic/s003.py": "9ce7d503a53a467fed9ebae466b7cd31b0995792ea4ad7a50410daad67960d1e",
+   "semantic/s004.py": "bc171fdce3d540cda55013baec8217040a801e14197a121625e8a184ec71205d",
+   "semantic/s005.py": "23e39513ece3632ba4f54c9fe71ef952769fcff6a6e8299d4d12d457c1d7cd0c",
+   "semantic/s006.py": "84c6f72ee874b9204a61616dae5311230a3bfc4a1071e52d8b9324b43e478f2d",
+   "semantic/s007.py": "9237cb10b4b3c08cbc8d3775775b38bab39cf4ace10b89be2bdbf3d782cbc591",
+   "semantic/s008.py": "8b4d94d3c63e376e31a768e2bd59e76c39a58aa1a0884f1f874efcbc486058bd",
+   "semantic/semantic.json": "05409030f20357c564d3adc3cc450ae1844a7966e8716d1ba5904ee58c2ce795"
+  },
+  "package": "per-position-shell-completion-for-click-tuple-op",
+  "package_sha256": "9653b18d086cb2d39adae48b55be1faddb05d27401e3abbf714c715e931e6f51"
+ },
+ "scores": {
+  "raw": 0.6429,
+  "triaged": 0.7031
+ }
+}

@@ -1,0 +1,116 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..2b662e2 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -337,6 +337,8 @@ class Context:
+     color: bool | None
+     show_default: bool | None
+     _close_callbacks: list[t.Callable[[], t.Any]]
++    _success_callbacks: list[t.Callable[[], t.Any]]
++    _error_callbacks: list[t.Callable[[BaseException], t.Any]]
+     _depth: int
+     _parameter_source: dict[str, ParameterSource]
+     _param_default_explicit: dict[str, bool]
+@@ -508,6 +510,8 @@ class Context:
+         self.show_default = show_default
+ 
+         self._close_callbacks = []
++        self._success_callbacks = []
++        self._error_callbacks = []
+         self._depth = 0
+         self._parameter_source = {}
+         # Tracks whether the option that currently owns each parameter slot in
+@@ -690,8 +694,62 @@ class Context:
+         """
+         return self._exit_stack.callback(f)
+ 
++    def call_on_success(self, f: t.Callable[[], t.Any]) -> t.Callable[[], t.Any]:
++        """Register a function to be called when the context tears down
++        without an exception. Raising :exc:`~click.exceptions.Exit` with
++        an exit code of ``0`` counts as success.
++
++        Callbacks are called with no arguments, in the reverse order of
++        registration, before any callbacks registered with
++        :meth:`call_on_close`. They never suppress an exception.
++
++        .. code-block:: python
++
++            @ctx.call_on_success
++            def commit():
++                transaction.commit()
++
++        :param f: The function to execute on successful teardown.
++        :return: ``f`` itself, so this can be used as a decorator.
++
++        .. versionadded:: 8.5.0
++        """
++        self._success_callbacks.append(f)
++
++        def wrapper(*args: t.Any, **kwargs: t.Any) -> t.Any:
++            return f(*args, **kwargs)
++
++        return update_wrapper(wrapper, f)
++
++    def call_on_error(
++        self, f: t.Callable[[BaseException], t.Any]
++    ) -> t.Callable[[BaseException], t.Any]:
++        """Register a function to be called when the context tears down
++        with an exception, other than a successful
++        :exc:`~click.exceptions.Exit`.
++
++        Callbacks are called with the exception instance as their only
++        argument, in the reverse order of registration, before any
++        callbacks registered with :meth:`call_on_close`. They never
++        suppress the exception, whatever they return.
++
++        .. code-block:: python
++
++            @ctx.call_on_error
++            def rollback(exc):
++                transaction.rollback()
++
++        :param f: The function to execute on failed teardown.
++        :return: ``f`` itself, so this can be used as a decorator.
++
++        .. versionadded:: 8.5.0
++        """
++        self._error_callbacks.append(f)
++        return f
++
+     def close(self) -> None:
+-        """Invoke all close callbacks registered with
++        """Invoke all success callbacks registered with
++        :meth:`call_on_success`, all close callbacks registered with
+         :meth:`call_on_close`, and exit all context managers entered
+         with :meth:`with_resource`.
+         """
+@@ -709,9 +767,26 @@ class Context:
+ 
+         :return: Whatever ``exit_stack.__exit__()`` returns.
+         """
+-        exit_result = self._exit_stack.__exit__(exc_type, exc_value, tb)
+-        # In case the context is reused, create a new exit stack.
+-        self._exit_stack = ExitStack()
++        success_callbacks = self._success_callbacks
++        error_callbacks = self._error_callbacks
++        self._success_callbacks = []
++        self._error_callbacks = []
++
++        is_success = exc_type is None or (
++            isinstance(exc_value, Exit) and exc_value.exit_code == 0
++        )
++
++        try:
++            if is_success:
++                for success_callback in reversed(success_callbacks):
++                    success_callback()
++            elif exc_value is not None:
++                for error_callback in reversed(error_callbacks):
++                    error_callback(exc_value)
++        finally:
++            exit_result = self._exit_stack.__exit__(exc_type, exc_value, tb)
++            # In case the context is reused, create a new exit stack.
++            self._exit_stack = ExitStack()
+ 
+         return exit_result
+ 

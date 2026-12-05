@@ -1,0 +1,866 @@
+{
+ "baseline": {
+  "tests/test_factory_catch_exceptions_types.py::test_r1_call_captures_matching[exact-subclass]": "passed",
+  "tests/test_factory_catch_exceptions_types.py::test_r1_call_captures_matching[multi-tuple]": "passed",
+  "tests/test_factory_catch_exceptions_types.py::test_r1_call_captures_matching[one-tuple]": "passed",
+  "tests/test_factory_catch_exceptions_types.py::test_r1_call_captures_matching[single-class]": "passed",
+  "tests/test_factory_catch_exceptions_types.py::test_r1_r2_r3_property_matches_isinstance[per-call]": "passed",
+  "tests/test_factory_catch_exceptions_types.py::test_r1_r2_r3_property_matches_isinstance[per-runner]": "passed",
+  "tests/test_factory_catch_exceptions_types.py::test_r1_subclass_is_captured_sibling_is_not": "passed",
+  "tests/test_factory_catch_exceptions_types.py::test_r2_call_propagates_non_matching[class-typeerror]": "passed",
+  "tests/test_factory_catch_exceptions_types.py::test_r2_call_propagates_non_matching[multi-runtime]": "passed",
+  "tests/test_factory_catch_exceptions_types.py::test_r2_call_propagates_non_matching[tuple-keyerror]": "passed",
+  "tests/test_factory_catch_exceptions_types.py::test_r2_propagation_and_capture_in_same_runner": "passed",
+  "tests/test_factory_catch_exceptions_types.py::test_r3_runner_level_single_class": "passed",
+  "tests/test_factory_catch_exceptions_types.py::test_r3_runner_level_subclass_match": "passed",
+  "tests/test_factory_catch_exceptions_types.py::test_r3_runner_level_tuple_used[explicit-none]": "passed",
+  "tests/test_factory_catch_exceptions_types.py::test_r3_runner_level_tuple_used[omitted]": "passed",
+  "tests/test_factory_catch_exceptions_types.py::test_r4_call_false_overrides_runner_tuple": "passed",
+  "tests/test_factory_catch_exceptions_types.py::test_r4_call_overrides_runner_false[tuple]": "passed",
+  "tests/test_factory_catch_exceptions_types.py::test_r4_call_tuple_overrides_runner_true": "passed",
+  "tests/test_factory_catch_exceptions_types.py::test_r4_call_tuple_overrides_runner_tuple": "passed",
+  "tests/test_factory_catch_exceptions_types.py::test_r5_default_captures_everything": "passed",
+  "tests/test_factory_catch_exceptions_types.py::test_r5_false_propagates_and_none_uses_runner": "passed",
+  "tests/test_factory_catch_exceptions_types.py::test_r6_click_exit_and_abort[false]": "passed",
+  "tests/test_factory_catch_exceptions_types.py::test_r6_click_exit_and_abort[tuple]": "passed",
+  "tests/test_factory_catch_exceptions_types.py::test_r6_system_exit_codes[class]": "passed",
+  "tests/test_factory_catch_exceptions_types.py::test_r6_system_exit_codes[false]": "passed",
+  "tests/test_factory_catch_exceptions_types.py::test_r6_system_exit_codes[true]": "passed",
+  "tests/test_factory_catch_exceptions_types.py::test_r6_system_exit_codes[tuple]": "passed",
+  "tests/test_factory_catch_exceptions_types.py::test_r7_cleanup_after_propagated_exception": "passed",
+  "tests/test_factory_catch_exceptions_types.py::test_r7_output_before_captured_exception": "passed"
+ },
+ "mutants": [
+  {
+   "col": 0,
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -29,5 +29,3 @@\n ExceptionInfo: t.TypeAlias = tuple[type[BaseException], BaseException, TracebackType]\n-CatchExceptions: t.TypeAlias = (\n-    \"bool | type[BaseException] | tuple[type[BaseException], ...]\"\n-)\n+pass\n \n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m001",
+   "killed": false,
+   "killed_by": [],
+   "line": 30,
+   "mutated": "pass",
+   "original": "CatchExceptions: t.TypeAlias = (\n    \"bool | type[BaseException] | tuple[type[BaseException], ...]\"\n)",
+   "path": "src/click/testing.py",
+   "stub": false
+  },
+  {
+   "col": 4,
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -30,3 +30,3 @@\n CatchExceptions: t.TypeAlias = (\n-    \"bool | type[BaseException] | tuple[type[BaseException], ...]\"\n+    ''\n )\n",
+   "equivalent": null,
+   "family": "constant_swap",
+   "id": "m002",
+   "killed": false,
+   "killed_by": [],
+   "line": 31,
+   "mutated": "''",
+   "original": "\"bool | type[BaseException] | tuple[type[BaseException], ...]\"",
+   "path": "src/click/testing.py",
+   "stub": false
+  },
+  {
+   "col": 4,
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -35,8 +35,3 @@\n def _should_catch(exc: BaseException, catch_exceptions: t.Any) -> bool:\n-    \"\"\"Decide whether ``CliRunner.invoke`` captures ``exc``.\n-\n-    A bool of ``True`` captures any :class:`Exception`, ``False`` (or\n-    :data:`None`) captures nothing, and an exception class or tuple of\n-    classes captures instances of those.\n-    \"\"\"\n+    ''\n     if catch_exceptions is None:\n",
+   "equivalent": "docstring",
+   "family": "constant_swap",
+   "id": "m003",
+   "killed": false,
+   "killed_by": [],
+   "line": 36,
+   "mutated": "''",
+   "original": "\"\"\"Decide whether ``CliRunner.invoke`` captures ``exc``.\n\n    A bool of ``True`` captures any :class:`Exception`, ``False`` (or\n    :data:`None`) captures nothing, and an exception class or tuple of\n    classes captures instances of those.\n    \"\"\"",
+   "path": "src/click/testing.py",
+   "stub": false
+  },
+  {
+   "col": 4,
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -35,8 +35,3 @@\n def _should_catch(exc: BaseException, catch_exceptions: t.Any) -> bool:\n-    \"\"\"Decide whether ``CliRunner.invoke`` captures ``exc``.\n-\n-    A bool of ``True`` captures any :class:`Exception`, ``False`` (or\n-    :data:`None`) captures nothing, and an exception class or tuple of\n-    classes captures instances of those.\n-    \"\"\"\n+    pass\n     if catch_exceptions is None:\n",
+   "equivalent": "docstring",
+   "family": "statement_deletion",
+   "id": "m004",
+   "killed": false,
+   "killed_by": [],
+   "line": 36,
+   "mutated": "pass",
+   "original": "\"\"\"Decide whether ``CliRunner.invoke`` captures ``exc``.\n\n    A bool of ``True`` captures any :class:`Exception`, ``False`` (or\n    :data:`None`) captures nothing, and an exception class or tuple of\n    classes captures instances of those.\n    \"\"\"",
+   "path": "src/click/testing.py",
+   "stub": true
+  },
+  {
+   "col": 4,
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -41,3 +41,3 @@\n     \"\"\"\n-    if catch_exceptions is None:\n+    if not catch_exceptions is None:\n         return False\n",
+   "equivalent": null,
+   "family": "boolean_negation",
+   "id": "m005",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_catch_exceptions_types.py::test_r1_call_captures_matching[exact-subclass]",
+    "tests/test_factory_catch_exceptions_types.py::test_r1_call_captures_matching[multi-tuple]",
+    "tests/test_factory_catch_exceptions_types.py::test_r1_call_captures_matching[one-tuple]",
+    "tests/test_factory_catch_exceptions_types.py::test_r1_call_captures_matching[single-class]",
+    "tests/test_factory_catch_exceptions_types.py::test_r1_r2_r3_property_matches_isinstance[per-call]",
+    "tests/test_factory_catch_exceptions_types.py::test_r1_r2_r3_property_matches_isinstance[per-runner]",
+    "tests/test_factory_catch_exceptions_types.py::test_r1_subclass_is_captured_sibling_is_not",
+    "tests/test_factory_catch_exceptions_types.py::test_r2_call_propagates_non_matching[class-typeerror]",
+    "tests/test_factory_catch_exceptions_types.py::test_r2_call_propagates_non_matching[multi-runtime]",
+    "tests/test_factory_catch_exceptions_types.py::test_r2_call_propagates_non_matching[tuple-keyerror]",
+    "tests/test_factory_catch_exceptions_types.py::test_r2_propagation_and_capture_in_same_runner",
+    "tests/test_factory_catch_exceptions_types.py::test_r3_runner_level_single_class",
+    "tests/test_factory_catch_exceptions_types.py::test_r3_runner_level_subclass_match",
+    "tests/test_factory_catch_exceptions_types.py::test_r3_runner_level_tuple_used[explicit-none]",
+    "tests/test_factory_catch_exceptions_types.py::test_r3_runner_level_tuple_used[omitted]",
+    "tests/test_factory_catch_exceptions_types.py::test_r4_call_false_overrides_runner_tuple",
+    "tests/test_factory_catch_exceptions_types.py::test_r4_call_overrides_runner_false[tuple]",
+    "tests/test_factory_catch_exceptions_types.py::test_r4_call_tuple_overrides_runner_true",
+    "tests/test_factory_catch_exceptions_types.py::test_r4_call_tuple_overrides_runner_tuple",
+    "tests/test_factory_catch_exceptions_types.py::test_r5_default_captures_everything",
+    "tests/test_factory_catch_exceptions_types.py::test_r5_false_propagates_and_none_uses_runner",
+    "tests/test_factory_catch_exceptions_types.py::test_r7_output_before_captured_exception"
+   ],
+   "line": 42,
+   "mutated": "not catch_exceptions is None",
+   "original": "catch_exceptions is None",
+   "path": "src/click/testing.py",
+   "stub": false
+  },
+  {
+   "col": 7,
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -41,3 +41,3 @@\n     \"\"\"\n-    if catch_exceptions is None:\n+    if catch_exceptions is not None:\n         return False\n",
+   "equivalent": null,
+   "family": "comparison_flip",
+   "id": "m006",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_catch_exceptions_types.py::test_r1_call_captures_matching[exact-subclass]",
+    "tests/test_factory_catch_exceptions_types.py::test_r1_call_captures_matching[multi-tuple]",
+    "tests/test_factory_catch_exceptions_types.py::test_r1_call_captures_matching[one-tuple]",
+    "tests/test_factory_catch_exceptions_types.py::test_r1_call_captures_matching[single-class]",
+    "tests/test_factory_catch_exceptions_types.py::test_r1_r2_r3_property_matches_isinstance[per-call]",
+    "tests/test_factory_catch_exceptions_types.py::test_r1_r2_r3_property_matches_isinstance[per-runner]",
+    "tests/test_factory_catch_exceptions_types.py::test_r1_subclass_is_captured_sibling_is_not",
+    "tests/test_factory_catch_exceptions_types.py::test_r2_call_propagates_non_matching[class-typeerror]",
+    "tests/test_factory_catch_exceptions_types.py::test_r2_call_propagates_non_matching[multi-runtime]",
+    "tests/test_factory_catch_exceptions_types.py::test_r2_call_propagates_non_matching[tuple-keyerror]",
+    "tests/test_factory_catch_exceptions_types.py::test_r2_propagation_and_capture_in_same_runner",
+    "tests/test_factory_catch_exceptions_types.py::test_r3_runner_level_single_class",
+    "tests/test_factory_catch_exceptions_types.py::test_r3_runner_level_subclass_match",
+    "tests/test_factory_catch_exceptions_types.py::test_r3_runner_level_tuple_used[explicit-none]",
+    "tests/test_factory_catch_exceptions_types.py::test_r3_runner_level_tuple_used[omitted]",
+    "tests/test_factory_catch_exceptions_types.py::test_r4_call_false_overrides_runner_tuple",
+    "tests/test_factory_catch_exceptions_types.py::test_r4_call_overrides_runner_false[tuple]",
+    "tests/test_factory_catch_exceptions_types.py::test_r4_call_tuple_overrides_runner_true",
+    "tests/test_factory_catch_exceptions_types.py::test_r4_call_tuple_overrides_runner_tuple",
+    "tests/test_factory_catch_exceptions_types.py::test_r5_default_captures_everything",
+    "tests/test_factory_catch_exceptions_types.py::test_r5_false_propagates_and_none_uses_runner",
+    "tests/test_factory_catch_exceptions_types.py::test_r7_output_before_captured_exception"
+   ],
+   "line": 42,
+   "mutated": "catch_exceptions is not None",
+   "original": "catch_exceptions is None",
+   "path": "src/click/testing.py",
+   "stub": false
+  },
+  {
+   "col": 8,
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -42,3 +42,3 @@\n     if catch_exceptions is None:\n-        return False\n+        return None\n \n",
+   "equivalent": null,
+   "family": "return_replacement",
+   "id": "m007",
+   "killed": false,
+   "killed_by": [],
+   "line": 43,
+   "mutated": "return None",
+   "original": "return False",
+   "path": "src/click/testing.py",
+   "stub": false
+  },
+  {
+   "col": 8,
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -42,3 +42,3 @@\n     if catch_exceptions is None:\n-        return False\n+        pass\n \n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m008",
+   "killed": false,
+   "killed_by": [],
+   "line": 43,
+   "mutated": "pass",
+   "original": "return False",
+   "path": "src/click/testing.py",
+   "stub": false
+  },
+  {
+   "col": 15,
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -42,3 +42,3 @@\n     if catch_exceptions is None:\n-        return False\n+        return True\n \n",
+   "equivalent": null,
+   "family": "constant_swap",
+   "id": "m009",
+   "killed": false,
+   "killed_by": [],
+   "line": 43,
+   "mutated": "True",
+   "original": "False",
+   "path": "src/click/testing.py",
+   "stub": false
+  },
+  {
+   "col": 4,
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -44,3 +44,3 @@\n \n-    if isinstance(catch_exceptions, bool):\n+    if not isinstance(catch_exceptions, bool):\n         return catch_exceptions and isinstance(exc, Exception)\n",
+   "equivalent": null,
+   "family": "boolean_negation",
+   "id": "m010",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_catch_exceptions_types.py::test_r1_call_captures_matching[exact-subclass]",
+    "tests/test_factory_catch_exceptions_types.py::test_r1_call_captures_matching[multi-tuple]",
+    "tests/test_factory_catch_exceptions_types.py::test_r1_call_captures_matching[one-tuple]",
+    "tests/test_factory_catch_exceptions_types.py::test_r1_call_captures_matching[single-class]",
+    "tests/test_factory_catch_exceptions_types.py::test_r1_r2_r3_property_matches_isinstance[per-call]",
+    "tests/test_factory_catch_exceptions_types.py::test_r1_r2_r3_property_matches_isinstance[per-runner]",
+    "tests/test_factory_catch_exceptions_types.py::test_r1_subclass_is_captured_sibling_is_not",
+    "tests/test_factory_catch_exceptions_types.py::test_r2_call_propagates_non_matching[class-typeerror]",
+    "tests/test_factory_catch_exceptions_types.py::test_r2_call_propagates_non_matching[multi-runtime]",
+    "tests/test_factory_catch_exceptions_types.py::test_r2_call_propagates_non_matching[tuple-keyerror]",
+    "tests/test_factory_catch_exceptions_types.py::test_r2_propagation_and_capture_in_same_runner",
+    "tests/test_factory_catch_exceptions_types.py::test_r3_runner_level_single_class",
+    "tests/test_factory_catch_exceptions_types.py::test_r3_runner_level_subclass_match",
+    "tests/test_factory_catch_exceptions_types.py::test_r3_runner_level_tuple_used[explicit-none]",
+    "tests/test_factory_catch_exceptions_types.py::test_r3_runner_level_tuple_used[omitted]",
+    "tests/test_factory_catch_exceptions_types.py::test_r4_call_false_overrides_runner_tuple",
+    "tests/test_factory_catch_exceptions_types.py::test_r4_call_overrides_runner_false[tuple]",
+    "tests/test_factory_catch_exceptions_types.py::test_r4_call_tuple_overrides_runner_true",
+    "tests/test_factory_catch_exceptions_types.py::test_r4_call_tuple_overrides_runner_tuple",
+    "tests/test_factory_catch_exceptions_types.py::test_r5_default_captures_everything",
+    "tests/test_factory_catch_exceptions_types.py::test_r5_false_propagates_and_none_uses_runner",
+    "tests/test_factory_catch_exceptions_types.py::test_r7_cleanup_after_propagated_exception"
+   ],
+   "line": 45,
+   "mutated": "not isinstance(catch_exceptions, bool)",
+   "original": "isinstance(catch_exceptions, bool)",
+   "path": "src/click/testing.py",
+   "stub": false
+  },
+  {
+   "col": 8,
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -45,3 +45,3 @@\n     if isinstance(catch_exceptions, bool):\n-        return catch_exceptions and isinstance(exc, Exception)\n+        return False\n \n",
+   "equivalent": null,
+   "family": "return_replacement",
+   "id": "m011",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_catch_exceptions_types.py::test_r4_call_tuple_overrides_runner_true",
+    "tests/test_factory_catch_exceptions_types.py::test_r5_default_captures_everything",
+    "tests/test_factory_catch_exceptions_types.py::test_r5_false_propagates_and_none_uses_runner"
+   ],
+   "line": 46,
+   "mutated": "return False",
+   "original": "return catch_exceptions and isinstance(exc, Exception)",
+   "path": "src/click/testing.py",
+   "stub": true
+  },
+  {
+   "col": 8,
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -45,3 +45,3 @@\n     if isinstance(catch_exceptions, bool):\n-        return catch_exceptions and isinstance(exc, Exception)\n+        return None\n \n",
+   "equivalent": null,
+   "family": "return_replacement",
+   "id": "m012",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_catch_exceptions_types.py::test_r4_call_tuple_overrides_runner_true",
+    "tests/test_factory_catch_exceptions_types.py::test_r5_default_captures_everything",
+    "tests/test_factory_catch_exceptions_types.py::test_r5_false_propagates_and_none_uses_runner"
+   ],
+   "line": 46,
+   "mutated": "return None",
+   "original": "return catch_exceptions and isinstance(exc, Exception)",
+   "path": "src/click/testing.py",
+   "stub": false
+  },
+  {
+   "col": 8,
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -45,3 +45,3 @@\n     if isinstance(catch_exceptions, bool):\n-        return catch_exceptions and isinstance(exc, Exception)\n+        pass\n \n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m013",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_catch_exceptions_types.py::test_r4_call_false_overrides_runner_tuple",
+    "tests/test_factory_catch_exceptions_types.py::test_r4_call_tuple_overrides_runner_true",
+    "tests/test_factory_catch_exceptions_types.py::test_r5_default_captures_everything",
+    "tests/test_factory_catch_exceptions_types.py::test_r5_false_propagates_and_none_uses_runner",
+    "tests/test_factory_catch_exceptions_types.py::test_r7_cleanup_after_propagated_exception"
+   ],
+   "line": 46,
+   "mutated": "pass",
+   "original": "return catch_exceptions and isinstance(exc, Exception)",
+   "path": "src/click/testing.py",
+   "stub": false
+  },
+  {
+   "col": 15,
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -45,3 +45,3 @@\n     if isinstance(catch_exceptions, bool):\n-        return catch_exceptions and isinstance(exc, Exception)\n+        return catch_exceptions or isinstance(exc, Exception)\n \n",
+   "equivalent": null,
+   "family": "boolean_negation",
+   "id": "m014",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_catch_exceptions_types.py::test_r4_call_false_overrides_runner_tuple",
+    "tests/test_factory_catch_exceptions_types.py::test_r5_false_propagates_and_none_uses_runner",
+    "tests/test_factory_catch_exceptions_types.py::test_r7_cleanup_after_propagated_exception"
+   ],
+   "line": 46,
+   "mutated": "catch_exceptions or isinstance(exc, Exception)",
+   "original": "catch_exceptions and isinstance(exc, Exception)",
+   "path": "src/click/testing.py",
+   "stub": false
+  },
+  {
+   "col": 4,
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -47,3 +47,3 @@\n \n-    return isinstance(exc, catch_exceptions)\n+    return False\n \n",
+   "equivalent": null,
+   "family": "return_replacement",
+   "id": "m015",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_catch_exceptions_types.py::test_r1_call_captures_matching[exact-subclass]",
+    "tests/test_factory_catch_exceptions_types.py::test_r1_call_captures_matching[multi-tuple]",
+    "tests/test_factory_catch_exceptions_types.py::test_r1_call_captures_matching[one-tuple]",
+    "tests/test_factory_catch_exceptions_types.py::test_r1_call_captures_matching[single-class]",
+    "tests/test_factory_catch_exceptions_types.py::test_r1_r2_r3_property_matches_isinstance[per-call]",
+    "tests/test_factory_catch_exceptions_types.py::test_r1_r2_r3_property_matches_isinstance[per-runner]",
+    "tests/test_factory_catch_exceptions_types.py::test_r1_subclass_is_captured_sibling_is_not",
+    "tests/test_factory_catch_exceptions_types.py::test_r2_call_propagates_non_matching[class-typeerror]",
+    "tests/test_factory_catch_exceptions_types.py::test_r2_call_propagates_non_matching[multi-runtime]",
+    "tests/test_factory_catch_exceptions_types.py::test_r2_call_propagates_non_matching[tuple-keyerror]",
+    "tests/test_factory_catch_exceptions_types.py::test_r2_propagation_and_capture_in_same_runner",
+    "tests/test_factory_catch_exceptions_types.py::test_r3_runner_level_single_class",
+    "tests/test_factory_catch_exceptions_types.py::test_r3_runner_level_subclass_match",
+    "tests/test_factory_catch_exceptions_types.py::test_r3_runner_level_tuple_used[explicit-none]",
+    "tests/test_factory_catch_exceptions_types.py::test_r3_runner_level_tuple_used[omitted]",
+    "tests/test_factory_catch_exceptions_types.py::test_r4_call_false_overrides_runner_tuple",
+    "tests/test_factory_catch_exceptions_types.py::test_r4_call_overrides_runner_false[tuple]",
+    "tests/test_factory_catch_exceptions_types.py::test_r4_call_tuple_overrides_runner_tuple",
+    "tests/test_factory_catch_exceptions_types.py::test_r7_output_before_captured_exception"
+   ],
+   "line": 48,
+   "mutated": "return False",
+   "original": "return isinstance(exc, catch_exceptions)",
+   "path": "src/click/testing.py",
+   "stub": true
+  },
+  {
+   "col": 4,
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -47,3 +47,3 @@\n \n-    return isinstance(exc, catch_exceptions)\n+    return None\n \n",
+   "equivalent": null,
+   "family": "return_replacement",
+   "id": "m016",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_catch_exceptions_types.py::test_r1_call_captures_matching[exact-subclass]",
+    "tests/test_factory_catch_exceptions_types.py::test_r1_call_captures_matching[multi-tuple]",
+    "tests/test_factory_catch_exceptions_types.py::test_r1_call_captures_matching[one-tuple]",
+    "tests/test_factory_catch_exceptions_types.py::test_r1_call_captures_matching[single-class]",
+    "tests/test_factory_catch_exceptions_types.py::test_r1_r2_r3_property_matches_isinstance[per-call]",
+    "tests/test_factory_catch_exceptions_types.py::test_r1_r2_r3_property_matches_isinstance[per-runner]",
+    "tests/test_factory_catch_exceptions_types.py::test_r1_subclass_is_captured_sibling_is_not",
+    "tests/test_factory_catch_exceptions_types.py::test_r2_call_propagates_non_matching[class-typeerror]",
+    "tests/test_factory_catch_exceptions_types.py::test_r2_call_propagates_non_matching[multi-runtime]",
+    "tests/test_factory_catch_exceptions_types.py::test_r2_call_propagates_non_matching[tuple-keyerror]",
+    "tests/test_factory_catch_exceptions_types.py::test_r2_propagation_and_capture_in_same_runner",
+    "tests/test_factory_catch_exceptions_types.py::test_r3_runner_level_single_class",
+    "tests/test_factory_catch_exceptions_types.py::test_r3_runner_level_subclass_match",
+    "tests/test_factory_catch_exceptions_types.py::test_r3_runner_level_tuple_used[explicit-none]",
+    "tests/test_factory_catch_exceptions_types.py::test_r3_runner_level_tuple_used[omitted]",
+    "tests/test_factory_catch_exceptions_types.py::test_r4_call_false_overrides_runner_tuple",
+    "tests/test_factory_catch_exceptions_types.py::test_r4_call_overrides_runner_false[tuple]",
+    "tests/test_factory_catch_exceptions_types.py::test_r4_call_tuple_overrides_runner_tuple",
+    "tests/test_factory_catch_exceptions_types.py::test_r7_output_before_captured_exception"
+   ],
+   "line": 48,
+   "mutated": "return None",
+   "original": "return isinstance(exc, catch_exceptions)",
+   "path": "src/click/testing.py",
+   "stub": false
+  },
+  {
+   "col": 4,
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -47,3 +47,3 @@\n \n-    return isinstance(exc, catch_exceptions)\n+    pass\n \n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m017",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_catch_exceptions_types.py::test_r1_call_captures_matching[exact-subclass]",
+    "tests/test_factory_catch_exceptions_types.py::test_r1_call_captures_matching[multi-tuple]",
+    "tests/test_factory_catch_exceptions_types.py::test_r1_call_captures_matching[one-tuple]",
+    "tests/test_factory_catch_exceptions_types.py::test_r1_call_captures_matching[single-class]",
+    "tests/test_factory_catch_exceptions_types.py::test_r1_r2_r3_property_matches_isinstance[per-call]",
+    "tests/test_factory_catch_exceptions_types.py::test_r1_r2_r3_property_matches_isinstance[per-runner]",
+    "tests/test_factory_catch_exceptions_types.py::test_r1_subclass_is_captured_sibling_is_not",
+    "tests/test_factory_catch_exceptions_types.py::test_r2_call_propagates_non_matching[class-typeerror]",
+    "tests/test_factory_catch_exceptions_types.py::test_r2_call_propagates_non_matching[multi-runtime]",
+    "tests/test_factory_catch_exceptions_types.py::test_r2_call_propagates_non_matching[tuple-keyerror]",
+    "tests/test_factory_catch_exceptions_types.py::test_r2_propagation_and_capture_in_same_runner",
+    "tests/test_factory_catch_exceptions_types.py::test_r3_runner_level_single_class",
+    "tests/test_factory_catch_exceptions_types.py::test_r3_runner_level_subclass_match",
+    "tests/test_factory_catch_exceptions_types.py::test_r3_runner_level_tuple_used[explicit-none]",
+    "tests/test_factory_catch_exceptions_types.py::test_r3_runner_level_tuple_used[omitted]",
+    "tests/test_factory_catch_exceptions_types.py::test_r4_call_false_overrides_runner_tuple",
+    "tests/test_factory_catch_exceptions_types.py::test_r4_call_overrides_runner_false[tuple]",
+    "tests/test_factory_catch_exceptions_types.py::test_r4_call_tuple_overrides_runner_tuple",
+    "tests/test_factory_catch_exceptions_types.py::test_r7_output_before_captured_exception"
+   ],
+   "line": 48,
+   "mutated": "pass",
+   "original": "return isinstance(exc, catch_exceptions)",
+   "path": "src/click/testing.py",
+   "stub": false
+  },
+  {
+   "col": 4,
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -381,3 +381,3 @@\n     echo_stdin: bool\n-    catch_exceptions: bool | type[BaseException] | tuple[type[BaseException], ...]\n+    pass\n     capture: CaptureMode\n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m018",
+   "killed": false,
+   "killed_by": [],
+   "line": 382,
+   "mutated": "pass",
+   "original": "catch_exceptions: bool | type[BaseException] | tuple[type[BaseException], ...]",
+   "path": "src/click/testing.py",
+   "stub": false
+  },
+  {
+   "col": 44,
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -391,3 +391,3 @@\n         | type[BaseException]\n-        | tuple[type[BaseException], ...] = True,\n+        | tuple[type[BaseException], ...] = False,\n         capture: CaptureMode = \"sys\",\n",
+   "equivalent": null,
+   "family": "constant_swap",
+   "id": "m019",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_catch_exceptions_types.py::test_r5_default_captures_everything"
+   ],
+   "line": 392,
+   "mutated": "False",
+   "original": "True",
+   "path": "src/click/testing.py",
+   "stub": false
+  },
+  {
+   "col": 16,
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -743,3 +743,3 @@\n             except BaseException as e:\n-                if not _should_catch(e, catch_exceptions):\n+                if not not _should_catch(e, catch_exceptions):\n                     raise\n",
+   "equivalent": null,
+   "family": "boolean_negation",
+   "id": "m020",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_catch_exceptions_types.py::test_r1_call_captures_matching[exact-subclass]",
+    "tests/test_factory_catch_exceptions_types.py::test_r1_call_captures_matching[multi-tuple]",
+    "tests/test_factory_catch_exceptions_types.py::test_r1_call_captures_matching[one-tuple]",
+    "tests/test_factory_catch_exceptions_types.py::test_r1_call_captures_matching[single-class]",
+    "tests/test_factory_catch_exceptions_types.py::test_r1_r2_r3_property_matches_isinstance[per-call]",
+    "tests/test_factory_catch_exceptions_types.py::test_r1_r2_r3_property_matches_isinstance[per-runner]",
+    "tests/test_factory_catch_exceptions_types.py::test_r1_subclass_is_captured_sibling_is_not",
+    "tests/test_factory_catch_exceptions_types.py::test_r2_call_propagates_non_matching[class-typeerror]",
+    "tests/test_factory_catch_exceptions_types.py::test_r2_call_propagates_non_matching[multi-runtime]",
+    "tests/test_factory_catch_exceptions_types.py::test_r2_call_propagates_non_matching[tuple-keyerror]",
+    "tests/test_factory_catch_exceptions_types.py::test_r2_propagation_and_capture_in_same_runner",
+    "tests/test_factory_catch_exceptions_types.py::test_r3_runner_level_single_class",
+    "tests/test_factory_catch_exceptions_types.py::test_r3_runner_level_subclass_match",
+    "tests/test_factory_catch_exceptions_types.py::test_r3_runner_level_tuple_used[explicit-none]",
+    "tests/test_factory_catch_exceptions_types.py::test_r3_runner_level_tuple_used[omitted]",
+    "tests/test_factory_catch_exceptions_types.py::test_r4_call_false_overrides_runner_tuple",
+    "tests/test_factory_catch_exceptions_types.py::test_r4_call_overrides_runner_false[tuple]",
+    "tests/test_factory_catch_exceptions_types.py::test_r4_call_tuple_overrides_runner_true",
+    "tests/test_factory_catch_exceptions_types.py::test_r4_call_tuple_overrides_runner_tuple",
+    "tests/test_factory_catch_exceptions_types.py::test_r5_default_captures_everything",
+    "tests/test_factory_catch_exceptions_types.py::test_r5_false_propagates_and_none_uses_runner",
+    "tests/test_factory_catch_exceptions_types.py::test_r7_cleanup_after_propagated_exception",
+    "tests/test_factory_catch_exceptions_types.py::test_r7_output_before_captured_exception"
+   ],
+   "line": 744,
+   "mutated": "not not _should_catch(e, catch_exceptions)",
+   "original": "not _should_catch(e, catch_exceptions)",
+   "path": "src/click/testing.py",
+   "stub": false
+  },
+  {
+   "col": 19,
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -743,3 +743,3 @@\n             except BaseException as e:\n-                if not _should_catch(e, catch_exceptions):\n+                if _should_catch(e, catch_exceptions):\n                     raise\n",
+   "equivalent": null,
+   "family": "boolean_negation",
+   "id": "m021",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_catch_exceptions_types.py::test_r1_call_captures_matching[exact-subclass]",
+    "tests/test_factory_catch_exceptions_types.py::test_r1_call_captures_matching[multi-tuple]",
+    "tests/test_factory_catch_exceptions_types.py::test_r1_call_captures_matching[one-tuple]",
+    "tests/test_factory_catch_exceptions_types.py::test_r1_call_captures_matching[single-class]",
+    "tests/test_factory_catch_exceptions_types.py::test_r1_r2_r3_property_matches_isinstance[per-call]",
+    "tests/test_factory_catch_exceptions_types.py::test_r1_r2_r3_property_matches_isinstance[per-runner]",
+    "tests/test_factory_catch_exceptions_types.py::test_r1_subclass_is_captured_sibling_is_not",
+    "tests/test_factory_catch_exceptions_types.py::test_r2_call_propagates_non_matching[class-typeerror]",
+    "tests/test_factory_catch_exceptions_types.py::test_r2_call_propagates_non_matching[multi-runtime]",
+    "tests/test_factory_catch_exceptions_types.py::test_r2_call_propagates_non_matching[tuple-keyerror]",
+    "tests/test_factory_catch_exceptions_types.py::test_r2_propagation_and_capture_in_same_runner",
+    "tests/test_factory_catch_exceptions_types.py::test_r3_runner_level_single_class",
+    "tests/test_factory_catch_exceptions_types.py::test_r3_runner_level_subclass_match",
+    "tests/test_factory_catch_exceptions_types.py::test_r3_runner_level_tuple_used[explicit-none]",
+    "tests/test_factory_catch_exceptions_types.py::test_r3_runner_level_tuple_used[omitted]",
+    "tests/test_factory_catch_exceptions_types.py::test_r4_call_false_overrides_runner_tuple",
+    "tests/test_factory_catch_exceptions_types.py::test_r4_call_overrides_runner_false[tuple]",
+    "tests/test_factory_catch_exceptions_types.py::test_r4_call_tuple_overrides_runner_true",
+    "tests/test_factory_catch_exceptions_types.py::test_r4_call_tuple_overrides_runner_tuple",
+    "tests/test_factory_catch_exceptions_types.py::test_r5_default_captures_everything",
+    "tests/test_factory_catch_exceptions_types.py::test_r5_false_propagates_and_none_uses_runner",
+    "tests/test_factory_catch_exceptions_types.py::test_r7_cleanup_after_propagated_exception",
+    "tests/test_factory_catch_exceptions_types.py::test_r7_output_before_captured_exception"
+   ],
+   "line": 744,
+   "mutated": "_should_catch(e, catch_exceptions)",
+   "original": "not _should_catch(e, catch_exceptions)",
+   "path": "src/click/testing.py",
+   "stub": false
+  },
+  {
+   "description": "Bool True captures any BaseException (not just Exception), e.g. KeyboardInterrupt",
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -43,7 +43,7 @@\n         return False\n \n     if isinstance(catch_exceptions, bool):\n-        return catch_exceptions and isinstance(exc, Exception)\n+        return catch_exceptions\n \n     return isinstance(exc, catch_exceptions)\n \n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s001",
+   "killed": false,
+   "killed_by": [],
+   "line": 46,
+   "mutated": "return catch_exceptions",
+   "original": "return catch_exceptions and isinstance(exc, Exception)",
+   "path": "src/click/testing.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "f71499e08bebff41e24005f362c4267ead3643172f8e6dc405e45808323e3e6a",
+     "triage_b": "c3fc3d8d45e5cb53a4cd2f0605158a46f47b24bae8051311bd94b69285ca9b32"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "The original check `catch_exceptions and isinstance(exc, Exception)` stops a bool `True` from capturing non-`Exception` BaseExceptions, and the mutant drops that check; so a command raising `KeyboardInterrupt` with the default `catch_exceptions=True` propagates in the original but is captured with exit code 1 in the mutant."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant makes the bool branch return `catch_exceptions` without the `isinstance(exc, Exception)` check, so with `catch_exceptions=True` a command raising a non-`Exception` BaseException such as `KeyboardInterrupt` would be captured into `Result.exception` with exit code 1, whereas the original propagates it out of `invoke`."
+     }
+    }
+   }
+  },
+  {
+   "description": "Class/tuple catch_exceptions are inverted: captures only non-matching exceptions",
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -45,7 +45,7 @@\n     if isinstance(catch_exceptions, bool):\n         return catch_exceptions and isinstance(exc, Exception)\n \n-    return isinstance(exc, catch_exceptions)\n+    return not isinstance(exc, catch_exceptions)\n \n \n class EchoingStdin:\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s002",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_catch_exceptions_types.py::test_r1_call_captures_matching[exact-subclass]",
+    "tests/test_factory_catch_exceptions_types.py::test_r1_call_captures_matching[multi-tuple]",
+    "tests/test_factory_catch_exceptions_types.py::test_r1_call_captures_matching[one-tuple]",
+    "tests/test_factory_catch_exceptions_types.py::test_r1_call_captures_matching[single-class]",
+    "tests/test_factory_catch_exceptions_types.py::test_r1_r2_r3_property_matches_isinstance[per-call]",
+    "tests/test_factory_catch_exceptions_types.py::test_r1_r2_r3_property_matches_isinstance[per-runner]",
+    "tests/test_factory_catch_exceptions_types.py::test_r1_subclass_is_captured_sibling_is_not",
+    "tests/test_factory_catch_exceptions_types.py::test_r2_call_propagates_non_matching[class-typeerror]",
+    "tests/test_factory_catch_exceptions_types.py::test_r2_call_propagates_non_matching[multi-runtime]",
+    "tests/test_factory_catch_exceptions_types.py::test_r2_call_propagates_non_matching[tuple-keyerror]",
+    "tests/test_factory_catch_exceptions_types.py::test_r2_propagation_and_capture_in_same_runner",
+    "tests/test_factory_catch_exceptions_types.py::test_r3_runner_level_single_class",
+    "tests/test_factory_catch_exceptions_types.py::test_r3_runner_level_subclass_match",
+    "tests/test_factory_catch_exceptions_types.py::test_r3_runner_level_tuple_used[explicit-none]",
+    "tests/test_factory_catch_exceptions_types.py::test_r3_runner_level_tuple_used[omitted]",
+    "tests/test_factory_catch_exceptions_types.py::test_r4_call_false_overrides_runner_tuple",
+    "tests/test_factory_catch_exceptions_types.py::test_r4_call_overrides_runner_false[tuple]",
+    "tests/test_factory_catch_exceptions_types.py::test_r4_call_tuple_overrides_runner_true",
+    "tests/test_factory_catch_exceptions_types.py::test_r4_call_tuple_overrides_runner_tuple",
+    "tests/test_factory_catch_exceptions_types.py::test_r7_output_before_captured_exception"
+   ],
+   "line": 48,
+   "mutated": "return not isinstance(exc, catch_exceptions)",
+   "original": "return isinstance(exc, catch_exceptions)",
+   "path": "src/click/testing.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "fcb14e2d8c16eaaf6f2a9968cbd1e61af3bc034dd1efdaeac151c29aa1fead30",
+     "triage_b": "9cd1e3f41e169f57eaff35ccb28a7fd0642666fb7bcf040b304fc3e1ffd07c4f"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "With catch_exceptions=(ValueError,), a command raising ValueError is captured in the original, but the mutant makes invoke raise it, and a KeyError is captured instead of propagating."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "With catch_exceptions=(ValueError,) and a command raising KeyError, the original propagates the KeyError out of invoke, but the mutant inverts the class/tuple check and captures it into Result.exception with exit code 1."
+     }
+    }
+   }
+  },
+  {
+   "description": "Invoke-level override uses runner value whenever runner value is truthy (invoke value ignored)",
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -685,7 +685,7 @@\n             traceback if available.\n         \"\"\"\n         exc_info = None\n-        if catch_exceptions is None:\n+        if catch_exceptions is None or self.catch_exceptions:\n             catch_exceptions = self.catch_exceptions\n \n         # Set up fd capture before isolation replaces sys.stdout and sys.stderr.\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s003",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_catch_exceptions_types.py::test_r1_call_captures_matching[exact-subclass]",
+    "tests/test_factory_catch_exceptions_types.py::test_r1_call_captures_matching[multi-tuple]",
+    "tests/test_factory_catch_exceptions_types.py::test_r1_call_captures_matching[one-tuple]",
+    "tests/test_factory_catch_exceptions_types.py::test_r1_call_captures_matching[single-class]",
+    "tests/test_factory_catch_exceptions_types.py::test_r1_r2_r3_property_matches_isinstance[per-call]",
+    "tests/test_factory_catch_exceptions_types.py::test_r1_subclass_is_captured_sibling_is_not",
+    "tests/test_factory_catch_exceptions_types.py::test_r2_call_propagates_non_matching[class-typeerror]",
+    "tests/test_factory_catch_exceptions_types.py::test_r2_call_propagates_non_matching[multi-runtime]",
+    "tests/test_factory_catch_exceptions_types.py::test_r2_call_propagates_non_matching[tuple-keyerror]",
+    "tests/test_factory_catch_exceptions_types.py::test_r2_propagation_and_capture_in_same_runner",
+    "tests/test_factory_catch_exceptions_types.py::test_r4_call_false_overrides_runner_tuple",
+    "tests/test_factory_catch_exceptions_types.py::test_r4_call_tuple_overrides_runner_true",
+    "tests/test_factory_catch_exceptions_types.py::test_r4_call_tuple_overrides_runner_tuple",
+    "tests/test_factory_catch_exceptions_types.py::test_r5_false_propagates_and_none_uses_runner"
+   ],
+   "line": 688,
+   "mutated": "if catch_exceptions is None or self.catch_exceptions:",
+   "original": "if catch_exceptions is None:",
+   "path": "src/click/testing.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "4524af84bd574737139d17bd3b35e07076486d9f5dc14f6375cbd3b40fcb5700",
+     "triage_b": "4d0e4d262d1778a0b4cd4d87477e45e0aec6219580db438267543be97a79acc3"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "With the default runner (catch_exceptions=True), `invoke(cmd, catch_exceptions=False)` on a command raising ValueError should propagate the ValueError, but the mutant replaces the invoke value with the runner's True and captures it instead, breaking the invoke-level override in R4 and R5."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "With a default `CliRunner()` (runner `catch_exceptions=True`), the mutant overwrites an explicit invoke-level value: `invoke(cmd, catch_exceptions=False)` on a command raising `KeyError` propagates in the original but returns a `Result` with exit code 1 in the mutant, and `invoke(cmd, catch_exceptions=(ValueError,))` on a `KeyError`-raising command likewise stops propagating."
+     }
+    }
+   }
+  },
+  {
+   "description": "Falsy invoke-level value (False) is treated as unset and falls back to the runner value",
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -685,7 +685,7 @@\n             traceback if available.\n         \"\"\"\n         exc_info = None\n-        if catch_exceptions is None:\n+        if not catch_exceptions:\n             catch_exceptions = self.catch_exceptions\n \n         # Set up fd capture before isolation replaces sys.stdout and sys.stderr.\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s004",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_catch_exceptions_types.py::test_r2_propagation_and_capture_in_same_runner",
+    "tests/test_factory_catch_exceptions_types.py::test_r4_call_false_overrides_runner_tuple",
+    "tests/test_factory_catch_exceptions_types.py::test_r5_false_propagates_and_none_uses_runner"
+   ],
+   "line": 688,
+   "mutated": "if not catch_exceptions:",
+   "original": "if catch_exceptions is None:",
+   "path": "src/click/testing.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "f498bb1bef3536a94b7d3a6963edfa98266decad48e34f9f6848d1274e65b0f4",
+     "triage_b": "958b846b5e12aa85b7ef4ef6b9f6466f6268a8935f625a5b2467a07d2c0ce5da"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "With a default runner (catch_exceptions=True), `invoke(cmd, catch_exceptions=False)` on a command raising ValueError propagates the exception in the original. The mutant's `not catch_exceptions` treats False as unset, falls back to the runner's True, and returns a Result instead; an empty tuple `()` is also treated as unset."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "With a runner built as CliRunner() (default catch_exceptions=True) and invoke(cmd, catch_exceptions=False) on a command that raises ValueError, the original propagates the exception out of invoke, but the mutant treats False as 'unset' and substitutes the runner's True, so invoke returns a Result with exit_code 1 instead."
+     }
+    }
+   }
+  },
+  {
+   "description": "Captured exception does not set exc_info",
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -745,7 +745,6 @@\n                     raise\n                 exception = e\n                 exit_code = 1\n-                exc_info = sys.exc_info()\n             finally:\n                 sys.stdout.flush()\n                 sys.stderr.flush()\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s005",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_catch_exceptions_types.py::test_r1_call_captures_matching[exact-subclass]",
+    "tests/test_factory_catch_exceptions_types.py::test_r1_call_captures_matching[multi-tuple]",
+    "tests/test_factory_catch_exceptions_types.py::test_r1_call_captures_matching[one-tuple]",
+    "tests/test_factory_catch_exceptions_types.py::test_r1_call_captures_matching[single-class]",
+    "tests/test_factory_catch_exceptions_types.py::test_r3_runner_level_tuple_used[explicit-none]",
+    "tests/test_factory_catch_exceptions_types.py::test_r3_runner_level_tuple_used[omitted]",
+    "tests/test_factory_catch_exceptions_types.py::test_r5_default_captures_everything"
+   ],
+   "line": 748,
+   "mutated": "",
+   "original": "exc_info = sys.exc_info()",
+   "path": "src/click/testing.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "69b48887fd16cf8a7db5265557fcca11a7fa7e51bcfc71ba6beb266888f7b5fa",
+     "triage_b": "b34687cb77fea1f003097af327aa2f638002bd5da1f70dfdc8ecf1f0e9ca8caf"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "The mutant removes `exc_info = sys.exc_info()` from the captured-exception branch, so `Result.exc_info` stays `None`. For example, `invoke(cmd, catch_exceptions=(ValueError,))` on a command raising `ValueError` should give a populated `exc_info` (R1), but the mutant returns `None`."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant removes `exc_info = sys.exc_info()` from the capture branch, so when an exception is caught (e.g. a command raising `ValueError` under `catch_exceptions=(ValueError,)`, or any command under the default `True`), `Result.exc_info` stays `None` instead of the populated tuple that R1 requires and the original provides."
+     }
+    }
+   }
+  },
+  {
+   "description": "Captured exception gives exit code 0 instead of 1",
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -744,7 +744,7 @@\n                 if not _should_catch(e, catch_exceptions):\n                     raise\n                 exception = e\n-                exit_code = 1\n+                exit_code = 0\n                 exc_info = sys.exc_info()\n             finally:\n                 sys.stdout.flush()\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s006",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_catch_exceptions_types.py::test_r1_call_captures_matching[exact-subclass]",
+    "tests/test_factory_catch_exceptions_types.py::test_r1_call_captures_matching[multi-tuple]",
+    "tests/test_factory_catch_exceptions_types.py::test_r1_call_captures_matching[one-tuple]",
+    "tests/test_factory_catch_exceptions_types.py::test_r1_call_captures_matching[single-class]",
+    "tests/test_factory_catch_exceptions_types.py::test_r1_r2_r3_property_matches_isinstance[per-call]",
+    "tests/test_factory_catch_exceptions_types.py::test_r1_r2_r3_property_matches_isinstance[per-runner]",
+    "tests/test_factory_catch_exceptions_types.py::test_r1_subclass_is_captured_sibling_is_not",
+    "tests/test_factory_catch_exceptions_types.py::test_r2_call_propagates_non_matching[class-typeerror]",
+    "tests/test_factory_catch_exceptions_types.py::test_r2_call_propagates_non_matching[multi-runtime]",
+    "tests/test_factory_catch_exceptions_types.py::test_r2_call_propagates_non_matching[tuple-keyerror]",
+    "tests/test_factory_catch_exceptions_types.py::test_r3_runner_level_single_class",
+    "tests/test_factory_catch_exceptions_types.py::test_r3_runner_level_tuple_used[explicit-none]",
+    "tests/test_factory_catch_exceptions_types.py::test_r3_runner_level_tuple_used[omitted]",
+    "tests/test_factory_catch_exceptions_types.py::test_r4_call_false_overrides_runner_tuple",
+    "tests/test_factory_catch_exceptions_types.py::test_r4_call_overrides_runner_false[tuple]",
+    "tests/test_factory_catch_exceptions_types.py::test_r4_call_tuple_overrides_runner_true",
+    "tests/test_factory_catch_exceptions_types.py::test_r5_default_captures_everything"
+   ],
+   "line": 747,
+   "mutated": "exit_code = 0",
+   "original": "exit_code = 1",
+   "path": "src/click/testing.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "914993dfcf1813d4ca24fe84c91490caba43cc663c36175278067d35e78241a1",
+     "triage_b": "603db823901110f539c397db0c1ae92df60c3d1f4013851a271c884e8279c435"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "When a command raises a captured exception, such as `invoke(cmd, catch_exceptions=(ValueError,))` on a command raising `ValueError`, the original returns `exit_code == 1` but the mutant returns `exit_code == 0`, contradicting R1 and R5."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant sets exit_code to 0 instead of 1 when an exception is captured, so for a command raising ValueError under invoke(cmd, catch_exceptions=(ValueError,)) (or simply catch_exceptions=True), the original returns Result.exit_code == 1 while the mutant returns 0, violating R1."
+     }
+    }
+   }
+  },
+  {
+   "description": "A None catch_exceptions at the runner level is treated as catching everything instead of nothing",
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -40,7 +40,7 @@\n     classes captures instances of those.\n     \"\"\"\n     if catch_exceptions is None:\n-        return False\n+        return isinstance(exc, Exception)\n \n     if isinstance(catch_exceptions, bool):\n         return catch_exceptions and isinstance(exc, Exception)\n",
+   "equivalent": "both triage models",
+   "family": "semantic",
+   "id": "s007",
+   "killed": false,
+   "killed_by": [],
+   "line": 43,
+   "mutated": "return isinstance(exc, Exception)",
+   "original": "return False",
+   "path": "src/click/testing.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "061439d05f14a7c0b0f90a7e0f91e08d49c22f689f771583332e2a6c3dea1d46",
+     "triage_b": "fa2efb98bfab32d0dfc84c908e75c5caff29b6df79d8016881f651f98980dff1"
+    },
+    "equivalent": true,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": true,
+      "reason": "The changed `None` branch of the helper is only reachable if the runner-level `catch_exceptions` is `None`, and the instruction does not allow that (runner accepts bools, classes or tuples, and invoke-level `None` falls back to the runner's value). This assumes `invoke` resolves `None` before calling the helper; the diff does not show that code."
+     },
+     "triage_b": {
+      "equivalent": true,
+      "reason": "The mutated `None` branch is only reached when the resolved `catch_exceptions` is `None`, which requires the runner-level value to be `None`; the instruction only allows bool, exception class, or tuple at the runner level, and invoke-level `None` falls back to the runner's value, so no permitted input reaches the changed line."
+     }
+    }
+   }
+  },
+  {
+   "description": "Tuples are only matched by exact type, so subclasses are not captured",
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -45,6 +45,8 @@\n     if isinstance(catch_exceptions, bool):\n         return catch_exceptions and isinstance(exc, Exception)\n \n+    if isinstance(catch_exceptions, tuple):\n+        return type(exc) in catch_exceptions\n     return isinstance(exc, catch_exceptions)\n \n \n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s008",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_catch_exceptions_types.py::test_r1_call_captures_matching[multi-tuple]",
+    "tests/test_factory_catch_exceptions_types.py::test_r1_call_captures_matching[one-tuple]",
+    "tests/test_factory_catch_exceptions_types.py::test_r1_r2_r3_property_matches_isinstance[per-call]",
+    "tests/test_factory_catch_exceptions_types.py::test_r1_r2_r3_property_matches_isinstance[per-runner]",
+    "tests/test_factory_catch_exceptions_types.py::test_r1_subclass_is_captured_sibling_is_not",
+    "tests/test_factory_catch_exceptions_types.py::test_r3_runner_level_subclass_match",
+    "tests/test_factory_catch_exceptions_types.py::test_r7_output_before_captured_exception"
+   ],
+   "line": 48,
+   "mutated": "if isinstance(catch_exceptions, tuple): / return type(exc) in catch_exceptions",
+   "original": "",
+   "path": "src/click/testing.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "0754406e83801b6418631dd06a6fb916e588b4d8c6ce45e4e565347dd3cd7bbf",
+     "triage_b": "392f6187034b0f4ae38bba3db84883ad5285fe1a417721f4d97c3f805f1cc4bc"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "With catch_exceptions=(Exception,) and a command raising ValueError (a subclass), the original captures it (isinstance) but the mutant uses exact type match, so the ValueError propagates."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant tests `type(exc) in catch_exceptions` for tuples, so a command raising a subclass such as `class MyErr(ValueError)` under `catch_exceptions=(ValueError,)` propagates out of `invoke` instead of returning a Result with exit_code 1, which R1 requires (subclasses included)."
+     }
+    }
+   }
+  }
+ ],
+ "provenance": {
+  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "generated_by": "live",
+  "inputs": {
+   "semantic/s001.py": "5f7366fa00017f78dfdee4bab2f228f9587cf23f1489f9208484f6f36c74993d",
+   "semantic/s002.py": "f8fcc53ffa67c9146c4dfee6280232baaf4807fbc9a44821e648ddf51c5df07e",
+   "semantic/s003.py": "591c9e8468d34b2dacff5bb92f83995f5571cb8b69c97e11dd68d94aed5a5278",
+   "semantic/s004.py": "c8c62a3f87637e5db97e7dbdca57f42776f64cb89f105583b7b252074007b843",
+   "semantic/s005.py": "0c6e5fa671267c232cbcce864576ea3921092b0cf5cc084dfbb97807e5788c85",
+   "semantic/s006.py": "d3a2f5febc9e803eba0bd2796f5c99367ecc92c995acae6c69dfbd6eefc46ca8",
+   "semantic/s007.py": "9322a9bf8add38fc9562d48ce5d54dd65b7945134f32e7d47c01c1edd659c283",
+   "semantic/s008.py": "26bbc31b354285a29fdd58f812e8b9598cb20274d86452a0ab97c349ffadd54e",
+   "semantic/semantic.json": "884bb5c845726cefb997d449f72e65c702e2ba3e3594b37eb774dd7eeb05f1e5"
+  },
+  "package": "clirunner-catch-exceptions-accepts-a-tuple-of-ex",
+  "package_sha256": "766e92b3bb4a3e5ffc2f36ca33cfdc17e14a82d898d2bddc9adaad5da3f60052"
+ }
+}

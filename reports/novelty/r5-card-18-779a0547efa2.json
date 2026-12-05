@@ -1,0 +1,128 @@
+{
+ "card_id": "r5-card-18",
+ "new_names": [
+  "case_sensitive",
+  "multiple",
+  "nargs",
+  "normalize_choice"
+ ],
+ "hits": {
+  "base": {
+   "case_sensitive": [
+    "CHANGES.md:1023: - Respect `case_sensitive=False` when doing shell completion for",
+    "CHANGES.md:1236: - Add `case_sensitive=False` as an option to Choice. {issue}`569`",
+    "CHANGES.md:1305: - Add `case_sensitive=False` as an option to `Choice` types.",
+    "docs/parameter-types.md:26: the command line. Token normalization functions and `case_sensitive=False` can cause the two to be different but still",
+    "docs/parameter-types.md:43: type=click.Choice(HashType, case_sensitive=False))"
+   ],
+   "multiple": [
+    "CHANGES.md:617: - `multiple=True` is allowed for flag options again and does not require",
+    "CHANGES.md:636: `multiple=True, is_flag=True`. Use `count` instead.",
+    "CHANGES.md:764: - Empty `default` value is not shown for `multiple=True`.",
+    "CHANGES.md:972: `multiple=True` must be a list of tuples. {issue}`1649`",
+    "CHANGES.md:989: parameters with `multiple=True` or `nargs=-1` default to an"
+   ],
+   "nargs": [
+    "CHANGES.md:376: - Allow `default` to be set on `Argument` for `nargs = -1`. {issue}`2164`",
+    "CHANGES.md:796: - Arguments with `nargs=-1` only use env var value if no command",
+    "CHANGES.md:989: parameters with `multiple=True` or `nargs=-1` default to an",
+    "CHANGES.md:1408: - Explicitly disallow `nargs=-1` with a set default.",
+    "CHANGES.md:1511: - Reject `nargs=-1` for options properly. Options cannot be"
+   ],
+   "normalize_choice": [
+    "docs/parameter-types.md:27: match. {meth}`Choice.normalize_choice` for more info.",
+    "docs/parameter-types.md:66: Choices should be unique after normalization, see {meth}`Choice.normalize_choice` for more info.",
+    "src/click/types.py:350: See :meth:`normalize_choice` for more info on the mapping of strings",
+    "src/click/types.py:367: Choice normalization can be overridden via :meth:`normalize_choice`.",
+    "src/click/types.py:395: This is a simple wrapper around :meth:`normalize_choice`, use that"
+   ]
+  },
+  "main": {
+   "case_sensitive": [
+    "CHANGES.md:1054: - Respect `case_sensitive=False` when doing shell completion for",
+    "CHANGES.md:1267: - Add `case_sensitive=False` as an option to Choice. {issue}`569`",
+    "CHANGES.md:1336: - Add `case_sensitive=False` as an option to `Choice` types.",
+    "docs/parameter-types.md:26: the command line. Token normalization functions and `case_sensitive=False` can cause the two to be different but still",
+    "docs/parameter-types.md:43: type=click.Choice(HashType, case_sensitive=False))"
+   ],
+   "multiple": [
+    "CHANGES.md:648: - `multiple=True` is allowed for flag options again and does not require",
+    "CHANGES.md:667: `multiple=True, is_flag=True`. Use `count` instead.",
+    "CHANGES.md:795: - Empty `default` value is not shown for `multiple=True`.",
+    "CHANGES.md:1003: `multiple=True` must be a list of tuples. {issue}`1649`",
+    "CHANGES.md:1020: parameters with `multiple=True` or `nargs=-1` default to an"
+   ],
+   "nargs": [
+    "CHANGES.md:407: - Allow `default` to be set on `Argument` for `nargs = -1`. {issue}`2164`",
+    "CHANGES.md:827: - Arguments with `nargs=-1` only use env var value if no command",
+    "CHANGES.md:1020: parameters with `multiple=True` or `nargs=-1` default to an",
+    "CHANGES.md:1439: - Explicitly disallow `nargs=-1` with a set default.",
+    "CHANGES.md:1542: - Reject `nargs=-1` for options properly. Options cannot be"
+   ],
+   "normalize_choice": [
+    "docs/parameter-types.md:27: match. {meth}`Choice.normalize_choice` for more info.",
+    "docs/parameter-types.md:66: Choices should be unique after normalization, see {meth}`Choice.normalize_choice` for more info.",
+    "src/click/types.py:332: See :meth:`normalize_choice` for more info on the mapping of strings",
+    "src/click/types.py:349: Choice normalization can be overridden via :meth:`normalize_choice`.",
+    "src/click/types.py:377: This is a simple wrapper around :meth:`normalize_choice`, use that"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "case_sensitive": [
+    "janluke/cloup/examples/manim/config.py:20: type=cloup.Choice([\"user\", \"cwd\"], case_sensitive=False),",
+    "janluke/cloup/examples/manim/render.py:36: case_sensitive=False,",
+    "janluke/cloup/examples/manim/render.py:92: type=cloup.Choice([\"png\", \"gif\", \"mp4\"], case_sensitive=False),",
+    "janluke/cloup/examples/manim/render.py:99: type=cloup.Choice([\"l\", \"m\", \"h\", \"p\", \"k\"], case_sensitive=False),",
+    "janluke/cloup/examples/manim/render.py:124: type=cloup.Choice([\"cairo\", \"opengl\", \"webgl\"], case_sensitive=False),"
+   ],
+   "multiple": [
+    "click-contrib/click-option-group/tests/test_click_option_group.py:390: @optgroup.option(\"--foo\", multiple=True, envvar=\"COG_FOO\")",
+    "janluke/cloup/examples/manim/render.py:52: multiple=True,",
+    "janluke/cloup/src/cloup/_params.py:82: multiple: bool",
+    "janluke/cloup/src/cloup/constraints/common.py:26: elif param.nargs != 1 or param.multiple:",
+    "janluke/cloup/tests/constraints/conftest.py:42: @cloup.option(\"--mul1\", type=int, multiple=True)"
+   ],
+   "nargs": [
+    "janluke/cloup/examples/manim/render.py:10: @argument(\"scene_names\", help=\"Name of the scenes.\", required=False, nargs=-1)",
+    "janluke/cloup/scripts/remove.py:15: parser.add_argument('paths', nargs='+')",
+    "janluke/cloup/src/cloup/_params.py:46: nargs: int | None",
+    "janluke/cloup/src/cloup/constraints/common.py:26: elif param.nargs != 1 or param.multiple:",
+    "janluke/cloup/tests/constraints/conftest.py:40: @cloup.option(\"--tuple\", nargs=2, type=int)"
+   ],
+   "normalize_choice": [
+    "kdeldycke/click-extra/changelog.md:1231: - Fix enum coloring to use `normalize_choice()` so the metavar strings match instead of raw enum member names.",
+    "kdeldycke/click-extra/click_extra/highlight.py:306: # `normalize_choice()` before case folding is applied.",
+    "kdeldycke/click-extra/click_extra/highlight.py:312: param.type.normalize_choice(c, ctx) for c in param.type.choices",
+    "kdeldycke/click-extra/click_extra/param_tools.py:105: {meth}`click.Choice.normalize_choice` does before it folds case, and",
+    "kdeldycke/click-extra/click_extra/theme.py:964: `case_sensitive`, `normalize_choice`) so {mod}`click_extra.highlight`"
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "Completion omits already-supplied values for multiple Choice parameters",
+  "kind": "change",
+  "subsystem": "click.types.Choice",
+  "behaviour_today": "For `multiple=True` Choice options and nargs=-1 Choice arguments, completion offers every matching choice again, including values already on the command line.",
+  "new_behaviour": "While completing a `multiple=True` option, or a nargs=-1 argument whose type is Choice, `Choice.shell_complete` excludes choices already present in `ctx.params[param.name]`. Comparison uses `normalize_choice`, so it respects `case_sensitive=False`. Non-multiple parameters are unaffected, and the previously supplied values are still valid on conversion.",
+  "demo_command": "python -c \"import click\\nfrom click.shell_completion import ShellComplete\\n@click.command()\\n@click.option('-t',multiple=True,type=click.Choice(['red','green','blue']))\\ndef c(t): pass\\nprint([i.value for i in ShellComplete(c,{},'c','_C_COMPLETE').get_completions(['-t','red','-t'],'')])\"",
+  "target_mistake": "Comparing raw strings so case-insensitive duplicates are not excluded, or reading ctx.params for non-multiple parameters. Another is failing when ctx.params has no entry yet.",
+  "touched_symbols": [
+   "click.types.Choice.shell_complete",
+   "click.shell_completion.ShellComplete.get_completions",
+   "click.core.Parameter.shell_complete"
+  ],
+  "id": "r5-card-18"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r5-card-18-779a0547efa2.json"
+}

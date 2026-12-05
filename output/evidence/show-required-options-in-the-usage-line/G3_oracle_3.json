@@ -1,0 +1,98 @@
+{
+ "agent": "oracle",
+ "collection_errors": [],
+ "exception": null,
+ "fail_to_pass": {
+  "tests/test_factory_usage_required_options.py::test_r1_command_decorator_passes_keyword": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_usage_required_options.py::test_r1_group_and_group_decorators_pass_keyword": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_usage_required_options.py::test_r1_init_accepts_and_stores_attribute": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_usage_required_options.py::test_r2_group_usage_includes_required_option": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_usage_required_options.py::test_r2_help_output_shows_required_option": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_usage_required_options.py::test_r2_options_metavar_and_arguments_with_option_listing[custom]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_usage_required_options.py::test_r2_options_metavar_and_arguments_with_option_listing[empty]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_usage_required_options.py::test_r2_options_metavar_and_arguments_with_option_listing[none]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_usage_required_options.py::test_r2_pieces_order_metavar_options_arguments": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_usage_required_options.py::test_r2_r3_r4_r5_random_property": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_usage_required_options.py::test_r2_usage_string_and_typed_metavars": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_usage_required_options.py::test_r3_declaration_order_preserved": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_usage_required_options.py::test_r3_eager_options_keep_declaration_order": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_usage_required_options.py::test_r3_first_long_name_used[long-first]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_usage_required_options.py::test_r3_first_long_name_used[short-first]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_usage_required_options.py::test_r3_first_long_name_used[two-long]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_usage_required_options.py::test_r4_boolean_flag_with_secondary_name_has_no_metavar": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_usage_required_options.py::test_r4_required_flag_has_no_metavar": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_usage_required_options.py::test_r5_hidden_in_various_positions_and_kinds": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_usage_required_options.py::test_r5_hidden_required_option_not_listed": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_usage_required_options.py::test_r5_only_hidden_or_optional_adds_nothing": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_usage_required_options.py::test_r5_optional_options_not_listed": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_usage_required_options.py::test_r5_optional_options_with_defaults_prompt_envvar_not_listed": {
+   "outcome": "passed"
+  }
+ },
+ "fail_to_pass_counts": {
+  "passed": 23
+ },
+ "harbor_exit_code": 0,
+ "junit_found": true,
+ "label": "G3 oracle 3",
+ "pass_to_pass_counts": {
+  "passed": 2377
+ },
+ "pass_to_pass_not_passed": {},
+ "provenance": {
+  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "generated_by": "live",
+  "package": "show-required-options-in-the-usage-line",
+  "package_sha256": "e5756e730712243a770bfb1ec12c97b8f7ed378702eebfcbb8eb91ce3c909028"
+ },
+ "reported_ids_sha256": "434363a8e48b36376b6fa76849f3aaf42bd9afb32b1d98ca4a7c1976ffc55470",
+ "reward": 1.0,
+ "reward_consistent": true,
+ "reward_recomputed": 1.0,
+ "task": "show-required-options-in-the-usage-line"
+}

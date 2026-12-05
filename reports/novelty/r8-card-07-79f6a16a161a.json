@@ -1,0 +1,36 @@
+{
+ "card_id": "r8-card-07",
+ "new_names": [
+  "initial"
+ ],
+ "hits": {
+  "base": {},
+  "main": {},
+  "pulls": {},
+  "third": {}
+ },
+ "verdict": "novel",
+ "rejected": false,
+ "rank": 0,
+ "card": {
+  "title": "progressbar initial position for resumed work",
+  "kind": "new",
+  "subsystem": "click.termui.progressbar",
+  "behaviour_today": "progressbar always starts at position 0. Resuming a job at item 30 of 100 requires skipping the iterable and hacking update().",
+  "new_behaviour": "progressbar(..., initial=N) starts with pos=N. It is only valid with `length` (or a sized iterable), and N must be between 0 and length, otherwise ValueError. Percent and show_pos reflect N immediately (`30/100` and `30%`). The ETA is computed only from steps made since start, so resuming does not give a bogus near-zero ETA. When iterating an iterable, `initial` is added to the count of items consumed.",
+  "demo_command": "python -c \"import click,io\nbuf=io.StringIO()\nwith click.progressbar(length=100,initial=30,show_pos=True,file=buf,width=10) as b: pass\nprint(repr(buf.getvalue()))\"",
+  "target_mistake": "Computing ETA from pos/elapsed including the initial offset. Rendering 0% on the first draw. Not validating bounds. Double counting when iterating an iterable.",
+  "touched_symbols": [
+   "click.termui.progressbar"
+  ],
+  "id": "r8-card-07"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r8-card-07-79f6a16a161a.json"
+}

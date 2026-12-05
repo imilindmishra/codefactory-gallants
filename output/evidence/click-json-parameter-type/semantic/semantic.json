@@ -1,0 +1,254 @@
+{
+ "cache_key": "dd123a47789794c94ffe7e3beba80f4159220bc18c9de1535a9ec166db9ee89e",
+ "discarded": [],
+ "mutants": [
+  {
+   "description": "Line and column are swapped in the invalid-JSON error message.",
+   "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -996,7 +996,7 @@\n             except json.JSONDecodeError as e:\n                 self.fail(\n                     _(\"invalid JSON (line {line} column {column}): {msg}\").format(\n-                        line=e.lineno, column=e.colno, msg=e.msg\n+                        line=e.colno, column=e.lineno, msg=e.msg\n                     ),\n                     param,\n                     ctx,\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s001",
+   "line": 999,
+   "mutated": "line=e.colno, column=e.lineno, msg=e.msg",
+   "original": "line=e.lineno, column=e.colno, msg=e.msg",
+   "path": "src/click/types.py",
+   "source_file": "s001.py",
+   "source_sha256": "1237a5d78021c9efe8c30a7d6bf939bcd955896392242032dbbbe44fa963c5ce",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "e273544bc4d99cf7e440d075b605253904c6ca0c2e8b58351c912f96eeba1d8c",
+     "triage_b": "e7078b5ffa0a8d96f07fc6652edd1ec84fe3814d26ace60f2f7ec5b45b59c653"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": null,
+      "reason": "unparsable: The mutant swaps `line` and `column` in the error message. That contradicts R2, which says `L` and `C` are the line and column from the `json.JSONDecodeError`.\n\nThe two values are equal only when `lin"
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant swaps line and column in the error message, so invalid JSON such as `--x '[1,'` gives `invalid JSON (line 1 column 4)` originally but `invalid JSON (line 4 column 1)` under the mutant, which differs whenever lineno and colno differ."
+     }
+    }
+   }
+  },
+  {
+   "description": "The schema check is skipped for values that are already parsed (non-str), contrary to R4.",
+   "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1004,7 +1004,11 @@\n             except UnicodeDecodeError:\n                 self.fail(_(\"invalid JSON: not valid UTF-8 text.\"), param, ctx)\n \n-        if self.schema_type is not None and not isinstance(rv, self.schema_type):\n+        if (\n+            isinstance(value, (str, bytes))\n+            and self.schema_type is not None\n+            and not isinstance(rv, self.schema_type)\n+        ):\n             self.fail(\n                 _(\"expected JSON {expected}, got {actual}.\").format(\n                     expected=self._describe_schema(), actual=type(rv).__name__\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s002",
+   "line": 1007,
+   "mutated": "if ( / isinstance(value, (str, bytes)) / and self.schema_type is not None / and not isinstance(rv, self.schema_type) / ):",
+   "original": "if self.schema_type is not None and not isinstance(rv, self.schema_type):",
+   "path": "src/click/types.py",
+   "source_file": "s002.py",
+   "source_sha256": "44d7647b1709377cf302d155ca86335fc403eb608889812eeda4bf856937db4a",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "b26a6a1c42d7ee37a4d593235e26b5f2faefbe314260589b68c713f1189c0e64",
+     "triage_b": "2ef365acc72aa30e4fe5020a4f32a0910e5b21f1ac19a4fae3be64da37c0bb51"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "The mutant skips the schema check for values that are not str or bytes, so `click.JSON(dict).convert([1], None, None)` returns `[1]` instead of raising `BadParameter`, contradicting R4."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "With a schema type set, a non-string value skips the schema check in the mutant: `click.JSON(dict).convert([1], None, None)` raises BadParameter in the original (R3/R4 require the check to apply to passed-through values) but returns `[1]` in the mutant."
+     }
+    }
+   }
+  },
+  {
+   "description": "Bytes input is no longer parsed with json.loads and passes through unparsed.",
+   "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -990,7 +990,7 @@\n \n         rv = value\n \n-        if isinstance(value, (str, bytes)):\n+        if isinstance(value, str):\n             try:\n                 rv = json.loads(value)\n             except json.JSONDecodeError as e:\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s003",
+   "line": 993,
+   "mutated": "if isinstance(value, str):",
+   "original": "if isinstance(value, (str, bytes)):",
+   "path": "src/click/types.py",
+   "source_file": "s003.py",
+   "source_sha256": "1a1577c8fbc4942d807ddf2c381b78f03151bef12d5ef28f526ee771699bfb18",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "c9c439af09a97d4354d7c26af19eaa05c8b1327fc675b709544685f8ef3862e0",
+     "triage_b": "f7fb3411476101cc47acd598b3d34f8058d52e2b4c7c1b8f6f2b7f9121adb7cd"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "R4 says `str` or `bytes` values are parsed with `json.loads`; for `JSON.convert(b'{\"a\": 1}', None, None)` the original returns `{'a': 1}`, while the mutant skips parsing and returns the raw bytes (or fails the schema check if `schema_type` is set)."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "R4 says bytes are treated like str and parsed, so `JSON.convert(b'{\"a\": 1}', None, None)` returns `{'a': 1}` in the original but returns the raw bytes unchanged in the mutant."
+     }
+    }
+   }
+  },
+  {
+   "description": "get_metavar returns lowercase \"json\" instead of \"JSON\".",
+   "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -980,7 +980,7 @@\n         return schema.__name__\n \n     def get_metavar(self, param: Parameter, ctx: Context) -> str:\n-        return \"JSON\"\n+        return \"json\"\n \n     def convert(\n         self, value: t.Any, param: Parameter | None, ctx: Context | None\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s004",
+   "line": 983,
+   "mutated": "return \"json\"",
+   "original": "return \"JSON\"",
+   "path": "src/click/types.py",
+   "source_file": "s004.py",
+   "source_sha256": "d1ef5317c05c2f754f86011c5fce3b9c23903caa38590ef6808e52069e0e3b0c",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "89ce16a32de297f6e482a68746d34dfb47cec6b4f381611bf0b338d864b283ca",
+     "triage_b": "997242760444d6dbc0db9f95c5ccb9aadb858f9bf286ee36eaeb979e2396686c"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "get_metavar now returns 'json' instead of 'JSON', so help output for an option shows '--cfg json' rather than '--cfg JSON' (R5)."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant changes `get_metavar` to return `\"json\"` instead of `\"JSON\"`, so `--help` for an option declared with `type=click.JSON` prints `--cfg json` rather than `--cfg JSON`, which a caller can observe in the output."
+     }
+    }
+   }
+  },
+  {
+   "description": "Calling with schema_type mutates and returns the original instance instead of a new one.",
+   "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -957,7 +957,8 @@\n         parameter type, where ``None`` gives ``None``.\n         \"\"\"\n         if schema_type is not None:\n-            return JSONParamType(schema_type)\n+            self.schema_type = schema_type\n+            return self\n \n         if value is _JSON_UNSET:\n             return JSONParamType()\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s005",
+   "line": 960,
+   "mutated": "self.schema_type = schema_type / return self",
+   "original": "return JSONParamType(schema_type)",
+   "path": "src/click/types.py",
+   "source_file": "s005.py",
+   "source_sha256": "2b797cad526671e1eb84a76cac2bd668db6561a521909c89f62f41085cc7bf36",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "0ba1d7a2035bd0bfaed9e675754c8c1f411d715945310745a6a978c1902d9ca4",
+     "triage_b": "62b29951044cd48daf6bddfc5ec5141bbca688a87a621dedf0bee2f78b81b395"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "`click.JSON(dict)` mutates the global `click.JSON` (sets schema_type) and returns the same object, so afterwards plain `click.JSON` rejects non-dict values like `[1]` and `click.JSON(dict) is click.JSON` is True, unlike the original."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant makes `click.JSON(dict)` mutate the shared `click.JSON` instance and return it, violating the requirement that the original is left unchanged. After `click.JSON(dict)`, `click.JSON.convert('[1]', None, None)` raises BadParameter in the mutant but returns `[1]` in the original."
+     }
+    }
+   }
+  },
+  {
+   "description": "Schema check uses exact type equality, so tuples of types break and subclasses are rejected.",
+   "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1004,7 +1004,7 @@\n             except UnicodeDecodeError:\n                 self.fail(_(\"invalid JSON: not valid UTF-8 text.\"), param, ctx)\n \n-        if self.schema_type is not None and not isinstance(rv, self.schema_type):\n+        if self.schema_type is not None and rv.__class__ is not self.schema_type:\n             self.fail(\n                 _(\"expected JSON {expected}, got {actual}.\").format(\n                     expected=self._describe_schema(), actual=type(rv).__name__\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s006",
+   "line": 1007,
+   "mutated": "if self.schema_type is not None and rv.__class__ is not self.schema_type:",
+   "original": "if self.schema_type is not None and not isinstance(rv, self.schema_type):",
+   "path": "src/click/types.py",
+   "source_file": "s006.py",
+   "source_sha256": "9a29f1c78e8f1a1b96371cca3c524ab61e8111d8d5d920bbdb1dc04c622ddb1b",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "b99ac84b700e61202723a83ab7ee57ba312ab74b9899e181408c9a9dcfdd8540",
+     "triage_b": "2e15e884485611d51a438aa6e164cc42b39b190ed6654982385bc0fd5d232824"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": null,
+      "reason": "unparsable: The mutant replaces `isinstance(rv, self.schema_type)` with `rv.__class__ is not self.schema_type`.\n\nDifferences:\n1. If `schema_type` is a tuple, `rv.__class__ is not (dict, list)` is always true, so "
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "With a tuple schema_type such as click.JSON((dict, list)), the mutant compares rv.__class__ against the tuple itself, so it always fails; given '{}' the original returns {} while the mutant raises BadParameter, which R3 explicitly allows."
+     }
+    }
+   }
+  },
+  {
+   "description": "Calling with no arguments returns the same instance rather than a new one.",
+   "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -960,7 +960,7 @@\n             return JSONParamType(schema_type)\n \n         if value is _JSON_UNSET:\n-            return JSONParamType()\n+            return self\n \n         if param is None and ctx is None and _is_schema_type(value):\n             return JSONParamType(value)\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s007",
+   "line": 963,
+   "mutated": "return self",
+   "original": "return JSONParamType()",
+   "path": "src/click/types.py",
+   "source_file": "s007.py",
+   "source_sha256": "c7263272546225931f5cb4064d4794661f05d3d960e9c95d80bc810caaeb75ab",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "b905d4e13aca5e18fb91cfe28c442fe80487b254db034d083adfc00c1c57cb16",
+     "triage_b": "d63937b358a90d750a05aa91674bdc12d2f2eaa093d8698f0ff4f942e6dd58fa"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "`click.JSON()` with no arguments must return a new `JSONParamType` with no schema, but the mutant returns `self`, so `click.JSON() is click.JSON` is True, and `click.JSON(dict)()` keeps the `dict` schema and rejects `[1]`, where the original returns an unconfigured type that accepts it."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant changes `JSON(dict)()` (a no-argument call on an instance with a schema) to return that instance, so it keeps the dict schema; the original returns a fresh `JSONParamType()` with no schema, so `click.JSON(dict)().convert([1], None, None)` returns `[1]` in the original but raises BadParameter in the mutant."
+     }
+    }
+   }
+  },
+  {
+   "description": "An empty tuple is accepted as a schema type, so it is treated as a schema and every value fails the check.",
+   "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -916,7 +916,6 @@\n \n     return (\n         isinstance(value, tuple)\n-        and len(value) > 0\n         and all(isinstance(item, type) for item in value)\n     )\n \n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s008",
+   "line": 919,
+   "mutated": "",
+   "original": "and len(value) > 0",
+   "path": "src/click/types.py",
+   "source_file": "s008.py",
+   "source_sha256": "eb99eb5aad62358d3762f515f1a05993ea80a0987845b2ed363d7697c62a7683",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "725d522cae9fc51cb2830cda9d6f2cb980daf6f128ffdcf3011274465b3376fa",
+     "triage_b": "20caf0fa5ffd2c47c0c560ff85d94adf4f38406afc2b289afad28025f5bb06ab"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "I could not see the helper's call site, but the diff removes the non-empty check from the tuple-of-types test, so `click.JSON(())` is treated differently: the original presumably rejects the empty tuple as a schema_type, while the mutant accepts it and then fails every `isinstance(value, ())` check with a BadParameter."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutation drops the non-empty check on tuples, so an empty tuple becomes a valid schema type; for example, `click.JSON(())` is then accepted and rejects every value with a BadParameter, while the original does not treat `()` as a valid schema type, so the two behave differently on that input."
+     }
+    }
+   }
+  }
+ ],
+ "provenance": {
+  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "generated_by": "live",
+  "package": "click-json-parameter-type",
+  "package_sha256": "2d0f031ae2386f8d885c21371f4a9946565a541840c35406daad34b01b9819b4"
+ },
+ "runner": "live"
+}

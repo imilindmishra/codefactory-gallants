@@ -1,0 +1,901 @@
+{
+ "baseline": {
+  "tests/test_factory_pager.py::test_r1_command_is_split_with_shlex": "passed",
+  "tests/test_factory_pager.py::test_r1_signature_has_pager_keyword": "passed",
+  "tests/test_factory_pager.py::test_r1_text_is_piped_to_subprocess_stdin": "passed",
+  "tests/test_factory_pager.py::test_r2_explicit_pager_beats_env_pager": "passed",
+  "tests/test_factory_pager.py::test_r2_explicit_pager_beats_unusable_env_pager": "passed",
+  "tests/test_factory_pager.py::test_r3_runs_inside_clirunner": "passed",
+  "tests/test_factory_pager.py::test_r3_runs_when_stdout_not_a_tty": "passed",
+  "tests/test_factory_pager.py::test_r3_waits_for_pager_exit": "passed",
+  "tests/test_factory_pager.py::test_r4_error_shown_on_stderr": "passed",
+  "tests/test_factory_pager.py::test_r4_missing_pager_raises[bare]": "passed",
+  "tests/test_factory_pager.py::test_r4_missing_pager_raises[with-args]": "passed",
+  "tests/test_factory_pager.py::test_r4_no_fallback_to_env_pager": "passed",
+  "tests/test_factory_pager.py::test_r5_generator_function_and_non_strings": "passed",
+  "tests/test_factory_pager.py::test_r5_iterable_of_strings": "passed",
+  "tests/test_factory_pager.py::test_r5_non_string_items_in_list": "passed",
+  "tests/test_factory_pager.py::test_r5_property_random_chunks": "passed",
+  "tests/test_factory_pager.py::test_r6_none_pager_prints_directly_when_not_tty": "passed",
+  "tests/test_factory_pager.py::test_r6_omitted_pager_prints_directly": "passed",
+  "tests/test_factory_pager.py::test_r6_positional_second_argument_still_works": "passed",
+  "tests/test_factory_pager.py::test_r6_second_parameter_is_unchanged": "passed"
+ },
+ "mutants": [
+  {
+   "col": 4,
+   "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -402,3 +402,3 @@\n \n-    if pager is not None:\n+    if not pager is not None:\n         # Imported lazily to keep ``import click`` light.\n",
+   "equivalent": null,
+   "family": "boolean_negation",
+   "id": "m001",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_pager.py::test_r1_command_is_split_with_shlex",
+    "tests/test_factory_pager.py::test_r1_text_is_piped_to_subprocess_stdin",
+    "tests/test_factory_pager.py::test_r2_explicit_pager_beats_env_pager",
+    "tests/test_factory_pager.py::test_r2_explicit_pager_beats_unusable_env_pager",
+    "tests/test_factory_pager.py::test_r3_runs_inside_clirunner",
+    "tests/test_factory_pager.py::test_r3_runs_when_stdout_not_a_tty",
+    "tests/test_factory_pager.py::test_r3_waits_for_pager_exit",
+    "tests/test_factory_pager.py::test_r4_error_shown_on_stderr",
+    "tests/test_factory_pager.py::test_r4_missing_pager_raises[bare]",
+    "tests/test_factory_pager.py::test_r4_missing_pager_raises[with-args]",
+    "tests/test_factory_pager.py::test_r4_no_fallback_to_env_pager",
+    "tests/test_factory_pager.py::test_r5_generator_function_and_non_strings",
+    "tests/test_factory_pager.py::test_r5_iterable_of_strings",
+    "tests/test_factory_pager.py::test_r5_non_string_items_in_list",
+    "tests/test_factory_pager.py::test_r5_property_random_chunks",
+    "tests/test_factory_pager.py::test_r6_none_pager_prints_directly_when_not_tty",
+    "tests/test_factory_pager.py::test_r6_omitted_pager_prints_directly",
+    "tests/test_factory_pager.py::test_r6_positional_second_argument_still_works"
+   ],
+   "line": 403,
+   "mutated": "not pager is not None",
+   "original": "pager is not None",
+   "path": "src/click/termui.py",
+   "stub": false
+  },
+  {
+   "col": 7,
+   "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -402,3 +402,3 @@\n \n-    if pager is not None:\n+    if pager is None:\n         # Imported lazily to keep ``import click`` light.\n",
+   "equivalent": null,
+   "family": "comparison_flip",
+   "id": "m002",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_pager.py::test_r1_command_is_split_with_shlex",
+    "tests/test_factory_pager.py::test_r1_text_is_piped_to_subprocess_stdin",
+    "tests/test_factory_pager.py::test_r2_explicit_pager_beats_env_pager",
+    "tests/test_factory_pager.py::test_r2_explicit_pager_beats_unusable_env_pager",
+    "tests/test_factory_pager.py::test_r3_runs_inside_clirunner",
+    "tests/test_factory_pager.py::test_r3_runs_when_stdout_not_a_tty",
+    "tests/test_factory_pager.py::test_r3_waits_for_pager_exit",
+    "tests/test_factory_pager.py::test_r4_error_shown_on_stderr",
+    "tests/test_factory_pager.py::test_r4_missing_pager_raises[bare]",
+    "tests/test_factory_pager.py::test_r4_missing_pager_raises[with-args]",
+    "tests/test_factory_pager.py::test_r4_no_fallback_to_env_pager",
+    "tests/test_factory_pager.py::test_r5_generator_function_and_non_strings",
+    "tests/test_factory_pager.py::test_r5_iterable_of_strings",
+    "tests/test_factory_pager.py::test_r5_non_string_items_in_list",
+    "tests/test_factory_pager.py::test_r5_property_random_chunks",
+    "tests/test_factory_pager.py::test_r6_none_pager_prints_directly_when_not_tty",
+    "tests/test_factory_pager.py::test_r6_omitted_pager_prints_directly",
+    "tests/test_factory_pager.py::test_r6_positional_second_argument_still_works"
+   ],
+   "line": 403,
+   "mutated": "pager is None",
+   "original": "pager is not None",
+   "path": "src/click/termui.py",
+   "stub": false
+  },
+  {
+   "col": 8,
+   "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -407,3 +407,3 @@\n \n-        args = shlex.split(pager)\n+        pass\n         name = args[0] if args else pager\n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m003",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_pager.py::test_r1_command_is_split_with_shlex",
+    "tests/test_factory_pager.py::test_r1_text_is_piped_to_subprocess_stdin",
+    "tests/test_factory_pager.py::test_r2_explicit_pager_beats_env_pager",
+    "tests/test_factory_pager.py::test_r2_explicit_pager_beats_unusable_env_pager",
+    "tests/test_factory_pager.py::test_r3_runs_inside_clirunner",
+    "tests/test_factory_pager.py::test_r3_runs_when_stdout_not_a_tty",
+    "tests/test_factory_pager.py::test_r3_waits_for_pager_exit",
+    "tests/test_factory_pager.py::test_r4_error_shown_on_stderr",
+    "tests/test_factory_pager.py::test_r4_missing_pager_raises[bare]",
+    "tests/test_factory_pager.py::test_r4_missing_pager_raises[with-args]",
+    "tests/test_factory_pager.py::test_r4_no_fallback_to_env_pager",
+    "tests/test_factory_pager.py::test_r5_generator_function_and_non_strings",
+    "tests/test_factory_pager.py::test_r5_iterable_of_strings",
+    "tests/test_factory_pager.py::test_r5_non_string_items_in_list",
+    "tests/test_factory_pager.py::test_r5_property_random_chunks"
+   ],
+   "line": 408,
+   "mutated": "pass",
+   "original": "args = shlex.split(pager)",
+   "path": "src/click/termui.py",
+   "stub": false
+  },
+  {
+   "col": 8,
+   "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -408,3 +408,3 @@\n         args = shlex.split(pager)\n-        name = args[0] if args else pager\n+        pass\n \n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m004",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_pager.py::test_r4_error_shown_on_stderr",
+    "tests/test_factory_pager.py::test_r4_missing_pager_raises[bare]",
+    "tests/test_factory_pager.py::test_r4_missing_pager_raises[with-args]",
+    "tests/test_factory_pager.py::test_r4_no_fallback_to_env_pager"
+   ],
+   "line": 409,
+   "mutated": "pass",
+   "original": "name = args[0] if args else pager",
+   "path": "src/click/termui.py",
+   "stub": false
+  },
+  {
+   "col": 15,
+   "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -408,3 +408,3 @@\n         args = shlex.split(pager)\n-        name = args[0] if args else pager\n+        name = args[0] if not args else pager\n \n",
+   "equivalent": null,
+   "family": "boolean_negation",
+   "id": "m005",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_pager.py::test_r4_error_shown_on_stderr",
+    "tests/test_factory_pager.py::test_r4_missing_pager_raises[with-args]"
+   ],
+   "line": 409,
+   "mutated": "not args",
+   "original": "args",
+   "path": "src/click/termui.py",
+   "stub": false
+  },
+  {
+   "col": 20,
+   "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -408,3 +408,3 @@\n         args = shlex.split(pager)\n-        name = args[0] if args else pager\n+        name = args[1] if args else pager\n \n",
+   "equivalent": null,
+   "family": "constant_swap",
+   "id": "m006",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_pager.py::test_r4_error_shown_on_stderr",
+    "tests/test_factory_pager.py::test_r4_missing_pager_raises[bare]",
+    "tests/test_factory_pager.py::test_r4_missing_pager_raises[with-args]",
+    "tests/test_factory_pager.py::test_r4_no_fallback_to_env_pager"
+   ],
+   "line": 409,
+   "mutated": "1",
+   "original": "0",
+   "path": "src/click/termui.py",
+   "stub": false
+  },
+  {
+   "col": 12,
+   "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -411,3 +411,3 @@\n         try:\n-            sys.stdout.flush()\n+            pass\n         except Exception:\n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m007",
+   "killed": false,
+   "killed_by": [],
+   "line": 412,
+   "mutated": "pass",
+   "original": "sys.stdout.flush()",
+   "path": "src/click/termui.py",
+   "stub": true
+  },
+  {
+   "col": 12,
+   "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -416,3 +416,3 @@\n         try:\n-            if not args:\n+            if not not args:\n                 raise FileNotFoundError(name)\n",
+   "equivalent": null,
+   "family": "boolean_negation",
+   "id": "m008",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_pager.py::test_r1_command_is_split_with_shlex",
+    "tests/test_factory_pager.py::test_r1_text_is_piped_to_subprocess_stdin",
+    "tests/test_factory_pager.py::test_r2_explicit_pager_beats_env_pager",
+    "tests/test_factory_pager.py::test_r2_explicit_pager_beats_unusable_env_pager",
+    "tests/test_factory_pager.py::test_r3_runs_inside_clirunner",
+    "tests/test_factory_pager.py::test_r3_runs_when_stdout_not_a_tty",
+    "tests/test_factory_pager.py::test_r3_waits_for_pager_exit",
+    "tests/test_factory_pager.py::test_r5_generator_function_and_non_strings",
+    "tests/test_factory_pager.py::test_r5_iterable_of_strings",
+    "tests/test_factory_pager.py::test_r5_non_string_items_in_list",
+    "tests/test_factory_pager.py::test_r5_property_random_chunks"
+   ],
+   "line": 417,
+   "mutated": "not not args",
+   "original": "not args",
+   "path": "src/click/termui.py",
+   "stub": false
+  },
+  {
+   "col": 15,
+   "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -416,3 +416,3 @@\n         try:\n-            if not args:\n+            if args:\n                 raise FileNotFoundError(name)\n",
+   "equivalent": null,
+   "family": "boolean_negation",
+   "id": "m009",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_pager.py::test_r1_command_is_split_with_shlex",
+    "tests/test_factory_pager.py::test_r1_text_is_piped_to_subprocess_stdin",
+    "tests/test_factory_pager.py::test_r2_explicit_pager_beats_env_pager",
+    "tests/test_factory_pager.py::test_r2_explicit_pager_beats_unusable_env_pager",
+    "tests/test_factory_pager.py::test_r3_runs_inside_clirunner",
+    "tests/test_factory_pager.py::test_r3_runs_when_stdout_not_a_tty",
+    "tests/test_factory_pager.py::test_r3_waits_for_pager_exit",
+    "tests/test_factory_pager.py::test_r5_generator_function_and_non_strings",
+    "tests/test_factory_pager.py::test_r5_iterable_of_strings",
+    "tests/test_factory_pager.py::test_r5_non_string_items_in_list",
+    "tests/test_factory_pager.py::test_r5_property_random_chunks"
+   ],
+   "line": 417,
+   "mutated": "args",
+   "original": "not args",
+   "path": "src/click/termui.py",
+   "stub": false
+  },
+  {
+   "col": 16,
+   "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -417,3 +417,3 @@\n             if not args:\n-                raise FileNotFoundError(name)\n+                raise RuntimeError(name)\n \n",
+   "equivalent": null,
+   "family": "exception_swap",
+   "id": "m010",
+   "killed": false,
+   "killed_by": [],
+   "line": 418,
+   "mutated": "raise RuntimeError(name)",
+   "original": "raise FileNotFoundError(name)",
+   "path": "src/click/termui.py",
+   "stub": false
+  },
+  {
+   "col": 16,
+   "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -417,3 +417,3 @@\n             if not args:\n-                raise FileNotFoundError(name)\n+                pass\n \n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m011",
+   "killed": false,
+   "killed_by": [],
+   "line": 418,
+   "mutated": "pass",
+   "original": "raise FileNotFoundError(name)",
+   "path": "src/click/termui.py",
+   "stub": true
+  },
+  {
+   "col": 12,
+   "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -419,9 +419,3 @@\n \n-            proc = subprocess.Popen(\n-                args,\n-                stdin=subprocess.PIPE,\n-                text=True,\n-                encoding=_compat.get_best_encoding(sys.stdout),\n-                errors=\"replace\",\n-            )\n+            pass\n         except FileNotFoundError:\n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m012",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_pager.py::test_r1_command_is_split_with_shlex",
+    "tests/test_factory_pager.py::test_r1_text_is_piped_to_subprocess_stdin",
+    "tests/test_factory_pager.py::test_r2_explicit_pager_beats_env_pager",
+    "tests/test_factory_pager.py::test_r2_explicit_pager_beats_unusable_env_pager",
+    "tests/test_factory_pager.py::test_r3_runs_inside_clirunner",
+    "tests/test_factory_pager.py::test_r3_runs_when_stdout_not_a_tty",
+    "tests/test_factory_pager.py::test_r3_waits_for_pager_exit",
+    "tests/test_factory_pager.py::test_r4_error_shown_on_stderr",
+    "tests/test_factory_pager.py::test_r4_missing_pager_raises[bare]",
+    "tests/test_factory_pager.py::test_r4_missing_pager_raises[with-args]",
+    "tests/test_factory_pager.py::test_r4_no_fallback_to_env_pager",
+    "tests/test_factory_pager.py::test_r5_generator_function_and_non_strings",
+    "tests/test_factory_pager.py::test_r5_iterable_of_strings",
+    "tests/test_factory_pager.py::test_r5_non_string_items_in_list",
+    "tests/test_factory_pager.py::test_r5_property_random_chunks"
+   ],
+   "line": 420,
+   "mutated": "pass",
+   "original": "proc = subprocess.Popen(\n                args,\n                stdin=subprocess.PIPE,\n                text=True,\n                encoding=_compat.get_best_encoding(sys.stdout),\n                errors=\"replace\",\n            )",
+   "path": "src/click/termui.py",
+   "stub": false
+  },
+  {
+   "col": 21,
+   "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -422,3 +422,3 @@\n                 stdin=subprocess.PIPE,\n-                text=True,\n+                text=False,\n                 encoding=_compat.get_best_encoding(sys.stdout),\n",
+   "equivalent": null,
+   "family": "constant_swap",
+   "id": "m013",
+   "killed": false,
+   "killed_by": [],
+   "line": 423,
+   "mutated": "False",
+   "original": "True",
+   "path": "src/click/termui.py",
+   "stub": false
+  },
+  {
+   "col": 23,
+   "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -424,3 +424,3 @@\n                 encoding=_compat.get_best_encoding(sys.stdout),\n-                errors=\"replace\",\n+                errors='',\n             )\n",
+   "equivalent": null,
+   "family": "constant_swap",
+   "id": "m014",
+   "killed": false,
+   "killed_by": [],
+   "line": 425,
+   "mutated": "''",
+   "original": "\"replace\"",
+   "path": "src/click/termui.py",
+   "stub": false
+  },
+  {
+   "col": 12,
+   "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -427,5 +427,3 @@\n         except FileNotFoundError:\n-            raise ClickException(\n-                _(\"Pager '{name}' not found.\").format(name=name)\n-            ) from None\n+            raise RuntimeError(_(\"Pager '{name}' not found.\").format(name=name)) from None\n \n",
+   "equivalent": null,
+   "family": "exception_swap",
+   "id": "m015",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_pager.py::test_r4_error_shown_on_stderr",
+    "tests/test_factory_pager.py::test_r4_missing_pager_raises[bare]",
+    "tests/test_factory_pager.py::test_r4_missing_pager_raises[with-args]",
+    "tests/test_factory_pager.py::test_r4_no_fallback_to_env_pager"
+   ],
+   "line": 428,
+   "mutated": "raise RuntimeError(_(\"Pager '{name}' not found.\").format(name=name)) from None",
+   "original": "raise ClickException(\n                _(\"Pager '{name}' not found.\").format(name=name)\n            ) from None",
+   "path": "src/click/termui.py",
+   "stub": false
+  },
+  {
+   "col": 12,
+   "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -427,5 +427,3 @@\n         except FileNotFoundError:\n-            raise ClickException(\n-                _(\"Pager '{name}' not found.\").format(name=name)\n-            ) from None\n+            pass\n \n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m016",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_pager.py::test_r4_error_shown_on_stderr",
+    "tests/test_factory_pager.py::test_r4_missing_pager_raises[bare]",
+    "tests/test_factory_pager.py::test_r4_missing_pager_raises[with-args]",
+    "tests/test_factory_pager.py::test_r4_no_fallback_to_env_pager"
+   ],
+   "line": 428,
+   "mutated": "pass",
+   "original": "raise ClickException(\n                _(\"Pager '{name}' not found.\").format(name=name)\n            ) from None",
+   "path": "src/click/termui.py",
+   "stub": true
+  },
+  {
+   "col": 18,
+   "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -428,3 +428,3 @@\n             raise ClickException(\n-                _(\"Pager '{name}' not found.\").format(name=name)\n+                _('').format(name=name)\n             ) from None\n",
+   "equivalent": null,
+   "family": "constant_swap",
+   "id": "m017",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_pager.py::test_r4_error_shown_on_stderr",
+    "tests/test_factory_pager.py::test_r4_missing_pager_raises[bare]",
+    "tests/test_factory_pager.py::test_r4_missing_pager_raises[with-args]"
+   ],
+   "line": 429,
+   "mutated": "''",
+   "original": "\"Pager '{name}' not found.\"",
+   "path": "src/click/termui.py",
+   "stub": false
+  },
+  {
+   "col": 8,
+   "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -431,3 +431,3 @@\n \n-        stdin = t.cast(\"t.TextIO\", proc.stdin)\n+        pass\n \n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m018",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_pager.py::test_r1_command_is_split_with_shlex",
+    "tests/test_factory_pager.py::test_r1_text_is_piped_to_subprocess_stdin",
+    "tests/test_factory_pager.py::test_r2_explicit_pager_beats_env_pager",
+    "tests/test_factory_pager.py::test_r2_explicit_pager_beats_unusable_env_pager",
+    "tests/test_factory_pager.py::test_r3_runs_inside_clirunner",
+    "tests/test_factory_pager.py::test_r3_runs_when_stdout_not_a_tty",
+    "tests/test_factory_pager.py::test_r3_waits_for_pager_exit",
+    "tests/test_factory_pager.py::test_r5_generator_function_and_non_strings",
+    "tests/test_factory_pager.py::test_r5_iterable_of_strings",
+    "tests/test_factory_pager.py::test_r5_non_string_items_in_list",
+    "tests/test_factory_pager.py::test_r5_property_random_chunks"
+   ],
+   "line": 432,
+   "mutated": "pass",
+   "original": "stdin = t.cast(\"t.TextIO\", proc.stdin)",
+   "path": "src/click/termui.py",
+   "stub": false
+  },
+  {
+   "col": 23,
+   "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -431,3 +431,3 @@\n \n-        stdin = t.cast(\"t.TextIO\", proc.stdin)\n+        stdin = t.cast('', proc.stdin)\n \n",
+   "equivalent": null,
+   "family": "constant_swap",
+   "id": "m019",
+   "killed": false,
+   "killed_by": [],
+   "line": 432,
+   "mutated": "''",
+   "original": "\"t.TextIO\"",
+   "path": "src/click/termui.py",
+   "stub": false
+  },
+  {
+   "col": 56,
+   "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -434,3 +434,3 @@\n         try:\n-            for text in itertools.chain(text_generator, \"\\n\"):\n+            for text in itertools.chain(text_generator, ''):\n                 stdin.write(text)\n",
+   "equivalent": null,
+   "family": "constant_swap",
+   "id": "m020",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_pager.py::test_r1_command_is_split_with_shlex",
+    "tests/test_factory_pager.py::test_r1_text_is_piped_to_subprocess_stdin",
+    "tests/test_factory_pager.py::test_r2_explicit_pager_beats_env_pager",
+    "tests/test_factory_pager.py::test_r2_explicit_pager_beats_unusable_env_pager",
+    "tests/test_factory_pager.py::test_r3_runs_inside_clirunner",
+    "tests/test_factory_pager.py::test_r3_runs_when_stdout_not_a_tty",
+    "tests/test_factory_pager.py::test_r3_waits_for_pager_exit",
+    "tests/test_factory_pager.py::test_r5_generator_function_and_non_strings",
+    "tests/test_factory_pager.py::test_r5_iterable_of_strings",
+    "tests/test_factory_pager.py::test_r5_non_string_items_in_list",
+    "tests/test_factory_pager.py::test_r5_property_random_chunks"
+   ],
+   "line": 435,
+   "mutated": "''",
+   "original": "\"\\n\"",
+   "path": "src/click/termui.py",
+   "stub": false
+  },
+  {
+   "col": 16,
+   "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -435,3 +435,3 @@\n             for text in itertools.chain(text_generator, \"\\n\"):\n-                stdin.write(text)\n+                pass\n                 stdin.flush()\n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m021",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_pager.py::test_r1_command_is_split_with_shlex",
+    "tests/test_factory_pager.py::test_r1_text_is_piped_to_subprocess_stdin",
+    "tests/test_factory_pager.py::test_r2_explicit_pager_beats_env_pager",
+    "tests/test_factory_pager.py::test_r2_explicit_pager_beats_unusable_env_pager",
+    "tests/test_factory_pager.py::test_r3_runs_inside_clirunner",
+    "tests/test_factory_pager.py::test_r3_runs_when_stdout_not_a_tty",
+    "tests/test_factory_pager.py::test_r3_waits_for_pager_exit",
+    "tests/test_factory_pager.py::test_r5_generator_function_and_non_strings",
+    "tests/test_factory_pager.py::test_r5_iterable_of_strings",
+    "tests/test_factory_pager.py::test_r5_non_string_items_in_list",
+    "tests/test_factory_pager.py::test_r5_property_random_chunks"
+   ],
+   "line": 436,
+   "mutated": "pass",
+   "original": "stdin.write(text)",
+   "path": "src/click/termui.py",
+   "stub": true
+  },
+  {
+   "col": 16,
+   "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -436,3 +436,3 @@\n                 stdin.write(text)\n-                stdin.flush()\n+                pass\n         except BrokenPipeError:\n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m022",
+   "killed": false,
+   "killed_by": [],
+   "line": 437,
+   "mutated": "pass",
+   "original": "stdin.flush()",
+   "path": "src/click/termui.py",
+   "stub": true
+  },
+  {
+   "col": 16,
+   "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -442,3 +442,3 @@\n             try:\n-                stdin.close()\n+                pass\n             except BrokenPipeError:\n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m023",
+   "killed": true,
+   "killed_by": [],
+   "line": 443,
+   "mutated": "pass",
+   "no_report": true,
+   "original": "stdin.close()",
+   "path": "src/click/termui.py",
+   "stub": true
+  },
+  {
+   "col": 12,
+   "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -446,3 +446,3 @@\n \n-            proc.wait()\n+            pass\n \n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m024",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_pager.py::test_r1_command_is_split_with_shlex",
+    "tests/test_factory_pager.py::test_r1_text_is_piped_to_subprocess_stdin",
+    "tests/test_factory_pager.py::test_r2_explicit_pager_beats_env_pager",
+    "tests/test_factory_pager.py::test_r2_explicit_pager_beats_unusable_env_pager",
+    "tests/test_factory_pager.py::test_r3_runs_inside_clirunner",
+    "tests/test_factory_pager.py::test_r3_runs_when_stdout_not_a_tty",
+    "tests/test_factory_pager.py::test_r3_waits_for_pager_exit",
+    "tests/test_factory_pager.py::test_r5_generator_function_and_non_strings",
+    "tests/test_factory_pager.py::test_r5_iterable_of_strings",
+    "tests/test_factory_pager.py::test_r5_non_string_items_in_list",
+    "tests/test_factory_pager.py::test_r5_property_random_chunks"
+   ],
+   "line": 447,
+   "mutated": "pass",
+   "original": "proc.wait()",
+   "path": "src/click/termui.py",
+   "stub": true
+  },
+  {
+   "col": 8,
+   "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -448,3 +448,3 @@\n \n-        return\n+        pass\n \n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m025",
+   "killed": false,
+   "killed_by": [],
+   "line": 449,
+   "mutated": "pass",
+   "original": "return",
+   "path": "src/click/termui.py",
+   "stub": true
+  },
+  {
+   "col": 12,
+   "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -452,3 +452,3 @@\n         for text in itertools.chain(text_generator, \"\\n\"):\n-            pager_file.write(text)\n+            pass\n             # Flush after each write so a slow generator streams to the pager\n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m026",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_pager.py::test_r6_none_pager_prints_directly_when_not_tty",
+    "tests/test_factory_pager.py::test_r6_omitted_pager_prints_directly",
+    "tests/test_factory_pager.py::test_r6_positional_second_argument_still_works"
+   ],
+   "line": 453,
+   "mutated": "pass",
+   "original": "pager_file.write(text)",
+   "path": "src/click/termui.py",
+   "stub": true
+  },
+  {
+   "col": 12,
+   "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -456,3 +456,3 @@\n             # fills (~8 KB).\n-            pager_file.flush()\n+            pass\n \n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m027",
+   "killed": false,
+   "killed_by": [],
+   "line": 457,
+   "mutated": "pass",
+   "original": "pager_file.flush()",
+   "path": "src/click/termui.py",
+   "stub": true
+  },
+  {
+   "description": "An empty-string pager is treated as unset (truthiness check), so it falls through to the default pager instead of raising \"not found\"",
+   "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -400,7 +400,7 @@\n     # convert every element of i to a text type if necessary\n     text_generator = (el if isinstance(el, str) else str(el) for el in i)\n \n-    if pager is not None:\n+    if pager:\n         # Imported lazily to keep ``import click`` light.\n         import shlex\n         import subprocess\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s001",
+   "killed": false,
+   "killed_by": [],
+   "line": 403,
+   "mutated": "if pager:",
+   "original": "if pager is not None:",
+   "path": "src/click/termui.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "5e7b80d10c31146466ab89a64b275741053877e264f84b82ab67e83064d5b94a",
+     "triage_b": "63e92b2403a40fc73cbb160bf6347dc3159cd3586ccefc12b23bb51d86b6bff8"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "Calling echo_via_pager(text, pager=\"\") separates them: the original treats the empty string as an explicit pager, so shlex.split gives an empty argv and it errors or fails, while the mutant's truthiness check falls back to default pager selection and prints the text directly."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "With pager=\"\" the original enters the explicit-pager branch (`pager is not None`), where shlex.split gives [] and the subprocess call fails, while the mutant's `if pager:` skips that branch and prints the text directly when stdout is not a TTY; e.g. `click.echo_via_pager(\"hi\\n\", pager=\"\")` behaves differently."
+     }
+    }
+   }
+  },
+  {
+   "description": "The not-found error reports the whole pager command string instead of just the program name",
+   "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -406,7 +406,7 @@\n         import subprocess\n \n         args = shlex.split(pager)\n-        name = args[0] if args else pager\n+        name = pager\n \n         try:\n             sys.stdout.flush()\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s002",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_pager.py::test_r4_error_shown_on_stderr",
+    "tests/test_factory_pager.py::test_r4_missing_pager_raises[with-args]"
+   ],
+   "line": 409,
+   "mutated": "name = pager",
+   "original": "name = args[0] if args else pager",
+   "path": "src/click/termui.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "8aab4daa66c5bab52c4249329d7d0ec12c8cd984333fe026b4db6c2e01f1c1e8",
+     "triage_b": "c488ab1bd58e223c2a4bd35167db647aefe61067b77b0dfcdf587c65f9cad316"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "The mutant sets `name` to the whole pager string instead of the first token, so `echo_via_pager('x', pager='nosuchprog -x')` raises `Pager 'nosuchprog -x' not found.` instead of the required `Pager 'nosuchprog' not found.` (assuming `name` is what the error message uses, which the diff does not show)."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "With `pager=\"nonexistent_prog --flag\"` (a program not on PATH, followed by arguments), the original raises `ClickException` with `Pager 'nonexistent_prog' not found.` while the mutant produces `Pager 'nonexistent_prog --flag' not found.`, which violates R4's requirement that NAME be the first token."
+     }
+    }
+   }
+  },
+  {
+   "description": "The trailing newline is no longer written to the explicit pager",
+   "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -432,7 +432,7 @@\n         stdin = t.cast(\"t.TextIO\", proc.stdin)\n \n         try:\n-            for text in itertools.chain(text_generator, \"\\n\"):\n+            for text in text_generator:\n                 stdin.write(text)\n                 stdin.flush()\n         except BrokenPipeError:\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s003",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_pager.py::test_r1_command_is_split_with_shlex",
+    "tests/test_factory_pager.py::test_r1_text_is_piped_to_subprocess_stdin",
+    "tests/test_factory_pager.py::test_r2_explicit_pager_beats_env_pager",
+    "tests/test_factory_pager.py::test_r2_explicit_pager_beats_unusable_env_pager",
+    "tests/test_factory_pager.py::test_r3_runs_inside_clirunner",
+    "tests/test_factory_pager.py::test_r3_runs_when_stdout_not_a_tty",
+    "tests/test_factory_pager.py::test_r3_waits_for_pager_exit",
+    "tests/test_factory_pager.py::test_r5_generator_function_and_non_strings",
+    "tests/test_factory_pager.py::test_r5_iterable_of_strings",
+    "tests/test_factory_pager.py::test_r5_non_string_items_in_list",
+    "tests/test_factory_pager.py::test_r5_property_random_chunks"
+   ],
+   "line": 435,
+   "mutated": "for text in text_generator:",
+   "original": "for text in itertools.chain(text_generator, \"\\n\"):",
+   "path": "src/click/termui.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "15a7d250c8024d233c9e92c89ac0f9ce8c670733fc860a35069687c12cd2bd6c",
+     "triage_b": "73e985f3c22ce9dc9372031b9132c8a0ed0eaebc9c81146c18be742ef6edaab6"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "The mutation drops the trailing-newline chunk (`itertools.chain(text_generator, \"\\n\")`) in what looks like the explicit-pager subprocess path, so R5's trailing newline is no longer written. For example, `echo_via_pager(\"hello\", pager=\"cat\")` would print `hello\\n` originally but only `hello` in the mutant. I could not see the surrounding code, so this assumes the newline is not also added elsewhere in that path."
+     },
+     "triage_b": {
+      "equivalent": null,
+      "reason": "unparsable: {\"equivalent\": false, \"reason\": \"The mutant drops the trailing newline written after the content in the pipe path, so `click.echo_via_pager(\"hello\", pager=\"cat\")` outputs `hello` instead of `hello\\n`,"
+     }
+    }
+   }
+  },
+  {
+   "description": "The newline is written before the content instead of after it",
+   "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -432,7 +432,7 @@\n         stdin = t.cast(\"t.TextIO\", proc.stdin)\n \n         try:\n-            for text in itertools.chain(text_generator, \"\\n\"):\n+            for text in itertools.chain(\"\\n\", text_generator):\n                 stdin.write(text)\n                 stdin.flush()\n         except BrokenPipeError:\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s004",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_pager.py::test_r1_command_is_split_with_shlex",
+    "tests/test_factory_pager.py::test_r1_text_is_piped_to_subprocess_stdin",
+    "tests/test_factory_pager.py::test_r2_explicit_pager_beats_env_pager",
+    "tests/test_factory_pager.py::test_r2_explicit_pager_beats_unusable_env_pager",
+    "tests/test_factory_pager.py::test_r3_runs_inside_clirunner",
+    "tests/test_factory_pager.py::test_r3_runs_when_stdout_not_a_tty",
+    "tests/test_factory_pager.py::test_r3_waits_for_pager_exit",
+    "tests/test_factory_pager.py::test_r5_generator_function_and_non_strings",
+    "tests/test_factory_pager.py::test_r5_iterable_of_strings",
+    "tests/test_factory_pager.py::test_r5_non_string_items_in_list",
+    "tests/test_factory_pager.py::test_r5_property_random_chunks"
+   ],
+   "line": 435,
+   "mutated": "for text in itertools.chain(\"\\n\", text_generator):",
+   "original": "for text in itertools.chain(text_generator, \"\\n\"):",
+   "path": "src/click/termui.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "838741ce59c70f78cf59a2170c415ce86ac5fe454916c3b3efdf76026ed3f749",
+     "triage_b": "5d37ec004c93e232096dc33250d0beb891549dcf8015f78e1c49e1c98c904e99"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "The mutant writes the newline before the content instead of after it, so `echo_via_pager(\"hello\\n\", pager=\"tr a-z A-Z\")` outputs a leading blank line followed by `HELLO\\n` instead of `HELLO\\n` followed by an extra newline, which violates R5's trailing newline."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant writes the trailing newline before the content instead of after it, so with `pager=\"cat\"` and text \"hello\\n\" the pager outputs \"\\nhello\\n\" instead of \"hello\\n\\n\" (the original's output), a visible difference."
+     }
+    }
+   }
+  },
+  {
+   "description": "The pager string is split on plain whitespace instead of shlex, so quoted arguments break",
+   "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -405,7 +405,7 @@\n         import shlex\n         import subprocess\n \n-        args = shlex.split(pager)\n+        args = pager.split()\n         name = args[0] if args else pager\n \n         try:\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s005",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_pager.py::test_r1_command_is_split_with_shlex"
+   ],
+   "line": 408,
+   "mutated": "args = pager.split()",
+   "original": "args = shlex.split(pager)",
+   "path": "src/click/termui.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "e8e82308dfc153873dfffaa68522a3e18db407d1b2c84081f26a2cb4c0a0752b",
+     "triage_b": "e9d2c5fd5aa7f7126b2d9b2ae7fed00fa24e72dce7b76d5159a6c501ee03034a"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "`pager.split()` ignores shell quoting, whereas `shlex.split` honors it: with `pager='sh -c \"tr a-z A-Z\"'` the original runs `sh -c 'tr a-z A-Z'` and prints HELLO, but the mutant passes the broken args `\"tr`, `a-z`, `A-Z\"` and fails."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant splits the pager string with `str.split()` instead of `shlex.split()`, so quoting is not honored: with pager=\"tr 'a-z' 'A-Z'\" and text \"hello\\n\", the original runs `tr a-z A-Z` and prints HELLO, while the mutant passes the literal quote characters to tr and produces a different result or error."
+     }
+    }
+   }
+  },
+  {
+   "description": "The explicit pager only runs when stdout is a terminal",
+   "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -400,7 +400,7 @@\n     # convert every element of i to a text type if necessary\n     text_generator = (el if isinstance(el, str) else str(el) for el in i)\n \n-    if pager is not None:\n+    if pager is not None and isatty(sys.stdout):\n         # Imported lazily to keep ``import click`` light.\n         import shlex\n         import subprocess\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s006",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_pager.py::test_r1_command_is_split_with_shlex",
+    "tests/test_factory_pager.py::test_r1_text_is_piped_to_subprocess_stdin",
+    "tests/test_factory_pager.py::test_r2_explicit_pager_beats_env_pager",
+    "tests/test_factory_pager.py::test_r2_explicit_pager_beats_unusable_env_pager",
+    "tests/test_factory_pager.py::test_r3_runs_inside_clirunner",
+    "tests/test_factory_pager.py::test_r3_runs_when_stdout_not_a_tty",
+    "tests/test_factory_pager.py::test_r3_waits_for_pager_exit",
+    "tests/test_factory_pager.py::test_r4_error_shown_on_stderr",
+    "tests/test_factory_pager.py::test_r4_missing_pager_raises[bare]",
+    "tests/test_factory_pager.py::test_r4_missing_pager_raises[with-args]",
+    "tests/test_factory_pager.py::test_r4_no_fallback_to_env_pager",
+    "tests/test_factory_pager.py::test_r5_generator_function_and_non_strings",
+    "tests/test_factory_pager.py::test_r5_iterable_of_strings",
+    "tests/test_factory_pager.py::test_r5_non_string_items_in_list",
+    "tests/test_factory_pager.py::test_r5_property_random_chunks"
+   ],
+   "line": 403,
+   "mutated": "if pager is not None and isatty(sys.stdout):",
+   "original": "if pager is not None:",
+   "path": "src/click/termui.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "f62059f81676cfc74141b4a449fc3da9fee74726a1163fde7661e76059c17d6c",
+     "triage_b": "f1902d88a1d3955386a9bcea30b337bc96b12e68e1da16f896aabdd3069b0853"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "With stdout not a TTY (piped/redirected), echo_via_pager('hello\\n', pager='tr a-z A-Z') runs the pager in the original and prints 'HELLO', but the mutant skips the explicit pager and prints 'hello' directly, violating R3."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "With stdout not a TTY (e.g. under CliRunner or redirected output), the original runs the explicit pager, so `echo_via_pager(\"hello\\n\", pager=\"tr a-z A-Z\")` outputs `HELLO`, while the mutant skips the pager and prints `hello` directly."
+     }
+    }
+   }
+  },
+  {
+   "description": "Flushes stderr instead of stdout before starting the pager, so earlier stdout output can appear after the pager's output",
+   "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -409,7 +409,7 @@\n         name = args[0] if args else pager\n \n         try:\n-            sys.stdout.flush()\n+            sys.stderr.flush()\n         except Exception:\n             pass\n \n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s007",
+   "killed": false,
+   "killed_by": [],
+   "line": 412,
+   "mutated": "sys.stderr.flush()",
+   "original": "sys.stdout.flush()",
+   "path": "src/click/termui.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "5b6d50bb0358e58d015451f43bcda7b7b0144d8110cd9efd346cae7328833e9d",
+     "triage_b": "0c2d4b23e3f390239c7752b9ac6390eadc9dfb8640d6e2b949a60c29298b2c96"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "The mutant flushes stderr instead of stdout before spawning the pager, so earlier buffered stdout is not flushed first. With stdout redirected to a file or pipe, `click.echo('before'); click.echo_via_pager('x\\n', pager='cat')` prints 'before' first in the original, but the pager's output comes first in the mutant."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant flushes stderr instead of stdout before starting the pager, so text already buffered in sys.stdout is no longer flushed first. With stdout redirected to a file or pipe, `print('before')` followed by `echo_via_pager('after\n', pager='cat')` writes 'before' then 'after' in the original but 'after' then 'before' under the mutant."
+     }
+    }
+   }
+  },
+  {
+   "description": "The call does not wait for the pager to exit (poll instead of wait)",
+   "diff": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -444,7 +444,7 @@\n             except BrokenPipeError:\n                 pass\n \n-            proc.wait()\n+            proc.poll()\n \n         return\n \n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s008",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_pager.py::test_r1_command_is_split_with_shlex",
+    "tests/test_factory_pager.py::test_r1_text_is_piped_to_subprocess_stdin",
+    "tests/test_factory_pager.py::test_r2_explicit_pager_beats_env_pager",
+    "tests/test_factory_pager.py::test_r2_explicit_pager_beats_unusable_env_pager",
+    "tests/test_factory_pager.py::test_r3_runs_inside_clirunner",
+    "tests/test_factory_pager.py::test_r3_runs_when_stdout_not_a_tty",
+    "tests/test_factory_pager.py::test_r3_waits_for_pager_exit",
+    "tests/test_factory_pager.py::test_r5_generator_function_and_non_strings",
+    "tests/test_factory_pager.py::test_r5_iterable_of_strings",
+    "tests/test_factory_pager.py::test_r5_non_string_items_in_list",
+    "tests/test_factory_pager.py::test_r5_property_random_chunks"
+   ],
+   "line": 447,
+   "mutated": "proc.poll()",
+   "original": "proc.wait()",
+   "path": "src/click/termui.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "a288d0f7217623134f1e54dbd30125f60c65b12c890da5b51b5ec0b1b317394c",
+     "triage_b": "0a7fa71137e7f3939d45b580ea479729df037c6868a7653e88768595cbb2f6fc"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "R3 requires `echo_via_pager` to return only after the pager process has exited, but `proc.poll()` returns immediately without waiting. A pager such as `python -c 'import time,sys; sys.stdin.read(); time.sleep(1); print(\"done\")'` would still be running when the call returns, so its output is incomplete at that point, and the original would have waited for it."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "With `proc.poll()` instead of `proc.wait()`, `echo_via_pager` can return while the pager is still running, violating R3. For example, with `pager='sh -c \"sleep 0.5; echo LATE\"'`, the original prints LATE before the call returns, while the mutant may return before LATE is written, so output ordering or a file the pager writes can differ."
+     }
+    }
+   }
+  }
+ ],
+ "provenance": {
+  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "generated_by": "live",
+  "inputs": {
+   "semantic/s001.py": "a79d460f5fa182d5d18c117c74617eb5248f46fe41feb915b8f0abc0b760fca6",
+   "semantic/s002.py": "d4417b23d90739813a7f3734e040ed55e11431a91393a7b7a890f4ccaae76f6a",
+   "semantic/s003.py": "f9e74ef93f06b7d102ca23d6f9245da5397df1b0d144a441c90ede998efe305a",
+   "semantic/s004.py": "faf36213e86c077f574dad4fe5976c03fe839d763ac28ffc6f6d19bf6408c8f4",
+   "semantic/s005.py": "4928bb8c024d8b60869d57e4850e392a45bbc84d76dbd352e7144caf222465ee",
+   "semantic/s006.py": "91d18d184ca734a8d30117d1072cafbd9663314288ecff59c03b05005f50c726",
+   "semantic/s007.py": "958c4095a1361677de035f97e6675f81d789234ab06a2f7830c388c5415ad802",
+   "semantic/s008.py": "c388788f7b392eeead09f064a4722e08b2c297345801549b22809a47b7015d02",
+   "semantic/semantic.json": "def8abfa8ec56904bbd20af939d28b2b9ec2bb8828dfda89e66c29b48b5ba33e"
+  },
+  "package": "echo-via-pager-explicit-pager-command",
+  "package_sha256": "5e097988f0ab22cabce166998c190eee63f40fe4f370f242dd4ff9bc42bd4ecc"
+ }
+}

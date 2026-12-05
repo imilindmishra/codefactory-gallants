@@ -1,0 +1,39 @@
+{
+ "card_id": "r6-card-14",
+ "new_names": [
+  "align_long_options"
+ ],
+ "hits": {
+  "base": {},
+  "main": {},
+  "pulls": {},
+  "third": {}
+ },
+ "verdict": "novel",
+ "rejected": false,
+ "rank": 0,
+ "card": {
+  "title": "Aligned long-only options in help",
+  "kind": "change",
+  "subsystem": "click.formatting.join_options",
+  "behaviour_today": "Options without a short name are rendered flush-left (`--verbose`), so names in the Options column start at different offsets depending on whether a short alias exists.",
+  "new_behaviour": "Add a context setting `align_long_options: bool = False` (Context.__init__ and context_settings). When true and at least one option in the command's Options section has a single-dash one-letter name, every option whose spec has no such short name is prefixed with 4 spaces so that `--long` names line up. Options with a short name (`-v, --verbose`) are unchanged. The default of False leaves help output byte-identical. Argument rows are unaffected.",
+  "demo_command": "python -c \"import click\n@click.command(context_settings={'align_long_options': True})\n@click.option('-v','--verbose', is_flag=True, help='v')\n@click.option('--name', help='n')\ndef c(verbose, name): pass\nc(['--help'])\"",
+  "target_mistake": "Padding when no option has a short name, or padding the width calculation but not the text so the columns drift. Breaking `--flag/--no-flag` secondary spellings.",
+  "touched_symbols": [
+   "click.formatting.join_options",
+   "click.core.Option.get_help_spec",
+   "click.core.Command.format_options",
+   "click.core.Context.__init__"
+  ],
+  "id": "r6-card-14"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r6-card-14-5c75633ad78d.json"
+}

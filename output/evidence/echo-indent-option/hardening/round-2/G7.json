@@ -1,0 +1,125 @@
+{
+ "checks": {
+  "baseline_passes": {
+   "detail": {},
+   "pass": true
+  },
+  "every_new_test_function_fails_a_stub": {
+   "detail": {
+    "R1": [
+     "tests/test_factory_echo_indent.py::test_r1_err_with_indent",
+     "tests/test_factory_echo_indent.py::test_r1_explicit_default_indent_bytes_do_not_raise",
+     "tests/test_factory_echo_indent.py::test_r1_explicit_default_indent_none_message",
+     "tests/test_factory_echo_indent.py::test_r1_explicit_default_indent_str_unchanged",
+     "tests/test_factory_echo_indent.py::test_r1_flushes_with_indent",
+     "tests/test_factory_echo_indent.py::test_r1_indent_zero_int_adds_nothing",
+     "tests/test_factory_echo_indent.py::test_r1_int_indent_prefixes_spaces",
+     "tests/test_factory_echo_indent.py::test_r1_int_indent_with_nl_false",
+     "tests/test_factory_echo_indent.py::test_r1_property_random_messages_match_reference"
+    ],
+    "R2": [
+     "tests/test_factory_echo_indent.py::test_r2_str_indent_is_verbatim_prefix",
+     "tests/test_factory_echo_indent.py::test_r2_str_indent_with_nl_false"
+    ],
+    "R3": [
+     "tests/test_factory_echo_indent.py::test_r3_empty_lines_stay_empty",
+     "tests/test_factory_echo_indent.py::test_r3_empty_message_yields_bare_newline",
+     "tests/test_factory_echo_indent.py::test_r3_no_trailing_whitespace_only_line"
+    ],
+    "R4": [
+     "tests/test_factory_echo_indent.py::test_r4_non_str_converted_then_indented",
+     "tests/test_factory_echo_indent.py::test_r4_non_str_nl_false"
+    ],
+    "R5": [
+     "tests/test_factory_echo_indent.py::test_r5_bytes_with_indent_raises"
+    ],
+    "R7": [
+     "tests/test_factory_echo_indent.py::test_r7_blank_line_between_styled_lines",
+     "tests/test_factory_echo_indent.py::test_r7_escape_sequences_preserved_with_color_true",
+     "tests/test_factory_echo_indent.py::test_r7_str_indent_color_true_not_split",
+     "tests/test_factory_echo_indent.py::test_r7_stripping_applies_and_indent_correct"
+    ]
+   },
+   "pass": false
+  },
+  "mutants_generated": {
+   "detail": {
+    "equivalent": 0,
+    "total": 33
+   },
+   "pass": true
+  },
+  "triaged_kill_rate_meets_threshold": {
+   "detail": {
+    "equivalent": 0,
+    "killed": 27,
+    "raw": 0.8182,
+    "survivors": [
+     {
+      "diff": "--- a/src/click/utils.py\n+++ b/src/click/utils.py\n@@ -297,3 +297,3 @@\n         prefix = indent\n-    elif indent > 0:\n+    elif indent >= 0:\n         prefix = \" \" * indent\n",
+      "family": "boundary_shift",
+      "id": "m008",
+      "line": 298
+     },
+     {
+      "diff": "--- a/src/click/utils.py\n+++ b/src/click/utils.py\n@@ -303,3 +303,3 @@\n     if prefix and isinstance(message, (bytes, bytearray)):\n-        raise TypeError(\"'indent' is not supported for bytes messages.\")\n+        raise TypeError('')\n \n",
+      "family": "constant_swap",
+      "id": "m019",
+      "line": 304
+     },
+     {
+      "diff": "--- a/src/click/utils.py\n+++ b/src/click/utils.py\n@@ -326,3 +326,3 @@\n     # contain nothing but ANSI codes are left as they are.\n-    if prefix and isinstance(out, str):\n+    if prefix or isinstance(out, str):\n         out = \"\\n\".join(\n",
+      "family": "boolean_negation",
+      "id": "m021",
+      "line": 327
+     },
+     {
+      "diff": "--- a/src/click/utils.py\n+++ b/src/click/utils.py\n@@ -300,7 +300,7 @@\n     else:\n         prefix = \"\"\n \n-    if prefix and isinstance(message, (bytes, bytearray)):\n+    if prefix and isinstance(message, bytes):\n         raise TypeError(\"'indent' is not supported for bytes messages.\")\n \n     if file is None:\n",
+      "family": "semantic",
+      "id": "s002",
+      "line": 303
+     },
+     {
+      "diff": "--- a/src/click/utils.py\n+++ b/src/click/utils.py\n@@ -326,7 +326,7 @@\n     # contain nothing but ANSI codes are left as they are.\n     if prefix and isinstance(out, str):\n         out = \"\\n\".join(\n-            prefix + line if strip_ansi(line) else line for line in out.split(\"\\n\")\n+            prefix + line if line else line for line in out.split(\"\\n\")\n         )\n \n     if nl:\n",
+      "family": "semantic",
+      "id": "s003",
+      "line": 329
+     },
+     {
+      "diff": "--- a/src/click/utils.py\n+++ b/src/click/utils.py\n@@ -326,7 +326,8 @@\n     # contain nothing but ANSI codes are left as they are.\n     if prefix and isinstance(out, str):\n         out = \"\\n\".join(\n-            prefix + line if strip_ansi(line) else line for line in out.split(\"\\n\")\n+            prefix + line if strip_ansi(line).strip() else line\n+            for line in out.split(\"\\n\")\n         )\n \n     if nl:\n",
+      "family": "semantic",
+      "id": "s008",
+      "line": 329
+     }
+    ],
+    "total": 33,
+    "triaged": 0.8182
+   },
+   "pass": false
+  }
+ },
+ "gate": "G7",
+ "pass": false,
+ "provenance": {
+  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "generated_by": "live",
+  "inputs": {
+   "semantic/s001.py": "8e715dbb17d30ef5ac6c3fdeb23ee0570162fe89b7314fca4db36fd2dfa0e2ec",
+   "semantic/s002.py": "6ac1c90cc4a70a12ca0da9532260d4f49d96d99da87271742c2506055fbcd5a5",
+   "semantic/s003.py": "e19b1dbca26d2ea7492f91ebda8ad9e762941ebb389914bd014bd1bf4d86c3ae",
+   "semantic/s004.py": "4e6eff199a5d14adfa751aa3525acb22fd6ebeed51f085279ff75c07cba87c7d",
+   "semantic/s005.py": "34faf469d216a85aa465ddcd18227a400a38ec28a70c5c58fd3d7c283499f46d",
+   "semantic/s006.py": "0e7769ed91a469f69d079a94bacdf810347fb5c670a9d69db84c9a37c0ca6328",
+   "semantic/s007.py": "a41d68de1a74f2be3db49b78642a0725cd9545dd920c27d7cd8d4f347e5a37ee",
+   "semantic/s008.py": "9def3eaad096f779e93b26ed4d6ca7d7489b749536bc58bd6e0b3e9002cbda52",
+   "semantic/semantic.json": "cf8d965bf8780c2e640d53a142301a2be6e702ffa043b72b1be516d270930875"
+  },
+  "package": "echo-indent-option",
+  "package_sha256": "2720ce511d8f475425bed75ed233db540984e4ea13e02bbd892595de370f7e7a"
+ },
+ "scores": {
+  "raw": 0.8182,
+  "triaged": 0.8182
+ }
+}

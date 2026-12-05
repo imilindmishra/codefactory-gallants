@@ -1,0 +1,91 @@
+{
+ "checks": {
+  "baseline_passes": {
+   "detail": {},
+   "pass": true
+  },
+  "every_new_test_function_fails_a_stub": {
+   "detail": {},
+   "pass": true
+  },
+  "mutants_generated": {
+   "detail": {
+    "equivalent": 6,
+    "total": 70
+   },
+   "pass": true
+  },
+  "triaged_kill_rate_meets_threshold": {
+   "detail": {
+    "equivalent": 6,
+    "killed": 58,
+    "raw": 0.8286,
+    "survivors": [
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -144,3 +144,3 @@\n         if obj is None:\n-            return self\n+            return None\n \n",
+      "family": "return_replacement",
+      "id": "m014",
+      "line": 145
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -144,3 +144,3 @@\n         if obj is None:\n-            return self\n+            pass\n \n",
+      "family": "statement_deletion",
+      "id": "m015",
+      "line": 145
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -173,3 +173,3 @@\n     \"\"\"\n-    super(Parameter, cls).__init_subclass__(**kwargs)\n+    pass\n     init = cls.__dict__.get(\"__init__\")\n",
+      "family": "statement_deletion",
+      "id": "m044",
+      "line": 174
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -177,3 +177,3 @@\n     if init is None:\n-        return\n+        pass\n \n",
+      "family": "statement_deletion",
+      "id": "m049",
+      "line": 178
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -188,3 +188,3 @@\n \n-    update_wrapper(__init__, init)\n+    pass\n     cls.__init__ = __init__  # type: ignore[method-assign]\n",
+      "family": "statement_deletion",
+      "id": "m058",
+      "line": 189
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -129,7 +129,7 @@\n \n def _has_help(param: Parameter) -> bool:\n     \"\"\"Whether the parameter has help, without calling a help callable.\"\"\"\n-    return param.__dict__.get(\"_help_text\") is not None\n+    return param.help is not None\n \n \n class _ParameterHelp:\n",
+      "family": "semantic",
+      "id": "s005",
+      "line": 132
+     }
+    ],
+    "total": 70,
+    "triaged": 0.9062
+   },
+   "pass": true
+  }
+ },
+ "gate": "G7",
+ "pass": true,
+ "provenance": {
+  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "generated_by": "live",
+  "inputs": {
+   "semantic/s001.py": "5dcea6341c884a37d930347ed2363b86cd7247988790bb50ecde10cf16ec9c9b",
+   "semantic/s002.py": "f365071f0f4637b69afe285e551bb0362ee1aa75ccdd4125a30abbb80bcd2908",
+   "semantic/s003.py": "24bffcc95e9712441a91b552021bac3bcdba8a66091d347e34c9a040619ee253",
+   "semantic/s004.py": "ed58a1b88fc43024d04b0a7510071f42b2ae8fb4a6e55d8b8657224905e675dc",
+   "semantic/s005.py": "018874df4cfbd868522eb08a6de2178442f5d696b4ccb1024e43b5231234a618",
+   "semantic/s006.py": "32049c432021afed137d8787039870eb0b90fd4eb55a4614696c20db131ff0e5",
+   "semantic/s007.py": "0ea6293851dc121b4232cdf44a3a63320585cc96cdaaa95dcb29ea24014e4a62",
+   "semantic/s008.py": "f10eb01aabc5b14f95b0ea571583b5f87aec42c39f402efc950e87a049f94dbf",
+   "semantic/semantic.json": "352824b61fef18831224c5a93e7f83b0489ce9da55ecfb0955c0d7b961bbdb70"
+  },
+  "package": "callable-help-text-evaluated-lazily",
+  "package_sha256": "e26716c9e11cf1c339545b117ac4f176c360c2298fb24e7870d3142ca57a0541"
+ },
+ "scores": {
+  "raw": 0.8286,
+  "triaged": 0.9062
+ }
+}

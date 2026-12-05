@@ -34,8 +34,8 @@
  "gate": "G7",
  "pass": false,
  "provenance": {
-  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
-  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
   "generated_by": "live",
   "inputs": {
    "semantic/s001.py": "2c04f29162cc73818bb6a45e86f53ba60d9522339cffcb3f5b7ea0582c9133db",
@@ -46,7 +46,7 @@
    "semantic/s006.py": "f357f7286b07fd67c689eb3de2f6ea7127ad7a21830d6ffcc37b895359874042",
    "semantic/s007.py": "f40d0b4cc66ac9bfac173a9e7686d9d96a4e8e6654162cab715398446001edb9",
    "semantic/s008.py": "7ea3ab12d924b596848974464486aacf83ac863b277d6b5abf64a6333ef2042f",
-   "semantic/semantic.json": "db1106a5ff09e701c8c06a0f699287fcae9cd4ab6dfbdd9abc9a28f3ddc5d26a"
+   "semantic/semantic.json": "da45bace2a0a98a0114b632968ddb02a87f04791204dec862c65cf047549a7da"
   },
   "package": "clirunner-input-accepts-a-list-of-lines",
   "package_sha256": "9f20be6634cc8b19914f877654e9686d637b7fb53e9aa94506f3a0e7baa9b1a4"

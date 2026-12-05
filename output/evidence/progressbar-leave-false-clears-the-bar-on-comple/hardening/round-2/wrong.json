@@ -1,7 +1,7 @@
 {
  "provenance": {
-  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
-  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
   "generated_by": "live",
   "package": "progressbar-leave-false-clears-the-bar-on-comple",
   "package_sha256": "4240ba984c28158ae5fb2fd49ab6e7ff5dd4f83d5920ca15eda11e98e596d413"

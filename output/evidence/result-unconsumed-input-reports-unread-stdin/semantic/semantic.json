@@ -1,0 +1,254 @@
+{
+ "cache_key": "41c018b7674dd4ba8fa3281a20294d348cd3524c00e686a75335245b28cad628",
+ "discarded": [],
+ "mutants": [
+  {
+   "description": "CRLF in the original input is counted as one character instead of two, so the consumed count maps to the wrong position",
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -300,7 +300,7 @@\n \n     while consumed > 0 and i < len(text):\n         if text.startswith(\"\\r\\n\", i):\n-            i += 2\n+            i += 1\n         else:\n             i += 1\n \n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s001",
+   "line": 303,
+   "mutated": "i += 1",
+   "original": "i += 2",
+   "path": "src/click/testing.py",
+   "source_file": "s001.py",
+   "source_sha256": "86632352692267e1575de494de196685059eb1005fa172b26989840b9f4c5b52",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "d96aeaecf6c22a9498aa149e236a27b829f79492be7f73ab2f169d7d7750931f",
+     "triage_b": "83b33beb913346021e27df7d3ff28c7236248d2fe1c297e41c05be345d310128"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "The helper maps characters consumed from the newline-translated text layer back to an offset in the original input, so \\r\\n must count as one character; the mutant advances only 1 for \\r\\n, so with input='a\\r\\nb\\r\\n' and one line read, the original gives 'b\\r\\n' but the mutant gives '\\nb\\r\\n'."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant changes how `\\r\\n` is skipped, so for input `'\\r\\nxy'` with a command that reads one character (`click.getchar()`, which sees the translated `\\n`), the original returns `'xy'` but the mutant returns `'\\nxy'`."
+     }
+    }
+   }
+  },
+  {
+   "description": "The loop stops one character early (consumed > 1), so one extra character is reported as unconsumed",
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -298,7 +298,7 @@\n     # count back onto the original text.\n     i = 0\n \n-    while consumed > 0 and i < len(text):\n+    while consumed > 1 and i < len(text):\n         if text.startswith(\"\\r\\n\", i):\n             i += 2\n         else:\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s002",
+   "line": 301,
+   "mutated": "while consumed > 1 and i < len(text):",
+   "original": "while consumed > 0 and i < len(text):",
+   "path": "src/click/testing.py",
+   "source_file": "s002.py",
+   "source_sha256": "0654342d0dd25b98cf678598e51e5742070f35a96a1431362e468d3d587b1a5e",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "2911524c990e8e92ca8eb75aa8668c0d7b30d362e9aa6bcb0eaa8f4f91d9f673",
+     "triage_b": "8a4de7a7948e7eec76ef09092b8539dff94101900aed6e91a42f85c21d20d890"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "The loop now stops while `consumed` is still 1, so the last consumed character is never skipped; for `input='xyz'` with a command that reads one character, the mutant reports `'xyz'` instead of `'yz'`."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "With input='xyz' and a command that reads one character, the original loop advances past 'x' and reports 'yz', while the mutant's `consumed > 1` guard stops immediately and reports 'xyz'."
+     }
+    }
+   }
+  },
+  {
+   "description": "read() counts at most one character per call, so multi-character reads undercount consumption",
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -228,7 +228,7 @@\n \n     def read(self, size: int | None = -1) -> str:\n         rv = super().read(size)\n-        self.consumed += len(rv)\n+        self.consumed += 1 if rv else 0\n         return rv\n \n     def readline(self, size: int = -1) -> str:\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s003",
+   "line": 231,
+   "mutated": "self.consumed += 1 if rv else 0",
+   "original": "self.consumed += len(rv)",
+   "path": "src/click/testing.py",
+   "source_file": "s003.py",
+   "source_sha256": "b8a140b117db97acd14ec0b80106720ec83cee71d8f5f843f26f5b70833083c0",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "2e5ec73a5c4721cd7f400c7722c37f8f4c687a032998e8b4612b6739b5692b94",
+     "triage_b": "81d426ac540f098ca90584e46e605ca6efe99e9f710c523603b2c7180d868825"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "The mutant counts one consumed character per non-empty `read()` call instead of `len(rv)`, so `sys.stdin.read()` or `read(2)` gives the wrong `unconsumed_input`. For example, with `input='abc'` and a command calling `sys.stdin.read()`, the original reports `''` and the mutant reports `'bc'`."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "A command that calls `sys.stdin.read(2)` on `input='xyz'` gives `unconsumed_input` of `\"z\"` in the original (consumed += 2) but `\"yz\"` under the mutant (consumed += 1), so the mutant is observable; `sys.stdin.read()` on multi-character input also differs."
+     }
+    }
+   }
+  },
+  {
+   "description": "Input not yet pulled into the text layer is discarded instead of being appended to the report",
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -290,7 +290,7 @@\n         text layer, after universal newline translation.\n     :param charset: The charset used to decode the input.\n     \"\"\"\n-    rest = reader._reader.read()\n+    rest = None\n     data = bytes(reader.recorded) + (rest or b\"\")\n     text = data.decode(charset, \"replace\")\n \n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s004",
+   "line": 293,
+   "mutated": "rest = None",
+   "original": "rest = reader._reader.read()",
+   "path": "src/click/testing.py",
+   "source_file": "s004.py",
+   "source_sha256": "e87f721df0895d6882e7ed3250d2c9f61f156a82b2eb8b2b54b2c98268a26bdc",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "6efc4d6e992f3590b2b144c62f9dcfd9baa95f57acbafbfa9945c00c5851e172",
+     "triage_b": "369f1bfc7d13cf5f3887d032c61df8c0d9f5be2a7307cad738470cf2e31c3028"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "The mutant drops the bytes still unread in the underlying reader, so any input larger than one read-ahead chunk (for example 20,000 bytes with a command that reads one line) loses the part the text layer never pulled in, and `unconsumed_input` comes out truncated."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant drops the read of the underlying buffer's remainder (`rest`), so any input larger than the text layer's read-ahead chunk (about 8 KB) loses its unread tail: with input 'a\\n' followed by 10,000 'b' characters and a single `click.prompt`, the original reports the unread 'b's while the mutant reports fewer or none."
+     }
+    }
+   }
+  },
+  {
+   "description": "The input is decoded as utf-8 instead of the runner charset",
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -292,7 +292,7 @@\n     \"\"\"\n     rest = reader._reader.read()\n     data = bytes(reader.recorded) + (rest or b\"\")\n-    text = data.decode(charset, \"replace\")\n+    text = data.decode(\"utf-8\", \"replace\")\n \n     # The text layer translates \"\\r\\n\" and \"\\r\" to \"\\n\", map the consumed\n     # count back onto the original text.\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s005",
+   "line": 295,
+   "mutated": "text = data.decode(\"utf-8\", \"replace\")",
+   "original": "text = data.decode(charset, \"replace\")",
+   "path": "src/click/testing.py",
+   "source_file": "s005.py",
+   "source_sha256": "12ddf30f94b2f734266e520d5067ee7e97d4d72e608521c289032ad6f69f9b45",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "d3eab2cd8b254e3d4dfcffbfc654801b43d70853d16e5cf60d2eca720cb30774",
+     "triage_b": "4f90f93e53be233a369ffe3359bf5e7f7b257abf3d4ce66bafeb5f6a46269789"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "The mutant decodes the unread data as UTF-8 instead of the runner's charset, so with `CliRunner(charset='latin-1')` and `input='\u00e9\\n\u00fc\\n'` and a command that reads one line, `unconsumed_input` contains replacement characters instead of `'\u00fc\\n'`."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant decodes the leftover bytes as UTF-8 instead of the runner's charset, so with `CliRunner(charset='latin-1')` and `input='\u00e9\\n\u00fc\\n'` (read one line) the original gives `'\u00fc\\n'` while the mutant gives `'\\ufffd\\n'`."
+     }
+    }
+   }
+  },
+  {
+   "description": "Result reports unconsumed input only when the exit code is 0",
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -849,7 +849,7 @@\n             exit_code=exit_code,\n             exception=exception,\n             exc_info=exc_info,  # type: ignore\n-            unconsumed_input=self._unconsumed_input,\n+            unconsumed_input=self._unconsumed_input if exit_code == 0 else \"\",\n         )\n \n     @contextlib.contextmanager\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s006",
+   "line": 852,
+   "mutated": "unconsumed_input=self._unconsumed_input if exit_code == 0 else \"\",",
+   "original": "unconsumed_input=self._unconsumed_input,",
+   "path": "src/click/testing.py",
+   "source_file": "s006.py",
+   "source_sha256": "31d3417c93b4bac55f7e5b2d57bdff28348eb88d5452955b31dea2b9302834d2",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "59c3c08e1eb70ab39825f54a82e30daf51341924a564c78e05187dee9f377e88",
+     "triage_b": "6784b4e4c0f9e87b64d71dce19510dc1b991b7997a3384a049ad008706b18c37"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "A command that reads one line then calls sys.exit(1) with input='a\\nb\\n' gives unconsumed_input 'b\\n' in the original but '' in the mutant, since exit_code != 0."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "R5 requires unconsumed_input to be populated when the command exits non-zero: with input='a\\nb\\n' and a command that reads one line then calls sys.exit(1), the original gives 'b\\n' but the mutant gives '' because exit_code is 1."
+     }
+    }
+   }
+  },
+  {
+   "description": "read1 bytes are not recorded, so read-ahead data via the text layer is lost from the reconstructed input",
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -265,7 +265,7 @@\n         if read1 is None:\n             return self.read(n)\n \n-        return self._record(read1(n))\n+        return read1(n)\n \n     def readline(self, n: int = -1) -> bytes:\n         return self._record(self._reader.readline(n))\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s007",
+   "line": 268,
+   "mutated": "return read1(n)",
+   "original": "return self._record(read1(n))",
+   "path": "src/click/testing.py",
+   "source_file": "s007.py",
+   "source_sha256": "56069ecbf85c046c77ed44134e6ea891ea4017e982e9ae8f35f46c65bec30ee9",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "27503d3201ff8271b9b403578274e32e85f9bc651410748ed3b99f5f4ae007c5",
+     "triage_b": "d0921c66d700842e801e4a134f831ab8075fbaaaca1c03999a0bcc9d1fedee09"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "The mutant stops recording bytes returned by `read1`, which is the method TextIOWrapper uses when reading from the binary stdin buffer, so for input like 'a\\nb\\n' with a command that reads one line, the consumed/unconsumed accounting (and any echo built on `_record`) would differ from the original; this is inferred from the diff alone, since I could not see the full `testing.py`."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant stops recording bytes that `TextIOWrapper` pulls through `read1`, so the copy of consumed input is incomplete. For `input='xyz'` with a command that reads one character via `sys.stdin.read(1)`, the expected `unconsumed_input` is `\"yz\"`, but the mutant's record of what was pulled in no longer matches what the buffer actually handed over, so the reported remainder can differ."
+     }
+    }
+   }
+  },
+  {
+   "description": "readline counts the line without its trailing newline, so each line leaves one character unaccounted for",
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -233,7 +233,7 @@\n \n     def readline(self, size: int = -1) -> str:\n         rv = super().readline(size)\n-        self.consumed += len(rv)\n+        self.consumed += len(rv.rstrip(\"\\n\"))\n         return rv\n \n \n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s008",
+   "line": 236,
+   "mutated": "self.consumed += len(rv.rstrip(\"\\n\"))",
+   "original": "self.consumed += len(rv)",
+   "path": "src/click/testing.py",
+   "source_file": "s008.py",
+   "source_sha256": "8c0e152da9e799a88e2fb6002fae47695ce71435d86aa226382678bdd1f023fe",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "f85febfc15efc6c5e3b22dbbd421f0afac22727f92b18fa03a3eb065433464ca",
+     "triage_b": "6164a4e9452360fae3a575157daae8a871291eaf1ac4a4224a43f7d7d69880db"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "`readline` now adds only `len(rv.rstrip(\"\\n\"))` to `consumed`, so each full line read under-counts by one character (the newline); with `input='a\\nb\\nc\\n'` and two `click.prompt` calls, `unconsumed_input` becomes `'\\nc\\n'` instead of `'c\\n'`. I inferred this from the diff alone, since the rest of `testing.py` was not shown."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant undercounts consumed newlines: with input='a\\nb\\nc\\n' and two prompts, the consumed count after reading 'a\\n' and 'b\\n' becomes 2 instead of 4, so the unread remainder would be '\\nc\\n' rather than the required 'c\\n' (R1)."
+     }
+    }
+   }
+  }
+ ],
+ "provenance": {
+  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "generated_by": "live",
+  "package": "result-unconsumed-input-reports-unread-stdin",
+  "package_sha256": "b7b5c2ab68e71f4a7150831d41562be0cb801e85501d29de1a48c368542597c5"
+ },
+ "runner": "live"
+}

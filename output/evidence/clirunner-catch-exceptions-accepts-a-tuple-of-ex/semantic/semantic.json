@@ -1,0 +1,254 @@
+{
+ "cache_key": "c7e1611e915c5e32671522e125b6842b8362cd0fc1cbabd366e93f48e3b7db11",
+ "discarded": [],
+ "mutants": [
+  {
+   "description": "Bool True captures any BaseException (not just Exception), e.g. KeyboardInterrupt",
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -43,7 +43,7 @@\n         return False\n \n     if isinstance(catch_exceptions, bool):\n-        return catch_exceptions and isinstance(exc, Exception)\n+        return catch_exceptions\n \n     return isinstance(exc, catch_exceptions)\n \n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s001",
+   "line": 46,
+   "mutated": "return catch_exceptions",
+   "original": "return catch_exceptions and isinstance(exc, Exception)",
+   "path": "src/click/testing.py",
+   "source_file": "s001.py",
+   "source_sha256": "5f7366fa00017f78dfdee4bab2f228f9587cf23f1489f9208484f6f36c74993d",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "f71499e08bebff41e24005f362c4267ead3643172f8e6dc405e45808323e3e6a",
+     "triage_b": "c3fc3d8d45e5cb53a4cd2f0605158a46f47b24bae8051311bd94b69285ca9b32"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "The original check `catch_exceptions and isinstance(exc, Exception)` stops a bool `True` from capturing non-`Exception` BaseExceptions, and the mutant drops that check; so a command raising `KeyboardInterrupt` with the default `catch_exceptions=True` propagates in the original but is captured with exit code 1 in the mutant."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant makes the bool branch return `catch_exceptions` without the `isinstance(exc, Exception)` check, so with `catch_exceptions=True` a command raising a non-`Exception` BaseException such as `KeyboardInterrupt` would be captured into `Result.exception` with exit code 1, whereas the original propagates it out of `invoke`."
+     }
+    }
+   }
+  },
+  {
+   "description": "Class/tuple catch_exceptions are inverted: captures only non-matching exceptions",
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -45,7 +45,7 @@\n     if isinstance(catch_exceptions, bool):\n         return catch_exceptions and isinstance(exc, Exception)\n \n-    return isinstance(exc, catch_exceptions)\n+    return not isinstance(exc, catch_exceptions)\n \n \n class EchoingStdin:\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s002",
+   "line": 48,
+   "mutated": "return not isinstance(exc, catch_exceptions)",
+   "original": "return isinstance(exc, catch_exceptions)",
+   "path": "src/click/testing.py",
+   "source_file": "s002.py",
+   "source_sha256": "f8fcc53ffa67c9146c4dfee6280232baaf4807fbc9a44821e648ddf51c5df07e",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "fcb14e2d8c16eaaf6f2a9968cbd1e61af3bc034dd1efdaeac151c29aa1fead30",
+     "triage_b": "9cd1e3f41e169f57eaff35ccb28a7fd0642666fb7bcf040b304fc3e1ffd07c4f"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "With catch_exceptions=(ValueError,), a command raising ValueError is captured in the original, but the mutant makes invoke raise it, and a KeyError is captured instead of propagating."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "With catch_exceptions=(ValueError,) and a command raising KeyError, the original propagates the KeyError out of invoke, but the mutant inverts the class/tuple check and captures it into Result.exception with exit code 1."
+     }
+    }
+   }
+  },
+  {
+   "description": "Invoke-level override uses runner value whenever runner value is truthy (invoke value ignored)",
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -685,7 +685,7 @@\n             traceback if available.\n         \"\"\"\n         exc_info = None\n-        if catch_exceptions is None:\n+        if catch_exceptions is None or self.catch_exceptions:\n             catch_exceptions = self.catch_exceptions\n \n         # Set up fd capture before isolation replaces sys.stdout and sys.stderr.\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s003",
+   "line": 688,
+   "mutated": "if catch_exceptions is None or self.catch_exceptions:",
+   "original": "if catch_exceptions is None:",
+   "path": "src/click/testing.py",
+   "source_file": "s003.py",
+   "source_sha256": "591c9e8468d34b2dacff5bb92f83995f5571cb8b69c97e11dd68d94aed5a5278",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "4524af84bd574737139d17bd3b35e07076486d9f5dc14f6375cbd3b40fcb5700",
+     "triage_b": "4d0e4d262d1778a0b4cd4d87477e45e0aec6219580db438267543be97a79acc3"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "With the default runner (catch_exceptions=True), `invoke(cmd, catch_exceptions=False)` on a command raising ValueError should propagate the ValueError, but the mutant replaces the invoke value with the runner's True and captures it instead, breaking the invoke-level override in R4 and R5."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "With a default `CliRunner()` (runner `catch_exceptions=True`), the mutant overwrites an explicit invoke-level value: `invoke(cmd, catch_exceptions=False)` on a command raising `KeyError` propagates in the original but returns a `Result` with exit code 1 in the mutant, and `invoke(cmd, catch_exceptions=(ValueError,))` on a `KeyError`-raising command likewise stops propagating."
+     }
+    }
+   }
+  },
+  {
+   "description": "Falsy invoke-level value (False) is treated as unset and falls back to the runner value",
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -685,7 +685,7 @@\n             traceback if available.\n         \"\"\"\n         exc_info = None\n-        if catch_exceptions is None:\n+        if not catch_exceptions:\n             catch_exceptions = self.catch_exceptions\n \n         # Set up fd capture before isolation replaces sys.stdout and sys.stderr.\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s004",
+   "line": 688,
+   "mutated": "if not catch_exceptions:",
+   "original": "if catch_exceptions is None:",
+   "path": "src/click/testing.py",
+   "source_file": "s004.py",
+   "source_sha256": "c8c62a3f87637e5db97e7dbdca57f42776f64cb89f105583b7b252074007b843",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "f498bb1bef3536a94b7d3a6963edfa98266decad48e34f9f6848d1274e65b0f4",
+     "triage_b": "958b846b5e12aa85b7ef4ef6b9f6466f6268a8935f625a5b2467a07d2c0ce5da"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "With a default runner (catch_exceptions=True), `invoke(cmd, catch_exceptions=False)` on a command raising ValueError propagates the exception in the original. The mutant's `not catch_exceptions` treats False as unset, falls back to the runner's True, and returns a Result instead; an empty tuple `()` is also treated as unset."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "With a runner built as CliRunner() (default catch_exceptions=True) and invoke(cmd, catch_exceptions=False) on a command that raises ValueError, the original propagates the exception out of invoke, but the mutant treats False as 'unset' and substitutes the runner's True, so invoke returns a Result with exit_code 1 instead."
+     }
+    }
+   }
+  },
+  {
+   "description": "Captured exception does not set exc_info",
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -745,7 +745,6 @@\n                     raise\n                 exception = e\n                 exit_code = 1\n-                exc_info = sys.exc_info()\n             finally:\n                 sys.stdout.flush()\n                 sys.stderr.flush()\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s005",
+   "line": 748,
+   "mutated": "",
+   "original": "exc_info = sys.exc_info()",
+   "path": "src/click/testing.py",
+   "source_file": "s005.py",
+   "source_sha256": "0c6e5fa671267c232cbcce864576ea3921092b0cf5cc084dfbb97807e5788c85",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "69b48887fd16cf8a7db5265557fcca11a7fa7e51bcfc71ba6beb266888f7b5fa",
+     "triage_b": "b34687cb77fea1f003097af327aa2f638002bd5da1f70dfdc8ecf1f0e9ca8caf"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "The mutant removes `exc_info = sys.exc_info()` from the captured-exception branch, so `Result.exc_info` stays `None`. For example, `invoke(cmd, catch_exceptions=(ValueError,))` on a command raising `ValueError` should give a populated `exc_info` (R1), but the mutant returns `None`."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant removes `exc_info = sys.exc_info()` from the capture branch, so when an exception is caught (e.g. a command raising `ValueError` under `catch_exceptions=(ValueError,)`, or any command under the default `True`), `Result.exc_info` stays `None` instead of the populated tuple that R1 requires and the original provides."
+     }
+    }
+   }
+  },
+  {
+   "description": "Captured exception gives exit code 0 instead of 1",
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -744,7 +744,7 @@\n                 if not _should_catch(e, catch_exceptions):\n                     raise\n                 exception = e\n-                exit_code = 1\n+                exit_code = 0\n                 exc_info = sys.exc_info()\n             finally:\n                 sys.stdout.flush()\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s006",
+   "line": 747,
+   "mutated": "exit_code = 0",
+   "original": "exit_code = 1",
+   "path": "src/click/testing.py",
+   "source_file": "s006.py",
+   "source_sha256": "d3a2f5febc9e803eba0bd2796f5c99367ecc92c995acae6c69dfbd6eefc46ca8",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "914993dfcf1813d4ca24fe84c91490caba43cc663c36175278067d35e78241a1",
+     "triage_b": "603db823901110f539c397db0c1ae92df60c3d1f4013851a271c884e8279c435"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "When a command raises a captured exception, such as `invoke(cmd, catch_exceptions=(ValueError,))` on a command raising `ValueError`, the original returns `exit_code == 1` but the mutant returns `exit_code == 0`, contradicting R1 and R5."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant sets exit_code to 0 instead of 1 when an exception is captured, so for a command raising ValueError under invoke(cmd, catch_exceptions=(ValueError,)) (or simply catch_exceptions=True), the original returns Result.exit_code == 1 while the mutant returns 0, violating R1."
+     }
+    }
+   }
+  },
+  {
+   "description": "A None catch_exceptions at the runner level is treated as catching everything instead of nothing",
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -40,7 +40,7 @@\n     classes captures instances of those.\n     \"\"\"\n     if catch_exceptions is None:\n-        return False\n+        return isinstance(exc, Exception)\n \n     if isinstance(catch_exceptions, bool):\n         return catch_exceptions and isinstance(exc, Exception)\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s007",
+   "line": 43,
+   "mutated": "return isinstance(exc, Exception)",
+   "original": "return False",
+   "path": "src/click/testing.py",
+   "source_file": "s007.py",
+   "source_sha256": "9322a9bf8add38fc9562d48ce5d54dd65b7945134f32e7d47c01c1edd659c283",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "061439d05f14a7c0b0f90a7e0f91e08d49c22f689f771583332e2a6c3dea1d46",
+     "triage_b": "fa2efb98bfab32d0dfc84c908e75c5caff29b6df79d8016881f651f98980dff1"
+    },
+    "equivalent": true,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": true,
+      "reason": "The changed `None` branch of the helper is only reachable if the runner-level `catch_exceptions` is `None`, and the instruction does not allow that (runner accepts bools, classes or tuples, and invoke-level `None` falls back to the runner's value). This assumes `invoke` resolves `None` before calling the helper; the diff does not show that code."
+     },
+     "triage_b": {
+      "equivalent": true,
+      "reason": "The mutated `None` branch is only reached when the resolved `catch_exceptions` is `None`, which requires the runner-level value to be `None`; the instruction only allows bool, exception class, or tuple at the runner level, and invoke-level `None` falls back to the runner's value, so no permitted input reaches the changed line."
+     }
+    }
+   }
+  },
+  {
+   "description": "Tuples are only matched by exact type, so subclasses are not captured",
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -45,6 +45,8 @@\n     if isinstance(catch_exceptions, bool):\n         return catch_exceptions and isinstance(exc, Exception)\n \n+    if isinstance(catch_exceptions, tuple):\n+        return type(exc) in catch_exceptions\n     return isinstance(exc, catch_exceptions)\n \n \n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s008",
+   "line": 48,
+   "mutated": "if isinstance(catch_exceptions, tuple): / return type(exc) in catch_exceptions",
+   "original": "",
+   "path": "src/click/testing.py",
+   "source_file": "s008.py",
+   "source_sha256": "26bbc31b354285a29fdd58f812e8b9598cb20274d86452a0ab97c349ffadd54e",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "0754406e83801b6418631dd06a6fb916e588b4d8c6ce45e4e565347dd3cd7bbf",
+     "triage_b": "392f6187034b0f4ae38bba3db84883ad5285fe1a417721f4d97c3f805f1cc4bc"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "With catch_exceptions=(Exception,) and a command raising ValueError (a subclass), the original captures it (isinstance) but the mutant uses exact type match, so the ValueError propagates."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant tests `type(exc) in catch_exceptions` for tuples, so a command raising a subclass such as `class MyErr(ValueError)` under `catch_exceptions=(ValueError,)` propagates out of `invoke` instead of returning a Result with exit_code 1, which R1 requires (subclasses included)."
+     }
+    }
+   }
+  }
+ ],
+ "provenance": {
+  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "generated_by": "live",
+  "package": "clirunner-catch-exceptions-accepts-a-tuple-of-ex",
+  "package_sha256": "de3622148bdaaefbfed6ff3c32be5221065d5ed39839331f446e73b5a3cb5b52"
+ },
+ "runner": "live"
+}

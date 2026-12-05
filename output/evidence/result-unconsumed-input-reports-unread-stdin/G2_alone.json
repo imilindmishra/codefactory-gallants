@@ -1,0 +1,385 @@
+{
+ "provenance": {
+  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "generated_by": "live",
+  "package": "result-unconsumed-input-reports-unread-stdin",
+  "package_sha256": "f89dec1c520c18e9647946057c1fa71747cb31545ef8dc13059233273f4e41bb"
+ },
+ "tests": {
+  "tests/test_factory_unconsumed_input.py::test_r1_attribute_is_str_with_remainder": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'Result' object has no attribute 'unconsumed_input'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_unconsumed_input.py::test_r1_echo_stdin_runner_still_reports": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'Result' object has no attribute 'unconsumed_input'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_unconsumed_input.py::test_r1_order_preserved_for_many_lines": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'Result' object has no attribute 'unconsumed_input'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_unconsumed_input.py::test_r1_single_remaining_line": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'Result' object has no attribute 'unconsumed_input'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_unconsumed_input.py::test_r2_all_consumed_by_chars": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'Result' object has no attribute 'unconsumed_input'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_unconsumed_input.py::test_r2_all_consumed_by_prompts": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'Result' object has no attribute 'unconsumed_input'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_unconsumed_input.py::test_r2_all_consumed_no_trailing_newline": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'Result' object has no attribute 'unconsumed_input'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_unconsumed_input.py::test_r3_input_none": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'Result' object has no attribute 'unconsumed_input'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_unconsumed_input.py::test_r3_no_input_but_command_reads": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'Result' object has no attribute 'unconsumed_input'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_unconsumed_input.py::test_r3_no_input_given": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'Result' object has no attribute 'unconsumed_input'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_unconsumed_input.py::test_r4_getchar_one_char_xyz_variant": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'Result' object has no attribute 'unconsumed_input'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_unconsumed_input.py::test_r4_nothing_read_reports_everything": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'Result' object has no attribute 'unconsumed_input'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_unconsumed_input.py::test_r4_property_random_chars": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'Result' object has no attribute 'unconsumed_input'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_unconsumed_input.py::test_r4_property_random_lines": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'Result' object has no attribute 'unconsumed_input'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_unconsumed_input.py::test_r4_short_input_reports_remainder[getchar-newline]": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'Result' object has no attribute 'unconsumed_input'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_unconsumed_input.py::test_r4_short_input_reports_remainder[getchar-one]": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'Result' object has no attribute 'unconsumed_input'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_unconsumed_input.py::test_r4_short_input_reports_remainder[getchar-two]": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'Result' object has no attribute 'unconsumed_input'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_unconsumed_input.py::test_r4_short_input_reports_remainder[input-line]": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'Result' object has no attribute 'unconsumed_input'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_unconsumed_input.py::test_r4_short_input_reports_remainder[input-no-trailing-newline]": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'Result' object has no attribute 'unconsumed_input'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_unconsumed_input.py::test_r4_short_input_reports_remainder[prompt-line]": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'Result' object has no attribute 'unconsumed_input'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_unconsumed_input.py::test_r4_short_input_reports_remainder[read1-mid-line]": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'Result' object has no attribute 'unconsumed_input'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_unconsumed_input.py::test_r4_short_input_reports_remainder[read1-short]": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'Result' object has no attribute 'unconsumed_input'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_unconsumed_input.py::test_r4_short_input_reports_remainder[read1-three]": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'Result' object has no attribute 'unconsumed_input'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_unconsumed_input.py::test_r5_abort_when_input_exhausted": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'Result' object has no attribute 'unconsumed_input'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_unconsumed_input.py::test_r5_exception_after_one_line": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'Result' object has no attribute 'unconsumed_input'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_unconsumed_input.py::test_r5_sys_exit_after_one_line": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'Result' object has no attribute 'unconsumed_input'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_unconsumed_input.py::test_r5_usage_error_after_char_read": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'Result' object has no attribute 'unconsumed_input'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_unconsumed_input.py::test_r6_bytes_input": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'Result' object has no attribute 'unconsumed_input'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_unconsumed_input.py::test_r6_bytesio_input": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'Result' object has no attribute 'unconsumed_input'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_unconsumed_input.py::test_r6_custom_charset_bytes": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'Result' object has no attribute 'unconsumed_input'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_unconsumed_input.py::test_r6_custom_charset_str": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'Result' object has no attribute 'unconsumed_input'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_unconsumed_input.py::test_r6_file_input": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'Result' object has no attribute 'unconsumed_input'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_unconsumed_input.py::test_r6_non_ascii_chars": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'Result' object has no attribute 'unconsumed_input'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_unconsumed_input.py::test_r6_non_ascii_str_default_charset": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'Result' object has no attribute 'unconsumed_input'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  }
+ }
+}

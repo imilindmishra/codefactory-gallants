@@ -1,0 +1,56 @@
+{
+ "checks": {
+  "baseline_passes": {
+   "detail": {},
+   "pass": true
+  },
+  "every_new_test_function_fails_a_stub": {
+   "detail": {
+    "no_stub_mutants": true
+   },
+   "pass": false
+  },
+  "mutants_generated": {
+   "detail": {
+    "equivalent": 1,
+    "total": 18
+   },
+   "pass": true
+  },
+  "triaged_kill_rate_meets_threshold": {
+   "detail": {
+    "equivalent": 1,
+    "killed": 17,
+    "raw": 0.9444,
+    "survivors": [],
+    "total": 18,
+    "triaged": 1.0
+   },
+   "pass": true
+  }
+ },
+ "gate": "G7",
+ "pass": false,
+ "provenance": {
+  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "generated_by": "live",
+  "inputs": {
+   "semantic/s001.py": "34488e37d74607752e7a483f47b7591772953e52be4a4118855e029caec17f31",
+   "semantic/s002.py": "644058924f9a70cb92560733eb580b96e5cf452209c54a4d5d4d1a33ffe75950",
+   "semantic/s003.py": "54bb0f1d15f9c66fd80163bc218f58e82e296c7e15b444f8d9b8d67ff5db3e3e",
+   "semantic/s004.py": "3cd3c6e416e817f8c0561de9269e848489ae7f1834a7fb1caeac5130f554b8ae",
+   "semantic/s005.py": "608a4508cb88f2efc2cd50ec39db12a3dcaee143ca09d4813ff4da318f231530",
+   "semantic/s006.py": "95eb2a8d4b9cd0c4153dcb44d6b57ffd9d54135e07d7e433f56451b268b340c3",
+   "semantic/s007.py": "9ac3fe40bd8c6e0c8e52a2f02c950f95cc23c0a624c36cda11b78318a20958e2",
+   "semantic/s008.py": "a951d2447c3ecfc11b99c77ab2767df2e92af1724d8cc4840a52f978535e5423",
+   "semantic/semantic.json": "3df43a2112a19e32d40be9015073efda23cc9790ecee3784fafc214e9a84013f"
+  },
+  "package": "shell-completion-omits-deprecated-commands-and-o",
+  "package_sha256": "329c07eeab58a2d963032399e51fda8ae845d0690c75fee1fc2d3a21fc2448b8"
+ },
+ "scores": {
+  "raw": 0.9444,
+  "triaged": 1.0
+ }
+}

@@ -1,0 +1,254 @@
+{
+ "cache_key": "57b54f069d31c9092548a5dbba4b98ce7825bcb15d78c99acea7e15b6fe30170",
+ "discarded": [],
+ "mutants": [
+  {
+   "description": "Callable help returning None with a deprecated label keeps a leading space, because the strip only happens when the result is truthy.",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -157,7 +157,7 @@\n \n         text = text.replace(_HELP_PLACEHOLDER, result or \"\")\n \n-        if not result:\n+        if result:\n             text = text.strip()\n \n         return text\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s001",
+   "line": 160,
+   "mutated": "if result:",
+   "original": "if not result:",
+   "path": "src/click/core.py",
+   "source_file": "s001.py",
+   "source_sha256": "5dcea6341c884a37d930347ed2363b86cd7247988790bb50ecde10cf16ec9c9b",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "dfc52e40162e537d9f62c3665d9dfe8104acf6ffd7b9490ad574b86c518cc73b",
+     "triage_b": "66f89172d1e240eef1e02e496a4492cc573cdc9b0db51f5c249d6131d2c4a53d"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "The full helper isn't shown, so this is inferred from the diff: the `strip()` now runs only when the placeholder is replaced by a non-empty result, and no longer when it is empty. For example, a callable-help Option returning \"Count\" with no extras and no deprecation may return help text with leftover trailing whitespace (e.g. \"Count  \" instead of \"Count\") from `get_help_record`."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant inverts the strip condition, so when the callable returns non-empty text with surrounding whitespace (e.g. `help=lambda: \"Count \"`), the original keeps it and the mutant strips it, changing `to_info_dict()[\"help\"]` from `\"Count \"` to `\"Count\"`."
+     }
+    }
+   }
+  },
+  {
+   "description": "A callable's None result is reported as \"\" when there is no deprecated label, so to_info_dict no longer reports None.",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -153,7 +153,7 @@\n         result = func()\n \n         if text == _HELP_PLACEHOLDER:\n-            return result\n+            return result or \"\"\n \n         text = text.replace(_HELP_PLACEHOLDER, result or \"\")\n \n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s002",
+   "line": 156,
+   "mutated": "return result or \"\"",
+   "original": "return result",
+   "path": "src/click/core.py",
+   "source_file": "s002.py",
+   "source_sha256": "f365071f0f4637b69afe285e551bb0362ee1aa75ccdd4125a30abbb80bcd2908",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "61860a672125f0fd0582b51a5f0afe1a3af670aa2cb41235f9be13c67f556a0e",
+     "triage_b": "41b15dbd27ad9e7bb6daa9cccd8bb122a9180ca4366954626a8af1bc1859d530"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "The mutant changes the placeholder-only case from returning the callable's raw result to `result or ''`, so a callable returning None with no deprecated label gives `to_info_dict()['help'] == ''` instead of the required `None` (R5). This is an inference, since only the diff, not the surrounding code, was visible."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "With `help=lambda: None` and no deprecation or extras, the original helper returns `None` when the text is just the placeholder, but the mutant returns `\"\"`. So `Option(help=lambda: None).to_info_dict()[\"help\"]` is `None` in the original and `\"\"` in the mutant, violating R5's requirement that `None` be reported as `None`."
+     }
+    }
+   }
+  },
+  {
+   "description": "A None result is stringified, so the text \"None\" appears in the help.",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -155,7 +155,7 @@\n         if text == _HELP_PLACEHOLDER:\n             return result\n \n-        text = text.replace(_HELP_PLACEHOLDER, result or \"\")\n+        text = text.replace(_HELP_PLACEHOLDER, str(result))\n \n         if not result:\n             text = text.strip()\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s003",
+   "line": 158,
+   "mutated": "text = text.replace(_HELP_PLACEHOLDER, str(result))",
+   "original": "text = text.replace(_HELP_PLACEHOLDER, result or \"\")",
+   "path": "src/click/core.py",
+   "source_file": "s003.py",
+   "source_sha256": "24bffcc95e9712441a91b552021bac3bcdba8a66091d347e34c9a040619ee253",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "566508cc20a747fa88e2051e913fb452c8b2b0aa4d1c0c171df5ecfdc49e1951",
+     "triage_b": "ba15a733b7a1fb1ac730f1f778e42e6799bc93f2353317f119e66d6ba9fa0bfd"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "Probably not equivalent, though I could not see the full helper: for an Option whose help callable returns None, with default=3 and show_default=True, the original replaces the placeholder with '' (via `result or ''`) and gives only '[default: 3]', while the mutant's `str(result)` renders 'None  [default: 3]', which violates R2."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "With `Option(help=lambda: None, default=3, show_default=True)`, the original renders `[default: 3]` with no `None` text, but the mutant's `str(result)` substitutes the literal text `None` into the help, producing `None  [default: 3]`."
+     }
+    }
+   }
+  },
+  {
+   "description": "The placeholder check is always true, so the callable's raw result is returned and the deprecated label is dropped.",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -152,7 +152,7 @@\n \n         result = func()\n \n-        if text == _HELP_PLACEHOLDER:\n+        if _HELP_PLACEHOLDER in text:\n             return result\n \n         text = text.replace(_HELP_PLACEHOLDER, result or \"\")\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s004",
+   "line": 155,
+   "mutated": "if _HELP_PLACEHOLDER in text:",
+   "original": "if text == _HELP_PLACEHOLDER:",
+   "path": "src/click/core.py",
+   "source_file": "s004.py",
+   "source_sha256": "ed58a1b88fc43024d04b0a7510071f42b2ae8fb4a6e55d8b8657224905e675dc",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "bbf07de8249ab9c133280f13429ea41ac8ddfd7f0e142fe1bbccce7b5cd982f5",
+     "triage_b": "26f5297ff85543f62610ababd7c44bb3a6cca400bfbac038426a847c67789bd3"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "The mutant returns the bare callable result whenever the placeholder appears anywhere in the text, so extras are dropped. For example, a callable returning 'Count' with default=3 and show_default=True gives 'Count' instead of 'Count  [default: 3]', and a callable returning None with default=3 gives None instead of '[default: 3]'. I could not see the full helper, so this rests on the diff and the placeholder logic."
+     },
+     "triage_b": {
+      "equivalent": true,
+      "reason": "The mutant only changes behaviour when `_HELP_PLACEHOLDER` appears inside a larger text rather than as the whole text, and the helper's callers appear to pass the placeholder alone, with extras and the deprecated label added afterwards, so no caller should see a difference; this is inferred from the diff without the full call sites."
+     }
+    }
+   }
+  },
+  {
+   "description": "_has_help reads param.help, so rendering the positional section invokes the help callable an extra time.",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -129,7 +129,7 @@\n \n def _has_help(param: Parameter) -> bool:\n     \"\"\"Whether the parameter has help, without calling a help callable.\"\"\"\n-    return param.__dict__.get(\"_help_text\") is not None\n+    return param.help is not None\n \n \n class _ParameterHelp:\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s005",
+   "line": 132,
+   "mutated": "return param.help is not None",
+   "original": "return param.__dict__.get(\"_help_text\") is not None",
+   "path": "src/click/core.py",
+   "source_file": "s005.py",
+   "source_sha256": "018874df4cfbd868522eb08a6de2178442f5d696b4ccb1024e43b5231234a618",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "83639085610cc146b90adbd13a6e68b99fe15b735ba173eb9009279b9fa2fd8d",
+     "triage_b": "68bcf3eed63ffea7acfcf147ff6f57262bfb9ce94bf354cc5712091d6c7fbf4e"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "The original `_has_help` reads `_help_text` from `__dict__` precisely to avoid calling a help callable, whereas the mutant reads `param.help`, which (as I infer, since the full implementation isn't shown) evaluates the callable. A counting callable would then be called extra times, breaking R1's once-per-`get_help_record` guarantee, and a callable returning None would be treated as having no help."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "`param.help` evaluates the help callable, while the original `__dict__` lookup did not. So when `_has_help` runs during help rendering, the callable is invoked an extra time, and a counter-based callable such as one returning `f\"call {n}\"` shows `call 2` where the original shows `call 1` on the first `--help`."
+     }
+    }
+   }
+  },
+  {
+   "description": "Option.get_help_record reads self.help twice, so the callable runs twice per call.",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3473,7 +3473,7 @@\n         if self.hidden:\n             return None\n \n-        help = self.help or \"\"\n+        help = self.help if self.help else \"\"\n \n         extra = self.get_help_extra(ctx)\n         extra_items = []\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s006",
+   "line": 3476,
+   "mutated": "help = self.help if self.help else \"\"",
+   "original": "help = self.help or \"\"",
+   "path": "src/click/core.py",
+   "source_file": "s006.py",
+   "source_sha256": "32049c432021afed137d8787039870eb0b90fd4eb55a4614696c20db131ff0e5",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "a150d0c0494e03b694d62fee57b8ec16a65a924744f8e16788aa39035db58c61",
+     "triage_b": "cf8d8c20978d84bc167e4cdf85b88e4cd39423c0ae4d6e167c370562d44d3efd"
+    },
+    "equivalent": true,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": true,
+      "reason": "`self.help or \"\"` and `self.help if self.help else \"\"` give the same value for any `self.help`. They would differ only if `self.help` were a property that calls the user's callable, because the mutant would then call it twice per `get_help_record`. The line looks like a plain attribute read with the callable resolved afterwards, and the passing tests (including the call-counter check) support that. I could not see the surrounding code, so this is a judgement call."
+     },
+     "triage_b": {
+      "equivalent": true,
+      "reason": "`x or \"\"` and `x if x else \"\"` both evaluate the truthiness of the same attribute once and return it when truthy, otherwise return the empty string, so they produce identical results for every value of `self.help`."
+     }
+    }
+   }
+  },
+  {
+   "description": "Argument.get_help_record returns None as the text when there is no help, instead of \"\".",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3864,7 +3864,7 @@\n             Always returns a tuple. It used to return ``None`` when ``help`` was\n             not set.\n         \"\"\"\n-        return self.make_metavar(ctx), self.help or \"\"\n+        return self.make_metavar(ctx), self.help\n \n     def get_error_hint(self, ctx: Context | None) -> str:\n         if ctx is not None:\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s007",
+   "line": 3867,
+   "mutated": "return self.make_metavar(ctx), self.help",
+   "original": "return self.make_metavar(ctx), self.help or \"\"",
+   "path": "src/click/core.py",
+   "source_file": "s007.py",
+   "source_sha256": "0ea6293851dc121b4232cdf44a3a63320585cc96cdaaa95dcb29ea24014e4a62",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "12839686b9f1fb2c8fbb13dfeaecec305665fc5fbd96eb781cfecd0e3d636ab4",
+     "triage_b": "64563ab5ea4847178518079d0d1f36a370b949b57e97f4cb188eddf48bdda867"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "For an `Argument` with no help (`help=None`, or a callable returning `None`), the original `get_help_record` returns `(metavar, \"\")` but the mutant returns `(metavar, None)`, which breaks R6 and R7."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "For `Argument('x')` with no help, the original `get_help_record(ctx)` returns `('X', '')` but the mutant returns `('X', None)`, so a direct caller sees a different result, and R6 requires `\"\"` as the text."
+     }
+    }
+   }
+  },
+  {
+   "description": "_has_help is inverted, so the positional arguments section is shown only when no argument has help.",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -129,7 +129,7 @@\n \n def _has_help(param: Parameter) -> bool:\n     \"\"\"Whether the parameter has help, without calling a help callable.\"\"\"\n-    return param.__dict__.get(\"_help_text\") is not None\n+    return param.__dict__.get(\"_help_text\") is None\n \n \n class _ParameterHelp:\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s008",
+   "line": 132,
+   "mutated": "return param.__dict__.get(\"_help_text\") is None",
+   "original": "return param.__dict__.get(\"_help_text\") is not None",
+   "path": "src/click/core.py",
+   "source_file": "s008.py",
+   "source_sha256": "f10eb01aabc5b14f95b0ea571583b5f87aec42c39f402efc950e87a049f94dbf",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "cc4c53b0179ec32288d8b727cc63659bc3bfd831e769b524beca7c6bf28941ba",
+     "triage_b": "6dfed82c3a4ac6fc96b3ee1f8ce0068c9d2aa67bca6830a52daef08b1e5a30d5"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": true,
+      "reason": "I could not see where `_has_help` is called, so this is a judgement: the helper looks unused or only feeds paths where either value gives the same result, since the mutant passed every test covering R1\u2013R7. If it is used in a live path, a callable `help` with `deprecated` set, or a `None` help, would tell the two apart."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutation inverts `_has_help`, so a parameter with plain-string help such as `Option('--n', help='Count')` (or with help=None) would be classified as having the opposite help status, which can change `get_help_record` or deprecated-label output compared with the original."
+     }
+    }
+   }
+  }
+ ],
+ "provenance": {
+  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "generated_by": "live",
+  "package": "callable-help-text-evaluated-lazily",
+  "package_sha256": "e26716c9e11cf1c339545b117ac4f176c360c2298fb24e7870d3142ca57a0541"
+ },
+ "runner": "live"
+}

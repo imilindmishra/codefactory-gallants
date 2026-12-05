@@ -1,0 +1,60 @@
+{
+ "card_id": "r7-card-08",
+ "new_names": [
+  "clamp",
+  "finite"
+ ],
+ "hits": {
+  "base": {
+   "clamp": [
+    "docs/parameter-types.md:98: @click.option(\"--count\", type=click.IntRange(0, 20, clamp=True))",
+    "src/click/types.py:621: clamp: bool",
+    "src/click/types.py:629: clamp: bool",
+    "src/click/types.py:640: clamp: bool",
+    "src/click/types.py:648: clamp: bool = False,"
+   ]
+  },
+  "main": {
+   "clamp": [
+    "docs/parameter-types.md:98: @click.option(\"--count\", type=click.IntRange(0, 20, clamp=True))",
+    "src/click/types.py:600: clamp: bool",
+    "src/click/types.py:611: clamp: bool",
+    "src/click/types.py:619: clamp: bool = False,",
+    "src/click/types.py:625: self.clamp = clamp"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "clamp": [
+    "kdeldycke/click-extra/click_extra/cli.py:331: type=FloatRange(min=0, clamp=True),",
+    "kdeldycke/click-extra/tests/test_jobs.py:700: \"\"\"0 disables parallelism and negatives clamp: both run 1 job with a warning.\"\"\""
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "FloatRange rejects NaN and infinity via finite=True",
+  "kind": "new",
+  "subsystem": "click.types.FloatRange",
+  "behaviour_today": "`float('nan')`, `'inf'` and `'-inf'` strings are accepted by FLOAT and FloatRange. With no bounds `--x nan` is accepted. A bounded FloatRange compares NaN with `<`/`>`, which are always False, so NaN silently passes.",
+  "new_behaviour": "`FloatRange(..., finite=False)` gains a `finite` flag, which is also included in to_info_dict. When True, any converted value that is NaN or +/-infinity fails with the message \"'nan' is not a finite number.\" (using the user's original text). The check applies even when min and max are None and when clamp=True, and runs before range checks. Default False keeps current behaviour, and `repr` and info dict include it only when True.",
+  "demo_command": "python -c \"import click\nt=click.FloatRange(0,10,finite=True)\nfor v in ['nan','inf','5']:\n    try: print(t.convert(v,None,None))\n    except click.BadParameter as e: print(e.message)\"",
+  "target_mistake": "Checking `value > max` for infinity and letting NaN slip through, or skipping the check when clamp=True, which would clamp inf to max silently.",
+  "touched_symbols": [
+   "click.types.FloatRange",
+   "click.types.FloatRange.__init__",
+   "click.types.FloatParamType"
+  ],
+  "id": "r7-card-08"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r7-card-08-8ae4af610d9d.json"
+}

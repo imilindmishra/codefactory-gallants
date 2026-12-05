@@ -1,0 +1,62 @@
+{
+ "card_id": "r5-card-15",
+ "new_names": [
+  "exit_code",
+  "raise_for_exception"
+ ],
+ "hits": {
+  "base": {
+   "exit_code": [
+    "docs/exceptions.md:33: | It raised a {exc}`ClickException` | Call {meth}`ClickException.show`, then exit with {attr}`ClickException.exit_code` | Propagate it |",
+    "docs/exceptions.md:87: raise SystemExit(e.exit_code)",
+    "docs/testing.md:52: assert result.exit_code == 0",
+    "docs/testing.md:85: assert result.exit_code == 0",
+    "docs/testing.md:119: assert result.exit_code == 0"
+   ]
+  },
+  "main": {
+   "exit_code": [
+    "docs/exceptions.md:33: | It raised a {exc}`ClickException` | Call {meth}`ClickException.show`, then exit with {attr}`ClickException.exit_code` | Propagate it |",
+    "docs/exceptions.md:87: raise SystemExit(e.exit_code)",
+    "docs/testing.md:52: assert result.exit_code == 0",
+    "docs/testing.md:85: assert result.exit_code == 0",
+    "docs/testing.md:119: assert result.exit_code == 0"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "exit_code": [
+    "click-contrib/click-option-group/tests/test_click_option_group.py:273: assert result.exit_code == 2",
+    "click-contrib/click-option-group/tests/test_click_option_group.py:280: assert result.exit_code == 0",
+    "click-contrib/click-option-group/tests/test_click_option_group.py:285: assert result.exit_code == 0",
+    "click-contrib/click-option-group/tests/test_click_option_group.py:290: assert result.exit_code == 0",
+    "click-contrib/click-option-group/tests/test_click_option_group.py:310: assert result.exit_code == 0"
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "Result.raise_for_exception test helper",
+  "kind": "new",
+  "subsystem": "click.testing.Result",
+  "behaviour_today": "Result stores `exception` and `exc_info`, but tests must re-raise or assert on them manually. A failed command with exit code 1 gives no summary message.",
+  "new_behaviour": "Add `Result.raise_for_exception()`. If exit_code == 0 and there is no exception, return None. If the exception is not a SystemExit, re-raise the original exception object with its original traceback. If the exit code is non-zero because of SystemExit, raise AssertionError whose message contains the exit code and the captured output. Return None for `SystemExit(0)`.",
+  "demo_command": "python -c \"import click\\nfrom click.testing import CliRunner\\n@click.command()\\ndef c(): click.echo('hi'); raise SystemExit(3)\\nCliRunner().invoke(c).raise_for_exception()\"",
+  "target_mistake": "Raising a new exception that discards the original traceback, or treating SystemExit(0) and a normal run as failures.",
+  "touched_symbols": [
+   "click.testing.Result",
+   "click.testing.Result.__init__"
+  ],
+  "id": "r5-card-15"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r5-card-15-9c88ad0cf151.json"
+}

@@ -1,0 +1,56 @@
+{
+ "agent": "oracle",
+ "collection_errors": [],
+ "exception": null,
+ "fail_to_pass": {
+  "tests/test_factory_long_option_padding.py::test_r1_context_accepts_and_stores_flag": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_long_option_padding.py::test_r1_context_default_is_false": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_long_option_padding.py::test_r1_context_settings_forwarded_command": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_long_option_padding.py::test_r1_context_settings_forwarded_group": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_long_option_padding.py::test_r2_boolean_secondary_opts_and_many_long_only": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_long_option_padding.py::test_r2_exact_output_short_and_long_only": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_long_option_padding.py::test_r2_group_commands_section_not_padded": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_long_option_padding.py::test_r2_prefix_is_exactly_four_spaces_in_record": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_long_option_padding.py::test_r2_property_random_option_sets": {
+   "outcome": "passed"
+  }
+ },
+ "fail_to_pass_counts": {
+  "passed": 9
+ },
+ "harbor_exit_code": 0,
+ "junit_found": true,
+ "label": "G3 oracle 1",
+ "pass_to_pass_counts": {
+  "passed": 2387
+ },
+ "pass_to_pass_not_passed": {},
+ "provenance": {
+  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "generated_by": "live",
+  "package": "aligned-long-only-options-in-help",
+  "package_sha256": "047f3e766f9103561322fcbaa883e8ce09ce81a587a53aaeb52f3e4c67e5cdf7"
+ },
+ "reported_ids_sha256": "53a7b96ef86152ace478fd025ea48fdd6d987ac7adbe3997b735fe18c3703df5",
+ "reward": 1.0,
+ "reward_consistent": true,
+ "reward_recomputed": 1.0,
+ "task": "aligned-long-only-options-in-help"
+}

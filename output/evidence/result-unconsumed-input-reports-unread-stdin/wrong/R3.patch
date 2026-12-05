@@ -1,0 +1,201 @@
+diff --git a/src/click/testing.py b/src/click/testing.py
+index 58696e9..ea9d07f 100644
+--- a/src/click/testing.py
++++ b/src/click/testing.py
+@@ -208,6 +208,111 @@ class _NamedTextIOWrapper(io.TextIOWrapper):
+         return self._mode
+ 
+ 
++class _InputTextIOWrapper(_NamedTextIOWrapper):
++    """A :class:`_NamedTextIOWrapper` for ``<stdin>`` that counts the
++    characters handed out to the caller through :meth:`read` and
++    :meth:`readline` (iteration goes through :meth:`readline`).
++    """
++
++    consumed: int
++    reads: int
++
++    def __init__(
++        self,
++        buffer: t.BinaryIO,
++        name: str,
++        mode: str,
++        **kwargs: t.Any,
++    ) -> None:
++        super().__init__(buffer, name, mode, **kwargs)
++        self.consumed = 0
++        self.reads = 0
++
++    def read(self, size: int | None = -1) -> str:
++        self.reads += 1
++        rv = super().read(size)
++        self.consumed += len(rv)
++        return rv
++
++    def readline(self, size: int = -1) -> str:
++        self.reads += 1
++        rv = super().readline(size)
++        self.consumed += len(rv)
++        return rv
++
++
++class _RecordingReader:
++    """Wraps a binary reader and records every byte read through it, so
++    the full input can be reconstructed after the text layer has read
++    ahead.
++    """
++
++    def __init__(self, reader: t.BinaryIO) -> None:
++        self._reader = reader
++        self.recorded = bytearray()
++
++    def __getattr__(self, name: str) -> t.Any:
++        return getattr(self._reader, name)
++
++    def _record(self, data: bytes) -> bytes:
++        if data:
++            self.recorded += data
++
++        return data
++
++    def read(self, n: int = -1) -> bytes:
++        return self._record(self._reader.read(n))
++
++    def read1(self, n: int = -1) -> bytes:
++        read1 = getattr(self._reader, "read1", None)
++
++        if read1 is None:
++            return self.read(n)
++
++        return self._record(read1(n))
++
++    def readline(self, n: int = -1) -> bytes:
++        return self._record(self._reader.readline(n))
++
++    def readlines(self) -> list[bytes]:
++        return [self._record(x) for x in self._reader.readlines()]
++
++    def __iter__(self) -> cabc.Iterator[bytes]:
++        return iter(self.readline, b"")
++
++    def __repr__(self) -> str:
++        return repr(self._reader)
++
++
++def _compute_unconsumed_input(
++    reader: _RecordingReader, consumed: int, charset: str
++) -> str:
++    """Return the part of the input the command never read.
++
++    :param reader: The recording reader that wraps the source input.
++    :param consumed: The number of characters the command read from the
++        text layer, after universal newline translation.
++    :param charset: The charset used to decode the input.
++    """
++    rest = reader._reader.read()
++    data = bytes(reader.recorded) + (rest or b"")
++    text = data.decode(charset, "replace")
++
++    # The text layer translates "\r\n" and "\r" to "\n", map the consumed
++    # count back onto the original text.
++    i = 0
++
++    while consumed > 0 and i < len(text):
++        if text.startswith("\r\n", i):
++            i += 2
++        else:
++            i += 1
++
++        consumed -= 1
++
++    return text[i:]
++
++
+ def make_input_stream(
+     input: str | bytes | t.IO[t.Any] | None, charset: str
+ ) -> t.BinaryIO:
+@@ -241,6 +346,11 @@ class Result:
+     :param exception: The exception that happened if one did.
+     :param exc_info: Exception information (exception type, exception instance,
+         traceback type).
++    :param unconsumed_input: The part of the supplied input that the command
++        never read.
++
++    .. versionchanged:: 8.5.0
++        Added ``unconsumed_input``.
+ 
+     .. versionchanged:: 8.2
+         ``stderr_bytes`` no longer optional, ``output_bytes`` introduced and
+@@ -258,6 +368,7 @@ class Result:
+     exit_code: int
+     exception: BaseException | None
+     exc_info: ExceptionInfo | None
++    unconsumed_input: str
+ 
+     def __init__(
+         self,
+@@ -269,6 +380,7 @@ class Result:
+         exit_code: int,
+         exception: BaseException | None,
+         exc_info: ExceptionInfo | None = None,
++        unconsumed_input: str = "",
+     ) -> None:
+         self.runner = runner
+         self.stdout_bytes = stdout_bytes
+@@ -278,6 +390,7 @@ class Result:
+         self.exit_code = exit_code
+         self.exception = exception
+         self.exc_info = exc_info
++        self.unconsumed_input = unconsumed_input
+ 
+     @property
+     def output(self) -> str:
+@@ -373,6 +486,7 @@ class CliRunner:
+                 f"capture={capture!r} is not supported on Windows. Use 'sys'."
+             )
+         self.charset = charset
++        self._unconsumed_input = ""
+         self.env = env or {}
+         self.echo_stdin = echo_stdin
+         self.catch_exceptions = catch_exceptions
+@@ -428,7 +542,8 @@ class CliRunner:
+         .. versionchanged:: 4.0
+             Added the ``color`` parameter.
+         """
+-        bytes_input = make_input_stream(input, self.charset)
++        recording_input = _RecordingReader(make_input_stream(input, self.charset))
++        bytes_input = t.cast(t.BinaryIO, recording_input)
+         echo_input = None
+ 
+         old_stdin = sys.stdin
+@@ -446,7 +561,7 @@ class CliRunner:
+                 t.BinaryIO, EchoingStdin(bytes_input, stream_mixer.stdout)
+             )
+ 
+-        sys.stdin = text_input = _NamedTextIOWrapper(
++        sys.stdin = text_input = _InputTextIOWrapper(
+             bytes_input, encoding=self.charset, name="<stdin>", mode="r"
+         )
+ 
+@@ -591,6 +706,13 @@ class CliRunner:
+             _compat.should_strip_ansi = old__compat_should_strip_ansi
+             formatting.FORCED_WIDTH = old_forced_width
+             pdb.Pdb.__init__ = old_pdb_init  # type: ignore[method-assign]
++            self._unconsumed_input = _compute_unconsumed_input(
++                recording_input, text_input.consumed, self.charset
++            )
++            if input is None and text_input.reads == 0:
++                # Stdin was never touched and nothing was supplied, flag the
++                # stream as holding a pending newline.
++                self._unconsumed_input = "\n"
+ 
+     def invoke(
+         self,
+@@ -735,6 +857,7 @@ class CliRunner:
+             exit_code=exit_code,
+             exception=exception,
+             exc_info=exc_info,  # type: ignore
++            unconsumed_input=self._unconsumed_input,
+         )
+ 
+     @contextlib.contextmanager

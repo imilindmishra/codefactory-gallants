@@ -1,0 +1,19 @@
+{
+ "messages": [
+  {
+   "content": "A change to the Python library `click` was implemented, then mutated. The mutant below\npassed every test of the task. Decide whether it is EQUIVALENT: no caller following the\ninstruction could ever observe a difference from the original (same results, same exceptions,\nsame output, for every input the instruction allows). If any such input behaves differently,\nit is NOT equivalent; say which input.\n\nReply with one JSON object only: {\"equivalent\": true or false, \"reason\": \"<one sentence; for\nfalse, the input that tells them apart>\"}\n\n## Instruction\n# Add `Result.json()` helper for parsing stdout in `click.testing`\n\n`click.testing.Result` exposes `output`, `stdout` and `stderr` as strings. A test of a command that emits JSON has to call `json.loads(result.stdout)` itself. If the output is not valid JSON, that raises a bare `json.JSONDecodeError`, which says nothing about the command's exit code or what it actually printed.\n\nAdd a `json` method on `Result` that parses the captured standard output and reports failures with useful context. It should read only `stdout`, not the mixed `output`, so text written to stderr does not break parsing.\n\n## Requirements\n\n- **R1 (NEW).** `Result.json(**loads_kwargs)` is a method on `click.testing.Result`. It parses `self.stdout` with `json.loads` and returns the resulting Python object.\n  Example: a command that echoes `{\"a\": 1}` to stdout gives `result.json() == {\"a\": 1}`.\n\n- **R2 (NEW).** `Result.json()` parses only `self.stdout`, never `self.output`. Text the command writes to stderr is ignored.\n  Example: a command that echoes `{\"a\": 1}` to stdout and `warn` to stderr still gives `{\"a\": 1}`.\n\n- **R3 (NEW).** Any keyword arguments given to `Result.json(...)` are passed unchanged to `json.loads`.\n  Example: `result.json(parse_int=str)` on stdout `{\"a\": 1}` returns `{\"a\": \"1\"}`.\n\n- **R4 (NEW).** If stdout is not valid JSON, `Result.json()` raises `ValueError` (not a bare `JSONDecodeError` escaping unwrapped). The message contains the result's exit code and the first 200 characters of stdout. If stdout is longer than 200 characters, the message must not include the characters after the 200th.\n\n- **R5 (NEW).** The `ValueError` from R4 is chained from the original `json.JSONDecodeError`, so `__cause__` is a `json.JSONDecodeError` instance.\n\n- **R6 (NEW).** If stdout is empty, `Result.json()` raises the same kind of `ValueError` as in R4, with the exit code in the message and the `JSONDecodeError` as its cause.\n\n- **R7 (PRESERVED).** The existing `Result.output`, `Result.stdout` and `Result.stderr` properties, and the `Result` constructor signature, behave exactly as before. `output` still mixes stdout and stderr, and `stdout` still contains only stdout.\n\n\n## The mutation (unified diff against the correct implementation)\n--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -332,7 +332,7 @@\n         except json.JSONDecodeError as e:\n             raise ValueError(\n                 f\"Output is not valid JSON (exit code {self.exit_code}).\"\n-                f\" First 200 characters of stdout: {stdout[:200]}\"\n+                f\" First 200 characters of stdout: {stdout[:201]}\"\n             ) from e\n \n     def __repr__(self) -> str:\n\n",
+   "role": "user"
+  }
+ ],
+ "model": "claude-haiku-5-5",
+ "params": {
+  "max_tokens": 8000
+ },
+ "role": "triage_b",
+ "text": "{\"equivalent\": false, \"reason\": \"Stdout longer than 200 characters that is not valid JSON, such as 'x' repeated 250 times, produces a ValueError message with 201 characters of stdout instead of 200, violating R4's requirement that nothing after the 200th character appears.\"}",
+ "usage": {
+  "completion_tokens": 329,
+  "prompt_tokens": 1223,
+  "total_tokens": 1552
+ }
+}

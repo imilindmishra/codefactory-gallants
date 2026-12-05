@@ -1,0 +1,207 @@
+{
+ "agent": "nop",
+ "collection_errors": [],
+ "exception": null,
+ "fail_to_pass": {
+  "tests/test_factory_deprecation_warnings.py::test_r1_attribute_is_public_bool_on_root_default": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: 'Context' object has no attribute 'deprecation_warnings'",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_deprecation_warnings.py::test_r1_constructor_stores_value[false]": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'deprecation_warnings'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_deprecation_warnings.py::test_r1_constructor_stores_value[true]": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'deprecation_warnings'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_deprecation_warnings.py::test_r2_child_inheritance[inherit-false]": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'deprecation_warnings'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_deprecation_warnings.py::test_r2_child_inheritance[inherit-true]": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'deprecation_warnings'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_deprecation_warnings.py::test_r2_child_inheritance[override-false]": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'deprecation_warnings'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_deprecation_warnings.py::test_r2_child_inheritance[override-true]": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'deprecation_warnings'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_deprecation_warnings.py::test_r2_inheritance_through_grandchild": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'deprecation_warnings'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_deprecation_warnings.py::test_r2_property_random_chains": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'deprecation_warnings'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_deprecation_warnings.py::test_r2_root_none_resolves_to_true": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'deprecation_warnings'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_deprecation_warnings.py::test_r3_command_context_settings_on_plain_command": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_deprecation_warnings.py::test_r3_deprecated_subcommand_silenced_by_group_setting": {
+   "kind": "assertion",
+   "message": "assert 1 == 0",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_deprecation_warnings.py::test_r3_group_context_settings_inherited_by_subcommand": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_deprecation_warnings.py::test_r3_subcommand_overrides_group_setting": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_deprecation_warnings.py::test_r4_command_warning_suppressed[custom-message]": {
+   "kind": "assertion",
+   "message": "assert 1 == 0",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_deprecation_warnings.py::test_r4_command_warning_suppressed[flag]": {
+   "kind": "assertion",
+   "message": "assert 1 == 0",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_deprecation_warnings.py::test_r4_return_value_unchanged": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'deprecation_warnings'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_deprecation_warnings.py::test_r4_via_context_settings": {
+   "kind": "assertion",
+   "message": "assert 1 == 0",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_deprecation_warnings.py::test_r5_argument_warning_suppressed": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_deprecation_warnings.py::test_r5_group_setting_suppresses_subcommand_option": {
+   "kind": "assertion",
+   "message": "assert 1 == 0",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_deprecation_warnings.py::test_r5_option_custom_message_suppressed": {
+   "kind": "assertion",
+   "message": "assert 1 == 0",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_deprecation_warnings.py::test_r5_option_warning_suppressed_value_passed": {
+   "kind": "assertion",
+   "message": "AssertionError: ",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_deprecation_warnings.py::test_r6_group_listing_shows_marker": {
+   "kind": "assertion",
+   "message": "assert 1 == 0",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_deprecation_warnings.py::test_r6_help_marker_command_still_shown": {
+   "kind": "assertion",
+   "message": "assert 1 == 0",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_deprecation_warnings.py::test_r6_help_marker_custom_message_command_and_option": {
+   "kind": "assertion",
+   "message": "assert 1 == 0",
+   "outcome": "failed",
+   "type": "AssertionError"
+  }
+ },
+ "fail_to_pass_counts": {
+  "failed:assertion": 14,
+  "failed:exception": 10,
+  "failed:missing_symbol": 1
+ },
+ "harbor_exit_code": 0,
+ "junit_found": true,
+ "label": "G2 nop",
+ "pass_to_pass_counts": {
+  "failed:assertion": 4,
+  "passed": 2379
+ },
+ "pass_to_pass_not_passed": {
+  "tests/test_factory_deprecation_warnings.py::test_r7_command_warning_printed[none]": {
+   "kind": "assertion",
+   "message": "assert 1 == 0",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_deprecation_warnings.py::test_r7_command_warning_printed[true]": {
+   "kind": "assertion",
+   "message": "assert 1 == 0",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_deprecation_warnings.py::test_r7_explicit_true_child_overrides_false_group_and_warns": {
+   "kind": "assertion",
+   "message": "assert 1 == 0",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_deprecation_warnings.py::test_r7_option_warning_printed_when_explicit[true]": {
+   "kind": "assertion",
+   "message": "assert 1 == 0",
+   "outcome": "failed",
+   "type": "AssertionError"
+  }
+ },
+ "provenance": {
+  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "generated_by": "live",
+  "package": "suppress-deprecation-warnings-via-context",
+  "package_sha256": "e5ec2597fa0f6b8e460b3b457c18ef9d55d8d4460e38db429bbbb1f163da2ed4"
+ },
+ "reported_ids_sha256": "b23ebf1af4a028afc793e2f6e9ee4e91587e57f27e401f540ac902297ca3f389",
+ "reward": 0.0,
+ "reward_consistent": true,
+ "reward_recomputed": 0.0,
+ "task": "suppress-deprecation-warnings-via-context"
+}

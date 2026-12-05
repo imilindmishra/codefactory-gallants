@@ -1,0 +1,886 @@
+{
+ "baseline": {
+  "tests/test_factory_help_on_error.py::test_r1_constructor_keyword": "passed",
+  "tests/test_factory_help_on_error.py::test_r1_context_settings_on_command": "passed",
+  "tests/test_factory_help_on_error.py::test_r1_context_settings_on_group": "passed",
+  "tests/test_factory_help_on_error.py::test_r1_default_is_false": "passed",
+  "tests/test_factory_help_on_error.py::test_r2_help_blank_line_error": "passed",
+  "tests/test_factory_help_on_error.py::test_r2_no_usage_hint": "passed",
+  "tests/test_factory_help_on_error.py::test_r2_property_random_inputs": "passed",
+  "tests/test_factory_help_on_error.py::test_r2_show_writes_to_given_file": "passed",
+  "tests/test_factory_help_on_error.py::test_r3_child_inherits_parent": "passed",
+  "tests/test_factory_help_on_error.py::test_r3_explicit_overrides[f-f]": "passed",
+  "tests/test_factory_help_on_error.py::test_r3_explicit_overrides[f-none]": "passed",
+  "tests/test_factory_help_on_error.py::test_r3_explicit_overrides[f-t]": "passed",
+  "tests/test_factory_help_on_error.py::test_r3_explicit_overrides[t-f]": "passed",
+  "tests/test_factory_help_on_error.py::test_r3_explicit_overrides[t-none]": "passed",
+  "tests/test_factory_help_on_error.py::test_r3_explicit_overrides[t-t]": "passed",
+  "tests/test_factory_help_on_error.py::test_r3_group_setting_reaches_subcommand_error": "passed",
+  "tests/test_factory_help_on_error.py::test_r3_property_random_chain": "passed",
+  "tests/test_factory_help_on_error.py::test_r3_subcommand_false_overrides_group": "passed",
+  "tests/test_factory_help_on_error.py::test_r4_group_error_shows_group_help": "passed",
+  "tests/test_factory_help_on_error.py::test_r4_subcommand_help_shown": "passed",
+  "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[bad-option]": "passed",
+  "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[bad-parameter]": "passed",
+  "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[missing-parameter]": "passed",
+  "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[no-such-option]": "passed",
+  "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[usage]": "passed",
+  "tests/test_factory_help_on_error.py::test_r5_subclasses_via_invocation[bad-parameter]": "passed",
+  "tests/test_factory_help_on_error.py::test_r5_subclasses_via_invocation[missing-parameter]": "passed",
+  "tests/test_factory_help_on_error.py::test_r5_subclasses_via_invocation[no-such-option]": "passed",
+  "tests/test_factory_help_on_error.py::test_r5_user_raised_usage_error_with_ctx": "passed",
+  "tests/test_factory_help_on_error.py::test_r6_exit_code_two_for_missing_with_group": "passed",
+  "tests/test_factory_help_on_error.py::test_r6_exit_code_two_when_enabled": "passed",
+  "tests/test_factory_help_on_error.py::test_r7_no_hint_without_help_option": "passed",
+  "tests/test_factory_help_on_error.py::test_r7_unchanged_when_explicit_false": "passed",
+  "tests/test_factory_help_on_error.py::test_r7_unchanged_when_unset": "passed",
+  "tests/test_factory_help_on_error.py::test_r8_no_context_only_error": "passed",
+  "tests/test_factory_help_on_error.py::test_r8_property_random_messages": "passed"
+ },
+ "mutants": [
+  {
+   "col": 4,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -345,3 +345,3 @@\n     show_default: bool | None\n-    help_on_error: bool\n+    pass\n     _close_callbacks: list[t.Callable[[], t.Any]]\n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m001",
+   "killed": false,
+   "killed_by": [],
+   "line": 346,
+   "mutated": "pass",
+   "original": "help_on_error: bool",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 8,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -518,3 +518,3 @@\n \n-        if help_on_error is None:\n+        if not help_on_error is None:\n             help_on_error = parent.help_on_error if parent is not None else False\n",
+   "equivalent": null,
+   "family": "boolean_negation",
+   "id": "m002",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_help_on_error.py::test_r1_constructor_keyword",
+    "tests/test_factory_help_on_error.py::test_r1_context_settings_on_command",
+    "tests/test_factory_help_on_error.py::test_r1_context_settings_on_group",
+    "tests/test_factory_help_on_error.py::test_r1_default_is_false",
+    "tests/test_factory_help_on_error.py::test_r2_help_blank_line_error",
+    "tests/test_factory_help_on_error.py::test_r2_no_usage_hint",
+    "tests/test_factory_help_on_error.py::test_r2_property_random_inputs",
+    "tests/test_factory_help_on_error.py::test_r2_show_writes_to_given_file",
+    "tests/test_factory_help_on_error.py::test_r3_child_inherits_parent",
+    "tests/test_factory_help_on_error.py::test_r3_explicit_overrides[f-none]",
+    "tests/test_factory_help_on_error.py::test_r3_explicit_overrides[f-t]",
+    "tests/test_factory_help_on_error.py::test_r3_explicit_overrides[t-none]",
+    "tests/test_factory_help_on_error.py::test_r3_explicit_overrides[t-t]",
+    "tests/test_factory_help_on_error.py::test_r3_group_setting_reaches_subcommand_error",
+    "tests/test_factory_help_on_error.py::test_r3_property_random_chain",
+    "tests/test_factory_help_on_error.py::test_r4_group_error_shows_group_help",
+    "tests/test_factory_help_on_error.py::test_r4_subcommand_help_shown",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[bad-option]",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[bad-parameter]",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[missing-parameter]",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[no-such-option]",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[usage]",
+    "tests/test_factory_help_on_error.py::test_r5_subclasses_via_invocation[bad-parameter]",
+    "tests/test_factory_help_on_error.py::test_r5_subclasses_via_invocation[missing-parameter]",
+    "tests/test_factory_help_on_error.py::test_r5_subclasses_via_invocation[no-such-option]",
+    "tests/test_factory_help_on_error.py::test_r5_user_raised_usage_error_with_ctx"
+   ],
+   "line": 519,
+   "mutated": "not help_on_error is None",
+   "original": "help_on_error is None",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 11,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -518,3 +518,3 @@\n \n-        if help_on_error is None:\n+        if help_on_error is not None:\n             help_on_error = parent.help_on_error if parent is not None else False\n",
+   "equivalent": null,
+   "family": "comparison_flip",
+   "id": "m003",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_help_on_error.py::test_r1_constructor_keyword",
+    "tests/test_factory_help_on_error.py::test_r1_context_settings_on_command",
+    "tests/test_factory_help_on_error.py::test_r1_context_settings_on_group",
+    "tests/test_factory_help_on_error.py::test_r1_default_is_false",
+    "tests/test_factory_help_on_error.py::test_r2_help_blank_line_error",
+    "tests/test_factory_help_on_error.py::test_r2_no_usage_hint",
+    "tests/test_factory_help_on_error.py::test_r2_property_random_inputs",
+    "tests/test_factory_help_on_error.py::test_r2_show_writes_to_given_file",
+    "tests/test_factory_help_on_error.py::test_r3_child_inherits_parent",
+    "tests/test_factory_help_on_error.py::test_r3_explicit_overrides[f-none]",
+    "tests/test_factory_help_on_error.py::test_r3_explicit_overrides[f-t]",
+    "tests/test_factory_help_on_error.py::test_r3_explicit_overrides[t-none]",
+    "tests/test_factory_help_on_error.py::test_r3_explicit_overrides[t-t]",
+    "tests/test_factory_help_on_error.py::test_r3_group_setting_reaches_subcommand_error",
+    "tests/test_factory_help_on_error.py::test_r3_property_random_chain",
+    "tests/test_factory_help_on_error.py::test_r4_group_error_shows_group_help",
+    "tests/test_factory_help_on_error.py::test_r4_subcommand_help_shown",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[bad-option]",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[bad-parameter]",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[missing-parameter]",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[no-such-option]",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[usage]",
+    "tests/test_factory_help_on_error.py::test_r5_subclasses_via_invocation[bad-parameter]",
+    "tests/test_factory_help_on_error.py::test_r5_subclasses_via_invocation[missing-parameter]",
+    "tests/test_factory_help_on_error.py::test_r5_subclasses_via_invocation[no-such-option]",
+    "tests/test_factory_help_on_error.py::test_r5_user_raised_usage_error_with_ctx"
+   ],
+   "line": 519,
+   "mutated": "help_on_error is not None",
+   "original": "help_on_error is None",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 12,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -519,3 +519,3 @@\n         if help_on_error is None:\n-            help_on_error = parent.help_on_error if parent is not None else False\n+            pass\n \n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m004",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_help_on_error.py::test_r1_default_is_false",
+    "tests/test_factory_help_on_error.py::test_r3_child_inherits_parent",
+    "tests/test_factory_help_on_error.py::test_r3_explicit_overrides[f-none]",
+    "tests/test_factory_help_on_error.py::test_r3_explicit_overrides[t-none]",
+    "tests/test_factory_help_on_error.py::test_r3_group_setting_reaches_subcommand_error",
+    "tests/test_factory_help_on_error.py::test_r3_property_random_chain",
+    "tests/test_factory_help_on_error.py::test_r4_subcommand_help_shown"
+   ],
+   "line": 520,
+   "mutated": "pass",
+   "original": "help_on_error = parent.help_on_error if parent is not None else False",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 28,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -519,3 +519,3 @@\n         if help_on_error is None:\n-            help_on_error = parent.help_on_error if parent is not None else False\n+            help_on_error = parent.help_on_error if not parent is not None else False\n \n",
+   "equivalent": null,
+   "family": "boolean_negation",
+   "id": "m005",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_help_on_error.py::test_r1_default_is_false",
+    "tests/test_factory_help_on_error.py::test_r2_help_blank_line_error",
+    "tests/test_factory_help_on_error.py::test_r2_property_random_inputs",
+    "tests/test_factory_help_on_error.py::test_r3_child_inherits_parent",
+    "tests/test_factory_help_on_error.py::test_r3_explicit_overrides[t-none]",
+    "tests/test_factory_help_on_error.py::test_r3_group_setting_reaches_subcommand_error",
+    "tests/test_factory_help_on_error.py::test_r3_property_random_chain",
+    "tests/test_factory_help_on_error.py::test_r4_group_error_shows_group_help",
+    "tests/test_factory_help_on_error.py::test_r4_subcommand_help_shown",
+    "tests/test_factory_help_on_error.py::test_r5_subclasses_via_invocation[bad-parameter]",
+    "tests/test_factory_help_on_error.py::test_r5_subclasses_via_invocation[missing-parameter]",
+    "tests/test_factory_help_on_error.py::test_r5_subclasses_via_invocation[no-such-option]",
+    "tests/test_factory_help_on_error.py::test_r5_user_raised_usage_error_with_ctx",
+    "tests/test_factory_help_on_error.py::test_r6_exit_code_two_for_missing_with_group",
+    "tests/test_factory_help_on_error.py::test_r6_exit_code_two_when_enabled",
+    "tests/test_factory_help_on_error.py::test_r7_no_hint_without_help_option",
+    "tests/test_factory_help_on_error.py::test_r7_unchanged_when_explicit_false",
+    "tests/test_factory_help_on_error.py::test_r7_unchanged_when_unset"
+   ],
+   "line": 520,
+   "mutated": "not parent is not None",
+   "original": "parent is not None",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 52,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -519,3 +519,3 @@\n         if help_on_error is None:\n-            help_on_error = parent.help_on_error if parent is not None else False\n+            help_on_error = parent.help_on_error if parent is None else False\n \n",
+   "equivalent": null,
+   "family": "comparison_flip",
+   "id": "m006",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_help_on_error.py::test_r1_default_is_false",
+    "tests/test_factory_help_on_error.py::test_r2_help_blank_line_error",
+    "tests/test_factory_help_on_error.py::test_r2_property_random_inputs",
+    "tests/test_factory_help_on_error.py::test_r3_child_inherits_parent",
+    "tests/test_factory_help_on_error.py::test_r3_explicit_overrides[t-none]",
+    "tests/test_factory_help_on_error.py::test_r3_group_setting_reaches_subcommand_error",
+    "tests/test_factory_help_on_error.py::test_r3_property_random_chain",
+    "tests/test_factory_help_on_error.py::test_r4_group_error_shows_group_help",
+    "tests/test_factory_help_on_error.py::test_r4_subcommand_help_shown",
+    "tests/test_factory_help_on_error.py::test_r5_subclasses_via_invocation[bad-parameter]",
+    "tests/test_factory_help_on_error.py::test_r5_subclasses_via_invocation[missing-parameter]",
+    "tests/test_factory_help_on_error.py::test_r5_subclasses_via_invocation[no-such-option]",
+    "tests/test_factory_help_on_error.py::test_r5_user_raised_usage_error_with_ctx",
+    "tests/test_factory_help_on_error.py::test_r6_exit_code_two_for_missing_with_group",
+    "tests/test_factory_help_on_error.py::test_r6_exit_code_two_when_enabled",
+    "tests/test_factory_help_on_error.py::test_r7_no_hint_without_help_option",
+    "tests/test_factory_help_on_error.py::test_r7_unchanged_when_explicit_false",
+    "tests/test_factory_help_on_error.py::test_r7_unchanged_when_unset"
+   ],
+   "line": 520,
+   "mutated": "parent is None",
+   "original": "parent is not None",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 76,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -519,3 +519,3 @@\n         if help_on_error is None:\n-            help_on_error = parent.help_on_error if parent is not None else False\n+            help_on_error = parent.help_on_error if parent is not None else True\n \n",
+   "equivalent": null,
+   "family": "constant_swap",
+   "id": "m007",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_help_on_error.py::test_r1_default_is_false",
+    "tests/test_factory_help_on_error.py::test_r7_no_hint_without_help_option",
+    "tests/test_factory_help_on_error.py::test_r7_unchanged_when_unset"
+   ],
+   "line": 520,
+   "mutated": "True",
+   "original": "False",
+   "path": "src/click/core.py",
+   "stub": false
+  },
+  {
+   "col": 8,
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -525,3 +525,3 @@\n         #: .. versionadded:: 8.5.0\n-        self.help_on_error = help_on_error\n+        pass\n \n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m008",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_help_on_error.py::test_r1_constructor_keyword",
+    "tests/test_factory_help_on_error.py::test_r1_context_settings_on_command",
+    "tests/test_factory_help_on_error.py::test_r1_context_settings_on_group",
+    "tests/test_factory_help_on_error.py::test_r1_default_is_false",
+    "tests/test_factory_help_on_error.py::test_r2_help_blank_line_error",
+    "tests/test_factory_help_on_error.py::test_r2_no_usage_hint",
+    "tests/test_factory_help_on_error.py::test_r2_property_random_inputs",
+    "tests/test_factory_help_on_error.py::test_r2_show_writes_to_given_file",
+    "tests/test_factory_help_on_error.py::test_r3_child_inherits_parent",
+    "tests/test_factory_help_on_error.py::test_r3_explicit_overrides[f-f]",
+    "tests/test_factory_help_on_error.py::test_r3_explicit_overrides[f-none]",
+    "tests/test_factory_help_on_error.py::test_r3_explicit_overrides[f-t]",
+    "tests/test_factory_help_on_error.py::test_r3_explicit_overrides[t-f]",
+    "tests/test_factory_help_on_error.py::test_r3_explicit_overrides[t-none]",
+    "tests/test_factory_help_on_error.py::test_r3_explicit_overrides[t-t]",
+    "tests/test_factory_help_on_error.py::test_r3_group_setting_reaches_subcommand_error",
+    "tests/test_factory_help_on_error.py::test_r3_property_random_chain",
+    "tests/test_factory_help_on_error.py::test_r3_subcommand_false_overrides_group",
+    "tests/test_factory_help_on_error.py::test_r4_group_error_shows_group_help",
+    "tests/test_factory_help_on_error.py::test_r4_subcommand_help_shown",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[bad-option]",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[bad-parameter]",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[missing-parameter]",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[no-such-option]",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[usage]",
+    "tests/test_factory_help_on_error.py::test_r5_subclasses_via_invocation[bad-parameter]",
+    "tests/test_factory_help_on_error.py::test_r5_subclasses_via_invocation[missing-parameter]",
+    "tests/test_factory_help_on_error.py::test_r5_subclasses_via_invocation[no-such-option]",
+    "tests/test_factory_help_on_error.py::test_r5_user_raised_usage_error_with_ctx",
+    "tests/test_factory_help_on_error.py::test_r7_no_hint_without_help_option",
+    "tests/test_factory_help_on_error.py::test_r7_unchanged_when_unset"
+   ],
+   "line": 526,
+   "mutated": "pass",
+   "original": "self.help_on_error = help_on_error",
+   "path": "src/click/core.py",
+   "stub": true
+  },
+  {
+   "col": 8,
+   "diff": "--- a/src/click/exceptions.py\n+++ b/src/click/exceptions.py\n@@ -91,3 +91,3 @@\n         hint = \"\"\n-        if self.ctx is not None and self.ctx.help_on_error:\n+        if not (self.ctx is not None and self.ctx.help_on_error):\n             color = self.ctx.color\n",
+   "equivalent": null,
+   "family": "boolean_negation",
+   "id": "m009",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_help_on_error.py::test_r2_help_blank_line_error",
+    "tests/test_factory_help_on_error.py::test_r2_no_usage_hint",
+    "tests/test_factory_help_on_error.py::test_r2_property_random_inputs",
+    "tests/test_factory_help_on_error.py::test_r2_show_writes_to_given_file",
+    "tests/test_factory_help_on_error.py::test_r3_group_setting_reaches_subcommand_error",
+    "tests/test_factory_help_on_error.py::test_r3_subcommand_false_overrides_group",
+    "tests/test_factory_help_on_error.py::test_r4_group_error_shows_group_help",
+    "tests/test_factory_help_on_error.py::test_r4_subcommand_help_shown",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[bad-option]",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[bad-parameter]",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[missing-parameter]",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[no-such-option]",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[usage]",
+    "tests/test_factory_help_on_error.py::test_r5_subclasses_via_invocation[bad-parameter]",
+    "tests/test_factory_help_on_error.py::test_r5_subclasses_via_invocation[missing-parameter]",
+    "tests/test_factory_help_on_error.py::test_r5_subclasses_via_invocation[no-such-option]",
+    "tests/test_factory_help_on_error.py::test_r5_user_raised_usage_error_with_ctx",
+    "tests/test_factory_help_on_error.py::test_r7_no_hint_without_help_option",
+    "tests/test_factory_help_on_error.py::test_r7_unchanged_when_explicit_false",
+    "tests/test_factory_help_on_error.py::test_r7_unchanged_when_unset",
+    "tests/test_factory_help_on_error.py::test_r8_no_context_only_error",
+    "tests/test_factory_help_on_error.py::test_r8_property_random_messages"
+   ],
+   "line": 92,
+   "mutated": "not (self.ctx is not None and self.ctx.help_on_error)",
+   "original": "self.ctx is not None and self.ctx.help_on_error",
+   "path": "src/click/exceptions.py",
+   "stub": false
+  },
+  {
+   "col": 11,
+   "diff": "--- a/src/click/exceptions.py\n+++ b/src/click/exceptions.py\n@@ -91,3 +91,3 @@\n         hint = \"\"\n-        if self.ctx is not None and self.ctx.help_on_error:\n+        if self.ctx is not None or self.ctx.help_on_error:\n             color = self.ctx.color\n",
+   "equivalent": null,
+   "family": "boolean_negation",
+   "id": "m010",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_help_on_error.py::test_r3_subcommand_false_overrides_group",
+    "tests/test_factory_help_on_error.py::test_r7_no_hint_without_help_option",
+    "tests/test_factory_help_on_error.py::test_r7_unchanged_when_explicit_false",
+    "tests/test_factory_help_on_error.py::test_r7_unchanged_when_unset",
+    "tests/test_factory_help_on_error.py::test_r8_no_context_only_error",
+    "tests/test_factory_help_on_error.py::test_r8_property_random_messages"
+   ],
+   "line": 92,
+   "mutated": "self.ctx is not None or self.ctx.help_on_error",
+   "original": "self.ctx is not None and self.ctx.help_on_error",
+   "path": "src/click/exceptions.py",
+   "stub": false
+  },
+  {
+   "col": 11,
+   "diff": "--- a/src/click/exceptions.py\n+++ b/src/click/exceptions.py\n@@ -91,3 +91,3 @@\n         hint = \"\"\n-        if self.ctx is not None and self.ctx.help_on_error:\n+        if self.ctx is None and self.ctx.help_on_error:\n             color = self.ctx.color\n",
+   "equivalent": null,
+   "family": "comparison_flip",
+   "id": "m011",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_help_on_error.py::test_r2_help_blank_line_error",
+    "tests/test_factory_help_on_error.py::test_r2_no_usage_hint",
+    "tests/test_factory_help_on_error.py::test_r2_property_random_inputs",
+    "tests/test_factory_help_on_error.py::test_r2_show_writes_to_given_file",
+    "tests/test_factory_help_on_error.py::test_r3_group_setting_reaches_subcommand_error",
+    "tests/test_factory_help_on_error.py::test_r4_group_error_shows_group_help",
+    "tests/test_factory_help_on_error.py::test_r4_subcommand_help_shown",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[bad-option]",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[bad-parameter]",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[missing-parameter]",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[no-such-option]",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[usage]",
+    "tests/test_factory_help_on_error.py::test_r5_subclasses_via_invocation[bad-parameter]",
+    "tests/test_factory_help_on_error.py::test_r5_subclasses_via_invocation[missing-parameter]",
+    "tests/test_factory_help_on_error.py::test_r5_subclasses_via_invocation[no-such-option]",
+    "tests/test_factory_help_on_error.py::test_r5_user_raised_usage_error_with_ctx",
+    "tests/test_factory_help_on_error.py::test_r8_no_context_only_error",
+    "tests/test_factory_help_on_error.py::test_r8_property_random_messages"
+   ],
+   "line": 92,
+   "mutated": "self.ctx is None",
+   "original": "self.ctx is not None",
+   "path": "src/click/exceptions.py",
+   "stub": false
+  },
+  {
+   "col": 12,
+   "diff": "--- a/src/click/exceptions.py\n+++ b/src/click/exceptions.py\n@@ -92,3 +92,3 @@\n         if self.ctx is not None and self.ctx.help_on_error:\n-            color = self.ctx.color\n+            pass\n             echo(f\"{self.ctx.get_help()}\\n\", file=file, color=color)\n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m012",
+   "killed": false,
+   "killed_by": [],
+   "line": 93,
+   "mutated": "pass",
+   "original": "color = self.ctx.color",
+   "path": "src/click/exceptions.py",
+   "stub": false
+  },
+  {
+   "col": 12,
+   "diff": "--- a/src/click/exceptions.py\n+++ b/src/click/exceptions.py\n@@ -93,3 +93,3 @@\n             color = self.ctx.color\n-            echo(f\"{self.ctx.get_help()}\\n\", file=file, color=color)\n+            pass\n             echo(\n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m013",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_help_on_error.py::test_r2_help_blank_line_error",
+    "tests/test_factory_help_on_error.py::test_r2_no_usage_hint",
+    "tests/test_factory_help_on_error.py::test_r2_property_random_inputs",
+    "tests/test_factory_help_on_error.py::test_r2_show_writes_to_given_file",
+    "tests/test_factory_help_on_error.py::test_r3_group_setting_reaches_subcommand_error",
+    "tests/test_factory_help_on_error.py::test_r4_group_error_shows_group_help",
+    "tests/test_factory_help_on_error.py::test_r4_subcommand_help_shown",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[bad-option]",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[bad-parameter]",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[missing-parameter]",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[no-such-option]",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[usage]",
+    "tests/test_factory_help_on_error.py::test_r5_subclasses_via_invocation[bad-parameter]",
+    "tests/test_factory_help_on_error.py::test_r5_subclasses_via_invocation[missing-parameter]",
+    "tests/test_factory_help_on_error.py::test_r5_subclasses_via_invocation[no-such-option]",
+    "tests/test_factory_help_on_error.py::test_r5_user_raised_usage_error_with_ctx"
+   ],
+   "line": 94,
+   "mutated": "pass",
+   "original": "echo(f\"{self.ctx.get_help()}\\n\", file=file, color=color)",
+   "path": "src/click/exceptions.py",
+   "stub": true
+  },
+  {
+   "col": 40,
+   "diff": "--- a/src/click/exceptions.py\n+++ b/src/click/exceptions.py\n@@ -93,3 +93,3 @@\n             color = self.ctx.color\n-            echo(f\"{self.ctx.get_help()}\\n\", file=file, color=color)\n+            echo(f\"{self.ctx.get_help()}''\", file=file, color=color)\n             echo(\n",
+   "equivalent": null,
+   "family": "constant_swap",
+   "id": "m014",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_help_on_error.py::test_r2_help_blank_line_error",
+    "tests/test_factory_help_on_error.py::test_r2_property_random_inputs",
+    "tests/test_factory_help_on_error.py::test_r2_show_writes_to_given_file",
+    "tests/test_factory_help_on_error.py::test_r3_group_setting_reaches_subcommand_error",
+    "tests/test_factory_help_on_error.py::test_r4_group_error_shows_group_help",
+    "tests/test_factory_help_on_error.py::test_r4_subcommand_help_shown",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[bad-option]",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[bad-parameter]",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[missing-parameter]",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[no-such-option]",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[usage]",
+    "tests/test_factory_help_on_error.py::test_r5_subclasses_via_invocation[bad-parameter]",
+    "tests/test_factory_help_on_error.py::test_r5_subclasses_via_invocation[missing-parameter]",
+    "tests/test_factory_help_on_error.py::test_r5_subclasses_via_invocation[no-such-option]",
+    "tests/test_factory_help_on_error.py::test_r5_user_raised_usage_error_with_ctx"
+   ],
+   "line": 94,
+   "mutated": "''",
+   "original": "\\n",
+   "path": "src/click/exceptions.py",
+   "stub": false
+  },
+  {
+   "col": 12,
+   "diff": "--- a/src/click/exceptions.py\n+++ b/src/click/exceptions.py\n@@ -94,7 +94,3 @@\n             echo(f\"{self.ctx.get_help()}\\n\", file=file, color=color)\n-            echo(\n-                _(\"Error: {message}\").format(message=self.format_message()),\n-                file=file,\n-                color=color,\n-            )\n+            pass\n             return\n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m015",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_help_on_error.py::test_r2_help_blank_line_error",
+    "tests/test_factory_help_on_error.py::test_r2_property_random_inputs",
+    "tests/test_factory_help_on_error.py::test_r2_show_writes_to_given_file",
+    "tests/test_factory_help_on_error.py::test_r3_group_setting_reaches_subcommand_error",
+    "tests/test_factory_help_on_error.py::test_r4_group_error_shows_group_help",
+    "tests/test_factory_help_on_error.py::test_r4_subcommand_help_shown",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[bad-option]",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[bad-parameter]",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[missing-parameter]",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[no-such-option]",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[usage]",
+    "tests/test_factory_help_on_error.py::test_r5_subclasses_via_invocation[bad-parameter]",
+    "tests/test_factory_help_on_error.py::test_r5_subclasses_via_invocation[missing-parameter]",
+    "tests/test_factory_help_on_error.py::test_r5_subclasses_via_invocation[no-such-option]",
+    "tests/test_factory_help_on_error.py::test_r5_user_raised_usage_error_with_ctx"
+   ],
+   "line": 95,
+   "mutated": "pass",
+   "original": "echo(\n                _(\"Error: {message}\").format(message=self.format_message()),\n                file=file,\n                color=color,\n            )",
+   "path": "src/click/exceptions.py",
+   "stub": true
+  },
+  {
+   "col": 18,
+   "diff": "--- a/src/click/exceptions.py\n+++ b/src/click/exceptions.py\n@@ -95,3 +95,3 @@\n             echo(\n-                _(\"Error: {message}\").format(message=self.format_message()),\n+                _('').format(message=self.format_message()),\n                 file=file,\n",
+   "equivalent": null,
+   "family": "constant_swap",
+   "id": "m016",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_help_on_error.py::test_r2_help_blank_line_error",
+    "tests/test_factory_help_on_error.py::test_r2_property_random_inputs",
+    "tests/test_factory_help_on_error.py::test_r2_show_writes_to_given_file",
+    "tests/test_factory_help_on_error.py::test_r3_group_setting_reaches_subcommand_error",
+    "tests/test_factory_help_on_error.py::test_r4_group_error_shows_group_help",
+    "tests/test_factory_help_on_error.py::test_r4_subcommand_help_shown",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[bad-option]",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[bad-parameter]",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[missing-parameter]",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[no-such-option]",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[usage]",
+    "tests/test_factory_help_on_error.py::test_r5_subclasses_via_invocation[bad-parameter]",
+    "tests/test_factory_help_on_error.py::test_r5_subclasses_via_invocation[missing-parameter]",
+    "tests/test_factory_help_on_error.py::test_r5_subclasses_via_invocation[no-such-option]",
+    "tests/test_factory_help_on_error.py::test_r5_user_raised_usage_error_with_ctx"
+   ],
+   "line": 96,
+   "mutated": "''",
+   "original": "\"Error: {message}\"",
+   "path": "src/click/exceptions.py",
+   "stub": false
+  },
+  {
+   "col": 12,
+   "diff": "--- a/src/click/exceptions.py\n+++ b/src/click/exceptions.py\n@@ -99,3 +99,3 @@\n             )\n-            return\n+            pass\n         if (\n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m017",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_help_on_error.py::test_r2_help_blank_line_error",
+    "tests/test_factory_help_on_error.py::test_r2_no_usage_hint",
+    "tests/test_factory_help_on_error.py::test_r2_show_writes_to_given_file",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[bad-option]",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[bad-parameter]",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[missing-parameter]",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[no-such-option]",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[usage]",
+    "tests/test_factory_help_on_error.py::test_r5_subclasses_via_invocation[bad-parameter]",
+    "tests/test_factory_help_on_error.py::test_r5_subclasses_via_invocation[missing-parameter]",
+    "tests/test_factory_help_on_error.py::test_r5_subclasses_via_invocation[no-such-option]",
+    "tests/test_factory_help_on_error.py::test_r5_user_raised_usage_error_with_ctx"
+   ],
+   "line": 100,
+   "mutated": "pass",
+   "original": "return",
+   "path": "src/click/exceptions.py",
+   "stub": true
+  },
+  {
+   "description": "Child contexts never inherit help_on_error from the parent; they always default to False",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -517,7 +517,7 @@\n         self.show_default = show_default\n \n         if help_on_error is None:\n-            help_on_error = parent.help_on_error if parent is not None else False\n+            help_on_error = False\n \n         #: Show the full help page instead of the usage line when a\n         #: :exc:`~click.UsageError` is shown.\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s001",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_help_on_error.py::test_r3_child_inherits_parent",
+    "tests/test_factory_help_on_error.py::test_r3_explicit_overrides[t-none]",
+    "tests/test_factory_help_on_error.py::test_r3_group_setting_reaches_subcommand_error",
+    "tests/test_factory_help_on_error.py::test_r3_property_random_chain",
+    "tests/test_factory_help_on_error.py::test_r4_subcommand_help_shown"
+   ],
+   "line": 520,
+   "mutated": "help_on_error = False",
+   "original": "help_on_error = parent.help_on_error if parent is not None else False",
+   "path": "src/click/core.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "57f844fa24de00f8d857a9b71d1ba93bacae6a7c0ccea7cb17f073bb160af3b9",
+     "triage_b": "aa2d93d473333034517dbd8f6c2de7a94590d0f02b7943d217756b2a3642fa41"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "The mutant stops a child context from inheriting the parent's `help_on_error`, which breaks R3. For example, a group with `context_settings={'help_on_error': True}` and a subcommand with an int option invoked as `['sub', '--n', 'x']` shows the full help in the original, but only the usage line and hint with the mutant."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant drops inheritance (R3): with `group` created using `context_settings={'help_on_error': True}` and a subcommand `sub` defined without that setting, running `['sub', '--no-such-option']` shows the usage line and hint in the mutant but the full help page followed by `Error: ...` in the original."
+     }
+    }
+   }
+  },
+  {
+   "description": "An explicit help_on_error=False on a child is treated as unset and takes the parent's value",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -516,7 +516,7 @@\n         #: Show option default values when formatting help text.\n         self.show_default = show_default\n \n-        if help_on_error is None:\n+        if not help_on_error:\n             help_on_error = parent.help_on_error if parent is not None else False\n \n         #: Show the full help page instead of the usage line when a\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s002",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_help_on_error.py::test_r3_explicit_overrides[t-f]",
+    "tests/test_factory_help_on_error.py::test_r3_property_random_chain",
+    "tests/test_factory_help_on_error.py::test_r3_subcommand_false_overrides_group"
+   ],
+   "line": 519,
+   "mutated": "if not help_on_error:",
+   "original": "if help_on_error is None:",
+   "path": "src/click/core.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "73a605906e6e73e90bc93c2f75af2320055bb161117522c65f81e74c58d61e17",
+     "triage_b": "430a37c200a18477720a59d650cbbfe3c75d341d43d68a5a0bff4f1a78a994c3"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": null,
+      "reason": "unparsable: The original code checks `if help_on_error is None`, so an explicit `False` stays `False`. The mutant checks `if not help_on_error`, so an explicit `False` also falls through to the parent's value.\n\nR"
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant treats an explicit `False` like an unset value, so a child context with `help_on_error=False` under a parent with `help_on_error=True` inherits `True`. For example, a group with `context_settings={'help_on_error': True}` and a subcommand with `context_settings={'help_on_error': False}` that gets a usage error: the original prints the usage line and hint, while the mutant prints the full help page, violating R3."
+     }
+    }
+   }
+  },
+  {
+   "description": "The blank line between the help page and the error message is dropped",
+   "diff": "--- a/src/click/exceptions.py\n+++ b/src/click/exceptions.py\n@@ -91,7 +91,7 @@\n         hint = \"\"\n         if self.ctx is not None and self.ctx.help_on_error:\n             color = self.ctx.color\n-            echo(f\"{self.ctx.get_help()}\\n\", file=file, color=color)\n+            echo(f\"{self.ctx.get_help()}\", file=file, color=color)\n             echo(\n                 _(\"Error: {message}\").format(message=self.format_message()),\n                 file=file,\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s003",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_help_on_error.py::test_r2_help_blank_line_error",
+    "tests/test_factory_help_on_error.py::test_r2_property_random_inputs",
+    "tests/test_factory_help_on_error.py::test_r2_show_writes_to_given_file",
+    "tests/test_factory_help_on_error.py::test_r3_group_setting_reaches_subcommand_error",
+    "tests/test_factory_help_on_error.py::test_r4_group_error_shows_group_help",
+    "tests/test_factory_help_on_error.py::test_r4_subcommand_help_shown",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[bad-option]",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[bad-parameter]",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[missing-parameter]",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[no-such-option]",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[usage]",
+    "tests/test_factory_help_on_error.py::test_r5_subclasses_via_invocation[bad-parameter]",
+    "tests/test_factory_help_on_error.py::test_r5_subclasses_via_invocation[missing-parameter]",
+    "tests/test_factory_help_on_error.py::test_r5_subclasses_via_invocation[no-such-option]",
+    "tests/test_factory_help_on_error.py::test_r5_user_raised_usage_error_with_ctx"
+   ],
+   "line": 94,
+   "mutated": "echo(f\"{self.ctx.get_help()}\", file=file, color=color)",
+   "original": "echo(f\"{self.ctx.get_help()}\\n\", file=file, color=color)",
+   "path": "src/click/exceptions.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "ae632d7d68bd54ec10d81b7b5a389ab60ff0246996f8c500cf9ffd019ab36ad0",
+     "triage_b": "8fe6157b651b9327058afc761b0e1eba04b150bd0062314b01193137cd14712f"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "The mutant drops the `\\n` after the help text, so no blank line is printed between the help page and `Error: <message>`, violating R2. `get_help()` strips trailing newlines, so for example invoking `['--n', 'x']` with `help_on_error=True` outputs the help page immediately followed by the Error line."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant drops the extra `\\n` from the help text, so with `help_on_error` enabled and `['--n', 'x']` the output loses the blank line between the help page and `Error: ...` (original: help, blank line, error; mutant: help, error directly below)."
+     }
+    }
+   }
+  },
+  {
+   "description": "Only the usage line is printed instead of the full help page when help_on_error is on",
+   "diff": "--- a/src/click/exceptions.py\n+++ b/src/click/exceptions.py\n@@ -91,7 +91,7 @@\n         hint = \"\"\n         if self.ctx is not None and self.ctx.help_on_error:\n             color = self.ctx.color\n-            echo(f\"{self.ctx.get_help()}\\n\", file=file, color=color)\n+            echo(f\"{self.ctx.get_usage()}\\n\", file=file, color=color)\n             echo(\n                 _(\"Error: {message}\").format(message=self.format_message()),\n                 file=file,\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s004",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_help_on_error.py::test_r2_help_blank_line_error",
+    "tests/test_factory_help_on_error.py::test_r2_property_random_inputs",
+    "tests/test_factory_help_on_error.py::test_r2_show_writes_to_given_file",
+    "tests/test_factory_help_on_error.py::test_r3_group_setting_reaches_subcommand_error",
+    "tests/test_factory_help_on_error.py::test_r4_group_error_shows_group_help",
+    "tests/test_factory_help_on_error.py::test_r4_subcommand_help_shown",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[bad-option]",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[bad-parameter]",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[missing-parameter]",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[no-such-option]",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[usage]",
+    "tests/test_factory_help_on_error.py::test_r5_subclasses_via_invocation[bad-parameter]",
+    "tests/test_factory_help_on_error.py::test_r5_subclasses_via_invocation[missing-parameter]",
+    "tests/test_factory_help_on_error.py::test_r5_subclasses_via_invocation[no-such-option]",
+    "tests/test_factory_help_on_error.py::test_r5_user_raised_usage_error_with_ctx"
+   ],
+   "line": 94,
+   "mutated": "echo(f\"{self.ctx.get_usage()}\\n\", file=file, color=color)",
+   "original": "echo(f\"{self.ctx.get_help()}\\n\", file=file, color=color)",
+   "path": "src/click/exceptions.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "5c117c260dfe503cfe7523f214eac93141df52e22b6373c1384dd7e732c2b90b",
+     "triage_b": "ffc464789c6450c4139bbe6cc1abd23e7b0eb41547299f626f8b3dbae1dd75f4"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "With help_on_error=True and an int option --n invoked as ['--n','x'], the original prints the full help page (description, Options section) before the blank line and error, while the mutant prints only the usage line."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "With `help_on_error` enabled, the original prints the full `ctx.get_help()` page, but the mutant prints only the usage line from `ctx.get_usage()`. For example, a command with an int option `--n` invoked as `['--n', 'x']` with `help_on_error=True` produces the full help page on stderr in the original and only `Usage: ...` in the mutant."
+     }
+    }
+   }
+  },
+  {
+   "description": "The decision to show help uses the root context's setting instead of the erroring context's, so a child's explicit False is ignored",
+   "diff": "--- a/src/click/exceptions.py\n+++ b/src/click/exceptions.py\n@@ -89,7 +89,7 @@\n             file = get_text_stderr()\n         color = None\n         hint = \"\"\n-        if self.ctx is not None and self.ctx.help_on_error:\n+        if self.ctx is not None and self.ctx.find_root().help_on_error:\n             color = self.ctx.color\n             echo(f\"{self.ctx.get_help()}\\n\", file=file, color=color)\n             echo(\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s005",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_help_on_error.py::test_r3_subcommand_false_overrides_group"
+   ],
+   "line": 92,
+   "mutated": "if self.ctx is not None and self.ctx.find_root().help_on_error:",
+   "original": "if self.ctx is not None and self.ctx.help_on_error:",
+   "path": "src/click/exceptions.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "baa9b2158e209fc3f7e40f5a1f061fcd09be08360cb08c4de073312fc638712a",
+     "triage_b": "cd8eaa461e44cbe264d3beb822830e8cb06ad09ebad2b9e26aae9b74475e30b2"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "The mutant reads help_on_error from the root context instead of the error's own context, but R3 lets a child override the parent's value. For a group with help_on_error=True and a subcommand with context_settings={'help_on_error': False}, a usage error in the subcommand shows only the usage line and hint in the original but the full help in the mutant. The reverse also differs: root False with child True shows full help in the original but not in the mutant."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant checks the root context's `help_on_error` instead of `self.ctx`'s. For `['sub', '--n', 'x']` where the root group has no setting and the subcommand has `context_settings={'help_on_error': True}`, the original prints the subcommand's full help, a blank line, then `Error: ...`, while the mutant (root is False) prints the usage line and `Try ... --help` hint instead."
+     }
+    }
+   }
+  },
+  {
+   "description": "The help page shown is the root group's help rather than that of the context that raised the error",
+   "diff": "--- a/src/click/exceptions.py\n+++ b/src/click/exceptions.py\n@@ -91,7 +91,7 @@\n         hint = \"\"\n         if self.ctx is not None and self.ctx.help_on_error:\n             color = self.ctx.color\n-            echo(f\"{self.ctx.get_help()}\\n\", file=file, color=color)\n+            echo(f\"{self.ctx.find_root().get_help()}\\n\", file=file, color=color)\n             echo(\n                 _(\"Error: {message}\").format(message=self.format_message()),\n                 file=file,\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s006",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_help_on_error.py::test_r3_group_setting_reaches_subcommand_error",
+    "tests/test_factory_help_on_error.py::test_r4_subcommand_help_shown"
+   ],
+   "line": 94,
+   "mutated": "echo(f\"{self.ctx.find_root().get_help()}\\n\", file=file, color=color)",
+   "original": "echo(f\"{self.ctx.get_help()}\\n\", file=file, color=color)",
+   "path": "src/click/exceptions.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "6a3f575d4a70966cb428a3950856ea6121e0b5fe1fcafeee47a0801cf24b898f",
+     "triage_b": "becf363e73db014578eff14d98bf4915b18eca22b58121edfb143e396a071dff"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "For an error raised in a subcommand context (e.g. group `cli` with subcommand `sub` having int option `--n`, invoked as ['sub','--n','x'] with help_on_error=True), the original prints sub's help, while the mutant prints the root group's help, violating R4."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant prints the root context's help instead of `self.ctx`'s, so for a subcommand error the output differs: with `help_on_error` inherited by `sub`, invoking `['sub', '--n', 'x']` (where `--n` is an int option on `sub`) shows the group's usage (`Usage: cli`) in the mutant but the subcommand's help (`Usage: cli sub`) in the original."
+     }
+    }
+   }
+  },
+  {
+   "description": "The help page is written to stdout instead of the target file (stderr)",
+   "diff": "--- a/src/click/exceptions.py\n+++ b/src/click/exceptions.py\n@@ -91,7 +91,7 @@\n         hint = \"\"\n         if self.ctx is not None and self.ctx.help_on_error:\n             color = self.ctx.color\n-            echo(f\"{self.ctx.get_help()}\\n\", file=file, color=color)\n+            echo(f\"{self.ctx.get_help()}\\n\", color=color)\n             echo(\n                 _(\"Error: {message}\").format(message=self.format_message()),\n                 file=file,\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s007",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_help_on_error.py::test_r2_help_blank_line_error",
+    "tests/test_factory_help_on_error.py::test_r2_no_usage_hint",
+    "tests/test_factory_help_on_error.py::test_r2_property_random_inputs",
+    "tests/test_factory_help_on_error.py::test_r2_show_writes_to_given_file",
+    "tests/test_factory_help_on_error.py::test_r3_group_setting_reaches_subcommand_error",
+    "tests/test_factory_help_on_error.py::test_r4_group_error_shows_group_help",
+    "tests/test_factory_help_on_error.py::test_r4_subcommand_help_shown",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[bad-option]",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[bad-parameter]",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[missing-parameter]",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[no-such-option]",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[usage]",
+    "tests/test_factory_help_on_error.py::test_r5_subclasses_via_invocation[bad-parameter]",
+    "tests/test_factory_help_on_error.py::test_r5_subclasses_via_invocation[missing-parameter]",
+    "tests/test_factory_help_on_error.py::test_r5_subclasses_via_invocation[no-such-option]",
+    "tests/test_factory_help_on_error.py::test_r5_user_raised_usage_error_with_ctx"
+   ],
+   "line": 94,
+   "mutated": "echo(f\"{self.ctx.get_help()}\\n\", color=color)",
+   "original": "echo(f\"{self.ctx.get_help()}\\n\", file=file, color=color)",
+   "path": "src/click/exceptions.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "a8dec8eed3fca86633b841b765e6b92bd01db09041748a5b28aca0625dc505ff",
+     "triage_b": "0bf2f36ecaa0dd723deb1675d0303941aaf0607d42172cfc5ff6e29a466afa7b"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "With help_on_error enabled, the mutant echoes the help page without file=file, so it goes to stdout instead of stderr (or the given file); e.g. invoking ['--n','x'] with stdout and stderr captured separately shows the help in stdout."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant drops `file=file` from the help-page echo, so with the default stderr target the help text goes to stdout instead of stderr; for example, invoking a command with `help_on_error=True` and args `['--n', 'x']` puts the help page on stdout in the mutant but on stderr in the original."
+     }
+    }
+   }
+  },
+  {
+   "description": "Missing early return, so after the help page the usage line, hint and a second error message are also printed",
+   "diff": "--- a/src/click/exceptions.py\n+++ b/src/click/exceptions.py\n@@ -97,7 +97,6 @@\n                 file=file,\n                 color=color,\n             )\n-            return\n         if (\n             self.ctx is not None\n             and self.ctx.command.get_help_option(self.ctx) is not None\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s008",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_help_on_error.py::test_r2_help_blank_line_error",
+    "tests/test_factory_help_on_error.py::test_r2_no_usage_hint",
+    "tests/test_factory_help_on_error.py::test_r2_show_writes_to_given_file",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[bad-option]",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[bad-parameter]",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[missing-parameter]",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[no-such-option]",
+    "tests/test_factory_help_on_error.py::test_r5_direct_exceptions_show[usage]",
+    "tests/test_factory_help_on_error.py::test_r5_subclasses_via_invocation[bad-parameter]",
+    "tests/test_factory_help_on_error.py::test_r5_subclasses_via_invocation[missing-parameter]",
+    "tests/test_factory_help_on_error.py::test_r5_subclasses_via_invocation[no-such-option]",
+    "tests/test_factory_help_on_error.py::test_r5_user_raised_usage_error_with_ctx"
+   ],
+   "line": 100,
+   "mutated": "",
+   "original": "return",
+   "path": "src/click/exceptions.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "1f4e875e1eb268bb9a69737d159ed40d42e1aa91a08bbc6c9543e41b457b979d",
+     "triage_b": "9fc738255c9ba818f7d3478640abfdb3e1fb46280c34c5f8336e780979494195"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "Without the `return`, the `help_on_error` branch no longer exits early, so the original usage/hint/`Error:` code also runs; for example, invoking `['--n','x']` with `help_on_error=True` now also prints the usage line, the 'Try ... --help' hint and a second `Error:` line, which violates R2."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The removed `return` sits at the end of the `help_on_error` branch, so with the setting on, the mutant also falls through and prints the usage line, the `Try '... --help'` hint, and a second `Error:` line. For example, `['--n', 'x']` on a command with `--n` as an int option and a default help option now produces extra output after the help page and error."
+     }
+    }
+   }
+  }
+ ],
+ "provenance": {
+  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "generated_by": "live",
+  "inputs": {
+   "semantic/s001.py": "08aa1fc63f76a83b022c6d658b3566619e89db6b5af749f117150a64a7bcf29b",
+   "semantic/s002.py": "7d1f81594fbfa61d5de4c5590af03ba3b88dafa3f67d12b04b2358d765fcc474",
+   "semantic/s003.py": "f8b3250b3193975dd35a6b5e5a7daf0ce82853eb2b4ab48a60e161adbc925f01",
+   "semantic/s004.py": "bf1bb6b76323bc397c33004ed1d68f8ef365f495d565360f8dfa1a1d3247efb1",
+   "semantic/s005.py": "b4c856c7d3752fd73677d65f65f737dd16dae46a42170415c09be9b22e54d4a2",
+   "semantic/s006.py": "997c4351ffdb89b07be236fee214c60fa95e932aa69ba96666cf936f9f7c6f40",
+   "semantic/s007.py": "a91fce6f50a6d94dee15ade5776dfac1013be5aa8fd4cd4cb7316d4f5fa86b38",
+   "semantic/s008.py": "299fdb8e120deeee4fe5a370e997e4dd78ee7e32d3289fa9f3598f026d18fc2b",
+   "semantic/semantic.json": "b1fc056a90217e8150585470f7e65ddf95bac46ab242279227e3b3c09644ef3e"
+  },
+  "package": "show-full-help-page-on-usage-errors",
+  "package_sha256": "c2f80721469a9f1301a6806c521a5ba756b15e166af2fd728f99435d3c2ac5b9"
+ }
+}

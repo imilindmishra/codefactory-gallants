@@ -97,8 +97,8 @@
  "gate": "G7",
  "pass": false,
  "provenance": {
-  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
-  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
   "generated_by": "live",
   "inputs": {
    "semantic/s001.py": "bab15d72620e89a1e6a5c0b7609040f240cb05096774610cb3eb31a375823cd1",
@@ -109,7 +109,7 @@
    "semantic/s006.py": "045815782bf2730d7499673ac082b500d98b44f13b42e3fb15eeb6e8b2e7a3e1",
    "semantic/s007.py": "21038890fcd02e823f862be2fb0f43e13be2a27012f19e38930e27a45523fbe8",
    "semantic/s008.py": "9bfe097b4875287e333a59f081564fc8b70fd460d8c402955645a2e10bc14e73",
-   "semantic/semantic.json": "939175deaad6d111d20581f367677e151c19604bd8b4a5fe5488a2df977e7708"
+   "semantic/semantic.json": "0934a52accb93cdc41d86ce1d55942eda1416c28931e38788dd53e42064c2763"
   },
   "package": "suppress-usage-hint-on-usage-errors",
   "package_sha256": "9aebf5fb8aa49fdde617abdc305f1024fa24c03aa383de3d3cb75c85cc028730"

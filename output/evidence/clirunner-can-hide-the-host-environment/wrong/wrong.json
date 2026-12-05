@@ -1,0 +1,79 @@
+{
+ "provenance": {
+  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "generated_by": "live",
+  "package": "clirunner-can-hide-the-host-environment",
+  "package_sha256": "19196a82950f4c8a086c7719cf2ee31303b9b2961da932f0e7a41a989ea3e5ea"
+ },
+ "results": {
+  "R1": {
+   "attempts": [
+    {
+     "cache_key": "e8f2f5b09081a4cda86609410fb47ecf6e1105d8a5970d0af4dfb6716ae17858",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R1\": {\"tests/test_factory_inherit_env.py::test_r2_runner_value_used_when_call_does_not_override\": \"failed\", \"tests/test_factory_inherit_env.py::test_r3_call_null_removes_runner_value\": \"failed\", \"tests/test_factory_inherit_env.py::test_r3_call_value_overrides_runner_null\": \"failed\", \"tests/test_factory_inherit_env.py::test_r3_null_values_are_omitted[both-unset]\": \"failed\", \"tests/test_factory_inherit_env.py::test_r3_null_values_are_omitted[call-unset]\": \"failed\", \"tests/test_factory_inherit_env.py::test_r3_null_values_are_omitted[runner-unset]\": \"failed\"}}"
+     ]
+    },
+    {
+     "cache_key": "8d90bd571e90b7fbcc17601e5e93b71916c23819886e96160c756d470e89e7ca",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R1\": {\"tests/test_factory_inherit_env.py::test_r4_restored_after_isolation\": \"failed\"}}"
+     ]
+    },
+    {
+     "cache_key": "6c97bc5c577c23d620e98c59802b41f3f405147377c23cde69a66e9a596e2d5d",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R1.patch",
+   "patch_sha256": "fb82aa08acde3fe92d21f5bf88aa05a6825e4a49789cd9c93f35f1d13b4f397c",
+   "requirement": "R1"
+  },
+  "R2": {
+   "attempts": [
+    {
+     "cache_key": "f3e2cd2d5af0a5b07f7ac2e62f0a5feb063eaa777e0697d6680e98f7b3f46099",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R2\": {\"tests/test_factory_inherit_env.py::test_r1_random_property\": \"failed\"}}",
+      "each_wrong_patch_partly_implements_its_requirement: {\"R2\": {\"tests/test_factory_inherit_env.py::test_r2_call_env_overrides_runner_env\": [\"failed\"], \"tests/test_factory_inherit_env.py::test_r2_override_in_isolation\": [\"failed\"], \"tests/test_factory_inherit_env.py::test_r2_runner_value_used_when_call_does_not_override\": [\"failed\"]}}"
+     ]
+    },
+    {
+     "cache_key": "7d0014be65d2dc2b4ab3f92ed529ffc24ec0c5f170fcbb951e1059f251a28439",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R2.patch",
+   "patch_sha256": "ed4585d95085823170c0c28231fa8b490a604b17eb1d41bd03f70d1e69c711a1",
+   "requirement": "R2"
+  },
+  "R3": {
+   "attempts": [
+    {
+     "cache_key": "631741e92e210ce38824d1806970bd48b2e490e965f534976bd36785714ae5fc",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R3.patch",
+   "patch_sha256": "02cdfcc72f767ccffde09bbc3520efa96f6b924a06f5498f0fa5be6e99b96de2",
+   "requirement": "R3"
+  },
+  "R4": {
+   "attempts": [
+    {
+     "cache_key": "d2361636ac492c02e4d8546f808911b47234d4640862827091d01d8cb7b2368e",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R4.patch",
+   "patch_sha256": "e200e7aa1b9763b71c068bd3ffd25528f688044f1b8a14d267395e9cd3c2754a",
+   "requirement": "R4"
+  }
+ },
+ "runner": "live"
+}

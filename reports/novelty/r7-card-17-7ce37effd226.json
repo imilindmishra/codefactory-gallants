@@ -1,0 +1,82 @@
+{
+ "card_id": "r7-card-17",
+ "new_names": [
+  "convert_type",
+  "metavar"
+ ],
+ "hits": {
+  "base": {
+   "convert_type": [
+    "CHANGES.md:188: - Refactor `convert_type` to extract type inference into a private",
+    "src/click/core.py:2359: self.type: types.ParamType[t.Any] = types.convert_type(type, default)",
+    "src/click/core.py:3142: guessed: types.ParamType[t.Any] = types.convert_type(None, flag_value)",
+    "src/click/termui.py:22: from .types import convert_type",
+    "src/click/termui.py:248: value_proc = convert_type(type, default)"
+   ],
+   "metavar": [
+    "docs/documentation.md:305: metavar='<int>')",
+    "docs/documentation.md:306: @click.argument('name', metavar='<name>')",
+    "examples/aliases/aliases.py:134: @click.argument(\"alias_\", metavar=\"ALIAS\", type=click.STRING)",
+    "examples/naval/naval.py:31: @click.option(\"--speed\", metavar=\"KN\", default=10, help=\"Speed in knots.\")",
+    "examples/repo/repo.py:31: metavar=\"PATH\","
+   ]
+  },
+  "main": {
+   "convert_type": [
+    "CHANGES.md:219: - Refactor `convert_type` to extract type inference into a private",
+    "src/click/core.py:2428: self.type: types.ParamType[t.Any] = types.convert_type(type, default)",
+    "src/click/core.py:3292: guessed: types.ParamType[t.Any] = types.convert_type(None, flag_value)",
+    "src/click/termui.py:22: from .types import convert_type",
+    "src/click/termui.py:248: value_proc = convert_type(type, default)"
+   ],
+   "metavar": [
+    "docs/documentation.md:307: metavar='<int>')",
+    "docs/documentation.md:308: @click.argument('name', metavar='<name>')",
+    "docs/upgrade-guides.md:17: - A parameter name that is not a valid Python identifier, or that is a [Python keyword](https://docs.python.org/3/reference/lexical_analysis.html#keywords), is ",
+    "examples/aliases/aliases.py:134: @click.argument(\"alias_\", metavar=\"ALIAS\", type=click.STRING)",
+    "examples/naval/naval.py:31: @click.option(\"--speed\", metavar=\"KN\", default=10, help=\"Speed in knots.\")"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "convert_type": [
+    "kdeldycke/click-extra/click_extra/param_tools.py:460: This mapping can be seen as a reverse of the `click.types.convert_type()` method.",
+    "kdeldycke/click-extra/docs/upstream.md:70: - [`#3372` - Extract `_guess_type` from `convert_type` and add overloads](https://github.com/pallets/click/pull/3372)"
+   ],
+   "metavar": [
+    "janluke/cloup/docs/pages/formatting.rst:202: metavar: IStyle = Style()",
+    "janluke/cloup/docs/pages/formatting.rst:204: theme = MyTheme.dark().with_(metavar=Style(fg=\"cyan\"))",
+    "janluke/cloup/docs/pages/formatting.rst:213: metavar: IStyle = Style()",
+    "janluke/cloup/docs/pages/formatting.rst:217: return super().dark().with_(metavar=Style(fg=\"cyan\"))",
+    "janluke/cloup/docs/pages/formatting.rst:221: return super().light().with_(metavar=Style(fg=\"blue\"))"
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "Per-item metavar names for click.Tuple",
+  "kind": "new",
+  "subsystem": "click.types.Tuple",
+  "behaviour_today": "An option with `type=(str, int)` or `Tuple([str, int])` shows the metavar `<TEXT INTEGER>` in help and usage. The only override is a single `metavar=` string for the whole option, which is lost whenever the tuple type is reused.",
+  "new_behaviour": "`Tuple(types, names: Sequence[str] | None = None)`. When `names` is given (its length must equal len(types), otherwise ValueError), the option's default metavar becomes `<NAME COUNT>`, with each name upper-cased, in help, usage and error hints. Parameter-level `metavar=` still wins. `Tuple.to_info_dict` includes `names` when set. `Tuple.name` (used by `convert_type` / Option help) is unchanged.",
+  "demo_command": "python -c \"import click;from click.testing import CliRunner\n@click.command()\n@click.option('--pair',type=click.Tuple([str,int],names=['name','count']))\ndef c(pair): pass\nprint(CliRunner().invoke(c,['--help']).output)\"",
+  "target_mistake": "Changing `Tuple.name` (which also feeds type identification and info dicts) instead of overriding get_metavar, or applying names to `nargs=2` options built from a plain tuple of types.",
+  "touched_symbols": [
+   "click.types.Tuple",
+   "click.types.Tuple.__init__",
+   "click.types.Tuple.to_info_dict",
+   "click.types.ParamType.get_metavar"
+  ],
+  "id": "r7-card-17"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r7-card-17-7ce37effd226.json"
+}

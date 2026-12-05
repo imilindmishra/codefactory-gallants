@@ -1,27 +1,27 @@
 {
  "aborted": null,
  "passed": {
-  "gates": 4,
-  "novel": 31,
-  "packaged": 29,
-  "proposed": 85,
-  "selected": 3,
-  "solved": 29,
-  "spec": 31,
-  "tests": 29,
-  "valid_card": 82
+  "gates": 7,
+  "novel": 63,
+  "packaged": 55,
+  "proposed": 165,
+  "selected": 5,
+  "solved": 58,
+  "spec": 63,
+  "tests": 55,
+  "valid_card": 161
  },
  "rejected": {
-  "gates": 25,
-  "novel": 51,
+  "gates": 48,
+  "novel": 98,
   "packaged": 0,
   "proposed": 0,
-  "selected": 1,
-  "solved": 2,
+  "selected": 2,
+  "solved": 5,
   "spec": 0,
-  "tests": 0,
-  "valid_card": 3
+  "tests": 3,
+  "valid_card": 4
  },
- "repair_rounds": 30,
+ "repair_rounds": 56,
  "runner": "live"
 }

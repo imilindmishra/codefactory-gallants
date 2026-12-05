@@ -1,0 +1,83 @@
+{
+ "agent": "oracle",
+ "collection_errors": [],
+ "exception": null,
+ "fail_to_pass": {
+  "tests/test_factory_tuple_completion.py::test_r1_first_value_choice_filtering[blue]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_tuple_completion.py::test_r1_first_value_choice_filtering[green]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_tuple_completion.py::test_r1_first_value_choice_filtering[red]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_tuple_completion.py::test_r1_first_value_delegates_to_first_subtype": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_tuple_completion.py::test_r1_first_value_returns_completion_items_of_subtype": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_tuple_completion.py::test_r2_mixed_path_second_position": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_tuple_completion.py::test_r2_property_random_positions_delegate_correctly": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_tuple_completion.py::test_r2_second_value_delegates_to_second_subtype": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_tuple_completion.py::test_r2_second_value_incomplete_passed_through[m]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_tuple_completion.py::test_r2_second_value_incomplete_passed_through[s]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_tuple_completion.py::test_r2_three_element_tuple_uses_each_position": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_tuple_completion.py::test_r3_no_completions_after_all_values_supplied": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_tuple_completion.py::test_r3_property_random_exhausted": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_tuple_completion.py::test_r3_three_element_exhausted": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_tuple_completion.py::test_r4_argument_first_position": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_tuple_completion.py::test_r4_argument_second_position": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_tuple_completion.py::test_r4_argument_three_positions": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_tuple_completion.py::test_r4_property_random_argument_positions": {
+   "outcome": "passed"
+  }
+ },
+ "fail_to_pass_counts": {
+  "passed": 18
+ },
+ "harbor_exit_code": 0,
+ "junit_found": true,
+ "label": "G3 oracle 2",
+ "pass_to_pass_counts": {
+  "passed": 2379
+ },
+ "pass_to_pass_not_passed": {},
+ "provenance": {
+  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "generated_by": "live",
+  "package": "per-position-shell-completion-for-click-tuple-op",
+  "package_sha256": "0610234667b79148346889cfc7613108c11bebbae4ec640d154f196906f74dd2"
+ },
+ "reported_ids_sha256": "5ebf0f28d1072eb3b8724d289b05265418c3d9a4184fa3835aee3181826d2123",
+ "reward": 1.0,
+ "reward_consistent": true,
+ "reward_recomputed": 1.0,
+ "task": "per-position-shell-completion-for-click-tuple-op"
+}

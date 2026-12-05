@@ -1,0 +1,35 @@
+{
+ "card_id": "r6-card-18",
+ "new_names": [],
+ "hits": {
+  "base": {},
+  "main": {},
+  "pulls": {},
+  "third": {}
+ },
+ "verdict": "unverified",
+ "rejected": false,
+ "rank": 1,
+ "card": {
+  "title": "echo indent option",
+  "kind": "new",
+  "subsystem": "click.utils.echo",
+  "behaviour_today": "echo has no indent argument. Callers prefix lines manually, and secho would pass unknown kwargs to style().",
+  "new_behaviour": "Add `indent: int | str = 0` to echo and secho. For str messages, an int adds that many spaces, and a str is used as the prefix. The prefix goes in front of every non-empty line, so empty lines stay empty, and existing ANSI sequences are left intact. A message that is not a str (after str() conversion for non-bytes) is converted first. Bytes messages with a non-zero indent raise TypeError. secho forwards `indent` to echo and does not pass it to style.",
+  "demo_command": "python -c \"import click; click.echo('a\\n\\nb', indent=2); click.secho('x\\ny', fg='red', indent='> ')\"",
+  "target_mistake": "Indenting blank lines or the trailing empty segment after a final newline. Adding `indent` to secho's **styles so style() raises TypeError.",
+  "touched_symbols": [
+   "click.utils.echo",
+   "click.termui.secho"
+  ],
+  "id": "r6-card-18"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r6-card-18-8af9466bc4b1.json"
+}

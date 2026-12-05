@@ -1,0 +1,64 @@
+{
+ "card_id": "r8-card-01",
+ "new_names": [
+  "file_envvar",
+  "multiple"
+ ],
+ "hits": {
+  "base": {
+   "multiple": [
+    "CHANGES.md:617: - `multiple=True` is allowed for flag options again and does not require",
+    "CHANGES.md:636: `multiple=True, is_flag=True`. Use `count` instead.",
+    "CHANGES.md:764: - Empty `default` value is not shown for `multiple=True`.",
+    "CHANGES.md:972: `multiple=True` must be a list of tuples. {issue}`1649`",
+    "CHANGES.md:989: parameters with `multiple=True` or `nargs=-1` default to an"
+   ]
+  },
+  "main": {
+   "multiple": [
+    "CHANGES.md:648: - `multiple=True` is allowed for flag options again and does not require",
+    "CHANGES.md:667: `multiple=True, is_flag=True`. Use `count` instead.",
+    "CHANGES.md:795: - Empty `default` value is not shown for `multiple=True`.",
+    "CHANGES.md:1003: `multiple=True` must be a list of tuples. {issue}`1649`",
+    "CHANGES.md:1020: parameters with `multiple=True` or `nargs=-1` default to an"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "multiple": [
+    "click-contrib/click-option-group/tests/test_click_option_group.py:390: @optgroup.option(\"--foo\", multiple=True, envvar=\"COG_FOO\")",
+    "janluke/cloup/examples/manim/render.py:52: multiple=True,",
+    "janluke/cloup/src/cloup/_params.py:82: multiple: bool",
+    "janluke/cloup/src/cloup/constraints/common.py:26: elif param.nargs != 1 or param.multiple:",
+    "janluke/cloup/tests/constraints/conftest.py:42: @cloup.option(\"--mul1\", type=int, multiple=True)"
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "Option file_envvar: read value from a `<VAR>_FILE` file path",
+  "kind": "new",
+  "subsystem": "click.core.Option",
+  "behaviour_today": "An option with envvar='DB_PASSWORD' only reads the value of DB_PASSWORD itself. There is no convention for pointing at a file, such as a Docker/Kubernetes secret, that holds the value.",
+  "new_behaviour": "Option(file_envvar=True) also checks `<ENVVAR>_FILE` for each declared envvar. If the plain envvar is unset and `<ENVVAR>_FILE` names a readable file, the file contents (one trailing newline stripped) become the raw value and then go through normal type conversion. The plain envvar wins if both are set. The ParameterSource is ENVIRONMENT. An unreadable file fails with a BadParameter that names the file variable. For multiple=True/nargs>1 the contents are split with the type's split_envvar_value.",
+  "demo_command": "python -c \"import click,os,tempfile\nfrom click.testing import CliRunner\n@click.command()\n@click.option('--pw', envvar='APP_PW', file_envvar=True)\ndef c(pw): click.echo(repr(pw))\nf=tempfile.NamedTemporaryFile('w',delete=False); f.write('s3cret\\n'); f.close()\nprint(CliRunner().invoke(c, env={'APP_PW_FILE': f.name}).output)\"",
+  "target_mistake": "Keeping the trailing newline or stripping all whitespace. Letting the _FILE variable beat the plain one. Reporting the source as DEFAULT. Treating a missing file as 'no value' instead of a BadParameter.",
+  "touched_symbols": [
+   "click.core.Option.__init__",
+   "click.core.Option.resolve_envvar_value",
+   "click.core.Option.value_from_envvar",
+   "click.core.Parameter.resolve_envvar_value"
+  ],
+  "id": "r8-card-01"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r8-card-01-d114d6ba826c.json"
+}

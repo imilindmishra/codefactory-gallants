@@ -1,0 +1,64 @@
+{
+ "card_id": "r8-card-16",
+ "new_names": [
+  "chain",
+  "unique_commands"
+ ],
+ "hits": {
+  "base": {
+   "chain": [
+    "CHANGES.md:716: - A `Group` with `invoke_without_command=True` and `chain=False`",
+    "docs/commands.md:141: `upload`. To implement this, pass `chain=True` when creating a group.",
+    "docs/commands.md:146: @click.group(chain=True)",
+    "docs/commands.md:190: @click.group(chain=True)",
+    "docs/commands.md:224: @click.group(chain=True, invoke_without_command=True)"
+   ]
+  },
+  "main": {
+   "chain": [
+    "CHANGES.md:747: - A `Group` with `invoke_without_command=True` and `chain=False`",
+    "docs/commands.md:141: `upload`. To implement this, pass `chain=True` when creating a group.",
+    "docs/commands.md:146: @click.group(chain=True)",
+    "docs/commands.md:190: @click.group(chain=True)",
+    "docs/commands.md:224: @click.group(chain=True, invoke_without_command=True)"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "chain": [
+    "janluke/cloup/src/cloup/_commands.py:439: chain: bool = False,",
+    "janluke/cloup/src/cloup/_commands.py:462: chain: bool = False,",
+    "janluke/cloup/src/cloup/_commands.py:486: chain: bool = False,",
+    "janluke/cloup/src/cloup/_commands.py:751: chain: bool = False,",
+    "janluke/cloup/src/cloup/_commands.py:774: chain: bool = False,"
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "Chained groups can forbid repeated subcommands",
+  "kind": "new",
+  "subsystem": "click.core.Group",
+  "behaviour_today": "With chain=True the same subcommand can appear any number of times, for example `cli build build test`.",
+  "new_behaviour": "Group(chain=True, unique_commands=True) raises a UsageError `Command 'build' cannot be used more than once.` (exit code 2) when a subcommand name resolves twice in one invocation. Matching is done on the resolved command object/name, so names normalised with token_normalize_func to the same command also count. The check occurs during parsing, before any subcommand callback runs. unique_commands without chain=True raises TypeError at construction. Default behaviour is unchanged.",
+  "demo_command": "python -c \"import click\nfrom click.testing import CliRunner\n@click.group(chain=True,unique_commands=True)\ndef g(): pass\n@g.command()\ndef build(): click.echo('b')\nr=CliRunner().invoke(g,['build','build']);print(r.exit_code,r.output)\"",
+  "target_mistake": "Checking at invoke time after the first callback already ran. Comparing raw tokens instead of resolved commands. Applying the check in non-chain groups.",
+  "touched_symbols": [
+   "click.core.Group.__init__",
+   "click.core.Group.parse_args",
+   "click.core.Group.invoke",
+   "click.core.Group.resolve_command"
+  ],
+  "id": "r8-card-16"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r8-card-16-98b9456fc554.json"
+}

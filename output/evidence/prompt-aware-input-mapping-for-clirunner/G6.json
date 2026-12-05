@@ -1,0 +1,40 @@
+{
+ "checks": {
+  "each_wrong_patch_breaks_only_its_requirement": {
+   "detail": {},
+   "pass": true
+  },
+  "each_wrong_patch_is_caught_by_its_requirement": {
+   "detail": {},
+   "pass": true
+  },
+  "each_wrong_patch_partly_implements_its_requirement": {
+   "detail": {},
+   "pass": true
+  },
+  "every_new_requirement_has_a_wrong_patch": {
+   "detail": {
+    "missing": [
+     "R5"
+    ]
+   },
+   "pass": false
+  }
+ },
+ "gate": "G6",
+ "pass": false,
+ "provenance": {
+  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "generated_by": "live",
+  "inputs": {
+   "wrong/R1.patch": "9b1268181d8c9c8ba4f1cd43a1fde7d01e0dd3a671ab78ca58ccef8202a121dc",
+   "wrong/R2.patch": "8bc75730e90d170981aaf42aaee93a4917e85ed11702d2324132e95c8c024ad1",
+   "wrong/R3.patch": "73c03e65fb4e3cc3c57e479b86c9b1f7fb8e230da95d78a8b3188d955e499a10",
+   "wrong/R4.patch": "de27e919b2c2fbcc3037d1c4f18097affa7451ce9936fd23106df975564cb92b",
+   "wrong/R5.patch": null
+  },
+  "package": "prompt-aware-input-mapping-for-clirunner",
+  "package_sha256": "d0bf7fea78e24320360f140c607b4a1365dc0750fb7eb81c929ffb456054e522"
+ }
+}

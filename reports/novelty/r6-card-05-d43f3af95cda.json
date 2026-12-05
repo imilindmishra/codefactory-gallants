@@ -1,0 +1,38 @@
+{
+ "card_id": "r6-card-05",
+ "new_names": [
+  "require_host",
+  "schemes"
+ ],
+ "hits": {
+  "base": {},
+  "main": {},
+  "pulls": {},
+  "third": {}
+ },
+ "verdict": "novel",
+ "rejected": false,
+ "rank": 0,
+ "card": {
+  "title": "URL parameter type with scheme allow-list",
+  "kind": "new",
+  "subsystem": "click.types.ParamType",
+  "behaviour_today": "There is no URL type. Users validate URLs in callbacks, and `type=str` accepts anything.",
+  "new_behaviour": "Add click.Url(schemes=('http', 'https'), require_host=True). convert() parses with urllib.parse.urlsplit and returns the original string unchanged. It fails if the scheme (compared case-insensitively) is not in `schemes`, or if require_host is true and netloc/hostname is empty. The message is \"'ftp://x' is not a valid URL: scheme must be one of http, https.\" or \"... : missing host.\" `schemes=None` allows any non-empty scheme. to_info_dict reports the schemes.",
+  "demo_command": "python -c \"import click\n@click.command()\n@click.option('--u', type=click.Url())\ndef c(u): click.echo(u)\nc(['--u','HTTPS://Example.com/x'], standalone_mode=False)\"",
+  "target_mistake": "Relying on urlparse, which accepts 'example.com' as a path with no scheme. Case-sensitive scheme comparison. Returning the lower-cased or parsed result instead of the original string.",
+  "touched_symbols": [
+   "click.types.ParamType",
+   "click.types.ParamType.to_info_dict"
+  ],
+  "id": "r6-card-05"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r6-card-05-d43f3af95cda.json"
+}

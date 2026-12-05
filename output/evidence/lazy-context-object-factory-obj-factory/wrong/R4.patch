@@ -1,0 +1,116 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..a3a1ab7 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -230,6 +230,11 @@ class Context:
+                       the name of the script, for commands below that it's
+                       the name of the script.
+     :param obj: an arbitrary object of user data.
++    :param obj_factory: a zero-argument callable that creates the user
++        object lazily, the first time :attr:`obj` is read. It is ignored
++        if ``obj`` is given. Child contexts without their own ``obj``
++        share the lazily created object of the parent, without forcing it
++        to be created.
+     :param auto_envvar_prefix: the prefix to use for automatic environment
+                                variables.  If this is `None` then reading
+                                from environment variables is disabled.  This
+@@ -281,6 +286,9 @@ class Context:
+         context. ``Command.show_default`` overrides this default for the
+         specific command.
+ 
++    .. versionchanged:: 8.5.0
++        Added the ``obj_factory`` parameter.
++
+     .. versionchanged:: 8.2
+         The ``protected_args`` attribute is deprecated and will be removed in
+         Click 9.0. ``args`` will contain remaining unparsed tokens.
+@@ -321,7 +329,8 @@ class Context:
+     args: list[str]
+     _protected_args: list[str]
+     _opt_prefixes: set[str]
+-    obj: t.Any
++    _obj: t.Any
++    _obj_loader: t.Callable[[], t.Any] | None
+     _meta: dict[str, t.Any]
+     default_map: cabc.MutableMapping[str, t.Any] | None
+     invoked_subcommand: str | None
+@@ -360,6 +369,7 @@ class Context:
+         token_normalize_func: t.Callable[[str], str] | None = None,
+         color: bool | None = None,
+         show_default: bool | None = None,
++        obj_factory: t.Callable[[], t.Any] | None = None,
+     ) -> None:
+         #: the parent context or `None` if none exists.
+         self.parent = parent
+@@ -380,11 +390,38 @@ class Context:
+         #: the collected prefixes of the command's options.
+         self._opt_prefixes = set(parent._opt_prefixes) if parent else set()
+ 
+-        if obj is None and parent is not None:
+-            obj = parent.obj
++        # The user object is resolved lazily when a factory is involved, either
++        # this context's own or one inherited from a parent that has not
++        # created its object yet.
++        self._obj = None
++        self._obj_loader = None
++        self._ignored_obj_factory: t.Callable[[], t.Any] | None = None
++
++        if obj is not None:
++            self._obj = obj
++            self._ignored_obj_factory = obj_factory
++        elif obj_factory is not None:
++            self._obj_loader = obj_factory
++        elif parent is not None:
++            if parent._obj_loader is not None:
++                parent_ctx = parent
++
++                def _load_parent_obj() -> t.Any:
++                    return parent_ctx.obj
++
++                self._obj_loader = _load_parent_obj
++            elif parent._ignored_obj_factory is not None:
++                ignored_parent = parent
++                ignored_factory = parent._ignored_obj_factory
++
++                def _load_given_parent_obj() -> t.Any:
++                    ignored_factory()
++                    return ignored_parent.obj
++
++                self._obj_loader = _load_given_parent_obj
++            else:
++                self._obj = parent._obj
+ 
+-        #: the user object stored.
+-        self.obj = obj
+         self._meta = getattr(parent, "meta", {})
+ 
+         #: A dictionary (-like object) with defaults for parameters.
+@@ -517,6 +554,28 @@ class Context:
+         self._param_default_explicit = {}
+         self._exit_stack = ExitStack()
+ 
++    @property
++    def obj(self) -> t.Any:
++        """The user object stored on this context. If the context was
++        created with ``obj_factory`` (or inherits from a parent that was),
++        the object is created on the first read and cached.
++
++        .. versionchanged:: 8.5.0
++            The object can be created lazily with ``obj_factory``.
++        """
++        loader = self._obj_loader
++
++        if loader is not None:
++            self._obj = loader()
++            self._obj_loader = None
++
++        return self._obj
++
++    @obj.setter
++    def obj(self, value: t.Any) -> None:
++        self._obj = value
++        self._obj_loader = None
++
+     @property
+     def protected_args(self) -> list[str]:
+         import warnings

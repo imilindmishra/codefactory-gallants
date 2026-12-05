@@ -1,0 +1,39 @@
+{
+ "card_id": "r8-card-14",
+ "new_names": [
+  "obj_factory"
+ ],
+ "hits": {
+  "base": {},
+  "main": {},
+  "pulls": {},
+  "third": {}
+ },
+ "verdict": "novel",
+ "rejected": false,
+ "rank": 0,
+ "card": {
+  "title": "Lazy Context object factory (obj_factory)",
+  "kind": "new",
+  "subsystem": "click.core.Context",
+  "behaviour_today": "Context obj must be built up front, either via Context(obj=...) or in the group callback with ensure_object. Expensive objects get built even for --help.",
+  "new_behaviour": "Context(obj_factory=callable) defers creation. ctx.obj stays unevaluated until first access (including via pass_obj, find_object, ensure_object). The factory is then called once with no arguments, and the result is cached. Child contexts that did not set their own obj share the parent's lazily created object without triggering premature creation, and the factory runs once for the whole chain. If both obj and obj_factory are given, obj wins. --help and completion never trigger the factory.",
+  "demo_command": "python -c \"import click\nfrom click.testing import CliRunner\ncalls=[]\ndef mk(): calls.append(1); return {'a':1}\n@click.group(context_settings={'obj_factory':mk})\ndef g(): pass\n@g.command()\n@click.pass_obj\ndef s(o): click.echo(o)\nCliRunner().invoke(g,['--help']);print(calls);CliRunner().invoke(g,['s']);print(calls)\"",
+  "target_mistake": "Calling the factory eagerly in __init__. Each child context calling the factory again, so the instances differ. Copying parent.obj at child init time and so forcing evaluation. Making obj a plain attribute so pass_obj sees None.",
+  "touched_symbols": [
+   "click.core.Context.__init__",
+   "click.core.Context.find_object",
+   "click.core.Context.ensure_object",
+   "click.decorators.pass_obj"
+  ],
+  "id": "r8-card-14"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r8-card-14-74b3a13b296f.json"
+}

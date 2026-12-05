@@ -1,0 +1,149 @@
+{
+ "agent": "nop",
+ "collection_errors": [],
+ "exception": null,
+ "fail_to_pass": {
+  "tests/test_factory_deprecated_completion.py::test_r1_false_and_empty_string_still_offered": {
+   "kind": "assertion",
+   "message": "AssertionError: assert ['one', 'three', 'two'] == ['one', 'two']",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_deprecated_completion.py::test_r1_group_omits_flagged_subcommand[bool]": {
+   "kind": "assertion",
+   "message": "AssertionError: assert ['fresh', 'legacy'] == ['fresh']",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_deprecated_completion.py::test_r1_group_omits_flagged_subcommand[message]": {
+   "kind": "assertion",
+   "message": "AssertionError: assert ['fresh', 'legacy'] == ['fresh']",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_deprecated_completion.py::test_r1_group_omits_only_flagged_among_many": {
+   "kind": "assertion",
+   "message": "AssertionError: assert ['alpha', 'be...lta', 'gamma'] == ['alpha', 'delta']",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_deprecated_completion.py::test_r2_command_omits_flagged_option": {
+   "kind": "assertion",
+   "message": "AssertionError: assert '--legacy' not in ['--legacy', '--fresh', '--help']",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_deprecated_completion.py::test_r2_omits_flagged_option_with_message_and_short_name": {
+   "kind": "assertion",
+   "message": "AssertionError: assert '-l' not in ['-l', '--legacy', '-f', '--fresh', '--help']",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_deprecated_completion.py::test_r2_omits_secondary_opts_of_flagged_flag": {
+   "kind": "assertion",
+   "message": "AssertionError: assert '--loud' not in ['--loud', '--quiet', '--wide', '--narrow', '--help']",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_deprecated_completion.py::test_r2_property_random_options_follow_filter_rule": {
+   "kind": "assertion",
+   "message": "AssertionError: assert {'--ac', '--aca'} == {'--ac'}",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_deprecated_completion.py::test_r3_exact_match_does_not_pull_in_longer_flagged_names": {
+   "kind": "assertion",
+   "message": "AssertionError: assert ['dust', 'dustbin', 'dusty'] == ['dust', 'dustbin']",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_deprecated_completion.py::test_r3_exact_name_of_flagged_option_returned": {
+   "kind": "assertion",
+   "message": "AssertionError: assert ['--retired', '--retired-too'] == ['--retired']",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_deprecated_completion.py::test_r3_exact_name_of_flagged_subcommand_returned": {
+   "kind": "assertion",
+   "message": "AssertionError: assert ['retired', 'retired-x'] == ['retired']",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_deprecated_completion.py::test_r3_exact_secondary_name_of_flagged_flag_returned": {
+   "kind": "assertion",
+   "message": "AssertionError: assert ['--quiet'] == []",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_deprecated_completion.py::test_r3_prefix_of_flagged_option_not_returned": {
+   "kind": "assertion",
+   "message": "AssertionError: assert '--retired' not in ['--retired']",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_deprecated_completion.py::test_r3_prefix_of_flagged_subcommand_not_returned[almost-full]": {
+   "kind": "assertion",
+   "message": "AssertionError: assert 'retired' not in ['retired']",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_deprecated_completion.py::test_r3_prefix_of_flagged_subcommand_not_returned[one-char]": {
+   "kind": "assertion",
+   "message": "AssertionError: assert 'retired' not in ['retired']",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_deprecated_completion.py::test_r3_prefix_of_flagged_subcommand_not_returned[three-chars]": {
+   "kind": "assertion",
+   "message": "AssertionError: assert 'retired' not in ['retired']",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_deprecated_completion.py::test_r3_property_random_groups_follow_filter_rule": {
+   "kind": "assertion",
+   "message": "AssertionError: assert ['c', 'cbc', 'cc'] == ['c', 'cbc']",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_deprecated_completion.py::test_r4_chain_sibling_exact_match_returned": {
+   "kind": "assertion",
+   "message": "AssertionError: assert 'retired-msg' not in ['retired', 'retired-msg']",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_deprecated_completion.py::test_r4_chain_sibling_prefix_not_returned": {
+   "kind": "assertion",
+   "message": "AssertionError: assert ['retired', 'retired-msg'] == []",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_deprecated_completion.py::test_r4_chain_siblings_omit_flagged": {
+   "kind": "assertion",
+   "message": "AssertionError: assert 'retired' not in ['retired', 'retired-msg', 'second']",
+   "outcome": "failed",
+   "type": "AssertionError"
+  }
+ },
+ "fail_to_pass_counts": {
+  "failed:assertion": 20
+ },
+ "harbor_exit_code": 0,
+ "junit_found": true,
+ "label": "G2 nop",
+ "pass_to_pass_counts": {
+  "passed": 2382
+ },
+ "pass_to_pass_not_passed": {},
+ "provenance": {
+  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "generated_by": "live",
+  "package": "shell-completion-omits-deprecated-commands-and-o",
+  "package_sha256": "329c07eeab58a2d963032399e51fda8ae845d0690c75fee1fc2d3a21fc2448b8"
+ },
+ "reported_ids_sha256": "6f1c716581b931042cacb695deee920c0a042c2706b4da188a26f0b4c3db368c",
+ "reward": 0.0,
+ "reward_consistent": true,
+ "reward_recomputed": 0.0,
+ "task": "shell-completion-omits-deprecated-commands-and-o"
+}

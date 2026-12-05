@@ -1,0 +1,126 @@
+{
+ "checks": {
+  "every_feature_test_fails_in_its_body": {
+   "detail": {
+    "kinds": {
+     "failed:assertion": 1,
+     "failed:exception": 7,
+     "failed:missing_symbol": 1
+    },
+    "not_failing": {}
+   },
+   "pass": true
+  },
+  "every_feature_test_fails_on_its_own": {
+   "detail": {},
+   "pass": true
+  },
+  "every_regression_test_passes": {
+   "detail": {
+    "counts": {
+     "failed:exception": 9,
+     "passed": 2378
+    },
+    "not_passed": {
+     "tests/test_factory_long_option_padding.py::test_r3_short_options_not_prefixed": {
+      "kind": "exception",
+      "message": "TypeError: Context.__init__() got an unexpected keyword argument 'align_long_options'",
+      "outcome": "failed",
+      "type": "TypeError"
+     },
+     "tests/test_factory_long_option_padding.py::test_r3_short_row_left_column_matches_default": {
+      "kind": "exception",
+      "message": "TypeError: Context.__init__() got an unexpected keyword argument 'align_long_options'",
+      "outcome": "failed",
+      "type": "TypeError"
+     },
+     "tests/test_factory_long_option_padding.py::test_r4_multi_letter_single_dash_is_not_short": {
+      "kind": "exception",
+      "message": "TypeError: Context.__init__() got an unexpected keyword argument 'align_long_options'",
+      "outcome": "failed",
+      "type": "TypeError"
+     },
+     "tests/test_factory_long_option_padding.py::test_r4_no_short_option_no_prefix": {
+      "kind": "exception",
+      "message": "TypeError: Context.__init__() got an unexpected keyword argument 'align_long_options'",
+      "outcome": "failed",
+      "type": "TypeError"
+     },
+     "tests/test_factory_long_option_padding.py::test_r4_slash_prefixed_long_only_unchanged": {
+      "kind": "exception",
+      "message": "TypeError: Context.__init__() got an unexpected keyword argument 'align_long_options'",
+      "outcome": "failed",
+      "type": "TypeError"
+     },
+     "tests/test_factory_long_option_padding.py::test_r5_default_output_exact_mixed": {
+      "kind": "exception",
+      "message": "TypeError: Context.__init__() got an unexpected keyword argument 'align_long_options'",
+      "outcome": "failed",
+      "type": "TypeError"
+     },
+     "tests/test_factory_long_option_padding.py::test_r6_argument_does_not_trigger_alignment": {
+      "kind": "exception",
+      "message": "TypeError: Context.__init__() got an unexpected keyword argument 'align_long_options'",
+      "outcome": "failed",
+      "type": "TypeError"
+     },
+     "tests/test_factory_long_option_padding.py::test_r6_argument_not_prefixed_when_aligning": {
+      "kind": "exception",
+      "message": "TypeError: Context.__init__() got an unexpected keyword argument 'align_long_options'",
+      "outcome": "failed",
+      "type": "TypeError"
+     },
+     "tests/test_factory_long_option_padding.py::test_r7_join_options_never_pads_with_aligned_context": {
+      "kind": "exception",
+      "message": "TypeError: Context.__init__() got an unexpected keyword argument 'align_long_options'",
+      "outcome": "failed",
+      "type": "TypeError"
+     }
+    }
+   },
+   "pass": false
+  },
+  "failure_is_the_missing_feature": {
+   "detail": {
+    "accepted": [
+     "assertion",
+     "exception:TypeError",
+     "missing_symbol"
+    ],
+    "not_passing_alone_with_reference_patch": {},
+    "wrong_kind": {}
+   },
+   "pass": true
+  },
+  "no_collection_errors": {
+   "detail": {
+    "errors": [],
+    "feature_modules": [
+     "tests/test_factory_long_option_padding.py"
+    ]
+   },
+   "pass": true
+  },
+  "reward_is_zero": {
+   "detail": 0.0,
+   "pass": true
+  },
+  "reward_matches_junit": {
+   "detail": 0.0,
+   "pass": true
+  },
+  "trial_ran": {
+   "detail": null,
+   "pass": true
+  }
+ },
+ "gate": "G2",
+ "pass": false,
+ "provenance": {
+  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "generated_by": "live",
+  "package": "aligned-long-only-options-in-help",
+  "package_sha256": "047f3e766f9103561322fcbaa883e8ce09ce81a587a53aaeb52f3e4c67e5cdf7"
+ }
+}

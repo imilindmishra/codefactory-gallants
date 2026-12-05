@@ -128,8 +128,8 @@
  "gate": "G2",
  "pass": false,
  "provenance": {
-  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
-  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
   "generated_by": "live",
   "package": "group-default-command-fallback",
   "package_sha256": "df21593a937a69a685cf9be7e00562fb2685be11dc5de6f09905a8d03b7393a5"

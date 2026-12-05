@@ -1,0 +1,230 @@
+{
+ "cache_key": "a3a2a9b7266ce4b993736a09ecdd2d37ab54f3e5c9dc3a30c6ecc1273ed58e42",
+ "discarded": [
+  {
+   "description": "The ValueError is raised without chaining the original JSONDecodeError (cause suppressed)",
+   "id": "s006",
+   "reason": "src/click/testing.py: SEARCH text matches 0 times (must match once)"
+  }
+ ],
+ "mutants": [
+  {
+   "description": "Parses mixed `output` instead of `stdout`, so stderr text breaks parsing",
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -325,7 +325,7 @@\n \n         .. versionadded:: 8.5.0\n         \"\"\"\n-        stdout = self.stdout\n+        stdout = self.output\n \n         try:\n             return json.loads(stdout, **loads_kwargs)\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s001",
+   "line": 328,
+   "mutated": "stdout = self.output",
+   "original": "stdout = self.stdout",
+   "path": "src/click/testing.py",
+   "source_file": "s001.py",
+   "source_sha256": "13d4156fa8398a9cb598bda85d06813d8bb5577e9e00c407de728b8a86e99c87",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "c5ce48f29084e25b34aa8eca4d654c80ac97d59f7be1f70cd0eed082ed1a73c9",
+     "triage_b": "51be270d4116d0023ca09a0765e78471324e3a86bb174d7e09ee6ce2831e5b34"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": null,
+      "reason": "unparsable: The mutant parses self.output instead of self.stdout. Output mixes stdout and stderr, so it differs whenever the command writes to stderr.\n\nIn click's testing, `output` is the interleaved stdout and s"
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant parses `self.output` (stdout mixed with stderr) instead of `self.stdout`, so a command that writes `{\"a\": 1}` to stdout and `warn` to stderr returns `{\"a\": 1}` in the original but raises ValueError in the mutant, violating R2."
+     }
+    }
+   }
+  },
+  {
+   "description": "Keyword arguments are dropped instead of being passed to json.loads",
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -328,7 +328,7 @@\n         stdout = self.stdout\n \n         try:\n-            return json.loads(stdout, **loads_kwargs)\n+            return json.loads(stdout)\n         except json.JSONDecodeError as e:\n             raise ValueError(\n                 f\"Output is not valid JSON (exit code {self.exit_code}).\"\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s002",
+   "line": 331,
+   "mutated": "return json.loads(stdout)",
+   "original": "return json.loads(stdout, **loads_kwargs)",
+   "path": "src/click/testing.py",
+   "source_file": "s002.py",
+   "source_sha256": "b1fb9337c3f0621e9cb2cab517f80ad1aff6cb9f391393640c75815805790b6f",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "03f019e7773242c10518987e67eb1ec7ccf6bc38cb833d1ef5327c318b3f464d",
+     "triage_b": "8ea904e136642530cc5407426658617e089c21a0a3b53273a1894aa1f552100c"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": null,
+      "reason": "unparsable: The mutant drops `**loads_kwargs`, so keyword arguments are no longer passed to `json.loads`. This violates R3.\n\nFor example, `result.json(parse_int=str)` on stdout `{\"a\": 1}` returns `{\"a\": \"1\"}` in "
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant drops `**loads_kwargs`, so `result.json(parse_int=str)` on stdout `{\"a\": 1}` returns `{\"a\": 1}` instead of the required `{\"a\": \"1\"}` (R3)."
+     }
+    }
+   }
+  },
+  {
+   "description": "Truncation is off by one, including 201 characters of stdout",
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -332,7 +332,7 @@\n         except json.JSONDecodeError as e:\n             raise ValueError(\n                 f\"Output is not valid JSON (exit code {self.exit_code}).\"\n-                f\" First 200 characters of stdout: {stdout[:200]}\"\n+                f\" First 200 characters of stdout: {stdout[:201]}\"\n             ) from e\n \n     def __repr__(self) -> str:\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s003",
+   "line": 335,
+   "mutated": "f\" First 200 characters of stdout: {stdout[:201]}\"",
+   "original": "f\" First 200 characters of stdout: {stdout[:200]}\"",
+   "path": "src/click/testing.py",
+   "source_file": "s003.py",
+   "source_sha256": "c9bf0356a3bb5397c15a554bc867b08c5230ccc1d2739febeed0e3671368d00d",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "5c96f6334f0c3822147913c4ec8810cfa57687b4c4924472b8e0362a5eb0c5cf",
+     "triage_b": "b1b77cd8e6c37fb10534cefaafa13e91c9ac15d6c02eae19a4f092fa9873303c"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "With non-JSON stdout of 201+ characters (e.g. 200 'a's followed by 'b'), the mutant's ValueError message includes the 201st character 'b', which R4 forbids, while the original omits it."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "Stdout longer than 200 characters that is not valid JSON, such as 'x' repeated 250 times, produces a ValueError message with 201 characters of stdout instead of 200, violating R4's requirement that nothing after the 200th character appears."
+     }
+    }
+   }
+  },
+  {
+   "description": "Truncation is too short, including only 199 characters",
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -332,7 +332,7 @@\n         except json.JSONDecodeError as e:\n             raise ValueError(\n                 f\"Output is not valid JSON (exit code {self.exit_code}).\"\n-                f\" First 200 characters of stdout: {stdout[:200]}\"\n+                f\" First 200 characters of stdout: {stdout[:199]}\"\n             ) from e\n \n     def __repr__(self) -> str:\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s004",
+   "line": 335,
+   "mutated": "f\" First 200 characters of stdout: {stdout[:199]}\"",
+   "original": "f\" First 200 characters of stdout: {stdout[:200]}\"",
+   "path": "src/click/testing.py",
+   "source_file": "s004.py",
+   "source_sha256": "f11ca0d41f6adc58d0e6bd8f5a455f3dd4c16160e0a4346be5d38700f5ebbf15",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "ef3c6dd30376c608e0afd9ff0af3d6abc0ecbf455fde790d09dc009483bc0ec3",
+     "triage_b": "4e9ca2f5993b395a4c956f2d3c6c7e0a5a7b8fbf515c8af5f24b19aff5713f82"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "With invalid JSON stdout of 200 or more characters (e.g. 'x'*250), the original message includes 200 characters of stdout while the mutant includes only 199, violating R4."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "For invalid JSON stdout of at least 200 characters, such as 'x'*250, the original ValueError message includes 200 characters of stdout while the mutant includes only 199, so the message text differs."
+     }
+    }
+   }
+  },
+  {
+   "description": "The error message reports the wrong exit code (always 1 when nonzero ambiguity) by using the exception-based value instead",
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -331,7 +331,7 @@\n             return json.loads(stdout, **loads_kwargs)\n         except json.JSONDecodeError as e:\n             raise ValueError(\n-                f\"Output is not valid JSON (exit code {self.exit_code}).\"\n+                f\"Output is not valid JSON (exit code {1 if self.exception else 0}).\"\n                 f\" First 200 characters of stdout: {stdout[:200]}\"\n             ) from e\n \n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s005",
+   "line": 334,
+   "mutated": "f\"Output is not valid JSON (exit code {1 if self.exception else 0}).\"",
+   "original": "f\"Output is not valid JSON (exit code {self.exit_code}).\"",
+   "path": "src/click/testing.py",
+   "source_file": "s005.py",
+   "source_sha256": "f58bc19b0fdbd7e2867dcf3001958530b541b95bf23ca42113be647ab49d0800",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "f3ece5a4f76cc5d24a5aecbd02dd83d7cff5e19a9048bc309fd8578433e84930",
+     "triage_b": "5d1b85e756df62b4467d963afa76c7e93557ed09f133b215e339dc0603c9309d"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "A command that exits with code 2 (e.g. sys.exit(2) or a UsageError) and prints invalid JSON gives 'exit code 2' in the original but 'exit code 1' in the mutant."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "A command that prints non-JSON to stdout and exits with code 3 (e.g. via `ctx.exit(3)`) makes the original message say `exit code 3`, while the mutant says `exit code 1` because `self.exception` is set, so the messages differ."
+     }
+    }
+   }
+  },
+  {
+   "description": "Empty stdout returns None instead of raising ValueError",
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -326,6 +326,9 @@\n         .. versionadded:: 8.5.0\n         \"\"\"\n         stdout = self.stdout\n+\n+        if not stdout:\n+            return None\n \n         try:\n             return json.loads(stdout, **loads_kwargs)\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s007",
+   "line": 330,
+   "mutated": " / if not stdout: / return None",
+   "original": "",
+   "path": "src/click/testing.py",
+   "source_file": "s007.py",
+   "source_sha256": "b6d3ad9ffcaf030266ccad94b32858d7124782866abe542e7094bf0731806277",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "e6421b51d7b81510b7e015892ea7c805668a51f4182f4a4ce6b406fcbb07928c",
+     "triage_b": "548b946af0b2ca0224da1ade03b332b94a9e98c72a64c75af3325d2ac028419d"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "When stdout is empty (e.g. a command that prints nothing), the original raises ValueError per R6, while the mutant returns None."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "If the command writes nothing to stdout, the original raises ValueError (R6) chained from JSONDecodeError, but the mutant returns None, so an empty-stdout command tells them apart."
+     }
+    }
+   }
+  },
+  {
+   "description": "Stdout is stripped of its tail before parsing and message uses the tail, so the message shows the wrong slice (last 200 characters)",
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -332,7 +332,7 @@\n         except json.JSONDecodeError as e:\n             raise ValueError(\n                 f\"Output is not valid JSON (exit code {self.exit_code}).\"\n-                f\" First 200 characters of stdout: {stdout[:200]}\"\n+                f\" First 200 characters of stdout: {stdout[-200:]}\"\n             ) from e\n \n     def __repr__(self) -> str:\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s008",
+   "line": 335,
+   "mutated": "f\" First 200 characters of stdout: {stdout[-200:]}\"",
+   "original": "f\" First 200 characters of stdout: {stdout[:200]}\"",
+   "path": "src/click/testing.py",
+   "source_file": "s008.py",
+   "source_sha256": "be307b1857bf0a0d14652f400126377f7f0e08fbfeaf46455901ca7dcd180b74",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "8485428839de41f0c5844c6bacee91d57766a0fd96a8f0bc3e6588f892893f60",
+     "triage_b": "bbef65266da3f86a7ab613ba9f1e0643e03808fd921590652772d349c147f774"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "For invalid stdout longer than 200 characters (e.g. 'x'*250 + 'y'*50), the original message includes the first 200 chars and omits the 'y's, while the mutant includes the last 200 chars, including the 'y's."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant changes the error message to show the last 200 characters of stdout instead of the first 200. For invalid JSON such as stdout = '{' + 'a'*250, the original message contains '{' followed by 199 'a's, while the mutant's message contains 200 'a's, so the ValueError text differs."
+     }
+    }
+   }
+  }
+ ],
+ "provenance": {
+  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "generated_by": "live",
+  "package": "result-json-helper-for-parsing-stdout",
+  "package_sha256": "f212f545a5b2bd86565c3090244bcf8a573d228a9cef8f5d3d83560f20ec4235"
+ },
+ "runner": "live"
+}

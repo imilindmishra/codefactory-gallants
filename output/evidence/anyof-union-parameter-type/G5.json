@@ -1,0 +1,55 @@
+{
+ "checks": {
+  "at_least_one_real_new_requirement": {
+   "detail": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6"
+   ],
+   "pass": true
+  },
+  "every_collected_feature_test_is_listed_and_tagged": {
+   "detail": {
+    "base_items_removed": [],
+    "no_r_id": [],
+    "not_in_any_list": [],
+    "plugin_or_hook_code": []
+   },
+   "pass": true
+  },
+  "every_requirement_has_a_test": {
+   "detail": [],
+   "pass": true
+  },
+  "every_test_carries_an_r_id": {
+   "detail": {
+    "unknown": [],
+    "untagged": []
+   },
+   "pass": true
+  },
+  "tags_match_observed_behaviour": {
+   "detail": {},
+   "pass": true
+  }
+ },
+ "gate": "G5",
+ "pass": true,
+ "provenance": {
+  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "generated_by": "live",
+  "inputs": {
+   "G2_alone.json": "0da54637a0e43ca6427fd6ca80383849cf59493f1e0b0d3a6d3bbc83332d27ea",
+   "G2_nop.json": "e9151f2a3746361afc9630a5ae20e6bf71dcc3cd6cf01aad4dad3f82b3744dbd",
+   "G3_oracle_1.json": "50b19e50c9a6fbfe6c127141547c6d025e2129fd5028337ef5238951f0ed6fb1",
+   "G3_oracle_2.json": "6f7fed640b9b5338a01d699cfdb6e52582f9e5fd310956e88ad02c0956d8ba36",
+   "G3_oracle_3.json": "2dac9e88fd0916f868e6c285af20c31bff4308e54a4c65f341db3bf64c29063d"
+  },
+  "package": "anyof-union-parameter-type",
+  "package_sha256": "3c8196eee5a3b4e8b3a415e8edf292edb2977a556fb5df9b31699d321672c474"
+ }
+}

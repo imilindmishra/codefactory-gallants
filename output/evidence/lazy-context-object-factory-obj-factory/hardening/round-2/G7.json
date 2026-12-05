@@ -1,0 +1,83 @@
+{
+ "checks": {
+  "baseline_passes": {
+   "detail": {},
+   "pass": true
+  },
+  "every_new_test_function_fails_a_stub": {
+   "detail": {},
+   "pass": true
+  },
+  "mutants_generated": {
+   "detail": {
+    "equivalent": 2,
+    "total": 36
+   },
+   "pass": true
+  },
+  "triaged_kill_rate_meets_threshold": {
+   "detail": {
+    "equivalent": 2,
+    "killed": 29,
+    "raw": 0.8056,
+    "survivors": [
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -331,3 +331,3 @@\n     _opt_prefixes: set[str]\n-    _obj: t.Any\n+    pass\n     _obj_loader: t.Callable[[], t.Any] | None\n",
+      "family": "statement_deletion",
+      "id": "m001",
+      "line": 332
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -332,3 +332,3 @@\n     _obj: t.Any\n-    _obj_loader: t.Callable[[], t.Any] | None\n+    pass\n     _meta: dict[str, t.Any]\n",
+      "family": "statement_deletion",
+      "id": "m002",
+      "line": 333
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -565,3 +565,3 @@\n         self._obj = value\n-        self._obj_loader = None\n+        pass\n \n",
+      "family": "statement_deletion",
+      "id": "m030",
+      "line": 566
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -563,7 +563,6 @@\n     @obj.setter\n     def obj(self, value: t.Any) -> None:\n         self._obj = value\n-        self._obj_loader = None\n \n     @property\n     def protected_args(self) -> list[str]:\n",
+      "family": "semantic",
+      "id": "s004",
+      "line": 566
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -398,7 +398,7 @@\n \n         if obj is not None:\n             self._obj = obj\n-        elif obj_factory is not None:\n+        elif obj_factory is not None and parent is None:\n             self._obj_loader = obj_factory\n         elif parent is not None:\n             if parent._obj_loader is not None:\n",
+      "family": "semantic",
+      "id": "s005",
+      "line": 401
+     }
+    ],
+    "total": 36,
+    "triaged": 0.8529
+   },
+   "pass": false
+  }
+ },
+ "gate": "G7",
+ "pass": false,
+ "provenance": {
+  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "generated_by": "live",
+  "inputs": {
+   "semantic/s001.py": "ae254cc0cd5088f2a8ca7d173fd5821fa9448c63903394b5795fcf897669ea54",
+   "semantic/s002.py": "088eeb93c5dd2cdb3ed28f9d6b7fb3ce88e23a1c43ff1f641e82893de0637180",
+   "semantic/s003.py": "c5fe8047bbab542d900bf4b150d40f8d034471cd3a8aa35e23adcbb35fcd909f",
+   "semantic/s004.py": "e0bf5018e91e192f01e65be2e1d483b8ace06044b439738aca3df38777364f9c",
+   "semantic/s005.py": "a2ae9e8de80b91700bb701e5d80900ccc314d7ff46bd77c5b55065df3ec4e209",
+   "semantic/s007.py": "f32dffdf9d561f028705c7a831bae637b9ad395f9b6b571dfda4629c89457639",
+   "semantic/semantic.json": "499df309c750ba0ef54968f92d562e9020f5a093fc7d15706e4c79c54ff2e5c6"
+  },
+  "package": "lazy-context-object-factory-obj-factory",
+  "package_sha256": "eea7e03e63d11136b4f4c3d370a5d1f335a804b69473eb1411469c7b09afccb6"
+ },
+ "scores": {
+  "raw": 0.8056,
+  "triaged": 0.8529
+ }
+}

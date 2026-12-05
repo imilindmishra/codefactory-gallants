@@ -1,0 +1,905 @@
+{
+ "baseline": {
+  "tests/test_factory_inherit_env.py::test_r1_empty_environment_when_nothing_supplied": "passed",
+  "tests/test_factory_inherit_env.py::test_r1_environment_contains_only_supplied_entries": "passed",
+  "tests/test_factory_inherit_env.py::test_r1_host_variable_hidden_during_invoke": "passed",
+  "tests/test_factory_inherit_env.py::test_r1_isolation_hides_host_variables": "passed",
+  "tests/test_factory_inherit_env.py::test_r1_random_property": "passed",
+  "tests/test_factory_inherit_env.py::test_r2_call_env_overrides_runner_env": "passed",
+  "tests/test_factory_inherit_env.py::test_r2_override_in_isolation": "passed",
+  "tests/test_factory_inherit_env.py::test_r2_runner_value_used_when_call_does_not_override": "passed",
+  "tests/test_factory_inherit_env.py::test_r3_call_null_removes_runner_value": "passed",
+  "tests/test_factory_inherit_env.py::test_r3_call_value_overrides_runner_null": "passed",
+  "tests/test_factory_inherit_env.py::test_r3_null_in_isolation": "passed",
+  "tests/test_factory_inherit_env.py::test_r3_null_values_are_omitted[both-unset]": "passed",
+  "tests/test_factory_inherit_env.py::test_r3_null_values_are_omitted[call-unset]": "passed",
+  "tests/test_factory_inherit_env.py::test_r3_null_values_are_omitted[runner-unset]": "passed",
+  "tests/test_factory_inherit_env.py::test_r4_environment_restored_after_invoke": "passed",
+  "tests/test_factory_inherit_env.py::test_r4_restored_after_exception_caught": "passed",
+  "tests/test_factory_inherit_env.py::test_r4_restored_after_isolation": "passed",
+  "tests/test_factory_inherit_env.py::test_r4_restored_after_isolation_error": "passed",
+  "tests/test_factory_inherit_env.py::test_r4_restored_when_exception_propagates": "passed",
+  "tests/test_factory_inherit_env.py::test_r5_default_inherits_host": "passed",
+  "tests/test_factory_inherit_env.py::test_r5_env_applied_on_top_and_restored": "passed",
+  "tests/test_factory_inherit_env.py::test_r5_isolation_default": "passed",
+  "tests/test_factory_inherit_env.py::test_r5_random_property": "passed",
+  "tests/test_factory_inherit_env.py::test_r6_make_env_merges_with_precedence": "passed",
+  "tests/test_factory_inherit_env.py::test_r6_make_env_without_overrides_and_with_null": "passed"
+ },
+ "mutants": [
+  {
+   "col": 4,
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -366,3 +366,3 @@\n     capture: CaptureMode\n-    inherit_env: bool\n+    pass\n \n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m001",
+   "killed": false,
+   "killed_by": [],
+   "line": 367,
+   "mutated": "pass",
+   "original": "inherit_env: bool",
+   "path": "src/click/testing.py",
+   "stub": false
+  },
+  {
+   "col": 28,
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -375,3 +375,3 @@\n         capture: CaptureMode = \"sys\",\n-        inherit_env: bool = True,\n+        inherit_env: bool = False,\n     ) -> None:\n",
+   "equivalent": null,
+   "family": "constant_swap",
+   "id": "m002",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_inherit_env.py::test_r5_default_inherits_host",
+    "tests/test_factory_inherit_env.py::test_r5_random_property"
+   ],
+   "line": 376,
+   "mutated": "False",
+   "original": "True",
+   "path": "src/click/testing.py",
+   "stub": false
+  },
+  {
+   "col": 8,
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -390,3 +390,3 @@\n         self.capture = capture\n-        self.inherit_env = inherit_env\n+        pass\n \n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m003",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_inherit_env.py::test_r1_empty_environment_when_nothing_supplied",
+    "tests/test_factory_inherit_env.py::test_r1_environment_contains_only_supplied_entries",
+    "tests/test_factory_inherit_env.py::test_r1_host_variable_hidden_during_invoke",
+    "tests/test_factory_inherit_env.py::test_r1_isolation_hides_host_variables",
+    "tests/test_factory_inherit_env.py::test_r1_random_property",
+    "tests/test_factory_inherit_env.py::test_r2_call_env_overrides_runner_env",
+    "tests/test_factory_inherit_env.py::test_r2_override_in_isolation",
+    "tests/test_factory_inherit_env.py::test_r2_runner_value_used_when_call_does_not_override",
+    "tests/test_factory_inherit_env.py::test_r3_call_null_removes_runner_value",
+    "tests/test_factory_inherit_env.py::test_r3_call_value_overrides_runner_null",
+    "tests/test_factory_inherit_env.py::test_r3_null_in_isolation",
+    "tests/test_factory_inherit_env.py::test_r3_null_values_are_omitted[both-unset]",
+    "tests/test_factory_inherit_env.py::test_r3_null_values_are_omitted[call-unset]",
+    "tests/test_factory_inherit_env.py::test_r3_null_values_are_omitted[runner-unset]",
+    "tests/test_factory_inherit_env.py::test_r4_environment_restored_after_invoke",
+    "tests/test_factory_inherit_env.py::test_r4_restored_after_exception_caught",
+    "tests/test_factory_inherit_env.py::test_r4_restored_after_isolation",
+    "tests/test_factory_inherit_env.py::test_r4_restored_after_isolation_error",
+    "tests/test_factory_inherit_env.py::test_r4_restored_when_exception_propagates",
+    "tests/test_factory_inherit_env.py::test_r5_default_inherits_host",
+    "tests/test_factory_inherit_env.py::test_r5_env_applied_on_top_and_restored",
+    "tests/test_factory_inherit_env.py::test_r5_isolation_default",
+    "tests/test_factory_inherit_env.py::test_r5_random_property"
+   ],
+   "line": 391,
+   "mutated": "pass",
+   "original": "self.inherit_env = inherit_env",
+   "path": "src/click/testing.py",
+   "stub": true
+  },
+  {
+   "col": 8,
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -574,3 +574,3 @@\n \n-        old_env: dict[str, str | None] = {}\n+        pass\n         saved_environ: dict[str, str] | None = (\n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m004",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_inherit_env.py::test_r5_default_inherits_host",
+    "tests/test_factory_inherit_env.py::test_r5_env_applied_on_top_and_restored",
+    "tests/test_factory_inherit_env.py::test_r5_isolation_default",
+    "tests/test_factory_inherit_env.py::test_r5_random_property"
+   ],
+   "line": 575,
+   "mutated": "pass",
+   "original": "old_env: dict[str, str | None] = {}",
+   "path": "src/click/testing.py",
+   "stub": false
+  },
+  {
+   "col": 8,
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -575,5 +575,3 @@\n         old_env: dict[str, str | None] = {}\n-        saved_environ: dict[str, str] | None = (\n-            None if self.inherit_env else dict(os.environ)\n-        )\n+        pass\n         try:\n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m005",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_inherit_env.py::test_r1_empty_environment_when_nothing_supplied",
+    "tests/test_factory_inherit_env.py::test_r1_environment_contains_only_supplied_entries",
+    "tests/test_factory_inherit_env.py::test_r1_host_variable_hidden_during_invoke",
+    "tests/test_factory_inherit_env.py::test_r1_isolation_hides_host_variables",
+    "tests/test_factory_inherit_env.py::test_r1_random_property",
+    "tests/test_factory_inherit_env.py::test_r2_call_env_overrides_runner_env",
+    "tests/test_factory_inherit_env.py::test_r2_override_in_isolation",
+    "tests/test_factory_inherit_env.py::test_r2_runner_value_used_when_call_does_not_override",
+    "tests/test_factory_inherit_env.py::test_r3_call_null_removes_runner_value",
+    "tests/test_factory_inherit_env.py::test_r3_call_value_overrides_runner_null",
+    "tests/test_factory_inherit_env.py::test_r3_null_in_isolation",
+    "tests/test_factory_inherit_env.py::test_r3_null_values_are_omitted[both-unset]",
+    "tests/test_factory_inherit_env.py::test_r3_null_values_are_omitted[call-unset]",
+    "tests/test_factory_inherit_env.py::test_r3_null_values_are_omitted[runner-unset]",
+    "tests/test_factory_inherit_env.py::test_r4_environment_restored_after_invoke",
+    "tests/test_factory_inherit_env.py::test_r4_restored_after_exception_caught",
+    "tests/test_factory_inherit_env.py::test_r4_restored_after_isolation",
+    "tests/test_factory_inherit_env.py::test_r4_restored_after_isolation_error",
+    "tests/test_factory_inherit_env.py::test_r4_restored_when_exception_propagates",
+    "tests/test_factory_inherit_env.py::test_r5_default_inherits_host",
+    "tests/test_factory_inherit_env.py::test_r5_env_applied_on_top_and_restored",
+    "tests/test_factory_inherit_env.py::test_r5_isolation_default",
+    "tests/test_factory_inherit_env.py::test_r5_random_property"
+   ],
+   "line": 576,
+   "mutated": "pass",
+   "original": "saved_environ: dict[str, str] | None = (\n            None if self.inherit_env else dict(os.environ)\n        )",
+   "path": "src/click/testing.py",
+   "stub": false
+  },
+  {
+   "col": 12,
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -576,3 +576,3 @@\n         saved_environ: dict[str, str] | None = (\n-            None if self.inherit_env else dict(os.environ)\n+            None if not self.inherit_env else dict(os.environ)\n         )\n",
+   "equivalent": null,
+   "family": "boolean_negation",
+   "id": "m006",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_inherit_env.py::test_r1_empty_environment_when_nothing_supplied",
+    "tests/test_factory_inherit_env.py::test_r1_environment_contains_only_supplied_entries",
+    "tests/test_factory_inherit_env.py::test_r1_host_variable_hidden_during_invoke",
+    "tests/test_factory_inherit_env.py::test_r1_isolation_hides_host_variables",
+    "tests/test_factory_inherit_env.py::test_r1_random_property",
+    "tests/test_factory_inherit_env.py::test_r2_runner_value_used_when_call_does_not_override",
+    "tests/test_factory_inherit_env.py::test_r3_call_null_removes_runner_value",
+    "tests/test_factory_inherit_env.py::test_r3_call_value_overrides_runner_null",
+    "tests/test_factory_inherit_env.py::test_r3_null_values_are_omitted[both-unset]",
+    "tests/test_factory_inherit_env.py::test_r3_null_values_are_omitted[call-unset]",
+    "tests/test_factory_inherit_env.py::test_r3_null_values_are_omitted[runner-unset]",
+    "tests/test_factory_inherit_env.py::test_r4_environment_restored_after_invoke",
+    "tests/test_factory_inherit_env.py::test_r4_restored_after_isolation",
+    "tests/test_factory_inherit_env.py::test_r5_default_inherits_host",
+    "tests/test_factory_inherit_env.py::test_r5_random_property"
+   ],
+   "line": 577,
+   "mutated": "not self.inherit_env",
+   "original": "self.inherit_env",
+   "path": "src/click/testing.py",
+   "stub": false
+  },
+  {
+   "col": 12,
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -579,3 +579,3 @@\n         try:\n-            if saved_environ is not None:\n+            if not saved_environ is not None:\n                 os.environ.clear()\n",
+   "equivalent": null,
+   "family": "boolean_negation",
+   "id": "m007",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_inherit_env.py::test_r1_empty_environment_when_nothing_supplied",
+    "tests/test_factory_inherit_env.py::test_r1_environment_contains_only_supplied_entries",
+    "tests/test_factory_inherit_env.py::test_r1_host_variable_hidden_during_invoke",
+    "tests/test_factory_inherit_env.py::test_r1_isolation_hides_host_variables",
+    "tests/test_factory_inherit_env.py::test_r1_random_property",
+    "tests/test_factory_inherit_env.py::test_r2_runner_value_used_when_call_does_not_override",
+    "tests/test_factory_inherit_env.py::test_r3_call_null_removes_runner_value",
+    "tests/test_factory_inherit_env.py::test_r3_call_value_overrides_runner_null",
+    "tests/test_factory_inherit_env.py::test_r3_null_values_are_omitted[both-unset]",
+    "tests/test_factory_inherit_env.py::test_r3_null_values_are_omitted[call-unset]",
+    "tests/test_factory_inherit_env.py::test_r3_null_values_are_omitted[runner-unset]",
+    "tests/test_factory_inherit_env.py::test_r4_restored_after_isolation",
+    "tests/test_factory_inherit_env.py::test_r5_default_inherits_host",
+    "tests/test_factory_inherit_env.py::test_r5_env_applied_on_top_and_restored",
+    "tests/test_factory_inherit_env.py::test_r5_isolation_default",
+    "tests/test_factory_inherit_env.py::test_r5_random_property"
+   ],
+   "line": 580,
+   "mutated": "not saved_environ is not None",
+   "original": "saved_environ is not None",
+   "path": "src/click/testing.py",
+   "stub": false
+  },
+  {
+   "col": 15,
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -579,3 +579,3 @@\n         try:\n-            if saved_environ is not None:\n+            if saved_environ is None:\n                 os.environ.clear()\n",
+   "equivalent": null,
+   "family": "comparison_flip",
+   "id": "m008",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_inherit_env.py::test_r1_empty_environment_when_nothing_supplied",
+    "tests/test_factory_inherit_env.py::test_r1_environment_contains_only_supplied_entries",
+    "tests/test_factory_inherit_env.py::test_r1_host_variable_hidden_during_invoke",
+    "tests/test_factory_inherit_env.py::test_r1_isolation_hides_host_variables",
+    "tests/test_factory_inherit_env.py::test_r1_random_property",
+    "tests/test_factory_inherit_env.py::test_r2_runner_value_used_when_call_does_not_override",
+    "tests/test_factory_inherit_env.py::test_r3_call_null_removes_runner_value",
+    "tests/test_factory_inherit_env.py::test_r3_call_value_overrides_runner_null",
+    "tests/test_factory_inherit_env.py::test_r3_null_values_are_omitted[both-unset]",
+    "tests/test_factory_inherit_env.py::test_r3_null_values_are_omitted[call-unset]",
+    "tests/test_factory_inherit_env.py::test_r3_null_values_are_omitted[runner-unset]",
+    "tests/test_factory_inherit_env.py::test_r4_restored_after_isolation",
+    "tests/test_factory_inherit_env.py::test_r5_default_inherits_host",
+    "tests/test_factory_inherit_env.py::test_r5_env_applied_on_top_and_restored",
+    "tests/test_factory_inherit_env.py::test_r5_isolation_default",
+    "tests/test_factory_inherit_env.py::test_r5_random_property"
+   ],
+   "line": 580,
+   "mutated": "saved_environ is None",
+   "original": "saved_environ is not None",
+   "path": "src/click/testing.py",
+   "stub": false
+  },
+  {
+   "col": 16,
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -580,3 +580,3 @@\n             if saved_environ is not None:\n-                os.environ.clear()\n+                pass\n                 os.environ.update({k: v for k, v in env.items() if v is not None})\n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m009",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_inherit_env.py::test_r1_empty_environment_when_nothing_supplied",
+    "tests/test_factory_inherit_env.py::test_r1_environment_contains_only_supplied_entries",
+    "tests/test_factory_inherit_env.py::test_r1_host_variable_hidden_during_invoke",
+    "tests/test_factory_inherit_env.py::test_r1_isolation_hides_host_variables",
+    "tests/test_factory_inherit_env.py::test_r1_random_property",
+    "tests/test_factory_inherit_env.py::test_r2_runner_value_used_when_call_does_not_override",
+    "tests/test_factory_inherit_env.py::test_r3_call_null_removes_runner_value",
+    "tests/test_factory_inherit_env.py::test_r3_call_value_overrides_runner_null",
+    "tests/test_factory_inherit_env.py::test_r3_null_values_are_omitted[both-unset]",
+    "tests/test_factory_inherit_env.py::test_r3_null_values_are_omitted[call-unset]",
+    "tests/test_factory_inherit_env.py::test_r3_null_values_are_omitted[runner-unset]",
+    "tests/test_factory_inherit_env.py::test_r4_restored_after_isolation"
+   ],
+   "line": 581,
+   "mutated": "pass",
+   "original": "os.environ.clear()",
+   "path": "src/click/testing.py",
+   "stub": true
+  },
+  {
+   "col": 16,
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -581,3 +581,3 @@\n                 os.environ.clear()\n-                os.environ.update({k: v for k, v in env.items() if v is not None})\n+                pass\n             else:\n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m010",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_inherit_env.py::test_r1_environment_contains_only_supplied_entries",
+    "tests/test_factory_inherit_env.py::test_r1_isolation_hides_host_variables",
+    "tests/test_factory_inherit_env.py::test_r1_random_property",
+    "tests/test_factory_inherit_env.py::test_r2_call_env_overrides_runner_env",
+    "tests/test_factory_inherit_env.py::test_r2_override_in_isolation",
+    "tests/test_factory_inherit_env.py::test_r2_runner_value_used_when_call_does_not_override",
+    "tests/test_factory_inherit_env.py::test_r3_call_null_removes_runner_value",
+    "tests/test_factory_inherit_env.py::test_r3_call_value_overrides_runner_null"
+   ],
+   "line": 582,
+   "mutated": "pass",
+   "original": "os.environ.update({k: v for k, v in env.items() if v is not None})",
+   "path": "src/click/testing.py",
+   "stub": true
+  },
+  {
+   "col": 67,
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -581,3 +581,3 @@\n                 os.environ.clear()\n-                os.environ.update({k: v for k, v in env.items() if v is not None})\n+                os.environ.update({k: v for k, v in env.items() if v is None})\n             else:\n",
+   "equivalent": null,
+   "family": "comparison_flip",
+   "id": "m011",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_inherit_env.py::test_r1_environment_contains_only_supplied_entries",
+    "tests/test_factory_inherit_env.py::test_r1_isolation_hides_host_variables",
+    "tests/test_factory_inherit_env.py::test_r1_random_property",
+    "tests/test_factory_inherit_env.py::test_r2_call_env_overrides_runner_env",
+    "tests/test_factory_inherit_env.py::test_r2_override_in_isolation",
+    "tests/test_factory_inherit_env.py::test_r2_runner_value_used_when_call_does_not_override",
+    "tests/test_factory_inherit_env.py::test_r3_call_null_removes_runner_value",
+    "tests/test_factory_inherit_env.py::test_r3_call_value_overrides_runner_null",
+    "tests/test_factory_inherit_env.py::test_r3_null_in_isolation",
+    "tests/test_factory_inherit_env.py::test_r3_null_values_are_omitted[both-unset]",
+    "tests/test_factory_inherit_env.py::test_r3_null_values_are_omitted[call-unset]",
+    "tests/test_factory_inherit_env.py::test_r3_null_values_are_omitted[runner-unset]"
+   ],
+   "line": 582,
+   "mutated": "v is None",
+   "original": "v is not None",
+   "path": "src/click/testing.py",
+   "stub": false
+  },
+  {
+   "col": 20,
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -584,3 +584,3 @@\n                 for key, value in env.items():\n-                    old_env[key] = os.environ.get(key)\n+                    pass\n                     if value is None:\n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m012",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_inherit_env.py::test_r5_env_applied_on_top_and_restored",
+    "tests/test_factory_inherit_env.py::test_r5_isolation_default",
+    "tests/test_factory_inherit_env.py::test_r5_random_property"
+   ],
+   "line": 585,
+   "mutated": "pass",
+   "original": "old_env[key] = os.environ.get(key)",
+   "path": "src/click/testing.py",
+   "stub": true
+  },
+  {
+   "col": 20,
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -585,3 +585,3 @@\n                     old_env[key] = os.environ.get(key)\n-                    if value is None:\n+                    if not value is None:\n                         try:\n",
+   "equivalent": null,
+   "family": "boolean_negation",
+   "id": "m013",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_inherit_env.py::test_r5_env_applied_on_top_and_restored",
+    "tests/test_factory_inherit_env.py::test_r5_isolation_default",
+    "tests/test_factory_inherit_env.py::test_r5_random_property"
+   ],
+   "line": 586,
+   "mutated": "not value is None",
+   "original": "value is None",
+   "path": "src/click/testing.py",
+   "stub": false
+  },
+  {
+   "col": 23,
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -585,3 +585,3 @@\n                     old_env[key] = os.environ.get(key)\n-                    if value is None:\n+                    if value is not None:\n                         try:\n",
+   "equivalent": null,
+   "family": "comparison_flip",
+   "id": "m014",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_inherit_env.py::test_r5_env_applied_on_top_and_restored",
+    "tests/test_factory_inherit_env.py::test_r5_isolation_default",
+    "tests/test_factory_inherit_env.py::test_r5_random_property"
+   ],
+   "line": 586,
+   "mutated": "value is not None",
+   "original": "value is None",
+   "path": "src/click/testing.py",
+   "stub": false
+  },
+  {
+   "col": 28,
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -587,3 +587,3 @@\n                         try:\n-                            del os.environ[key]\n+                            pass\n                         except Exception:\n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m015",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_inherit_env.py::test_r5_env_applied_on_top_and_restored",
+    "tests/test_factory_inherit_env.py::test_r5_isolation_default",
+    "tests/test_factory_inherit_env.py::test_r5_random_property"
+   ],
+   "line": 588,
+   "mutated": "pass",
+   "original": "del os.environ[key]",
+   "path": "src/click/testing.py",
+   "stub": true
+  },
+  {
+   "col": 24,
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -591,3 +591,3 @@\n                     else:\n-                        os.environ[key] = value\n+                        pass\n             yield (stream_mixer.stdout, stream_mixer.stderr, stream_mixer.output)\n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m016",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_inherit_env.py::test_r5_env_applied_on_top_and_restored",
+    "tests/test_factory_inherit_env.py::test_r5_isolation_default",
+    "tests/test_factory_inherit_env.py::test_r5_random_property"
+   ],
+   "line": 592,
+   "mutated": "pass",
+   "original": "os.environ[key] = value",
+   "path": "src/click/testing.py",
+   "stub": true
+  },
+  {
+   "col": 12,
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -594,3 +594,3 @@\n         finally:\n-            if saved_environ is not None:\n+            if not saved_environ is not None:\n                 os.environ.clear()\n",
+   "equivalent": null,
+   "family": "boolean_negation",
+   "id": "m017",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_inherit_env.py::test_r1_random_property",
+    "tests/test_factory_inherit_env.py::test_r4_environment_restored_after_invoke",
+    "tests/test_factory_inherit_env.py::test_r4_restored_after_exception_caught",
+    "tests/test_factory_inherit_env.py::test_r4_restored_after_isolation",
+    "tests/test_factory_inherit_env.py::test_r4_restored_after_isolation_error",
+    "tests/test_factory_inherit_env.py::test_r4_restored_when_exception_propagates",
+    "tests/test_factory_inherit_env.py::test_r5_default_inherits_host",
+    "tests/test_factory_inherit_env.py::test_r5_env_applied_on_top_and_restored",
+    "tests/test_factory_inherit_env.py::test_r5_isolation_default",
+    "tests/test_factory_inherit_env.py::test_r5_random_property"
+   ],
+   "line": 595,
+   "mutated": "not saved_environ is not None",
+   "original": "saved_environ is not None",
+   "path": "src/click/testing.py",
+   "stub": false
+  },
+  {
+   "col": 15,
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -594,3 +594,3 @@\n         finally:\n-            if saved_environ is not None:\n+            if saved_environ is None:\n                 os.environ.clear()\n",
+   "equivalent": null,
+   "family": "comparison_flip",
+   "id": "m018",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_inherit_env.py::test_r1_random_property",
+    "tests/test_factory_inherit_env.py::test_r4_environment_restored_after_invoke",
+    "tests/test_factory_inherit_env.py::test_r4_restored_after_exception_caught",
+    "tests/test_factory_inherit_env.py::test_r4_restored_after_isolation",
+    "tests/test_factory_inherit_env.py::test_r4_restored_after_isolation_error",
+    "tests/test_factory_inherit_env.py::test_r4_restored_when_exception_propagates",
+    "tests/test_factory_inherit_env.py::test_r5_default_inherits_host",
+    "tests/test_factory_inherit_env.py::test_r5_env_applied_on_top_and_restored",
+    "tests/test_factory_inherit_env.py::test_r5_isolation_default",
+    "tests/test_factory_inherit_env.py::test_r5_random_property"
+   ],
+   "line": 595,
+   "mutated": "saved_environ is None",
+   "original": "saved_environ is not None",
+   "path": "src/click/testing.py",
+   "stub": false
+  },
+  {
+   "col": 16,
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -595,3 +595,3 @@\n             if saved_environ is not None:\n-                os.environ.clear()\n+                pass\n                 os.environ.update(saved_environ)\n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m019",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_inherit_env.py::test_r1_random_property",
+    "tests/test_factory_inherit_env.py::test_r4_environment_restored_after_invoke",
+    "tests/test_factory_inherit_env.py::test_r4_restored_after_isolation"
+   ],
+   "line": 596,
+   "mutated": "pass",
+   "original": "os.environ.clear()",
+   "path": "src/click/testing.py",
+   "stub": true
+  },
+  {
+   "col": 16,
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -596,3 +596,3 @@\n                 os.environ.clear()\n-                os.environ.update(saved_environ)\n+                pass\n             else:\n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m020",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_inherit_env.py::test_r1_random_property",
+    "tests/test_factory_inherit_env.py::test_r4_environment_restored_after_invoke",
+    "tests/test_factory_inherit_env.py::test_r4_restored_after_exception_caught",
+    "tests/test_factory_inherit_env.py::test_r4_restored_after_isolation",
+    "tests/test_factory_inherit_env.py::test_r4_restored_after_isolation_error",
+    "tests/test_factory_inherit_env.py::test_r4_restored_when_exception_propagates"
+   ],
+   "line": 597,
+   "mutated": "pass",
+   "original": "os.environ.update(saved_environ)",
+   "path": "src/click/testing.py",
+   "stub": true
+  },
+  {
+   "col": 20,
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -599,3 +599,3 @@\n                 for key, value in old_env.items():\n-                    if value is None:\n+                    if not value is None:\n                         try:\n",
+   "equivalent": null,
+   "family": "boolean_negation",
+   "id": "m021",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_inherit_env.py::test_r5_env_applied_on_top_and_restored",
+    "tests/test_factory_inherit_env.py::test_r5_isolation_default",
+    "tests/test_factory_inherit_env.py::test_r5_random_property"
+   ],
+   "line": 600,
+   "mutated": "not value is None",
+   "original": "value is None",
+   "path": "src/click/testing.py",
+   "stub": false
+  },
+  {
+   "col": 23,
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -599,3 +599,3 @@\n                 for key, value in old_env.items():\n-                    if value is None:\n+                    if value is not None:\n                         try:\n",
+   "equivalent": null,
+   "family": "comparison_flip",
+   "id": "m022",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_inherit_env.py::test_r5_env_applied_on_top_and_restored",
+    "tests/test_factory_inherit_env.py::test_r5_isolation_default",
+    "tests/test_factory_inherit_env.py::test_r5_random_property"
+   ],
+   "line": 600,
+   "mutated": "value is not None",
+   "original": "value is None",
+   "path": "src/click/testing.py",
+   "stub": false
+  },
+  {
+   "col": 28,
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -601,3 +601,3 @@\n                         try:\n-                            del os.environ[key]\n+                            pass\n                         except Exception:\n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m023",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_inherit_env.py::test_r5_env_applied_on_top_and_restored",
+    "tests/test_factory_inherit_env.py::test_r5_isolation_default",
+    "tests/test_factory_inherit_env.py::test_r5_random_property"
+   ],
+   "line": 602,
+   "mutated": "pass",
+   "original": "del os.environ[key]",
+   "path": "src/click/testing.py",
+   "stub": true
+  },
+  {
+   "col": 24,
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -605,3 +605,3 @@\n                     else:\n-                        os.environ[key] = value\n+                        pass\n             sys.stdout = old_stdout\n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m024",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_inherit_env.py::test_r5_env_applied_on_top_and_restored",
+    "tests/test_factory_inherit_env.py::test_r5_isolation_default",
+    "tests/test_factory_inherit_env.py::test_r5_random_property"
+   ],
+   "line": 606,
+   "mutated": "pass",
+   "original": "os.environ[key] = value",
+   "path": "src/click/testing.py",
+   "stub": true
+  },
+  {
+   "description": "inherit_env=False no longer clears the host environment; it only updates with env",
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -578,7 +578,6 @@\n         )\n         try:\n             if saved_environ is not None:\n-                os.environ.clear()\n                 os.environ.update({k: v for k, v in env.items() if v is not None})\n             else:\n                 for key, value in env.items():\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s001",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_inherit_env.py::test_r1_empty_environment_when_nothing_supplied",
+    "tests/test_factory_inherit_env.py::test_r1_environment_contains_only_supplied_entries",
+    "tests/test_factory_inherit_env.py::test_r1_host_variable_hidden_during_invoke",
+    "tests/test_factory_inherit_env.py::test_r1_isolation_hides_host_variables",
+    "tests/test_factory_inherit_env.py::test_r1_random_property",
+    "tests/test_factory_inherit_env.py::test_r2_runner_value_used_when_call_does_not_override",
+    "tests/test_factory_inherit_env.py::test_r3_call_null_removes_runner_value",
+    "tests/test_factory_inherit_env.py::test_r3_call_value_overrides_runner_null",
+    "tests/test_factory_inherit_env.py::test_r3_null_values_are_omitted[both-unset]",
+    "tests/test_factory_inherit_env.py::test_r3_null_values_are_omitted[call-unset]",
+    "tests/test_factory_inherit_env.py::test_r3_null_values_are_omitted[runner-unset]",
+    "tests/test_factory_inherit_env.py::test_r4_restored_after_isolation"
+   ],
+   "line": 581,
+   "mutated": "",
+   "original": "os.environ.clear()",
+   "path": "src/click/testing.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "2004207b69f437556b0b939f47c1d1dd95d8e026b3046d5ca5ad538af3bf5796",
+     "triage_b": "6e5062dce67525462c16f91f8ec9ff7d52e10d946d144650447e9c15af58b673"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "I could only see the diff, not the surrounding code, but it removes `os.environ.clear()` from the `inherit_env=False` branch, which looks like the only place the host environment is dropped. If so, host variables stay visible: with `FOO=host` set, `CliRunner(inherit_env=False).invoke(c)` would print `host` instead of `none`, breaking R1. This relies on there being no other clear elsewhere in the function."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "With inherit_env=False and FOO=host on the host, the original clears os.environ so the command prints `none`, but the mutant skips the clear, so the command still sees `host`."
+     }
+    }
+   }
+  },
+  {
+   "description": "restore does not clear keys added by the command, so they leak after the run",
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -593,7 +593,6 @@\n             yield (stream_mixer.stdout, stream_mixer.stderr, stream_mixer.output)\n         finally:\n             if saved_environ is not None:\n-                os.environ.clear()\n                 os.environ.update(saved_environ)\n             else:\n                 for key, value in old_env.items():\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s002",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_inherit_env.py::test_r1_random_property",
+    "tests/test_factory_inherit_env.py::test_r4_environment_restored_after_invoke",
+    "tests/test_factory_inherit_env.py::test_r4_restored_after_isolation"
+   ],
+   "line": 596,
+   "mutated": "",
+   "original": "os.environ.clear()",
+   "path": "src/click/testing.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "f5b902ee5fb203a25cc63c437d9c53c62add348c23a32317265056d8cccc406c",
+     "triage_b": "ae3251546352c9ee244604b5618076791ac64c915c7d3b319f433ae4c92a8302"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "With `inherit_env=False`, the mutant no longer clears `os.environ` before restoring the saved copy, so keys added during the run stay behind; for example, runner `env={'A':'1'}` with `A` unset on the host leaves `A` in `os.environ` after `invoke`, which violates R4."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "With inherit_env=False, a command that does `os.environ['LEAK']='1'` leaves LEAK in os.environ after invoke under the mutant (the clear() that removes keys added during the run is gone), but the original clears and restores the pre-call contents, so LEAK is absent; this violates R4."
+     }
+    }
+   }
+  },
+  {
+   "description": "None values are kept as the string \"None\" instead of being omitted",
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -579,7 +579,7 @@\n         try:\n             if saved_environ is not None:\n                 os.environ.clear()\n-                os.environ.update({k: v for k, v in env.items() if v is not None})\n+                os.environ.update({k: str(v) for k, v in env.items()})\n             else:\n                 for key, value in env.items():\n                     old_env[key] = os.environ.get(key)\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s003",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_inherit_env.py::test_r3_call_null_removes_runner_value",
+    "tests/test_factory_inherit_env.py::test_r3_null_in_isolation",
+    "tests/test_factory_inherit_env.py::test_r3_null_values_are_omitted[both-unset]",
+    "tests/test_factory_inherit_env.py::test_r3_null_values_are_omitted[call-unset]",
+    "tests/test_factory_inherit_env.py::test_r3_null_values_are_omitted[runner-unset]"
+   ],
+   "line": 582,
+   "mutated": "os.environ.update({k: str(v) for k, v in env.items()})",
+   "original": "os.environ.update({k: v for k, v in env.items() if v is not None})",
+   "path": "src/click/testing.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "8cd681e09d33c5ebcebe62a3669be6e987918e815e3300df59f69e5f44f0a048",
+     "triage_b": "7993fd672f143873ffd7e1cda42f8658e5f8c079d42f44d45b33762d894ae564"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "With inherit_env=False and env={'A': None}, the original omits A from os.environ, but the mutant drops the None filter and sets A to the string 'None', which violates R3."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "With CliRunner(inherit_env=False, env={\"FOO\": None}) and a command that prints os.environ.get(\"FOO\", \"none\"), the original prints \"none\" (the key is omitted per R3), but the mutant sets FOO to the string \"None\" and prints \"None\"."
+     }
+    }
+   }
+  },
+  {
+   "description": "inherit_env default flipped to False",
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -373,7 +373,7 @@\n         echo_stdin: bool = False,\n         catch_exceptions: bool = True,\n         capture: CaptureMode = \"sys\",\n-        inherit_env: bool = True,\n+        inherit_env: bool = False,\n     ) -> None:\n         if capture not in {\"sys\", \"fd\"}:\n             raise ValueError(\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s004",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_inherit_env.py::test_r5_default_inherits_host",
+    "tests/test_factory_inherit_env.py::test_r5_random_property"
+   ],
+   "line": 376,
+   "mutated": "inherit_env: bool = False,",
+   "original": "inherit_env: bool = True,",
+   "path": "src/click/testing.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "a072acb34d90e2696c8e5020f38178771ee3356779a5af8f9384b66d9095f33b",
+     "triage_b": "e997d27b6e425cdcb20ef91c873833495bb0f13c5fa75f9702240ed652be7e44"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "The default of `inherit_env` flips from True to False, so with `FOO=host` set on the host, `CliRunner().invoke(c)` (no argument) where `c` echoes `os.environ.get('FOO','none')` prints `none` instead of `host`, violating R5."
+     },
+     "triage_b": {
+      "equivalent": null,
+      "reason": "unparsable: {\"equivalent\": false, \"reason\": \"The mutation changes the default of `inherit_env` from True to False, so a plain `CliRunner()` no longer inherits the host environment; with host `FOO=host`, a command"
+     }
+    }
+   }
+  },
+  {
+   "description": "inherit_env stored inverted",
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -388,7 +388,7 @@\n         self.echo_stdin = echo_stdin\n         self.catch_exceptions = catch_exceptions\n         self.capture = capture\n-        self.inherit_env = inherit_env\n+        self.inherit_env = not inherit_env\n \n     def get_default_prog_name(self, cli: Command) -> str:\n         \"\"\"Given a command object it will return the default program name\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s005",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_inherit_env.py::test_r1_empty_environment_when_nothing_supplied",
+    "tests/test_factory_inherit_env.py::test_r1_environment_contains_only_supplied_entries",
+    "tests/test_factory_inherit_env.py::test_r1_host_variable_hidden_during_invoke",
+    "tests/test_factory_inherit_env.py::test_r1_isolation_hides_host_variables",
+    "tests/test_factory_inherit_env.py::test_r1_random_property",
+    "tests/test_factory_inherit_env.py::test_r2_runner_value_used_when_call_does_not_override",
+    "tests/test_factory_inherit_env.py::test_r3_call_null_removes_runner_value",
+    "tests/test_factory_inherit_env.py::test_r3_call_value_overrides_runner_null",
+    "tests/test_factory_inherit_env.py::test_r3_null_values_are_omitted[both-unset]",
+    "tests/test_factory_inherit_env.py::test_r3_null_values_are_omitted[call-unset]",
+    "tests/test_factory_inherit_env.py::test_r3_null_values_are_omitted[runner-unset]",
+    "tests/test_factory_inherit_env.py::test_r4_environment_restored_after_invoke",
+    "tests/test_factory_inherit_env.py::test_r4_restored_after_isolation",
+    "tests/test_factory_inherit_env.py::test_r5_default_inherits_host",
+    "tests/test_factory_inherit_env.py::test_r5_random_property"
+   ],
+   "line": 391,
+   "mutated": "self.inherit_env = not inherit_env",
+   "original": "self.inherit_env = inherit_env",
+   "path": "src/click/testing.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "02883a50d1085902742e7444b2737d653135cb9cab007fb3788f34cc458399f6",
+     "triage_b": "3a9c88c9536dfa9d1182f9c5395e50325b8e8d8fa25311d3018a21cfc45e8842"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "CliRunner(inherit_env=False) stores True (and the default stores False), so with FOO=host set, invoke of a command echoing os.environ.get('FOO','none') prints 'host' instead of 'none'."
+     },
+     "triage_b": {
+      "equivalent": null,
+      "reason": "unparsable: {\"equivalent\": false, \"reason\": \"The mutant inverts the stored flag, so a default `CliRunner()` (inherit_env=True) behaves as if inherit_env=False. With host `FOO=host` and a command that echoes `os.e"
+     }
+    }
+   }
+  },
+  {
+   "description": "make_env lets runner env override per-call overrides",
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -401,9 +401,8 @@\n         self, overrides: cabc.Mapping[str, str | None] | None = None\n     ) -> cabc.Mapping[str, str | None]:\n         \"\"\"Returns the environment overrides for invoking a script.\"\"\"\n-        rv = dict(self.env)\n-        if overrides:\n-            rv.update(overrides)\n+        rv = dict(overrides or {})\n+        rv.update(self.env)\n         return rv\n \n     @contextlib.contextmanager\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s006",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_inherit_env.py::test_r1_random_property",
+    "tests/test_factory_inherit_env.py::test_r2_call_env_overrides_runner_env",
+    "tests/test_factory_inherit_env.py::test_r2_override_in_isolation",
+    "tests/test_factory_inherit_env.py::test_r2_runner_value_used_when_call_does_not_override",
+    "tests/test_factory_inherit_env.py::test_r3_call_null_removes_runner_value",
+    "tests/test_factory_inherit_env.py::test_r3_call_value_overrides_runner_null",
+    "tests/test_factory_inherit_env.py::test_r3_null_in_isolation",
+    "tests/test_factory_inherit_env.py::test_r6_make_env_merges_with_precedence",
+    "tests/test_factory_inherit_env.py::test_r6_make_env_without_overrides_and_with_null"
+   ],
+   "line": 404,
+   "mutated": "rv = dict(overrides or {}) / rv.update(self.env)",
+   "original": "rv = dict(self.env) / if overrides: / rv.update(overrides)",
+   "path": "src/click/testing.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "acb35114a04b79897170b0b1294f607b4a25293b00586b33ff7ced9590c3b915",
+     "triage_b": "ee672b97f068d3340486257750991938931deb7156bf85a83b1bad40373cbd69"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": null,
+      "reason": "unparsable: The mutant changes make_env so that the runner's env overrides the per-call overrides, which is the reverse of the required precedence.\n\nFor example, with runner env={\"A\": \"1\"} and a call env={\"A\": \"2"
+     },
+     "triage_b": {
+      "equivalent": null,
+      "reason": "unparsable: {\"equivalent\": false, \"reason\": \"The mutant reverses precedence in `make_env`: with runner `env={\"A\": \"1\"}` and a per-call `env={\"A\": \"2\"}`, the original gives `A == \"2\"` (per-call wins) but the mutan"
+     }
+    }
+   }
+  },
+  {
+   "description": "the saved environ snapshot is only taken when truthy-nonempty and restore is skipped for empty host env (uses truthiness)",
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -592,7 +592,7 @@\n                         os.environ[key] = value\n             yield (stream_mixer.stdout, stream_mixer.stderr, stream_mixer.output)\n         finally:\n-            if saved_environ is not None:\n+            if saved_environ:\n                 os.environ.clear()\n                 os.environ.update(saved_environ)\n             else:\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s007",
+   "killed": false,
+   "killed_by": [],
+   "line": 595,
+   "mutated": "if saved_environ:",
+   "original": "if saved_environ is not None:",
+   "path": "src/click/testing.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "1037c36cec2e8c7978a4132a81bbf910f255856d852096288724480b2826c18d",
+     "triage_b": "85aa53c7ff01f63fc9a9f723b96879fb8ff2ea23696e22ff276c4cdedc462d53"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "If the host `os.environ` is empty and `inherit_env=False`, `saved_environ` is `{}`, which is falsy. The mutant then skips the clear-and-restore branch, so a variable the command adds (e.g. `os.environ['X']='1'`) stays in `os.environ` after `invoke`, violating R4, while the original removes it."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "When `inherit_env=False` and the process environment is empty before the call, `saved_environ` is `{}`, so the mutated truthiness check skips the full restore. If the command then sets a variable such as `os.environ['X']='1'`, that key survives after `invoke` returns, violating R4."
+     }
+    }
+   }
+  },
+  {
+   "description": "the inherit_env=False path only applies the runner-level env, ignoring per-call env",
+   "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -579,7 +579,9 @@\n         try:\n             if saved_environ is not None:\n                 os.environ.clear()\n-                os.environ.update({k: v for k, v in env.items() if v is not None})\n+                os.environ.update(\n+                    {k: v for k, v in self.env.items() if v is not None}\n+                )\n             else:\n                 for key, value in env.items():\n                     old_env[key] = os.environ.get(key)\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s008",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_inherit_env.py::test_r1_environment_contains_only_supplied_entries",
+    "tests/test_factory_inherit_env.py::test_r1_isolation_hides_host_variables",
+    "tests/test_factory_inherit_env.py::test_r1_random_property",
+    "tests/test_factory_inherit_env.py::test_r2_call_env_overrides_runner_env",
+    "tests/test_factory_inherit_env.py::test_r2_override_in_isolation",
+    "tests/test_factory_inherit_env.py::test_r2_runner_value_used_when_call_does_not_override",
+    "tests/test_factory_inherit_env.py::test_r3_call_null_removes_runner_value",
+    "tests/test_factory_inherit_env.py::test_r3_call_value_overrides_runner_null",
+    "tests/test_factory_inherit_env.py::test_r3_null_in_isolation"
+   ],
+   "line": 582,
+   "mutated": "os.environ.update( / {k: v for k, v in self.env.items() if v is not None} / )",
+   "original": "os.environ.update({k: v for k, v in env.items() if v is not None})",
+   "path": "src/click/testing.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "7302f8ba089a57a79d5826df523e8c7c6ad2057aa5a4bc11097c858924bbaf75",
+     "triage_b": "59da9d4c77d36fd5b8300a30cf06cafb67f80276e01b9e09bec68f043a53be90"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "With inherit_env=False the mutant fills os.environ from self.env only, so per-call env is ignored; with runner env={'A':'1'} and call env={'A':'2'} the command sees A=='1' instead of '2', and call-only variables never appear."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "With `CliRunner(inherit_env=False).invoke(c, env={\"FOO\": \"x\"})` where `c` echoes `os.environ.get(\"FOO\", \"none\")`, the original prints `x` but the mutant ignores the per-call env and prints `none` (violating R1/R2)."
+     }
+    }
+   }
+  }
+ ],
+ "provenance": {
+  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "generated_by": "live",
+  "inputs": {
+   "semantic/s001.py": "86aa7d34dbb0d744481d3c8915c17cf97768694b418ccad9b4cc618bc1aa89df",
+   "semantic/s002.py": "96cf72b8633c9ccad418429b2d24e5bdd630d8e8b96d5af79d5f26e073409e66",
+   "semantic/s003.py": "6e3706ed1fcaadb663c8f58e579a58dcfb48f68adc35d2758b3b234142b9e9b9",
+   "semantic/s004.py": "2218aabc37fcfe1b9e6cfbb446faca3a68c1e21596bf23c657ffbdc08dbab2c4",
+   "semantic/s005.py": "f83f4d7954f26f924a451e7983c3c60c475ca6647f36e56c8793bfc37090cfd8",
+   "semantic/s006.py": "0d616054b9b2369ac8709fe2f3b4e9903a78458b16cdcc4bb21c7297df99f178",
+   "semantic/s007.py": "a3f4d9c70a04300aad35f31b54e2eda9eb31537ab8136a0c768986bfbb93fcc9",
+   "semantic/s008.py": "e55567315aa9dc6d989d2822fb24816e43dcdeeeb914f2c35106a311b7786fb0",
+   "semantic/semantic.json": "dfb921672186e97c1134906e626709b7d926721592f23f29ec72fec80ddec308"
+  },
+  "package": "clirunner-can-hide-the-host-environment",
+  "package_sha256": "19196a82950f4c8a086c7719cf2ee31303b9b2961da932f0e7a41a989ea3e5ea"
+ }
+}

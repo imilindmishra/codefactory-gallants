@@ -1,0 +1,173 @@
+{
+ "checks": {
+  "baseline_passes": {
+   "detail": {},
+   "pass": true
+  },
+  "every_new_test_function_fails_a_stub": {
+   "detail": {
+    "R1": [
+     "tests/test_factory_json_type.py::test_r1_instance_and_exports"
+    ]
+   },
+   "pass": false
+  },
+  "mutants_generated": {
+   "detail": {
+    "equivalent": 4,
+    "total": 89
+   },
+   "pass": true
+  },
+  "triaged_kill_rate_meets_threshold": {
+   "detail": {
+    "equivalent": 4,
+    "killed": 66,
+    "raw": 0.7416,
+    "survivors": [
+     {
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -917,5 +917,3 @@\n     return (\n-        isinstance(value, tuple)\n-        and len(value) > 0\n-        and all(isinstance(item, type) for item in value)\n+        isinstance(value, tuple) or len(value) > 0 or all((isinstance(item, type) for item in value))\n     )\n",
+      "family": "boolean_negation",
+      "id": "m010",
+      "line": 918
+     },
+     {
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -918,3 +918,3 @@\n         isinstance(value, tuple)\n-        and len(value) > 0\n+        and len(value) >= 0\n         and all(isinstance(item, type) for item in value)\n",
+      "family": "boundary_shift",
+      "id": "m011",
+      "line": 919
+     },
+     {
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -918,3 +918,3 @@\n         isinstance(value, tuple)\n-        and len(value) > 0\n+        and len(value) > 1\n         and all(isinstance(item, type) for item in value)\n",
+      "family": "constant_swap",
+      "id": "m013",
+      "line": 919
+     },
+     {
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -942,3 +942,3 @@\n         if schema_type is not None and not _is_schema_type(schema_type):\n-            raise TypeError(\"'schema_type' must be a type or a tuple of types.\")\n+            raise RuntimeError(\"'schema_type' must be a type or a tuple of types.\")\n \n",
+      "family": "exception_swap",
+      "id": "m022",
+      "line": 943
+     },
+     {
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -942,3 +942,3 @@\n         if schema_type is not None and not _is_schema_type(schema_type):\n-            raise TypeError(\"'schema_type' must be a type or a tuple of types.\")\n+            pass\n \n",
+      "family": "statement_deletion",
+      "id": "m023",
+      "line": 943
+     },
+     {
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -942,3 +942,3 @@\n         if schema_type is not None and not _is_schema_type(schema_type):\n-            raise TypeError(\"'schema_type' must be a type or a tuple of types.\")\n+            raise TypeError('')\n \n",
+      "family": "constant_swap",
+      "id": "m024",
+      "line": 943
+     },
+     {
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -962,3 +962,3 @@\n         if value is _JSON_UNSET:\n-            return JSONParamType()\n+            return None\n \n",
+      "family": "return_replacement",
+      "id": "m034",
+      "line": 963
+     },
+     {
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -962,3 +962,3 @@\n         if value is _JSON_UNSET:\n-            return JSONParamType()\n+            pass\n \n",
+      "family": "statement_deletion",
+      "id": "m035",
+      "line": 963
+     },
+     {
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -964,3 +964,3 @@\n \n-        if param is None and ctx is None and _is_schema_type(value):\n+        if param is None or ctx is None or _is_schema_type(value):\n             return JSONParamType(value)\n",
+      "family": "boolean_negation",
+      "id": "m037",
+      "line": 965
+     },
+     {
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -970,3 +970,3 @@\n \n-        return None\n+        pass\n \n",
+      "family": "statement_deletion",
+      "id": "m046",
+      "line": 971
+     },
+     {
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -976,3 +976,3 @@\n         if isinstance(schema, tuple):\n-            return \" or \".join(ty.__name__ for ty in schema)\n+            return ''.join(ty.__name__ for ty in schema)\n \n",
+      "family": "constant_swap",
+      "id": "m052",
+      "line": 977
+     },
+     {
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1004,3 +1004,3 @@\n             except UnicodeDecodeError:\n-                self.fail(_(\"invalid JSON: not valid UTF-8 text.\"), param, ctx)\n+                pass\n \n",
+      "family": "statement_deletion",
+      "id": "m067",
+      "line": 1005
+     },
+     {
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1004,3 +1004,3 @@\n             except UnicodeDecodeError:\n-                self.fail(_(\"invalid JSON: not valid UTF-8 text.\"), param, ctx)\n+                self.fail(_(''), param, ctx)\n \n",
+      "family": "constant_swap",
+      "id": "m068",
+      "line": 1005
+     },
+     {
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1018,3 +1018,3 @@\n     def __repr__(self) -> str:\n-        return \"JSON\"\n+        return ''\n \n",
+      "family": "return_replacement",
+      "id": "m077",
+      "line": 1019
+     },
+     {
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1018,3 +1018,3 @@\n     def __repr__(self) -> str:\n-        return \"JSON\"\n+        return None\n \n",
+      "family": "return_replacement",
+      "id": "m078",
+      "line": 1019
+     },
+     {
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1018,3 +1018,3 @@\n     def __repr__(self) -> str:\n-        return \"JSON\"\n+        pass\n \n",
+      "family": "statement_deletion",
+      "id": "m079",
+      "line": 1019
+     },
+     {
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1018,3 +1018,3 @@\n     def __repr__(self) -> str:\n-        return \"JSON\"\n+        return ''\n \n",
+      "family": "constant_swap",
+      "id": "m080",
+      "line": 1019
+     },
+     {
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -960,7 +960,7 @@\n             return JSONParamType(schema_type)\n \n         if value is _JSON_UNSET:\n-            return JSONParamType()\n+            return self\n \n         if param is None and ctx is None and _is_schema_type(value):\n             return JSONParamType(value)\n",
+      "family": "semantic",
+      "id": "s007",
+      "line": 963
+     },
+     {
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -916,7 +916,6 @@\n \n     return (\n         isinstance(value, tuple)\n-        and len(value) > 0\n         and all(isinstance(item, type) for item in value)\n     )\n \n",
+      "family": "semantic",
+      "id": "s008",
+      "line": 919
+     }
+    ],
+    "total": 89,
+    "triaged": 0.7765
+   },
+   "pass": false
+  }
+ },
+ "gate": "G7",
+ "pass": false,
+ "provenance": {
+  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "generated_by": "live",
+  "inputs": {
+   "semantic/s001.py": "1237a5d78021c9efe8c30a7d6bf939bcd955896392242032dbbbe44fa963c5ce",
+   "semantic/s002.py": "44d7647b1709377cf302d155ca86335fc403eb608889812eeda4bf856937db4a",
+   "semantic/s003.py": "1a1577c8fbc4942d807ddf2c381b78f03151bef12d5ef28f526ee771699bfb18",
+   "semantic/s004.py": "d1ef5317c05c2f754f86011c5fce3b9c23903caa38590ef6808e52069e0e3b0c",
+   "semantic/s005.py": "2b797cad526671e1eb84a76cac2bd668db6561a521909c89f62f41085cc7bf36",
+   "semantic/s006.py": "9a29f1c78e8f1a1b96371cca3c524ab61e8111d8d5d920bbdb1dc04c622ddb1b",
+   "semantic/s007.py": "c7263272546225931f5cb4064d4794661f05d3d960e9c95d80bc810caaeb75ab",
+   "semantic/s008.py": "eb99eb5aad62358d3762f515f1a05993ea80a0987845b2ed363d7697c62a7683",
+   "semantic/semantic.json": "4f8526721b1ea8ed7fc4f566858d2b3b28be3968a059782d1eb95b67981f1fab"
+  },
+  "package": "click-json-parameter-type",
+  "package_sha256": "2d0f031ae2386f8d885c21371f4a9946565a541840c35406daad34b01b9819b4"
+ },
+ "scores": {
+  "raw": 0.7416,
+  "triaged": 0.7765
+ }
+}

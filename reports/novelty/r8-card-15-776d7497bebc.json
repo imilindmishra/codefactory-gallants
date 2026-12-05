@@ -1,0 +1,40 @@
+{
+ "card_id": "r8-card-15",
+ "new_names": [
+  "InputExhaustedError",
+  "strict_input"
+ ],
+ "hits": {
+  "base": {},
+  "main": {},
+  "pulls": {},
+  "third": {}
+ },
+ "verdict": "novel",
+ "rejected": false,
+ "rank": 0,
+ "card": {
+  "title": "CliRunner strict_input: fail clearly when prompts outrun the input",
+  "kind": "new",
+  "subsystem": "click.testing.CliRunner",
+  "behaviour_today": "If a command prompts after the provided input is exhausted, the prompt hits EOF and click raises Abort. The test sees exit_code 1 and 'Aborted!' with no hint that the test supplied too little input.",
+  "new_behaviour": "CliRunner(strict_input=True), or invoke(..., strict_input=True), makes the runner raise/capture an `InputExhaustedError` (a RuntimeError subclass) when a read is attempted after the supplied input is fully consumed. The message includes the prompt text that was being shown, e.g. `input exhausted while waiting for: 'Name: '`. It appears as Result.exception with exit_code 1 and not as Abort. When input is None (no input given at all) the behaviour stays the same. Non-strict behaviour is unchanged.",
+  "demo_command": "python -c \"import click\nfrom click.testing import CliRunner\n@click.command()\ndef c():\n    click.prompt('Name'); click.prompt('Age')\nr=CliRunner(strict_input=True).invoke(c,input='bob\\n')\nprint(repr(r.exception))\"",
+  "target_mistake": "Raising on legitimate EOF when input=None. Losing the prompt text. Making the exception a subclass of Abort/click exceptions so click swallows it. Applying the strictness to non-prompt reads inconsistently.",
+  "touched_symbols": [
+   "click.testing.CliRunner.__init__",
+   "click.testing.CliRunner.isolation",
+   "click.testing.CliRunner.invoke",
+   "click.testing.make_input_stream"
+  ],
+  "id": "r8-card-15"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r8-card-15-776d7497bebc.json"
+}

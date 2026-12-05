@@ -1,0 +1,61 @@
+{
+ "card_id": "r7-card-05",
+ "new_names": [
+  "token_normalize_func"
+ ],
+ "hits": {
+  "base": {
+   "token_normalize_func": [
+    "docs/advanced.md:198: CONTEXT_SETTINGS = {'token_normalize_func': lambda x: x.lower()}",
+    "src/click/core.py:270: :param token_normalize_func: an optional function that is used to",
+    "src/click/core.py:309: ``token_normalize_func`` parameters.",
+    "src/click/core.py:334: token_normalize_func: t.Callable[[str], str] | None",
+    "src/click/core.py:360: token_normalize_func: t.Callable[[str], str] | None = None,"
+   ]
+  },
+  "main": {
+   "token_normalize_func": [
+    "docs/advanced.md:198: CONTEXT_SETTINGS = {'token_normalize_func': lambda x: x.lower()}",
+    "src/click/core.py:293: :param token_normalize_func: an optional function that is used to",
+    "src/click/core.py:332: ``token_normalize_func`` parameters.",
+    "src/click/core.py:357: token_normalize_func: t.Callable[[str], str] | None",
+    "src/click/core.py:383: token_normalize_func: t.Callable[[str], str] | None = None,"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "token_normalize_func": [
+    "janluke/cloup/src/cloup/_commands.py:216: if ctx.token_normalize_func:",
+    "janluke/cloup/src/cloup/_commands.py:217: name = ctx.token_normalize_func(name)",
+    "janluke/cloup/src/cloup/_context.py:199: token_normalize_func: Possibly[Callable[[str], str]] = MISSING,",
+    "janluke/cloup/src/cloup/_context.py:247: :param token_normalize_func:",
+    "janluke/cloup/tests/test_aliases.py:98: ctx = cloup.Context(command=cli, token_normalize_func=str.lower)"
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "Shell completion honours token_normalize_func",
+  "kind": "change",
+  "subsystem": "click.core.Group",
+  "behaviour_today": "A Context with `token_normalize_func=str.lower` accepts `--VERBOSE` and `SUB` when parsing. Shell completion still compares the raw incomplete string with the declared names using plain `startswith`. Completing `SU` or `--VE` therefore returns nothing.",
+  "new_behaviour": "When the context has a `token_normalize_func`, `Group.shell_complete` and `Command.shell_complete` compare normalized incomplete text with normalized subcommand and option names. A match is a normalized `startswith`. The returned completion value is the declared (original) spelling. For options, normalization is applied after the prefix character is considered, the same way the parser does it. With no normalizer, behaviour is unchanged.",
+  "demo_command": "python -c \"import click\n@click.group(context_settings={'token_normalize_func':str.lower})\ndef g(): pass\n@g.command()\n@click.option('--verbose',is_flag=True)\ndef sub(verbose): pass\nctx=g.make_context('g',[],resilient_parsing=True)\nprint([c.value for c in g.shell_complete(ctx,'SU')])\"",
+  "target_mistake": "Normalizing only the incomplete string and not the candidate names, or normalizing the whole option string including `--` so the prefix check breaks. Also returning the normalized spelling instead of the declared one.",
+  "touched_symbols": [
+   "click.core.Group.shell_complete",
+   "click.core.Command.shell_complete"
+  ],
+  "id": "r7-card-05"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r7-card-05-7860d0eaf93a.json"
+}

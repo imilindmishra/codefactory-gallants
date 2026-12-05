@@ -1,0 +1,174 @@
+diff --git a/src/click/testing.py b/src/click/testing.py
+index 58696e9..72236df 100644
+--- a/src/click/testing.py
++++ b/src/click/testing.py
+@@ -209,8 +209,13 @@ class _NamedTextIOWrapper(io.TextIOWrapper):
+ 
+ 
+ def make_input_stream(
+-    input: str | bytes | t.IO[t.Any] | None, charset: str
++    input: str | bytes | t.IO[t.Any] | dict[str, str | list[str]] | None,
++    charset: str,
+ ) -> t.BinaryIO:
++    # A prompt mapping does not feed stdin, answers come from the mapping.
++    if isinstance(input, dict):
++        input = None
++
+     # Is already an input stream.
+     if hasattr(input, "read"):
+         rv = _find_binary_reader(t.cast("t.IO[t.Any]", input))
+@@ -397,7 +402,7 @@ class CliRunner:
+     @contextlib.contextmanager
+     def isolation(
+         self,
+-        input: str | bytes | t.IO[t.Any] | None = None,
++        input: str | bytes | t.IO[t.Any] | dict[str, str | list[str]] | None = None,
+         env: cabc.Mapping[str, str | None] | None = None,
+         color: bool = False,
+     ) -> cabc.Generator[tuple[io.BytesIO, io.BytesIO, io.BytesIO]]:
+@@ -409,11 +414,20 @@ class CliRunner:
+ 
+         This is automatically done in the :meth:`invoke` method.
+ 
+-        :param input: the input stream to put into `sys.stdin`.
++        :param input: the input stream to put into `sys.stdin`. It may also
++            be a :class:`dict` mapping a prompt substring to an answer, given
++            as a string or a list of strings. When a prompt (visible or
++            hidden) is displayed, the answer of the first key contained in
++            the prompt text is used. A list is consumed one item per
++            matching prompt. If no key matches or the answers are
++            exhausted, the prompt aborts.
+         :param env: the environment overrides as dictionary.
+         :param color: whether the output should contain color codes. The
+                       application can still override this explicitly.
+ 
++        .. versionchanged:: 8.5.0
++            ``input`` can be a dict mapping prompt substrings to answers.
++
+         .. versionadded:: 8.2
+             An additional output stream is returned, which is a mix of
+             `<stdout>` and `<stderr>` streams.
+@@ -470,8 +484,45 @@ class CliRunner:
+             errors="backslashreplace",
+         )
+ 
++        prompt_map: dict[str, str | list[str]] | None = (
++            input if isinstance(input, dict) else None
++        )
++        prompt_positions: dict[str, int] = {}
++        last_echoed: list[str] = [""]
++
++        def _next_answer(prompt: str | None, hidden: bool = False) -> str:
++            assert prompt_map is not None
++            text = last_echoed[0] + (prompt or "")
++
++            items = list(prompt_map.items())
++            if hidden:
++                items.reverse()
++
++            for key, answer in items:
++                if key not in text:
++                    continue
++
++                if isinstance(answer, str):
++                    return answer
++
++                index = prompt_positions.get(key, 0)
++
++                if index >= len(answer):
++                    raise EOFError()
++
++                prompt_positions[key] = index + 1
++                return answer[index]
++
++            raise EOFError()
++
+         @_pause_echo(echo_input)  # type: ignore
+         def visible_input(prompt: str | None = None) -> str:
++            if prompt_map is not None:
++                val = _next_answer(prompt)
++                sys.stdout.write(f"{prompt or ''}{val}\n")
++                sys.stdout.flush()
++                return val
++
+             sys.stdout.write(prompt or "")
+             try:
+                 val = next(text_input).rstrip("\r\n")
+@@ -483,6 +534,12 @@ class CliRunner:
+ 
+         @_pause_echo(echo_input)  # type: ignore
+         def hidden_input(prompt: str | None = None) -> str:
++            if prompt_map is not None:
++                val = _next_answer(prompt, hidden=True)
++                sys.stdout.write(f"{prompt or ''}\n")
++                sys.stdout.flush()
++                return val
++
+             sys.stdout.write(f"{prompt or ''}\n")
+             sys.stdout.flush()
+             try:
+@@ -512,12 +569,25 @@ class CliRunner:
+         old_visible_prompt_func = termui.visible_prompt_func
+         old_hidden_prompt_func = termui.hidden_prompt_func
+         old__getchar_func = termui._getchar
++        old_termui_echo = termui.echo
+         old_should_strip_ansi = utils.should_strip_ansi  # type: ignore
+         old__compat_should_strip_ansi = _compat.should_strip_ansi
+         old_pdb_init = pdb.Pdb.__init__
+         termui.visible_prompt_func = visible_input
+         termui.hidden_prompt_func = hidden_input
+         termui._getchar = _getchar
++
++        if prompt_map is not None:
++
++            def _recording_echo(*args: t.Any, **kwargs: t.Any) -> t.Any:
++                # The prompt text is echoed right before the input function
++                # is called, remember it to match against the mapping.
++                message = args[0] if args else kwargs.get("message")
++                last_echoed[0] = message if isinstance(message, str) else ""
++                return old_termui_echo(*args, **kwargs)
++
++            termui.echo = _recording_echo  # type: ignore[assignment]
++
+         utils.should_strip_ansi = should_strip_ansi  # type: ignore
+         _compat.should_strip_ansi = should_strip_ansi
+ 
+@@ -587,6 +657,7 @@ class CliRunner:
+             termui.visible_prompt_func = old_visible_prompt_func
+             termui.hidden_prompt_func = old_hidden_prompt_func
+             termui._getchar = old__getchar_func
++            termui.echo = old_termui_echo
+             utils.should_strip_ansi = old_should_strip_ansi  # type: ignore
+             _compat.should_strip_ansi = old__compat_should_strip_ansi
+             formatting.FORCED_WIDTH = old_forced_width
+@@ -596,7 +667,7 @@ class CliRunner:
+         self,
+         cli: Command,
+         args: str | cabc.Sequence[str] | None = None,
+-        input: str | bytes | t.IO[t.Any] | None = None,
++        input: str | bytes | t.IO[t.Any] | dict[str, str | list[str]] | None = None,
+         env: cabc.Mapping[str, str | None] | None = None,
+         catch_exceptions: bool | None = None,
+         color: bool = False,
+@@ -614,7 +685,10 @@ class CliRunner:
+                      or a string. When given as string it will be interpreted
+                      as a Unix shell command. More details at
+                      :func:`shlex.split`.
+-        :param input: the input data for `sys.stdin`.
++        :param input: the input data for `sys.stdin`. It may also be a
++            :class:`dict` mapping a prompt substring to an answer (a string
++            or a list of strings), so answers are chosen from the displayed
++            prompt instead of by order. See :meth:`isolation`.
+         :param env: the environment overrides.
+         :param catch_exceptions: Whether to catch any other exceptions than
+                                  ``SystemExit``. If :data:`None`, the value
+@@ -623,6 +697,9 @@ class CliRunner:
+         :param color: whether the output should contain color codes. The
+                       application can still override this explicitly.
+ 
++        .. versionchanged:: 8.5.0
++            ``input`` can be a dict mapping prompt substrings to answers.
++
+         .. versionadded:: 8.2
+             The result object has the ``output_bytes`` attribute with
+             the mix of ``stdout_bytes`` and ``stderr_bytes``, as the user would

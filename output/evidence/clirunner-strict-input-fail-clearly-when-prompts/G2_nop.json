@@ -1,0 +1,154 @@
+{
+ "agent": "nop",
+ "collection_errors": [],
+ "exception": null,
+ "fail_to_pass": {
+  "tests/test_factory_strict_input.py::test_r1_exception_is_raisable_with_message": {
+   "kind": "missing_symbol",
+   "message": "ImportError: cannot import name 'InputExhaustedError' from 'click.testing' (/app/src/click/testing.py)",
+   "outcome": "failed",
+   "type": "ImportError"
+  },
+  "tests/test_factory_strict_input.py::test_r1_exception_subclasses_runtime_error": {
+   "kind": "missing_symbol",
+   "message": "ImportError: cannot import name 'InputExhaustedError' from 'click.testing' (/app/src/click/testing.py)",
+   "outcome": "failed",
+   "type": "ImportError"
+  },
+  "tests/test_factory_strict_input.py::test_r2_invoke_false_overrides_runner_true": {
+   "kind": "missing_symbol",
+   "message": "ImportError: cannot import name 'InputExhaustedError' from 'click.testing' (/app/src/click/testing.py)",
+   "outcome": "failed",
+   "type": "ImportError"
+  },
+  "tests/test_factory_strict_input.py::test_r2_invoke_true_overrides_runner_false": {
+   "kind": "missing_symbol",
+   "message": "ImportError: cannot import name 'InputExhaustedError' from 'click.testing' (/app/src/click/testing.py)",
+   "outcome": "failed",
+   "type": "ImportError"
+  },
+  "tests/test_factory_strict_input.py::test_r2_isolation_accepts_parameter": {
+   "kind": "missing_symbol",
+   "message": "ImportError: cannot import name 'InputExhaustedError' from 'click.testing' (/app/src/click/testing.py)",
+   "outcome": "failed",
+   "type": "ImportError"
+  },
+  "tests/test_factory_strict_input.py::test_r2_isolation_default_uses_runner_and_override": {
+   "kind": "missing_symbol",
+   "message": "ImportError: cannot import name 'InputExhaustedError' from 'click.testing' (/app/src/click/testing.py)",
+   "outcome": "failed",
+   "type": "ImportError"
+  },
+  "tests/test_factory_strict_input.py::test_r2_runner_setting_applies_to_invoke": {
+   "kind": "missing_symbol",
+   "message": "ImportError: cannot import name 'InputExhaustedError' from 'click.testing' (/app/src/click/testing.py)",
+   "outcome": "failed",
+   "type": "ImportError"
+  },
+  "tests/test_factory_strict_input.py::test_r2_signatures": {
+   "kind": "assertion",
+   "message": "assert (0 == 1)",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_strict_input.py::test_r3_bytes_input_and_hidden_via_invoke": {
+   "kind": "missing_symbol",
+   "message": "ImportError: cannot import name 'InputExhaustedError' from 'click.testing' (/app/src/click/testing.py)",
+   "outcome": "failed",
+   "type": "ImportError"
+  },
+  "tests/test_factory_strict_input.py::test_r3_empty_string_input_is_exhausted_immediately": {
+   "kind": "missing_symbol",
+   "message": "ImportError: cannot import name 'InputExhaustedError' from 'click.testing' (/app/src/click/testing.py)",
+   "outcome": "failed",
+   "type": "ImportError"
+  },
+  "tests/test_factory_strict_input.py::test_r3_message_hidden_prompt": {
+   "kind": "missing_symbol",
+   "message": "ImportError: cannot import name 'InputExhaustedError' from 'click.testing' (/app/src/click/testing.py)",
+   "outcome": "failed",
+   "type": "ImportError"
+  },
+  "tests/test_factory_strict_input.py::test_r3_message_visible_prompt": {
+   "kind": "missing_symbol",
+   "message": "ImportError: cannot import name 'InputExhaustedError' from 'click.testing' (/app/src/click/testing.py)",
+   "outcome": "failed",
+   "type": "ImportError"
+  },
+  "tests/test_factory_strict_input.py::test_r3_r4_property_random_prompt_counts": {
+   "kind": "missing_symbol",
+   "message": "ImportError: cannot import name 'InputExhaustedError' from 'click.testing' (/app/src/click/testing.py)",
+   "outcome": "failed",
+   "type": "ImportError"
+  },
+  "tests/test_factory_strict_input.py::test_r4_catch_exceptions_false_propagates": {
+   "kind": "missing_symbol",
+   "message": "ImportError: cannot import name 'InputExhaustedError' from 'click.testing' (/app/src/click/testing.py)",
+   "outcome": "failed",
+   "type": "ImportError"
+  },
+  "tests/test_factory_strict_input.py::test_r4_result_fields": {
+   "kind": "missing_symbol",
+   "message": "ImportError: cannot import name 'InputExhaustedError' from 'click.testing' (/app/src/click/testing.py)",
+   "outcome": "failed",
+   "type": "ImportError"
+  }
+ },
+ "fail_to_pass_counts": {
+  "failed:assertion": 1,
+  "failed:missing_symbol": 14
+ },
+ "harbor_exit_code": 0,
+ "junit_found": true,
+ "label": "G2 nop",
+ "pass_to_pass_counts": {
+  "failed:assertion": 1,
+  "failed:exception": 2,
+  "failed:missing_symbol": 2,
+  "passed": 2374
+ },
+ "pass_to_pass_not_passed": {
+  "tests/test_factory_strict_input.py::test_r6_no_input_isolation_raises_abort": {
+   "kind": "exception",
+   "message": "TypeError: CliRunner.isolation() got an unexpected keyword argument 'strict_input'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_strict_input.py::test_r6_no_input_still_aborts[hidden]": {
+   "kind": "missing_symbol",
+   "message": "ImportError: cannot import name 'InputExhaustedError' from 'click.testing' (/app/src/click/testing.py)",
+   "outcome": "failed",
+   "type": "ImportError"
+  },
+  "tests/test_factory_strict_input.py::test_r6_no_input_still_aborts[visible]": {
+   "kind": "missing_symbol",
+   "message": "ImportError: cannot import name 'InputExhaustedError' from 'click.testing' (/app/src/click/testing.py)",
+   "outcome": "failed",
+   "type": "ImportError"
+  },
+  "tests/test_factory_strict_input.py::test_r7_answered_prompts_unchanged": {
+   "kind": "exception",
+   "message": "TypeError: CliRunner.__init__() got an unexpected keyword argument 'strict_input'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_strict_input.py::test_r7_hidden_unchanged": {
+   "kind": "assertion",
+   "message": "assert 1 == 0",
+   "outcome": "failed",
+   "type": "AssertionError"
+  }
+ },
+ "provenance": {
+  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "generated_by": "live",
+  "package": "clirunner-strict-input-fail-clearly-when-prompts",
+  "package_sha256": "8dfbd6f569cc99acc2a61332b912452ee6f8ebc19ba956f10416113dc45d9c25"
+ },
+ "reported_ids_sha256": "570deabf2c722dec13a9ac7c166d1f91a2f9403f5f69b87777f7dab2c398d631",
+ "reward": 0.0,
+ "reward_consistent": true,
+ "reward_recomputed": 0.0,
+ "task": "clirunner-strict-input-fail-clearly-when-prompts"
+}

@@ -1,0 +1,36 @@
+{
+ "card_id": "r6-card-02",
+ "new_names": [],
+ "hits": {
+  "base": {},
+  "main": {},
+  "pulls": {},
+  "third": {}
+ },
+ "verdict": "unverified",
+ "rejected": false,
+ "rank": 1,
+ "card": {
+  "title": "Prompt-aware input mapping for CliRunner",
+  "kind": "new",
+  "subsystem": "click.testing.CliRunner",
+  "behaviour_today": "CliRunner.invoke(input=...) accepts str, bytes or a file object. Answers are consumed strictly in order, regardless of which prompt is shown.",
+  "new_behaviour": "invoke(input=...) and isolation(input=...) also accept a dict mapping a prompt substring to an answer. The answer is a str, or a list of str consumed in order for a prompt that repeats. When a visible or hidden prompt is displayed, the runner finds the first key contained in the prompt text and feeds that answer, echoing it as usual. If no key matches, or a list is exhausted, the prompt raises Abort, so the result has exit_code 1 and 'Aborted!' in output.",
+  "demo_command": "python -c \"import click\nfrom click.testing import CliRunner\n@click.command()\n@click.option('--name', prompt='Name')\n@click.option('--age', prompt='Age', type=int)\ndef c(name, age): click.echo(f'{name}:{age}')\nprint(CliRunner().invoke(c, input={'Age': '3', 'Name': 'bob'}).output)\"",
+  "target_mistake": "Treating dict values positionally in insertion order, so the dict order must match prompt order. Also forgetting to patch the hidden-input path, or not consuming list answers across repeated prompts.",
+  "touched_symbols": [
+   "click.testing.CliRunner.isolation",
+   "click.testing.CliRunner.invoke",
+   "click.testing.make_input_stream"
+  ],
+  "id": "r6-card-02"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r6-card-02-89bbc7902904.json"
+}

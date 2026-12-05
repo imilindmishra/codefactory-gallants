@@ -1,0 +1,84 @@
+{
+ "card_id": "r5-card-17",
+ "new_names": [
+  "PathLike",
+  "relative_to",
+  "shorten"
+ ],
+ "hits": {
+  "base": {
+   "PathLike": [
+    "CHANGES.md:125: - {func}`edit` accepts `os.PathLike` values for `filename`, in addition to",
+    "src/click/_compat.py:362: file: str | os.PathLike[str] | int,",
+    "src/click/_compat.py:375: filename: str | os.PathLike[str],",
+    "src/click/_termui_impl.py:711: def edit_files(self, filenames: cabc.Iterable[str | os.PathLike[str]]) -> None:",
+    "src/click/termui.py:842: | os.PathLike[str]"
+   ],
+   "shorten": [
+    "src/click/utils.py:100: return textwrap.shorten(text, max_length, placeholder=\"...\", break_on_hyphens=False)",
+    "src/click/utils.py:432: shorten: bool = False,",
+    "src/click/utils.py:454: :param shorten: this optionally shortens the filename to strip of the",
+    "src/click/utils.py:457: if shorten:",
+    "tests/test_utils/test_format_filename.py:8: assert click.format_filename(\"/x/foo.txt\", shorten=True) == \"foo.txt\""
+   ]
+  },
+  "main": {
+   "PathLike": [
+    "CHANGES.md:156: - {func}`edit` accepts `os.PathLike` values for `filename`, in addition to",
+    "src/click/_compat.py:362: file: str | os.PathLike[str] | int,",
+    "src/click/_compat.py:375: filename: str | os.PathLike[str],",
+    "src/click/_termui_impl.py:711: def edit_files(self, filenames: cabc.Iterable[str | os.PathLike[str]]) -> None:",
+    "src/click/termui.py:842: | os.PathLike[str]"
+   ],
+   "shorten": [
+    "src/click/utils.py:96: return textwrap.shorten(text, max_length, placeholder=\"...\", break_on_hyphens=False)",
+    "src/click/utils.py:428: shorten: bool = False,",
+    "src/click/utils.py:450: :param shorten: this optionally shortens the filename to strip of the",
+    "src/click/utils.py:453: if shorten:"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "PathLike": [
+    "kdeldycke/click-extra/click_extra/_utils.py:227: def shrinkuser(path: str | os.PathLike[str], home: str = \"~\") -> str:",
+    "kdeldycke/click-extra/click_extra/bug_report.py:168: value, os.PathLike",
+    "kdeldycke/click-extra/click_extra/testing.py:259: temp_dir: str | os.PathLike[str] | None = None,",
+    "kdeldycke/click-extra/click_extra/testing.py:425: self, temp_dir: str | os.PathLike[str] | None = None"
+   ],
+   "relative_to": [
+    "kdeldycke/click-extra/click_extra/config/discovery.py:145: directory.relative_to(stop_at)",
+    "kdeldycke/click-extra/click_extra/sphinx/internal_links.py:103: name = page.relative_to(root).as_posix()",
+    "kdeldycke/click-extra/tests/sphinx/test_sphinx.py:129: f\"{path.relative_to(tests_root)}:{line}\"",
+    "kdeldycke/click-extra/tests/sphinx/test_sphinx_parallel.py:48: broken.append(f\"{page.relative_to(outdir).as_posix()}: {href}\")",
+    "kdeldycke/click-extra/tests/sphinx/test_sphinx_todos.py:693: (name, path.relative_to(package)) for name, path in _package_modules(\"grove\")"
+   ],
+   "shorten": [
+    "kdeldycke/click-extra/click_extra/config/option.py:1047: # A URL is not a path to shorten: `Path()` would collapse the double"
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "format_filename relative_to",
+  "kind": "new",
+  "subsystem": "click.utils.format_filename",
+  "behaviour_today": "`format_filename` returns the path as given, or just the basename with `shorten=True`.",
+  "new_behaviour": "`format_filename(filename, shorten=False, relative_to=None)`. When `relative_to` is a directory, a path located inside it is shown relative to it ('/proj/src/a.py' with '/proj' gives 'src/a.py', and the directory itself gives '.'). Paths outside it are shown unchanged, never with '..' components. It works for str, bytes and PathLike inputs, and the usual surrogate-safe decoding is kept. `shorten=True` takes precedence over `relative_to`.",
+  "demo_command": "python -c \"import click\\nprint(click.format_filename('/proj/src/a.py',relative_to='/proj'), click.format_filename('/other/a.py',relative_to='/proj'), click.format_filename(b'/proj/b',relative_to='/proj'), click.format_filename('/proj/src/a.py',relative_to='/pro'))\"",
+  "target_mistake": "Using a plain string startswith so '/pro' wrongly matches '/proj', or emitting '../' for outside paths. Another is breaking bytes handling.",
+  "touched_symbols": [
+   "click.utils.format_filename"
+  ],
+  "id": "r5-card-17"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r5-card-17-14768797f120.json"
+}

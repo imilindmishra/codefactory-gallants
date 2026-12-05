@@ -1,0 +1,289 @@
+{
+ "checks": {
+  "baseline_passes": {
+   "detail": {},
+   "pass": true
+  },
+  "every_new_test_function_fails_a_stub": {
+   "detail": {},
+   "pass": true
+  },
+  "mutants_generated": {
+   "detail": {
+    "equivalent": 6,
+    "total": 100
+   },
+   "pass": true
+  },
+  "triaged_kill_rate_meets_threshold": {
+   "detail": {
+    "equivalent": 6,
+    "killed": 55,
+    "raw": 0.55,
+    "survivors": [
+     {
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -216,3 +216,3 @@\n \n-    consumed: int\n+    pass\n \n",
+      "family": "statement_deletion",
+      "id": "m003",
+      "line": 217
+     },
+     {
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -228,3 +228,3 @@\n \n-    def read(self, size: int | None = -1) -> str:\n+    def read(self, size: int | None = -2) -> str:\n         rv = super().read(size)\n",
+      "family": "constant_swap",
+      "id": "m007",
+      "line": 229
+     },
+     {
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -231,3 +231,3 @@\n         self.consumed += len(rv)\n-        return rv\n+        return ''\n \n",
+      "family": "return_replacement",
+      "id": "m010",
+      "line": 232
+     },
+     {
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -231,3 +231,3 @@\n         self.consumed += len(rv)\n-        return rv\n+        return None\n \n",
+      "family": "return_replacement",
+      "id": "m011",
+      "line": 232
+     },
+     {
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -231,3 +231,3 @@\n         self.consumed += len(rv)\n-        return rv\n+        pass\n \n",
+      "family": "statement_deletion",
+      "id": "m012",
+      "line": 232
+     },
+     {
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -233,3 +233,3 @@\n \n-    def readline(self, size: int = -1) -> str:\n+    def readline(self, size: int = -2) -> str:\n         rv = super().readline(size)\n",
+      "family": "constant_swap",
+      "id": "m013",
+      "line": 234
+     },
+     {
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -258,3 +258,3 @@\n \n-    def read(self, n: int = -1) -> bytes:\n+    def read(self, n: int = -2) -> bytes:\n         return self._record(self._reader.read(n))\n",
+      "family": "constant_swap",
+      "id": "m030",
+      "line": 259
+     },
+     {
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -259,3 +259,3 @@\n     def read(self, n: int = -1) -> bytes:\n-        return self._record(self._reader.read(n))\n+        return None\n \n",
+      "family": "return_replacement",
+      "id": "m031",
+      "line": 260
+     },
+     {
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -259,3 +259,3 @@\n     def read(self, n: int = -1) -> bytes:\n-        return self._record(self._reader.read(n))\n+        return b''\n \n",
+      "family": "return_replacement",
+      "id": "m032",
+      "line": 260
+     },
+     {
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -259,3 +259,3 @@\n     def read(self, n: int = -1) -> bytes:\n-        return self._record(self._reader.read(n))\n+        pass\n \n",
+      "family": "statement_deletion",
+      "id": "m033",
+      "line": 260
+     },
+     {
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -261,3 +261,3 @@\n \n-    def read1(self, n: int = -1) -> bytes:\n+    def read1(self, n: int = -2) -> bytes:\n         read1 = getattr(self._reader, \"read1\", None)\n",
+      "family": "constant_swap",
+      "id": "m034",
+      "line": 262
+     },
+     {
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -262,3 +262,3 @@\n     def read1(self, n: int = -1) -> bytes:\n-        read1 = getattr(self._reader, \"read1\", None)\n+        read1 = getattr(self._reader, '', None)\n \n",
+      "family": "constant_swap",
+      "id": "m036",
+      "line": 263
+     },
+     {
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -264,3 +264,3 @@\n \n-        if read1 is None:\n+        if not read1 is None:\n             return self.read(n)\n",
+      "family": "boolean_negation",
+      "id": "m037",
+      "line": 265
+     },
+     {
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -264,3 +264,3 @@\n \n-        if read1 is None:\n+        if read1 is not None:\n             return self.read(n)\n",
+      "family": "comparison_flip",
+      "id": "m038",
+      "line": 265
+     },
+     {
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -265,3 +265,3 @@\n         if read1 is None:\n-            return self.read(n)\n+            return None\n \n",
+      "family": "return_replacement",
+      "id": "m039",
+      "line": 266
+     },
+     {
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -265,3 +265,3 @@\n         if read1 is None:\n-            return self.read(n)\n+            return b''\n \n",
+      "family": "return_replacement",
+      "id": "m040",
+      "line": 266
+     },
+     {
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -265,3 +265,3 @@\n         if read1 is None:\n-            return self.read(n)\n+            pass\n \n",
+      "family": "statement_deletion",
+      "id": "m041",
+      "line": 266
+     },
+     {
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -269,3 +269,3 @@\n \n-    def readline(self, n: int = -1) -> bytes:\n+    def readline(self, n: int = -2) -> bytes:\n         return self._record(self._reader.readline(n))\n",
+      "family": "constant_swap",
+      "id": "m045",
+      "line": 270
+     },
+     {
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -270,3 +270,3 @@\n     def readline(self, n: int = -1) -> bytes:\n-        return self._record(self._reader.readline(n))\n+        return None\n \n",
+      "family": "return_replacement",
+      "id": "m046",
+      "line": 271
+     },
+     {
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -270,3 +270,3 @@\n     def readline(self, n: int = -1) -> bytes:\n-        return self._record(self._reader.readline(n))\n+        return b''\n \n",
+      "family": "return_replacement",
+      "id": "m047",
+      "line": 271
+     },
+     {
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -270,3 +270,3 @@\n     def readline(self, n: int = -1) -> bytes:\n-        return self._record(self._reader.readline(n))\n+        pass\n \n",
+      "family": "statement_deletion",
+      "id": "m048",
+      "line": 271
+     },
+     {
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -273,3 +273,3 @@\n     def readlines(self) -> list[bytes]:\n-        return [self._record(x) for x in self._reader.readlines()]\n+        return None\n \n",
+      "family": "return_replacement",
+      "id": "m049",
+      "line": 274
+     },
+     {
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -273,3 +273,3 @@\n     def readlines(self) -> list[bytes]:\n-        return [self._record(x) for x in self._reader.readlines()]\n+        return []\n \n",
+      "family": "return_replacement",
+      "id": "m050",
+      "line": 274
+     },
+     {
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -273,3 +273,3 @@\n     def readlines(self) -> list[bytes]:\n-        return [self._record(x) for x in self._reader.readlines()]\n+        pass\n \n",
+      "family": "statement_deletion",
+      "id": "m051",
+      "line": 274
+     },
+     {
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -276,3 +276,3 @@\n     def __iter__(self) -> cabc.Iterator[bytes]:\n-        return iter(self.readline, b\"\")\n+        return None\n \n",
+      "family": "return_replacement",
+      "id": "m052",
+      "line": 277
+     },
+     {
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -276,3 +276,3 @@\n     def __iter__(self) -> cabc.Iterator[bytes]:\n-        return iter(self.readline, b\"\")\n+        pass\n \n",
+      "family": "statement_deletion",
+      "id": "m053",
+      "line": 277
+     },
+     {
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -279,3 +279,3 @@\n     def __repr__(self) -> str:\n-        return repr(self._reader)\n+        return ''\n \n",
+      "family": "return_replacement",
+      "id": "m054",
+      "line": 280
+     },
+     {
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -279,3 +279,3 @@\n     def __repr__(self) -> str:\n-        return repr(self._reader)\n+        return None\n \n",
+      "family": "return_replacement",
+      "id": "m055",
+      "line": 280
+     },
+     {
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -279,3 +279,3 @@\n     def __repr__(self) -> str:\n-        return repr(self._reader)\n+        pass\n \n",
+      "family": "statement_deletion",
+      "id": "m056",
+      "line": 280
+     },
+     {
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -294,3 +294,3 @@\n     data = bytes(reader.recorded) + (rest or b\"\")\n-    text = data.decode(charset, \"replace\")\n+    text = data.decode(charset, '')\n \n",
+      "family": "constant_swap",
+      "id": "m063",
+      "line": 295
+     },
+     {
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -300,3 +300,3 @@\n \n-    while consumed > 0 and i < len(text):\n+    while consumed > 0 and i <= len(text):\n         if text.startswith(\"\\r\\n\", i):\n",
+      "family": "boundary_shift",
+      "id": "m071",
+      "line": 301
+     },
+     {
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -302,3 +302,3 @@\n         if text.startswith(\"\\r\\n\", i):\n-            i += 2\n+            pass\n         else:\n",
+      "family": "statement_deletion",
+      "id": "m075",
+      "line": 303
+     },
+     {
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -302,3 +302,3 @@\n         if text.startswith(\"\\r\\n\", i):\n-            i += 2\n+            i += 3\n         else:\n",
+      "family": "constant_swap",
+      "id": "m076",
+      "line": 303
+     },
+     {
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -366,3 +366,3 @@\n     exc_info: ExceptionInfo | None\n-    unconsumed_input: str\n+    pass\n \n",
+      "family": "statement_deletion",
+      "id": "m084",
+      "line": 367
+     },
+     {
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -378,3 +378,3 @@\n         exc_info: ExceptionInfo | None = None,\n-        unconsumed_input: str = \"\",\n+        unconsumed_input: str = 'x',\n     ) -> None:\n",
+      "family": "constant_swap",
+      "id": "m085",
+      "line": 379
+     },
+     {
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -484,3 +484,3 @@\n         self.charset = charset\n-        self._unconsumed_input = \"\"\n+        pass\n         self.env = env or {}\n",
+      "family": "statement_deletion",
+      "id": "m087",
+      "line": 485
+     },
+     {
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -484,3 +484,3 @@\n         self.charset = charset\n-        self._unconsumed_input = \"\"\n+        self._unconsumed_input = 'x'\n         self.env = env or {}\n",
+      "family": "constant_swap",
+      "id": "m088",
+      "line": 485
+     },
+     {
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -300,7 +300,7 @@\n \n     while consumed > 0 and i < len(text):\n         if text.startswith(\"\\r\\n\", i):\n-            i += 2\n+            i += 1\n         else:\n             i += 1\n \n",
+      "family": "semantic",
+      "id": "s001",
+      "line": 303
+     },
+     {
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -228,7 +228,7 @@\n \n     def read(self, size: int | None = -1) -> str:\n         rv = super().read(size)\n-        self.consumed += len(rv)\n+        self.consumed += 1 if rv else 0\n         return rv\n \n     def readline(self, size: int = -1) -> str:\n",
+      "family": "semantic",
+      "id": "s003",
+      "line": 231
+     }
+    ],
+    "total": 100,
+    "triaged": 0.5851
+   },
+   "pass": false
+  }
+ },
+ "gate": "G7",
+ "pass": false,
+ "provenance": {
+  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "generated_by": "live",
+  "inputs": {
+   "semantic/s001.py": "86632352692267e1575de494de196685059eb1005fa172b26989840b9f4c5b52",
+   "semantic/s002.py": "0654342d0dd25b98cf678598e51e5742070f35a96a1431362e468d3d587b1a5e",
+   "semantic/s003.py": "b8a140b117db97acd14ec0b80106720ec83cee71d8f5f843f26f5b70833083c0",
+   "semantic/s004.py": "e87f721df0895d6882e7ed3250d2c9f61f156a82b2eb8b2b54b2c98268a26bdc",
+   "semantic/s005.py": "12ddf30f94b2f734266e520d5067ee7e97d4d72e608521c289032ad6f69f9b45",
+   "semantic/s006.py": "31d3417c93b4bac55f7e5b2d57bdff28348eb88d5452955b31dea2b9302834d2",
+   "semantic/s007.py": "56069ecbf85c046c77ed44134e6ea891ea4017e982e9ae8f35f46c65bec30ee9",
+   "semantic/s008.py": "8c0e152da9e799a88e2fb6002fae47695ce71435d86aa226382678bdd1f023fe",
+   "semantic/semantic.json": "e6065bdc0e52bf5a5fd87072f13e7f5c8394d35943a3473f55c4d04c675b7cb9"
+  },
+  "package": "result-unconsumed-input-reports-unread-stdin",
+  "package_sha256": "b7b5c2ab68e71f4a7150831d41562be0cb801e85501d29de1a48c368542597c5"
+ },
+ "scores": {
+  "raw": 0.55,
+  "triaged": 0.5851
+ }
+}

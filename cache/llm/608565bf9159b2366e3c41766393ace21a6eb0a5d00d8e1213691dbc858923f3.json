@@ -1,0 +1,19 @@
+{
+ "messages": [
+  {
+   "content": "A change to the Python library `click` was implemented, then mutated. The mutant below\npassed every test of the task. Decide whether it is EQUIVALENT: no caller following the\ninstruction could ever observe a difference from the original (same results, same exceptions,\nsame output, for every input the instruction allows). If any such input behaves differently,\nit is NOT equivalent; say which input.\n\nReply with one JSON object only: {\"equivalent\": true or false, \"reason\": \"<one sentence; for\nfalse, the input that tells them apart>\"}\n\n## Instruction\n# Progress bar template exposes individual fields\n\n`click.progressbar` renders each line by formatting `bar_template` with a mapping that has only `label`, `bar` and `info`. Any other placeholder, such as `%(pos)s`, raises `KeyError` when the bar is rendered. Users who want a custom layout cannot get the position, total, percentage or ETA as separate values. They can only use the combined `%(info)s` string, which is controlled by `show_pos`, `show_percent` and `show_eta`.\n\nExtend the mapping used to format `bar_template` so these values are available individually. The change belongs in the `ProgressBar` rendering code in `click.termui` / `click._termui_impl`. The `click.progressbar` signature does not change.\n\n## Requirements\n\n- **R1 (NEW).** `bar_template` may use `%(pos)s`, which renders the current position as a plain integer string.\n  Example: after 3 steps, `'%(pos)s'` renders `3`.\n- **R2 (NEW).** `bar_template` may use `%(length)s`, which renders the total length as a string. When the length is unknown (no length and an iterable without `__len__`), it renders `?`.\n  Example: `range(4)` gives `4`.\n- **R3 (NEW).** `bar_template` may use `%(percent)s`, which renders the completion percentage as an integer from 0 to 100, with no `%` sign and no padding. When the length is unknown, it renders an empty string.\n  Example: 2 of 4 gives `50`.\n- **R4 (NEW).** `bar_template` may use `%(eta)s`, which renders the same formatted ETA text that the default info section uses (for example `00:00:03`). It renders an empty string when the bar is finished or the ETA is unknown. It does not depend on the `show_eta` argument.\n- **R5 (PRESERVED).** The existing keys `%(label)s`, `%(bar)s` and `%(info)s` keep their current values and behaviour. A template that uses only these keys, including the default template, renders exactly as before. The `show_eta`, `show_percent`, `show_pos` and `info_sep` options still affect only `%(info)s`.\n- **R6 (PRESERVED).** Using a placeholder name that is not one of `label`, `bar`, `info`, `pos`, `length`, `percent` or `eta` still raises `KeyError` at render time.\n\n\n## The mutation (unified diff against the correct implementation)\n--- a/src/click/_termui_impl.py\n+++ b/src/click/_termui_impl.py\n@@ -244,7 +244,7 @@\n                 \"label\": self.label,\n                 \"bar\": self.format_bar(),\n                 \"info\": self.info_sep.join(info_bits),\n-                \"pos\": str(self.pos),\n+                \"pos\": self.format_pos(),\n                 \"length\": \"?\" if self.length is None else str(self.length),\n                 \"percent\": (\n                     \"\" if self.length is None else str(int(self.pct * 100))\n\n",
+   "role": "user"
+  }
+ ],
+ "model": "claude-sonnet-5-5",
+ "params": {
+  "max_tokens": 8000
+ },
+ "role": "triage_a",
+ "text": "{\"equivalent\": false, \"reason\": \"In click's ProgressBar, `format_pos()` returns `pos/length` (e.g. `3/4`) when the length is known, but R1 requires `%(pos)s` to be the plain integer string, so `progressbar(range(4))` after 3 steps with template `'%(pos)s'` renders `3/4` in the mutant and `3` in the original.\"}",
+ "usage": {
+  "completion_tokens": 306,
+  "prompt_tokens": 1172,
+  "total_tokens": 1478
+ }
+}

@@ -1,0 +1,223 @@
+{
+ "agent": "nop",
+ "collection_errors": [],
+ "exception": null,
+ "fail_to_pass": {
+  "tests/test_factory_args_envvar.py::test_r1_env_tokens_are_prepended_positional": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'args_envvar'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_args_envvar.py::test_r1_env_tokens_are_split_and_used[double-quoted]": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'args_envvar'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_args_envvar.py::test_r1_env_tokens_are_split_and_used[equals-form]": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'args_envvar'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_args_envvar.py::test_r1_env_tokens_are_split_and_used[escaped-space]": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'args_envvar'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_args_envvar.py::test_r1_env_tokens_are_split_and_used[single-quoted]": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'args_envvar'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_args_envvar.py::test_r1_returns_callback_value_with_envvar": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'args_envvar'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_args_envvar.py::test_r2_explicit_args_override_env[env-later-wins]": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'args_envvar'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_args_envvar.py::test_r2_explicit_args_override_env[env-only]": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'args_envvar'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_args_envvar.py::test_r2_explicit_args_override_env[equals-override]": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'args_envvar'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_args_envvar.py::test_r2_explicit_args_override_env[explicit-overrides]": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'args_envvar'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_args_envvar.py::test_r2_property_last_option_wins": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'args_envvar'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_args_envvar.py::test_r2_property_order_env_then_explicit": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'args_envvar'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_args_envvar.py::test_r2_sys_argv_empty_uses_env": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'args_envvar'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_args_envvar.py::test_r2_sys_argv_used_after_env": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'args_envvar'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_args_envvar.py::test_r3_nested_groups_apply_once": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'args_envvar'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_args_envvar.py::test_r3_not_reapplied_to_subcommand[no-sub-args]": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'args_envvar'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_args_envvar.py::test_r3_not_reapplied_to_subcommand[with-sub-args]": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'args_envvar'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_args_envvar.py::test_r3_subcommand_option_not_set_from_env": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'args_envvar'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_args_envvar.py::test_r4_group_malformed_env_does_not_run_group": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'args_envvar'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_args_envvar.py::test_r4_malformed_raises_usage_error[open-double]": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'args_envvar'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_args_envvar.py::test_r4_malformed_raises_usage_error[open-single]": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'args_envvar'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_args_envvar.py::test_r4_malformed_raises_usage_error[trailing-backslash]": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'args_envvar'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_args_envvar.py::test_r4_not_a_plain_value_error": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'args_envvar'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_args_envvar.py::test_r4_standalone_exits_2_and_writes_stderr[open-double]": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'args_envvar'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_args_envvar.py::test_r4_standalone_exits_2_and_writes_stderr[open-single]": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'args_envvar'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_args_envvar.py::test_r4_standalone_exits_2_and_writes_stderr[trailing-backslash]": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'args_envvar'",
+   "outcome": "failed",
+   "type": "TypeError"
+  }
+ },
+ "fail_to_pass_counts": {
+  "failed:exception": 26
+ },
+ "harbor_exit_code": 0,
+ "junit_found": true,
+ "label": "G2 nop",
+ "pass_to_pass_counts": {
+  "failed:exception": 6,
+  "passed": 2375
+ },
+ "pass_to_pass_not_passed": {
+  "tests/test_factory_args_envvar.py::test_r5_empty_value_is_noop": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'args_envvar'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_args_envvar.py::test_r5_unset_variable_is_noop": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'args_envvar'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_args_envvar.py::test_r6_extras_and_prog_name_still_forwarded": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'args_envvar'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_args_envvar.py::test_r6_list_not_mutated": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'args_envvar'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_args_envvar.py::test_r6_list_not_mutated_on_error": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'args_envvar'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_args_envvar.py::test_r6_standalone_mode_still_exits_zero": {
+   "kind": "exception",
+   "message": "TypeError: Context.__init__() got an unexpected keyword argument 'args_envvar'",
+   "outcome": "failed",
+   "type": "TypeError"
+  }
+ },
+ "provenance": {
+  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "generated_by": "live",
+  "package": "default-arguments-from-an-environment-variable",
+  "package_sha256": "8cd484d1314ecdb4ce415a81f5fb1b48078c25ed9703d4e3e5e6607e5d6c824b"
+ },
+ "reported_ids_sha256": "c3abcf521d6cab5e6243cc7b6435acd86be316df97c98de9f84fdd4e10452005",
+ "reward": 0.0,
+ "reward_consistent": true,
+ "reward_recomputed": 0.0,
+ "task": "default-arguments-from-an-environment-variable"
+}

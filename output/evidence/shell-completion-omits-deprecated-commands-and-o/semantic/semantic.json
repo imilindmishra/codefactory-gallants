@@ -1,0 +1,254 @@
+{
+ "cache_key": "a1108afeb47dce6dc312f457ab38de6db1fb8453787099f8d79ac8cecabcf1c9",
+ "discarded": [],
+ "mutants": [
+  {
+   "description": "Deprecated subcommand exact-match exception uses a prefix check instead of equality",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -79,7 +79,7 @@\n             if (\n                 command is not None\n                 and not command.hidden\n-                and (not command.deprecated or name == incomplete)\n+                and (not command.deprecated or name.startswith(incomplete))\n             ):\n                 yield name, command\n \n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s001",
+   "line": 82,
+   "mutated": "and (not command.deprecated or name.startswith(incomplete))",
+   "original": "and (not command.deprecated or name == incomplete)",
+   "path": "src/click/core.py",
+   "source_file": "s001.py",
+   "source_sha256": "34488e37d74607752e7a483f47b7591772953e52be4a4118855e029caec17f31",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "667c4c23d8c8ec3a27c2b0ef6a2a7dbdc7e56370d11e4deadee8f74950889720",
+     "triage_b": "122364c1c59c98af7261249660cbb947cd16a19b79d7df728a8a5f4e1ae27e90"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "The helper already requires `name.startswith(incomplete)` before this check, so the mutant's `name.startswith(incomplete)` is always true and deprecated commands are never filtered; completing `\"\"` or `ol` on a group with deprecated `old` wrongly returns `old`, violating R1 and R3."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant lets a deprecated subcommand through whenever its name merely starts with the incomplete text, so completing `ol` on a group with deprecated `old` returns `old`, while the original returns nothing (R3 requires exact equality)."
+     }
+    }
+   }
+  },
+  {
+   "description": "Deprecated subcommands are never returned even on exact match",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -79,7 +79,7 @@\n             if (\n                 command is not None\n                 and not command.hidden\n-                and (not command.deprecated or name == incomplete)\n+                and not command.deprecated\n             ):\n                 yield name, command\n \n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s002",
+   "line": 82,
+   "mutated": "and not command.deprecated",
+   "original": "and (not command.deprecated or name == incomplete)",
+   "path": "src/click/core.py",
+   "source_file": "s002.py",
+   "source_sha256": "644058924f9a70cb92560733eb580b96e5cf452209c54a4d5d4d1a33ffe75950",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "ef8d916a0358ecd8c010296564d4cbda07b6d530e817a422447ffd4f83c0cef4",
+     "triage_b": "1eb7b5de97c28a0b4134fecd503a0310c3c8a1ce5a486415b496ce752d38fb9d"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "The mutant drops the `name == incomplete` exception for deprecated commands, so completing `old` on a group with a deprecated subcommand `old` returns `old` in the original but nothing in the mutant, which violates R3 (and R4 for chained siblings)."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant drops the exact-match exception: with a deprecated subcommand `old` on a group, completing `old` returns `old` in the original (R3) but returns nothing in the mutant."
+     }
+    }
+   }
+  },
+  {
+   "description": "Deprecated filter only applies to commands with a string message, not True",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -79,7 +79,7 @@\n             if (\n                 command is not None\n                 and not command.hidden\n-                and (not command.deprecated or name == incomplete)\n+                and (not isinstance(command.deprecated, str) or name == incomplete)\n             ):\n                 yield name, command\n \n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s003",
+   "line": 82,
+   "mutated": "and (not isinstance(command.deprecated, str) or name == incomplete)",
+   "original": "and (not command.deprecated or name == incomplete)",
+   "path": "src/click/core.py",
+   "source_file": "s003.py",
+   "source_sha256": "54bb0f1d15f9c66fd80163bc218f58e82e296c7e15b444f8d9b8d67ff5db3e3e",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "d62e07509bff6e54e170258514de25f4ccb0c02ba2b579953569744113374641",
+     "triage_b": "3ed058852cbfc3996d55351d5a250f166c2f8c12108553b54f9f73273be01073"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "A subcommand with deprecated=True (a bool) is hidden by the original (`not True` is False), but the mutant keeps it because `not isinstance(True, str)` is True, so completing `\"\"` on a group with `old` (deprecated=True) and `new` wrongly returns `old` too."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant changes the subcommand filter so that a subcommand with `deprecated=True` (a bool, not a string) is no longer excluded: for a group with `old` (deprecated=True) and `new`, completing `\"\"` returns only `new` in the original but returns both `old` and `new` under the mutant."
+     }
+    }
+   }
+  },
+  {
+   "description": "Deprecated options are never returned, even on exact match",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1451,7 +1451,7 @@\n                     CompletionItem(name, help=param.help)\n                     for name in [*param.opts, *param.secondary_opts]\n                     if name.startswith(incomplete)\n-                    and (not param.deprecated or name == incomplete)\n+                    and not param.deprecated\n                 )\n \n         while ctx.parent is not None:\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s004",
+   "line": 1454,
+   "mutated": "and not param.deprecated",
+   "original": "and (not param.deprecated or name == incomplete)",
+   "path": "src/click/core.py",
+   "source_file": "s004.py",
+   "source_sha256": "3cd3c6e416e817f8c0561de9269e848489ae7f1834a7fb1caeac5130f554b8ae",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "fea7fc7f6923da5efea3afd1feca59df89b1611eee0a1260e48a19e2c58b3917",
+     "triage_b": "b85f9aaed7a0f6c61c6cc17e9287978b0a9e1c9f814516418eae7b07cc0bb80d"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "The mutant drops the exact-match exception (R3) for deprecated options in Command.shell_complete: completing `--old` on a command with a deprecated, visible, not-yet-given `--old` option returns `--old` in the original but returns nothing in the mutant."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant drops the exact-match exception for deprecated options: completing `--old` on a command with a deprecated option `--old` returns `--old` in the original but returns nothing in the mutant."
+     }
+    }
+   }
+  },
+  {
+   "description": "Option exact-match exception is a prefix check, so deprecated options leak",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1451,7 +1451,7 @@\n                     CompletionItem(name, help=param.help)\n                     for name in [*param.opts, *param.secondary_opts]\n                     if name.startswith(incomplete)\n-                    and (not param.deprecated or name == incomplete)\n+                    and (not param.deprecated or name.startswith(incomplete))\n                 )\n \n         while ctx.parent is not None:\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s005",
+   "line": 1454,
+   "mutated": "and (not param.deprecated or name.startswith(incomplete))",
+   "original": "and (not param.deprecated or name == incomplete)",
+   "path": "src/click/core.py",
+   "source_file": "s005.py",
+   "source_sha256": "608a4508cb88f2efc2cd50ec39db12a3dcaee143ca09d4813ff4da318f231530",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "e3546870c581f170808a7bc3b401063f994ca522452e5be61c1a6fbc7f54fb88",
+     "triage_b": "90cae36df5d120c218717dbe95db61c89fc8bc8c962af00c224dd0795d0eb9b4"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "Completing `--` on a command with a deprecated option `--old` returns `--old` in the mutant (the added `name.startswith(incomplete)` check is always true), but the original filters it out because `--old` != `--`."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant makes the deprecated-option filter always true, because the outer `if name.startswith(incomplete)` already holds, so deprecated options are suggested again: on a command with `--old` (deprecated) and `--new`, completing `--` returns both `--old` and `--new` instead of only `--new` as the original does."
+     }
+    }
+   }
+  },
+  {
+   "description": "Deprecated option filtering only applies to primary opts, not secondary_opts",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1451,7 +1451,11 @@\n                     CompletionItem(name, help=param.help)\n                     for name in [*param.opts, *param.secondary_opts]\n                     if name.startswith(incomplete)\n-                    and (not param.deprecated or name == incomplete)\n+                    and (\n+                        not param.deprecated\n+                        or name == incomplete\n+                        or name in param.secondary_opts\n+                    )\n                 )\n \n         while ctx.parent is not None:\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s006",
+   "line": 1454,
+   "mutated": "and ( / not param.deprecated / or name == incomplete / or name in param.secondary_opts / )",
+   "original": "and (not param.deprecated or name == incomplete)",
+   "path": "src/click/core.py",
+   "source_file": "s006.py",
+   "source_sha256": "95eb2a8d4b9cd0c4153dcb44d6b57ffd9d54135e07d7e433f56451b268b340c3",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "a8faea6a0d72dd1cef82f2666d00c5e6b1319c534f946cda71d025d1fb00a3ce",
+     "triage_b": "1f96abd7682822bc7b2c1c9a9c00f93566c3894bd44a8b78056e4117587c4dc4"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "A deprecated boolean flag like `--old/--no-old` completed with `--` returns `--no-old` in the mutant (secondary opt exempted), but the original omits it."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "A deprecated boolean option with a secondary name, such as `--shout/--no-shout` marked deprecated, completed with incomplete text `--no` returns `--no-shout` under the mutant but nothing in the original, violating R2."
+     }
+    }
+   }
+  },
+  {
+   "description": "Hidden commands are shown when the incomplete text exactly equals their name",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -78,7 +78,7 @@\n \n             if (\n                 command is not None\n-                and not command.hidden\n+                and (not command.hidden or name == incomplete)\n                 and (not command.deprecated or name == incomplete)\n             ):\n                 yield name, command\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s007",
+   "line": 81,
+   "mutated": "and (not command.hidden or name == incomplete)",
+   "original": "and not command.hidden",
+   "path": "src/click/core.py",
+   "source_file": "s007.py",
+   "source_sha256": "9ac3fe40bd8c6e0c8e52a2f02c950f95cc23c0a624c36cda11b78318a20958e2",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "0ad579bc660f00ebf05f92330488212e8e6158874c07a25635803e97a345e44b",
+     "triage_b": "d0051fe7c3585e1ca74839bf36089fde3ddc4578874bfe300f337edf7615351d"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "The mutant lets a hidden command through when `name == incomplete`, which violates R7; for a group with a hidden, non-deprecated subcommand `secret`, completing `secret` returns it in the mutant but not in the original."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant lets a hidden subcommand through when the incomplete text exactly equals its name, so a group with hidden command `secret` returns `secret` for incomplete `secret` under the mutant but returns nothing in the original, violating R7."
+     }
+    }
+   }
+  },
+  {
+   "description": "Exact-match exception for deprecated commands is case-insensitive",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -79,7 +79,7 @@\n             if (\n                 command is not None\n                 and not command.hidden\n-                and (not command.deprecated or name == incomplete)\n+                and (not command.deprecated or name.lower() == incomplete.lower())\n             ):\n                 yield name, command\n \n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s008",
+   "line": 82,
+   "mutated": "and (not command.deprecated or name.lower() == incomplete.lower())",
+   "original": "and (not command.deprecated or name == incomplete)",
+   "path": "src/click/core.py",
+   "source_file": "s008.py",
+   "source_sha256": "a951d2447c3ecfc11b99c77ab2767df2e92af1724d8cc4840a52f978535e5423",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "cfe2556fe69a185c81adb823538561111cf9a10c33b8602734ee7aae6dafca9d",
+     "triage_b": "c4e2aeda86c14ddb2e10df7d2a712bb913253f97dfccf107ec2cb7052565b7cb"
+    },
+    "equivalent": true,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": true,
+      "reason": "The helper only reaches this condition after `name.startswith(incomplete)` (as I recall the click source; the diff does not show it), so `incomplete` is always a prefix of `name`. If it were a proper prefix, `name.lower()` would be strictly longer than `incomplete.lower()`, because lowercasing a non-empty remainder never gives an empty string. So case-insensitive equality holds only when `name == incomplete`, the same as the original check."
+     },
+     "triage_b": {
+      "equivalent": true,
+      "reason": "The mutant only changes the exact-match exception, and the surrounding prefix check (`name.startswith(incomplete)`) already forces `name` to begin with `incomplete`; for any such pair, case-insensitive equality reduces to plain equality, so the accepted set is identical to the original's."
+     }
+    }
+   }
+  }
+ ],
+ "provenance": {
+  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "generated_by": "live",
+  "package": "shell-completion-omits-deprecated-commands-and-o",
+  "package_sha256": "329c07eeab58a2d963032399e51fda8ae845d0690c75fee1fc2d3a21fc2448b8"
+ },
+ "runner": "live"
+}

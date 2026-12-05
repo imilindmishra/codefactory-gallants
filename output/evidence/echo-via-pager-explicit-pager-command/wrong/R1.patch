@@ -1,0 +1,103 @@
+diff --git a/src/click/termui.py b/src/click/termui.py
+index 8fe0085..33fc4cb 100644
+--- a/src/click/termui.py
++++ b/src/click/termui.py
+@@ -16,6 +16,7 @@ from . import _compat
+ from ._compat import isatty
+ from ._compat import strip_ansi
+ from .exceptions import Abort
++from .exceptions import ClickException
+ from .exceptions import UsageError
+ from .globals import resolve_color_default
+ from .types import Choice
+@@ -367,10 +368,14 @@ def get_pager_file(
+ def echo_via_pager(
+     text_or_generator: cabc.Iterable[str] | t.Callable[[], cabc.Iterable[str]] | str,
+     color: bool | None = None,
++    pager: str | None = None,
+ ) -> None:
+     """This function takes a text and shows it via an environment specific
+     pager on stdout.
+ 
++    .. versionchanged:: 8.5.0
++       Added the ``pager`` parameter.
++
+     .. versionchanged:: 3.0
+        Added the `color` flag.
+ 
+@@ -378,6 +383,11 @@ def echo_via_pager(
+                               generator emitting the text to page.
+     :param color: controls if the pager supports ANSI colors or not.  The
+                   default is autodetection.
++    :param pager: a pager command to run, split into program and
++        arguments with :mod:`shlex`. It receives the text on its stdin.
++        It takes precedence over the ``PAGER`` environment variable and
++        platform defaults, and runs even if stdout is not a terminal.
++        If the program cannot be found, :exc:`ClickException` is raised.
+     """
+ 
+     if inspect.isgeneratorfunction(text_or_generator):
+@@ -390,13 +400,60 @@ def echo_via_pager(
+     # convert every element of i to a text type if necessary
+     text_generator = (el if isinstance(el, str) else str(el) for el in i)
+ 
+-    with get_pager_file(color=color) as pager:
++    if pager is not None:
++        # Imported lazily to keep ``import click`` light.
++        import subprocess
++
++        args = pager.split()
++        name = args[0] if args else pager
++
++        try:
++            sys.stdout.flush()
++        except Exception:
++            pass
++
++        try:
++            if not args:
++                raise FileNotFoundError(name)
++
++            proc = subprocess.Popen(
++                args,
++                stdin=subprocess.PIPE,
++                text=True,
++                encoding=_compat.get_best_encoding(sys.stdout),
++                errors="replace",
++            )
++        except FileNotFoundError:
++            raise ClickException(
++                _("Pager '{name}' not found.").format(name=name)
++            ) from None
++
++        stdin = t.cast("t.TextIO", proc.stdin)
++
++        try:
++            for text in itertools.chain(text_generator, "\n"):
++                stdin.write(text)
++                stdin.flush()
++        except BrokenPipeError:
++            # The pager exited before reading everything.
++            pass
++        finally:
++            try:
++                stdin.close()
++            except BrokenPipeError:
++                pass
++
++            proc.wait()
++
++        return
++
++    with get_pager_file(color=color) as pager_file:
+         for text in itertools.chain(text_generator, "\n"):
+-            pager.write(text)
++            pager_file.write(text)
+             # Flush after each write so a slow generator streams to the pager
+             # incrementally rather than staying invisible until the pipe buffer
+             # fills (~8 KB).
+-            pager.flush()
++            pager_file.flush()
+ 
+ 
+ @t.overload

@@ -1,0 +1,149 @@
+{
+ "agent": "oracle",
+ "collection_errors": [],
+ "exception": null,
+ "fail_to_pass": {
+  "tests/test_factory_json_type.py::test_r1_argument_parses_sequence": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_json_type.py::test_r1_convert_str_uses_json_loads": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_json_type.py::test_r1_instance_and_exports": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_json_type.py::test_r1_option_parses_object": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_json_type.py::test_r1_r3_r4_property_roundtrip_and_schema": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_json_type.py::test_r2_cli_message_and_exit_code": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_json_type.py::test_r2_cli_message_second_case": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_json_type.py::test_r2_convert_raises_bad_parameter_with_position[empty]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_json_type.py::test_r2_convert_raises_bad_parameter_with_position[missing-value]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_json_type.py::test_r2_convert_raises_bad_parameter_with_position[multiline]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_json_type.py::test_r2_convert_raises_bad_parameter_with_position[unclosed-list]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_json_type.py::test_r2_convert_raises_bad_parameter_with_position[unquoted]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_json_type.py::test_r2_property_truncated_documents_report_decoder_position": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_json_type.py::test_r3_call_leaves_original_unchanged": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_json_type.py::test_r3_cli_schema_failure": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_json_type.py::test_r3_cli_schema_success": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_json_type.py::test_r3_no_schema_accepts_any_value[float]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_json_type.py::test_r3_no_schema_accepts_any_value[int]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_json_type.py::test_r3_no_schema_accepts_any_value[no]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_json_type.py::test_r3_no_schema_accepts_any_value[nothing]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_json_type.py::test_r3_no_schema_accepts_any_value[sequence]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_json_type.py::test_r3_no_schema_accepts_any_value[text]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_json_type.py::test_r3_no_schema_accepts_any_value[yes]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_json_type.py::test_r3_schema_keyword_and_match_returned_unchanged": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_json_type.py::test_r3_schema_mismatch_names_type": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_json_type.py::test_r3_schema_tuple_of_types": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_json_type.py::test_r4_bytes_are_parsed": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_json_type.py::test_r4_mapping_identity_preserved": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_json_type.py::test_r4_non_string_not_parsed": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_json_type.py::test_r4_non_string_passes_through[bool]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_json_type.py::test_r4_non_string_passes_through[float]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_json_type.py::test_r4_non_string_passes_through[int]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_json_type.py::test_r4_non_string_passes_through[mapping]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_json_type.py::test_r4_non_string_passes_through[nested]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_json_type.py::test_r4_non_string_passes_through[sequence]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_json_type.py::test_r4_schema_applies_to_parsed_values": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_json_type.py::test_r5_get_metavar_value": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_json_type.py::test_r5_help_metavar_for_configured_type": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_json_type.py::test_r5_help_shows_metavar": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_json_type.py::test_r5_to_info_dict": {
+   "outcome": "passed"
+  }
+ },
+ "fail_to_pass_counts": {
+  "passed": 40
+ },
+ "harbor_exit_code": 0,
+ "junit_found": true,
+ "label": "G3 oracle 1",
+ "pass_to_pass_counts": {
+  "passed": 2379
+ },
+ "pass_to_pass_not_passed": {},
+ "provenance": {
+  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "generated_by": "live",
+  "package": "click-json-parameter-type",
+  "package_sha256": "2d0f031ae2386f8d885c21371f4a9946565a541840c35406daad34b01b9819b4"
+ },
+ "reported_ids_sha256": "5f61d7c3b1117ecdfe1825347bb60cedf2bb7f0f9e562682d8915b8e6bd88c2d",
+ "reward": 1.0,
+ "reward_consistent": true,
+ "reward_recomputed": 1.0,
+ "task": "click-json-parameter-type"
+}

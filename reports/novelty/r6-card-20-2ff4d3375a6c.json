@@ -1,0 +1,64 @@
+{
+ "card_id": "r6-card-20",
+ "new_names": [
+  "hint"
+ ],
+ "hits": {
+  "base": {
+   "hint": [
+    "examples/repo/repo.py:137: hint = [\"\", \"\", marker, \"#\"]",
+    "src/click/exceptions.py:91: hint = \"\"",
+    "src/click/exceptions.py:99: hint = _(\"Try '{command} {option}' for help.\").format(",
+    "src/click/exceptions.py:103: hint = f\"{hint}\\n\"",
+    "src/click/exceptions.py:348: def __init__(self, filename: str, hint: str | None = None) -> None:"
+   ]
+  },
+  "main": {
+   "hint": [
+    "examples/repo/repo.py:137: hint = [\"\", \"\", marker, \"#\"]",
+    "src/click/exceptions.py:91: hint = \"\"",
+    "src/click/exceptions.py:99: hint = _(\"Try '{command} {option}' for help.\").format(",
+    "src/click/exceptions.py:103: hint = f\"{hint}\\n\"",
+    "src/click/exceptions.py:348: def __init__(self, filename: str, hint: str | None = None) -> None:"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "hint": [
+    "kdeldycke/click-extra/click_extra/config/schema.py:640: hint = field.type",
+    "kdeldycke/click-extra/click_extra/config/schema.py:766: def _is_mapping_type(hint: object) -> bool:",
+    "kdeldycke/click-extra/click_extra/config/schema.py:774: def _is_extension_field(field: Field, hint: object) -> bool:",
+    "kdeldycke/click-extra/click_extra/config/schema.py:825: hint = hints.get(f.name)",
+    "kdeldycke/click-extra/click_extra/config/schema.py:950: hint: type | None,"
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "Hint line on ClickException and UsageError",
+  "kind": "new",
+  "subsystem": "click.exceptions.ClickException",
+  "behaviour_today": "ClickException takes only a message. There is no standard way to add a follow-up suggestion line below the error.",
+  "new_behaviour": "ClickException.__init__(message, hint=None), UsageError.__init__(message, ctx=None, hint=None) and BadParameter accept a `hint`. show() prints the usual output, then an extra line 'Hint: <hint>' to the same stream after the 'Error: ...' line. format_message() is unchanged and does not include the hint. A hint is accepted but never shown when empty or None. The exit code is unchanged, and the hint is available as the `.hint` attribute.",
+  "demo_command": "python -c \"import click\n@click.command()\ndef c(): raise click.ClickException('no config', hint='run `tool init` first')\nc()\"; echo $?",
+  "target_mistake": "Merging the hint into format_message so other consumers see it, or printing it to stdout. Breaking subclass signatures such as BadParameter and MissingParameter, which forward positional parameters.",
+  "touched_symbols": [
+   "click.exceptions.ClickException.__init__",
+   "click.exceptions.ClickException.show",
+   "click.exceptions.UsageError.__init__",
+   "click.exceptions.UsageError.show",
+   "click.exceptions.BadParameter.__init__"
+  ],
+  "id": "r6-card-20"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r6-card-20-2ff4d3375a6c.json"
+}

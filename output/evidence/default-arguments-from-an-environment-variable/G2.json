@@ -1,0 +1,106 @@
+{
+ "checks": {
+  "every_feature_test_fails_in_its_body": {
+   "detail": {
+    "kinds": {
+     "failed:exception": 26
+    },
+    "not_failing": {}
+   },
+   "pass": true
+  },
+  "every_feature_test_fails_on_its_own": {
+   "detail": {},
+   "pass": true
+  },
+  "every_regression_test_passes": {
+   "detail": {
+    "counts": {
+     "failed:exception": 6,
+     "passed": 2375
+    },
+    "not_passed": {
+     "tests/test_factory_args_envvar.py::test_r5_empty_value_is_noop": {
+      "kind": "exception",
+      "message": "TypeError: Context.__init__() got an unexpected keyword argument 'args_envvar'",
+      "outcome": "failed",
+      "type": "TypeError"
+     },
+     "tests/test_factory_args_envvar.py::test_r5_unset_variable_is_noop": {
+      "kind": "exception",
+      "message": "TypeError: Context.__init__() got an unexpected keyword argument 'args_envvar'",
+      "outcome": "failed",
+      "type": "TypeError"
+     },
+     "tests/test_factory_args_envvar.py::test_r6_extras_and_prog_name_still_forwarded": {
+      "kind": "exception",
+      "message": "TypeError: Context.__init__() got an unexpected keyword argument 'args_envvar'",
+      "outcome": "failed",
+      "type": "TypeError"
+     },
+     "tests/test_factory_args_envvar.py::test_r6_list_not_mutated": {
+      "kind": "exception",
+      "message": "TypeError: Context.__init__() got an unexpected keyword argument 'args_envvar'",
+      "outcome": "failed",
+      "type": "TypeError"
+     },
+     "tests/test_factory_args_envvar.py::test_r6_list_not_mutated_on_error": {
+      "kind": "exception",
+      "message": "TypeError: Context.__init__() got an unexpected keyword argument 'args_envvar'",
+      "outcome": "failed",
+      "type": "TypeError"
+     },
+     "tests/test_factory_args_envvar.py::test_r6_standalone_mode_still_exits_zero": {
+      "kind": "exception",
+      "message": "TypeError: Context.__init__() got an unexpected keyword argument 'args_envvar'",
+      "outcome": "failed",
+      "type": "TypeError"
+     }
+    }
+   },
+   "pass": false
+  },
+  "failure_is_the_missing_feature": {
+   "detail": {
+    "accepted": [
+     "assertion",
+     "exception:TypeError",
+     "missing_symbol"
+    ],
+    "not_passing_alone_with_reference_patch": {},
+    "wrong_kind": {}
+   },
+   "pass": true
+  },
+  "no_collection_errors": {
+   "detail": {
+    "errors": [],
+    "feature_modules": [
+     "tests/test_factory_args_envvar.py"
+    ]
+   },
+   "pass": true
+  },
+  "reward_is_zero": {
+   "detail": 0.0,
+   "pass": true
+  },
+  "reward_matches_junit": {
+   "detail": 0.0,
+   "pass": true
+  },
+  "trial_ran": {
+   "detail": null,
+   "pass": true
+  }
+ },
+ "gate": "G2",
+ "pass": false,
+ "provenance": {
+  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "generated_by": "live",
+  "package": "default-arguments-from-an-environment-variable",
+  "package_sha256": "8cd484d1314ecdb4ce415a81f5fb1b48078c25ed9703d4e3e5e6607e5d6c824b"
+ }
+}

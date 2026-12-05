@@ -1,0 +1,84 @@
+{
+ "provenance": {
+  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "generated_by": "live",
+  "package": "callable-help-text-evaluated-lazily",
+  "package_sha256": "e26716c9e11cf1c339545b117ac4f176c360c2298fb24e7870d3142ca57a0541"
+ },
+ "results": {
+  "R1": {
+   "attempts": [
+    {
+     "cache_key": "6db1fbd032021d70c151ddd0caa5c4b4dc41de9695613ef107b14c0761847e5d",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R1.patch",
+   "patch_sha256": "d66a1ee4c178be34e97831c6febaa7c332fdee510bf65c6eab838b3a5bdaf4a2",
+   "requirement": "R1"
+  },
+  "R2": {
+   "attempts": [
+    {
+     "cache_key": "c6d0c05fefa026e797bc5b77180390143c8272f0a215399634ccc4997949496c",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R2.patch",
+   "patch_sha256": "2e879b5251f0c6450b105ac2d8e7361fd7438764bbc5fafb1c3e33e804ba88ed",
+   "requirement": "R2"
+  },
+  "R3": {
+   "attempts": [
+    {
+     "cache_key": "7c07e853f089fc00027429b388a29a3f45b28dd359c43d2db432741795fd586f",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R3.patch",
+   "patch_sha256": "c1eeba983501f2dcb59214e35efa4976ee025322f65309b6ba01667ce97aaa3d",
+   "requirement": "R3"
+  },
+  "R4": {
+   "attempts": [
+    {
+     "cache_key": "58ab211e5bfc2fa675b8d404217867fefe39e0fed381f7e858327228db3ba613",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R4.patch",
+   "patch_sha256": "9c29f16afc607385544bb9920d64f19dd808639d7c40a6be8ac7a842abad0f35",
+   "requirement": "R4"
+  },
+  "R5": {
+   "attempts": [
+    {
+     "cache_key": "3ca301a78028f80452b541357143aee34a68b4ab2f1e6319d2bbf89c09038411",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R5.patch",
+   "patch_sha256": "270c1c7cdd95d8bc4d205c3d14291a59df243dc606958d4b7f1a57ef63ab9a6e",
+   "requirement": "R5"
+  },
+  "R6": {
+   "attempts": [
+    {
+     "cache_key": "0fb9033a4c2bf724c6666acda089a0fbe9bd21d402725e8670c1d45b023d8874",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R6.patch",
+   "patch_sha256": "3b2ddc2b7b8b9bf792c6c9acad366b108be95ed214d41c4895d7dd0bfb3ae056",
+   "requirement": "R6"
+  }
+ },
+ "runner": "live"
+}

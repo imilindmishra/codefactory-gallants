@@ -1,0 +1,47 @@
+diff --git a/src/click/_termui_impl.py b/src/click/_termui_impl.py
+index 99ba7f9..2353aa0 100644
+--- a/src/click/_termui_impl.py
++++ b/src/click/_termui_impl.py
+@@ -244,6 +244,12 @@ class ProgressBar(t.Generic[V]):
+                 "label": self.label,
+                 "bar": self.format_bar(),
+                 "info": self.info_sep.join(info_bits),
++                "pos": str(self.pos),
++                "length": "?" if self.length is None else str(self.length),
++                "percent": (
++                    "" if self.length is None else str(int(self.pct * 100))
++                ),
++                "eta": self.format_eta() if self.eta_known else "",
+             }
+         ).rstrip()
+ 
+diff --git a/src/click/termui.py b/src/click/termui.py
+index 8fe0085..cfd8c13 100644
+--- a/src/click/termui.py
++++ b/src/click/termui.py
+@@ -542,7 +542,13 @@ def progressbar(
+     :param bar_template: the format string to use as template for the bar.
+                          The parameters in it are ``label`` for the label,
+                          ``bar`` for the progress bar and ``info`` for the
+-                         info section.
++                         info section. The individual values ``pos`` for
++                         the current position, ``length`` for the total
++                         (``?`` if unknown), ``percent`` for the integer
++                         completion percentage (empty if the length is
++                         unknown) and ``eta`` for the formatted estimated
++                         time (empty if finished or unknown) are also
++                         available.
+     :param info_sep: the separator between multiple info items (eta etc.)
+     :param width: the width of the progress bar in characters, 0 means full
+                   terminal width
+@@ -555,6 +561,10 @@ def progressbar(
+     :param update_min_steps: Render only when this many updates have
+         completed. This allows tuning for very fast iterators.
+ 
++    .. versionchanged:: 8.5.0
++        ``bar_template`` can use ``pos``, ``length``, ``percent`` and
++        ``eta`` individually.
++
+     .. versionadded:: 8.2
+         The ``hidden`` argument.
+ 

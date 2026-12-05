@@ -1,0 +1,84 @@
+{
+ "checks": {
+  "baseline_passes": {
+   "detail": {},
+   "pass": true
+  },
+  "every_new_test_function_fails_a_stub": {
+   "detail": {},
+   "pass": true
+  },
+  "mutants_generated": {
+   "detail": {
+    "equivalent": 6,
+    "total": 40
+   },
+   "pass": true
+  },
+  "triaged_kill_rate_meets_threshold": {
+   "detail": {
+    "equivalent": 6,
+    "killed": 29,
+    "raw": 0.725,
+    "survivors": [
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -339,3 +339,3 @@\n     _close_callbacks: list[t.Callable[[], t.Any]]\n-    _success_callbacks: list[t.Callable[[], t.Any]]\n+    pass\n     _error_callbacks: list[t.Callable[[BaseException], t.Any]]\n",
+      "family": "statement_deletion",
+      "id": "m001",
+      "line": 340
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -340,3 +340,3 @@\n     _success_callbacks: list[t.Callable[[], t.Any]]\n-    _error_callbacks: list[t.Callable[[BaseException], t.Any]]\n+    pass\n     _depth: int\n",
+      "family": "statement_deletion",
+      "id": "m002",
+      "line": 341
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -767,3 +767,3 @@\n         error_callbacks = self._error_callbacks\n-        self._success_callbacks = []\n+        pass\n         self._error_callbacks = []\n",
+      "family": "statement_deletion",
+      "id": "m019",
+      "line": 768
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -768,3 +768,3 @@\n         self._success_callbacks = []\n-        self._error_callbacks = []\n+        pass\n \n",
+      "family": "statement_deletion",
+      "id": "m020",
+      "line": 769
+     },
+     {
+      "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -784,3 +784,3 @@\n             # In case the context is reused, create a new exit stack.\n-            self._exit_stack = ExitStack()\n+            pass\n \n",
+      "family": "statement_deletion",
+      "id": "m033",
+      "line": 785
+     }
+    ],
+    "total": 40,
+    "triaged": 0.8529
+   },
+   "pass": false
+  }
+ },
+ "gate": "G7",
+ "pass": false,
+ "provenance": {
+  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "generated_by": "live",
+  "inputs": {
+   "semantic/s001.py": "dc92235988b64c0290fe1971206fba5e03c818cefb8279bf6965bb3bd0cc6cae",
+   "semantic/s002.py": "b72918651f604f5354f99f3515686ee4c01ecca01273ac93ea12707f2874db3d",
+   "semantic/s003.py": "8985b33416867e545e9910693f6304554f72ffa75d2871e95f6df7e647e76f5e",
+   "semantic/s004.py": "2cc43b9bb71e0d45132c81387e920d5f2dd44255b0a3414efb42099ad6e576c1",
+   "semantic/s005.py": "c186765a301239c3ec311edc1d175518d17a3dc45e7ee7b3ea93b34ac8579659",
+   "semantic/s007.py": "6da2dc22042386c417270a846a8628fbecf7fbe678be752e52293c64895f42c9",
+   "semantic/s008.py": "902998ff57be0982b02cacc96eaf8822f7c8e1e3c8ee6a30c2117653051a3054",
+   "semantic/semantic.json": "a24df8adf68e5d623f64c3656a13a290b08bc463657d24434ca4d577ef51f74e"
+  },
+  "package": "context-call-on-success-and-call-on-error",
+  "package_sha256": "9bc536c9ffbbacebd7655c9e077b6edab55c296a15841b0486e83c822f318138"
+ },
+ "scores": {
+  "raw": 0.725,
+  "triaged": 0.8529
+ }
+}

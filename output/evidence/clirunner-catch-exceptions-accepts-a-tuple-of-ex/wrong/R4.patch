@@ -1,0 +1,136 @@
+diff --git a/src/click/testing.py b/src/click/testing.py
+index 58696e9..ff12f86 100644
+--- a/src/click/testing.py
++++ b/src/click/testing.py
+@@ -27,6 +27,25 @@ if sys.platform == "win32":
+ else:
+     CaptureMode: t.TypeAlias = t.Literal["sys", "fd"]  # pyright: ignore[reportRedeclaration]
+ ExceptionInfo: t.TypeAlias = tuple[type[BaseException], BaseException, TracebackType]
++CatchExceptions: t.TypeAlias = (
++    "bool | type[BaseException] | tuple[type[BaseException], ...]"
++)
++
++
++def _should_catch(exc: BaseException, catch_exceptions: t.Any) -> bool:
++    """Decide whether ``CliRunner.invoke`` captures ``exc``.
++
++    A bool of ``True`` captures any :class:`Exception`, ``False`` (or
++    :data:`None`) captures nothing, and an exception class or tuple of
++    classes captures instances of those.
++    """
++    if catch_exceptions is None:
++        return False
++
++    if isinstance(catch_exceptions, bool):
++        return catch_exceptions and isinstance(exc, Exception)
++
++    return isinstance(exc, catch_exceptions)
+ 
+ 
+ class EchoingStdin:
+@@ -326,8 +345,11 @@ class CliRunner:
+                        to `<stdout>`.  This is useful for showing examples in
+                        some circumstances.  Note that regular prompts
+                        will automatically echo the input.
+-    :param catch_exceptions: Whether to catch any exceptions other than
+-                             ``SystemExit`` when running :meth:`~CliRunner.invoke`.
++    :param catch_exceptions: Which exceptions to catch when running
++        :meth:`~CliRunner.invoke`. ``True`` catches any exception other than
++        ``SystemExit``, ``False`` catches none. An exception class or a tuple
++        of exception classes catches only instances of those; any other
++        exception propagates. ``SystemExit`` is always handled separately.
+     :param capture: Selects the output capture strategy. ``sys`` (default)
+         captures Python-level writes only and leaves
+         :meth:`sys.stdout.fileno` raising :exc:`io.UnsupportedOperation`, so
+@@ -337,6 +359,10 @@ class CliRunner:
+         output from stale stream references, C extensions, and subprocesses.
+         ``fd`` is not supported on Windows.
+ 
++    .. versionchanged:: 8.5.0
++        ``catch_exceptions`` can be an exception class or a tuple of
++        exception classes.
++
+     .. versionchanged:: 8.4.0
+         Added the ``capture`` parameter. The default ``sys`` mode no longer exposes the
+         original fd through :meth:`fileno`, reverting the change introduced in ``8.3.3``
+@@ -353,7 +379,7 @@ class CliRunner:
+     charset: str
+     env: cabc.Mapping[str, str | None]
+     echo_stdin: bool
+-    catch_exceptions: bool
++    catch_exceptions: bool | type[BaseException] | tuple[type[BaseException], ...]
+     capture: CaptureMode
+ 
+     def __init__(
+@@ -361,7 +387,9 @@ class CliRunner:
+         charset: str = "utf-8",
+         env: cabc.Mapping[str, str | None] | None = None,
+         echo_stdin: bool = False,
+-        catch_exceptions: bool = True,
++        catch_exceptions: bool
++        | type[BaseException]
++        | tuple[type[BaseException], ...] = True,
+         capture: CaptureMode = "sys",
+     ) -> None:
+         if capture not in {"sys", "fd"}:
+@@ -598,7 +626,10 @@ class CliRunner:
+         args: str | cabc.Sequence[str] | None = None,
+         input: str | bytes | t.IO[t.Any] | None = None,
+         env: cabc.Mapping[str, str | None] | None = None,
+-        catch_exceptions: bool | None = None,
++        catch_exceptions: bool
++        | type[BaseException]
++        | tuple[type[BaseException], ...]
++        | None = None,
+         color: bool = False,
+         **extra: t.Any,
+     ) -> Result:
+@@ -616,13 +647,21 @@ class CliRunner:
+                      :func:`shlex.split`.
+         :param input: the input data for `sys.stdin`.
+         :param env: the environment overrides.
+-        :param catch_exceptions: Whether to catch any other exceptions than
+-                                 ``SystemExit``. If :data:`None`, the value
+-                                 from :class:`CliRunner` is used.
++        :param catch_exceptions: Which exceptions to catch. ``True`` catches
++                                 any exception other than ``SystemExit``,
++                                 ``False`` catches none. An exception class
++                                 or a tuple of exception classes catches
++                                 only instances of those, other exceptions
++                                 propagate. If :data:`None`, the value from
++                                 :class:`CliRunner` is used.
+         :param extra: the keyword arguments to pass to :meth:`main`.
+         :param color: whether the output should contain color codes. The
+                       application can still override this explicitly.
+ 
++        .. versionchanged:: 8.5.0
++            ``catch_exceptions`` can be an exception class or a tuple of
++            exception classes.
++
+         .. versionadded:: 8.2
+             The result object has the ``output_bytes`` attribute with
+             the mix of ``stdout_bytes`` and ``stderr_bytes``, as the user would
+@@ -648,6 +687,12 @@ class CliRunner:
+         exc_info = None
+         if catch_exceptions is None:
+             catch_exceptions = self.catch_exceptions
++        elif not isinstance(catch_exceptions, bool) and not isinstance(
++            self.catch_exceptions, bool
++        ):
++            # Runner-level exception types take precedence over
++            # invoke-level exception types.
++            catch_exceptions = self.catch_exceptions
+ 
+         # Set up fd capture before isolation replaces sys.stdout and sys.stderr.
+         cap_out: _FDCapture | None = None
+@@ -701,8 +746,8 @@ class CliRunner:
+ 
+                 exit_code = e_code
+ 
+-            except Exception as e:
+-                if not catch_exceptions:
++            except BaseException as e:
++                if not _should_catch(e, catch_exceptions):
+                     raise
+                 exception = e
+                 exit_code = 1

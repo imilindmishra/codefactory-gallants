@@ -1,0 +1,65 @@
+{
+ "agent": "oracle",
+ "collection_errors": [],
+ "exception": null,
+ "fail_to_pass": {
+  "tests/test_factory_datetime_time_only.py::test_r1_property_random_times": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_datetime_time_only.py::test_r1_result_is_datetime_with_all_date_fields_today": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_datetime_time_only.py::test_r1_time_only_format_uses_today[12h-ampm]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_datetime_time_only.py::test_r1_time_only_format_uses_today[dotted-hm]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_datetime_time_only.py::test_r1_time_only_format_uses_today[dotted-hms]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_datetime_time_only.py::test_r1_time_only_format_uses_today[hour-only]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_datetime_time_only.py::test_r1_time_only_format_uses_today[ms]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_datetime_time_only.py::test_r1_time_only_format_uses_today[seconds-only]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_datetime_time_only.py::test_r1_via_call_interface": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_datetime_time_only.py::test_r2_naive_stays_naive_and_fold_zero": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_datetime_time_only.py::test_r2_timezone_offset_preserved": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_datetime_time_only.py::test_r2_utc_and_positive_offset": {
+   "outcome": "passed"
+  }
+ },
+ "fail_to_pass_counts": {
+  "passed": 12
+ },
+ "harbor_exit_code": 0,
+ "junit_found": true,
+ "label": "G3 oracle 1",
+ "pass_to_pass_counts": {
+  "passed": 2394
+ },
+ "pass_to_pass_not_passed": {},
+ "provenance": {
+  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "generated_by": "live",
+  "package": "datetime-time-only-formats-resolve-to-today-s-da",
+  "package_sha256": "a9d02a2834b3e72a55a3b40369639c0f8bd2f0d166179b76484a388ca5330f11"
+ },
+ "reported_ids_sha256": "321e1bbaffad7e257f475def7434e0c4b350a09789cf7d50e69ef2905f6340a8",
+ "reward": 1.0,
+ "reward_consistent": true,
+ "reward_recomputed": 1.0,
+ "task": "datetime-time-only-formats-resolve-to-today-s-da"
+}

@@ -1,0 +1,35 @@
+schema_version = "1.4"
+artifacts = []
+
+[task]
+name = "factory/clirunner-can-hide-the-host-environment"
+version = "1.0.0"
+description = "CliRunner can hide the host environment"
+authors = []
+keywords = []
+
+[metadata]
+repository = "https://github.com/pallets/click"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+license = "BSD-3-Clause"
+dockerfile_sha256 = "b12e38fe40cbbbd4b730b91cdb9afa4ce4afb51aa861b440469d3d8c3afcd9b5"
+generated_by = "live"
+subsystem = "click.testing.CliRunner"
+target_mistake = "Clearing os.environ but restoring by `update`, which leaves keys the command added. Or replacing the os.environ object instead of mutating it in place."
+
+[verifier]
+timeout_sec = 900.0
+environment_mode = "separate"
+
+# After the agent finishes, its changes to the checkout become one patch; only files under
+# /logs/artifacts reach the separate verifier container.
+[[verifier.collect]]
+command = "cd /app && git add -A -f -- . ':(exclude).venv' ':(exclude)**/__pycache__' && git -c core.quotePath=false diff --cached --binary --no-ext-diff --no-textconv --no-renames --src-prefix=a/ --dst-prefix=b/ cf19179e8e2fd54c601378cec9e0d21bb12b6fb1 -- . ':(exclude).venv' ':(exclude)**/__pycache__' > /logs/artifacts/agent.patch"
+
+[agent]
+timeout_sec = 3600.0
+
+[environment]
+network_mode = "no-network"
+build_timeout_sec = 1800.0
+os = "linux"

@@ -1,0 +1,84 @@
+{
+ "checks": {
+  "baseline_passes": {
+   "detail": {},
+   "pass": true
+  },
+  "every_new_test_function_fails_a_stub": {
+   "detail": {},
+   "pass": true
+  },
+  "mutants_generated": {
+   "detail": {
+    "equivalent": 4,
+    "total": 49
+   },
+   "pass": true
+  },
+  "triaged_kill_rate_meets_threshold": {
+   "detail": {
+    "equivalent": 4,
+    "killed": 40,
+    "raw": 0.8163,
+    "survivors": [
+     {
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1311,3 +1311,3 @@\n class AnyOfInfoDict(ParamTypeInfoDict):\n-    types: cabc.Sequence[ParamTypeInfoDict]\n+    pass\n \n",
+      "family": "statement_deletion",
+      "id": "m001",
+      "line": 1312
+     },
+     {
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1347,3 +1347,3 @@\n                 # Some types need a real parameter to build a metavar.\n-                if param is not None:\n+                if not param is not None:\n                     raise\n",
+      "family": "boolean_negation",
+      "id": "m013",
+      "line": 1348
+     },
+     {
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1347,3 +1347,3 @@\n                 # Some types need a real parameter to build a metavar.\n-                if param is not None:\n+                if param is None:\n                     raise\n",
+      "family": "comparison_flip",
+      "id": "m014",
+      "line": 1348
+     },
+     {
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1348,3 +1348,3 @@\n                 if param is not None:\n-                    raise\n+                    pass\n                 metavar = None\n",
+      "family": "statement_deletion",
+      "id": "m015",
+      "line": 1349
+     },
+     {
+      "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1349,3 +1349,3 @@\n                     raise\n-                metavar = None\n+                pass\n \n",
+      "family": "statement_deletion",
+      "id": "m016",
+      "line": 1350
+     }
+    ],
+    "total": 49,
+    "triaged": 0.8889
+   },
+   "pass": false
+  }
+ },
+ "gate": "G7",
+ "pass": false,
+ "provenance": {
+  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "generated_by": "live",
+  "inputs": {
+   "semantic/s001.py": "d9c15a9df928adc819b9f0eae8bb6abcce69a5ba92566450b82e87b39d1f428a",
+   "semantic/s002.py": "f535f3d7cd47cb0cc84546003d781b9079bf55e0e4dd66ff374f8a79204dad32",
+   "semantic/s003.py": "0218db5f11b7ba1a7630f64455bf9a3929b7ef3317288c510ee8b9d1cbabb9e7",
+   "semantic/s004.py": "381b6aab82423bf9825541e60d333acebed9b67506a2249acc231fc47bbd6588",
+   "semantic/s005.py": "efe109bf6a82e9c848b3aa4aef09420b03b5db7fb3f657dfc6eac69e9555ce95",
+   "semantic/s007.py": "2f088b9b44d70e8390305fa6b608a36450c0546e98ef2d758d3ab11de4ec9e4b",
+   "semantic/s008.py": "baeee19ec31c62de7c311cc53cc2a04a53e5e81e3ebc9c6bf835ccc517fdb896",
+   "semantic/semantic.json": "024ef9dc9151cc603ef4f9bb6285c95083c97db2d0b05a0bea5dd5325264259d"
+  },
+  "package": "anyof-union-parameter-type",
+  "package_sha256": "3c8196eee5a3b4e8b3a415e8edf292edb2977a556fb5df9b31699d321672c474"
+ },
+ "scores": {
+  "raw": 0.8163,
+  "triaged": 0.8889
+ }
+}

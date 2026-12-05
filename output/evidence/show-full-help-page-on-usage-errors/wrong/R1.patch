@@ -1,0 +1,70 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..42ca73b 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -280,6 +280,13 @@ class Context:
+         value is not set, it defaults to the value from the parent
+         context. ``Command.show_default`` overrides this default for the
+         specific command.
++    :param help_on_error: Show the full help page of the context that
++        raised a :exc:`~click.UsageError` instead of only the usage line
++        and a hint. If this value is not set, it defaults to the value
++        from the parent context, or ``False`` for a root context.
++
++    .. versionchanged:: 8.5.0
++        Added the ``help_on_error`` parameter.
+ 
+     .. versionchanged:: 8.2
+         The ``protected_args`` attribute is deprecated and will be removed in
+@@ -336,6 +343,7 @@ class Context:
+     auto_envvar_prefix: str | None
+     color: bool | None
+     show_default: bool | None
++    help_on_error: bool
+     _close_callbacks: list[t.Callable[[], t.Any]]
+     _depth: int
+     _parameter_source: dict[str, ParameterSource]
+@@ -360,6 +368,7 @@ class Context:
+         token_normalize_func: t.Callable[[str], str] | None = None,
+         color: bool | None = None,
+         show_default: bool | None = None,
++        help_on_error: bool | None = None,
+     ) -> None:
+         #: the parent context or `None` if none exists.
+         self.parent = parent
+@@ -507,6 +516,15 @@ class Context:
+         #: Show option default values when formatting help text.
+         self.show_default = show_default
+ 
++        if help_on_error is None:
++            help_on_error = parent.help_on_error if parent is not None else None  # type: ignore[assignment]
++
++        #: Show the full help page instead of the usage line when a
++        #: :exc:`~click.UsageError` is shown.
++        #:
++        #: .. versionadded:: 8.5.0
++        self.help_on_error = help_on_error
++
+         self._close_callbacks = []
+         self._depth = 0
+         self._parameter_source = {}
+diff --git a/src/click/exceptions.py b/src/click/exceptions.py
+index 6272c38..a51a0c5 100644
+--- a/src/click/exceptions.py
++++ b/src/click/exceptions.py
+@@ -89,6 +89,15 @@ class UsageError(ClickException):
+             file = get_text_stderr()
+         color = None
+         hint = ""
++        if self.ctx is not None and self.ctx.help_on_error:
++            color = self.ctx.color
++            echo(f"{self.ctx.get_help()}\n", file=file, color=color)
++            echo(
++                _("Error: {message}").format(message=self.format_message()),
++                file=file,
++                color=color,
++            )
++            return
+         if (
+             self.ctx is not None
+             and self.ctx.command.get_help_option(self.ctx) is not None

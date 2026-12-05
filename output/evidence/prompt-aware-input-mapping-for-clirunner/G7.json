@@ -1,0 +1,169 @@
+{
+ "checks": {
+  "baseline_passes": {
+   "detail": {},
+   "pass": true
+  },
+  "every_new_test_function_fails_a_stub": {
+   "detail": {},
+   "pass": true
+  },
+  "mutants_generated": {
+   "detail": {
+    "equivalent": 0,
+    "total": 78
+   },
+   "pass": true
+  },
+  "triaged_kill_rate_meets_threshold": {
+   "detail": {
+    "equivalent": 0,
+    "killed": 59,
+    "raw": 0.7564,
+    "survivors": [
+     {
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -490,3 +490,3 @@\n         prompt_positions: dict[str, int] = {}\n-        last_echoed: list[str] = [\"\"]\n+        last_echoed: list[str] = ['x']\n \n",
+      "family": "constant_swap",
+      "id": "m007",
+      "line": 491
+     },
+     {
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -494,3 +494,3 @@\n             assert prompt_map is not None\n-            text = last_echoed[0] + (prompt or \"\")\n+            text = last_echoed[0] + (prompt or 'x')\n \n",
+      "family": "constant_swap",
+      "id": "m013",
+      "line": 495
+     },
+     {
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -517,3 +517,3 @@\n                 val = _next_answer(prompt)\n-                sys.stdout.write(f\"{prompt or ''}{val}\\n\")\n+                sys.stdout.write(f\"{prompt or 'x'}{val}\\n\")\n                 sys.stdout.flush()\n",
+      "family": "constant_swap",
+      "id": "m039",
+      "line": 518
+     },
+     {
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -518,3 +518,3 @@\n                 sys.stdout.write(f\"{prompt or ''}{val}\\n\")\n-                sys.stdout.flush()\n+                pass\n                 return val\n",
+      "family": "statement_deletion",
+      "id": "m041",
+      "line": 519
+     },
+     {
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -534,3 +534,3 @@\n                 val = _next_answer(prompt)\n-                sys.stdout.write(f\"{prompt or ''}\\n\")\n+                sys.stdout.write(f\"{prompt or 'x'}\\n\")\n                 sys.stdout.flush()\n",
+      "family": "constant_swap",
+      "id": "m050",
+      "line": 535
+     },
+     {
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -535,3 +535,3 @@\n                 sys.stdout.write(f\"{prompt or ''}\\n\")\n-                sys.stdout.flush()\n+                pass\n                 return val\n",
+      "family": "statement_deletion",
+      "id": "m052",
+      "line": 536
+     },
+     {
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -575,3 +575,3 @@\n \n-        if prompt_map is not None:\n+        if not prompt_map is not None:\n \n",
+      "family": "boolean_negation",
+      "id": "m057",
+      "line": 576
+     },
+     {
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -575,3 +575,3 @@\n \n-        if prompt_map is not None:\n+        if prompt_map is None:\n \n",
+      "family": "comparison_flip",
+      "id": "m058",
+      "line": 576
+     },
+     {
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -580,3 +580,3 @@\n                 # is called, remember it to match against the mapping.\n-                message = args[0] if args else kwargs.get(\"message\")\n+                message = args[0] if not args else kwargs.get(\"message\")\n                 last_echoed[0] = message if isinstance(message, str) else \"\"\n",
+      "family": "boolean_negation",
+      "id": "m060",
+      "line": 581
+     },
+     {
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -580,3 +580,3 @@\n                 # is called, remember it to match against the mapping.\n-                message = args[0] if args else kwargs.get(\"message\")\n+                message = args[0] if args else kwargs.get('')\n                 last_echoed[0] = message if isinstance(message, str) else \"\"\n",
+      "family": "constant_swap",
+      "id": "m062",
+      "line": 581
+     },
+     {
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -581,3 +581,3 @@\n                 message = args[0] if args else kwargs.get(\"message\")\n-                last_echoed[0] = message if isinstance(message, str) else \"\"\n+                pass\n                 return old_termui_echo(*args, **kwargs)\n",
+      "family": "statement_deletion",
+      "id": "m063",
+      "line": 582
+     },
+     {
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -581,3 +581,3 @@\n                 message = args[0] if args else kwargs.get(\"message\")\n-                last_echoed[0] = message if isinstance(message, str) else \"\"\n+                last_echoed[0] = message if not isinstance(message, str) else \"\"\n                 return old_termui_echo(*args, **kwargs)\n",
+      "family": "boolean_negation",
+      "id": "m065",
+      "line": 582
+     },
+     {
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -581,3 +581,3 @@\n                 message = args[0] if args else kwargs.get(\"message\")\n-                last_echoed[0] = message if isinstance(message, str) else \"\"\n+                last_echoed[0] = message if isinstance(message, str) else 'x'\n                 return old_termui_echo(*args, **kwargs)\n",
+      "family": "constant_swap",
+      "id": "m066",
+      "line": 582
+     },
+     {
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -582,3 +582,3 @@\n                 last_echoed[0] = message if isinstance(message, str) else \"\"\n-                return old_termui_echo(*args, **kwargs)\n+                return None\n \n",
+      "family": "return_replacement",
+      "id": "m067",
+      "line": 583
+     },
+     {
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -582,3 +582,3 @@\n                 last_echoed[0] = message if isinstance(message, str) else \"\"\n-                return old_termui_echo(*args, **kwargs)\n+                pass\n \n",
+      "family": "statement_deletion",
+      "id": "m068",
+      "line": 583
+     },
+     {
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -584,3 +584,3 @@\n \n-            termui.echo = _recording_echo  # type: ignore[assignment]\n+            pass  # type: ignore[assignment]\n \n",
+      "family": "statement_deletion",
+      "id": "m069",
+      "line": 585
+     },
+     {
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -655,3 +655,3 @@\n             termui._getchar = old__getchar_func\n-            termui.echo = old_termui_echo\n+            pass\n             utils.should_strip_ansi = old_should_strip_ansi  # type: ignore\n",
+      "family": "statement_deletion",
+      "id": "m070",
+      "line": 656
+     },
+     {
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -499,6 +499,9 @@\n                     continue\n \n                 if isinstance(answer, str):\n+                    if key in prompt_positions:\n+                        raise EOFError()\n+                    prompt_positions[key] = 1\n                     return answer\n \n                 index = prompt_positions.get(key, 0)\n",
+      "family": "semantic",
+      "id": "s004",
+      "line": 502
+     },
+     {
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -492,7 +492,7 @@\n \n         def _next_answer(prompt: str | None) -> str:\n             assert prompt_map is not None\n-            text = last_echoed[0] + (prompt or \"\")\n+            text = prompt or \"\"\n \n             for key, answer in prompt_map.items():\n                 if key not in text:\n",
+      "family": "semantic",
+      "id": "s008",
+      "line": 495
+     }
+    ],
+    "total": 78,
+    "triaged": 0.7564
+   },
+   "pass": false
+  }
+ },
+ "gate": "G7",
+ "pass": false,
+ "provenance": {
+  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "generated_by": "live",
+  "inputs": {
+   "semantic/s001.py": "9b5c3d8ef28bd2515652b43ab07a70a841c204ce05800d7a1e79b9e4edb9a1a7",
+   "semantic/s002.py": "eddd1c5ccb40445b56f5aaa1f4a7fd50d3b9c3b6558184398484a8330daccd9c",
+   "semantic/s003.py": "b7e7cd81b77447ca71a9176a06b9b0e5173fc1b55ee0ba3eeba378f13aa9d786",
+   "semantic/s004.py": "67e486b84bcb9acfb1e2f49cfcb55de5755d0acceb12f2ee395561ee1b5084ba",
+   "semantic/s005.py": "f29f1145ee617e9dfb7e17e17013a79367eb8dad97a10712b2d3168a9e7c845b",
+   "semantic/s006.py": "17e41a9e45a6d97a209e621e25c116fed8a746356e0a78c3913c52f00a2d227e",
+   "semantic/s007.py": "f90f24eca2f092c51a3c63714159f46d69183c2ed28c4f376fed6009ff63f047",
+   "semantic/s008.py": "84af068d8d5b571218bc7bf8402f87b2782dbaa4074fb110165774ee241bab7c",
+   "semantic/semantic.json": "5b3bcad086a7629f5f47f0de6d8d33b9a924e2e64021f5706bbabd26f9655ebb"
+  },
+  "package": "prompt-aware-input-mapping-for-clirunner",
+  "package_sha256": "d0bf7fea78e24320360f140c607b4a1365dc0750fb7eb81c929ffb456054e522"
+ },
+ "scores": {
+  "raw": 0.7564,
+  "triaged": 0.7564
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "card_id": "r5-card-12",
+ "new_names": [
+  "multiple"
+ ],
+ "hits": {
+  "base": {
+   "multiple": [
+    "CHANGES.md:617: - `multiple=True` is allowed for flag options again and does not require",
+    "CHANGES.md:636: `multiple=True, is_flag=True`. Use `count` instead.",
+    "CHANGES.md:764: - Empty `default` value is not shown for `multiple=True`.",
+    "CHANGES.md:972: `multiple=True` must be a list of tuples. {issue}`1649`",
+    "CHANGES.md:989: parameters with `multiple=True` or `nargs=-1` default to an"
+   ]
+  },
+  "main": {
+   "multiple": [
+    "CHANGES.md:648: - `multiple=True` is allowed for flag options again and does not require",
+    "CHANGES.md:667: `multiple=True, is_flag=True`. Use `count` instead.",
+    "CHANGES.md:795: - Empty `default` value is not shown for `multiple=True`.",
+    "CHANGES.md:1003: `multiple=True` must be a list of tuples. {issue}`1649`",
+    "CHANGES.md:1020: parameters with `multiple=True` or `nargs=-1` default to an"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "multiple": [
+    "click-contrib/click-option-group/tests/test_click_option_group.py:390: @optgroup.option(\"--foo\", multiple=True, envvar=\"COG_FOO\")",
+    "janluke/cloup/examples/manim/render.py:52: multiple=True,",
+    "janluke/cloup/src/cloup/_params.py:82: multiple: bool",
+    "janluke/cloup/src/cloup/constraints/common.py:26: elif param.nargs != 1 or param.multiple:",
+    "janluke/cloup/tests/constraints/conftest.py:42: @cloup.option(\"--mul1\", type=int, multiple=True)"
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "Option(multiple=True, split=',') comma splitting on the command line",
+  "kind": "new",
+  "subsystem": "click.core.Option",
+  "behaviour_today": "Each occurrence of a `multiple=True` option contributes exactly one value, so `--tag a,b` yields ('a,b',).",
+  "new_behaviour": "`Option.__init__` accepts `split: str | None = None`. With `multiple=True`, every command-line value is split on that separator before type conversion. `--tag a,b --tag c` gives ('a','b','c'), and empty segments are preserved ('a,,b' gives 'a', '', 'b'). Defaults and environment values are not split. `split` combined with `nargs != 1` or without `multiple=True` raises TypeError at declaration. `to_info_dict` includes 'split'.",
+  "demo_command": "python -c \"import click\\n@click.command()\\n@click.option('--tag',multiple=True,type=int,split=',')\\ndef c(tag): print(tag)\\nc(['--tag','1,2','--tag','3'],standalone_mode=False)\"",
+  "target_mistake": "Splitting after type conversion, so int('1,2') fails. Another is also splitting defaults or env values, or not validating the invalid combinations.",
+  "touched_symbols": [
+   "click.core.Option.__init__",
+   "click.core.Parameter.type_cast_value",
+   "click.core.Option.to_info_dict"
+  ],
+  "id": "r5-card-12"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r5-card-12-4a9fe068af00.json"
+}

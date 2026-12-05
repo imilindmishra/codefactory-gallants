@@ -1,0 +1,418 @@
+{
+ "provenance": {
+  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "generated_by": "live",
+  "package": "url-parameter-type-with-scheme-allow-list",
+  "package_sha256": "a7c0c52639712fa449ea0e3143bc2e65d976fa497082515e7f145bf197d16f9c"
+ },
+ "tests": {
+  "tests/test_factory_url.py::test_r1_constructor_positional_and_keyword": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: Url",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_url.py::test_r1_default_accepts_https_and_http": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: Url",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_url.py::test_r1_url_is_param_type_exported": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "ImportError: cannot import name 'Url' from 'click' (/app/src/click/__init__.py)",
+    "outcome": "failed",
+    "type": "ImportError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_url.py::test_r1_usable_on_option_and_argument": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: Url",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_url.py::test_r2_r3_property_random_urls_roundtrip": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: Url",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_url.py::test_r2_unchanged_through_command": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: Url",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_url.py::test_r2_value_returned_unchanged[idna]": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: Url",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_url.py::test_r2_value_returned_unchanged[mixed-case]": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: Url",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_url.py::test_r2_value_returned_unchanged[trailing-space]": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: Url",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_url.py::test_r2_value_returned_unchanged[userinfo-port]": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: Url",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_url.py::test_r3_bad_scheme_message[ftp]": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: Url",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_url.py::test_r3_bad_scheme_message[mailto]": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: Url",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_url.py::test_r3_bad_scheme_message[no-scheme]": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: Url",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_url.py::test_r3_bad_scheme_message[s3]": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: Url",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_url.py::test_r3_bad_scheme_message[scheme-relative]": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: Url",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_url.py::test_r3_message_lists_schemes_in_given_order": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: Url",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_url.py::test_r3_scheme_case_insensitive_both_sides": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: Url",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_url.py::test_r3_usage_error_on_stderr": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: Url",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_url.py::test_r4_missing_host[bare-slashes]": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: Url",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_url.py::test_r4_missing_host[empty-netloc]": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: Url",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_url.py::test_r4_missing_host[port-only]": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: Url",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_url.py::test_r4_missing_host[triple-slash]": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: Url",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_url.py::test_r4_missing_host_through_command_stderr": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: Url",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_url.py::test_r4_require_host_false_accepts[bare-scheme]": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: Url",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_url.py::test_r4_require_host_false_accepts[triple-slash]": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: Url",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_url.py::test_r4_require_host_false_accepts[upper]": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: Url",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_url.py::test_r4_require_host_false_still_checks_scheme": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: Url",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_url.py::test_r4_scheme_checked_first": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: Url",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_url.py::test_r5_none_accepts_any_scheme[dot-dash]": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: Url",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_url.py::test_r5_none_accepts_any_scheme[gopher]": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: Url",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_url.py::test_r5_none_accepts_any_scheme[plus]": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: Url",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_url.py::test_r5_none_empty_scheme_fails[bare-host]": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: Url",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_url.py::test_r5_none_empty_scheme_fails[path]": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: Url",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_url.py::test_r5_none_empty_scheme_fails[scheme-relative]": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: Url",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_url.py::test_r5_none_still_requires_host_by_default": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: Url",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_url.py::test_r6_info_dict_custom_order_and_none": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: Url",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_url.py::test_r6_info_dict_default": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: Url",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  }
+ }
+}

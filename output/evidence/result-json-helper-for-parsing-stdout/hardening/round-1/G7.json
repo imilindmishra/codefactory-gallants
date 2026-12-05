@@ -1,0 +1,70 @@
+{
+ "checks": {
+  "baseline_passes": {
+   "detail": {},
+   "pass": true
+  },
+  "every_new_test_function_fails_a_stub": {
+   "detail": {
+    "R1": [
+     "tests/test_factory_result_json.py::test_r1_is_method_accepting_kwargs"
+    ]
+   },
+   "pass": false
+  },
+  "mutants_generated": {
+   "detail": {
+    "equivalent": 2,
+    "total": 17
+   },
+   "pass": true
+  },
+  "triaged_kill_rate_meets_threshold": {
+   "detail": {
+    "equivalent": 2,
+    "killed": 13,
+    "raw": 0.7647,
+    "survivors": [
+     {
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -333,3 +333,3 @@\n             raise ValueError(\n-                f\"Output is not valid JSON (exit code {self.exit_code}).\"\n+                f\"''{self.exit_code}).\"\n                 f\" First 200 characters of stdout: {stdout[:200]}\"\n",
+      "family": "constant_swap",
+      "id": "m008",
+      "line": 334
+     },
+     {
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -333,4 +333,3 @@\n             raise ValueError(\n-                f\"Output is not valid JSON (exit code {self.exit_code}).\"\n-                f\" First 200 characters of stdout: {stdout[:200]}\"\n+                f\"Output is not valid JSON (exit code {self.exit_code}''{stdout[:200]}\"\n             ) from e\n",
+      "family": "constant_swap",
+      "id": "m009",
+      "line": 334
+     }
+    ],
+    "total": 17,
+    "triaged": 0.8667
+   },
+   "pass": false
+  }
+ },
+ "gate": "G7",
+ "pass": false,
+ "provenance": {
+  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "generated_by": "live",
+  "inputs": {
+   "semantic/s001.py": "13d4156fa8398a9cb598bda85d06813d8bb5577e9e00c407de728b8a86e99c87",
+   "semantic/s002.py": "b1fb9337c3f0621e9cb2cab517f80ad1aff6cb9f391393640c75815805790b6f",
+   "semantic/s003.py": "c9bf0356a3bb5397c15a554bc867b08c5230ccc1d2739febeed0e3671368d00d",
+   "semantic/s004.py": "f11ca0d41f6adc58d0e6bd8f5a455f3dd4c16160e0a4346be5d38700f5ebbf15",
+   "semantic/s005.py": "f58bc19b0fdbd7e2867dcf3001958530b541b95bf23ca42113be647ab49d0800",
+   "semantic/s007.py": "b6d3ad9ffcaf030266ccad94b32858d7124782866abe542e7094bf0731806277",
+   "semantic/s008.py": "be307b1857bf0a0d14652f400126377f7f0e08fbfeaf46455901ca7dcd180b74",
+   "semantic/semantic.json": "93a0bbcb5034edeea69332348c5594f26da8c4cade116039f64d3840b2a0c93b"
+  },
+  "package": "result-json-helper-for-parsing-stdout",
+  "package_sha256": "f212f545a5b2bd86565c3090244bcf8a573d228a9cef8f5d3d83560f20ec4235"
+ },
+ "scores": {
+  "raw": 0.7647,
+  "triaged": 0.8667
+ }
+}

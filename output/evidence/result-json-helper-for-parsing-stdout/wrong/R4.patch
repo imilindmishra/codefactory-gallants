@@ -1,0 +1,44 @@
+diff --git a/src/click/testing.py b/src/click/testing.py
+index 58696e9..d3315cc 100644
+--- a/src/click/testing.py
++++ b/src/click/testing.py
+@@ -3,6 +3,7 @@ from __future__ import annotations
+ import collections.abc as cabc
+ import contextlib
+ import io
++import json
+ import os
+ import pdb
+ import shlex
+@@ -309,6 +310,31 @@ class Result:
+             "\r\n", "\n"
+         )
+ 
++    def json(self, **loads_kwargs: t.Any) -> t.Any:
++        """Parse the captured standard output as JSON.
++
++        Only :attr:`stdout` is parsed, text written to `<stderr>` is
++        ignored.
++
++        :param loads_kwargs: Passed unchanged to :func:`json.loads`.
++        :return: The parsed Python object.
++        :raises ValueError: If stdout is not valid JSON. The message
++            contains the exit code and the first 200 characters of
++            stdout, and the exception is chained from the original
++            :exc:`json.JSONDecodeError`.
++
++        .. versionadded:: 8.5.0
++        """
++        stdout = self.stdout
++
++        try:
++            return json.loads(stdout, **loads_kwargs)
++        except json.JSONDecodeError as e:
++            raise ValueError(
++                f"Output is not valid JSON (exit code {self.exit_code})."
++                f" First 200 characters of stdout: {stdout}"
++            ) from e
++
+     def __repr__(self) -> str:
+         exc_str = repr(self.exception) if self.exception else "okay"
+         return f"<{type(self).__name__} {exc_str}>"

@@ -1,0 +1,67 @@
+{
+ "checks": {
+  "baseline_passes": {
+   "detail": {},
+   "pass": true
+  },
+  "every_new_test_function_fails_a_stub": {
+   "detail": {},
+   "pass": true
+  },
+  "mutants_generated": {
+   "detail": {
+    "equivalent": 0,
+    "total": 32
+   },
+   "pass": true
+  },
+  "triaged_kill_rate_meets_threshold": {
+   "detail": {
+    "equivalent": 0,
+    "killed": 30,
+    "raw": 0.9375,
+    "survivors": [
+     {
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -366,3 +366,3 @@\n     capture: CaptureMode\n-    inherit_env: bool\n+    pass\n \n",
+      "family": "statement_deletion",
+      "id": "m001",
+      "line": 367
+     },
+     {
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -592,7 +592,7 @@\n                         os.environ[key] = value\n             yield (stream_mixer.stdout, stream_mixer.stderr, stream_mixer.output)\n         finally:\n-            if saved_environ is not None:\n+            if saved_environ:\n                 os.environ.clear()\n                 os.environ.update(saved_environ)\n             else:\n",
+      "family": "semantic",
+      "id": "s007",
+      "line": 595
+     }
+    ],
+    "total": 32,
+    "triaged": 0.9375
+   },
+   "pass": true
+  }
+ },
+ "gate": "G7",
+ "pass": true,
+ "provenance": {
+  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "generated_by": "live",
+  "inputs": {
+   "semantic/s001.py": "86aa7d34dbb0d744481d3c8915c17cf97768694b418ccad9b4cc618bc1aa89df",
+   "semantic/s002.py": "96cf72b8633c9ccad418429b2d24e5bdd630d8e8b96d5af79d5f26e073409e66",
+   "semantic/s003.py": "6e3706ed1fcaadb663c8f58e579a58dcfb48f68adc35d2758b3b234142b9e9b9",
+   "semantic/s004.py": "2218aabc37fcfe1b9e6cfbb446faca3a68c1e21596bf23c657ffbdc08dbab2c4",
+   "semantic/s005.py": "f83f4d7954f26f924a451e7983c3c60c475ca6647f36e56c8793bfc37090cfd8",
+   "semantic/s006.py": "0d616054b9b2369ac8709fe2f3b4e9903a78458b16cdcc4bb21c7297df99f178",
+   "semantic/s007.py": "a3f4d9c70a04300aad35f31b54e2eda9eb31537ab8136a0c768986bfbb93fcc9",
+   "semantic/s008.py": "e55567315aa9dc6d989d2822fb24816e43dcdeeeb914f2c35106a311b7786fb0",
+   "semantic/semantic.json": "dfb921672186e97c1134906e626709b7d926721592f23f29ec72fec80ddec308"
+  },
+  "package": "clirunner-can-hide-the-host-environment",
+  "package_sha256": "19196a82950f4c8a086c7719cf2ee31303b9b2961da932f0e7a41a989ea3e5ea"
+ },
+ "scores": {
+  "raw": 0.9375,
+  "triaged": 0.9375
+ }
+}

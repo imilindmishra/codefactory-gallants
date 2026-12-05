@@ -1,0 +1,1184 @@
+{
+ "baseline": {
+  "tests/test_factory_any_of_convert.py::test_r1_accepts_instances_and_callables_mixed": "passed",
+  "tests/test_factory_any_of_convert.py::test_r1_accepts_tuple_of_members": "passed",
+  "tests/test_factory_any_of_convert.py::test_r1_is_param_type_and_name": "passed",
+  "tests/test_factory_any_of_convert.py::test_r1_python_classes_normalized_like_param_types": "passed",
+  "tests/test_factory_any_of_convert.py::test_r2_all_members_tried_in_order_on_failure": "passed",
+  "tests/test_factory_any_of_convert.py::test_r2_cli_multiple_converts_each_item": "passed",
+  "tests/test_factory_any_of_convert.py::test_r2_cli_option_conversion": "passed",
+  "tests/test_factory_any_of_convert.py::test_r2_first_success_wins[choice-max]": "passed",
+  "tests/test_factory_any_of_convert.py::test_r2_first_success_wins[choice-min]": "passed",
+  "tests/test_factory_any_of_convert.py::test_r2_first_success_wins[float]": "passed",
+  "tests/test_factory_any_of_convert.py::test_r2_first_success_wins[int-as-float]": "passed",
+  "tests/test_factory_any_of_convert.py::test_r2_later_members_not_tried_after_success": "passed",
+  "tests/test_factory_any_of_convert.py::test_r2_order_matters": "passed",
+  "tests/test_factory_any_of_convert.py::test_r3_message_matches_get_metavar_for_argument": "passed",
+  "tests/test_factory_any_of_convert.py::test_r3_message_matches_get_metavar_with_choice": "passed",
+  "tests/test_factory_any_of_convert.py::test_r3_message_with_plain_members": "passed",
+  "tests/test_factory_any_of_convert.py::test_r3_property_random_values": "passed",
+  "tests/test_factory_any_of_convert.py::test_r3_standalone_usage_error_exit_code_2": "passed",
+  "tests/test_factory_any_of_convert.py::test_r7_base_convert_returns_value_as_is": "passed",
+  "tests/test_factory_any_of_convert.py::test_r7_base_info_dict_only_two_keys": "passed",
+  "tests/test_factory_any_of_convert.py::test_r7_base_shell_complete_empty": "passed",
+  "tests/test_factory_any_of_convert.py::test_r7_single_type_option_errors_unchanged": "passed",
+  "tests/test_factory_any_of_meta.py::test_r4_metavar_builtin_types": "passed",
+  "tests/test_factory_any_of_meta.py::test_r4_metavar_fallback_to_uppercased_name": "passed",
+  "tests/test_factory_any_of_meta.py::test_r4_metavar_uses_member_metavar_and_order": "passed",
+  "tests/test_factory_any_of_meta.py::test_r4_metavar_with_choice_member": "passed",
+  "tests/test_factory_any_of_meta.py::test_r5_duplicates_removed_first_kept": "passed",
+  "tests/test_factory_any_of_meta.py::test_r5_members_without_completions_contribute_nothing": "passed",
+  "tests/test_factory_any_of_meta.py::test_r5_property_random_choice_union": "passed",
+  "tests/test_factory_any_of_meta.py::test_r5_union_in_member_order": "passed",
+  "tests/test_factory_any_of_meta.py::test_r6_info_dict_keys_and_members": "passed",
+  "tests/test_factory_any_of_meta.py::test_r6_info_dict_preserves_order": "passed",
+  "tests/test_factory_any_of_meta.py::test_r6_nested_in_command_info_dict": "passed"
+ },
+ "mutants": [
+  {
+   "col": 4,
+   "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1311,3 +1311,3 @@\n class AnyOfInfoDict(ParamTypeInfoDict):\n-    types: cabc.Sequence[ParamTypeInfoDict]\n+    pass\n \n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m001",
+   "killed": false,
+   "killed_by": [],
+   "line": 1312,
+   "mutated": "pass",
+   "original": "types: cabc.Sequence[ParamTypeInfoDict]",
+   "path": "src/click/types.py",
+   "stub": false
+  },
+  {
+   "col": 4,
+   "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1315,14 +1315,3 @@\n class AnyOf(ParamType[t.Any]):\n-    \"\"\"A union of several types. The value is converted by the first\n-    member type that accepts it, trying the members in the given order.\n-\n-    For example, ``AnyOf([int, Choice([\"auto\"])])`` accepts ``4`` as well\n-    as ``auto``.\n-\n-    :param types: A sequence of member types. Each member may be a\n-        :class:`ParamType` or anything :func:`convert_type` accepts,\n-        such as a Python class like ``int``.\n-\n-    .. versionadded:: 8.6.0\n-    \"\"\"\n+    ''\n \n",
+   "equivalent": "docstring",
+   "family": "constant_swap",
+   "id": "m002",
+   "killed": false,
+   "killed_by": [],
+   "line": 1316,
+   "mutated": "''",
+   "original": "\"\"\"A union of several types. The value is converted by the first\n    member type that accepts it, trying the members in the given order.\n\n    For example, ``AnyOf([int, Choice([\"auto\"])])`` accepts ``4`` as well\n    as ``auto``.\n\n    :param types: A sequence of member types. Each member may be a\n        :class:`ParamType` or anything :func:`convert_type` accepts,\n        such as a Python class like ``int``.\n\n    .. versionadded:: 8.6.0\n    \"\"\"",
+   "path": "src/click/types.py",
+   "stub": false
+  },
+  {
+   "col": 4,
+   "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1315,14 +1315,3 @@\n class AnyOf(ParamType[t.Any]):\n-    \"\"\"A union of several types. The value is converted by the first\n-    member type that accepts it, trying the members in the given order.\n-\n-    For example, ``AnyOf([int, Choice([\"auto\"])])`` accepts ``4`` as well\n-    as ``auto``.\n-\n-    :param types: A sequence of member types. Each member may be a\n-        :class:`ParamType` or anything :func:`convert_type` accepts,\n-        such as a Python class like ``int``.\n-\n-    .. versionadded:: 8.6.0\n-    \"\"\"\n+    pass\n \n",
+   "equivalent": "docstring",
+   "family": "statement_deletion",
+   "id": "m003",
+   "killed": false,
+   "killed_by": [],
+   "line": 1316,
+   "mutated": "pass",
+   "original": "\"\"\"A union of several types. The value is converted by the first\n    member type that accepts it, trying the members in the given order.\n\n    For example, ``AnyOf([int, Choice([\"auto\"])])`` accepts ``4`` as well\n    as ``auto``.\n\n    :param types: A sequence of member types. Each member may be a\n        :class:`ParamType` or anything :func:`convert_type` accepts,\n        such as a Python class like ``int``.\n\n    .. versionadded:: 8.6.0\n    \"\"\"",
+   "path": "src/click/types.py",
+   "stub": false
+  },
+  {
+   "col": 4,
+   "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1328,3 +1328,3 @@\n \n-    name = \"any_of\"\n+    pass\n \n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m004",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_any_of_convert.py::test_r1_is_param_type_and_name",
+    "tests/test_factory_any_of_meta.py::test_r6_info_dict_keys_and_members"
+   ],
+   "line": 1329,
+   "mutated": "pass",
+   "original": "name = \"any_of\"",
+   "path": "src/click/types.py",
+   "stub": false
+  },
+  {
+   "col": 11,
+   "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1328,3 +1328,3 @@\n \n-    name = \"any_of\"\n+    name = ''\n \n",
+   "equivalent": null,
+   "family": "constant_swap",
+   "id": "m005",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_any_of_convert.py::test_r1_is_param_type_and_name",
+    "tests/test_factory_any_of_meta.py::test_r6_info_dict_keys_and_members"
+   ],
+   "line": 1329,
+   "mutated": "''",
+   "original": "\"any_of\"",
+   "path": "src/click/types.py",
+   "stub": false
+  },
+  {
+   "col": 8,
+   "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1331,3 +1331,3 @@\n     def __init__(self, types: cabc.Sequence[type[t.Any] | ParamType[t.Any]]) -> None:\n-        self.types: cabc.Sequence[ParamType[t.Any]] = [convert_type(ty) for ty in types]\n+        pass\n \n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m006",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_any_of_convert.py::test_r1_accepts_instances_and_callables_mixed",
+    "tests/test_factory_any_of_convert.py::test_r1_accepts_tuple_of_members",
+    "tests/test_factory_any_of_convert.py::test_r1_is_param_type_and_name",
+    "tests/test_factory_any_of_convert.py::test_r1_python_classes_normalized_like_param_types",
+    "tests/test_factory_any_of_convert.py::test_r2_all_members_tried_in_order_on_failure",
+    "tests/test_factory_any_of_convert.py::test_r2_cli_multiple_converts_each_item",
+    "tests/test_factory_any_of_convert.py::test_r2_cli_option_conversion",
+    "tests/test_factory_any_of_convert.py::test_r2_first_success_wins[choice-max]",
+    "tests/test_factory_any_of_convert.py::test_r2_first_success_wins[choice-min]",
+    "tests/test_factory_any_of_convert.py::test_r2_first_success_wins[float]",
+    "tests/test_factory_any_of_convert.py::test_r2_first_success_wins[int-as-float]",
+    "tests/test_factory_any_of_convert.py::test_r2_later_members_not_tried_after_success",
+    "tests/test_factory_any_of_convert.py::test_r2_order_matters",
+    "tests/test_factory_any_of_convert.py::test_r3_message_matches_get_metavar_for_argument",
+    "tests/test_factory_any_of_convert.py::test_r3_message_matches_get_metavar_with_choice",
+    "tests/test_factory_any_of_convert.py::test_r3_message_with_plain_members",
+    "tests/test_factory_any_of_convert.py::test_r3_property_random_values",
+    "tests/test_factory_any_of_convert.py::test_r3_standalone_usage_error_exit_code_2",
+    "tests/test_factory_any_of_meta.py::test_r4_metavar_builtin_types",
+    "tests/test_factory_any_of_meta.py::test_r4_metavar_fallback_to_uppercased_name",
+    "tests/test_factory_any_of_meta.py::test_r4_metavar_uses_member_metavar_and_order",
+    "tests/test_factory_any_of_meta.py::test_r4_metavar_with_choice_member",
+    "tests/test_factory_any_of_meta.py::test_r5_duplicates_removed_first_kept",
+    "tests/test_factory_any_of_meta.py::test_r5_members_without_completions_contribute_nothing",
+    "tests/test_factory_any_of_meta.py::test_r5_property_random_choice_union",
+    "tests/test_factory_any_of_meta.py::test_r5_union_in_member_order",
+    "tests/test_factory_any_of_meta.py::test_r6_info_dict_keys_and_members",
+    "tests/test_factory_any_of_meta.py::test_r6_info_dict_preserves_order",
+    "tests/test_factory_any_of_meta.py::test_r6_nested_in_command_info_dict"
+   ],
+   "line": 1332,
+   "mutated": "pass",
+   "original": "self.types: cabc.Sequence[ParamType[t.Any]] = [convert_type(ty) for ty in types]",
+   "path": "src/click/types.py",
+   "stub": true
+  },
+  {
+   "col": 8,
+   "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1334,6 +1334,3 @@\n     def to_info_dict(self) -> AnyOfInfoDict:\n-        return {\n-            \"types\": [ty.to_info_dict() for ty in self.types],\n-            **super().to_info_dict(),\n-        }\n+        return None\n \n",
+   "equivalent": null,
+   "family": "return_replacement",
+   "id": "m007",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_any_of_meta.py::test_r6_info_dict_keys_and_members",
+    "tests/test_factory_any_of_meta.py::test_r6_info_dict_preserves_order",
+    "tests/test_factory_any_of_meta.py::test_r6_nested_in_command_info_dict"
+   ],
+   "line": 1335,
+   "mutated": "return None",
+   "original": "return {\n            \"types\": [ty.to_info_dict() for ty in self.types],\n            **super().to_info_dict(),\n        }",
+   "path": "src/click/types.py",
+   "stub": false
+  },
+  {
+   "col": 8,
+   "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1334,6 +1334,3 @@\n     def to_info_dict(self) -> AnyOfInfoDict:\n-        return {\n-            \"types\": [ty.to_info_dict() for ty in self.types],\n-            **super().to_info_dict(),\n-        }\n+        return {}\n \n",
+   "equivalent": null,
+   "family": "return_replacement",
+   "id": "m008",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_any_of_meta.py::test_r6_info_dict_keys_and_members",
+    "tests/test_factory_any_of_meta.py::test_r6_info_dict_preserves_order",
+    "tests/test_factory_any_of_meta.py::test_r6_nested_in_command_info_dict"
+   ],
+   "line": 1335,
+   "mutated": "return {}",
+   "original": "return {\n            \"types\": [ty.to_info_dict() for ty in self.types],\n            **super().to_info_dict(),\n        }",
+   "path": "src/click/types.py",
+   "stub": true
+  },
+  {
+   "col": 8,
+   "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1334,6 +1334,3 @@\n     def to_info_dict(self) -> AnyOfInfoDict:\n-        return {\n-            \"types\": [ty.to_info_dict() for ty in self.types],\n-            **super().to_info_dict(),\n-        }\n+        pass\n \n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m009",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_any_of_meta.py::test_r6_info_dict_keys_and_members",
+    "tests/test_factory_any_of_meta.py::test_r6_info_dict_preserves_order",
+    "tests/test_factory_any_of_meta.py::test_r6_nested_in_command_info_dict"
+   ],
+   "line": 1335,
+   "mutated": "pass",
+   "original": "return {\n            \"types\": [ty.to_info_dict() for ty in self.types],\n            **super().to_info_dict(),\n        }",
+   "path": "src/click/types.py",
+   "stub": false
+  },
+  {
+   "col": 12,
+   "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1335,3 +1335,3 @@\n         return {\n-            \"types\": [ty.to_info_dict() for ty in self.types],\n+            '': [ty.to_info_dict() for ty in self.types],\n             **super().to_info_dict(),\n",
+   "equivalent": null,
+   "family": "constant_swap",
+   "id": "m010",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_any_of_meta.py::test_r6_info_dict_keys_and_members",
+    "tests/test_factory_any_of_meta.py::test_r6_info_dict_preserves_order",
+    "tests/test_factory_any_of_meta.py::test_r6_nested_in_command_info_dict"
+   ],
+   "line": 1336,
+   "mutated": "''",
+   "original": "\"types\"",
+   "path": "src/click/types.py",
+   "stub": false
+  },
+  {
+   "col": 8,
+   "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1340,3 +1340,3 @@\n     def _metavars(self, param: Parameter | None, ctx: Context | None) -> list[str]:\n-        rv: list[str] = []\n+        pass\n \n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m011",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_any_of_convert.py::test_r1_accepts_instances_and_callables_mixed",
+    "tests/test_factory_any_of_convert.py::test_r1_python_classes_normalized_like_param_types",
+    "tests/test_factory_any_of_convert.py::test_r2_all_members_tried_in_order_on_failure",
+    "tests/test_factory_any_of_convert.py::test_r3_message_matches_get_metavar_for_argument",
+    "tests/test_factory_any_of_convert.py::test_r3_message_matches_get_metavar_with_choice",
+    "tests/test_factory_any_of_convert.py::test_r3_message_with_plain_members",
+    "tests/test_factory_any_of_convert.py::test_r3_property_random_values",
+    "tests/test_factory_any_of_convert.py::test_r3_standalone_usage_error_exit_code_2",
+    "tests/test_factory_any_of_meta.py::test_r4_metavar_builtin_types",
+    "tests/test_factory_any_of_meta.py::test_r4_metavar_fallback_to_uppercased_name",
+    "tests/test_factory_any_of_meta.py::test_r4_metavar_uses_member_metavar_and_order",
+    "tests/test_factory_any_of_meta.py::test_r4_metavar_with_choice_member"
+   ],
+   "line": 1341,
+   "mutated": "pass",
+   "original": "rv: list[str] = []",
+   "path": "src/click/types.py",
+   "stub": false
+  },
+  {
+   "col": 16,
+   "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1344,3 +1344,3 @@\n             try:\n-                metavar = ty.get_metavar(param, ctx)  # type: ignore[arg-type]\n+                pass  # type: ignore[arg-type]\n             except AttributeError:\n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m012",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_any_of_convert.py::test_r1_accepts_instances_and_callables_mixed",
+    "tests/test_factory_any_of_convert.py::test_r1_python_classes_normalized_like_param_types",
+    "tests/test_factory_any_of_convert.py::test_r2_all_members_tried_in_order_on_failure",
+    "tests/test_factory_any_of_convert.py::test_r3_message_matches_get_metavar_for_argument",
+    "tests/test_factory_any_of_convert.py::test_r3_message_matches_get_metavar_with_choice",
+    "tests/test_factory_any_of_convert.py::test_r3_message_with_plain_members",
+    "tests/test_factory_any_of_convert.py::test_r3_property_random_values",
+    "tests/test_factory_any_of_convert.py::test_r3_standalone_usage_error_exit_code_2",
+    "tests/test_factory_any_of_meta.py::test_r4_metavar_builtin_types",
+    "tests/test_factory_any_of_meta.py::test_r4_metavar_fallback_to_uppercased_name",
+    "tests/test_factory_any_of_meta.py::test_r4_metavar_uses_member_metavar_and_order",
+    "tests/test_factory_any_of_meta.py::test_r4_metavar_with_choice_member"
+   ],
+   "line": 1345,
+   "mutated": "pass",
+   "original": "metavar = ty.get_metavar(param, ctx)",
+   "path": "src/click/types.py",
+   "stub": false
+  },
+  {
+   "col": 16,
+   "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1347,3 +1347,3 @@\n                 # Some types need a real parameter to build a metavar.\n-                if param is not None:\n+                if not param is not None:\n                     raise\n",
+   "equivalent": null,
+   "family": "boolean_negation",
+   "id": "m013",
+   "killed": false,
+   "killed_by": [],
+   "line": 1348,
+   "mutated": "not param is not None",
+   "original": "param is not None",
+   "path": "src/click/types.py",
+   "stub": false
+  },
+  {
+   "col": 19,
+   "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1347,3 +1347,3 @@\n                 # Some types need a real parameter to build a metavar.\n-                if param is not None:\n+                if param is None:\n                     raise\n",
+   "equivalent": null,
+   "family": "comparison_flip",
+   "id": "m014",
+   "killed": false,
+   "killed_by": [],
+   "line": 1348,
+   "mutated": "param is None",
+   "original": "param is not None",
+   "path": "src/click/types.py",
+   "stub": false
+  },
+  {
+   "col": 20,
+   "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1348,3 +1348,3 @@\n                 if param is not None:\n-                    raise\n+                    pass\n                 metavar = None\n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m015",
+   "killed": false,
+   "killed_by": [],
+   "line": 1349,
+   "mutated": "pass",
+   "original": "raise",
+   "path": "src/click/types.py",
+   "stub": true
+  },
+  {
+   "col": 16,
+   "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1349,3 +1349,3 @@\n                     raise\n-                metavar = None\n+                pass\n \n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m016",
+   "killed": false,
+   "killed_by": [],
+   "line": 1350,
+   "mutated": "pass",
+   "original": "metavar = None",
+   "path": "src/click/types.py",
+   "stub": false
+  },
+  {
+   "col": 12,
+   "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1351,3 +1351,3 @@\n \n-            if metavar is None:\n+            if not metavar is None:\n                 metavar = ty.name.upper()\n",
+   "equivalent": null,
+   "family": "boolean_negation",
+   "id": "m017",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_any_of_convert.py::test_r1_accepts_instances_and_callables_mixed",
+    "tests/test_factory_any_of_convert.py::test_r1_python_classes_normalized_like_param_types",
+    "tests/test_factory_any_of_convert.py::test_r2_all_members_tried_in_order_on_failure",
+    "tests/test_factory_any_of_convert.py::test_r3_message_matches_get_metavar_for_argument",
+    "tests/test_factory_any_of_convert.py::test_r3_message_matches_get_metavar_with_choice",
+    "tests/test_factory_any_of_convert.py::test_r3_message_with_plain_members",
+    "tests/test_factory_any_of_convert.py::test_r3_property_random_values",
+    "tests/test_factory_any_of_convert.py::test_r3_standalone_usage_error_exit_code_2",
+    "tests/test_factory_any_of_meta.py::test_r4_metavar_builtin_types",
+    "tests/test_factory_any_of_meta.py::test_r4_metavar_fallback_to_uppercased_name",
+    "tests/test_factory_any_of_meta.py::test_r4_metavar_uses_member_metavar_and_order",
+    "tests/test_factory_any_of_meta.py::test_r4_metavar_with_choice_member"
+   ],
+   "line": 1352,
+   "mutated": "not metavar is None",
+   "original": "metavar is None",
+   "path": "src/click/types.py",
+   "stub": false
+  },
+  {
+   "col": 15,
+   "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1351,3 +1351,3 @@\n \n-            if metavar is None:\n+            if metavar is not None:\n                 metavar = ty.name.upper()\n",
+   "equivalent": null,
+   "family": "comparison_flip",
+   "id": "m018",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_any_of_convert.py::test_r1_accepts_instances_and_callables_mixed",
+    "tests/test_factory_any_of_convert.py::test_r1_python_classes_normalized_like_param_types",
+    "tests/test_factory_any_of_convert.py::test_r2_all_members_tried_in_order_on_failure",
+    "tests/test_factory_any_of_convert.py::test_r3_message_matches_get_metavar_for_argument",
+    "tests/test_factory_any_of_convert.py::test_r3_message_matches_get_metavar_with_choice",
+    "tests/test_factory_any_of_convert.py::test_r3_message_with_plain_members",
+    "tests/test_factory_any_of_convert.py::test_r3_property_random_values",
+    "tests/test_factory_any_of_convert.py::test_r3_standalone_usage_error_exit_code_2",
+    "tests/test_factory_any_of_meta.py::test_r4_metavar_builtin_types",
+    "tests/test_factory_any_of_meta.py::test_r4_metavar_fallback_to_uppercased_name",
+    "tests/test_factory_any_of_meta.py::test_r4_metavar_uses_member_metavar_and_order",
+    "tests/test_factory_any_of_meta.py::test_r4_metavar_with_choice_member"
+   ],
+   "line": 1352,
+   "mutated": "metavar is not None",
+   "original": "metavar is None",
+   "path": "src/click/types.py",
+   "stub": false
+  },
+  {
+   "col": 16,
+   "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1352,3 +1352,3 @@\n             if metavar is None:\n-                metavar = ty.name.upper()\n+                pass\n \n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m019",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_any_of_convert.py::test_r1_accepts_instances_and_callables_mixed",
+    "tests/test_factory_any_of_convert.py::test_r1_python_classes_normalized_like_param_types",
+    "tests/test_factory_any_of_convert.py::test_r2_all_members_tried_in_order_on_failure",
+    "tests/test_factory_any_of_convert.py::test_r3_message_matches_get_metavar_for_argument",
+    "tests/test_factory_any_of_convert.py::test_r3_message_matches_get_metavar_with_choice",
+    "tests/test_factory_any_of_convert.py::test_r3_message_with_plain_members",
+    "tests/test_factory_any_of_convert.py::test_r3_property_random_values",
+    "tests/test_factory_any_of_convert.py::test_r3_standalone_usage_error_exit_code_2",
+    "tests/test_factory_any_of_meta.py::test_r4_metavar_builtin_types",
+    "tests/test_factory_any_of_meta.py::test_r4_metavar_fallback_to_uppercased_name",
+    "tests/test_factory_any_of_meta.py::test_r4_metavar_uses_member_metavar_and_order",
+    "tests/test_factory_any_of_meta.py::test_r4_metavar_with_choice_member"
+   ],
+   "line": 1353,
+   "mutated": "pass",
+   "original": "metavar = ty.name.upper()",
+   "path": "src/click/types.py",
+   "stub": false
+  },
+  {
+   "col": 12,
+   "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1354,3 +1354,3 @@\n \n-            rv.append(metavar)\n+            pass\n \n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m020",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_any_of_convert.py::test_r3_message_matches_get_metavar_with_choice",
+    "tests/test_factory_any_of_convert.py::test_r3_message_with_plain_members",
+    "tests/test_factory_any_of_convert.py::test_r3_standalone_usage_error_exit_code_2",
+    "tests/test_factory_any_of_meta.py::test_r4_metavar_builtin_types",
+    "tests/test_factory_any_of_meta.py::test_r4_metavar_fallback_to_uppercased_name",
+    "tests/test_factory_any_of_meta.py::test_r4_metavar_uses_member_metavar_and_order",
+    "tests/test_factory_any_of_meta.py::test_r4_metavar_with_choice_member"
+   ],
+   "line": 1355,
+   "mutated": "pass",
+   "original": "rv.append(metavar)",
+   "path": "src/click/types.py",
+   "stub": true
+  },
+  {
+   "col": 8,
+   "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1356,3 +1356,3 @@\n \n-        return rv\n+        return None\n \n",
+   "equivalent": null,
+   "family": "return_replacement",
+   "id": "m021",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_any_of_convert.py::test_r1_accepts_instances_and_callables_mixed",
+    "tests/test_factory_any_of_convert.py::test_r1_python_classes_normalized_like_param_types",
+    "tests/test_factory_any_of_convert.py::test_r2_all_members_tried_in_order_on_failure",
+    "tests/test_factory_any_of_convert.py::test_r3_message_matches_get_metavar_for_argument",
+    "tests/test_factory_any_of_convert.py::test_r3_message_matches_get_metavar_with_choice",
+    "tests/test_factory_any_of_convert.py::test_r3_message_with_plain_members",
+    "tests/test_factory_any_of_convert.py::test_r3_property_random_values",
+    "tests/test_factory_any_of_convert.py::test_r3_standalone_usage_error_exit_code_2",
+    "tests/test_factory_any_of_meta.py::test_r4_metavar_builtin_types",
+    "tests/test_factory_any_of_meta.py::test_r4_metavar_fallback_to_uppercased_name",
+    "tests/test_factory_any_of_meta.py::test_r4_metavar_uses_member_metavar_and_order",
+    "tests/test_factory_any_of_meta.py::test_r4_metavar_with_choice_member"
+   ],
+   "line": 1357,
+   "mutated": "return None",
+   "original": "return rv",
+   "path": "src/click/types.py",
+   "stub": false
+  },
+  {
+   "col": 8,
+   "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1356,3 +1356,3 @@\n \n-        return rv\n+        return []\n \n",
+   "equivalent": null,
+   "family": "return_replacement",
+   "id": "m022",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_any_of_convert.py::test_r3_message_matches_get_metavar_with_choice",
+    "tests/test_factory_any_of_convert.py::test_r3_message_with_plain_members",
+    "tests/test_factory_any_of_convert.py::test_r3_standalone_usage_error_exit_code_2",
+    "tests/test_factory_any_of_meta.py::test_r4_metavar_builtin_types",
+    "tests/test_factory_any_of_meta.py::test_r4_metavar_fallback_to_uppercased_name",
+    "tests/test_factory_any_of_meta.py::test_r4_metavar_uses_member_metavar_and_order",
+    "tests/test_factory_any_of_meta.py::test_r4_metavar_with_choice_member"
+   ],
+   "line": 1357,
+   "mutated": "return []",
+   "original": "return rv",
+   "path": "src/click/types.py",
+   "stub": true
+  },
+  {
+   "col": 8,
+   "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1356,3 +1356,3 @@\n \n-        return rv\n+        pass\n \n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m023",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_any_of_convert.py::test_r1_accepts_instances_and_callables_mixed",
+    "tests/test_factory_any_of_convert.py::test_r1_python_classes_normalized_like_param_types",
+    "tests/test_factory_any_of_convert.py::test_r2_all_members_tried_in_order_on_failure",
+    "tests/test_factory_any_of_convert.py::test_r3_message_matches_get_metavar_for_argument",
+    "tests/test_factory_any_of_convert.py::test_r3_message_matches_get_metavar_with_choice",
+    "tests/test_factory_any_of_convert.py::test_r3_message_with_plain_members",
+    "tests/test_factory_any_of_convert.py::test_r3_property_random_values",
+    "tests/test_factory_any_of_convert.py::test_r3_standalone_usage_error_exit_code_2",
+    "tests/test_factory_any_of_meta.py::test_r4_metavar_builtin_types",
+    "tests/test_factory_any_of_meta.py::test_r4_metavar_fallback_to_uppercased_name",
+    "tests/test_factory_any_of_meta.py::test_r4_metavar_uses_member_metavar_and_order",
+    "tests/test_factory_any_of_meta.py::test_r4_metavar_with_choice_member"
+   ],
+   "line": 1357,
+   "mutated": "pass",
+   "original": "return rv",
+   "path": "src/click/types.py",
+   "stub": false
+  },
+  {
+   "col": 8,
+   "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1359,3 +1359,3 @@\n     def get_metavar(self, param: Parameter, ctx: Context) -> str | None:\n-        return \"|\".join(self._metavars(param, ctx))\n+        return None\n \n",
+   "equivalent": null,
+   "family": "return_replacement",
+   "id": "m024",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_any_of_convert.py::test_r3_message_matches_get_metavar_for_argument",
+    "tests/test_factory_any_of_convert.py::test_r3_message_matches_get_metavar_with_choice",
+    "tests/test_factory_any_of_convert.py::test_r3_property_random_values",
+    "tests/test_factory_any_of_meta.py::test_r4_metavar_builtin_types",
+    "tests/test_factory_any_of_meta.py::test_r4_metavar_fallback_to_uppercased_name",
+    "tests/test_factory_any_of_meta.py::test_r4_metavar_uses_member_metavar_and_order",
+    "tests/test_factory_any_of_meta.py::test_r4_metavar_with_choice_member"
+   ],
+   "line": 1360,
+   "mutated": "return None",
+   "original": "return \"|\".join(self._metavars(param, ctx))",
+   "path": "src/click/types.py",
+   "stub": true
+  },
+  {
+   "col": 8,
+   "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1359,3 +1359,3 @@\n     def get_metavar(self, param: Parameter, ctx: Context) -> str | None:\n-        return \"|\".join(self._metavars(param, ctx))\n+        pass\n \n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m025",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_any_of_convert.py::test_r3_message_matches_get_metavar_for_argument",
+    "tests/test_factory_any_of_convert.py::test_r3_message_matches_get_metavar_with_choice",
+    "tests/test_factory_any_of_convert.py::test_r3_property_random_values",
+    "tests/test_factory_any_of_meta.py::test_r4_metavar_builtin_types",
+    "tests/test_factory_any_of_meta.py::test_r4_metavar_fallback_to_uppercased_name",
+    "tests/test_factory_any_of_meta.py::test_r4_metavar_uses_member_metavar_and_order",
+    "tests/test_factory_any_of_meta.py::test_r4_metavar_with_choice_member"
+   ],
+   "line": 1360,
+   "mutated": "pass",
+   "original": "return \"|\".join(self._metavars(param, ctx))",
+   "path": "src/click/types.py",
+   "stub": true
+  },
+  {
+   "col": 15,
+   "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1359,3 +1359,3 @@\n     def get_metavar(self, param: Parameter, ctx: Context) -> str | None:\n-        return \"|\".join(self._metavars(param, ctx))\n+        return ''.join(self._metavars(param, ctx))\n \n",
+   "equivalent": null,
+   "family": "constant_swap",
+   "id": "m026",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_any_of_convert.py::test_r3_message_matches_get_metavar_for_argument",
+    "tests/test_factory_any_of_convert.py::test_r3_message_matches_get_metavar_with_choice",
+    "tests/test_factory_any_of_convert.py::test_r3_property_random_values",
+    "tests/test_factory_any_of_meta.py::test_r4_metavar_builtin_types",
+    "tests/test_factory_any_of_meta.py::test_r4_metavar_fallback_to_uppercased_name",
+    "tests/test_factory_any_of_meta.py::test_r4_metavar_uses_member_metavar_and_order",
+    "tests/test_factory_any_of_meta.py::test_r4_metavar_with_choice_member"
+   ],
+   "line": 1360,
+   "mutated": "''",
+   "original": "\"|\"",
+   "path": "src/click/types.py",
+   "stub": false
+  },
+  {
+   "col": 16,
+   "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1366,3 +1366,3 @@\n             try:\n-                return ty.convert(value, param, ctx)\n+                return None\n             except BadParameter:\n",
+   "equivalent": null,
+   "family": "return_replacement",
+   "id": "m027",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_any_of_convert.py::test_r1_accepts_instances_and_callables_mixed",
+    "tests/test_factory_any_of_convert.py::test_r1_accepts_tuple_of_members",
+    "tests/test_factory_any_of_convert.py::test_r1_is_param_type_and_name",
+    "tests/test_factory_any_of_convert.py::test_r2_all_members_tried_in_order_on_failure",
+    "tests/test_factory_any_of_convert.py::test_r2_cli_multiple_converts_each_item",
+    "tests/test_factory_any_of_convert.py::test_r2_cli_option_conversion",
+    "tests/test_factory_any_of_convert.py::test_r2_first_success_wins[choice-max]",
+    "tests/test_factory_any_of_convert.py::test_r2_first_success_wins[choice-min]",
+    "tests/test_factory_any_of_convert.py::test_r2_first_success_wins[float]",
+    "tests/test_factory_any_of_convert.py::test_r2_first_success_wins[int-as-float]",
+    "tests/test_factory_any_of_convert.py::test_r2_later_members_not_tried_after_success",
+    "tests/test_factory_any_of_convert.py::test_r2_order_matters",
+    "tests/test_factory_any_of_convert.py::test_r3_message_matches_get_metavar_for_argument",
+    "tests/test_factory_any_of_convert.py::test_r3_message_matches_get_metavar_with_choice",
+    "tests/test_factory_any_of_convert.py::test_r3_message_with_plain_members",
+    "tests/test_factory_any_of_convert.py::test_r3_property_random_values",
+    "tests/test_factory_any_of_convert.py::test_r3_standalone_usage_error_exit_code_2"
+   ],
+   "line": 1367,
+   "mutated": "return None",
+   "original": "return ty.convert(value, param, ctx)",
+   "path": "src/click/types.py",
+   "stub": true
+  },
+  {
+   "col": 16,
+   "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1366,3 +1366,3 @@\n             try:\n-                return ty.convert(value, param, ctx)\n+                pass\n             except BadParameter:\n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m028",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_any_of_convert.py::test_r1_accepts_instances_and_callables_mixed",
+    "tests/test_factory_any_of_convert.py::test_r1_accepts_tuple_of_members",
+    "tests/test_factory_any_of_convert.py::test_r1_is_param_type_and_name",
+    "tests/test_factory_any_of_convert.py::test_r1_python_classes_normalized_like_param_types",
+    "tests/test_factory_any_of_convert.py::test_r2_all_members_tried_in_order_on_failure",
+    "tests/test_factory_any_of_convert.py::test_r2_cli_multiple_converts_each_item",
+    "tests/test_factory_any_of_convert.py::test_r2_cli_option_conversion",
+    "tests/test_factory_any_of_convert.py::test_r2_first_success_wins[choice-max]",
+    "tests/test_factory_any_of_convert.py::test_r2_first_success_wins[choice-min]",
+    "tests/test_factory_any_of_convert.py::test_r2_first_success_wins[float]",
+    "tests/test_factory_any_of_convert.py::test_r2_first_success_wins[int-as-float]",
+    "tests/test_factory_any_of_convert.py::test_r2_later_members_not_tried_after_success",
+    "tests/test_factory_any_of_convert.py::test_r2_order_matters",
+    "tests/test_factory_any_of_convert.py::test_r3_property_random_values"
+   ],
+   "line": 1367,
+   "mutated": "pass",
+   "original": "return ty.convert(value, param, ctx)",
+   "path": "src/click/types.py",
+   "stub": true
+  },
+  {
+   "col": 8,
+   "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1370,9 +1370,3 @@\n \n-        self.fail(\n-            _(\"{value!r} does not match any of: {metavar}\").format(\n-                value=value, metavar=\"|\".join(self._metavars(param, ctx))\n-            ),\n-            param,\n-            ctx,\n-        )\n+        pass\n \n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m029",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_any_of_convert.py::test_r1_accepts_instances_and_callables_mixed",
+    "tests/test_factory_any_of_convert.py::test_r2_all_members_tried_in_order_on_failure",
+    "tests/test_factory_any_of_convert.py::test_r3_message_matches_get_metavar_for_argument",
+    "tests/test_factory_any_of_convert.py::test_r3_message_matches_get_metavar_with_choice",
+    "tests/test_factory_any_of_convert.py::test_r3_message_with_plain_members",
+    "tests/test_factory_any_of_convert.py::test_r3_property_random_values",
+    "tests/test_factory_any_of_convert.py::test_r3_standalone_usage_error_exit_code_2"
+   ],
+   "line": 1371,
+   "mutated": "pass",
+   "original": "self.fail(\n            _(\"{value!r} does not match any of: {metavar}\").format(\n                value=value, metavar=\"|\".join(self._metavars(param, ctx))\n            ),\n            param,\n            ctx,\n        )",
+   "path": "src/click/types.py",
+   "stub": true
+  },
+  {
+   "col": 14,
+   "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1371,3 +1371,3 @@\n         self.fail(\n-            _(\"{value!r} does not match any of: {metavar}\").format(\n+            _('').format(\n                 value=value, metavar=\"|\".join(self._metavars(param, ctx))\n",
+   "equivalent": null,
+   "family": "constant_swap",
+   "id": "m030",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_any_of_convert.py::test_r3_message_matches_get_metavar_for_argument",
+    "tests/test_factory_any_of_convert.py::test_r3_message_matches_get_metavar_with_choice",
+    "tests/test_factory_any_of_convert.py::test_r3_message_with_plain_members",
+    "tests/test_factory_any_of_convert.py::test_r3_property_random_values",
+    "tests/test_factory_any_of_convert.py::test_r3_standalone_usage_error_exit_code_2"
+   ],
+   "line": 1372,
+   "mutated": "''",
+   "original": "\"{value!r} does not match any of: {metavar}\"",
+   "path": "src/click/types.py",
+   "stub": false
+  },
+  {
+   "col": 37,
+   "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1372,3 +1372,3 @@\n             _(\"{value!r} does not match any of: {metavar}\").format(\n-                value=value, metavar=\"|\".join(self._metavars(param, ctx))\n+                value=value, metavar=''.join(self._metavars(param, ctx))\n             ),\n",
+   "equivalent": null,
+   "family": "constant_swap",
+   "id": "m031",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_any_of_convert.py::test_r3_message_matches_get_metavar_for_argument",
+    "tests/test_factory_any_of_convert.py::test_r3_message_matches_get_metavar_with_choice",
+    "tests/test_factory_any_of_convert.py::test_r3_message_with_plain_members",
+    "tests/test_factory_any_of_convert.py::test_r3_property_random_values",
+    "tests/test_factory_any_of_convert.py::test_r3_standalone_usage_error_exit_code_2"
+   ],
+   "line": 1373,
+   "mutated": "''",
+   "original": "\"|\"",
+   "path": "src/click/types.py",
+   "stub": false
+  },
+  {
+   "col": 8,
+   "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1381,10 +1381,3 @@\n     ) -> list[CompletionItem]:\n-        \"\"\"Return the union of the completions of all member types.\n-        Items with the same value are only included once, keeping the\n-        first occurrence.\n-\n-        :param ctx: Invocation context for this command.\n-        :param param: The parameter that is requesting completion.\n-        :param incomplete: Value being completed. May be empty.\n-        \"\"\"\n+        ''\n         seen: set[str] = set()\n",
+   "equivalent": "docstring",
+   "family": "constant_swap",
+   "id": "m032",
+   "killed": false,
+   "killed_by": [],
+   "line": 1382,
+   "mutated": "''",
+   "original": "\"\"\"Return the union of the completions of all member types.\n        Items with the same value are only included once, keeping the\n        first occurrence.\n\n        :param ctx: Invocation context for this command.\n        :param param: The parameter that is requesting completion.\n        :param incomplete: Value being completed. May be empty.\n        \"\"\"",
+   "path": "src/click/types.py",
+   "stub": false
+  },
+  {
+   "col": 8,
+   "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1381,10 +1381,3 @@\n     ) -> list[CompletionItem]:\n-        \"\"\"Return the union of the completions of all member types.\n-        Items with the same value are only included once, keeping the\n-        first occurrence.\n-\n-        :param ctx: Invocation context for this command.\n-        :param param: The parameter that is requesting completion.\n-        :param incomplete: Value being completed. May be empty.\n-        \"\"\"\n+        pass\n         seen: set[str] = set()\n",
+   "equivalent": "docstring",
+   "family": "statement_deletion",
+   "id": "m033",
+   "killed": false,
+   "killed_by": [],
+   "line": 1382,
+   "mutated": "pass",
+   "original": "\"\"\"Return the union of the completions of all member types.\n        Items with the same value are only included once, keeping the\n        first occurrence.\n\n        :param ctx: Invocation context for this command.\n        :param param: The parameter that is requesting completion.\n        :param incomplete: Value being completed. May be empty.\n        \"\"\"",
+   "path": "src/click/types.py",
+   "stub": true
+  },
+  {
+   "col": 8,
+   "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1389,3 +1389,3 @@\n         \"\"\"\n-        seen: set[str] = set()\n+        pass\n         rv: list[CompletionItem] = []\n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m034",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_any_of_meta.py::test_r5_duplicates_removed_first_kept",
+    "tests/test_factory_any_of_meta.py::test_r5_members_without_completions_contribute_nothing",
+    "tests/test_factory_any_of_meta.py::test_r5_property_random_choice_union",
+    "tests/test_factory_any_of_meta.py::test_r5_union_in_member_order"
+   ],
+   "line": 1390,
+   "mutated": "pass",
+   "original": "seen: set[str] = set()",
+   "path": "src/click/types.py",
+   "stub": false
+  },
+  {
+   "col": 8,
+   "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1390,3 +1390,3 @@\n         seen: set[str] = set()\n-        rv: list[CompletionItem] = []\n+        pass\n \n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m035",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_any_of_meta.py::test_r5_duplicates_removed_first_kept",
+    "tests/test_factory_any_of_meta.py::test_r5_members_without_completions_contribute_nothing",
+    "tests/test_factory_any_of_meta.py::test_r5_property_random_choice_union",
+    "tests/test_factory_any_of_meta.py::test_r5_union_in_member_order"
+   ],
+   "line": 1391,
+   "mutated": "pass",
+   "original": "rv: list[CompletionItem] = []",
+   "path": "src/click/types.py",
+   "stub": false
+  },
+  {
+   "col": 16,
+   "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1394,3 +1394,3 @@\n             for item in ty.shell_complete(ctx, param, incomplete):\n-                if item.value not in seen:\n+                if not item.value not in seen:\n                     seen.add(item.value)\n",
+   "equivalent": null,
+   "family": "boolean_negation",
+   "id": "m036",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_any_of_meta.py::test_r5_duplicates_removed_first_kept",
+    "tests/test_factory_any_of_meta.py::test_r5_members_without_completions_contribute_nothing",
+    "tests/test_factory_any_of_meta.py::test_r5_property_random_choice_union",
+    "tests/test_factory_any_of_meta.py::test_r5_union_in_member_order"
+   ],
+   "line": 1395,
+   "mutated": "not item.value not in seen",
+   "original": "item.value not in seen",
+   "path": "src/click/types.py",
+   "stub": false
+  },
+  {
+   "col": 19,
+   "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1394,3 +1394,3 @@\n             for item in ty.shell_complete(ctx, param, incomplete):\n-                if item.value not in seen:\n+                if item.value in seen:\n                     seen.add(item.value)\n",
+   "equivalent": null,
+   "family": "comparison_flip",
+   "id": "m037",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_any_of_meta.py::test_r5_duplicates_removed_first_kept",
+    "tests/test_factory_any_of_meta.py::test_r5_members_without_completions_contribute_nothing",
+    "tests/test_factory_any_of_meta.py::test_r5_property_random_choice_union",
+    "tests/test_factory_any_of_meta.py::test_r5_union_in_member_order"
+   ],
+   "line": 1395,
+   "mutated": "item.value in seen",
+   "original": "item.value not in seen",
+   "path": "src/click/types.py",
+   "stub": false
+  },
+  {
+   "col": 20,
+   "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1395,3 +1395,3 @@\n                 if item.value not in seen:\n-                    seen.add(item.value)\n+                    pass\n                     rv.append(item)\n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m038",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_any_of_meta.py::test_r5_duplicates_removed_first_kept",
+    "tests/test_factory_any_of_meta.py::test_r5_property_random_choice_union"
+   ],
+   "line": 1396,
+   "mutated": "pass",
+   "original": "seen.add(item.value)",
+   "path": "src/click/types.py",
+   "stub": true
+  },
+  {
+   "col": 20,
+   "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1396,3 +1396,3 @@\n                     seen.add(item.value)\n-                    rv.append(item)\n+                    pass\n \n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m039",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_any_of_meta.py::test_r5_duplicates_removed_first_kept",
+    "tests/test_factory_any_of_meta.py::test_r5_members_without_completions_contribute_nothing",
+    "tests/test_factory_any_of_meta.py::test_r5_property_random_choice_union",
+    "tests/test_factory_any_of_meta.py::test_r5_union_in_member_order"
+   ],
+   "line": 1397,
+   "mutated": "pass",
+   "original": "rv.append(item)",
+   "path": "src/click/types.py",
+   "stub": true
+  },
+  {
+   "col": 8,
+   "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1398,3 +1398,3 @@\n \n-        return rv\n+        return None\n \n",
+   "equivalent": null,
+   "family": "return_replacement",
+   "id": "m040",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_any_of_meta.py::test_r5_duplicates_removed_first_kept",
+    "tests/test_factory_any_of_meta.py::test_r5_members_without_completions_contribute_nothing",
+    "tests/test_factory_any_of_meta.py::test_r5_property_random_choice_union",
+    "tests/test_factory_any_of_meta.py::test_r5_union_in_member_order"
+   ],
+   "line": 1399,
+   "mutated": "return None",
+   "original": "return rv",
+   "path": "src/click/types.py",
+   "stub": false
+  },
+  {
+   "col": 8,
+   "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1398,3 +1398,3 @@\n \n-        return rv\n+        return []\n \n",
+   "equivalent": null,
+   "family": "return_replacement",
+   "id": "m041",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_any_of_meta.py::test_r5_duplicates_removed_first_kept",
+    "tests/test_factory_any_of_meta.py::test_r5_members_without_completions_contribute_nothing",
+    "tests/test_factory_any_of_meta.py::test_r5_property_random_choice_union",
+    "tests/test_factory_any_of_meta.py::test_r5_union_in_member_order"
+   ],
+   "line": 1399,
+   "mutated": "return []",
+   "original": "return rv",
+   "path": "src/click/types.py",
+   "stub": true
+  },
+  {
+   "col": 8,
+   "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1398,3 +1398,3 @@\n \n-        return rv\n+        pass\n \n",
+   "equivalent": null,
+   "family": "statement_deletion",
+   "id": "m042",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_any_of_meta.py::test_r5_duplicates_removed_first_kept",
+    "tests/test_factory_any_of_meta.py::test_r5_members_without_completions_contribute_nothing",
+    "tests/test_factory_any_of_meta.py::test_r5_property_random_choice_union",
+    "tests/test_factory_any_of_meta.py::test_r5_union_in_member_order"
+   ],
+   "line": 1399,
+   "mutated": "pass",
+   "original": "return rv",
+   "path": "src/click/types.py",
+   "stub": false
+  },
+  {
+   "description": "The joined metavar uses \",\" instead of \"|\" in the error message only (get_metavar still correct)",
+   "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1370,7 +1370,7 @@\n \n         self.fail(\n             _(\"{value!r} does not match any of: {metavar}\").format(\n-                value=value, metavar=\"|\".join(self._metavars(param, ctx))\n+                value=value, metavar=\",\".join(self._metavars(param, ctx))\n             ),\n             param,\n             ctx,\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s001",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_any_of_convert.py::test_r3_message_matches_get_metavar_for_argument",
+    "tests/test_factory_any_of_convert.py::test_r3_message_matches_get_metavar_with_choice",
+    "tests/test_factory_any_of_convert.py::test_r3_message_with_plain_members",
+    "tests/test_factory_any_of_convert.py::test_r3_property_random_values",
+    "tests/test_factory_any_of_convert.py::test_r3_standalone_usage_error_exit_code_2"
+   ],
+   "line": 1373,
+   "mutated": "value=value, metavar=\",\".join(self._metavars(param, ctx))",
+   "original": "value=value, metavar=\"|\".join(self._metavars(param, ctx))",
+   "path": "src/click/types.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "e204a6278eabb2c129b6f58140f31eeea1ea516dfca3f7ee2cd0fe9ebb2d0cbc",
+     "triage_b": "b276d6bc3ac2d3b3d8c81fee1b9e951afcc79ead5994a1850a5c2e0ffc442215"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "With two or more members, e.g. AnyOf([click.INT, click.Choice(['auto'])]).convert('x', None, None), the mutant's message is \"'x' does not match any of: INTEGER,[auto]\" instead of \"...INTEGER|[auto]\"."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutation changes the separator in the failure message from \"|\" to \",\", so `click.AnyOf([int, click.Choice([\"auto\"])]).convert('x', None, None)` raises a BadParameter reading `'x' does not match any of: INTEGER,[auto]` instead of the required `'x' does not match any of: INTEGER|[auto]`, which is visible in the usage error output."
+     }
+    }
+   }
+  },
+  {
+   "description": "The metavar fallback uses the member name without uppercasing",
+   "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1350,7 +1350,7 @@\n                 metavar = None\n \n             if metavar is None:\n-                metavar = ty.name.upper()\n+                metavar = ty.name\n \n             rv.append(metavar)\n \n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s002",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_any_of_convert.py::test_r3_message_matches_get_metavar_with_choice",
+    "tests/test_factory_any_of_convert.py::test_r3_message_with_plain_members",
+    "tests/test_factory_any_of_convert.py::test_r3_standalone_usage_error_exit_code_2",
+    "tests/test_factory_any_of_meta.py::test_r4_metavar_builtin_types",
+    "tests/test_factory_any_of_meta.py::test_r4_metavar_fallback_to_uppercased_name",
+    "tests/test_factory_any_of_meta.py::test_r4_metavar_uses_member_metavar_and_order",
+    "tests/test_factory_any_of_meta.py::test_r4_metavar_with_choice_member"
+   ],
+   "line": 1353,
+   "mutated": "metavar = ty.name",
+   "original": "metavar = ty.name.upper()",
+   "path": "src/click/types.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "d1f40e47ebbf26a0a79eab5252a58e3c0a7755929fa57ba2ffbb75607f575ec3",
+     "triage_b": "80aefae00dc11568c1527fe8778b52b6084ae1cca879d5698c62431fd74b3520"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "For a member whose `get_metavar` returns None, such as `click.INT`, the mutant uses the lowercase name instead of the uppercased one, so `AnyOf([click.INT, click.Choice(['auto'])]).get_metavar(...)` returns `integer|[auto]` instead of `INTEGER|[auto]`, and the failure message for `'x'` changes the same way."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant drops `.upper()` from the fallback metavar, so `AnyOf([click.INT, click.DateTime()]).get_metavar` gives `INTEGER|datetime` instead of `INTEGER|DATETIME`, and converting `'x'` fails with `'x' does not match any of: INTEGER|datetime` instead of `... INTEGER|DATETIME`."
+     }
+    }
+   }
+  },
+  {
+   "description": "convert tries members in reverse order",
+   "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1362,7 +1362,7 @@\n     def convert(\n         self, value: t.Any, param: Parameter | None, ctx: Context | None\n     ) -> t.Any:\n-        for ty in self.types:\n+        for ty in reversed(self.types):\n             try:\n                 return ty.convert(value, param, ctx)\n             except BadParameter:\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s003",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_any_of_convert.py::test_r1_is_param_type_and_name",
+    "tests/test_factory_any_of_convert.py::test_r2_all_members_tried_in_order_on_failure",
+    "tests/test_factory_any_of_convert.py::test_r2_later_members_not_tried_after_success",
+    "tests/test_factory_any_of_convert.py::test_r2_order_matters"
+   ],
+   "line": 1365,
+   "mutated": "for ty in reversed(self.types):",
+   "original": "for ty in self.types:",
+   "path": "src/click/types.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "0ac1588a07b55ddab4b83c63eb23cd04f67ff2130df7b603528751a546a0eaa1",
+     "triage_b": "f1a1937f3eb9608128c9a4bdb44d2df69a78af04bab018103276cdda3455179b"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "convert tries members in reverse order, so AnyOf([click.STRING, click.INT]).convert('4') returns '4' in the original but 4 in the mutant (violating R2's ordering)."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant tries members in reverse order, so for `AnyOf([click.STRING, click.INT])` and input `\"4\"`, the original returns `\"4\"` (STRING succeeds first) while the mutant returns `4` (INT succeeds first)."
+     }
+    }
+   }
+  },
+  {
+   "description": "shell_complete keeps the last occurrence of duplicate values instead of the first",
+   "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1392,9 +1392,10 @@\n \n         for ty in self.types:\n             for item in ty.shell_complete(ctx, param, incomplete):\n-                if item.value not in seen:\n-                    seen.add(item.value)\n-                    rv.append(item)\n+                if item.value in seen:\n+                    rv = [r for r in rv if r.value != item.value]\n+                seen.add(item.value)\n+                rv.append(item)\n \n         return rv\n \n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s004",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_any_of_meta.py::test_r5_duplicates_removed_first_kept",
+    "tests/test_factory_any_of_meta.py::test_r5_property_random_choice_union"
+   ],
+   "line": 1395,
+   "mutated": "if item.value in seen: / rv = [r for r in rv if r.value != item.value] / seen.add(item.value) / rv.append(item)",
+   "original": "if item.value not in seen: / seen.add(item.value) / rv.append(item)",
+   "path": "src/click/types.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "ae37494bf690356b99ef99f16cb4fe4edd8156f9f91385f5109b1ac0caa219c3",
+     "triage_b": "dfd6046b3544790ef612deeaafc640d663c1f684f73d771f7208a9228ba1a244"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "With members Choice(['b','a']) and Choice(['b','c']), shell_complete returns values [b, a, c] in the original but [a, b, c] in the mutant, because the mutant keeps the last duplicate instead of the first."
+     },
+     "triage_b": {
+      "equivalent": null,
+      "reason": "unparsable: {\"equivalent\": false, \"reason\": \"Duplicate values change order: with `AnyOf([click.Choice([\"a\", \"b\"]), click.Choice([\"a\"])])` and `incomplete=\"\"`, the original returns `a, b` (first occurrence kept), "
+     }
+    }
+   }
+  },
+  {
+   "description": "shell_complete does not deduplicate at all",
+   "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1392,9 +1392,8 @@\n \n         for ty in self.types:\n             for item in ty.shell_complete(ctx, param, incomplete):\n-                if item.value not in seen:\n-                    seen.add(item.value)\n-                    rv.append(item)\n+                seen.add(item.value)\n+                rv.append(item)\n \n         return rv\n \n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s005",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_any_of_meta.py::test_r5_duplicates_removed_first_kept",
+    "tests/test_factory_any_of_meta.py::test_r5_property_random_choice_union"
+   ],
+   "line": 1395,
+   "mutated": "seen.add(item.value) / rv.append(item)",
+   "original": "if item.value not in seen: / seen.add(item.value) / rv.append(item)",
+   "path": "src/click/types.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "64297acc89b3a21e2e80bc1447b3957c3d7416aa276ad6b1b5aced516de40ac0",
+     "triage_b": "49927ce2266fb211a406e7543e586cc541b104bdbebe4d721f593d1ca073d1d9"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "Without the dedup check, shell_complete returns duplicate items: AnyOf([Choice(['a']), Choice(['a'])]).shell_complete(ctx, param, 'a') yields two 'a' items instead of one, violating R5."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant drops the duplicate check in `shell_complete`, so `AnyOf([click.Choice(['auto']), click.Choice(['auto'])]).shell_complete(ctx, param, '')` returns one `'auto'` item in the original but two in the mutant, which violates R5."
+     }
+    }
+   }
+  },
+  {
+   "description": "Metavar fallback to the name only happens when metavar is falsy-check replaced, and the name is used also... actually the fallback is applied only for the first member",
+   "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1353,6 +1353,8 @@\n                 metavar = ty.name.upper()\n \n             rv.append(metavar)\n+            if len(rv) == 1 and len(self.types) > 1 and metavar == ty.name.upper():\n+                rv[0] = ty.name\n \n         return rv\n \n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s007",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_any_of_convert.py::test_r3_message_matches_get_metavar_with_choice",
+    "tests/test_factory_any_of_convert.py::test_r3_message_with_plain_members",
+    "tests/test_factory_any_of_convert.py::test_r3_standalone_usage_error_exit_code_2",
+    "tests/test_factory_any_of_meta.py::test_r4_metavar_builtin_types",
+    "tests/test_factory_any_of_meta.py::test_r4_metavar_fallback_to_uppercased_name",
+    "tests/test_factory_any_of_meta.py::test_r4_metavar_with_choice_member"
+   ],
+   "line": 1356,
+   "mutated": "if len(rv) == 1 and len(self.types) > 1 and metavar == ty.name.upper(): / rv[0] = ty.name",
+   "original": "",
+   "path": "src/click/types.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "5053b8ba875adf0c6f89039c0cf7c85145fda06c46a5f109ea9e805cb29a2b59",
+     "triage_b": "1c553ff7276e0459db5345ae362367e34428fcb465a275ed15dc3d7134d1c391"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "I could only see the diff, not the surrounding code, so this assumes the loop builds the metavar list that `get_metavar` and the R3 message use. If so, for `AnyOf([click.INT, click.Choice([\"auto\"])])` the first member's fallback metavar `INTEGER` equals `ty.name.upper()`, so it becomes `integer`. `get_metavar` then returns `integer|[auto]` instead of `INTEGER|[auto]`, and the error message changes the same way."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant lowercases the first member's fallback metavar, so with `AnyOf([int, click.Choice([\"auto\"])])` the error for input `'x'` reads `'x' does not match any of: integer|[auto]` instead of `'x' does not match any of: INTEGER|[auto]`."
+     }
+    }
+   }
+  },
+  {
+   "description": "Members are not normalized for the first element only when it's not a ParamType... instead only the first member is dropped from conversion attempts when it fails with BadParameter and also other conversions' errors (ValueError-less) \u2014 here the final failure ignores the last member in the loop",
+   "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1362,7 +1362,7 @@\n     def convert(\n         self, value: t.Any, param: Parameter | None, ctx: Context | None\n     ) -> t.Any:\n-        for ty in self.types:\n+        for ty in self.types[:-1] if len(self.types) > 1 else self.types:\n             try:\n                 return ty.convert(value, param, ctx)\n             except BadParameter:\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s008",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_any_of_convert.py::test_r1_accepts_instances_and_callables_mixed",
+    "tests/test_factory_any_of_convert.py::test_r1_accepts_tuple_of_members",
+    "tests/test_factory_any_of_convert.py::test_r1_is_param_type_and_name",
+    "tests/test_factory_any_of_convert.py::test_r1_python_classes_normalized_like_param_types",
+    "tests/test_factory_any_of_convert.py::test_r2_all_members_tried_in_order_on_failure",
+    "tests/test_factory_any_of_convert.py::test_r2_cli_multiple_converts_each_item",
+    "tests/test_factory_any_of_convert.py::test_r2_cli_option_conversion",
+    "tests/test_factory_any_of_convert.py::test_r2_first_success_wins[choice-max]",
+    "tests/test_factory_any_of_convert.py::test_r2_first_success_wins[choice-min]",
+    "tests/test_factory_any_of_convert.py::test_r2_order_matters",
+    "tests/test_factory_any_of_convert.py::test_r3_property_random_values"
+   ],
+   "line": 1365,
+   "mutated": "for ty in self.types[:-1] if len(self.types) > 1 else self.types:",
+   "original": "for ty in self.types:",
+   "path": "src/click/types.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "47a4adee477b610ba4bb8621b7c043410f0cdf3e3526c23c66bcdf6e27ddcee9",
+     "triage_b": "0d5fba5f4e93dd3ab46dae4895c39f9fe147c2d290e3078abb6b0430fa266e1a"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "For two or more members the mutant never tries the last member in `convert`, so `AnyOf([click.INT, click.Choice([\"auto\"])]).convert(\"auto\", None, None)` raises BadParameter instead of returning \"auto\"."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant never tries the last member when there are two or more, so with `AnyOf([click.INT, click.Choice([\"auto\"])])` the input `\"auto\"` raises `BadParameter` (`'auto' does not match any of: INTEGER|[auto]`) instead of returning `\"auto\"` as the original does."
+     }
+    }
+   }
+  }
+ ],
+ "provenance": {
+  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "generated_by": "live",
+  "inputs": {
+   "semantic/s001.py": "d9c15a9df928adc819b9f0eae8bb6abcce69a5ba92566450b82e87b39d1f428a",
+   "semantic/s002.py": "f535f3d7cd47cb0cc84546003d781b9079bf55e0e4dd66ff374f8a79204dad32",
+   "semantic/s003.py": "0218db5f11b7ba1a7630f64455bf9a3929b7ef3317288c510ee8b9d1cbabb9e7",
+   "semantic/s004.py": "381b6aab82423bf9825541e60d333acebed9b67506a2249acc231fc47bbd6588",
+   "semantic/s005.py": "efe109bf6a82e9c848b3aa4aef09420b03b5db7fb3f657dfc6eac69e9555ce95",
+   "semantic/s007.py": "2f088b9b44d70e8390305fa6b608a36450c0546e98ef2d758d3ab11de4ec9e4b",
+   "semantic/s008.py": "baeee19ec31c62de7c311cc53cc2a04a53e5e81e3ebc9c6bf835ccc517fdb896",
+   "semantic/semantic.json": "024ef9dc9151cc603ef4f9bb6285c95083c97db2d0b05a0bea5dd5325264259d"
+  },
+  "package": "anyof-union-parameter-type",
+  "package_sha256": "3c8196eee5a3b4e8b3a415e8edf292edb2977a556fb5df9b31699d321672c474"
+ }
+}

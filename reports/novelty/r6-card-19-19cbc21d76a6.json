@@ -1,0 +1,36 @@
+{
+ "card_id": "r6-card-19",
+ "new_names": [],
+ "hits": {
+  "base": {},
+  "main": {},
+  "pulls": {},
+  "third": {}
+ },
+ "verdict": "unverified",
+ "rejected": false,
+ "rank": 1,
+ "card": {
+  "title": "Shell completion omits deprecated commands and options",
+  "kind": "change",
+  "subsystem": "click.shell_completion.ShellComplete",
+  "behaviour_today": "Completion filters hidden commands and options but still offers deprecated subcommands and deprecated options (deprecated=True or a message string) to the user.",
+  "new_behaviour": "get_completions no longer offers commands or options whose `deprecated` is truthy. This applies to subcommand names in Group.shell_complete and option names in Command.shell_complete. If the incomplete text exactly equals the full name of a deprecated command or option, it is still returned, so existing typed input stays valid. Deprecated parameters' value completion still works when the option is already on the line. Non-deprecated items are unchanged.",
+  "demo_command": "python -c \"import click\nfrom click.shell_completion import ShellComplete\n@click.group()\ndef g(): pass\n@g.command(deprecated=True)\ndef old(): pass\n@g.command()\ndef new(): pass\nprint([i.value for i in ShellComplete(g,{},'g','_G_COMPLETE').get_completions([],'')])\"",
+  "target_mistake": "Filtering only commands and not options, or treating a deprecated message string as falsy. Dropping the exact-match exception so a fully typed deprecated name completes to nothing.",
+  "touched_symbols": [
+   "click.shell_completion.ShellComplete.get_completions",
+   "click.core.Group.shell_complete",
+   "click.core.Command.shell_complete"
+  ],
+  "id": "r6-card-19"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r6-card-19-19cbc21d76a6.json"
+}

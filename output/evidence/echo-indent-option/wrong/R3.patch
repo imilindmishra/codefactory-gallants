@@ -1,0 +1,96 @@
+diff --git a/src/click/termui.py b/src/click/termui.py
+index 8fe0085..156ef27 100644
+--- a/src/click/termui.py
++++ b/src/click/termui.py
+@@ -783,6 +783,7 @@ def secho(
+     nl: bool = True,
+     err: bool = False,
+     color: bool | None = None,
++    indent: int | str = 0,
+     **styles: t.Any,
+ ) -> None:
+     """This function combines :func:`echo` and :func:`style` into one
+@@ -799,6 +800,11 @@ def secho(
+     style. If you want to style bytes that represent text, call
+     :meth:`bytes.decode` first.
+ 
++    :param indent: Forwarded to :func:`echo`, not to :func:`style`.
++
++    .. versionchanged:: 8.5.0
++        Added the ``indent`` parameter.
++
+     .. versionchanged:: 8.0
+         A non-string ``message`` is converted to a string. Bytes are
+         passed through without style applied.
+@@ -808,7 +814,7 @@ def secho(
+     if message is not None and not isinstance(message, (bytes, bytearray)):
+         message = style(message, **styles)
+ 
+-    return echo(message, file=file, nl=nl, err=err, color=color)
++    return echo(message, file=file, nl=nl, err=err, color=color, indent=indent)
+ 
+ 
+ @t.overload
+diff --git a/src/click/utils.py b/src/click/utils.py
+index 617ff5e..28f744d 100644
+--- a/src/click/utils.py
++++ b/src/click/utils.py
+@@ -243,6 +243,7 @@ def echo(
+     nl: bool = True,
+     err: bool = False,
+     color: bool | None = None,
++    indent: int | str = 0,
+ ) -> None:
+     """Print a message and newline to stdout or a file. This should be
+     used instead of :func:`print` because it provides better support
+@@ -266,6 +267,14 @@ def echo(
+     :param color: Force showing or hiding colors and other styles. By
+         default Click will remove color if the output does not look like
+         an interactive terminal.
++    :param indent: Indent every non-empty line of the message. An
++        integer is the number of spaces to prefix, a string is used as
++        the prefix. Empty lines are not indented, and ANSI codes in the
++        message are not altered. Not supported for bytes messages, which
++        raise :exc:`TypeError` if indent is set. Disabled by default.
++
++    .. versionchanged:: 8.5.0
++        Added the ``indent`` parameter.
+ 
+     .. versionchanged:: 8.5.0
+         Colorama is no longer used for color on Windows.
+@@ -284,6 +293,16 @@ def echo(
+     .. versionchanged:: 2.0
+         Support colors on Windows if colorama is installed.
+     """
++    if isinstance(indent, str):
++        prefix = indent
++    elif indent > 0:
++        prefix = " " * indent
++    else:
++        prefix = ""
++
++    if prefix and isinstance(message, (bytes, bytearray)):
++        raise TypeError("'indent' is not supported for bytes messages.")
++
+     if file is None:
+         if err:
+             file = _default_text_stderr()
+@@ -303,6 +322,18 @@ def echo(
+         case _:
+             out = str(message)
+ 
++    # Prefix only lines with visible text, so empty lines and lines that
++    # contain nothing but ANSI codes are left as they are.
++    if prefix and isinstance(out, str):
++        parts = out.split("\n")
++        last = len(parts) - 1
++        out = "\n".join(
++            prefix + line
++            if (strip_ansi(line) or (i == last and i > 0 and not line))
++            else line
++            for i, line in enumerate(parts)
++        )
++
+     if nl:
+         if isinstance(out, str):
+             out += "\n"

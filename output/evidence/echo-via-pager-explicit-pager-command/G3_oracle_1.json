@@ -1,0 +1,77 @@
+{
+ "agent": "oracle",
+ "collection_errors": [],
+ "exception": null,
+ "fail_to_pass": {
+  "tests/test_factory_pager.py::test_r1_command_is_split_with_shlex": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_pager.py::test_r1_signature_has_pager_keyword": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_pager.py::test_r1_text_is_piped_to_subprocess_stdin": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_pager.py::test_r2_explicit_pager_beats_env_pager": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_pager.py::test_r2_explicit_pager_beats_unusable_env_pager": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_pager.py::test_r3_runs_inside_clirunner": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_pager.py::test_r3_runs_when_stdout_not_a_tty": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_pager.py::test_r3_waits_for_pager_exit": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_pager.py::test_r4_error_shown_on_stderr": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_pager.py::test_r4_missing_pager_raises[bare]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_pager.py::test_r4_missing_pager_raises[with-args]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_pager.py::test_r4_no_fallback_to_env_pager": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_pager.py::test_r5_generator_function_and_non_strings": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_pager.py::test_r5_iterable_of_strings": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_pager.py::test_r5_non_string_items_in_list": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_pager.py::test_r5_property_random_chunks": {
+   "outcome": "passed"
+  }
+ },
+ "fail_to_pass_counts": {
+  "passed": 16
+ },
+ "harbor_exit_code": 0,
+ "junit_found": true,
+ "label": "G3 oracle 1",
+ "pass_to_pass_counts": {
+  "passed": 2376
+ },
+ "pass_to_pass_not_passed": {},
+ "provenance": {
+  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "generated_by": "live",
+  "package": "echo-via-pager-explicit-pager-command",
+  "package_sha256": "aa63e810a1ebdb78a16b8555120fd4baba9ae7ba461d91c04dfe47a8dafcd0c5"
+ },
+ "reported_ids_sha256": "17dd001eb8b79fe06878a67057a03fc8ec20080844b51c962951f5094ca81a6c",
+ "reward": 1.0,
+ "reward_consistent": true,
+ "reward_recomputed": 1.0,
+ "task": "echo-via-pager-explicit-pager-command"
+}

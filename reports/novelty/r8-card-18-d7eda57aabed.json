@@ -1,0 +1,106 @@
+{
+ "card_id": "r8-card-18",
+ "new_names": [
+  "nargs",
+  "required",
+  "stdin"
+ ],
+ "hits": {
+  "base": {
+   "nargs": [
+    "CHANGES.md:376: - Allow `default` to be set on `Argument` for `nargs = -1`. {issue}`2164`",
+    "CHANGES.md:796: - Arguments with `nargs=-1` only use env var value if no command",
+    "CHANGES.md:989: parameters with `multiple=True` or `nargs=-1` default to an",
+    "CHANGES.md:1408: - Explicitly disallow `nargs=-1` with a set default.",
+    "CHANGES.md:1511: - Reject `nargs=-1` for options properly. Options cannot be"
+   ],
+   "required": [
+    "CHANGES.md:691: - A flag option with `required=True` requires that the flag is",
+    "CHANGES.md:1224: - Document that options can be `required=True`. {issue}`514`,",
+    "docs/arguments.md:58: `required=True`. It is not recommended since we think command line",
+    "docs/complex.md:122: @click.argument('dest', required=False)",
+    "docs/complex.md:137: @click.argument('dest', required=False)"
+   ],
+   "stdin": [
+    "docs/testing.md:170: `sys.stdin`, etc). Two invocations active at the same time in one interpreter",
+    "docs/unicode-support.md:21: sys.stdin = io.StringIO('Input here')",
+    "docs/unicode-support.md:30: sys.stdin = io.TextIOWrapper(in_stream, encoding='utf-8')",
+    "docs/unicode-support.md:38: - `sys.stdin`, `sys.stdout` and `sys.stderr` are by default text-based. When Click needs a binary stream, it attempts to",
+    "src/click/_compat.py:320: reader = _find_binary_reader(sys.stdin)"
+   ]
+  },
+  "main": {
+   "nargs": [
+    "CHANGES.md:407: - Allow `default` to be set on `Argument` for `nargs = -1`. {issue}`2164`",
+    "CHANGES.md:827: - Arguments with `nargs=-1` only use env var value if no command",
+    "CHANGES.md:1020: parameters with `multiple=True` or `nargs=-1` default to an",
+    "CHANGES.md:1439: - Explicitly disallow `nargs=-1` with a set default.",
+    "CHANGES.md:1542: - Reject `nargs=-1` for options properly. Options cannot be"
+   ],
+   "required": [
+    "CHANGES.md:722: - A flag option with `required=True` requires that the flag is",
+    "CHANGES.md:1255: - Document that options can be `required=True`. {issue}`514`,",
+    "docs/arguments.md:58: `required=True`. It is not recommended since we think command line",
+    "docs/complex.md:122: @click.argument('dest', required=False)",
+    "docs/complex.md:137: @click.argument('dest', required=False)"
+   ],
+   "stdin": [
+    "docs/testing.md:201: `sys.stdin`, etc). Two invocations active at the same time in one interpreter",
+    "docs/testing.md:273: click.echo(sys.stdin.read().upper(), nl=False)",
+    "docs/unicode-support.md:21: sys.stdin = io.StringIO('Input here')",
+    "docs/unicode-support.md:30: sys.stdin = io.TextIOWrapper(in_stream, encoding='utf-8')",
+    "docs/unicode-support.md:38: - `sys.stdin`, `sys.stdout` and `sys.stderr` are by default text-based. When Click needs a binary stream, it attempts to"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "nargs": [
+    "janluke/cloup/examples/manim/render.py:10: @argument(\"scene_names\", help=\"Name of the scenes.\", required=False, nargs=-1)",
+    "janluke/cloup/scripts/remove.py:15: parser.add_argument('paths', nargs='+')",
+    "janluke/cloup/src/cloup/_params.py:46: nargs: int | None",
+    "janluke/cloup/src/cloup/constraints/common.py:26: elif param.nargs != 1 or param.multiple:",
+    "janluke/cloup/tests/constraints/conftest.py:40: @cloup.option(\"--tuple\", nargs=2, type=int)"
+   ],
+   "required": [
+    "click-contrib/click-option-group/src/click_option_group/_core.py:286: return [\"required\"]",
+    "click-contrib/click-option-group/src/click_option_group/_core.py:309: msg = f\"At least one of the following options from {group_name} option group is required:\\n{option_info}\"",
+    "click-contrib/click-option-group/src/click_option_group/_core.py:324: return [\"required\", \"hidden\"]",
+    "click-contrib/click-option-group/src/click_option_group/_core.py:354: return [\"required\"]",
+    "click-contrib/click-option-group/src/click_option_group/_core.py:385: return [*super().name_extra, \"required\"]"
+   ],
+   "stdin": [
+    "kdeldycke/click-extra/click_extra/capture/recording.py:496: stdin=child,",
+    "kdeldycke/click-extra/click_extra/cli_capture.py:952: # Read as bytes, and decoded as strictly as a file is. `sys.stdin`",
+    "kdeldycke/click-extra/click_extra/cli_capture.py:957: code = sys.stdin.buffer.read().decode(\"UTF-8\")",
+    "kdeldycke/click-extra/click_extra/color.py:492: stdin = sys.__stdin__",
+    "kdeldycke/click-extra/click_extra/execution.py:1355: stdin=subprocess.DEVNULL,"
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "Argument(stdin=True): fall back to piped stdin lines",
+  "kind": "new",
+  "subsystem": "click.core.Argument",
+  "behaviour_today": "A nargs=-1 argument with no values yields an empty tuple. Reading piped input (xargs-style) must be done manually in the callback.",
+  "new_behaviour": "Argument(..., nargs=-1, stdin=True) reads values from stdin, one per non-empty stripped line, when no values were given on the command line and stdin is not a TTY. Values pass through normal type conversion and the parameter source is reported as COMMANDLINE. If stdin is a TTY, nothing is read (no blocking) and the usual empty or required handling applies. Command-line values take precedence and stdin is not consumed. stdin=True requires nargs=-1 or nargs=1, otherwise TypeError. required=True is satisfied by stdin lines.",
+  "demo_command": "python -c \"import click\nfrom click.testing import CliRunner\n@click.command()\n@click.argument('names',nargs=-1,stdin=True)\ndef c(names): click.echo(names)\nprint(CliRunner().invoke(c,[],input='a\\nb\\n\\n').output)\"",
+  "target_mistake": "Blocking on an interactive terminal. Evaluating the required check before reading stdin. Reading stdin even when args were supplied. Keeping empty lines or trailing newlines.",
+  "touched_symbols": [
+   "click.core.Argument.__init__",
+   "click.core.Parameter.consume_value",
+   "click.core.Argument.add_to_parser"
+  ],
+  "id": "r8-card-18"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r8-card-18-d7eda57aabed.json"
+}

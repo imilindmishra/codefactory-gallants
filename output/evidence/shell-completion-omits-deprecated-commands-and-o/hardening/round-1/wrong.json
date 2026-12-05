@@ -1,0 +1,95 @@
+{
+ "provenance": {
+  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "generated_by": "live",
+  "package": "shell-completion-omits-deprecated-commands-and-o",
+  "package_sha256": "329c07eeab58a2d963032399e51fda8ae845d0690c75fee1fc2d3a21fc2448b8"
+ },
+ "results": {
+  "R1": {
+   "attempts": [
+    {
+     "cache_key": "a459850b7dd5cbc409e4169779b774bc774d79a5f61adf344d8c589d63b926bc",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R1\": {\"tests/test_factory_deprecated_completion.py::test_r3_exact_match_does_not_pull_in_longer_flagged_names\": \"failed\", \"tests/test_factory_deprecated_completion.py::test_r3_property_random_groups_follow_filter_rule\": \"failed\"}}"
+     ]
+    },
+    {
+     "cache_key": "3fcb2d5d5dc10679fac3da10a9a992c2cc15e8e7c57011aff69e68b2bbcc12ea",
+     "problems": [
+      "each_wrong_patch_is_caught_by_its_requirement: {\"R1\": {\"its_tests\": {\"tests/test_factory_deprecated_completion.py::test_r1_false_and_empty_string_still_offered\": \"passed\", \"tests/test_factory_deprecated_completion.py::test_r1_group_omits_flagged_subcommand[bool]\": \"passed\", \"tests/test_factory_deprecated_completion.py::test_r1_group_omits_flagged_subcommand[message]\": \"passed\", \"tests/test_factory_deprecated_completion.py::test_r1_group_omits_only_flagged_among_many\": \"passed\"}, \"reward\": 1.0}}"
+     ]
+    },
+    {
+     "cache_key": "d16676727cc5cb13cb30ecbe2be15887e98eb040ab028a866a826763601f04ab",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R1\": {\"tests/test_factory_deprecated_completion.py::test_r3_property_random_groups_follow_filter_rule\": \"failed\"}}",
+      "each_wrong_patch_partly_implements_its_requirement: {\"R1\": {\"tests/test_factory_deprecated_completion.py::test_r1_false_and_empty_string_still_offered\": [\"failed\"], \"tests/test_factory_deprecated_completion.py::test_r1_group_omits_flagged_subcommand\": [\"failed\", \"failed\"], \"tests/test_factory_deprecated_completion.py::test_r1_group_omits_only_flagged_among_many\": [\"failed\"]}}"
+     ]
+    }
+   ],
+   "ok": false,
+   "problems": [
+    "each_wrong_patch_breaks_only_its_requirement: {\"R1\": {\"tests/test_factory_deprecated_completion.py::test_r3_property_random_groups_follow_filter_rule\": \"failed\"}}",
+    "each_wrong_patch_partly_implements_its_requirement: {\"R1\": {\"tests/test_factory_deprecated_completion.py::test_r1_false_and_empty_string_still_offered\": [\"failed\"], \"tests/test_factory_deprecated_completion.py::test_r1_group_omits_flagged_subcommand\": [\"failed\", \"failed\"], \"tests/test_factory_deprecated_completion.py::test_r1_group_omits_only_flagged_among_many\": [\"failed\"]}}"
+   ],
+   "requirement": "R1"
+  },
+  "R2": {
+   "attempts": [
+    {
+     "cache_key": "a887b34cb0a65aa93ef1fdfaff3478f4b83cf76a335a6be98e54ef8ea2babda8",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R2\": {\"tests/test_factory_deprecated_completion.py::test_r3_exact_secondary_name_of_flagged_flag_returned\": \"failed\"}}"
+     ]
+    },
+    {
+     "cache_key": "e1dd430db2de9b554a9d2cd4628d368f967a0d9b9b4c887c3b418d068e955db5",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R2.patch",
+   "patch_sha256": "693bb75a29692641b07f0f7756430d35e1a8ea0d16e58fe034f66326cd3c7e3b",
+   "requirement": "R2"
+  },
+  "R3": {
+   "attempts": [
+    {
+     "cache_key": "3926d7259d619fd2e1209a748a2226fa62c23427e55000ff2b8195af654f1bc8",
+     "problems": [
+      "each_wrong_patch_breaks_only_its_requirement: {\"R3\": {\"tests/test_factory_deprecated_completion.py::test_r2_property_random_options_follow_filter_rule\": \"failed\"}}"
+     ]
+    },
+    {
+     "cache_key": "46ee1f7ad238ec7dad4400dd51cb2644d9ba4c5da1f2ba56545f5ad0a437897d",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R3.patch",
+   "patch_sha256": "b39df900ff717cf1ca60752205981d61a62f4251a6a266fe66273e70ecdf0780",
+   "requirement": "R3"
+  },
+  "R4": {
+   "attempts": [
+    {
+     "cache_key": "3bce0acc7d70152bfa8981135bfebb7785b7be1797e2692da252780ab913ac98",
+     "problems": [
+      "each_wrong_patch_partly_implements_its_requirement: {\"R4\": {\"tests/test_factory_deprecated_completion.py::test_r4_chain_sibling_exact_match_returned\": [\"failed\"], \"tests/test_factory_deprecated_completion.py::test_r4_chain_sibling_prefix_not_returned\": [\"failed\"], \"tests/test_factory_deprecated_completion.py::test_r4_chain_siblings_omit_flagged\": [\"failed\"]}}"
+     ]
+    },
+    {
+     "cache_key": "f556229bcefedf7b2890473044f180e8825989d13beea81c8fefceb89384b1a4",
+     "problems": []
+    }
+   ],
+   "ok": true,
+   "patch_file": "R4.patch",
+   "patch_sha256": "eff7dbb604181680eda07878ccfecdc4d3f959c90b8abf0c63ec2ea4be05a991",
+   "requirement": "R4"
+  }
+ },
+ "runner": "live"
+}

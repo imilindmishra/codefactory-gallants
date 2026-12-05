@@ -1,0 +1,19 @@
+{
+ "attempts": [
+  {
+   "cache_key": "279fd7adce26a75f084b1b45b07dbff39e716a87aca3b9ded7d29a6206e691dd",
+   "failing": [],
+   "patch": "diff --git a/src/click/core.py b/src/click/core.py\nindex e4b6b57..5993e52 100644\n--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -280,6 +280,9 @@ class Context:\n         value is not set, it defaults to the value from the parent\n         context. ``Command.show_default`` overrides this default for the\n         specific command.\n+    :param help_on_error: If enabled, usage errors show the full help page\n+        of the context that raised them, followed by the error message.\n+        If not set, it defaults to the value from the parent context.\n \n     .. versionchanged:: 8.2\n         The ``protected_args`` attribute is deprecated and will be removed in\n@@ -360,6 +363,7 @@ class Context:\n         token_normalize_func: t.Callable[[str], str] | None = None,\n         color: bool | None = None,\n         show_default: bool | None = None,\n+        help_on_error: bool | None = None,\n     ) -> None:\n         #: the parent context or `None` if none exists.\n         self.parent = parent\n@@ -507,6 +511,13 @@ class Context:\n         #: Show option default values when formatting help text.\n         self.show_default = show_default\n \n+        if help_on_error is None:\n+            help_on_error = parent.help_on_error if parent is not None else False\n+\n+        #: When enabled, usage errors show the full help page of the\n+        #: context that raised them, followed by the error message.\n+        self.help_on_error: bool = help_on_error\n+\n         self._close_callbacks = []\n         self._depth = 0\n         self._parameter_source = {}\ndiff --git a/src/click/exceptions.py b/src/click/exceptions.py\nindex 6272c38..f8bb063 100644\n--- a/src/click/exceptions.py\n+++ b/src/click/exceptions.py\n@@ -87,6 +87,17 @@ class UsageError(ClickException):\n     def show(self, file: t.IO[t.Any] | None = None) -> None:\n         if file is None:\n             file = get_text_stderr()\n+\n+        if self.ctx is not None and self.ctx.help_on_error:\n+            color = self.ctx.color\n+            echo(f\"{self.ctx.get_help()}\\n\", file=file, color=color)\n+            echo(\n+                _(\"Error: {message}\").format(message=self.format_message()),\n+                file=file,\n+                color=color,\n+            )\n+            return\n+\n         color = None\n         hint = \"\"\n         if (\n",
+   "reward": 1.0
+  }
+ ],
+ "passed": true,
+ "provenance": {
+  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "generated_by": "live",
+  "package": "show-full-help-page-on-usage-errors",
+  "package_sha256": "7533e71891ddbb0fdf5eae019c0fa78a617796856eacbb1a8ddc8ab6782c654f",
+  "runner": "live"
+ }
+}

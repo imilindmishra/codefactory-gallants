@@ -1,0 +1,147 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..9e0aacf 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -61,6 +61,8 @@ from .types import FLOAT as FLOAT
+ from .types import FloatRange as FloatRange
+ from .types import INT as INT
+ from .types import IntRange as IntRange
++from .types import JSON as JSON
++from .types import JSONParamType as JSONParamType
+ from .types import ParamType as ParamType
+ from .types import Path as Path
+ from .types import STRING as STRING
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..537f2c1 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -907,6 +907,115 @@ class UUIDParameterType(ParamType[uuid.UUID]):
+         return "UUID"
+ 
+ 
++_JSON_UNSET: t.Any = object()
++
++
++def _is_schema_type(value: t.Any) -> bool:
++    if isinstance(value, type):
++        return True
++
++    return (
++        isinstance(value, tuple)
++        and len(value) > 0
++        and all(isinstance(item, type) for item in value)
++    )
++
++
++class JSONParamType(ParamType[t.Any]):
++    """Parses a string as JSON and passes the resulting Python object
++    to the command. See :data:`click.JSON`.
++
++    Calling an instance with a ``schema_type`` returns a new instance
++    that additionally checks the type of the parsed top-level value,
++    leaving the original instance unchanged. ``click.JSON(dict)`` only
++    accepts JSON objects.
++
++    :param schema_type: A type or tuple of types that the parsed value
++        must be an instance of. If ``None``, any value is accepted.
++
++    .. versionadded:: 8.6.0
++    """
++
++    name = "json"
++
++    def __init__(self, schema_type: type | tuple[type, ...] | None = None) -> None:
++        if schema_type is not None and not _is_schema_type(schema_type):
++            raise TypeError("'schema_type' must be a type or a tuple of types.")
++
++        self.schema_type = schema_type
++
++    def __call__(  # type: ignore[override]
++        self,
++        value: t.Any = _JSON_UNSET,
++        param: Parameter | None = None,
++        ctx: Context | None = None,
++        *,
++        schema_type: type | tuple[type, ...] | None = None,
++    ) -> t.Any:
++        """Called with a schema type, returns a new :class:`JSONParamType`
++        configured with it. Otherwise converts the value like any other
++        parameter type, where ``None`` gives ``None``.
++        """
++        if schema_type is not None:
++            return JSONParamType(schema_type)
++
++        if value is _JSON_UNSET:
++            return JSONParamType()
++
++        if param is None and ctx is None and _is_schema_type(value):
++            return JSONParamType(value)
++
++        if value is not None:
++            return self.convert(value, param, ctx)
++
++        return None
++
++    def _describe_schema(self) -> str:
++        schema = self.schema_type
++
++        if isinstance(schema, tuple):
++            return " or ".join(ty.__name__ for ty in schema)
++
++        assert schema is not None
++        return schema.__name__
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> t.Any:
++        # Imported lazily to keep ``import click`` light.
++        import json
++
++        rv = value
++
++        if isinstance(value, (str, bytes)):
++            try:
++                rv = json.loads(value)
++            except json.JSONDecodeError as e:
++                self.fail(
++                    _("invalid JSON (line {line} column {column}): {msg}").format(
++                        line=e.lineno, column=e.colno, msg=e.msg
++                    ),
++                    param,
++                    ctx,
++                )
++            except UnicodeDecodeError:
++                self.fail(_("invalid JSON: not valid UTF-8 text."), param, ctx)
++
++        if self.schema_type is not None and not isinstance(rv, self.schema_type):
++            self.fail(
++                _("expected JSON {expected}, got {actual}.").format(
++                    expected=self._describe_schema(), actual=type(rv).__name__
++                ),
++                param,
++                ctx,
++            )
++
++        return rv
++
++    def __repr__(self) -> str:
++        return "JSON"
++
++
+ class FileInfoDict(ParamTypeInfoDict):
+     mode: str
+     encoding: str | None
+@@ -1429,6 +1538,13 @@ BOOL: t.Final[BoolParamType] = BoolParamType()
+ #: A UUID parameter.
+ UUID: t.Final[UUIDParameterType] = UUIDParameterType()
+ 
++#: A JSON parameter. The string value is parsed with :func:`json.loads`.
++#: Call it with a type to check the parsed value, ``click.JSON(dict)``.
++#: This is never selected implicitly from a Python type.
++#:
++#: .. versionadded:: 8.6.0
++JSON: t.Final[JSONParamType] = JSONParamType()
++
+ 
+ class OptionHelpExtra(t.TypedDict, total=False):
+     envvars: tuple[str, ...]

@@ -1,0 +1,61 @@
+{
+ "card_id": "r7-card-03",
+ "new_names": [
+  "exception_exit_codes",
+  "standalone_mode"
+ ],
+ "hits": {
+  "base": {
+   "standalone_mode": [
+    "CHANGES.md:614: `standalone_mode` is disabled. {issue}`2380`",
+    "docs/commands.md:467: `standalone_mode` is disabled in which case it's bubbled through.",
+    "docs/exceptions.md:26: {meth}`Command.main` runs with ``standalone_mode=False``, which the next",
+    "docs/exceptions.md:29: | How the command ends | Standalone mode | ``standalone_mode=False`` |",
+    "docs/exceptions.md:68: standalone_mode=False,"
+   ]
+  },
+  "main": {
+   "standalone_mode": [
+    "CHANGES.md:645: `standalone_mode` is disabled. {issue}`2380`",
+    "docs/commands.md:467: `standalone_mode` is disabled in which case it's bubbled through.",
+    "docs/exceptions.md:26: {meth}`Command.main` runs with ``standalone_mode=False``, which the next",
+    "docs/exceptions.md:29: | How the command ends | Standalone mode | ``standalone_mode=False`` |",
+    "docs/exceptions.md:68: standalone_mode=False,"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "standalone_mode": [
+    "janluke/cloup/tests/test_commands.py:199: cmd.main([\"inst\"], prog_name=\"cmd\", standalone_mode=False)",
+    "kdeldycke/click-extra/click_extra/commands.py:1074: _owning_abort_notice(self, kwargs.get(\"standalone_mode\", True)),",
+    "kdeldycke/click-extra/tests/test_commands.py:271: \"hello.main(['--help'], prog_name='hello', standalone_mode=False)\\n\"",
+    "kdeldycke/click-extra/tests/test_commands.py:1548: \"demo.main(['--help'], standalone_mode=False)\\n\"",
+    "kdeldycke/click-extra/tests/test_config_discovery.py:515: \"hello.main([], prog_name='hello', standalone_mode=False)\\n\""
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "Map exception types to exit codes in Command.main",
+  "kind": "new",
+  "subsystem": "click.core.Command",
+  "behaviour_today": "An unexpected exception raised by a callback propagates out of `main` as a traceback with exit status 1. Only ClickException, Abort, Exit and OSError(EPIPE) are handled.",
+  "new_behaviour": "`Command.main` accepts `exception_exit_codes: Mapping[type[BaseException], int] | None`. In standalone mode, if the callback raises an exception that is an instance of a mapped type, `Error: <str(exc)>` is written to stderr and the process exits with the mapped code, with no traceback. The most specific match wins, using MRO distance, not dict order. Exceptions that are not mapped behave as before, and ClickException, Abort and Exit are never intercepted. With `standalone_mode=False` the exception propagates unchanged.",
+  "demo_command": "python -c \"import click\n@click.command()\ndef c():\n    raise KeyError('boom')\nc.main(['x'][:0], exception_exit_codes={LookupError:3, KeyError:4})\"; echo $?",
+  "target_mistake": "Choosing the first isinstance match in dict order instead of the most specific class. Also catching Exit/Abort, or swallowing the exception in non-standalone mode.",
+  "touched_symbols": [
+   "click.core.Command.main"
+  ],
+  "id": "r7-card-03"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r7-card-03-b9568f37b963.json"
+}

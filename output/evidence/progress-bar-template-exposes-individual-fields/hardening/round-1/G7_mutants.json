@@ -1,0 +1,617 @@
+{
+ "baseline": {
+  "tests/test_factory_progressbar_fields.py::test_r1_info_sep_not_in_pos": "passed",
+  "tests/test_factory_progressbar_fields.py::test_r1_options_do_not_affect_new_fields": "passed",
+  "tests/test_factory_progressbar_fields.py::test_r1_pos_independent_of_show_pos": "passed",
+  "tests/test_factory_progressbar_fields.py::test_r1_pos_plain_integer": "passed",
+  "tests/test_factory_progressbar_fields.py::test_r1_pos_rendered_through_tty": "passed",
+  "tests/test_factory_progressbar_fields.py::test_r1_pos_various[one]": "passed",
+  "tests/test_factory_progressbar_fields.py::test_r1_pos_various[seven]": "passed",
+  "tests/test_factory_progressbar_fields.py::test_r1_pos_various[zero]": "passed",
+  "tests/test_factory_progressbar_fields.py::test_r2_length_explicit": "passed",
+  "tests/test_factory_progressbar_fields.py::test_r2_length_from_range": "passed",
+  "tests/test_factory_progressbar_fields.py::test_r2_length_unknown_question_mark": "passed",
+  "tests/test_factory_progressbar_fields.py::test_r3_percent_half": "passed",
+  "tests/test_factory_progressbar_fields.py::test_r3_percent_no_sign_no_padding": "passed",
+  "tests/test_factory_progressbar_fields.py::test_r3_percent_unknown_length_empty": "passed",
+  "tests/test_factory_progressbar_fields.py::test_r3_percent_zero_and_full": "passed",
+  "tests/test_factory_progressbar_fields.py::test_r3_property_random_positions": "passed",
+  "tests/test_factory_progressbar_fields.py::test_r4_eta_empty_when_finished": "passed",
+  "tests/test_factory_progressbar_fields.py::test_r4_eta_empty_when_unknown": "passed",
+  "tests/test_factory_progressbar_fields.py::test_r4_eta_formatted": "passed",
+  "tests/test_factory_progressbar_fields.py::test_r4_eta_independent_of_show_eta": "passed",
+  "tests/test_factory_progressbar_fields.py::test_r4_eta_matches_info_section": "passed",
+  "tests/test_factory_progressbar_fields.py::test_r5_default_template_unchanged": "passed",
+  "tests/test_factory_progressbar_fields.py::test_r5_existing_keys_unchanged": "passed",
+  "tests/test_factory_progressbar_fields.py::test_r5_info_sep_only_in_info": "passed",
+  "tests/test_factory_progressbar_fields.py::test_r5_options_affect_only_info": "passed",
+  "tests/test_factory_progressbar_fields.py::test_r6_unknown_key_raises[bogus]": "passed",
+  "tests/test_factory_progressbar_fields.py::test_r6_unknown_key_raises[capital]": "passed",
+  "tests/test_factory_progressbar_fields.py::test_r6_unknown_key_raises[position]": "passed",
+  "tests/test_factory_progressbar_fields.py::test_r6_unknown_key_raises[total]": "passed",
+  "tests/test_factory_progressbar_fields.py::test_r6_unknown_key_with_valid_keys": "passed"
+ },
+ "mutants": [
+  {
+   "col": 16,
+   "diff": "--- a/src/click/_termui_impl.py\n+++ b/src/click/_termui_impl.py\n@@ -246,3 +246,3 @@\n                 \"info\": self.info_sep.join(info_bits),\n-                \"pos\": str(self.pos),\n+                '': str(self.pos),\n                 \"length\": \"?\" if self.length is None else str(self.length),\n",
+   "equivalent": null,
+   "family": "constant_swap",
+   "id": "m001",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_progressbar_fields.py::test_r1_info_sep_not_in_pos",
+    "tests/test_factory_progressbar_fields.py::test_r1_options_do_not_affect_new_fields",
+    "tests/test_factory_progressbar_fields.py::test_r1_pos_independent_of_show_pos",
+    "tests/test_factory_progressbar_fields.py::test_r1_pos_plain_integer",
+    "tests/test_factory_progressbar_fields.py::test_r1_pos_rendered_through_tty",
+    "tests/test_factory_progressbar_fields.py::test_r1_pos_various[one]",
+    "tests/test_factory_progressbar_fields.py::test_r1_pos_various[seven]",
+    "tests/test_factory_progressbar_fields.py::test_r1_pos_various[zero]",
+    "tests/test_factory_progressbar_fields.py::test_r3_property_random_positions"
+   ],
+   "line": 247,
+   "mutated": "''",
+   "original": "\"pos\"",
+   "path": "src/click/_termui_impl.py",
+   "stub": false
+  },
+  {
+   "col": 16,
+   "diff": "--- a/src/click/_termui_impl.py\n+++ b/src/click/_termui_impl.py\n@@ -247,3 +247,3 @@\n                 \"pos\": str(self.pos),\n-                \"length\": \"?\" if self.length is None else str(self.length),\n+                '': \"?\" if self.length is None else str(self.length),\n                 \"percent\": (\n",
+   "equivalent": null,
+   "family": "constant_swap",
+   "id": "m002",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_progressbar_fields.py::test_r2_length_explicit",
+    "tests/test_factory_progressbar_fields.py::test_r2_length_from_range",
+    "tests/test_factory_progressbar_fields.py::test_r2_length_unknown_question_mark",
+    "tests/test_factory_progressbar_fields.py::test_r3_property_random_positions"
+   ],
+   "line": 248,
+   "mutated": "''",
+   "original": "\"length\"",
+   "path": "src/click/_termui_impl.py",
+   "stub": false
+  },
+  {
+   "col": 26,
+   "diff": "--- a/src/click/_termui_impl.py\n+++ b/src/click/_termui_impl.py\n@@ -247,3 +247,3 @@\n                 \"pos\": str(self.pos),\n-                \"length\": \"?\" if self.length is None else str(self.length),\n+                \"length\": \"?\" if not self.length is None else str(self.length),\n                 \"percent\": (\n",
+   "equivalent": null,
+   "family": "boolean_negation",
+   "id": "m003",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_progressbar_fields.py::test_r2_length_explicit",
+    "tests/test_factory_progressbar_fields.py::test_r2_length_from_range",
+    "tests/test_factory_progressbar_fields.py::test_r2_length_unknown_question_mark",
+    "tests/test_factory_progressbar_fields.py::test_r3_property_random_positions"
+   ],
+   "line": 248,
+   "mutated": "not self.length is None",
+   "original": "self.length is None",
+   "path": "src/click/_termui_impl.py",
+   "stub": false
+  },
+  {
+   "col": 26,
+   "diff": "--- a/src/click/_termui_impl.py\n+++ b/src/click/_termui_impl.py\n@@ -247,3 +247,3 @@\n                 \"pos\": str(self.pos),\n-                \"length\": \"?\" if self.length is None else str(self.length),\n+                \"length\": '' if self.length is None else str(self.length),\n                 \"percent\": (\n",
+   "equivalent": null,
+   "family": "constant_swap",
+   "id": "m004",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_progressbar_fields.py::test_r2_length_unknown_question_mark"
+   ],
+   "line": 248,
+   "mutated": "''",
+   "original": "\"?\"",
+   "path": "src/click/_termui_impl.py",
+   "stub": false
+  },
+  {
+   "col": 33,
+   "diff": "--- a/src/click/_termui_impl.py\n+++ b/src/click/_termui_impl.py\n@@ -247,3 +247,3 @@\n                 \"pos\": str(self.pos),\n-                \"length\": \"?\" if self.length is None else str(self.length),\n+                \"length\": \"?\" if self.length is not None else str(self.length),\n                 \"percent\": (\n",
+   "equivalent": null,
+   "family": "comparison_flip",
+   "id": "m005",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_progressbar_fields.py::test_r2_length_explicit",
+    "tests/test_factory_progressbar_fields.py::test_r2_length_from_range",
+    "tests/test_factory_progressbar_fields.py::test_r2_length_unknown_question_mark",
+    "tests/test_factory_progressbar_fields.py::test_r3_property_random_positions"
+   ],
+   "line": 248,
+   "mutated": "self.length is not None",
+   "original": "self.length is None",
+   "path": "src/click/_termui_impl.py",
+   "stub": false
+  },
+  {
+   "col": 16,
+   "diff": "--- a/src/click/_termui_impl.py\n+++ b/src/click/_termui_impl.py\n@@ -248,3 +248,3 @@\n                 \"length\": \"?\" if self.length is None else str(self.length),\n-                \"percent\": (\n+                '': (\n                     \"\" if self.length is None else str(int(self.pct * 100))\n",
+   "equivalent": null,
+   "family": "constant_swap",
+   "id": "m006",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_progressbar_fields.py::test_r1_options_do_not_affect_new_fields",
+    "tests/test_factory_progressbar_fields.py::test_r3_percent_half",
+    "tests/test_factory_progressbar_fields.py::test_r3_percent_no_sign_no_padding",
+    "tests/test_factory_progressbar_fields.py::test_r3_percent_unknown_length_empty",
+    "tests/test_factory_progressbar_fields.py::test_r3_percent_zero_and_full",
+    "tests/test_factory_progressbar_fields.py::test_r3_property_random_positions"
+   ],
+   "line": 249,
+   "mutated": "''",
+   "original": "\"percent\"",
+   "path": "src/click/_termui_impl.py",
+   "stub": false
+  },
+  {
+   "col": 20,
+   "diff": "--- a/src/click/_termui_impl.py\n+++ b/src/click/_termui_impl.py\n@@ -249,3 +249,3 @@\n                 \"percent\": (\n-                    \"\" if self.length is None else str(int(self.pct * 100))\n+                    \"\" if not self.length is None else str(int(self.pct * 100))\n                 ),\n",
+   "equivalent": null,
+   "family": "boolean_negation",
+   "id": "m007",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_progressbar_fields.py::test_r1_options_do_not_affect_new_fields",
+    "tests/test_factory_progressbar_fields.py::test_r3_percent_half",
+    "tests/test_factory_progressbar_fields.py::test_r3_percent_no_sign_no_padding",
+    "tests/test_factory_progressbar_fields.py::test_r3_percent_unknown_length_empty",
+    "tests/test_factory_progressbar_fields.py::test_r3_percent_zero_and_full",
+    "tests/test_factory_progressbar_fields.py::test_r3_property_random_positions"
+   ],
+   "line": 250,
+   "mutated": "not self.length is None",
+   "original": "self.length is None",
+   "path": "src/click/_termui_impl.py",
+   "stub": false
+  },
+  {
+   "col": 20,
+   "diff": "--- a/src/click/_termui_impl.py\n+++ b/src/click/_termui_impl.py\n@@ -249,3 +249,3 @@\n                 \"percent\": (\n-                    \"\" if self.length is None else str(int(self.pct * 100))\n+                    'x' if self.length is None else str(int(self.pct * 100))\n                 ),\n",
+   "equivalent": null,
+   "family": "constant_swap",
+   "id": "m008",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_progressbar_fields.py::test_r3_percent_unknown_length_empty"
+   ],
+   "line": 250,
+   "mutated": "'x'",
+   "original": "\"\"",
+   "path": "src/click/_termui_impl.py",
+   "stub": false
+  },
+  {
+   "col": 26,
+   "diff": "--- a/src/click/_termui_impl.py\n+++ b/src/click/_termui_impl.py\n@@ -249,3 +249,3 @@\n                 \"percent\": (\n-                    \"\" if self.length is None else str(int(self.pct * 100))\n+                    \"\" if self.length is not None else str(int(self.pct * 100))\n                 ),\n",
+   "equivalent": null,
+   "family": "comparison_flip",
+   "id": "m009",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_progressbar_fields.py::test_r1_options_do_not_affect_new_fields",
+    "tests/test_factory_progressbar_fields.py::test_r3_percent_half",
+    "tests/test_factory_progressbar_fields.py::test_r3_percent_no_sign_no_padding",
+    "tests/test_factory_progressbar_fields.py::test_r3_percent_unknown_length_empty",
+    "tests/test_factory_progressbar_fields.py::test_r3_percent_zero_and_full",
+    "tests/test_factory_progressbar_fields.py::test_r3_property_random_positions"
+   ],
+   "line": 250,
+   "mutated": "self.length is not None",
+   "original": "self.length is None",
+   "path": "src/click/_termui_impl.py",
+   "stub": false
+  },
+  {
+   "col": 70,
+   "diff": "--- a/src/click/_termui_impl.py\n+++ b/src/click/_termui_impl.py\n@@ -249,3 +249,3 @@\n                 \"percent\": (\n-                    \"\" if self.length is None else str(int(self.pct * 100))\n+                    \"\" if self.length is None else str(int(self.pct * 101))\n                 ),\n",
+   "equivalent": null,
+   "family": "constant_swap",
+   "id": "m010",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_progressbar_fields.py::test_r3_percent_zero_and_full",
+    "tests/test_factory_progressbar_fields.py::test_r3_property_random_positions"
+   ],
+   "line": 250,
+   "mutated": "101",
+   "original": "100",
+   "path": "src/click/_termui_impl.py",
+   "stub": false
+  },
+  {
+   "col": 16,
+   "diff": "--- a/src/click/_termui_impl.py\n+++ b/src/click/_termui_impl.py\n@@ -251,3 +251,3 @@\n                 ),\n-                \"eta\": (\n+                '': (\n                     self.format_eta() if self.eta_known and not self.finished else \"\"\n",
+   "equivalent": null,
+   "family": "constant_swap",
+   "id": "m011",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_progressbar_fields.py::test_r1_options_do_not_affect_new_fields",
+    "tests/test_factory_progressbar_fields.py::test_r4_eta_empty_when_finished",
+    "tests/test_factory_progressbar_fields.py::test_r4_eta_empty_when_unknown",
+    "tests/test_factory_progressbar_fields.py::test_r4_eta_formatted",
+    "tests/test_factory_progressbar_fields.py::test_r4_eta_independent_of_show_eta",
+    "tests/test_factory_progressbar_fields.py::test_r4_eta_matches_info_section"
+   ],
+   "line": 252,
+   "mutated": "''",
+   "original": "\"eta\"",
+   "path": "src/click/_termui_impl.py",
+   "stub": false
+  },
+  {
+   "col": 20,
+   "diff": "--- a/src/click/_termui_impl.py\n+++ b/src/click/_termui_impl.py\n@@ -252,3 +252,3 @@\n                 \"eta\": (\n-                    self.format_eta() if self.eta_known and not self.finished else \"\"\n+                    self.format_eta() if not (self.eta_known and (not self.finished)) else \"\"\n                 ),\n",
+   "equivalent": null,
+   "family": "boolean_negation",
+   "id": "m012",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_progressbar_fields.py::test_r1_options_do_not_affect_new_fields",
+    "tests/test_factory_progressbar_fields.py::test_r4_eta_empty_when_finished",
+    "tests/test_factory_progressbar_fields.py::test_r4_eta_formatted",
+    "tests/test_factory_progressbar_fields.py::test_r4_eta_independent_of_show_eta",
+    "tests/test_factory_progressbar_fields.py::test_r4_eta_matches_info_section"
+   ],
+   "line": 253,
+   "mutated": "not (self.eta_known and (not self.finished))",
+   "original": "self.eta_known and not self.finished",
+   "path": "src/click/_termui_impl.py",
+   "stub": false
+  },
+  {
+   "col": 41,
+   "diff": "--- a/src/click/_termui_impl.py\n+++ b/src/click/_termui_impl.py\n@@ -252,3 +252,3 @@\n                 \"eta\": (\n-                    self.format_eta() if self.eta_known and not self.finished else \"\"\n+                    self.format_eta() if self.eta_known or not self.finished else \"\"\n                 ),\n",
+   "equivalent": null,
+   "family": "boolean_negation",
+   "id": "m013",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_progressbar_fields.py::test_r4_eta_empty_when_finished"
+   ],
+   "line": 253,
+   "mutated": "self.eta_known or not self.finished",
+   "original": "self.eta_known and not self.finished",
+   "path": "src/click/_termui_impl.py",
+   "stub": false
+  },
+  {
+   "col": 60,
+   "diff": "--- a/src/click/_termui_impl.py\n+++ b/src/click/_termui_impl.py\n@@ -252,3 +252,3 @@\n                 \"eta\": (\n-                    self.format_eta() if self.eta_known and not self.finished else \"\"\n+                    self.format_eta() if self.eta_known and self.finished else \"\"\n                 ),\n",
+   "equivalent": null,
+   "family": "boolean_negation",
+   "id": "m014",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_progressbar_fields.py::test_r1_options_do_not_affect_new_fields",
+    "tests/test_factory_progressbar_fields.py::test_r4_eta_empty_when_finished",
+    "tests/test_factory_progressbar_fields.py::test_r4_eta_formatted",
+    "tests/test_factory_progressbar_fields.py::test_r4_eta_independent_of_show_eta",
+    "tests/test_factory_progressbar_fields.py::test_r4_eta_matches_info_section"
+   ],
+   "line": 253,
+   "mutated": "self.finished",
+   "original": "not self.finished",
+   "path": "src/click/_termui_impl.py",
+   "stub": false
+  },
+  {
+   "col": 83,
+   "diff": "--- a/src/click/_termui_impl.py\n+++ b/src/click/_termui_impl.py\n@@ -252,3 +252,3 @@\n                 \"eta\": (\n-                    self.format_eta() if self.eta_known and not self.finished else \"\"\n+                    self.format_eta() if self.eta_known and not self.finished else 'x'\n                 ),\n",
+   "equivalent": null,
+   "family": "constant_swap",
+   "id": "m015",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_progressbar_fields.py::test_r4_eta_empty_when_finished",
+    "tests/test_factory_progressbar_fields.py::test_r4_eta_empty_when_unknown"
+   ],
+   "line": 253,
+   "mutated": "'x'",
+   "original": "\"\"",
+   "path": "src/click/_termui_impl.py",
+   "stub": false
+  },
+  {
+   "description": "`length` inverts the unknown check, so it renders \"None\" when unknown and \"?\" when known",
+   "diff": "--- a/src/click/_termui_impl.py\n+++ b/src/click/_termui_impl.py\n@@ -245,7 +245,7 @@\n                 \"bar\": self.format_bar(),\n                 \"info\": self.info_sep.join(info_bits),\n                 \"pos\": str(self.pos),\n-                \"length\": \"?\" if self.length is None else str(self.length),\n+                \"length\": \"?\" if self.length is not None else str(self.length),\n                 \"percent\": (\n                     \"\" if self.length is None else str(int(self.pct * 100))\n                 ),\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s001",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_progressbar_fields.py::test_r2_length_explicit",
+    "tests/test_factory_progressbar_fields.py::test_r2_length_from_range",
+    "tests/test_factory_progressbar_fields.py::test_r2_length_unknown_question_mark",
+    "tests/test_factory_progressbar_fields.py::test_r3_property_random_positions"
+   ],
+   "line": 248,
+   "mutated": "\"length\": \"?\" if self.length is not None else str(self.length),",
+   "original": "\"length\": \"?\" if self.length is None else str(self.length),",
+   "path": "src/click/_termui_impl.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "e9b81e461a83400263cbe466cbe0f67968a68377e9f9af8c5a0126e0d632ec11",
+     "triage_b": "b2d8ab1d518f010e0b204170d6ec5787db741f248222f6e582077b02aa24d0ae"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "With bar_template '%(length)s' and progressbar(range(4)), the original renders '4' but the mutant renders '?'; with an unknown length it renders 'None' instead of '?'."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutation inverts the `length` check, so with `bar_template='%(length)s'` and `range(4)` the original renders `4` while the mutant renders `?` (and an unknown length renders `None` instead of `?`)."
+     }
+    }
+   }
+  },
+  {
+   "description": "`percent` rounds instead of truncating, so 2 of 3 gives 67 instead of 66",
+   "diff": "--- a/src/click/_termui_impl.py\n+++ b/src/click/_termui_impl.py\n@@ -247,7 +247,7 @@\n                 \"pos\": str(self.pos),\n                 \"length\": \"?\" if self.length is None else str(self.length),\n                 \"percent\": (\n-                    \"\" if self.length is None else str(int(self.pct * 100))\n+                    \"\" if self.length is None else str(round(self.pct * 100))\n                 ),\n                 \"eta\": (\n                     self.format_eta() if self.eta_known and not self.finished else \"\"\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s002",
+   "killed": false,
+   "killed_by": [],
+   "line": 250,
+   "mutated": "\"\" if self.length is None else str(round(self.pct * 100))",
+   "original": "\"\" if self.length is None else str(int(self.pct * 100))",
+   "path": "src/click/_termui_impl.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "1d26bb8b5ed952579afe2cd75ce2fa764dcd8a597336bcc9fc8a3dac93d382dc",
+     "triage_b": "733f6fcce6cf1cf7b4c8c666068c8be6a68cacd5dbbb98667dc72d6f8f4cc64b"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "`round` and `int` differ on fractional percentages: with length 3 and 2 steps, pct*100 \u2248 66.67, so the original renders `66` and the mutant renders `67` for `%(percent)s`."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant uses round() where the original truncates with int(). For a bar with length 8 after 3 steps, pct*100 is exactly 37.5, so %(percent)s renders 38 under the mutant but 37 under the original."
+     }
+    }
+   }
+  },
+  {
+   "description": "`percent` renders \"0\" instead of an empty string when the length is unknown",
+   "diff": "--- a/src/click/_termui_impl.py\n+++ b/src/click/_termui_impl.py\n@@ -247,7 +247,7 @@\n                 \"pos\": str(self.pos),\n                 \"length\": \"?\" if self.length is None else str(self.length),\n                 \"percent\": (\n-                    \"\" if self.length is None else str(int(self.pct * 100))\n+                    str(int(self.pct * 100))\n                 ),\n                 \"eta\": (\n                     self.format_eta() if self.eta_known and not self.finished else \"\"\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s003",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_progressbar_fields.py::test_r3_percent_unknown_length_empty"
+   ],
+   "line": 250,
+   "mutated": "str(int(self.pct * 100))",
+   "original": "\"\" if self.length is None else str(int(self.pct * 100))",
+   "path": "src/click/_termui_impl.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "14114064b7c049cb4359ac9a2ea495782905320b0d16b9a7b00ef091ba86ae0f",
+     "triage_b": "5c136d977488a335b03375ce3e5bf2664a405a1de57888aa0e08ff808a5d2d41"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "With an unknown length (no length given and an iterable without `__len__`), `%(percent)s` must render an empty string (R3), but the mutant renders `str(int(self.pct * 100))`. When length is `None`, `pct` is `min(pos, 1.0)`, so the mutant renders `0` at position 0 and `100` at position 1 or more."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "With no length and an iterable lacking `__len__`, `%(percent)s` must render an empty string, but the mutant renders `str(int(self.pct * 100))` (e.g. `0` after zero steps, since `pct` falls back to `pos/1`), so `click.progressbar(iter(range(4)), bar_template='%(percent)s')` renders `0` instead of an empty string."
+     }
+    }
+   }
+  },
+  {
+   "description": "`eta` is no longer blanked when the bar is finished",
+   "diff": "--- a/src/click/_termui_impl.py\n+++ b/src/click/_termui_impl.py\n@@ -250,7 +250,7 @@\n                     \"\" if self.length is None else str(int(self.pct * 100))\n                 ),\n                 \"eta\": (\n-                    self.format_eta() if self.eta_known and not self.finished else \"\"\n+                    self.format_eta() if self.eta_known else \"\"\n                 ),\n             }\n         ).rstrip()\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s004",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_progressbar_fields.py::test_r4_eta_empty_when_finished"
+   ],
+   "line": 253,
+   "mutated": "self.format_eta() if self.eta_known else \"\"",
+   "original": "self.format_eta() if self.eta_known and not self.finished else \"\"",
+   "path": "src/click/_termui_impl.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "9ca92086a3403b00a3f37618c87aedd2f1c2021abe86b05f0447fda87f8b6dc2",
+     "triage_b": "167889f9c8d801de685fd16474cf0d3d34b9fce78294c2271e7be1d434854900"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "When the bar is finished and the length is known, the original renders `%(eta)s` as an empty string, but the mutant calls `format_eta()` and renders `00:00:00`; for example, `range(4)` with template `'%(eta)s'` on the final render after 4 steps."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "If `eta_known` does not already exclude finished bars, then after a bar with a known length completes (e.g. iterating `range(4)` fully with `bar_template='%(eta)s'`), the original renders an empty string while the mutant renders a formatted ETA such as `00:00:00`."
+     }
+    }
+   }
+  },
+  {
+   "description": "`eta` wrongly depends on the `show_eta` option",
+   "diff": "--- a/src/click/_termui_impl.py\n+++ b/src/click/_termui_impl.py\n@@ -250,7 +250,9 @@\n                     \"\" if self.length is None else str(int(self.pct * 100))\n                 ),\n                 \"eta\": (\n-                    self.format_eta() if self.eta_known and not self.finished else \"\"\n+                    self.format_eta()\n+                    if self.show_eta and self.eta_known and not self.finished\n+                    else \"\"\n                 ),\n             }\n         ).rstrip()\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s005",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_progressbar_fields.py::test_r1_options_do_not_affect_new_fields",
+    "tests/test_factory_progressbar_fields.py::test_r4_eta_independent_of_show_eta"
+   ],
+   "line": 253,
+   "mutated": "self.format_eta() / if self.show_eta and self.eta_known and not self.finished / else \"\"",
+   "original": "self.format_eta() if self.eta_known and not self.finished else \"\"",
+   "path": "src/click/_termui_impl.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "cb500e79e20d1f765d26e492ce4275a599978a879b3ca4cc57605c05a96a98cd",
+     "triage_b": "0c6cb8f99a991738d91cf99709c5e21ebaf9d0306ecf1b4fd477837ac5b467bf"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "With show_eta=False, bar_template='%(eta)s', a known length and the bar mid-progress, the original renders the ETA text (e.g. 00:00:03) but the mutant renders an empty string, violating R4."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "R4 says `%(eta)s` must not depend on `show_eta`, but the mutant returns an empty string when `show_eta=False`. For example, `click.progressbar(range(4), show_eta=False, bar_template='%(eta)s')` renders an ETA such as `00:00:03` after the first step in the original, but renders nothing in the mutant."
+     }
+    }
+   }
+  },
+  {
+   "description": "`pos` uses the combined \"pos/length\" formatter instead of a plain integer string",
+   "diff": "--- a/src/click/_termui_impl.py\n+++ b/src/click/_termui_impl.py\n@@ -244,7 +244,7 @@\n                 \"label\": self.label,\n                 \"bar\": self.format_bar(),\n                 \"info\": self.info_sep.join(info_bits),\n-                \"pos\": str(self.pos),\n+                \"pos\": self.format_pos(),\n                 \"length\": \"?\" if self.length is None else str(self.length),\n                 \"percent\": (\n                     \"\" if self.length is None else str(int(self.pct * 100))\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s006",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_progressbar_fields.py::test_r1_info_sep_not_in_pos",
+    "tests/test_factory_progressbar_fields.py::test_r1_options_do_not_affect_new_fields",
+    "tests/test_factory_progressbar_fields.py::test_r1_pos_independent_of_show_pos",
+    "tests/test_factory_progressbar_fields.py::test_r1_pos_plain_integer",
+    "tests/test_factory_progressbar_fields.py::test_r1_pos_rendered_through_tty",
+    "tests/test_factory_progressbar_fields.py::test_r1_pos_various[one]",
+    "tests/test_factory_progressbar_fields.py::test_r1_pos_various[seven]",
+    "tests/test_factory_progressbar_fields.py::test_r1_pos_various[zero]",
+    "tests/test_factory_progressbar_fields.py::test_r3_property_random_positions"
+   ],
+   "line": 247,
+   "mutated": "\"pos\": self.format_pos(),",
+   "original": "\"pos\": str(self.pos),",
+   "path": "src/click/_termui_impl.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "608565bf9159b2366e3c41766393ace21a6eb0a5d00d8e1213691dbc858923f3",
+     "triage_b": "9aff282a5f3b4e25db2d9bd4181b625ae93f3b99c718860f0b750fe4888be8dc"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "In click's ProgressBar, `format_pos()` returns `pos/length` (e.g. `3/4`) when the length is known, but R1 requires `%(pos)s` to be the plain integer string, so `progressbar(range(4))` after 3 steps with template `'%(pos)s'` renders `3/4` in the mutant and `3` in the original."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "`format_pos()` pads the position to the width of the length (e.g. `' 3'` rather than `'3'`), so for a bar with length 10 after 3 steps, `'%(pos)s'` renders `3` in the original but ` 3` in the mutant, violating R1's plain-integer requirement."
+     }
+    }
+   }
+  },
+  {
+   "description": "`percent` uses the padded formatter, so it includes a \"%\" sign",
+   "diff": "--- a/src/click/_termui_impl.py\n+++ b/src/click/_termui_impl.py\n@@ -247,7 +247,7 @@\n                 \"pos\": str(self.pos),\n                 \"length\": \"?\" if self.length is None else str(self.length),\n                 \"percent\": (\n-                    \"\" if self.length is None else str(int(self.pct * 100))\n+                    \"\" if self.length is None else self.format_pct()\n                 ),\n                 \"eta\": (\n                     self.format_eta() if self.eta_known and not self.finished else \"\"\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s007",
+   "killed": true,
+   "killed_by": [
+    "tests/test_factory_progressbar_fields.py::test_r1_options_do_not_affect_new_fields",
+    "tests/test_factory_progressbar_fields.py::test_r3_percent_half",
+    "tests/test_factory_progressbar_fields.py::test_r3_percent_no_sign_no_padding",
+    "tests/test_factory_progressbar_fields.py::test_r3_percent_zero_and_full",
+    "tests/test_factory_progressbar_fields.py::test_r3_property_random_positions"
+   ],
+   "line": 250,
+   "mutated": "\"\" if self.length is None else self.format_pct()",
+   "original": "\"\" if self.length is None else str(int(self.pct * 100))",
+   "path": "src/click/_termui_impl.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "f3840075cc11024b2043d9e10fad2a4750144788065af6a7acac7441263088cf",
+     "triage_b": "1f5ac821d7ea708fcf11d53730960f61b4965fff00726679501eb8d356e1184f"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "`format_pct()` returns a padded string with a percent sign (e.g. `' 50%'`), while the original returns `'50'`. With `bar_template='%(percent)s'` and 2 of 4 steps done, R3 requires `50`, but the mutant renders `' 50%'`."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "With `bar_template='%(percent)s'`, length 4 and 2 steps done, the original renders `50`, but the mutant calls `format_pct()`, which (as I recall click's implementation) returns a padded string with a percent sign such as `  50%`, violating R3's no-sign, no-padding requirement."
+     }
+    }
+   }
+  },
+  {
+   "description": "`percent` is empty for a length of 0, not only for an unknown length",
+   "diff": "--- a/src/click/_termui_impl.py\n+++ b/src/click/_termui_impl.py\n@@ -247,7 +247,7 @@\n                 \"pos\": str(self.pos),\n                 \"length\": \"?\" if self.length is None else str(self.length),\n                 \"percent\": (\n-                    \"\" if self.length is None else str(int(self.pct * 100))\n+                    \"\" if not self.length else str(int(self.pct * 100))\n                 ),\n                 \"eta\": (\n                     self.format_eta() if self.eta_known and not self.finished else \"\"\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s008",
+   "killed": false,
+   "killed_by": [],
+   "line": 250,
+   "mutated": "\"\" if not self.length else str(int(self.pct * 100))",
+   "original": "\"\" if self.length is None else str(int(self.pct * 100))",
+   "path": "src/click/_termui_impl.py",
+   "stub": false,
+   "triage": {
+    "cache_keys": {
+     "triage_a": "8762bd11a1e5d79876f1a9e8f76f6077b611577d173d266265d5c4fa6ab342bf",
+     "triage_b": "9bd88185ca5ff0cd68f4f53a1bb24dbf5983bdb4b5b3f21dbe0cf1e0dbfbe887"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "With a known length of 0 (e.g. `progressbar([])` or `length=0`), the original renders `%(percent)s` as an integer (`0` at the start, `100` once finished), but the mutant's `not self.length` check renders an empty string, which contradicts R3."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "With a zero length, the original renders `%(percent)s` as a number (e.g. `0` before finishing, `100` once finished, since `pct` is 1.0 when finished), but the mutant renders an empty string; for example, `progressbar(range(0), bar_template='%(percent)s')` rendered on a terminal (or with the finished render) differs."
+     }
+    }
+   }
+  }
+ ],
+ "provenance": {
+  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "generated_by": "live",
+  "inputs": {
+   "semantic/s001.py": "56a04e97bb5bce93ffd7287086921ddf24d85ac111d3bc11cf8038c36591debb",
+   "semantic/s002.py": "28ece13eb520add464dd9e71bbafc083c87b1f3ae7835e740df8857fd04b1d28",
+   "semantic/s003.py": "3d0c6abc4d97fc5353ffcb9957508a6881ce623f7ba2e6bc5c372a3149c56de0",
+   "semantic/s004.py": "a3fd8c16d8331179103cf34918bab6662ab4342ee06629dbe339ba465031c85e",
+   "semantic/s005.py": "ae710f514f8c1e8dab2464c552892df8c6d66f050efc4b19fedb532dc9468e5c",
+   "semantic/s006.py": "1baf7c9e5b92f4eafe73e28a5e5c4d2ebc9a772afdd950de80cc8d34bc756923",
+   "semantic/s007.py": "54ac79a257b498991b38d73f8f2ff110e7bc26651579869e364ce39652478c5d",
+   "semantic/s008.py": "48b2144a93fd2be5f1aa3c1a3632101f98ed79f005dba7dfb5cf28d62259fb2e",
+   "semantic/semantic.json": "051e9e11237482b2b7e4ada09f153ff7a9ecd33ace85312ab62c207266e520de"
+  },
+  "package": "progress-bar-template-exposes-individual-fields",
+  "package_sha256": "6ad35e8d24d8eb63dbf4de766acf199e677bd954356329c6c24024adee05a40c"
+ }
+}

@@ -1,0 +1,155 @@
+{
+ "agent": "nop",
+ "collection_errors": [],
+ "exception": null,
+ "fail_to_pass": {
+  "tests/test_factory_progressbar_fields.py::test_r1_info_sep_not_in_pos": {
+   "kind": "assertion",
+   "message": "AssertionError: placeholder 'pos' is not supported by bar_template",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_progressbar_fields.py::test_r1_options_do_not_affect_new_fields": {
+   "kind": "assertion",
+   "message": "AssertionError: placeholder 'pos' is not supported by bar_template",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_progressbar_fields.py::test_r1_pos_independent_of_show_pos": {
+   "kind": "assertion",
+   "message": "AssertionError: placeholder 'pos' is not supported by bar_template",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_progressbar_fields.py::test_r1_pos_plain_integer": {
+   "kind": "assertion",
+   "message": "AssertionError: placeholder 'pos' is not supported by bar_template",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_progressbar_fields.py::test_r1_pos_rendered_through_tty": {
+   "kind": "assertion",
+   "message": "AssertionError: placeholder 'pos' is not supported",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_progressbar_fields.py::test_r1_pos_various[one]": {
+   "kind": "assertion",
+   "message": "AssertionError: placeholder 'pos' is not supported by bar_template",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_progressbar_fields.py::test_r1_pos_various[seven]": {
+   "kind": "assertion",
+   "message": "AssertionError: placeholder 'pos' is not supported by bar_template",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_progressbar_fields.py::test_r1_pos_various[zero]": {
+   "kind": "assertion",
+   "message": "AssertionError: placeholder 'pos' is not supported by bar_template",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_progressbar_fields.py::test_r2_length_explicit": {
+   "kind": "assertion",
+   "message": "AssertionError: placeholder 'length' is not supported by bar_template",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_progressbar_fields.py::test_r2_length_from_range": {
+   "kind": "assertion",
+   "message": "AssertionError: placeholder 'length' is not supported by bar_template",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_progressbar_fields.py::test_r2_length_unknown_question_mark": {
+   "kind": "assertion",
+   "message": "AssertionError: placeholder 'length' is not supported by bar_template",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_progressbar_fields.py::test_r3_percent_half": {
+   "kind": "assertion",
+   "message": "AssertionError: placeholder 'percent' is not supported by bar_template",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_progressbar_fields.py::test_r3_percent_no_sign_no_padding": {
+   "kind": "assertion",
+   "message": "AssertionError: placeholder 'percent' is not supported by bar_template",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_progressbar_fields.py::test_r3_percent_unknown_length_empty": {
+   "kind": "assertion",
+   "message": "AssertionError: placeholder 'percent' is not supported by bar_template",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_progressbar_fields.py::test_r3_percent_zero_and_full": {
+   "kind": "assertion",
+   "message": "AssertionError: placeholder 'percent' is not supported by bar_template",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_progressbar_fields.py::test_r3_property_random_positions": {
+   "kind": "assertion",
+   "message": "AssertionError: placeholder 'pos' is not supported by bar_template",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_progressbar_fields.py::test_r4_eta_empty_when_finished": {
+   "kind": "assertion",
+   "message": "AssertionError: placeholder 'eta' is not supported by bar_template",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_progressbar_fields.py::test_r4_eta_empty_when_unknown": {
+   "kind": "assertion",
+   "message": "AssertionError: placeholder 'eta' is not supported by bar_template",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_progressbar_fields.py::test_r4_eta_formatted": {
+   "kind": "assertion",
+   "message": "AssertionError: placeholder 'eta' is not supported by bar_template",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_progressbar_fields.py::test_r4_eta_independent_of_show_eta": {
+   "kind": "assertion",
+   "message": "AssertionError: placeholder 'eta' is not supported by bar_template",
+   "outcome": "failed",
+   "type": "AssertionError"
+  },
+  "tests/test_factory_progressbar_fields.py::test_r4_eta_matches_info_section": {
+   "kind": "assertion",
+   "message": "AssertionError: placeholder 'eta' is not supported by bar_template",
+   "outcome": "failed",
+   "type": "AssertionError"
+  }
+ },
+ "fail_to_pass_counts": {
+  "failed:assertion": 21
+ },
+ "harbor_exit_code": 0,
+ "junit_found": true,
+ "label": "G2 nop",
+ "pass_to_pass_counts": {
+  "passed": 2381
+ },
+ "pass_to_pass_not_passed": {},
+ "provenance": {
+  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "generated_by": "live",
+  "package": "progress-bar-template-exposes-individual-fields",
+  "package_sha256": "6ad35e8d24d8eb63dbf4de766acf199e677bd954356329c6c24024adee05a40c"
+ },
+ "reported_ids_sha256": "aeeb2cd9fc44ee94e6adb0f94dfd5c0c27ea0a86772a24a8c81b3b54c7396808",
+ "reward": 0.0,
+ "reward_consistent": true,
+ "reward_recomputed": 0.0,
+ "task": "progress-bar-template-exposes-individual-fields"
+}

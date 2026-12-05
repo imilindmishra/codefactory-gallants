@@ -1,0 +1,119 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..214109e 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -53,6 +53,7 @@ from .termui import prompt as prompt
+ from .termui import secho as secho
+ from .termui import style as style
+ from .termui import unstyle as unstyle
++from .types import AnyOf as AnyOf
+ from .types import BOOL as BOOL
+ from .types import Choice as Choice
+ from .types import DateTime as DateTime
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..649ae02 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -1308,6 +1308,102 @@ class Tuple(CompositeParamType[tuple[t.Any, ...]]):
+         )
+ 
+ 
++class AnyOfInfoDict(ParamTypeInfoDict):
++    types: cabc.Sequence[ParamTypeInfoDict]
++
++
++class AnyOf(ParamType[t.Any]):
++    """A union of several types. The value is converted by the first
++    member type that accepts it, trying the members in the given order.
++
++    For example, ``AnyOf([int, Choice(["auto"])])`` accepts ``4`` as well
++    as ``auto``.
++
++    :param types: A sequence of member types. Each member may be a
++        :class:`ParamType` or anything :func:`convert_type` accepts,
++        such as a Python class like ``int``.
++
++    .. versionadded:: 8.6.0
++    """
++
++    name = "any_of"
++
++    def __init__(self, types: cabc.Sequence[type[t.Any] | ParamType[t.Any]]) -> None:
++        self.types: cabc.Sequence[ParamType[t.Any]] = [convert_type(ty) for ty in types]
++
++    def to_info_dict(self) -> AnyOfInfoDict:
++        return {
++            "types": [ty.to_info_dict() for ty in self.types],
++            **super().to_info_dict(),
++        }
++
++    def _metavars(self, param: Parameter | None, ctx: Context | None) -> list[str]:
++        rv: list[str] = []
++
++        for ty in self.types:
++            try:
++                metavar = ty.get_metavar(param, ctx)  # type: ignore[arg-type]
++            except AttributeError:
++                # Some types need a real parameter to build a metavar.
++                if param is not None:
++                    raise
++                metavar = None
++
++            if metavar is None:
++                metavar = ty.name.upper()
++
++            rv.append(metavar)
++
++        return rv
++
++    def get_metavar(self, param: Parameter, ctx: Context) -> str | None:
++        return "|".join(self._metavars(param, ctx))
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> t.Any:
++        results: list[t.Any] = []
++
++        for ty in self.types:
++            try:
++                results.append(ty.convert(value, param, ctx))
++            except BadParameter:
++                continue
++
++        if results:
++            return results[0]
++
++        self.fail(
++            _("{value!r} does not match any of: {metavar}").format(
++                value=value, metavar="|".join(self._metavars(param, ctx))
++            ),
++            param,
++            ctx,
++        )
++
++    def shell_complete(
++        self, ctx: Context, param: Parameter, incomplete: str
++    ) -> list[CompletionItem]:
++        """Return the union of the completions of all member types.
++        Items with the same value are only included once, keeping the
++        first occurrence.
++
++        :param ctx: Invocation context for this command.
++        :param param: The parameter that is requesting completion.
++        :param incomplete: Value being completed. May be empty.
++        """
++        seen: set[str] = set()
++        rv: list[CompletionItem] = []
++
++        for ty in self.types:
++            for item in ty.shell_complete(ctx, param, incomplete):
++                if item.value not in seen:
++                    seen.add(item.value)
++                    rv.append(item)
++
++        return rv
++
++
+ def _guess_type(
+     ty: type[t.Any] | ParamType[t.Any] | None,
+     default: t.Any | None,

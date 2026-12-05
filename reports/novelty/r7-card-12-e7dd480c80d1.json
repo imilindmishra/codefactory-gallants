@@ -1,0 +1,34 @@
+{
+ "card_id": "r7-card-12",
+ "new_names": [],
+ "hits": {
+  "base": {},
+  "main": {},
+  "pulls": {},
+  "third": {}
+ },
+ "verdict": "unverified",
+ "rejected": false,
+ "rank": 1,
+ "card": {
+  "title": "Progress bar template exposes individual fields",
+  "kind": "new",
+  "subsystem": "click.termui.progressbar",
+  "behaviour_today": "`bar_template` is formatted with only `%(label)s`, `%(bar)s` and `%(info)s`. Using any other placeholder such as `%(pos)s` raises KeyError at render time.",
+  "new_behaviour": "The template mapping additionally provides `%(pos)s` (current position), `%(length)s` (total, or '?' when unknown), `%(percent)s` (integer 0-100 without a % sign, or '' when length is unknown) and `%(eta)s` (the formatted ETA, or '' when finished or unknown). The existing three keys and their behaviour are unchanged. Templates that use only the old keys render identically.",
+  "demo_command": "python -c \"import click,io\nf=io.StringIO()\nwith click.progressbar(range(4),bar_template='%(pos)s/%(length)s %(percent)s%%',file=f,hidden=False,width=0) as b:\n    for _ in b: pass\nprint(f.getvalue().replace('\\r','|'))\"",
+  "target_mistake": "Reporting the pre-update position, or crashing when length is None (percent computed by division). Also forgetting that a literal `%%` must still work.",
+  "touched_symbols": [
+   "click.termui.progressbar"
+  ],
+  "id": "r7-card-12"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r7-card-12-e7dd480c80d1.json"
+}

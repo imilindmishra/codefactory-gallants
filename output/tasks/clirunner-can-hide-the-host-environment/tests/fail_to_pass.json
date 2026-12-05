@@ -1,0 +1,21 @@
+[
+ "tests/test_factory_inherit_env.py::test_r1_empty_environment_when_nothing_supplied",
+ "tests/test_factory_inherit_env.py::test_r1_environment_contains_only_supplied_entries",
+ "tests/test_factory_inherit_env.py::test_r1_host_variable_hidden_during_invoke",
+ "tests/test_factory_inherit_env.py::test_r1_isolation_hides_host_variables",
+ "tests/test_factory_inherit_env.py::test_r1_random_property",
+ "tests/test_factory_inherit_env.py::test_r2_call_env_overrides_runner_env",
+ "tests/test_factory_inherit_env.py::test_r2_override_in_isolation",
+ "tests/test_factory_inherit_env.py::test_r2_runner_value_used_when_call_does_not_override",
+ "tests/test_factory_inherit_env.py::test_r3_call_null_removes_runner_value",
+ "tests/test_factory_inherit_env.py::test_r3_call_value_overrides_runner_null",
+ "tests/test_factory_inherit_env.py::test_r3_null_in_isolation",
+ "tests/test_factory_inherit_env.py::test_r3_null_values_are_omitted[both-unset]",
+ "tests/test_factory_inherit_env.py::test_r3_null_values_are_omitted[call-unset]",
+ "tests/test_factory_inherit_env.py::test_r3_null_values_are_omitted[runner-unset]",
+ "tests/test_factory_inherit_env.py::test_r4_environment_restored_after_invoke",
+ "tests/test_factory_inherit_env.py::test_r4_restored_after_exception_caught",
+ "tests/test_factory_inherit_env.py::test_r4_restored_after_isolation",
+ "tests/test_factory_inherit_env.py::test_r4_restored_after_isolation_error",
+ "tests/test_factory_inherit_env.py::test_r4_restored_when_exception_propagates"
+]

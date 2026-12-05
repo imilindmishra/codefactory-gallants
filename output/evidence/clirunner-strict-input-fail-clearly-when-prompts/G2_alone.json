@@ -1,0 +1,176 @@
+{
+ "provenance": {
+  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "generated_by": "live",
+  "package": "clirunner-strict-input-fail-clearly-when-prompts",
+  "package_sha256": "8dfbd6f569cc99acc2a61332b912452ee6f8ebc19ba956f10416113dc45d9c25"
+ },
+ "tests": {
+  "tests/test_factory_strict_input.py::test_r1_exception_is_raisable_with_message": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "ImportError: cannot import name 'InputExhaustedError' from 'click.testing' (/app/src/click/testing.py)",
+    "outcome": "failed",
+    "type": "ImportError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_strict_input.py::test_r1_exception_subclasses_runtime_error": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "ImportError: cannot import name 'InputExhaustedError' from 'click.testing' (/app/src/click/testing.py)",
+    "outcome": "failed",
+    "type": "ImportError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_strict_input.py::test_r2_invoke_false_overrides_runner_true": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "ImportError: cannot import name 'InputExhaustedError' from 'click.testing' (/app/src/click/testing.py)",
+    "outcome": "failed",
+    "type": "ImportError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_strict_input.py::test_r2_invoke_true_overrides_runner_false": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "ImportError: cannot import name 'InputExhaustedError' from 'click.testing' (/app/src/click/testing.py)",
+    "outcome": "failed",
+    "type": "ImportError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_strict_input.py::test_r2_isolation_accepts_parameter": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "ImportError: cannot import name 'InputExhaustedError' from 'click.testing' (/app/src/click/testing.py)",
+    "outcome": "failed",
+    "type": "ImportError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_strict_input.py::test_r2_isolation_default_uses_runner_and_override": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "ImportError: cannot import name 'InputExhaustedError' from 'click.testing' (/app/src/click/testing.py)",
+    "outcome": "failed",
+    "type": "ImportError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_strict_input.py::test_r2_runner_setting_applies_to_invoke": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "ImportError: cannot import name 'InputExhaustedError' from 'click.testing' (/app/src/click/testing.py)",
+    "outcome": "failed",
+    "type": "ImportError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_strict_input.py::test_r2_signatures": {
+   "nop": {
+    "kind": "assertion",
+    "message": "assert (0 == 1)",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_strict_input.py::test_r3_bytes_input_and_hidden_via_invoke": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "ImportError: cannot import name 'InputExhaustedError' from 'click.testing' (/app/src/click/testing.py)",
+    "outcome": "failed",
+    "type": "ImportError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_strict_input.py::test_r3_empty_string_input_is_exhausted_immediately": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "ImportError: cannot import name 'InputExhaustedError' from 'click.testing' (/app/src/click/testing.py)",
+    "outcome": "failed",
+    "type": "ImportError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_strict_input.py::test_r3_message_hidden_prompt": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "ImportError: cannot import name 'InputExhaustedError' from 'click.testing' (/app/src/click/testing.py)",
+    "outcome": "failed",
+    "type": "ImportError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_strict_input.py::test_r3_message_visible_prompt": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "ImportError: cannot import name 'InputExhaustedError' from 'click.testing' (/app/src/click/testing.py)",
+    "outcome": "failed",
+    "type": "ImportError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_strict_input.py::test_r3_r4_property_random_prompt_counts": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "ImportError: cannot import name 'InputExhaustedError' from 'click.testing' (/app/src/click/testing.py)",
+    "outcome": "failed",
+    "type": "ImportError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_strict_input.py::test_r4_catch_exceptions_false_propagates": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "ImportError: cannot import name 'InputExhaustedError' from 'click.testing' (/app/src/click/testing.py)",
+    "outcome": "failed",
+    "type": "ImportError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_strict_input.py::test_r4_result_fields": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "ImportError: cannot import name 'InputExhaustedError' from 'click.testing' (/app/src/click/testing.py)",
+    "outcome": "failed",
+    "type": "ImportError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  }
+ }
+}

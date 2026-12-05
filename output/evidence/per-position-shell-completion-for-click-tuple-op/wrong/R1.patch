@@ -1,0 +1,117 @@
+diff --git a/src/click/shell_completion.py b/src/click/shell_completion.py
+index 9cf2314..21f2a93 100644
+--- a/src/click/shell_completion.py
++++ b/src/click/shell_completion.py
+@@ -362,8 +362,63 @@ class ShellComplete:
+         """
+         ctx = _resolve_context(self.cli, self.ctx_args, self.prog_name, args)
+         obj, incomplete = _resolve_incomplete(ctx, args, incomplete)
++        tuple_items = self._complete_tuple(ctx, args, obj, incomplete)
++
++        if tuple_items is not None:
++            return tuple_items
++
+         return obj.shell_complete(ctx, incomplete)
+ 
++    def _complete_tuple(
++        self, ctx: Context, args: list[str], obj: t.Any, incomplete: str
++    ) -> list[CompletionItem] | None:
++        """If ``obj`` is an option or argument with a
++        :class:`~click.Tuple` type and no custom ``shell_complete``
++        callback, delegate to the sub-type at the position of the value
++        being completed. Returns ``None`` if this does not apply.
++
++        :param ctx: Invocation context for the command.
++        :param args: List of complete args before the incomplete value.
++        :param obj: The command or parameter that provides completions.
++        :param incomplete: Value being completed. May be empty.
++        """
++        from .types import Tuple
++
++        param_type = getattr(obj, "type", None)
++
++        if (
++            not isinstance(param_type, Tuple)
++            or getattr(obj, "_custom_shell_complete", None) is not None
++        ):
++            return None
++
++        kind = getattr(obj, "param_type_name", None)
++
++        if kind == "option":
++            # Values given since the option name.
++            given = 0
++
++            for arg in reversed(args):
++                if _start_of_option(ctx, arg):
++                    break
++
++                given += 1
++        elif kind == "argument":
++            consumed = 0
++
++            for param in ctx.command.get_params(ctx):
++                if param is obj:
++                    break
++
++                if param.param_type_name == "argument" and param.nargs > 0:
++                    consumed += param.nargs
++
++            given = max(len(ctx.args) - consumed, 0)
++        else:
++            return None
++
++        return param_type._shell_complete_at(ctx, obj, incomplete, given)
++
+     def format_completion(self, item: CompletionItem[str]) -> str:
+         """Format a completion item into the form recognized by the
+         shell script. This must be implemented by subclasses.
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..542e33d 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -1307,6 +1307,44 @@ class Tuple(CompositeParamType[tuple[t.Any, ...]]):
+             ty(x, param, ctx) for ty, x in zip(self.types, value, strict=False)
+         )
+ 
++    def _shell_complete_at(
++        self, ctx: Context, param: Parameter, incomplete: str, index: int
++    ) -> list[CompletionItem]:
++        """Complete the value at position ``index`` by delegating to the
++        sub-type at that position. Returns no completions if all values
++        have already been given.
++
++        :param ctx: Invocation context for this command.
++        :param param: The parameter that is requesting completion.
++        :param incomplete: Value being completed. May be empty.
++        :param index: Zero-based position of the value being completed.
++        """
++        if not 0 <= index < len(self.types):
++            return []
++
++        items = self.types[index].shell_complete(ctx, param, incomplete)
++
++        if index == 0 and getattr(param, "param_type_name", None) == "option":
++            from click.shell_completion import CompletionItem
++
++            # Rewrap the first value's items as plain completions.
++            return [CompletionItem(item.value) for item in items]
++
++        return items
++
++    def shell_complete(
++        self, ctx: Context, param: Parameter, incomplete: str
++    ) -> list[CompletionItem]:
++        """Complete the first value of the tuple using the first
++        sub-type. Shell completion for a parameter knows which value is
++        being completed and delegates to the sub-type at that position.
++
++        :param ctx: Invocation context for this command.
++        :param param: The parameter that is requesting completion.
++        :param incomplete: Value being completed. May be empty.
++        """
++        return self._shell_complete_at(ctx, param, incomplete, 0)
++
+ 
+ def _guess_type(
+     ty: type[t.Any] | ParamType[t.Any] | None,

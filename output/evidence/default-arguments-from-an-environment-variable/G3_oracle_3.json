@@ -1,0 +1,107 @@
+{
+ "agent": "oracle",
+ "collection_errors": [],
+ "exception": null,
+ "fail_to_pass": {
+  "tests/test_factory_args_envvar.py::test_r1_env_tokens_are_prepended_positional": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_args_envvar.py::test_r1_env_tokens_are_split_and_used[double-quoted]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_args_envvar.py::test_r1_env_tokens_are_split_and_used[equals-form]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_args_envvar.py::test_r1_env_tokens_are_split_and_used[escaped-space]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_args_envvar.py::test_r1_env_tokens_are_split_and_used[single-quoted]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_args_envvar.py::test_r1_returns_callback_value_with_envvar": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_args_envvar.py::test_r2_explicit_args_override_env[env-later-wins]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_args_envvar.py::test_r2_explicit_args_override_env[env-only]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_args_envvar.py::test_r2_explicit_args_override_env[equals-override]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_args_envvar.py::test_r2_explicit_args_override_env[explicit-overrides]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_args_envvar.py::test_r2_property_last_option_wins": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_args_envvar.py::test_r2_property_order_env_then_explicit": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_args_envvar.py::test_r2_sys_argv_empty_uses_env": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_args_envvar.py::test_r2_sys_argv_used_after_env": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_args_envvar.py::test_r3_nested_groups_apply_once": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_args_envvar.py::test_r3_not_reapplied_to_subcommand[no-sub-args]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_args_envvar.py::test_r3_not_reapplied_to_subcommand[with-sub-args]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_args_envvar.py::test_r3_subcommand_option_not_set_from_env": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_args_envvar.py::test_r4_group_malformed_env_does_not_run_group": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_args_envvar.py::test_r4_malformed_raises_usage_error[open-double]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_args_envvar.py::test_r4_malformed_raises_usage_error[open-single]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_args_envvar.py::test_r4_malformed_raises_usage_error[trailing-backslash]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_args_envvar.py::test_r4_not_a_plain_value_error": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_args_envvar.py::test_r4_standalone_exits_2_and_writes_stderr[open-double]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_args_envvar.py::test_r4_standalone_exits_2_and_writes_stderr[open-single]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_args_envvar.py::test_r4_standalone_exits_2_and_writes_stderr[trailing-backslash]": {
+   "outcome": "passed"
+  }
+ },
+ "fail_to_pass_counts": {
+  "passed": 26
+ },
+ "harbor_exit_code": 0,
+ "junit_found": true,
+ "label": "G3 oracle 3",
+ "pass_to_pass_counts": {
+  "passed": 2381
+ },
+ "pass_to_pass_not_passed": {},
+ "provenance": {
+  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "generated_by": "live",
+  "package": "default-arguments-from-an-environment-variable",
+  "package_sha256": "8cd484d1314ecdb4ce415a81f5fb1b48078c25ed9703d4e3e5e6607e5d6c824b"
+ },
+ "reported_ids_sha256": "c3abcf521d6cab5e6243cc7b6435acd86be316df97c98de9f84fdd4e10452005",
+ "reward": 1.0,
+ "reward_consistent": true,
+ "reward_recomputed": 1.0,
+ "task": "default-arguments-from-an-environment-variable"
+}

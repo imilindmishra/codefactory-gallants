@@ -1,0 +1,104 @@
+{
+ "checks": {
+  "baseline_passes": {
+   "detail": {},
+   "pass": true
+  },
+  "every_new_test_function_fails_a_stub": {
+   "detail": {
+    "R2": [
+     "tests/test_factory_catch_exceptions_types.py::test_r2_call_propagates_non_matching"
+    ],
+    "R4": [
+     "tests/test_factory_catch_exceptions_types.py::test_r4_call_false_overrides_runner_tuple"
+    ]
+   },
+   "pass": false
+  },
+  "mutants_generated": {
+   "detail": {
+    "equivalent": 3,
+    "total": 29
+   },
+   "pass": true
+  },
+  "triaged_kill_rate_meets_threshold": {
+   "detail": {
+    "equivalent": 3,
+    "killed": 19,
+    "raw": 0.6552,
+    "survivors": [
+     {
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -29,5 +29,3 @@\n ExceptionInfo: t.TypeAlias = tuple[type[BaseException], BaseException, TracebackType]\n-CatchExceptions: t.TypeAlias = (\n-    \"bool | type[BaseException] | tuple[type[BaseException], ...]\"\n-)\n+pass\n \n",
+      "family": "statement_deletion",
+      "id": "m001",
+      "line": 30
+     },
+     {
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -30,3 +30,3 @@\n CatchExceptions: t.TypeAlias = (\n-    \"bool | type[BaseException] | tuple[type[BaseException], ...]\"\n+    ''\n )\n",
+      "family": "constant_swap",
+      "id": "m002",
+      "line": 31
+     },
+     {
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -42,3 +42,3 @@\n     if catch_exceptions is None:\n-        return False\n+        return None\n \n",
+      "family": "return_replacement",
+      "id": "m007",
+      "line": 43
+     },
+     {
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -42,3 +42,3 @@\n     if catch_exceptions is None:\n-        return False\n+        pass\n \n",
+      "family": "statement_deletion",
+      "id": "m008",
+      "line": 43
+     },
+     {
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -42,3 +42,3 @@\n     if catch_exceptions is None:\n-        return False\n+        return True\n \n",
+      "family": "constant_swap",
+      "id": "m009",
+      "line": 43
+     },
+     {
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -381,3 +381,3 @@\n     echo_stdin: bool\n-    catch_exceptions: bool | type[BaseException] | tuple[type[BaseException], ...]\n+    pass\n     capture: CaptureMode\n",
+      "family": "statement_deletion",
+      "id": "m018",
+      "line": 382
+     },
+     {
+      "diff": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -43,7 +43,7 @@\n         return False\n \n     if isinstance(catch_exceptions, bool):\n-        return catch_exceptions and isinstance(exc, Exception)\n+        return catch_exceptions\n \n     return isinstance(exc, catch_exceptions)\n \n",
+      "family": "semantic",
+      "id": "s001",
+      "line": 46
+     }
+    ],
+    "total": 29,
+    "triaged": 0.7308
+   },
+   "pass": false
+  }
+ },
+ "gate": "G7",
+ "pass": false,
+ "provenance": {
+  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "generated_by": "live",
+  "inputs": {
+   "semantic/s001.py": "5f7366fa00017f78dfdee4bab2f228f9587cf23f1489f9208484f6f36c74993d",
+   "semantic/s002.py": "f8fcc53ffa67c9146c4dfee6280232baaf4807fbc9a44821e648ddf51c5df07e",
+   "semantic/s003.py": "591c9e8468d34b2dacff5bb92f83995f5571cb8b69c97e11dd68d94aed5a5278",
+   "semantic/s004.py": "c8c62a3f87637e5db97e7dbdca57f42776f64cb89f105583b7b252074007b843",
+   "semantic/s005.py": "0c6e5fa671267c232cbcce864576ea3921092b0cf5cc084dfbb97807e5788c85",
+   "semantic/s006.py": "d3a2f5febc9e803eba0bd2796f5c99367ecc92c995acae6c69dfbd6eefc46ca8",
+   "semantic/s007.py": "9322a9bf8add38fc9562d48ce5d54dd65b7945134f32e7d47c01c1edd659c283",
+   "semantic/s008.py": "26bbc31b354285a29fdd58f812e8b9598cb20274d86452a0ab97c349ffadd54e",
+   "semantic/semantic.json": "884bb5c845726cefb997d449f72e65c702e2ba3e3594b37eb774dd7eeb05f1e5"
+  },
+  "package": "clirunner-catch-exceptions-accepts-a-tuple-of-ex",
+  "package_sha256": "de3622148bdaaefbfed6ff3c32be5221065d5ed39839331f446e73b5a3cb5b52"
+ },
+ "scores": {
+  "raw": 0.6552,
+  "triaged": 0.7308
+ }
+}

@@ -1,0 +1,83 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..22bdd81 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -984,6 +984,12 @@ class Command:
+                         indicating that the command is deprecated and highlights
+                         its deprecation in --help. The message can be customized
+                         by using a string as the value.
++    :param usage_required_options: if enabled, visible required options are
++        listed in the usage line, after ``options_metavar`` and before the
++        arguments. Disabled by default.
++
++    .. versionchanged:: 8.5.0
++        Added the ``usage_required_options`` parameter.
+ 
+     .. versionchanged:: 8.2
+         This is the base class for all commands, not ``BaseCommand``.
+@@ -1032,6 +1038,7 @@ class Command:
+     no_args_is_help: bool
+     hidden: bool
+     deprecated: bool | str
++    usage_required_options: bool
+ 
+     def __init__(
+         self,
+@@ -1047,6 +1054,7 @@ class Command:
+         no_args_is_help: bool = False,
+         hidden: bool = False,
+         deprecated: bool | str = False,
++        usage_required_options: bool = False,
+     ) -> None:
+         #: the name the command thinks it has.  Upon registering a command
+         #: on a :class:`Group` the group will default the command name
+@@ -1076,6 +1084,8 @@ class Command:
+         self.no_args_is_help = no_args_is_help
+         self.hidden = hidden
+         self.deprecated = deprecated
++        #: list visible required options in the usage line.
++        self.usage_required_options = usage_required_options
+ 
+     def to_info_dict(self, ctx: Context) -> dict[str, t.Any]:
+         return {
+@@ -1167,12 +1177,39 @@ class Command:
+     def collect_usage_pieces(self, ctx: Context) -> list[str]:
+         """Returns all the pieces that go into the usage line and returns
+         it as a list of strings.
++
++        If :attr:`usage_required_options` is enabled, a piece is added for
++        each visible required option, between the options metavar and the
++        arguments.
+         """
+         rv = [self.options_metavar] if self.options_metavar else []
++        params = self.get_params(ctx)
++        required_pieces: list[str] = []
+ 
+-        for param in self.get_params(ctx):
++        if self.usage_required_options:
++            for param in params:
++                if (
++                    not isinstance(param, Option)
++                    or not param.required
++                    or param.hidden
++                ):
++                    continue
++
++                all_names = [*param.opts, *param.secondary_opts]
++                name = next(
++                    (n for n in all_names if n.startswith("--")), param.opts[0]
++                )
++
++                if param.is_flag or param.count:
++                    required_pieces.append(name)
++                else:
++                    required_pieces.append(f"{name} {param.make_metavar(ctx)}")
++
++        for param in params:
+             rv.extend(param.get_usage_pieces(ctx))
+ 
++        rv.extend(required_pieces)
++
+         return rv
+ 
+     def get_help_option_names(self, ctx: Context) -> list[str]:

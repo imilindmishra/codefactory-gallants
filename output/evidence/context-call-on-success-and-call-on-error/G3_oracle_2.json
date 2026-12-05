@@ -1,0 +1,119 @@
+{
+ "agent": "oracle",
+ "collection_errors": [],
+ "exception": null,
+ "fail_to_pass": {
+  "tests/test_factory_call_on_success_error.py::test_r1_r3_property_random_callbacks_order_and_dispatch": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_call_on_success_error.py::test_r1_success_callbacks_not_run_on_error": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_call_on_success_error.py::test_r1_success_decorator_form_lifo_order": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_call_on_success_error.py::test_r1_success_returns_same_function_and_runs_without_args": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_call_on_success_error.py::test_r2_exit_zero_does_not_run_error_callbacks": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_call_on_success_error.py::test_r2_exit_zero_runs_success_callbacks": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_call_on_success_error.py::test_r2_plain_exit_code_default_is_success": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_call_on_success_error.py::test_r3_error_callbacks_not_run_on_success": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_call_on_success_error.py::test_r3_error_kinds_trigger_error_not_success[abort]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_call_on_success_error.py::test_r3_error_kinds_trigger_error_not_success[badparameter]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_call_on_success_error.py::test_r3_error_kinds_trigger_error_not_success[clickexception]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_call_on_success_error.py::test_r3_error_kinds_trigger_error_not_success[exit1]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_call_on_success_error.py::test_r3_error_kinds_trigger_error_not_success[exit5]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_call_on_success_error.py::test_r3_error_kinds_trigger_error_not_success[oserror]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_call_on_success_error.py::test_r3_error_kinds_trigger_error_not_success[usageerror]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_call_on_success_error.py::test_r3_error_kinds_trigger_error_not_success[valueerror]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_call_on_success_error.py::test_r3_error_lifo_order": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_call_on_success_error.py::test_r3_error_returns_same_function_and_receives_exception": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_call_on_success_error.py::test_r4_close_directly_runs_success_before_close_callbacks": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_call_on_success_error.py::test_r4_error_runs_before_close_callbacks": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_call_on_success_error.py::test_r4_main_orders_success_and_error_before_close_callbacks": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_call_on_success_error.py::test_r4_success_runs_before_close_callbacks": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_call_on_success_error.py::test_r5_exception_propagates_even_if_callback_truthy": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_call_on_success_error.py::test_r5_exit_nonzero_still_propagates": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_call_on_success_error.py::test_r5_main_success_runs_success_callback_and_returns_value": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_call_on_success_error.py::test_r5_propagates_out_of_main_non_standalone": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_call_on_success_error.py::test_r6_close_runs_success_not_error": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_call_on_success_error.py::test_r6_nested_error_runs_once_at_outermost": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_call_on_success_error.py::test_r6_nested_with_runs_only_at_outermost": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_call_on_success_error.py::test_r6_scope_without_cleanup_defers": {
+   "outcome": "passed"
+  }
+ },
+ "fail_to_pass_counts": {
+  "passed": 30
+ },
+ "harbor_exit_code": 0,
+ "junit_found": true,
+ "label": "G3 oracle 2",
+ "pass_to_pass_counts": {
+  "passed": 2374
+ },
+ "pass_to_pass_not_passed": {},
+ "provenance": {
+  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "generated_by": "live",
+  "package": "context-call-on-success-and-call-on-error",
+  "package_sha256": "78a9608d0111ca7558f0375839acc2255504a2dfae51bcb48aa945ec50b77fd7"
+ },
+ "reported_ids_sha256": "a219662188ce87f3c1c53f7f08d08f4a810a8d2e917c7f2059b434d9d0a33908",
+ "reward": 1.0,
+ "reward_consistent": true,
+ "reward_recomputed": 1.0,
+ "task": "context-call-on-success-and-call-on-error"
+}

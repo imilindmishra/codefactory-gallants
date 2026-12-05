@@ -62,8 +62,8 @@
  "gate": "G7",
  "pass": false,
  "provenance": {
-  "factory_commit": "167464690d38259d68a0696af0ab06a8a14ee12c",
-  "factory_source_sha256": "40d0a359e02cc4d3667d17cee98d435a307214e1c81c62c1b3ba8f6537315776",
+  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
   "generated_by": "live",
   "inputs": {
    "semantic/s001.py": "4160065afabe602824c1038348cbf91e068fd3e7c2d0546c84def4448b4fb987",
@@ -74,7 +74,7 @@
    "semantic/s006.py": "63df9e3c50098b4ceb4c1ad7bac0d08c773f073e3ebbc15bbb31eb895a8355d2",
    "semantic/s007.py": "86547cc8e6513505c5d44d5ca34cb2ced42633c7f171b8f3db1751427d4cd462",
    "semantic/s008.py": "07e4c9446b6ad2afb51629f16939a3d583e5ee8ae277c8803dc2da376ada31ed",
-   "semantic/semantic.json": "83f2639186dcc61b109308d8b24736bee3109ebe84f087fdfa4c23b558dab6b9"
+   "semantic/semantic.json": "eb79649ea894688967acd56622c027ca5bfcdaab5c31c9231e2acffbbbce7654"
   },
   "package": "edit-strip-comments",
   "package_sha256": "62df2113f58ad3e74124844338e5bfb761b831f5f44d306d624783fbac43f4a0"

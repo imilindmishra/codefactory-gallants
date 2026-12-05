@@ -1,0 +1,116 @@
+{
+ "agent": "oracle",
+ "collection_errors": [],
+ "exception": null,
+ "fail_to_pass": {
+  "tests/test_factory_callable_help.py::test_r1_called_once_per_get_help_record": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_callable_help.py::test_r1_not_called_by_decorator": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_callable_help.py::test_r1_not_called_on_construction": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_callable_help.py::test_r1_not_called_on_construction_when_deprecated": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_callable_help.py::test_r1_two_help_invocations_show_each_value": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_callable_help.py::test_r2_none_result_gives_empty_description": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_callable_help.py::test_r2_none_result_in_help_output_has_no_none_text": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_callable_help.py::test_r2_none_result_with_extras_only_shows_extras": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_callable_help.py::test_r3_default_suffix": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_callable_help.py::test_r3_default_suffix_with_other_text": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_callable_help.py::test_r3_envvar_suffix": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_callable_help.py::test_r3_property_matches_plain_string": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_callable_help.py::test_r3_range_suffix": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_callable_help.py::test_r3_required_suffix": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_callable_help.py::test_r4_deprecated_label_appended[flag]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_callable_help.py::test_r4_deprecated_label_appended[msg]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_callable_help.py::test_r4_deprecated_message_text": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_callable_help.py::test_r4_deprecated_with_extras": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_callable_help.py::test_r4_none_result_label_alone": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_callable_help.py::test_r5_argument_info_dict": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_callable_help.py::test_r5_argument_info_dict_none": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_callable_help.py::test_r5_option_info_dict_deprecated_label": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_callable_help.py::test_r5_option_info_dict_invoked_each_call": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_callable_help.py::test_r5_option_info_dict_none": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_callable_help.py::test_r5_option_info_dict_reports_current_value": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_callable_help.py::test_r6_argument_get_help_record_calls_each_time": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_callable_help.py::test_r6_argument_in_help_output": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_callable_help.py::test_r6_argument_none_gives_empty_text": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_callable_help.py::test_r6_argument_not_called_at_construction": {
+   "outcome": "passed"
+  }
+ },
+ "fail_to_pass_counts": {
+  "passed": 29
+ },
+ "harbor_exit_code": 0,
+ "junit_found": true,
+ "label": "G3 oracle 3",
+ "pass_to_pass_counts": {
+  "passed": 2377
+ },
+ "pass_to_pass_not_passed": {},
+ "provenance": {
+  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "generated_by": "live",
+  "package": "callable-help-text-evaluated-lazily",
+  "package_sha256": "e26716c9e11cf1c339545b117ac4f176c360c2298fb24e7870d3142ca57a0541"
+ },
+ "reported_ids_sha256": "8ddb4103b11e5c6a798300108e1febed9923524b71da18b5dfd84a7da6afb8b9",
+ "reward": 1.0,
+ "reward_consistent": true,
+ "reward_recomputed": 1.0,
+ "task": "callable-help-text-evaluated-lazily"
+}

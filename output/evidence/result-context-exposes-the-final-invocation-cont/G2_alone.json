@@ -1,0 +1,281 @@
+{
+ "provenance": {
+  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "generated_by": "live",
+  "package": "result-context-exposes-the-final-invocation-cont",
+  "package_sha256": "7401100117851dec657da67a27f6323e4fe4dd3beb1144b0f62046dec8035c75"
+ },
+ "tests": {
+  "tests/test_factory_result_context.py::test_r1_context_attribute_params": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'Result' object has no attribute 'context'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_result_context.py::test_r1_context_default_params": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'Result' object has no attribute 'context'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_result_context.py::test_r1_context_obj_passed_through_extra": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'Result' object has no attribute 'context'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_result_context.py::test_r1_context_obj_set_in_callback": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'Result' object has no attribute 'context'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_result_context.py::test_r2_group_obj_inherited_by_subcommand": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'Result' object has no attribute 'context'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_result_context.py::test_r2_group_subcommand_is_innermost": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'Result' object has no attribute 'context'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_result_context.py::test_r2_nested_groups_deepest": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'Result' object has no attribute 'context'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_result_context.py::test_r3_parameter_source_commandline": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'Result' object has no attribute 'context'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_result_context.py::test_r3_parameter_source_default": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'Result' object has no attribute 'context'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_result_context.py::test_r3_parameter_source_environment": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'Result' object has no attribute 'context'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_result_context.py::test_r3_usable_after_close": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'Result' object has no attribute 'context'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_result_context.py::test_r4_non_command_object_gives_none": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'object' object has no attribute 'name'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'object' object has no attribute 'name'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   }
+  },
+  "tests/test_factory_result_context.py::test_r4_non_command_object_with_prog_name": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'Result' object has no attribute 'context'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_result_context.py::test_r4_object_without_context_returning_value": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'Result' object has no attribute 'context'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_result_context.py::test_r5_consecutive_invokes_same_runner": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'Result' object has no attribute 'context'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_result_context.py::test_r5_different_runners": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'Result' object has no attribute 'context'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_result_context.py::test_r5_exception_in_callback_keeps_context_scoped": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'Result' object has no attribute 'context'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_result_context.py::test_r5_no_leak_after_raising_invoke": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'Result' object has no attribute 'context'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_result_context.py::test_r5_no_leak_into_context_free_invoke": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'Result' object has no attribute 'context'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'object' object has no attribute 'name'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   }
+  },
+  "tests/test_factory_result_context.py::test_r5_random_sequences_each_report_own_context": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'Result' object has no attribute 'context'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_result_context.py::test_r6_init_with_context_keyword": {
+   "nop": {
+    "kind": "exception",
+    "message": "TypeError: Result.__init__() got an unexpected keyword argument 'context'",
+    "outcome": "failed",
+    "type": "TypeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_result_context.py::test_r6_init_without_context_keywords": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'Result' object has no attribute 'context'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_result_context.py::test_r6_init_without_context_positional": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'Result' object has no attribute 'context'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_result_context.py::test_r6_signature_has_optional_param": {
+   "nop": {
+    "kind": "assertion",
+    "message": "AssertionError: assert 'exc_info' == 'context'",
+    "outcome": "failed",
+    "type": "AssertionError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  }
+ }
+}

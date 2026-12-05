@@ -1,0 +1,230 @@
+{
+ "cache_key": "1c175dad91ba49405442c50400d69b11aab04374fcbac116c7a5880e2f3ef694",
+ "discarded": [
+  {
+   "description": "Callbacks are not cleared after teardown, so they run again on a later close",
+   "id": "s006",
+   "reason": "src/click/core.py: SEARCH text matches 0 times (must match once)"
+  }
+ ],
+ "mutants": [
+  {
+   "description": "Success callbacks run in registration order (FIFO) instead of LIFO",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -774,7 +774,7 @@\n \n         try:\n             if is_success:\n-                for success_callback in reversed(success_callbacks):\n+                for success_callback in success_callbacks:\n                     success_callback()\n             elif exc_value is not None:\n                 for error_callback in reversed(error_callbacks):\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s001",
+   "line": 777,
+   "mutated": "for success_callback in success_callbacks:",
+   "original": "for success_callback in reversed(success_callbacks):",
+   "path": "src/click/core.py",
+   "source_file": "s001.py",
+   "source_sha256": "dc92235988b64c0290fe1971206fba5e03c818cefb8279bf6965bb3bd0cc6cae",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "5767522ac5554b4e15835a614e6519131edde331b7d50a9e1db00d148bd4c85f",
+     "triage_b": "96699749a785a83fb64b24f9078a3872da3697779cae61c0034757a515fb6c81"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "Registering two success callbacks a then b: the original runs b then a (LIFO per R1), the mutant runs a then b."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "Registering `a` then `b` with `call_on_success` and then exiting the `with` block cleanly: the original runs `b` then `a` (LIFO, per R1), while the mutant runs `a` then `b`, so the observable callback order differs."
+     }
+    }
+   }
+  },
+  {
+   "description": "Error callbacks run in FIFO order instead of LIFO",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -777,7 +777,7 @@\n                 for success_callback in reversed(success_callbacks):\n                     success_callback()\n             elif exc_value is not None:\n-                for error_callback in reversed(error_callbacks):\n+                for error_callback in error_callbacks:\n                     error_callback(exc_value)\n         finally:\n             exit_result = self._exit_stack.__exit__(exc_type, exc_value, tb)\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s002",
+   "line": 780,
+   "mutated": "for error_callback in error_callbacks:",
+   "original": "for error_callback in reversed(error_callbacks):",
+   "path": "src/click/core.py",
+   "source_file": "s002.py",
+   "source_sha256": "b72918651f604f5354f99f3515686ee4c01ecca01273ac93ea12707f2874db3d",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "edfa495a840a6848c1d0afa43a12d2b88dc0dfb85a0deeb3df2e71a707d941c6",
+     "triage_b": "649793ffbb6fc906fc61efcc31802717f476c7972a8d0046598d83483d336153"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "Register error callbacks a then b and exit the with block with ValueError: the original calls b then a (LIFO), the mutant calls a then b."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "Register two error callbacks `a` then `b`, then raise `ValueError` inside the `with` block: the original runs `b` then `a` (LIFO, per R3), but the mutant runs `a` then `b`, which a callback that records its call order would reveal."
+     }
+    }
+   }
+  },
+  {
+   "description": "Exit with a nonzero code is treated as success (compares to None-ish check, any Exit counts)",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -769,7 +769,7 @@\n         self._error_callbacks = []\n \n         is_success = exc_type is None or (\n-            isinstance(exc_value, Exit) and exc_value.exit_code == 0\n+            isinstance(exc_value, Exit)\n         )\n \n         try:\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s003",
+   "line": 772,
+   "mutated": "isinstance(exc_value, Exit)",
+   "original": "isinstance(exc_value, Exit) and exc_value.exit_code == 0",
+   "path": "src/click/core.py",
+   "source_file": "s003.py",
+   "source_sha256": "8985b33416867e545e9910693f6304554f72ffa75d2871e95f6df7e647e76f5e",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "e5cd5adf5eaffa8b81814b661b61d66c5d8add28c415db5d55d738c332cb788d",
+     "triage_b": "1bde1caa29aebec0f50cf51ad8a215d27f54c599cd0e57dbcb71270252b29b33"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "Raising click.exceptions.Exit(1) in the with block: the original runs error callbacks (with the exception) and not success callbacks, while the mutant treats any Exit as success and runs success callbacks instead."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "Inside a `with ctx:` block, raise `click.exceptions.Exit(1)` after registering an error callback: the original runs the error callback (R3, non-zero Exit is not success), but the mutant treats it as success, runs no error callback, and runs the success callbacks instead."
+     }
+    }
+   }
+  },
+  {
+   "description": "Exit with code 0 is treated as an error instead of success",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -768,9 +768,7 @@\n         self._success_callbacks = []\n         self._error_callbacks = []\n \n-        is_success = exc_type is None or (\n-            isinstance(exc_value, Exit) and exc_value.exit_code == 0\n-        )\n+        is_success = exc_type is None\n \n         try:\n             if is_success:\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s004",
+   "line": 771,
+   "mutated": "is_success = exc_type is None",
+   "original": "is_success = exc_type is None or ( / isinstance(exc_value, Exit) and exc_value.exit_code == 0 / )",
+   "path": "src/click/core.py",
+   "source_file": "s004.py",
+   "source_sha256": "2cc43b9bb71e0d45132c81387e920d5f2dd44255b0a3414efb42099ad6e576c1",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "7af1a69617cbe6a6b948e6a681cbbefdd3a59c7a882db7187d50c20784f7196b",
+     "triage_b": "8c742c2952300d456f01e25965f98897c21fe8dc978afd7c9a5fc24d9ed58c67"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "Raising click.exceptions.Exit(0) inside `with ctx:` runs success callbacks (not error callbacks) in the original, but the mutant runs error callbacks with the Exit exception and skips success callbacks."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "Inside a `with ctx:` block, raising `click.exceptions.Exit(0)` makes the original treat the exit as successful and run the success callbacks, while the mutant treats it as an error and runs the error callbacks instead (the success callbacks do not run), which violates R2."
+     }
+    }
+   }
+  },
+  {
+   "description": "Error callbacks are called with no arguments' replacement: they receive the exception type instead of the instance",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -778,7 +778,7 @@\n                     success_callback()\n             elif exc_value is not None:\n                 for error_callback in reversed(error_callbacks):\n-                    error_callback(exc_value)\n+                    error_callback(exc_type)\n         finally:\n             exit_result = self._exit_stack.__exit__(exc_type, exc_value, tb)\n             # In case the context is reused, create a new exit stack.\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s005",
+   "line": 781,
+   "mutated": "error_callback(exc_type)",
+   "original": "error_callback(exc_value)",
+   "path": "src/click/core.py",
+   "source_file": "s005.py",
+   "source_sha256": "c186765a301239c3ec311edc1d175518d17a3dc45e7ee7b3ea93b34ac8579659",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "c74d5a525d52e049990850987f377277bd89084c987bd549d9deb21850d9c47a",
+     "triage_b": "ba5986ff818e8d90f973de334d7f54faf2f22d7e127e98d98921fb92b02b5a7c"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "Error callbacks receive the exception class (exc_type) instead of the instance; e.g. raising ValueError('x') in `with ctx:` gives the callback ValueError (the class) rather than the ValueError('x') instance, violating R3."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant passes the exception class instead of the instance to error callbacks, so a callback such as `ctx.call_on_error(lambda e: print(repr(e)))` run inside `with ctx:` that raises `ValueError('boom')` prints `<class 'ValueError'>` instead of `ValueError('boom')`, and `isinstance(e, ValueError)` is False instead of True."
+     }
+    }
+   }
+  },
+  {
+   "description": "call_on_success returns None instead of the function, breaking decorator use",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -715,7 +715,7 @@\n         .. versionadded:: 8.5.0\n         \"\"\"\n         self._success_callbacks.append(f)\n-        return f\n+        return None  # type: ignore[return-value]\n \n     def call_on_error(\n         self, f: t.Callable[[BaseException], t.Any]\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s007",
+   "line": 718,
+   "mutated": "return None  # type: ignore[return-value]",
+   "original": "return f",
+   "path": "src/click/core.py",
+   "source_file": "s007.py",
+   "source_sha256": "6da2dc22042386c417270a846a8628fbecf7fbe678be752e52293c64895f42c9",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "e68de2c812b11e62245bf5ca56f84438afc1db6d541ff0ca97e96c495f695f0b",
+     "triage_b": "22d3e134e6807c2c98a72d4e0e924dfbbb4a606ce6a81016364c3ba82b67945b"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "call_on_success(f) now returns None instead of f, so `ctx.call_on_success(f) is f` is False and using it as a decorator rebinds the decorated name to None, violating R1."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant makes `call_on_success` return `None` instead of `f`, so `ctx.call_on_success(g)` returns `None` where the original returns `g`; using it as a decorator (`@ctx.call_on_success def g(): ...`) leaves `g` bound to `None`, which R1 explicitly requires to return `f` itself."
+     }
+    }
+   }
+  },
+  {
+   "description": "Success/error callbacks run after the close callbacks instead of before",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -773,16 +773,16 @@\n         )\n \n         try:\n+            exit_result = self._exit_stack.__exit__(exc_type, exc_value, tb)\n+            # In case the context is reused, create a new exit stack.\n+            self._exit_stack = ExitStack()\n+        finally:\n             if is_success:\n                 for success_callback in reversed(success_callbacks):\n                     success_callback()\n             elif exc_value is not None:\n                 for error_callback in reversed(error_callbacks):\n                     error_callback(exc_value)\n-        finally:\n-            exit_result = self._exit_stack.__exit__(exc_type, exc_value, tb)\n-            # In case the context is reused, create a new exit stack.\n-            self._exit_stack = ExitStack()\n \n         return exit_result\n \n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s008",
+   "line": 776,
+   "mutated": "exit_result = self._exit_stack.__exit__(exc_type, exc_value, tb) / # In case the context is reused, create a new exit stack. / self._exit_stack = ExitStack() / finally:",
+   "original": "finally: / exit_result = self._exit_stack.__exit__(exc_type, exc_value, tb) / # In case the context is reused, create a new exit stack. / self._exit_stack = ExitStack()",
+   "path": "src/click/core.py",
+   "source_file": "s008.py",
+   "source_sha256": "902998ff57be0982b02cacc96eaf8822f7c8e1e3c8ee6a30c2117653051a3054",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "0a2777371e7cd214818690264a58f8aaf268a299d84b877c36bad10ae2333b39",
+     "triage_b": "491d185219e16a56ef0cdf3a872ddf8293ab75944b644f8bc128cd9795976080"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "The mutant runs the exit stack, and so the call_on_close callbacks, before the success/error callbacks, which violates R4. A context with both a call_on_close callback and a call_on_success callback registered will log 'close' before 'success' instead of 'success' before 'close'."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant runs the exit stack (which holds `call_on_close` callbacks) before the success/error callbacks, violating R4's ordering. For `ctx.call_on_close(lambda: log.append('close'))`, then `ctx.call_on_success(lambda: log.append('success'))`, then `with ctx: pass`, the original gives `['success', 'close']` and the mutant gives `['close', 'success']`."
+     }
+    }
+   }
+  }
+ ],
+ "provenance": {
+  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "generated_by": "live",
+  "package": "context-call-on-success-and-call-on-error",
+  "package_sha256": "9bc536c9ffbbacebd7655c9e077b6edab55c296a15841b0486e83c822f318138"
+ },
+ "runner": "live"
+}

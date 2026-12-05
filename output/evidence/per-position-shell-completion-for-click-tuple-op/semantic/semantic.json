@@ -1,0 +1,254 @@
+{
+ "cache_key": "9e91686f197cd443227ba6b29cee51b6f54b26bd868d93fc2ea70e67bebd0844",
+ "discarded": [],
+ "mutants": [
+  {
+   "description": "Tuple completion accepts index == len(types), so it raises IndexError once all values are given",
+   "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1319,7 +1319,7 @@\n         :param incomplete: Value being completed. May be empty.\n         :param index: Zero-based position of the value being completed.\n         \"\"\"\n-        if not 0 <= index < len(self.types):\n+        if not 0 <= index <= len(self.types):\n             return []\n \n         return self.types[index].shell_complete(ctx, param, incomplete)\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s001",
+   "line": 1322,
+   "mutated": "if not 0 <= index <= len(self.types):",
+   "original": "if not 0 <= index < len(self.types):",
+   "path": "src/click/types.py",
+   "source_file": "s001.py",
+   "source_sha256": "6b3615fe892d102c8f12a2ec855a45f9dff32d1719861e57b15ff83b6c59f85c",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "6c02dfec4eb27406dfe2492066cd5026414ff74b8b7d2668e1a351db6952d92c",
+     "triage_b": "771be90d3e68393b2d8d3aa184c15cad7fcfe068a0328445f3479456cb20b620"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": true,
+      "reason": "The mutant only differs when `Tuple.shell_complete` is called with index == len(types), where it would raise IndexError. I could not see the caller, but through `get_completions` I believe that call is unreachable, because a fully supplied Tuple option or argument is not treated as incomplete. This is inferred from how click detects incomplete options and arguments, not confirmed from the implementation."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "With the mutant, a Tuple completion at index == len(types) (e.g. `get_completions(['--pair', 'a', 'x'], '')`, where the next value is at position 2 of a 2-element Tuple) reaches `self.types[index]` and raises IndexError, whereas the original returns `[]`; R3 requires that this case never raises."
+     }
+    }
+   }
+  },
+  {
+   "description": "The incomplete text is dropped when delegating to the sub-type, so filtering is lost",
+   "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1322,7 +1322,7 @@\n         if not 0 <= index < len(self.types):\n             return []\n \n-        return self.types[index].shell_complete(ctx, param, incomplete)\n+        return self.types[index].shell_complete(ctx, param, \"\")\n \n     def shell_complete(\n         self, ctx: Context, param: Parameter, incomplete: str\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s002",
+   "line": 1325,
+   "mutated": "return self.types[index].shell_complete(ctx, param, \"\")",
+   "original": "return self.types[index].shell_complete(ctx, param, incomplete)",
+   "path": "src/click/types.py",
+   "source_file": "s002.py",
+   "source_sha256": "db5eaa541357837c4a8bc60e28bc796b8278b814d414067fe2646b0b48b38f16",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "9ad371904c541699080fd74b0a0d827fcd9b688160b07313581ea83dca1e35cf",
+     "triage_b": "e5c7a12804dd4fecc382fc53a41f0016ea7f55f6eac2f8f7c5343ec0f65ac1e6"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "The mutant passes \"\" instead of the incomplete text to the sub-type, so get_completions(['--pair','a'], 'y') returns both x and y instead of only y (likewise ['--pair'], 'a' returns a and b)."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant passes an empty string instead of `incomplete` to the sub-type, so `get_completions(['--pair', 'a'], 'y')` returns `x` and `y` under the mutant but only `y` in the original (R2 requires the incomplete text to be passed through)."
+     }
+    }
+   }
+  },
+  {
+   "description": "Direct Tuple.shell_complete uses the second sub-type instead of the first",
+   "diff": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1335,7 +1335,7 @@\n         :param param: The parameter that is requesting completion.\n         :param incomplete: Value being completed. May be empty.\n         \"\"\"\n-        return self._shell_complete_at(ctx, param, incomplete, 0)\n+        return self._shell_complete_at(ctx, param, incomplete, 1)\n \n \n def _guess_type(\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s003",
+   "line": 1338,
+   "mutated": "return self._shell_complete_at(ctx, param, incomplete, 1)",
+   "original": "return self._shell_complete_at(ctx, param, incomplete, 0)",
+   "path": "src/click/types.py",
+   "source_file": "s003.py",
+   "source_sha256": "9ce7d503a53a467fed9ebae466b7cd31b0995792ea4ad7a50410daad67960d1e",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "013c14649af57d3641bb90940729724350a8d8aed0c724816f1da2627dcfef9c",
+     "triage_b": "2dac029dd3d5f49cd6a6163bf2e9fb57eb9cf39c5e747a0370abec0ba6d65397"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "I could only see the diff, not the rest of the implementation, so this is an inference: the mutant makes `Tuple.shell_complete` start at sub-type index 1 instead of 0, so a direct call such as `Tuple([Choice(['a','b']), Choice(['x','y'])]).shell_complete(ctx, param, '')` returns `x`,`y` instead of `a`,`b`."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "With the mutation, `Tuple.shell_complete` starts delegation at sub-type index 1, so `get_completions(['--pair'], '')` would offer the second sub-type's values `x` and `y` instead of the first sub-type's `a` and `b` required by R1."
+     }
+    }
+   }
+  },
+  {
+   "description": "Option value counter starts at 1, so the position is off by one",
+   "diff": "--- a/src/click/shell_completion.py\n+++ b/src/click/shell_completion.py\n@@ -396,7 +396,7 @@\n \n         if kind == \"option\":\n             # Values given since the option name.\n-            given = 0\n+            given = 1\n \n             for arg in reversed(args):\n                 if _start_of_option(ctx, arg):\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s004",
+   "line": 399,
+   "mutated": "given = 1",
+   "original": "given = 0",
+   "path": "src/click/shell_completion.py",
+   "source_file": "s004.py",
+   "source_sha256": "bc171fdce3d540cda55013baec8217040a801e14197a121625e8a184ec71205d",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "811f83ecc5a582ad781aba971c4ff7b6c363cead23feee8d133304b74140516f",
+     "triage_b": "2fb83e21c06da9874877d0029b42730618f9a0886d33c6aa6865dbf425757b66"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": true,
+      "reason": "I could not see the surrounding code, so this is an inference: a start value of 1 instead of 0 for a position counter would make `get_completions(['--pair'], '')` return `x`,`y` instead of `a`,`b`, and the mutant passed every test, which suggests `given` is overwritten or unused before it matters."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "With args `['--pair']` and incomplete `''`, the loop breaks immediately on the option name, so `given` should stay 0 and the first sub-type (returning `a` and `b`) should be used; the mutant starts at 1 and delegates to the second sub-type, returning `x` and `y` instead."
+     }
+    }
+   }
+  },
+  {
+   "description": "Counting stops at the first non-option arg instead of the option name (inverted condition)",
+   "diff": "--- a/src/click/shell_completion.py\n+++ b/src/click/shell_completion.py\n@@ -399,7 +399,7 @@\n             given = 0\n \n             for arg in reversed(args):\n-                if _start_of_option(ctx, arg):\n+                if not _start_of_option(ctx, arg):\n                     break\n \n                 given += 1\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s005",
+   "line": 402,
+   "mutated": "if not _start_of_option(ctx, arg):",
+   "original": "if _start_of_option(ctx, arg):",
+   "path": "src/click/shell_completion.py",
+   "source_file": "s005.py",
+   "source_sha256": "23e39513ece3632ba4f54c9fe71ef952769fcff6a6e8299d4d12d457c1d7cd0c",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "451b7531dd6b87204c22de5414339ec072c2c31f176371585a1ddfdf6f062c75",
+     "triage_b": "c72490ac6e8c968e45ed076f93f3b0cd958fd319f40b6195e6424617d42883b3"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "The mutant inverts the loop's break condition. I could not see the surrounding implementation, so this is inferred from the diff alone. For `get_completions(['--pair', 'a'], '')` the original counts one supplied value and completes `x`/`y`. The mutant breaks at `'a'` (not an option start), counts zero values and completes `a`/`b`. Likewise `get_completions(['--pair'], '')` is miscounted as one value given, so the mutant offers the second sub-type's `x`/`y` instead of `a`/`b`."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "With args ['--pair', 'a'] and incomplete '', the original loop counts the trailing 'a' as given (given=1) before hitting the option, while the mutant breaks immediately on 'a' (given=0), so the second value would be completed with the first sub-type's choices (a/b) instead of x/y, which R2 requires."
+     }
+    }
+   }
+  },
+  {
+   "description": "Preceding single-value arguments are not counted as consumed, only those with nargs > 1",
+   "diff": "--- a/src/click/shell_completion.py\n+++ b/src/click/shell_completion.py\n@@ -410,7 +410,7 @@\n                 if param is obj:\n                     break\n \n-                if param.param_type_name == \"argument\" and param.nargs > 0:\n+                if param.param_type_name == \"argument\" and param.nargs > 1:\n                     consumed += param.nargs\n \n             given = max(len(ctx.args) - consumed, 0)\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s006",
+   "line": 413,
+   "mutated": "if param.param_type_name == \"argument\" and param.nargs > 1:",
+   "original": "if param.param_type_name == \"argument\" and param.nargs > 0:",
+   "path": "src/click/shell_completion.py",
+   "source_file": "s006.py",
+   "source_sha256": "84c6f72ee874b9204a61616dae5311230a3bfc4a1071e52d8b9324b43e478f2d",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "8642a72517b8029fe74aa23740fc6636eb575fe89be87a71b023e8213bdd642c",
+     "triage_b": "f1e8d7ee6f1efb0de0242417f553a2c80ab3d3c6ebd8beeeccec3cbc0273d443"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "A single-value argument (nargs=1) declared before a Tuple argument is no longer counted as consumed, so the position is off by one: with `@click.argument('name')` then the `--pair` Tuple argument, `get_completions(['foo'], '')` should give `a`,`b` but the mutant gives `x`,`y`. This rests on my reading of the surrounding code, which was not shown."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant stops counting single-value (nargs=1) arguments as consumed, so with `@click.argument('first')` followed by `@click.argument('pair', type=click.Tuple([Choice(['a','b']), Choice(['x','y'])]))`, `get_completions(['v'], '')` returns `a` and `b` in the original but `x` and `y` in the mutant."
+     }
+    }
+   }
+  },
+  {
+   "description": "Argument position ignores values consumed by earlier arguments",
+   "diff": "--- a/src/click/shell_completion.py\n+++ b/src/click/shell_completion.py\n@@ -413,7 +413,7 @@\n                 if param.param_type_name == \"argument\" and param.nargs > 0:\n                     consumed += param.nargs\n \n-            given = max(len(ctx.args) - consumed, 0)\n+            given = max(len(ctx.args), 0)\n         else:\n             return None\n \n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s007",
+   "line": 416,
+   "mutated": "given = max(len(ctx.args), 0)",
+   "original": "given = max(len(ctx.args) - consumed, 0)",
+   "path": "src/click/shell_completion.py",
+   "source_file": "s007.py",
+   "source_sha256": "9237cb10b4b3c08cbc8d3775775b38bab39cf4ace10b89be2bdbf3d782cbc591",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "9c0cc36282c05d56e45bd663eb0f7f70d7cc9140a447f2e8d23c9181fa16b222",
+     "triage_b": "3e923c8fd19b68ad042405b1e8b6db621cb2fe2b26fa20ccda31b1833706f724"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "The mutant stops subtracting the values already consumed by earlier arguments, so a Tuple argument that follows another argument is completed at the wrong position; I inferred this from the diff without seeing the full function. For example, with `@click.argument('name')` followed by a Tuple argument `pair` of two Choices, `get_completions(['n'], '')` should offer the first sub-type's values (`a`, `b`), but the mutant offers the second sub-type's values (`x`, `y`)."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "With a preceding positional argument, e.g. `@click.argument('x')` followed by `@click.argument('pair', type=click.Tuple([Choice(['a','b']), Choice(['x','y'])]))`, `get_completions(['a'], '')` should return `x` and `y` (the first value was consumed by `x`), but the mutant counts `'a'` toward the Tuple, so the completion position shifts and the result differs."
+     }
+    }
+   }
+  },
+  {
+   "description": "A custom shell_complete callback no longer takes precedence over Tuple completion",
+   "diff": "--- a/src/click/shell_completion.py\n+++ b/src/click/shell_completion.py\n@@ -386,10 +386,7 @@\n \n         param_type = getattr(obj, \"type\", None)\n \n-        if (\n-            not isinstance(param_type, Tuple)\n-            or getattr(obj, \"_custom_shell_complete\", None) is not None\n-        ):\n+        if not isinstance(param_type, Tuple):\n             return None\n \n         kind = getattr(obj, \"param_type_name\", None)\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s008",
+   "line": 389,
+   "mutated": "if not isinstance(param_type, Tuple):",
+   "original": "if ( / not isinstance(param_type, Tuple) / or getattr(obj, \"_custom_shell_complete\", None) is not None / ):",
+   "path": "src/click/shell_completion.py",
+   "source_file": "s008.py",
+   "source_sha256": "8b4d94d3c63e376e31a768e2bd59e76c39a58aa1a0884f1f874efcbc486058bd",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "2c6645c2b739b0eebda7467d6e2d9ec853dc3fd167369283a8741f4d1aa24d93",
+     "triage_b": "5cb675e7b53783722bc26a70f99e8851cd32d0d0fa55744a50477718198b02fb"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "The mutant drops the `_custom_shell_complete` check, so a Tuple option or argument with an explicit `shell_complete` callback now gets the sub-type's completions instead of the callback's; for example, a callback returning `z` on `--pair` would make `get_completions(['--pair'], '')` return `a` and `b`, which violates R5. This assumes the helper's non-None result is used directly by `get_completions`, as the diff suggests, though the full code is not visible."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant drops the check that defers to an explicit callback, so for an option like `click.Option(['--pair'], type=click.Tuple([click.Choice(['a','b']), click.Choice(['x','y'])]), shell_complete=lambda ctx, p, inc: [CompletionItem('custom')])`, `get_completions(['--pair'], '')` returns `custom` in the original but the sub-type values `a` and `b` in the mutant, violating R5."
+     }
+    }
+   }
+  }
+ ],
+ "provenance": {
+  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "generated_by": "live",
+  "package": "per-position-shell-completion-for-click-tuple-op",
+  "package_sha256": "9653b18d086cb2d39adae48b55be1faddb05d27401e3abbf714c715e931e6f51"
+ },
+ "runner": "live"
+}

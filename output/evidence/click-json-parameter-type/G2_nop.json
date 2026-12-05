@@ -1,0 +1,269 @@
+{
+ "agent": "nop",
+ "collection_errors": [],
+ "exception": null,
+ "fail_to_pass": {
+  "tests/test_factory_json_type.py::test_r1_argument_parses_sequence": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: JSON",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_json_type.py::test_r1_convert_str_uses_json_loads": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: JSON",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_json_type.py::test_r1_instance_and_exports": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: JSON",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_json_type.py::test_r1_option_parses_object": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: JSON",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_json_type.py::test_r1_r3_r4_property_roundtrip_and_schema": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: JSON",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_json_type.py::test_r2_cli_message_and_exit_code": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: JSON",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_json_type.py::test_r2_cli_message_second_case": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: JSON",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_json_type.py::test_r2_convert_raises_bad_parameter_with_position[empty]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: JSON",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_json_type.py::test_r2_convert_raises_bad_parameter_with_position[missing-value]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: JSON",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_json_type.py::test_r2_convert_raises_bad_parameter_with_position[multiline]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: JSON",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_json_type.py::test_r2_convert_raises_bad_parameter_with_position[unclosed-list]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: JSON",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_json_type.py::test_r2_convert_raises_bad_parameter_with_position[unquoted]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: JSON",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_json_type.py::test_r2_property_truncated_documents_report_decoder_position": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: JSON",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_json_type.py::test_r3_call_leaves_original_unchanged": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: JSON",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_json_type.py::test_r3_cli_schema_failure": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: JSON",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_json_type.py::test_r3_cli_schema_success": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: JSON",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_json_type.py::test_r3_no_schema_accepts_any_value[float]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: JSON",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_json_type.py::test_r3_no_schema_accepts_any_value[int]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: JSON",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_json_type.py::test_r3_no_schema_accepts_any_value[no]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: JSON",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_json_type.py::test_r3_no_schema_accepts_any_value[nothing]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: JSON",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_json_type.py::test_r3_no_schema_accepts_any_value[sequence]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: JSON",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_json_type.py::test_r3_no_schema_accepts_any_value[text]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: JSON",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_json_type.py::test_r3_no_schema_accepts_any_value[yes]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: JSON",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_json_type.py::test_r3_schema_keyword_and_match_returned_unchanged": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: JSON",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_json_type.py::test_r3_schema_mismatch_names_type": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: JSON",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_json_type.py::test_r3_schema_tuple_of_types": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: JSON",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_json_type.py::test_r4_bytes_are_parsed": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: JSON",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_json_type.py::test_r4_mapping_identity_preserved": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: JSON",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_json_type.py::test_r4_non_string_not_parsed": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: JSON",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_json_type.py::test_r4_non_string_passes_through[bool]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: JSON",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_json_type.py::test_r4_non_string_passes_through[float]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: JSON",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_json_type.py::test_r4_non_string_passes_through[int]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: JSON",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_json_type.py::test_r4_non_string_passes_through[mapping]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: JSON",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_json_type.py::test_r4_non_string_passes_through[nested]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: JSON",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_json_type.py::test_r4_non_string_passes_through[sequence]": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: JSON",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_json_type.py::test_r4_schema_applies_to_parsed_values": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: JSON",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_json_type.py::test_r5_get_metavar_value": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: JSON",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_json_type.py::test_r5_help_metavar_for_configured_type": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: JSON",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_json_type.py::test_r5_help_shows_metavar": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: JSON",
+   "outcome": "failed",
+   "type": "AttributeError"
+  },
+  "tests/test_factory_json_type.py::test_r5_to_info_dict": {
+   "kind": "missing_symbol",
+   "message": "AttributeError: JSON",
+   "outcome": "failed",
+   "type": "AttributeError"
+  }
+ },
+ "fail_to_pass_counts": {
+  "failed:missing_symbol": 40
+ },
+ "harbor_exit_code": 0,
+ "junit_found": true,
+ "label": "G2 nop",
+ "pass_to_pass_counts": {
+  "passed": 2379
+ },
+ "pass_to_pass_not_passed": {},
+ "provenance": {
+  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "generated_by": "live",
+  "package": "click-json-parameter-type",
+  "package_sha256": "2d0f031ae2386f8d885c21371f4a9946565a541840c35406daad34b01b9819b4"
+ },
+ "reported_ids_sha256": "5f61d7c3b1117ecdfe1825347bb60cedf2bb7f0f9e562682d8915b8e6bd88c2d",
+ "reward": 0.0,
+ "reward_consistent": true,
+ "reward_recomputed": 0.0,
+ "task": "click-json-parameter-type"
+}

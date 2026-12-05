@@ -1,0 +1,299 @@
+{
+ "agent": "nop",
+ "collection_errors": [],
+ "exception": null,
+ "fail_to_pass": {
+  "tests/test_factory_echo_indent.py::test_r1_err_with_indent": {
+   "kind": "exception",
+   "message": "TypeError: echo() got an unexpected keyword argument 'indent'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_echo_indent.py::test_r1_explicit_default_indent_bytes_do_not_raise[empty-str]": {
+   "kind": "exception",
+   "message": "TypeError: echo() got an unexpected keyword argument 'indent'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_echo_indent.py::test_r1_explicit_default_indent_bytes_do_not_raise[zero]": {
+   "kind": "exception",
+   "message": "TypeError: echo() got an unexpected keyword argument 'indent'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_echo_indent.py::test_r1_explicit_default_indent_none_message[empty-str]": {
+   "kind": "exception",
+   "message": "TypeError: echo() got an unexpected keyword argument 'indent'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_echo_indent.py::test_r1_explicit_default_indent_none_message[zero]": {
+   "kind": "exception",
+   "message": "TypeError: echo() got an unexpected keyword argument 'indent'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_echo_indent.py::test_r1_explicit_default_indent_str_unchanged[empty-str]": {
+   "kind": "exception",
+   "message": "TypeError: echo() got an unexpected keyword argument 'indent'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_echo_indent.py::test_r1_explicit_default_indent_str_unchanged[zero]": {
+   "kind": "exception",
+   "message": "TypeError: echo() got an unexpected keyword argument 'indent'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_echo_indent.py::test_r1_flushes_with_indent": {
+   "kind": "exception",
+   "message": "TypeError: echo() got an unexpected keyword argument 'indent'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_echo_indent.py::test_r1_indent_zero_int_adds_nothing": {
+   "kind": "exception",
+   "message": "TypeError: echo() got an unexpected keyword argument 'indent'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_echo_indent.py::test_r1_int_indent_prefixes_spaces[single-line]": {
+   "kind": "exception",
+   "message": "TypeError: echo() got an unexpected keyword argument 'indent'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_echo_indent.py::test_r1_int_indent_prefixes_spaces[three-lines-one-space]": {
+   "kind": "exception",
+   "message": "TypeError: echo() got an unexpected keyword argument 'indent'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_echo_indent.py::test_r1_int_indent_prefixes_spaces[two-lines]": {
+   "kind": "exception",
+   "message": "TypeError: echo() got an unexpected keyword argument 'indent'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_echo_indent.py::test_r1_int_indent_with_nl_false": {
+   "kind": "exception",
+   "message": "TypeError: echo() got an unexpected keyword argument 'indent'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_echo_indent.py::test_r1_property_random_messages_match_reference": {
+   "kind": "exception",
+   "message": "TypeError: echo() got an unexpected keyword argument 'indent'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_echo_indent.py::test_r2_str_indent_is_verbatim_prefix[hashes]": {
+   "kind": "exception",
+   "message": "TypeError: echo() got an unexpected keyword argument 'indent'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_echo_indent.py::test_r2_str_indent_is_verbatim_prefix[no-space]": {
+   "kind": "exception",
+   "message": "TypeError: echo() got an unexpected keyword argument 'indent'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_echo_indent.py::test_r2_str_indent_is_verbatim_prefix[tab]": {
+   "kind": "exception",
+   "message": "TypeError: echo() got an unexpected keyword argument 'indent'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_echo_indent.py::test_r2_str_indent_with_nl_false": {
+   "kind": "exception",
+   "message": "TypeError: echo() got an unexpected keyword argument 'indent'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_echo_indent.py::test_r3_empty_lines_stay_empty[leading-blank]": {
+   "kind": "exception",
+   "message": "TypeError: echo() got an unexpected keyword argument 'indent'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_echo_indent.py::test_r3_empty_lines_stay_empty[str-prefix]": {
+   "kind": "exception",
+   "message": "TypeError: echo() got an unexpected keyword argument 'indent'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_echo_indent.py::test_r3_empty_lines_stay_empty[trailing-newline]": {
+   "kind": "exception",
+   "message": "TypeError: echo() got an unexpected keyword argument 'indent'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_echo_indent.py::test_r3_empty_lines_stay_empty[two-blank-lines]": {
+   "kind": "exception",
+   "message": "TypeError: echo() got an unexpected keyword argument 'indent'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_echo_indent.py::test_r3_empty_message_yields_bare_newline": {
+   "kind": "exception",
+   "message": "TypeError: echo() got an unexpected keyword argument 'indent'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_echo_indent.py::test_r3_no_trailing_whitespace_only_line": {
+   "kind": "exception",
+   "message": "TypeError: echo() got an unexpected keyword argument 'indent'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_echo_indent.py::test_r4_non_str_converted_then_indented[float-object]": {
+   "kind": "exception",
+   "message": "TypeError: echo() got an unexpected keyword argument 'indent'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_echo_indent.py::test_r4_non_str_converted_then_indented[integer-object]": {
+   "kind": "exception",
+   "message": "TypeError: echo() got an unexpected keyword argument 'indent'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_echo_indent.py::test_r4_non_str_converted_then_indented[list-object]": {
+   "kind": "exception",
+   "message": "TypeError: echo() got an unexpected keyword argument 'indent'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_echo_indent.py::test_r4_non_str_converted_then_indented[multiline-object]": {
+   "kind": "exception",
+   "message": "TypeError: echo() got an unexpected keyword argument 'indent'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_echo_indent.py::test_r4_non_str_nl_false": {
+   "kind": "exception",
+   "message": "TypeError: echo() got an unexpected keyword argument 'indent'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_echo_indent.py::test_r5_bytes_with_indent_raises[bytearray-number]": {
+   "kind": "exception",
+   "message": "TypeError: echo() got an unexpected keyword argument 'indent'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_echo_indent.py::test_r5_bytes_with_indent_raises[bytearray-text]": {
+   "kind": "exception",
+   "message": "TypeError: echo() got an unexpected keyword argument 'indent'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_echo_indent.py::test_r5_bytes_with_indent_raises[bytes-number]": {
+   "kind": "exception",
+   "message": "TypeError: echo() got an unexpected keyword argument 'indent'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_echo_indent.py::test_r5_bytes_with_indent_raises[bytes-text]": {
+   "kind": "exception",
+   "message": "TypeError: echo() got an unexpected keyword argument 'indent'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_echo_indent.py::test_r5_nothing_written_to_binary_stream": {
+   "kind": "exception",
+   "message": "TypeError: echo() got an unexpected keyword argument 'indent'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_echo_indent.py::test_r5_secho_bytes_with_indent_raises": {
+   "kind": "exception",
+   "message": "TypeError: style() got an unexpected keyword argument 'indent'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_echo_indent.py::test_r6_secho_accepts_int_indent": {
+   "kind": "exception",
+   "message": "TypeError: style() got an unexpected keyword argument 'indent'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_echo_indent.py::test_r6_secho_explicit_default_indent_unchanged": {
+   "kind": "exception",
+   "message": "TypeError: style() got an unexpected keyword argument 'indent'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_echo_indent.py::test_r6_secho_indent_not_passed_to_style": {
+   "kind": "exception",
+   "message": "TypeError: test_r6_secho_indent_not_passed_to_style.<locals>.spy() got an unexpected keyword argument 'indent'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_echo_indent.py::test_r6_secho_nl_false": {
+   "kind": "exception",
+   "message": "TypeError: style() got an unexpected keyword argument 'indent'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_echo_indent.py::test_r6_secho_str_indent_with_style": {
+   "kind": "exception",
+   "message": "TypeError: style() got an unexpected keyword argument 'indent'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_echo_indent.py::test_r6_secho_style_stripped_still_indented": {
+   "kind": "exception",
+   "message": "TypeError: style() got an unexpected keyword argument 'indent'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_echo_indent.py::test_r7_blank_line_between_styled_lines": {
+   "kind": "exception",
+   "message": "TypeError: echo() got an unexpected keyword argument 'indent'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_echo_indent.py::test_r7_escape_sequences_preserved_with_color_true": {
+   "kind": "exception",
+   "message": "TypeError: echo() got an unexpected keyword argument 'indent'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_echo_indent.py::test_r7_str_indent_color_true_not_split": {
+   "kind": "exception",
+   "message": "TypeError: echo() got an unexpected keyword argument 'indent'",
+   "outcome": "failed",
+   "type": "TypeError"
+  },
+  "tests/test_factory_echo_indent.py::test_r7_stripping_applies_and_indent_correct": {
+   "kind": "exception",
+   "message": "TypeError: echo() got an unexpected keyword argument 'indent'",
+   "outcome": "failed",
+   "type": "TypeError"
+  }
+ },
+ "fail_to_pass_counts": {
+  "failed:exception": 45
+ },
+ "harbor_exit_code": 0,
+ "junit_found": true,
+ "label": "G2 nop",
+ "pass_to_pass_counts": {
+  "passed": 2381
+ },
+ "pass_to_pass_not_passed": {},
+ "provenance": {
+  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "generated_by": "live",
+  "package": "echo-indent-option",
+  "package_sha256": "8b2fcbb937aeeac09218892a46bf7bd10e76e76c88b9c255ea14e1dbb0362d9d"
+ },
+ "reported_ids_sha256": "8a1579bca831751722e9bd29e822dff833cc5a9577873b2bf8374da3d36f62d9",
+ "reward": 0.0,
+ "reward_consistent": true,
+ "reward_recomputed": 0.0,
+ "task": "echo-indent-option"
+}

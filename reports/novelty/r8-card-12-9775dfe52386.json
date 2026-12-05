@@ -1,0 +1,68 @@
+{
+ "card_id": "r8-card-12",
+ "new_names": [
+  "create",
+  "mode"
+ ],
+ "hits": {
+  "base": {
+   "mode": [
+    "docs/standalone-apps-nuitka.md:118: $ python -m nuitka --mode=onefile --output-dir=dist --output-filename=hello-cli --remove-output src/hello_cli",
+    "docs/standalone-apps-nuitka.md:123: - ``--mode=onefile``: produce one self-contained executable file.",
+    "docs/standalone-apps-nuitka.md:124: ``--mode=standalone`` produces a folder with the executable and the",
+    "examples/imagepipe/imagepipe.py:282: if to_paste.mode == \"RGBA\" or \"transparency\" in to_paste.info:",
+    "src/click/_compat.py:363: mode: str,"
+   ]
+  },
+  "main": {
+   "mode": [
+    "docs/standalone-apps-nuitka.md:118: $ python -m nuitka --mode=onefile --output-dir=dist --output-filename=hello-cli --remove-output src/hello_cli",
+    "docs/standalone-apps-nuitka.md:123: - ``--mode=onefile``: produce one self-contained executable file.",
+    "docs/standalone-apps-nuitka.md:124: ``--mode=standalone`` produces a folder with the executable and the",
+    "examples/imagepipe/imagepipe.py:282: if to_paste.mode == \"RGBA\" or \"transparency\" in to_paste.info:",
+    "src/click/_compat.py:363: mode: str,"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "create": [
+    "kdeldycke/click-extra/click_extra/_utils.py:204: Like `patch.object` without `create=True`, the attribute must already",
+    "kdeldycke/click-extra/tests/sphinx/conftest.py:74: def create(",
+    "kdeldycke/click-extra/tests/sphinx/conftest.py:196: yield from SphinxAppWrapper.create(request.param, tmp_path)",
+    "kdeldycke/click-extra/tests/sphinx/conftest.py:210: yield from SphinxAppWrapper.create(request.param, tmp_path)",
+    "kdeldycke/click-extra/tests/sphinx/conftest.py:220: :meth:`SphinxAppWrapper.create` with ``enable_exec_directives=False``."
+   ],
+   "mode": [
+    "kdeldycke/click-extra/AGENTS.md:55: - **`[tool.pytest].addopts` carries no coverage flag.** It holds only what applies everywhere (`--durations`, `--import-mode=importlib`), so a local `uv run pyt",
+    "kdeldycke/click-extra/click_extra/accessibility.py:185: \"Accessibility mode: disable colors and render tables in a \"",
+    "kdeldycke/click-extra/click_extra/capture/terminal.py:886: def _erase_line(self, mode: int) -> None:",
+    "kdeldycke/click-extra/click_extra/capture/terminal.py:909: def _erase_display(self, mode: int) -> None:",
+    "kdeldycke/click-extra/click_extra/capture/terminal.py:966: def _clear_tab_stops(self, mode: int) -> None:"
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "get_app_dir(create=True)",
+  "kind": "new",
+  "subsystem": "click.utils.get_app_dir",
+  "behaviour_today": "get_app_dir only computes the path. Callers must os.makedirs it themselves and decide on permissions.",
+  "new_behaviour": "get_app_dir(app_name, create=False, mode=0o700) creates the directory (parents included, exist_ok) when create=True and returns the path. The mode is applied only to a newly created leaf directory, not to existing ones. If the path exists as a file, FileExistsError propagates. The default (create=False) never touches the filesystem.",
+  "demo_command": "XDG_CONFIG_HOME=/tmp/xdgtest python -c \"import click,os;p=click.get_app_dir('demo',create=True);print(p,os.path.isdir(p),oct(os.stat(p).st_mode&0o777))\"",
+  "target_mistake": "Creating the directory even when create=False. chmod-ing an existing directory. Passing mode to makedirs and getting umask-altered permissions. Creating the dir name after force_posix/roaming handling incorrectly.",
+  "touched_symbols": [
+   "click.utils.get_app_dir"
+  ],
+  "id": "r8-card-12"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r8-card-12-9775dfe52386.json"
+}

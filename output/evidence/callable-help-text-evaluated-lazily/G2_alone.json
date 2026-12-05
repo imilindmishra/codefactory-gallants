@@ -1,0 +1,330 @@
+{
+ "provenance": {
+  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "generated_by": "live",
+  "package": "callable-help-text-evaluated-lazily",
+  "package_sha256": "e26716c9e11cf1c339545b117ac4f176c360c2298fb24e7870d3142ca57a0541"
+ },
+ "tests": {
+  "tests/test_factory_callable_help.py::test_r1_called_once_per_get_help_record": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'function' object has no attribute 'expandtabs'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_callable_help.py::test_r1_not_called_by_decorator": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'function' object has no attribute 'expandtabs'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_callable_help.py::test_r1_not_called_on_construction": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'function' object has no attribute 'expandtabs'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_callable_help.py::test_r1_not_called_on_construction_when_deprecated": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'function' object has no attribute 'expandtabs'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_callable_help.py::test_r1_two_help_invocations_show_each_value": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'function' object has no attribute 'expandtabs'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_callable_help.py::test_r2_none_result_gives_empty_description": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'function' object has no attribute 'expandtabs'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_callable_help.py::test_r2_none_result_in_help_output_has_no_none_text": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'function' object has no attribute 'expandtabs'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_callable_help.py::test_r2_none_result_with_extras_only_shows_extras": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'function' object has no attribute 'expandtabs'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_callable_help.py::test_r3_default_suffix": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'function' object has no attribute 'expandtabs'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_callable_help.py::test_r3_default_suffix_with_other_text": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'function' object has no attribute 'expandtabs'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_callable_help.py::test_r3_envvar_suffix": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'function' object has no attribute 'expandtabs'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_callable_help.py::test_r3_property_matches_plain_string": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'function' object has no attribute 'expandtabs'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_callable_help.py::test_r3_range_suffix": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'function' object has no attribute 'expandtabs'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_callable_help.py::test_r3_required_suffix": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'function' object has no attribute 'expandtabs'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_callable_help.py::test_r4_deprecated_label_appended[flag]": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'function' object has no attribute 'expandtabs'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_callable_help.py::test_r4_deprecated_label_appended[msg]": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'function' object has no attribute 'expandtabs'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_callable_help.py::test_r4_deprecated_message_text": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'function' object has no attribute 'expandtabs'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_callable_help.py::test_r4_deprecated_with_extras": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'function' object has no attribute 'expandtabs'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_callable_help.py::test_r4_none_result_label_alone": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'function' object has no attribute 'expandtabs'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_callable_help.py::test_r5_argument_info_dict": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'function' object has no attribute 'expandtabs'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_callable_help.py::test_r5_argument_info_dict_none": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'function' object has no attribute 'expandtabs'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_callable_help.py::test_r5_option_info_dict_deprecated_label": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'function' object has no attribute 'expandtabs'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_callable_help.py::test_r5_option_info_dict_invoked_each_call": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'function' object has no attribute 'expandtabs'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_callable_help.py::test_r5_option_info_dict_none": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'function' object has no attribute 'expandtabs'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_callable_help.py::test_r5_option_info_dict_reports_current_value": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'function' object has no attribute 'expandtabs'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_callable_help.py::test_r6_argument_get_help_record_calls_each_time": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'function' object has no attribute 'expandtabs'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_callable_help.py::test_r6_argument_in_help_output": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'function' object has no attribute 'expandtabs'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_callable_help.py::test_r6_argument_none_gives_empty_text": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'function' object has no attribute 'expandtabs'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  },
+  "tests/test_factory_callable_help.py::test_r6_argument_not_called_at_construction": {
+   "nop": {
+    "kind": "missing_symbol",
+    "message": "AttributeError: 'function' object has no attribute 'expandtabs'",
+    "outcome": "failed",
+    "type": "AttributeError"
+   },
+   "oracle": {
+    "outcome": "passed"
+   }
+  }
+ }
+}

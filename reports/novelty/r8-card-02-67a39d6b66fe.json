@@ -1,0 +1,37 @@
+{
+ "card_id": "r8-card-02",
+ "new_names": [],
+ "hits": {
+  "base": {},
+  "main": {},
+  "pulls": {},
+  "third": {}
+ },
+ "verdict": "unverified",
+ "rejected": false,
+ "rank": 1,
+ "card": {
+  "title": "Per-position shell completion for click.Tuple options",
+  "kind": "change",
+  "subsystem": "click.types.Tuple",
+  "behaviour_today": "For an option such as `--pair` with type=click.Tuple([click.Choice(['a','b']), click.Choice(['x','y'])]), completion offers nothing, because Tuple inherits ParamType.shell_complete, which returns [].",
+  "new_behaviour": "While the option's values are being completed, completion is delegated to the sub-type at the position of the value being typed. After `--pair a ` the Tuple completes using the second sub-type (x, y). After `--pair ` it completes using the first. Once all values are supplied, no further values are offered. The same applies to Arguments with a Tuple type.",
+  "demo_command": "python -c \"import click\nfrom click.shell_completion import ShellComplete\n@click.command()\n@click.option('--pair', type=click.Tuple([click.Choice(['a','b']), click.Choice(['x','y'])]))\ndef c(pair): pass\nsc=ShellComplete(c,{},'c','_C_COMPLETE')\nprint([i.value for i in sc.get_completions(['--pair','a'],'')])\"",
+  "target_mistake": "Delegating every position to the first sub-type. Computing the position from the whole args list instead of the values consumed by this option. Forgetting that the option is already complete after N values.",
+  "touched_symbols": [
+   "click.types.Tuple",
+   "click.types.ParamType.shell_complete",
+   "click.core.Parameter.shell_complete",
+   "click.shell_completion.ShellComplete.get_completions"
+  ],
+  "id": "r8-card-02"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r8-card-02-67a39d6b66fe.json"
+}

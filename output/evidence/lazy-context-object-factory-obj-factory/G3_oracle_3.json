@@ -1,0 +1,122 @@
+{
+ "agent": "oracle",
+ "collection_errors": [],
+ "exception": null,
+ "fail_to_pass": {
+  "tests/test_factory_obj_factory.py::test_r1_construction_does_not_call_factory": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_obj_factory.py::test_r1_factory_called_without_arguments": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_obj_factory.py::test_r1_first_read_calls_once_and_returns_result": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_obj_factory.py::test_r1_later_reads_are_cached": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_obj_factory.py::test_r1_none_result_is_cached": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_obj_factory.py::test_r2_ensure_object_uses_factory_result": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_obj_factory.py::test_r2_ensure_object_with_mismatched_type_creates_new": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_obj_factory.py::test_r2_ensure_object_with_none_result_creates_new_once": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_obj_factory.py::test_r2_find_object_triggers_factory_once": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_obj_factory.py::test_r2_find_object_with_none_result_returns_none_once": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_obj_factory.py::test_r2_pass_obj_triggers_factory": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_obj_factory.py::test_r3_child_creation_does_not_call_factory": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_obj_factory.py::test_r3_child_ensure_object_uses_parent_factory_result": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_obj_factory.py::test_r3_child_find_object_triggers_parent_factory_once": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_obj_factory.py::test_r3_child_read_first_shares_object": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_obj_factory.py::test_r3_child_with_own_value_does_not_trigger_parent_factory": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_obj_factory.py::test_r3_grandchild_chain_runs_factory_once": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_obj_factory.py::test_r3_parent_read_first_shares_object": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_obj_factory.py::test_r3_pass_obj_in_chained_subcommands_runs_factory_once": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_obj_factory.py::test_r3_property_random_chain_runs_factory_once[seed1]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_obj_factory.py::test_r3_property_random_chain_runs_factory_once[seed2024]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_obj_factory.py::test_r3_property_random_chain_runs_factory_once[seed7]": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_obj_factory.py::test_r4_given_value_wins_for_find_and_children": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_obj_factory.py::test_r4_given_value_wins_over_factory": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_obj_factory.py::test_r4_property_given_value_always_wins_random": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_obj_factory.py::test_r5_group_help_does_not_call_factory": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_obj_factory.py::test_r5_real_subcommand_calls_factory_once": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_obj_factory.py::test_r5_resilient_parsing_does_not_call_factory": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_obj_factory.py::test_r5_shell_completion_does_not_call_factory": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_obj_factory.py::test_r5_subcommand_help_does_not_call_factory": {
+   "outcome": "passed"
+  },
+  "tests/test_factory_obj_factory.py::test_r5_subcommand_not_using_obj_does_not_call_factory": {
+   "outcome": "passed"
+  }
+ },
+ "fail_to_pass_counts": {
+  "passed": 31
+ },
+ "harbor_exit_code": 0,
+ "junit_found": true,
+ "label": "G3 oracle 3",
+ "pass_to_pass_counts": {
+  "passed": 2376
+ },
+ "pass_to_pass_not_passed": {},
+ "provenance": {
+  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "generated_by": "live",
+  "package": "lazy-context-object-factory-obj-factory",
+  "package_sha256": "06413fa6ebf4a9372cd86e6f53bbd88d90c733ea624397412464759a5692abc8"
+ },
+ "reported_ids_sha256": "655dd9c89e9e44c9daeb2a223c49222fa6ee7746e8cccbf117d0c3924fce11a4",
+ "reward": 1.0,
+ "reward_consistent": true,
+ "reward_recomputed": 1.0,
+ "task": "lazy-context-object-factory-obj-factory"
+}

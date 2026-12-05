@@ -1,0 +1,36 @@
+{
+ "card_id": "r8-card-20",
+ "new_names": [],
+ "hits": {
+  "base": {},
+  "main": {},
+  "pulls": {},
+  "third": {}
+ },
+ "verdict": "unverified",
+ "rejected": false,
+ "rank": 1,
+ "card": {
+  "title": "Result.context exposes the final invocation Context",
+  "kind": "new",
+  "subsystem": "click.testing.Result",
+  "behaviour_today": "Result gives only output, return_value, exit_code and exception. Tests cannot inspect the Context, such as parameter sources or ctx.obj, after the run.",
+  "new_behaviour": "Result.context returns the innermost Context that was created during invoke (for groups, the deepest subcommand context). It is None if the failure occurred before any context was created. It is available even after the context is closed, so ctx.params, ctx.obj and ctx.get_parameter_source() work. Capturing is scoped to a single invoke, so consecutive invocations do not leak contexts. Result.__init__ gains an optional `context` argument.",
+  "demo_command": "python -c \"import click\nfrom click.testing import CliRunner\n@click.command()\n@click.option('--n',default=1)\ndef c(n): pass\nr=CliRunner().invoke(c,['--n','2']);print(r.context.params, r.context.get_parameter_source('n'))\"",
+  "target_mistake": "Returning the outermost context instead of the innermost. Storing it on the runner so a second invoke overwrites the first Result's context. Capturing nothing for standalone_mode exits (Exit raised).",
+  "touched_symbols": [
+   "click.testing.Result.__init__",
+   "click.testing.CliRunner.invoke",
+   "click.testing.Result"
+  ],
+  "id": "r8-card-20"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r8-card-20-129bc13f04e2.json"
+}

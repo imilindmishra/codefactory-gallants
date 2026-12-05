@@ -1,0 +1,254 @@
+{
+ "cache_key": "f564a2e7632a1811feb9b452a2fa732d686cb77e0c619f6f27edb33c583c6453",
+ "discarded": [],
+ "mutants": [
+  {
+   "description": "Hidden required options are listed anyway, because the hidden check is dropped",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1187,11 +1187,7 @@\n \n         if self.usage_required_options:\n             for param in params:\n-                if (\n-                    not isinstance(param, Option)\n-                    or not param.required\n-                    or param.hidden\n-                ):\n+                if not isinstance(param, Option) or not param.required:\n                     continue\n \n                 all_names = [*param.opts, *param.secondary_opts]\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s001",
+   "line": 1190,
+   "mutated": "if not isinstance(param, Option) or not param.required:",
+   "original": "if ( / not isinstance(param, Option) / or not param.required / or param.hidden / ):",
+   "path": "src/click/core.py",
+   "source_file": "s001.py",
+   "source_sha256": "a0f96b8ba3f1e1d5d189bbced49a5b1db4f9a7f0013058a05abac170c3abf0d2",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "ab09c45414eaf54797b05eb1b402518df9be839a36ad0b181c8a1735c530c6c2",
+     "triage_b": "dcde4f2c2af61ff01184ed1694010c70ed1bf3d5d547ecd33ea13212f038ed85"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "The mutant drops the `param.hidden` check, so with `usage_required_options=True` a command with `@click.option('--secret', required=True, hidden=True)` now lists `--secret TEXT` in the usage line, which R5 forbids and the original omits."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant drops the `param.hidden` check, so with `usage_required_options=True` a hidden required option such as `@click.option('--secret', required=True, hidden=True)` is listed in the usage line (`Usage: cli [OPTIONS] --secret TEXT`), whereas the original omits it per R5."
+     }
+    }
+   }
+  },
+  {
+   "description": "Non-required options are listed instead of required ones, because the required check is inverted",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1189,7 +1189,7 @@\n             for param in params:\n                 if (\n                     not isinstance(param, Option)\n-                    or not param.required\n+                    or param.required\n                     or param.hidden\n                 ):\n                     continue\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s002",
+   "line": 1192,
+   "mutated": "or param.required",
+   "original": "or not param.required",
+   "path": "src/click/core.py",
+   "source_file": "s002.py",
+   "source_sha256": "9483aeac1dc1befbdf1399eef7a1ae03cd25c525fe0d71767d0e79e67f6a94a2",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "a5189614bea5a2a9755e0b8ed1d14c570ff1e8567d0302a721aed88e571a44fa",
+     "triage_b": "e90dfc41c8476ca2e0f3af06b0a7f31d89377588d386fe3f3e3995bd5acb6bb1"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "The mutant inverts the filter so required options are skipped and non-required visible options are listed; with usage_required_options=True, `@click.option('--name', required=True)` plus `@click.argument('file')` gives `cli [OPTIONS] FILE` instead of `cli [OPTIONS] --name TEXT FILE`."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "With usage_required_options=True, a command with `@click.option('--name', required=True)` and `@click.argument('file')` renders `Usage: cli [OPTIONS] FILE` under the mutant, but `Usage: cli [OPTIONS] --name TEXT FILE` in the original, because the mutant skips required options and lists non-required ones instead."
+     }
+    }
+   }
+  },
+  {
+   "description": "Option pieces are placed after the argument pieces instead of before them",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1184,6 +1184,9 @@\n         \"\"\"\n         rv = [self.options_metavar] if self.options_metavar else []\n         params = self.get_params(ctx)\n+        arg_pieces = []\n+        for param in params:\n+            arg_pieces.extend(param.get_usage_pieces(ctx))\n \n         if self.usage_required_options:\n             for param in params:\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s003",
+   "line": 1187,
+   "mutated": "arg_pieces = [] / for param in params: / arg_pieces.extend(param.get_usage_pieces(ctx))",
+   "original": "",
+   "path": "src/click/core.py",
+   "source_file": "s003.py",
+   "source_sha256": "34570167fff9a7e1a4fb9c6cc2997f1ae3bd3c66a05462929d83a450ba2db900",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "62c15000bacb79e7ad2a3323dbc3eb28d315de25032f504576c12c6d93fbd0a5",
+     "triage_b": "1951da357ce0441684637dace2747f82cd3d40a5694430502fc0b2190f3d6f14"
+    },
+    "equivalent": true,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": true,
+      "reason": "The added lines only compute an unused `arg_pieces` list by calling `param.get_usage_pieces(ctx)`, which is pure for built-in params, so output and exceptions match the original for every input the instruction allows."
+     },
+     "triage_b": {
+      "equivalent": true,
+      "reason": "The added `arg_pieces` loop only calls `get_usage_pieces`, which has no side effects and is not used afterward, so the returned pieces are unchanged; the only possible difference is which of two already-raising calls fails first in a pathological case."
+     }
+    }
+   }
+  },
+  {
+   "description": "The name falls back to the short opt only when it is the first, using the first declared name rather than the first long name",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1195,9 +1195,7 @@\n                     continue\n \n                 all_names = [*param.opts, *param.secondary_opts]\n-                name = next(\n-                    (n for n in all_names if n.startswith(\"--\")), param.opts[0]\n-                )\n+                name = all_names[0]\n \n                 if param.is_flag or param.count:\n                     rv.append(name)\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s004",
+   "line": 1198,
+   "mutated": "name = all_names[0]",
+   "original": "name = next( / (n for n in all_names if n.startswith(\"--\")), param.opts[0] / )",
+   "path": "src/click/core.py",
+   "source_file": "s004.py",
+   "source_sha256": "f70d0927501f4f460486d0af5ba1b8c8709e1244356f836c38b723ceaa37bf20",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "477bd6cc7363ab6596ca75fd2de8def4a7f1979b73cd970fa01f217a1e3d9fd1",
+     "triage_b": "cd87d56e7ad027dbd96ba1eb36db300ca861e7c2c713fa8ebe6a75f2fae9ef31"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "For a required option declared as `-n/--name` with `usage_required_options=True`, the original prints `--name TEXT` but the mutant prints `-n TEXT`, because `all_names[0]` is the first declared name rather than the first one starting with `--`; this contradicts R3."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "For a required option declared as `-n/--name` with `usage_required_options=True`, the original shows `--name TEXT` (R3) but the mutant takes `all_names[0]`, which is `-n`, so the usage line reads `Usage: cli [OPTIONS] -n TEXT`."
+     }
+    }
+   }
+  },
+  {
+   "description": "Flags still get a metavar appended, because the flag check is dropped",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1199,7 +1199,7 @@\n                     (n for n in all_names if n.startswith(\"--\")), param.opts[0]\n                 )\n \n-                if param.is_flag or param.count:\n+                if param.count:\n                     rv.append(name)\n                 else:\n                     rv.append(f\"{name} {param.make_metavar(ctx)}\")\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s005",
+   "line": 1202,
+   "mutated": "if param.count:",
+   "original": "if param.is_flag or param.count:",
+   "path": "src/click/core.py",
+   "source_file": "s005.py",
+   "source_sha256": "32a4cef3a121d41964f85966a1189f4e4e7e640b64e6277258b1e922de3c973a",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "fe485512359d3db8e3ae32167217a1209d861eab4c6ad6337a1272cba845fd55",
+     "triage_b": "9dd3ff20d151e6397b4e78c6f9f5547a45d01cc889ea0c784a20aff64c6e7d41"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "A required option declared as `--force` with `is_flag=True` and `usage_required_options=True` now renders as `--force BOOLEAN` (the metavar from the boolean type) instead of just `--force`, which violates R4."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "A required boolean flag such as `@click.option('--force', is_flag=True, required=True)` with `usage_required_options=True` now renders as `--force BOOLEAN` instead of the bare `--force` that R4 requires, so the usage line differs from the original."
+     }
+    }
+   }
+  },
+  {
+   "description": "Required count options get a metavar appended, because the count check is dropped",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1199,7 +1199,7 @@\n                     (n for n in all_names if n.startswith(\"--\")), param.opts[0]\n                 )\n \n-                if param.is_flag or param.count:\n+                if param.is_flag:\n                     rv.append(name)\n                 else:\n                     rv.append(f\"{name} {param.make_metavar(ctx)}\")\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s006",
+   "line": 1202,
+   "mutated": "if param.is_flag:",
+   "original": "if param.is_flag or param.count:",
+   "path": "src/click/core.py",
+   "source_file": "s006.py",
+   "source_sha256": "090778bbf01dd8570600e9a52a8f46b5648982d15dd96422dba7f399d8859646",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "b12f0556a20dc411bee1789e6891d902f6546c689a5ebcd12d863ba02afd40c1",
+     "triage_b": "3e0f531db62eef6086cdadb60433db720609b3b89ee69500f2f3251cb02818ea"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "A required count option such as `@click.option('--verbose', count=True, required=True)` has `is_flag` False, so the original prints `--verbose` while the mutant prints `--verbose INTEGER RANGE` in the usage line."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "A required count option, e.g. `@click.option('-v', '--verbose', count=True, required=True)` with `usage_required_options=True`, gets a metavar from `make_metavar` under the mutant (`Usage: cli [OPTIONS] --verbose INTEGER RANGE`-style text) instead of the bare name `--verbose` the original produces, so the usage line differs."
+     }
+    }
+   }
+  },
+  {
+   "description": "The attribute is stored inverted, so the opt-in flag has the opposite effect",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1085,7 +1085,7 @@\n         self.hidden = hidden\n         self.deprecated = deprecated\n         #: list visible required options in the usage line.\n-        self.usage_required_options = usage_required_options\n+        self.usage_required_options = not usage_required_options\n \n     def to_info_dict(self, ctx: Context) -> dict[str, t.Any]:\n         return {\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s007",
+   "line": 1088,
+   "mutated": "self.usage_required_options = not usage_required_options",
+   "original": "self.usage_required_options = usage_required_options",
+   "path": "src/click/core.py",
+   "source_file": "s007.py",
+   "source_sha256": "d75c647f5df3c38dafa40ec88b673c4334729ea5ce480435ac703cff2e0183aa",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "41f0c838c49a5ecd7cae8f79dde6caf371c03ef31958480eee71f444357eda75",
+     "triage_b": "78da3c73b1b304c36cae12ef0bff9f05fab577c903264f0f1f42fb1c83ec0c41"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "The attribute is inverted: `click.Command('x', usage_required_options=True).usage_required_options` is False in the mutant but True in the original, and the default case also flips to True, so required options would show in the usage line when they should not."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "The mutant stores the inverted flag, so `click.Command('cli').usage_required_options` is `True` instead of `False`, and a default command with `@click.option('--name', required=True)` shows `Usage: cli [OPTIONS] --name TEXT` instead of `Usage: cli [OPTIONS]`, violating R6."
+     }
+    }
+   }
+  },
+  {
+   "description": "The options metavar is dropped from the usage line when the feature is enabled",
+   "diff": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1182,7 +1182,11 @@\n         each visible required option, between the options metavar and the\n         arguments.\n         \"\"\"\n-        rv = [self.options_metavar] if self.options_metavar else []\n+        rv = (\n+            [self.options_metavar]\n+            if self.options_metavar and not self.usage_required_options\n+            else []\n+        )\n         params = self.get_params(ctx)\n \n         if self.usage_required_options:\n",
+   "equivalent": null,
+   "family": "semantic",
+   "id": "s008",
+   "line": 1185,
+   "mutated": "rv = ( / [self.options_metavar] / if self.options_metavar and not self.usage_required_options / else [] / )",
+   "original": "rv = [self.options_metavar] if self.options_metavar else []",
+   "path": "src/click/core.py",
+   "source_file": "s008.py",
+   "source_sha256": "d64a60c51889dfa88e2ea441b38b9e584c1d80375fe56078377caba95406e892",
+   "triage": {
+    "cache_keys": {
+     "triage_a": "d7a35ab357dd2b72e421ab55ce7f8726b144838f8edc3d5e9a66abce9f828773",
+     "triage_b": "3a66433e9e9824a7fab9c35edb1326905baf7818b4c24b97294729dc217d3142"
+    },
+    "equivalent": false,
+    "verdicts": {
+     "triage_a": {
+      "equivalent": false,
+      "reason": "With usage_required_options=True and the default options_metavar, e.g. @click.option('--name', required=True) plus @click.argument('file'), the original usage is 'cli [OPTIONS] --name TEXT FILE' but the mutant omits '[OPTIONS]', giving 'cli --name TEXT FILE'."
+     },
+     "triage_b": {
+      "equivalent": false,
+      "reason": "With usage_required_options=True and the default options_metavar, the mutant drops the `[OPTIONS]` piece, so a command with no parameters prints `Usage: cli` instead of the original `Usage: cli [OPTIONS]`, which violates R2's requirement that the metavar piece come first."
+     }
+    }
+   }
+  }
+ ],
+ "provenance": {
+  "factory_commit": "4cdbbe6b509488432ca14cd677b1e69f33eb1337",
+  "factory_source_sha256": "f2b84852a980e31220d736ec2cf1bb6fbf8cd3a14d87e634f80148c3743b9c32",
+  "generated_by": "live",
+  "package": "show-required-options-in-the-usage-line",
+  "package_sha256": "c3a192aa54ac9932f3502d2f102c6d10107f17f86433edaaf1a09428aa924f84"
+ },
+ "runner": "live"
+}

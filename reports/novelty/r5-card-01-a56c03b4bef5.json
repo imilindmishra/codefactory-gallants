@@ -1,0 +1,83 @@
+{
+ "card_id": "r5-card-01",
+ "new_names": [
+  "add_lazy_command",
+  "import_path",
+  "short_help"
+ ],
+ "hits": {
+  "base": {
+   "import_path": [
+    "docs/complex.md:273: import_path = self.lazy_subcommands[cmd_name]",
+    "docs/complex.md:274: modname, cmd_object_name = import_path.rsplit(\".\", 1)",
+    "docs/complex.md:282: f\"Lazy loading of {import_path} failed by returning \""
+   ],
+   "short_help": [
+    "CHANGES.md:696: decorators does. A command's `epilog` and `short_help` are also",
+    "CHANGES.md:699: - Store unprocessed `Command.help`, `epilog` and `short_help`",
+    "docs/documentation.md:34: For subcommands, a short help snippet is generated. By default, it's the first sentence of the docstring. If too long, then it will ellipsize what cannot be fit",
+    "docs/documentation.md:45: @cli.command('init', short_help='init the repo')",
+    "examples/complex/complex/commands/cmd_init.py:6: @click.command(\"init\", short_help=\"Initializes a repo.\")"
+   ]
+  },
+  "main": {
+   "import_path": [
+    "docs/complex.md:273: import_path = self.lazy_subcommands[cmd_name]",
+    "docs/complex.md:274: modname, cmd_object_name = import_path.rsplit(\".\", 1)",
+    "docs/complex.md:282: f\"Lazy loading of {import_path} failed by returning \""
+   ],
+   "short_help": [
+    "CHANGES.md:727: decorators does. A command's `epilog` and `short_help` are also",
+    "CHANGES.md:730: - Store unprocessed `Command.help`, `epilog` and `short_help`",
+    "docs/documentation.md:34: For subcommands, a short help snippet is generated. By default, it's the first sentence of the docstring. If too long, then it will ellipsize what cannot be fit",
+    "docs/documentation.md:45: @cli.command('init', short_help='init the repo')",
+    "examples/complex/complex/commands/cmd_init.py:6: @click.command(\"init\", short_help=\"Initializes a repo.\")"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "import_path": [
+    "kdeldycke/click-extra/click_extra/commands.py:1769: import_path: str",
+    "kdeldycke/click-extra/click_extra/commands.py:1942: import_path = self.lazy_subcommands[cmd_name].import_path",
+    "kdeldycke/click-extra/click_extra/commands.py:1944: if \".\" not in import_path:",
+    "kdeldycke/click-extra/click_extra/commands.py:1947: f\"{import_path!r}: expected 'module.attribute' form.\"",
+    "kdeldycke/click-extra/click_extra/commands.py:1950: modname, cmd_object_name = import_path.rsplit(\".\", 1)"
+   ],
+   "short_help": [
+    "janluke/cloup/CHANGELOG.rst:113: ``short_help`` and ``epilog`` while Cloup assumed them to be normalized as",
+    "janluke/cloup/docs/pages/formatting.rst:466: - The default ``short_help``'s of commands actually use all the available",
+    "janluke/cloup/src/cloup/_commands.py:318: short_help: str | None = None,",
+    "janluke/cloup/src/cloup/_commands.py:340: short_help: str | None = None,",
+    "janluke/cloup/src/cloup/_commands.py:361: short_help: str | None = None,"
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "Group.add_lazy_command for deferred imports",
+  "kind": "new",
+  "subsystem": "click.core.Group",
+  "behaviour_today": "Groups only hold already-constructed Command objects. Deferring imports requires a hand-written Group subclass, as in docs/complex.md. Listing commands or showing --help always needs the real objects.",
+  "new_behaviour": "Add `Group.add_lazy_command(name, import_path, short_help=None)`, where `import_path` is 'package.module:attr'. `list_commands` includes lazy names alongside normal ones, sorted. `get_command` imports the module on first use, caches the Command, and replaces the lazy entry. `format_commands` shows `short_help` for a lazy entry without importing its module. A path without ':' raises ValueError at registration. If the imported attribute is not a Command, raise TypeError naming the path.",
+  "demo_command": "mkdir -p /tmp/lz && printf 'import click\\nclick.echo(\"IMPORTED\", err=True)\\n@click.command()\\ndef hi():\\n    click.echo(\"hi\")\\n' > /tmp/lz/lazy_mod.py && cd /tmp/lz && python -c \"import click,sys\\n@click.group()\\ndef g(): pass\\ng.add_lazy_command('hi','lazy_mod:hi',short_help='say hi')\\ng(['--help'],standalone_mode=False)\\nprint('lazy_mod' in sys.modules)\"",
+  "target_mistake": "Importing the target module eagerly while building --help or list_commands, or not caching the resolved command. Both defeat the purpose and are only visible by checking sys.modules.",
+  "touched_symbols": [
+   "click.core.Group.add_command",
+   "click.core.Group.get_command",
+   "click.core.Group.list_commands",
+   "click.core.Group.format_commands",
+   "click.core.Group.to_info_dict"
+  ],
+  "id": "r5-card-01"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r5-card-01-a56c03b4bef5.json"
+}

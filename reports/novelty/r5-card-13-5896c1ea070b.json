@@ -1,0 +1,63 @@
+{
+ "card_id": "r5-card-13",
+ "new_names": [
+  "nargs",
+  "nargs_range"
+ ],
+ "hits": {
+  "base": {
+   "nargs": [
+    "CHANGES.md:376: - Allow `default` to be set on `Argument` for `nargs = -1`. {issue}`2164`",
+    "CHANGES.md:796: - Arguments with `nargs=-1` only use env var value if no command",
+    "CHANGES.md:989: parameters with `multiple=True` or `nargs=-1` default to an",
+    "CHANGES.md:1408: - Explicitly disallow `nargs=-1` with a set default.",
+    "CHANGES.md:1511: - Reject `nargs=-1` for options properly. Options cannot be"
+   ]
+  },
+  "main": {
+   "nargs": [
+    "CHANGES.md:407: - Allow `default` to be set on `Argument` for `nargs = -1`. {issue}`2164`",
+    "CHANGES.md:827: - Arguments with `nargs=-1` only use env var value if no command",
+    "CHANGES.md:1020: parameters with `multiple=True` or `nargs=-1` default to an",
+    "CHANGES.md:1439: - Explicitly disallow `nargs=-1` with a set default.",
+    "CHANGES.md:1542: - Reject `nargs=-1` for options properly. Options cannot be"
+   ]
+  },
+  "pulls": {},
+  "third": {
+   "nargs": [
+    "janluke/cloup/examples/manim/render.py:10: @argument(\"scene_names\", help=\"Name of the scenes.\", required=False, nargs=-1)",
+    "janluke/cloup/scripts/remove.py:15: parser.add_argument('paths', nargs='+')",
+    "janluke/cloup/src/cloup/_params.py:46: nargs: int | None",
+    "janluke/cloup/src/cloup/constraints/common.py:26: elif param.nargs != 1 or param.multiple:",
+    "janluke/cloup/tests/constraints/conftest.py:40: @cloup.option(\"--tuple\", nargs=2, type=int)"
+   ]
+  }
+ },
+ "verdict": "upstream",
+ "rejected": true,
+ "rank": null,
+ "card": {
+  "title": "Bounded nargs=-1 arguments via nargs_range",
+  "kind": "new",
+  "subsystem": "click.core.Argument",
+  "behaviour_today": "A variadic Argument (nargs=-1) accepts any number of values. Enforcing a minimum or maximum count needs a callback.",
+  "new_behaviour": "`Argument.__init__` accepts `nargs_range: tuple[int, int | None]` and is valid only with nargs=-1; otherwise TypeError. Fewer than min values (but at least one) gives a UsageError \"Argument 'FILES' requires at least 2 values (got 1).\" More than max values gives \"... accepts at most 4 values (got 5).\" max=None means unbounded. Zero values with min>0 raises the normal MissingParameter, and the argument is treated as required when min>0.",
+  "demo_command": "python -c \"import click\\n@click.command()\\n@click.argument('files',nargs=-1,nargs_range=(2,3))\\ndef c(files): print(files)\\nc(['a'])\"",
+  "target_mistake": "Enforcing the range via the env/default path only, or reporting the wrong count. Another is forgetting that zero values must follow the required/missing path, and not making the argument required.",
+  "touched_symbols": [
+   "click.core.Argument.__init__",
+   "click.core.Parameter.process_value",
+   "click.core.Argument.add_to_parser"
+  ],
+  "id": "r5-card-13"
+ },
+ "sources": {
+  "main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "open_pulls": 8,
+  "third_party_files": 517
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "runner": "live",
+ "file": "r5-card-13-5896c1ea070b.json"
+}
