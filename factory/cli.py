@@ -301,6 +301,7 @@ def cmd_select(root: Path, task_dirs: list[Path], evidence_dir: Path, report: Pa
         root / evidence_dir,
         k=cfg.get("tasks", 5),
         min_distance=cfg.get("min_jaccard_distance", 0.5),
+        adapter=adapter,
     )
     (root / report).parent.mkdir(parents=True, exist_ok=True)
     (root / report).write_text(json.dumps(result, indent=1) + "\n")

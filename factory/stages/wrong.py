@@ -16,10 +16,9 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+from factory import prompts, testrun
 from factory.evidence import provenance
 from factory.stages import solve, spec
-
-PROMPT = Path(__file__).resolve().parent.parent / "prompts" / "wrong.md"
 
 
 def patched_files(base: dict[str, str], patch: str) -> dict[str, str]:
@@ -42,8 +41,10 @@ def patched_files(base: dict[str, str], patch: str) -> dict[str, str]:
 
 
 def messages(adapter, instruction: str, requirement: dict, ref: dict[str, str]) -> list[dict]:
-    sources = "\n\n".join(f"### {p}\n```python\n{t}\n```" for p, t in sorted(ref.items()))
-    prompt = PROMPT.read_text().format(
+    fence = testrun.code_fence(adapter)
+    sources = "\n\n".join(f"### {p}\n```{fence}\n{t}\n```" for p, t in sorted(ref.items()))
+    template = prompts.path(adapter, "wrong").read_text()
+    prompt = template.format(
         package=adapter.PACKAGE,
         rid=requirement["id"],
         requirement=f"{requirement['id']} ({requirement['tag']}): {requirement['text']}",
@@ -93,7 +94,7 @@ def make(
     instruction = (task / "instruction.md").read_text()
     reqs = [r for r in spec.parse_requirements(instruction) if r["tag"] == "NEW"]
     ref = patched_files(base, (task / "solution" / "solution.patch").read_text())
-    protected = (adapter.VENV_BIN.split("/", 1)[0],)
+    protected = testrun.protected(adapter)
     out_dir.mkdir(parents=True, exist_ok=True)
     for stale in out_dir.glob("*.patch"):  # an earlier round's patch is graded as if new
         stale.unlink()

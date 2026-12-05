@@ -12,17 +12,15 @@ from __future__ import annotations
 import ast
 import re
 import shlex
-import subprocess
 import sys
 import tempfile
 from pathlib import Path, PurePosixPath
 
-from factory import testrun
+from factory import environment, prompts, testrun
 from factory.agents.runner import stable_text
 from factory.packager import hook_problems
 from factory.stages import solve
 
-PROMPT = Path(__file__).resolve().parent.parent / "prompts" / "testgen.md"
 _FILE = re.compile(
     r"^FILE:\s*(?P<path>\S+)\s*\n<<<<<<< CONTENT\n(?P<text>.*?)^>>>>>>> END\s*$", re.S | re.M
 )
@@ -146,6 +144,16 @@ def check(
     rules: the adapter (BANNED_TEST_CALLS, WRAPPING_CALLS, WIDTH_SETTINGS); repo API names live
     there, not here. A rule the code cannot decide (a test that passes for the wrong reason) is
     left to G2, which runs each feature test alone with and without the reference patch."""
+    if hasattr(rules, "check_tests"):
+        return rules.check_tests(
+            files,
+            existing=existing,
+            tests_dir=tests_dir,
+            package=package,
+            known=known,
+            requirements=requirements,
+            instruction=instruction,
+        )
     banned = getattr(rules, "BANNED_TEST_CALLS", ())
     wrapping = getattr(rules, "WRAPPING_CALLS", ())
     widths = getattr(rules, "WIDTH_SETTINGS", ())
@@ -242,10 +250,8 @@ def collect(image: str, workdir: str, adapter, files: dict[str, str]) -> tuple[l
             (root / rel).write_text(text)
         cmd = testrun.collect_cmd(adapter, sorted(files))
         script = f"cp -R /new/. {workdir}/ && {shlex.join(cmd)}"
-        p = subprocess.run(
+        p = environment.docker_run(
             [
-                "docker",
-                "run",
                 "--rm",
                 "--network",
                 "none",
@@ -258,9 +264,7 @@ def collect(image: str, workdir: str, adapter, files: dict[str, str]) -> tuple[l
                 "-c",
                 script,
             ],
-            capture_output=True,
-            text=True,
-            errors="replace",
+            timeout=900,
         )
     ids = testrun.parse_collected(adapter, p.stdout, workdir)
     return ids, "" if p.returncode == 0 and ids else p.stdout[-2000:] + p.stderr[-1000:]
@@ -293,12 +297,12 @@ def thin_requirements(nodeids: list[str], requirements: list[dict]) -> list[str]
 
 
 def split_lists(nodeids: list[str], requirements: list[dict]) -> tuple[list[str], list[str]]:
+    from factory.gates.trace import requirement_of
+
     tags = {r["id"]: r["tag"] for r in requirements}
     f2p, p2p = [], []
     for nodeid in nodeids:
-        name = nodeid.split("::")[-1].split("[")[0]
-        rid = f"R{_TEST_NAME.match(name)[1]}"
-        (p2p if tags[rid] == "PRESERVED" else f2p).append(nodeid)
+        (p2p if tags.get(requirement_of(nodeid)) == "PRESERVED" else f2p).append(nodeid)
     return sorted(f2p), sorted(p2p)
 
 
@@ -309,7 +313,8 @@ def messages(config: dict, adapter, instruction: str, card: dict, files: dict[st
         if "## Current source files" in base
         else "(none)"
     )
-    prompt = PROMPT.read_text().format(
+    template = prompts.path(adapter, "testgen").read_text()
+    prompt = template.format(
         package=adapter.PACKAGE,
         base_commit=config["repo"]["base_commit"],
         tests_dir=adapter.TESTS_DIR,

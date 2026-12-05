@@ -177,7 +177,7 @@ def test_added_lines_can_keep_every_file():
 
 def test_testgen_collects_through_the_collect_hook(monkeypatch):
     stdout = json.dumps([{"name": "r1 a", "file": f"/app/{FILE}"}])
-    calls = _capture(monkeypatch, testgen, stdout)
+    calls = _capture(monkeypatch, environment, stdout)
     ids, error = testgen.collect("img", "/app", zod, {FILE: "test('r1 a', () => {});"})
     assert (ids, error) == ([f"{FILE}::r1 a"], "")
     assert "vitest list" in calls[0][-1]
