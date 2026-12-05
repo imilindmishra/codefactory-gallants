@@ -70,15 +70,18 @@ this log; see "Manual fixes" below, which the budget also counts.
 | spec | claude-sonnet-5-5 | 69 | 1.28 |
 | solver_a (agent A) | claude-sonnet-5-5 | 112 | 8.39 |
 | testgen_b (agent B) | claude-sonnet-5-5 | 276 | 25.04 |
-| repair | claude-sonnet-5-5 | 33 | 4.19 |
+| repair | claude-sonnet-5-5 | 41 | 4.36 |
 | wrong_impl (G6) | claude-sonnet-5-5 | 489 | 40.60 |
 | mutant (G7) | claude-sonnet-5-5 | 40 | 3.43 |
 | triage_a (G7) | claude-sonnet-5-5 | 309 | 2.38 |
 | triage_b (G7) | claude-haiku-5-5 | 309 | 0.13 |
-| solver_c (agent C, G8) | claude-haiku-5-5 | 39 | 0.19 |
+| solver_c (agent C, G8 and G9) | claude-haiku-5-5 | 92 | 0.50 |
 | redteam (G10) | claude-sonnet-5-5 | 15 | 1.28 |
+| redteam (G10) | claude-sonnet-5 | 17 | 2.30 |
 | g12 (`harbor check`, claude-code agent) | claude-sonnet-5-5 | 2 | 0.06 |
-| total | | 1704 | 89.58 |
+| g11 (`harbor run`, claude-code agent) | claude-sonnet-5-5 | 6 | 0.31 |
+| g11 (`harbor run`, terminus-2 agent) | anthropic/claude-sonnet-5-5 | 6 | 0.91 |
+| total | | 1794 | 93.59 |
 
 Agent C runs on a different model from agent A (Haiku vs Sonnet) and every result says so ("same
 vendor, different model"); with a single vendor's key there is no different-vendor option. The two
@@ -119,8 +122,9 @@ already has.
 - Novelty is a name search: a card is rejected when a name it introduces already appears upstream.
   That keeps existing features out, but it can also reject a new idea that reuses a common name.
 - Not yet done: a full `make reproduce` run on the shipped tasks (it rebuilds them from the cache
-  and compares content hashes). G9, G10 and G11 ran live on all five shipped tasks and failed, so
-  each stays at L5 (BLOCKED.md).
+  and compares content hashes). G9 and G11 ran live on every shipped task and failed. G10 passed on
+  callable-help-text-evaluated-lazily and failed on the others, each time on a red-team reply that
+  implemented the feature (the limit above). Every task stays at L5 (BLOCKED.md).
 
 ## Manual fixes
 

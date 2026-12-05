@@ -44,8 +44,8 @@ writes the tables below, and `tests/test_readme.py` fails when they no longer ma
 | --- | --- |
 | Funnel | 165 proposed → 161 valid card → 63 novel → 63 spec → 58 solved → 55 tests → 55 packaged → 7 gates → 5 selected |
 | Yield | 5 shipped of 165 proposed (3.0%) |
-| Model spend, all runs so far | $89.67 (`reports/cost.jsonl` and `reports/manual_fixes.jsonl`) |
-| Cost per shipped task | $17.93 |
+| Model spend, all runs so far | $93.68 (`reports/cost.jsonl` and `reports/manual_fixes.jsonl`) |
+| Cost per shipped task | $18.74 |
 
 The selector takes tasks only from different subsystems, with different target mistakes, whose
 reference patches score 0.0 on each other's tests and touch functions at least

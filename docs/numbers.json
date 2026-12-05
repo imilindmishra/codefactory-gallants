@@ -106,12 +106,6 @@
     ]
    },
    {
-    "phrase": "on all five shipped tasks",
-    "sources": [
-     "reports/selection.json#len(selected)"
-    ]
-   },
-   {
     "phrase": "python:3.12-slim",
     "sources": [
      "reports/image.json#base_image"
