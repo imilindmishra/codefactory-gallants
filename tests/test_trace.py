@@ -97,7 +97,7 @@ def copy_as_current_code(evidence, package=None):
 
 def test_committed_golden_evidence_passes_g5(golden_package, tmp_path):
     evidence = tmp_path / "ev"
-    copy_as_current_code(evidence)
+    copy_as_current_code(evidence, golden_package)
     result = trace.g5(golden_package, evidence, collected_as_listed(golden_package))
     assert result["pass"], result["checks"]
     assert result["checks"]["at_least_one_real_new_requirement"]["detail"] == ["R1", "R2"]

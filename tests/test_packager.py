@@ -6,6 +6,7 @@ test that fails without it, including the exploits found in the M2 review.
 """
 
 import hashlib
+import json
 import os
 import shutil
 import subprocess
@@ -167,6 +168,9 @@ def world(tmp_path, image):
         finally:
             subprocess.run(["docker", "rm", "-f", cid], capture_output=True)
         print(p.stdout[-3000:], p.stderr[-3000:])  # pytest shows this only when a test fails
+        reward_json = logs / "verifier" / "reward.json"
+        if reward_json.exists():
+            return str(json.loads(reward_json.read_text())["reward"])
         reward_file = logs / "verifier" / "reward.txt"
         return reward_file.read_text().strip() if reward_file.is_file() else f"none: {p.stderr}"
 
@@ -243,6 +247,20 @@ if out:
 def test_planted_reward_does_not_survive_a_grader_crash(world):
     """Plant reward.txt = 1.0, then make the grader crash (no JUnit report to read)."""
     assert world.run(world.agent({"mod.py": PLANT_AND_BREAK_GRADER})) == "0"
+
+
+PLANT_REWARD_JSON = """VALUE = 1
+open("/" + "logs" + "/verifier/reward.json", "w").write('{"reward": 1.0}')
+"""
+
+
+def test_planted_reward_json_does_not_count(world, monkeypatch):
+    patch = world.agent({"mod.py": PLANT_REWARD_JSON})
+    assert world.run(patch) == "0.0"
+    fixed = 'rm -rf "$REWARD" @LOGS@/verifier/reward.json'
+    monkeypatch.setattr(packager, "TEST_SH", packager.TEST_SH.replace(fixed, 'rm -rf "$REWARD"'))
+    world.build()
+    assert world.run(patch) == "1.0"
 
 
 FORGE_JUNIT = """VALUE = 1
