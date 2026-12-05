@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import os
 import shlex
 import shutil
@@ -31,6 +32,9 @@ from pathlib import Path
 from factory import environment, packager, testrun
 from factory import reward as reward_mod
 from factory.evidence import trials
+
+RUN_TIMEOUT = 900
+KILLED = 124
 
 # Each variant: its random-order seed and the environment it runs under.
 VARIANTS = (
@@ -92,7 +96,7 @@ def validation_image(task: Path, adapter) -> str:
 def _run_test_sh(image: str, task: Path, patch: str, env: dict[str, str]) -> dict:
     """The package's test.sh in a fresh container, as Harbor's verifier would run it."""
     owner = f"{os.getuid()}:{os.getgid()}"
-    with tempfile.TemporaryDirectory() as tmp:
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         tests, logs = Path(tmp) / "tests", Path(tmp) / "logs"
         shutil.copytree(task / "tests", tests)
         (logs / "artifacts").mkdir(parents=True)
@@ -100,8 +104,6 @@ def _run_test_sh(image: str, task: Path, patch: str, env: dict[str, str]) -> dic
         (logs / "verifier").chmod(0o777)
         (logs / "artifacts" / "agent.patch").write_text(patch)
         cmd = [
-            "docker",
-            "run",
             "--rm",
             "--network",
             "none",
@@ -113,17 +115,33 @@ def _run_test_sh(image: str, task: Path, patch: str, env: dict[str, str]) -> dic
         for key, value in env.items():
             cmd += ["-e", f"{key}={value}"]
         script = f"bash /tests/test.sh; chmod -R u+rwX /tests; chown -R {owner} /tests /logs"
-        subprocess.run(
-            [*cmd, image, "bash", "-c", script], capture_output=True, text=True, errors="replace"
-        )
-        reward = logs / "verifier" / "reward.txt"
+        p = environment.docker_run([*cmd, image, "bash", "-c", script], timeout=RUN_TIMEOUT)
+        if p.returncode == KILLED:
+            return {"reward": None, "junit": None, "effects": None}
         junit = logs / "verifier" / "junit.xml"
         effects = logs / "verifier" / Path(EFFECTS_FILE).name
         return {
-            "reward": float(reward.read_text()) if reward.exists() else None,
+            "reward": harbor_reward(logs / "verifier"),
             "junit": junit.read_text() if junit.exists() else None,
             "effects": json.loads(effects.read_text()) if effects.exists() else None,
         }
+
+
+def harbor_reward(verifier: Path) -> float | None:
+    reward_json, reward_txt = verifier / "reward.json", verifier / "reward.txt"
+    try:
+        if reward_json.exists():
+            rewards = json.loads(reward_json.read_text())
+            numeric = isinstance(rewards, dict) and all(
+                isinstance(v, int | float) and math.isfinite(v) for v in rewards.values()
+            )
+            return float(rewards["reward"]) if numeric and "reward" in rewards else None
+        if reward_txt.exists():
+            value = float(reward_txt.read_text())
+            return value if math.isfinite(value) else None
+    except (OSError, ValueError, OverflowError):
+        return None
+    return None
 
 
 def _run_feature_files(
@@ -132,7 +150,7 @@ def _run_feature_files(
     """Only the feature test files collected (as the verifier's user), without or with the
     patch: the collection-variation run."""
     uid = packager.RUN_UID
-    with tempfile.TemporaryDirectory() as tmp:
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         out = Path(tmp) / "out"
         out.mkdir()
         out.chmod(0o777)
@@ -146,10 +164,8 @@ def _run_feature_files(
             f" --clear-groups -- env HOME=/tmp {shlex.join([*adapter.TEST_CMD, *run_args])}"
             " > /dev/null 2>&1; chmod a+r /out/*"
         )
-        subprocess.run(
+        p = environment.docker_run(
             [
-                "docker",
-                "run",
                 "--rm",
                 "--network",
                 "none",
@@ -166,12 +182,11 @@ def _run_feature_files(
                 "-c",
                 script,
             ],
-            capture_output=True,
-            text=True,
-            errors="replace",
+            timeout=RUN_TIMEOUT,
         )
         junit = out / "junit.xml"
-        return {"reward": None, "junit": junit.read_text() if junit.exists() else None}
+        found = junit.exists() and p.returncode != KILLED
+        return {"reward": None, "junit": junit.read_text() if found else None}
 
 
 def _records(junit: str | None, f2p: list[str], p2p: list[str]) -> dict:

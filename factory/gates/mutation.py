@@ -19,11 +19,10 @@ from __future__ import annotations
 import difflib
 import json
 import shlex
-import subprocess
 import tempfile
 from pathlib import Path
 
-from factory import packager, testrun
+from factory import environment, packager, testrun
 from factory.gates import determinism, mutator
 from factory.stages import wrong
 
@@ -75,14 +74,12 @@ def run(
 def script_mutants(image: str, workdir: str, files: list[dict]) -> list[dict]:
     """ts_mutator.cjs over files ([{path, source, lines}]) in the package image; the mutants in
     mutator.py's shape (ids s001..., kept apart from the Python mutants' m001...)."""
-    p = subprocess.run(
-        ["docker", "run", "--rm", "-i", "--network", "none", "-w", workdir]
+    p = environment.docker_run(
+        ["--rm", "-i", "--network", "none", "-w", workdir]
         + ["-v", f"{TS_MUTATOR}:/factory/ts_mutator.cjs:ro", image]
         + ["node", "/factory/ts_mutator.cjs"],
+        timeout=determinism.RUN_TIMEOUT,
         input=json.dumps(files),
-        capture_output=True,
-        text=True,
-        errors="replace",
     )
     if p.returncode:
         raise RuntimeError(f"ts_mutator failed (exit {p.returncode}): {p.stderr[-2000:]}")
@@ -109,7 +106,7 @@ def run_mutants(task: Path, adapter, workdir: str, image: str, found: list[dict]
     feature tests in one container; sets killed/killed_by and drops source."""
     ids, files = feature_tests(task)
     uid = packager.RUN_UID
-    with tempfile.TemporaryDirectory() as tmp:
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         mut, out = Path(tmp) / "mut", Path(tmp) / "out"
         out.mkdir()
         out.chmod(0o777)
@@ -137,10 +134,8 @@ def run_mutants(task: Path, adapter, workdir: str, image: str, found: list[dict]
             ' cp "/mut/$id/$p" "$p"; run "$id"; cp /tmp/orig "$p"; done; chmod -R a+r /out'
         )
         pairs = [f"{m['id']}:{m['path']}" for m in found]
-        subprocess.run(
+        p = environment.docker_run(
             [
-                "docker",
-                "run",
                 "--rm",
                 "--network",
                 "none",
@@ -161,16 +156,16 @@ def run_mutants(task: Path, adapter, workdir: str, image: str, found: list[dict]
                 "mutate",
                 *pairs,
             ],
-            capture_output=True,
-            text=True,
-            errors="replace",
+            timeout=(len(found) + 1) * PER_MUTANT_TIMEOUT + 300,
         )
+        killed = p.returncode == determinism.KILLED
+        report = out / "baseline.xml"
         baseline = determinism._outcomes(
-            (out / "baseline.xml").read_text() if (out / "baseline.xml").exists() else None, ids
+            report.read_text() if report.exists() and not killed else None, ids
         )
         for m in found:
             junit = out / f"{m['id']}.xml"
-            if not junit.exists():
+            if killed or not junit.exists():
                 # The run broke (timeout, import error): the mutant is killed, but it names no
                 # test as a killer, so it proves nothing about any single test (M4 review 5).
                 m["killed"], m["killed_by"], m["no_report"] = True, [], True

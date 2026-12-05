@@ -125,7 +125,7 @@ def test_g5_collects_zod_feature_tests_through_the_collect_hook(tmp_path, monkey
     base = json.dumps([{"name": "old", "file": "/app/packages/zod/src/v4/classic/tests/o.test.ts"}])
     stdout = "\n".join([base, f"{trace.MARK} 0", json.dumps(listing + json.loads(base)),
                         f"{trace.MARK} 0", json.dumps(listing), f"{trace.MARK} 0"])  # fmt: skip
-    calls = _capture(monkeypatch, trace, stdout)
+    calls = _capture(monkeypatch, environment, stdout)
     got = trace.collect_feature_tests(task, zod, "/app", "img")
     assert got == {"ids": [f"{FILE}::r1 a"], "error": None, "removed": []}
     script = calls[0][-1]
@@ -148,7 +148,7 @@ def test_the_zod_fixture_instruction_parses_into_its_requirements():
 def test_g7_runs_mutants_through_the_run_hook_and_lists_ts_feature_files(tmp_path, monkeypatch):
     task = _task(tmp_path, [f"{FILE}::r1 a"])
     assert mutation.feature_tests(task) == ([f"{FILE}::r1 a"], [FILE])
-    calls = _capture(monkeypatch, mutation)
+    calls = _capture(monkeypatch, environment)
     found = [{"id": "t001", "path": "a.ts", "source": "x"}]
     mutation.run_mutants(task, zod, "/app", "img", found)
     script = calls[0][calls[0].index("-c", calls[0].index("bash")) + 1]
@@ -162,7 +162,7 @@ def test_g7_pytest_mutant_command_keeps_the_pristine_config(tmp_path, monkeypatc
     (task / "tests" / "feature" / "tests" / "test_f.py").write_text("")
     (task / "tests" / "fail_to_pass.json").write_text('["tests/test_f.py::test_r1_a"]')
     (task / "tests" / "pass_to_pass.json").write_text("[]")
-    calls = _capture(monkeypatch, mutation)
+    calls = _capture(monkeypatch, environment)
     mutation.run_mutants(task, PYTEST, "/app", "img", [])
     script = calls[0][calls[0].index("-c", calls[0].index("bash")) + 1]
     assert "-c /tests/config/pyproject.toml --rootdir /app" in script

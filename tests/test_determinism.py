@@ -2,6 +2,8 @@
 
 import copy
 import json
+import subprocess
+from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
@@ -215,3 +217,45 @@ def test_a_test_run_that_writes_no_effects_fails_g4(tmp_path, monkeypatch):
     assert all("error" in o for o in observed.values()) and len(observed) == 3
     assert "every_variant_takes_effect" in failed(runs, observed)
     assert all("-p factory_g4_effects" in r["env"]["PYTEST_ADDOPTS"] for r in runs[:6])
+
+
+PASSING = '<testsuite><testcase classname="tests.test_f" name="test_r1_a"/></testsuite>'
+
+
+def leaving(monkeypatch, files, code=0):
+    def docker_run(args, *, timeout, input=None):
+        mounts = [args[i + 1].split(":")[:2] for i, arg in enumerate(args) if arg == "-v"]
+        for host, container in mounts:
+            for name, text in files.get(container, {}).items():
+                Path(host, name).write_text(text)
+        return subprocess.CompletedProcess(args, code, "", "")
+
+    monkeypatch.setattr(determinism.environment, "docker_run", docker_run)
+
+
+@pytest.mark.parametrize(
+    ("files", "reward"),
+    [
+        ({"reward.txt": "0", "reward.json": '{"reward": 1.0}'}, 1.0),
+        ({"reward.txt": "1", "reward.json": "{"}, None),
+        ({"reward.txt": "1", "reward.json": "1.0"}, None),
+        ({"reward.txt": "1", "reward.json": '{"reward": NaN}'}, None),
+        ({"reward.txt": "1"}, 1.0),
+    ],
+    ids=["json-first", "unparsable-json", "json-not-an-object", "non-finite", "txt-alone"],
+)
+def test_test_sh_reward_is_read_as_harbor_reads_it(tmp_path, monkeypatch, files, reward):
+    (tmp_path / "tests").mkdir()
+    leaving(monkeypatch, {"/logs": {f"verifier/{n}": t for n, t in files.items()}})
+    assert determinism._run_test_sh("img", tmp_path, "", {})["reward"] == reward
+
+
+def test_a_killed_run_is_graded_from_nothing_it_left(tmp_path, monkeypatch):
+    (tmp_path / "tests").mkdir()
+    left = {"verifier/reward.json": '{"reward": 1.0}', "verifier/junit.xml": PASSING}
+    leaving(monkeypatch, {"/logs": left, "/out": {"junit.xml": PASSING}}, determinism.KILLED)
+    graded = determinism._run_test_sh("img", tmp_path, "", {})
+    assert graded == {"reward": None, "junit": None, "effects": None}
+    adapter = SimpleNamespace(TEST_CMD=("python", "-m", "pytest"), TEST_CONFIG="pyproject.toml")
+    alone = determinism._run_feature_files("img", tmp_path, adapter, "/app", "", ["t.py"])
+    assert alone["junit"] is None

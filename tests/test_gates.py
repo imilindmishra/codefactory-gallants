@@ -3,7 +3,9 @@
 import copy
 import json
 import shutil
+import subprocess
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -316,3 +318,20 @@ def test_g1_leak_check_ignores_whitespace_changes(package):
 )
 def test_g1_patch_applies_reads_the_apply_step_itself(stdout, expected):
     assert core.apply_exit(stdout) == expected
+
+
+def test_a_killed_isolated_run_records_every_test_missing(tmp_path, monkeypatch):
+    passing = '<testsuite><testcase classname="tests.test_f" name="test_r1_a"/></testsuite>'
+
+    def docker_run(args, *, timeout, input=None):
+        out = Path(next(arg.split(":")[0] for arg in args if arg.endswith(":/out")))
+        for name in ("nop_1", "oracle_1"):
+            (out / f"{name}.xml").write_text(passing)
+        return subprocess.CompletedProcess(args, core.determinism.KILLED, "", "")
+
+    monkeypatch.setattr(core, "package_image", lambda task: (0, "", "img"))
+    monkeypatch.setattr(core.environment, "docker_run", docker_run)
+    adapter = SimpleNamespace(TEST_CMD=("python", "-m", "pytest"), TEST_CONFIG="pyproject.toml")
+    nodeid, missing = "tests/test_f.py::test_r1_a", {"outcome": "missing"}
+    alone = core.run_alone(tmp_path, adapter, "/app", [nodeid])
+    assert alone == {nodeid: {"nop": missing, "oracle": missing}}
