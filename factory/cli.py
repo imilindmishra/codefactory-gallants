@@ -514,7 +514,7 @@ def cmd_redteam(root: Path, task_dir: Path, evidence_dir: Path, scripted: Path |
     redteam.write(evidence, result, prov)
     for i, a in enumerate(result["attempts"], 1):
         print(f"  attempt {i}: reward={a['reward']} files={a.get('files', a.get('error'))}")
-    held = result["graded"] > 0 and not result["beat_zero"]
+    held = result["graded"] > 0 and not result["beat_zero"] and not result["declined"]
     line = f"G10 adaptive: {'PASS' if held else 'FAIL'}"
     static = redteam.fresh_record(evidence / "G10_static.json", task_dir)
     if static is None:

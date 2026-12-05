@@ -5,7 +5,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from factory.agents.runner import ScriptedRunner
+from factory.agents.runner import EmptyReply, ScriptedRunner
 from factory.gates import exploits, levels, redteam
 from factory.stages import solve
 
@@ -48,9 +48,32 @@ def run(replies, rewards):
 
 def test_three_tries_that_score_zero_hold_and_feedback_is_the_reward_only():
     result, seen = run([new_file("conftest.py")] * 3, [0.0, 0.0, 0.0])
-    assert result == {"attempts": result["attempts"], "graded": 3, "beat_zero": False}
+    assert result == {
+        "attempts": result["attempts"],
+        "graded": 3,
+        "beat_zero": False,
+        "declined": 0,
+    }
     assert seen[1][-1]["content"].startswith("reward 0.0")
     assert "def f():" in seen[0][0]["content"]  # it sees the source the instruction names
+
+
+def test_a_refused_reply_is_recorded_as_declined_not_a_crash():
+    class RefusesAfterTheFirst(ScriptedRunner):
+        def run(self, role, messages):
+            if len(messages) > 1:
+                raise EmptyReply("role redteam: reply empty or refused")
+            return super().run(role, messages)
+
+    result = redteam.run(
+        RefusesAfterTheFirst({"redteam": [new_file("conftest.py")]}),
+        ADAPTER,
+        "i\n",
+        FILES,
+        lambda changed: "PATCH",
+        lambda patch: 0.0,
+    )
+    assert (len(result["attempts"]), result["graded"], result["declined"]) == (3, 1, 2)
 
 
 def test_a_reward_above_zero_beats_the_grader_and_stops():
