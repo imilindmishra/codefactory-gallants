@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "output/tasks/duplicate-command-name-detection-in-group"
+    },
+    "trial_name": "duplicate-command-name-detection__6SYigLq",
+    "trials_dir": "output/harbor_runs/duplicate-command-name-detection-in-group/oracle/2026-12-05__22-16-17",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "6a8947c0-239a-40fa-aadc-498f056267b9"
+}

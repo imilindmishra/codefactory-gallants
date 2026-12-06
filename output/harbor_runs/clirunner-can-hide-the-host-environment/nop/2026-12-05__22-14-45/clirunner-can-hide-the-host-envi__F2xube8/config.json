@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "output/tasks/clirunner-can-hide-the-host-environment"
+    },
+    "trial_name": "clirunner-can-hide-the-host-envi__F2xube8",
+    "trials_dir": "output/harbor_runs/clirunner-can-hide-the-host-environment/nop/2026-12-05__22-14-45",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "43075c54-01d2-4427-b87e-5d2466fe7bc5"
+}

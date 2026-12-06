@@ -1,0 +1,124 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.0.2, pluggy-1.6.0
+rootdir: /app
+configfile: ../tmp/tmp.pi18ahN9HJ/pyproject.toml
+collected 33501 items / 31000 deselected / 2501 selected
+
+tests/test_abort_interrupt.py ........                                   [  0%]
+tests/test_arguments.py ................................................ [  2%]
+....................................................................     [  4%]
+tests/test_basic.py .................................................... [  7%]
+.........................................................                [  9%]
+tests/test_chain.py ...............x                                     [  9%]
+tests/test_command_decorators.py .........                               [ 10%]
+tests/test_commands.py ................................................. [ 12%]
+.......................................................                  [ 14%]
+tests/test_compat.py ................................................... [ 16%]
+........................................................................ [ 19%]
+....................................................                     [ 21%]
+tests/test_context.py ..............................                     [ 22%]
+tests/test_custom_classes.py ......                                      [ 22%]
+tests/test_defaults.py ..............................................    [ 24%]
+tests/test_deprecations.py ............................                  [ 25%]
+tests/test_exceptions/test_FileError.py .                                [ 25%]
+tests/test_factory_on_duplicate.py ..................................... [ 27%]
+.....                                                                    [ 27%]
+tests/test_formatting.py .....................................           [ 29%]
+tests/test_imports.py .                                                  [ 29%]
+tests/test_info_dict.py ......................................           [ 30%]
+tests/test_normalization.py ...                                          [ 30%]
+tests/test_options.py .................................................. [ 32%]
+........................................................................ [ 35%]
+........................................................................ [ 38%]
+........................................................................ [ 41%]
+........................................................................ [ 44%]
+........................................................................ [ 47%]
+........................................................................ [ 50%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+..................................................                       [ 57%]
+tests/test_parser.py .......                                             [ 58%]
+tests/test_shell_completion.py ......................................... [ 59%]
+.................                                                        [ 60%]
+tests/test_stream_lifecycle.py ........................                  [ 61%]
+tests/test_termui.py ................................................... [ 63%]
+.....sssssssssssssssssssss..................ss.......................... [ 66%]
+........................................................................ [ 69%]
+........................................................................ [ 72%]
+...............                                                          [ 72%]
+tests/test_testing.py .................................s...........      [ 74%]
+tests/test_types/test_Choice.py .                                        [ 74%]
+tests/test_types/test_File.py ..                                         [ 74%]
+tests/test_types/test_FloatRange.py ........                             [ 74%]
+tests/test_types/test_FuncParamType.py ..                                [ 74%]
+tests/test_types/test_IntRange.py ..............                         [ 75%]
+tests/test_types/test_ParamType.py ..                                    [ 75%]
+tests/test_types/test_Path.py .........                                  [ 75%]
+tests/test_types/test_convert_type.py ..............................     [ 77%]
+tests/test_utils/test_KeepOpenFile.py .                                  [ 77%]
+tests/test_utils/test_LazyFile.py .                                      [ 77%]
+tests/test_utils/test__detect_program_name.py ......                     [ 77%]
+tests/test_utils/test__expand_args.py .                                  [ 77%]
+tests/test_utils/test_confirm.py ..                                      [ 77%]
+tests/test_utils/test_echo.py ......                                     [ 77%]
+tests/test_utils/test_echo_via_pager.py ................................ [ 79%]
+.............................                                            [ 80%]
+tests/test_utils/test_format_filename.py .                               [ 80%]
+tests/test_utils/test_make_default_short_help.py ....................... [ 81%]
+.............                                                            [ 81%]
+tests/test_utils/test_open_file.py ...........                           [ 82%]
+tests/test_utils/test_prompt.py .........                                [ 82%]
+tests/test_utils/test_sentinel.py ..........                             [ 82%]
+tests/test_utils/test_style.py ......................................... [ 84%]
+........................................................................ [ 87%]
+........................................................................ [ 90%]
+........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 98%]
+..........................                                               [100%]
+
+-------------- generated xml file: /tmp/tmp.lYz1n38vvD/junit.xml ---------------
+======== 2476 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.97s =========
+{
+ "reward": 1.0,
+ "fail_to_pass_passed": [
+  "tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error[empty]",
+  "tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error[fail]",
+  "tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error[nonsense]",
+  "tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error[overwrite]",
+  "tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error[plural-upper]",
+  "tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error[skip]",
+  "tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error_with_commands_kwarg",
+  "tests/test_factory_on_duplicate.py::test_r1_valid_values_accepted[mode-err]",
+  "tests/test_factory_on_duplicate.py::test_r1_valid_values_accepted[mode-ign]",
+  "tests/test_factory_on_duplicate.py::test_r1_valid_values_accepted[mode-rep]",
+  "tests/test_factory_on_duplicate.py::test_r2_error_conflict_between_explicit_name_and_cmd_name",
+  "tests/test_factory_on_duplicate.py::test_r2_error_keeps_existing_command",
+  "tests/test_factory_on_duplicate.py::test_r2_error_raises_exact_message",
+  "tests/test_factory_on_duplicate.py::test_r2_error_uses_explicit_name_in_message",
+  "tests/test_factory_on_duplicate.py::test_r2_r3_r4_r6_random_sequences_match_model[mode-err]",
+  "tests/test_factory_on_duplicate.py::test_r2_r3_r4_r6_random_sequences_match_model[mode-ign]",
+  "tests/test_factory_on_duplicate.py::test_r2_r3_r4_r6_random_sequences_match_model[mode-rep]",
+  "tests/test_factory_on_duplicate.py::test_r3_ignore_keeps_first",
+  "tests/test_factory_on_duplicate.py::test_r3_ignore_with_explicit_name_and_invocation",
+  "tests/test_factory_on_duplicate.py::test_r4_same_object_explicit_name_is_noop[mode-err]",
+  "tests/test_factory_on_duplicate.py::test_r4_same_object_explicit_name_is_noop[mode-ign]",
+  "tests/test_factory_on_duplicate.py::test_r4_same_object_explicit_name_is_noop[mode-rep]",
+  "tests/test_factory_on_duplicate.py::test_r4_same_object_readd_leaves_registry_order_unchanged[mode-err]",
+  "tests/test_factory_on_duplicate.py::test_r4_same_object_readd_leaves_registry_order_unchanged[mode-ign]",
+  "tests/test_factory_on_duplicate.py::test_r4_same_object_readd_leaves_registry_order_unchanged[mode-rep]",
+  "tests/test_factory_on_duplicate.py::test_r4_same_object_same_name_is_noop[mode-err]",
+  "tests/test_factory_on_duplicate.py::test_r4_same_object_same_name_is_noop[mode-ign]",
+  "tests/test_factory_on_duplicate.py::test_r4_same_object_same_name_is_noop[mode-rep]",
+  "tests/test_factory_on_duplicate.py::test_r4_same_object_under_different_names_is_not_duplicate",
+  "tests/test_factory_on_duplicate.py::test_r5_command_decorator_error",
+  "tests/test_factory_on_duplicate.py::test_r5_command_decorator_error_name_from_function",
+  "tests/test_factory_on_duplicate.py::test_r5_command_decorator_ignore_keeps_first",
+  "tests/test_factory_on_duplicate.py::test_r5_command_then_group_conflict_error",
+  "tests/test_factory_on_duplicate.py::test_r5_group_decorator_error",
+  "tests/test_factory_on_duplicate.py::test_r5_group_decorator_ignore_keeps_first"
+ ],
+ "fail_to_pass_failed": [],
+ "pass_to_pass_failed": [],
+ "pass_to_pass_total": 2379
+}

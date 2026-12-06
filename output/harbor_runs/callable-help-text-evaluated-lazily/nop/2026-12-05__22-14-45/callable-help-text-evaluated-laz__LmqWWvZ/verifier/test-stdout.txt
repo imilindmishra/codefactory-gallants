@@ -1,0 +1,1026 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.0.2, pluggy-1.6.0
+rootdir: /app
+configfile: ../tmp/tmp.Lpy2KkwtaX/pyproject.toml
+collected 33493 items / 31000 deselected / 2493 selected
+
+tests/test_abort_interrupt.py ........                                   [  0%]
+tests/test_arguments.py ................................................ [  2%]
+....................................................................     [  4%]
+tests/test_basic.py .................................................... [  7%]
+.........................................................                [  9%]
+tests/test_chain.py ...............x                                     [  9%]
+tests/test_command_decorators.py .........                               [ 10%]
+tests/test_commands.py ................................................. [ 12%]
+.......................................................                  [ 14%]
+tests/test_compat.py ................................................... [ 16%]
+........................................................................ [ 19%]
+....................................................                     [ 21%]
+tests/test_context.py ..............................                     [ 22%]
+tests/test_custom_classes.py ......                                      [ 22%]
+tests/test_defaults.py ..............................................    [ 24%]
+tests/test_deprecations.py ............................                  [ 25%]
+tests/test_exceptions/test_FileError.py .                                [ 25%]
+tests/test_factory_callable_help.py FFFFFFFFFFFFFFFFFFFFFFFFFFFFF.....   [ 27%]
+tests/test_formatting.py .....................................           [ 28%]
+tests/test_imports.py .                                                  [ 28%]
+tests/test_info_dict.py ......................................           [ 30%]
+tests/test_normalization.py ...                                          [ 30%]
+tests/test_options.py .................................................. [ 32%]
+........................................................................ [ 35%]
+........................................................................ [ 38%]
+........................................................................ [ 41%]
+........................................................................ [ 44%]
+........................................................................ [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+..................................................                       [ 57%]
+tests/test_parser.py .......                                             [ 57%]
+tests/test_shell_completion.py ......................................... [ 59%]
+.................                                                        [ 60%]
+tests/test_stream_lifecycle.py ........................                  [ 61%]
+tests/test_termui.py ................................................... [ 63%]
+.....sssssssssssssssssssss..................ss.......................... [ 66%]
+........................................................................ [ 69%]
+........................................................................ [ 71%]
+...............                                                          [ 72%]
+tests/test_testing.py .................................s...........      [ 74%]
+tests/test_types/test_Choice.py .                                        [ 74%]
+tests/test_types/test_File.py ..                                         [ 74%]
+tests/test_types/test_FloatRange.py ........                             [ 74%]
+tests/test_types/test_FuncParamType.py ..                                [ 74%]
+tests/test_types/test_IntRange.py ..............                         [ 75%]
+tests/test_types/test_ParamType.py ..                                    [ 75%]
+tests/test_types/test_Path.py .........                                  [ 75%]
+tests/test_types/test_convert_type.py ..............................     [ 77%]
+tests/test_utils/test_KeepOpenFile.py .                                  [ 77%]
+tests/test_utils/test_LazyFile.py .                                      [ 77%]
+tests/test_utils/test__detect_program_name.py ......                     [ 77%]
+tests/test_utils/test__expand_args.py .                                  [ 77%]
+tests/test_utils/test_confirm.py ..                                      [ 77%]
+tests/test_utils/test_echo.py ......                                     [ 77%]
+tests/test_utils/test_echo_via_pager.py ................................ [ 79%]
+.............................                                            [ 80%]
+tests/test_utils/test_format_filename.py .                               [ 80%]
+tests/test_utils/test_make_default_short_help.py ....................... [ 81%]
+.............                                                            [ 81%]
+tests/test_utils/test_open_file.py ...........                           [ 82%]
+tests/test_utils/test_prompt.py .........                                [ 82%]
+tests/test_utils/test_sentinel.py ..........                             [ 82%]
+tests/test_utils/test_style.py ......................................... [ 84%]
+........................................................................ [ 87%]
+........................................................................ [ 90%]
+........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 98%]
+..........................                                               [100%]
+
+=================================== FAILURES ===================================
+______________________ test_r1_not_called_on_construction ______________________
+
+    def test_r1_not_called_on_construction():
+        fn, state = _counter()
+>       click.Option(["--alpha"], help=fn)
+
+tests/test_factory_callable_help.py:30: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/core.py:3004: in __init__
+    super().__init__(
+src/click/core.py:2387: in __init__
+    help = inspect.cleandoc(help)
+           ^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+doc = <function _counter.<locals>.fn at 0xffff8ffe60c0>
+
+    def cleandoc(doc):
+        """Clean up indentation from docstrings.
+    
+        Any whitespace that can be uniformly removed from the second line
+        onwards is removed."""
+        try:
+>           lines = doc.expandtabs().split('\n')
+                    ^^^^^^^^^^^^^^
+E           AttributeError: 'function' object has no attribute 'expandtabs'
+
+/usr/local/lib/python3.12/inspect.py:888: AttributeError
+______________ test_r1_not_called_on_construction_when_deprecated ______________
+
+    def test_r1_not_called_on_construction_when_deprecated():
+        fn, state = _counter()
+>       click.Option(["--alpha"], help=fn, deprecated=True)
+
+tests/test_factory_callable_help.py:36: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/core.py:3004: in __init__
+    super().__init__(
+src/click/core.py:2387: in __init__
+    help = inspect.cleandoc(help)
+           ^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+doc = <function _counter.<locals>.fn at 0xffff8ffe7c40>
+
+    def cleandoc(doc):
+        """Clean up indentation from docstrings.
+    
+        Any whitespace that can be uniformly removed from the second line
+        onwards is removed."""
+        try:
+>           lines = doc.expandtabs().split('\n')
+                    ^^^^^^^^^^^^^^
+E           AttributeError: 'function' object has no attribute 'expandtabs'
+
+/usr/local/lib/python3.12/inspect.py:888: AttributeError
+_______________________ test_r1_not_called_by_decorator ________________________
+
+    def test_r1_not_called_by_decorator():
+        fn, state = _counter()
+    
+        @click.command()
+        @click.option("--alpha", help=fn, deprecated=True)
+>       @click.option("--beta", help=fn)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_factory_callable_help.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+src/click/core.py:2387: in __init__
+    help = inspect.cleandoc(help)
+           ^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+doc = <function _counter.<locals>.fn at 0xffff8ffe7ba0>
+
+    def cleandoc(doc):
+        """Clean up indentation from docstrings.
+    
+        Any whitespace that can be uniformly removed from the second line
+        onwards is removed."""
+        try:
+>           lines = doc.expandtabs().split('\n')
+                    ^^^^^^^^^^^^^^
+E           AttributeError: 'function' object has no attribute 'expandtabs'
+
+/usr/local/lib/python3.12/inspect.py:888: AttributeError
+___________________ test_r1_called_once_per_get_help_record ____________________
+
+    def test_r1_called_once_per_get_help_record():
+        fn, state = _counter()
+>       opt = click.Option(["--alpha"], help=fn)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_factory_callable_help.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/core.py:3004: in __init__
+    super().__init__(
+src/click/core.py:2387: in __init__
+    help = inspect.cleandoc(help)
+           ^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+doc = <function _counter.<locals>.fn at 0xffff901840e0>
+
+    def cleandoc(doc):
+        """Clean up indentation from docstrings.
+    
+        Any whitespace that can be uniformly removed from the second line
+        onwards is removed."""
+        try:
+>           lines = doc.expandtabs().split('\n')
+                    ^^^^^^^^^^^^^^
+E           AttributeError: 'function' object has no attribute 'expandtabs'
+
+/usr/local/lib/python3.12/inspect.py:888: AttributeError
+_________________ test_r1_two_help_invocations_show_each_value _________________
+
+    def test_r1_two_help_invocations_show_each_value():
+        fn, state = _counter("run {n}")
+    
+        @click.command(context_settings={"terminal_width": 80})
+>       @click.option("--alpha", help=fn)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_factory_callable_help.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+src/click/core.py:2387: in __init__
+    help = inspect.cleandoc(help)
+           ^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+doc = <function _counter.<locals>.fn at 0xffff90184680>
+
+    def cleandoc(doc):
+        """Clean up indentation from docstrings.
+    
+        Any whitespace that can be uniformly removed from the second line
+        onwards is removed."""
+        try:
+>           lines = doc.expandtabs().split('\n')
+                    ^^^^^^^^^^^^^^
+E           AttributeError: 'function' object has no attribute 'expandtabs'
+
+/usr/local/lib/python3.12/inspect.py:888: AttributeError
+_________________ test_r2_none_result_gives_empty_description __________________
+
+    def test_r2_none_result_gives_empty_description():
+>       opt = click.Option(["--alpha"], help=lambda: None)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_factory_callable_help.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/core.py:3004: in __init__
+    super().__init__(
+src/click/core.py:2387: in __init__
+    help = inspect.cleandoc(help)
+           ^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+doc = <function test_r2_none_result_gives_empty_description.<locals>.<lambda> at 0xffff9084c0e0>
+
+    def cleandoc(doc):
+        """Clean up indentation from docstrings.
+    
+        Any whitespace that can be uniformly removed from the second line
+        onwards is removed."""
+        try:
+>           lines = doc.expandtabs().split('\n')
+                    ^^^^^^^^^^^^^^
+E           AttributeError: 'function' object has no attribute 'expandtabs'
+
+/usr/local/lib/python3.12/inspect.py:888: AttributeError
+______________ test_r2_none_result_with_extras_only_shows_extras _______________
+
+    def test_r2_none_result_with_extras_only_shows_extras():
+>       opt = click.Option(
+            ["--alpha"], type=int, default=7, show_default=True, help=lambda: None
+        )
+
+tests/test_factory_callable_help.py:96: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/core.py:3004: in __init__
+    super().__init__(
+src/click/core.py:2387: in __init__
+    help = inspect.cleandoc(help)
+           ^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+doc = <function test_r2_none_result_with_extras_only_shows_extras.<locals>.<lambda> at 0xffff907db2e0>
+
+    def cleandoc(doc):
+        """Clean up indentation from docstrings.
+    
+        Any whitespace that can be uniformly removed from the second line
+        onwards is removed."""
+        try:
+>           lines = doc.expandtabs().split('\n')
+                    ^^^^^^^^^^^^^^
+E           AttributeError: 'function' object has no attribute 'expandtabs'
+
+/usr/local/lib/python3.12/inspect.py:888: AttributeError
+_____________ test_r2_none_result_in_help_output_has_no_none_text ______________
+
+    def test_r2_none_result_in_help_output_has_no_none_text():
+        @click.command(context_settings={"terminal_width": 80})
+>       @click.option("--alpha", help=lambda: None)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_factory_callable_help.py:106: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+src/click/core.py:2387: in __init__
+    help = inspect.cleandoc(help)
+           ^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+doc = <function test_r2_none_result_in_help_output_has_no_none_text.<locals>.<lambda> at 0xffff90184900>
+
+    def cleandoc(doc):
+        """Clean up indentation from docstrings.
+    
+        Any whitespace that can be uniformly removed from the second line
+        onwards is removed."""
+        try:
+>           lines = doc.expandtabs().split('\n')
+                    ^^^^^^^^^^^^^^
+E           AttributeError: 'function' object has no attribute 'expandtabs'
+
+/usr/local/lib/python3.12/inspect.py:888: AttributeError
+____________________________ test_r3_default_suffix ____________________________
+
+    def test_r3_default_suffix():
+>       opt = click.Option(
+            ["--num"], type=int, default=9, show_default=True, help=lambda: "Total"
+        )
+
+tests/test_factory_callable_help.py:120: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/core.py:3004: in __init__
+    super().__init__(
+src/click/core.py:2387: in __init__
+    help = inspect.cleandoc(help)
+           ^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+doc = <function test_r3_default_suffix.<locals>.<lambda> at 0xffff90184ae0>
+
+    def cleandoc(doc):
+        """Clean up indentation from docstrings.
+    
+        Any whitespace that can be uniformly removed from the second line
+        onwards is removed."""
+        try:
+>           lines = doc.expandtabs().split('\n')
+                    ^^^^^^^^^^^^^^
+E           AttributeError: 'function' object has no attribute 'expandtabs'
+
+/usr/local/lib/python3.12/inspect.py:888: AttributeError
+___________________________ test_r3_required_suffix ____________________________
+
+    def test_r3_required_suffix():
+>       opt = click.Option(["--num"], required=True, help=lambda: "Total")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_factory_callable_help.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/core.py:3004: in __init__
+    super().__init__(
+src/click/core.py:2387: in __init__
+    help = inspect.cleandoc(help)
+           ^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+doc = <function test_r3_required_suffix.<locals>.<lambda> at 0xffff90184720>
+
+    def cleandoc(doc):
+        """Clean up indentation from docstrings.
+    
+        Any whitespace that can be uniformly removed from the second line
+        onwards is removed."""
+        try:
+>           lines = doc.expandtabs().split('\n')
+                    ^^^^^^^^^^^^^^
+E           AttributeError: 'function' object has no attribute 'expandtabs'
+
+/usr/local/lib/python3.12/inspect.py:888: AttributeError
+_____________________________ test_r3_range_suffix _____________________________
+
+    def test_r3_range_suffix():
+>       opt = click.Option(["--num"], type=click.IntRange(2, 8), help=lambda: "Total")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_factory_callable_help.py:134: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/core.py:3004: in __init__
+    super().__init__(
+src/click/core.py:2387: in __init__
+    help = inspect.cleandoc(help)
+           ^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+doc = <function test_r3_range_suffix.<locals>.<lambda> at 0xffff90184b80>
+
+    def cleandoc(doc):
+        """Clean up indentation from docstrings.
+    
+        Any whitespace that can be uniformly removed from the second line
+        onwards is removed."""
+        try:
+>           lines = doc.expandtabs().split('\n')
+                    ^^^^^^^^^^^^^^
+E           AttributeError: 'function' object has no attribute 'expandtabs'
+
+/usr/local/lib/python3.12/inspect.py:888: AttributeError
+____________________________ test_r3_envvar_suffix _____________________________
+
+    def test_r3_envvar_suffix():
+>       opt = click.Option(
+            ["--num"], envvar="TOOL_NUM_X", show_envvar=True, help=lambda: "Total"
+        )
+
+tests/test_factory_callable_help.py:143: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/core.py:3004: in __init__
+    super().__init__(
+src/click/core.py:2387: in __init__
+    help = inspect.cleandoc(help)
+           ^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+doc = <function test_r3_envvar_suffix.<locals>.<lambda> at 0xffff90185080>
+
+    def cleandoc(doc):
+        """Clean up indentation from docstrings.
+    
+        Any whitespace that can be uniformly removed from the second line
+        onwards is removed."""
+        try:
+>           lines = doc.expandtabs().split('\n')
+                    ^^^^^^^^^^^^^^
+E           AttributeError: 'function' object has no attribute 'expandtabs'
+
+/usr/local/lib/python3.12/inspect.py:888: AttributeError
+____________________ test_r3_default_suffix_with_other_text ____________________
+
+    def test_r3_default_suffix_with_other_text():
+>       opt = click.Option(
+            ["--size"], type=int, default=3, show_default=True, help=lambda: "Tally"
+        )
+
+tests/test_factory_callable_help.py:151: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/core.py:3004: in __init__
+    super().__init__(
+src/click/core.py:2387: in __init__
+    help = inspect.cleandoc(help)
+           ^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+doc = <function test_r3_default_suffix_with_other_text.<locals>.<lambda> at 0xffff90184e00>
+
+    def cleandoc(doc):
+        """Clean up indentation from docstrings.
+    
+        Any whitespace that can be uniformly removed from the second line
+        onwards is removed."""
+        try:
+>           lines = doc.expandtabs().split('\n')
+                    ^^^^^^^^^^^^^^
+E           AttributeError: 'function' object has no attribute 'expandtabs'
+
+/usr/local/lib/python3.12/inspect.py:888: AttributeError
+____________________ test_r3_property_matches_plain_string _____________________
+
+    def test_r3_property_matches_plain_string():
+        rng = random.Random(1234)
+        words = ["alpha", "beta", "gamma", "delta", "sigma", "omega"]
+        for _ in range(40):
+            text = " ".join(rng.choice(words) for _ in range(rng.randint(1, 4)))
+            default = rng.randint(0, 100)
+            required = rng.random() < 0.3
+            lo = rng.randint(0, 5)
+            hi = lo + rng.randint(1, 20)
+            kwargs = dict(
+                type=click.IntRange(lo, hi),
+                default=default if not required else None,
+                show_default=True,
+                required=required,
+            )
+            if rng.random() < 0.5:
+                kwargs["envvar"] = "TOOL_RND"
+                kwargs["show_envvar"] = True
+            if rng.random() < 0.5 and not required:
+                kwargs.update(deprecated=rng.choice([True, "gone soon"]))
+            plain = click.Option(["--num"], help=text, **kwargs)
+>           lazy = click.Option(["--num"], help=lambda t=text: t, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_factory_callable_help.py:179: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/core.py:3004: in __init__
+    super().__init__(
+src/click/core.py:2387: in __init__
+    help = inspect.cleandoc(help)
+           ^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+doc = <function test_r3_property_matches_plain_string.<locals>.<lambda> at 0xffff90185580>
+
+    def cleandoc(doc):
+        """Clean up indentation from docstrings.
+    
+        Any whitespace that can be uniformly removed from the second line
+        onwards is removed."""
+        try:
+>           lines = doc.expandtabs().split('\n')
+                    ^^^^^^^^^^^^^^
+E           AttributeError: 'function' object has no attribute 'expandtabs'
+
+/usr/local/lib/python3.12/inspect.py:888: AttributeError
+___________________ test_r4_deprecated_label_appended[flag] ____________________
+
+dep_value = True
+
+    @pytest.mark.parametrize(
+        "dep_value", [True, "use --new instead"], ids=["flag", "msg"]
+    )
+    def test_r4_deprecated_label_appended(dep_value):
+>       lazy = click.Option(["--num"], help=lambda: "Total", deprecated=dep_value)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_factory_callable_help.py:191: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/core.py:3004: in __init__
+    super().__init__(
+src/click/core.py:2387: in __init__
+    help = inspect.cleandoc(help)
+           ^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+doc = <function test_r4_deprecated_label_appended.<locals>.<lambda> at 0xffff901858a0>
+
+    def cleandoc(doc):
+        """Clean up indentation from docstrings.
+    
+        Any whitespace that can be uniformly removed from the second line
+        onwards is removed."""
+        try:
+>           lines = doc.expandtabs().split('\n')
+                    ^^^^^^^^^^^^^^
+E           AttributeError: 'function' object has no attribute 'expandtabs'
+
+/usr/local/lib/python3.12/inspect.py:888: AttributeError
+____________________ test_r4_deprecated_label_appended[msg] ____________________
+
+dep_value = 'use --new instead'
+
+    @pytest.mark.parametrize(
+        "dep_value", [True, "use --new instead"], ids=["flag", "msg"]
+    )
+    def test_r4_deprecated_label_appended(dep_value):
+>       lazy = click.Option(["--num"], help=lambda: "Total", deprecated=dep_value)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_factory_callable_help.py:191: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/core.py:3004: in __init__
+    super().__init__(
+src/click/core.py:2387: in __init__
+    help = inspect.cleandoc(help)
+           ^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+doc = <function test_r4_deprecated_label_appended.<locals>.<lambda> at 0xffff901840e0>
+
+    def cleandoc(doc):
+        """Clean up indentation from docstrings.
+    
+        Any whitespace that can be uniformly removed from the second line
+        onwards is removed."""
+        try:
+>           lines = doc.expandtabs().split('\n')
+                    ^^^^^^^^^^^^^^
+E           AttributeError: 'function' object has no attribute 'expandtabs'
+
+/usr/local/lib/python3.12/inspect.py:888: AttributeError
+_______________________ test_r4_deprecated_message_text ________________________
+
+    def test_r4_deprecated_message_text():
+>       lazy = click.Option(["--num"], help=lambda: "Total", deprecated="use --new")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_factory_callable_help.py:201: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/core.py:3004: in __init__
+    super().__init__(
+src/click/core.py:2387: in __init__
+    help = inspect.cleandoc(help)
+           ^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+doc = <function test_r4_deprecated_message_text.<locals>.<lambda> at 0xffff90185580>
+
+    def cleandoc(doc):
+        """Clean up indentation from docstrings.
+    
+        Any whitespace that can be uniformly removed from the second line
+        onwards is removed."""
+        try:
+>           lines = doc.expandtabs().split('\n')
+                    ^^^^^^^^^^^^^^
+E           AttributeError: 'function' object has no attribute 'expandtabs'
+
+/usr/local/lib/python3.12/inspect.py:888: AttributeError
+_______________________ test_r4_none_result_label_alone ________________________
+
+    def test_r4_none_result_label_alone():
+>       lazy = click.Option(["--num"], help=lambda: None, deprecated=True)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_factory_callable_help.py:207: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/core.py:3004: in __init__
+    super().__init__(
+src/click/core.py:2387: in __init__
+    help = inspect.cleandoc(help)
+           ^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+doc = <function test_r4_none_result_label_alone.<locals>.<lambda> at 0xffff90185120>
+
+    def cleandoc(doc):
+        """Clean up indentation from docstrings.
+    
+        Any whitespace that can be uniformly removed from the second line
+        onwards is removed."""
+        try:
+>           lines = doc.expandtabs().split('\n')
+                    ^^^^^^^^^^^^^^
+E           AttributeError: 'function' object has no attribute 'expandtabs'
+
+/usr/local/lib/python3.12/inspect.py:888: AttributeError
+________________________ test_r4_deprecated_with_extras ________________________
+
+    def test_r4_deprecated_with_extras():
+>       lazy = click.Option(
+            ["--num"],
+            type=int,
+            default=4,
+            show_default=True,
+            help=lambda: "Total",
+            deprecated=True,
+        )
+
+tests/test_factory_callable_help.py:216: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/core.py:3004: in __init__
+    super().__init__(
+src/click/core.py:2387: in __init__
+    help = inspect.cleandoc(help)
+           ^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+doc = <function test_r4_deprecated_with_extras.<locals>.<lambda> at 0xffff901853a0>
+
+    def cleandoc(doc):
+        """Clean up indentation from docstrings.
+    
+        Any whitespace that can be uniformly removed from the second line
+        onwards is removed."""
+        try:
+>           lines = doc.expandtabs().split('\n')
+                    ^^^^^^^^^^^^^^
+E           AttributeError: 'function' object has no attribute 'expandtabs'
+
+/usr/local/lib/python3.12/inspect.py:888: AttributeError
+________________ test_r5_option_info_dict_reports_current_value ________________
+
+    def test_r5_option_info_dict_reports_current_value():
+        state = {"text": "first"}
+>       opt = click.Option(["--num"], help=lambda: state["text"])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_factory_callable_help.py:241: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/core.py:3004: in __init__
+    super().__init__(
+src/click/core.py:2387: in __init__
+    help = inspect.cleandoc(help)
+           ^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+doc = <function test_r5_option_info_dict_reports_current_value.<locals>.<lambda> at 0xffff90185f80>
+
+    def cleandoc(doc):
+        """Clean up indentation from docstrings.
+    
+        Any whitespace that can be uniformly removed from the second line
+        onwards is removed."""
+        try:
+>           lines = doc.expandtabs().split('\n')
+                    ^^^^^^^^^^^^^^
+E           AttributeError: 'function' object has no attribute 'expandtabs'
+
+/usr/local/lib/python3.12/inspect.py:888: AttributeError
+__________________ test_r5_option_info_dict_deprecated_label ___________________
+
+    def test_r5_option_info_dict_deprecated_label():
+>       lazy = click.Option(["--num"], help=lambda: "Total", deprecated="old")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_factory_callable_help.py:248: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/core.py:3004: in __init__
+    super().__init__(
+src/click/core.py:2387: in __init__
+    help = inspect.cleandoc(help)
+           ^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+doc = <function test_r5_option_info_dict_deprecated_label.<locals>.<lambda> at 0xffff90184ae0>
+
+    def cleandoc(doc):
+        """Clean up indentation from docstrings.
+    
+        Any whitespace that can be uniformly removed from the second line
+        onwards is removed."""
+        try:
+>           lines = doc.expandtabs().split('\n')
+                    ^^^^^^^^^^^^^^
+E           AttributeError: 'function' object has no attribute 'expandtabs'
+
+/usr/local/lib/python3.12/inspect.py:888: AttributeError
+________________________ test_r5_option_info_dict_none _________________________
+
+    def test_r5_option_info_dict_none():
+>       opt = click.Option(["--num"], help=lambda: None)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_factory_callable_help.py:255: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/core.py:3004: in __init__
+    super().__init__(
+src/click/core.py:2387: in __init__
+    help = inspect.cleandoc(help)
+           ^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+doc = <function test_r5_option_info_dict_none.<locals>.<lambda> at 0xffff90186700>
+
+    def cleandoc(doc):
+        """Clean up indentation from docstrings.
+    
+        Any whitespace that can be uniformly removed from the second line
+        onwards is removed."""
+        try:
+>           lines = doc.expandtabs().split('\n')
+                    ^^^^^^^^^^^^^^
+E           AttributeError: 'function' object has no attribute 'expandtabs'
+
+/usr/local/lib/python3.12/inspect.py:888: AttributeError
+__________________ test_r5_option_info_dict_invoked_each_call __________________
+
+    def test_r5_option_info_dict_invoked_each_call():
+        fn, state = _counter("info {n}")
+>       opt = click.Option(["--num"], help=fn)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_factory_callable_help.py:261: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/core.py:3004: in __init__
+    super().__init__(
+src/click/core.py:2387: in __init__
+    help = inspect.cleandoc(help)
+           ^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+doc = <function _counter.<locals>.fn at 0xffff90186480>
+
+    def cleandoc(doc):
+        """Clean up indentation from docstrings.
+    
+        Any whitespace that can be uniformly removed from the second line
+        onwards is removed."""
+        try:
+>           lines = doc.expandtabs().split('\n')
+                    ^^^^^^^^^^^^^^
+E           AttributeError: 'function' object has no attribute 'expandtabs'
+
+/usr/local/lib/python3.12/inspect.py:888: AttributeError
+__________________________ test_r5_argument_info_dict __________________________
+
+    def test_r5_argument_info_dict():
+        state = {"text": "one"}
+>       arg = click.Argument(["src"], help=lambda: state["text"])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_factory_callable_help.py:269: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/core.py:3733: in __init__
+    super().__init__(param_decls, required=required, help=help, **attrs)
+src/click/core.py:2387: in __init__
+    help = inspect.cleandoc(help)
+           ^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+doc = <function test_r5_argument_info_dict.<locals>.<lambda> at 0xffff90186160>
+
+    def cleandoc(doc):
+        """Clean up indentation from docstrings.
+    
+        Any whitespace that can be uniformly removed from the second line
+        onwards is removed."""
+        try:
+>           lines = doc.expandtabs().split('\n')
+                    ^^^^^^^^^^^^^^
+E           AttributeError: 'function' object has no attribute 'expandtabs'
+
+/usr/local/lib/python3.12/inspect.py:888: AttributeError
+_______________________ test_r5_argument_info_dict_none ________________________
+
+    def test_r5_argument_info_dict_none():
+>       arg = click.Argument(["src"], help=lambda: None)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_factory_callable_help.py:276: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/core.py:3733: in __init__
+    super().__init__(param_decls, required=required, help=help, **attrs)
+src/click/core.py:2387: in __init__
+    help = inspect.cleandoc(help)
+           ^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+doc = <function test_r5_argument_info_dict_none.<locals>.<lambda> at 0xffff90184f40>
+
+    def cleandoc(doc):
+        """Clean up indentation from docstrings.
+    
+        Any whitespace that can be uniformly removed from the second line
+        onwards is removed."""
+        try:
+>           lines = doc.expandtabs().split('\n')
+                    ^^^^^^^^^^^^^^
+E           AttributeError: 'function' object has no attribute 'expandtabs'
+
+/usr/local/lib/python3.12/inspect.py:888: AttributeError
+_________________ test_r6_argument_not_called_at_construction __________________
+
+    def test_r6_argument_not_called_at_construction():
+        fn, state = _counter()
+>       click.Argument(["src"], help=fn)
+
+tests/test_factory_callable_help.py:285: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/core.py:3733: in __init__
+    super().__init__(param_decls, required=required, help=help, **attrs)
+src/click/core.py:2387: in __init__
+    help = inspect.cleandoc(help)
+           ^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+doc = <function _counter.<locals>.fn at 0xffff90186e80>
+
+    def cleandoc(doc):
+        """Clean up indentation from docstrings.
+    
+        Any whitespace that can be uniformly removed from the second line
+        onwards is removed."""
+        try:
+>           lines = doc.expandtabs().split('\n')
+                    ^^^^^^^^^^^^^^
+E           AttributeError: 'function' object has no attribute 'expandtabs'
+
+/usr/local/lib/python3.12/inspect.py:888: AttributeError
+_______________ test_r6_argument_get_help_record_calls_each_time _______________
+
+    def test_r6_argument_get_help_record_calls_each_time():
+        fn, state = _counter("arg {n}")
+>       arg = click.Argument(["src"], help=fn)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_factory_callable_help.py:291: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/core.py:3733: in __init__
+    super().__init__(param_decls, required=required, help=help, **attrs)
+src/click/core.py:2387: in __init__
+    help = inspect.cleandoc(help)
+           ^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+doc = <function _counter.<locals>.fn at 0xffff90186c00>
+
+    def cleandoc(doc):
+        """Clean up indentation from docstrings.
+    
+        Any whitespace that can be uniformly removed from the second line
+        onwards is removed."""
+        try:
+>           lines = doc.expandtabs().split('\n')
+                    ^^^^^^^^^^^^^^
+E           AttributeError: 'function' object has no attribute 'expandtabs'
+
+/usr/local/lib/python3.12/inspect.py:888: AttributeError
+____________________ test_r6_argument_none_gives_empty_text ____________________
+
+    def test_r6_argument_none_gives_empty_text():
+>       arg = click.Argument(["src"], help=lambda: None)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_factory_callable_help.py:303: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/core.py:3733: in __init__
+    super().__init__(param_decls, required=required, help=help, **attrs)
+src/click/core.py:2387: in __init__
+    help = inspect.cleandoc(help)
+           ^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+doc = <function test_r6_argument_none_gives_empty_text.<locals>.<lambda> at 0xffff90187060>
+
+    def cleandoc(doc):
+        """Clean up indentation from docstrings.
+    
+        Any whitespace that can be uniformly removed from the second line
+        onwards is removed."""
+        try:
+>           lines = doc.expandtabs().split('\n')
+                    ^^^^^^^^^^^^^^
+E           AttributeError: 'function' object has no attribute 'expandtabs'
+
+/usr/local/lib/python3.12/inspect.py:888: AttributeError
+_______________________ test_r6_argument_in_help_output ________________________
+
+    def test_r6_argument_in_help_output():
+        @click.command(context_settings={"terminal_width": 80})
+>       @click.argument("src", help=lambda: "Source file")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_factory_callable_help.py:312: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:346: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3733: in __init__
+    super().__init__(param_decls, required=required, help=help, **attrs)
+src/click/core.py:2387: in __init__
+    help = inspect.cleandoc(help)
+           ^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+doc = <function test_r6_argument_in_help_output.<locals>.<lambda> at 0xffff90186c00>
+
+    def cleandoc(doc):
+        """Clean up indentation from docstrings.
+    
+        Any whitespace that can be uniformly removed from the second line
+        onwards is removed."""
+        try:
+>           lines = doc.expandtabs().split('\n')
+                    ^^^^^^^^^^^^^^
+E           AttributeError: 'function' object has no attribute 'expandtabs'
+
+/usr/local/lib/python3.12/inspect.py:888: AttributeError
+-------------- generated xml file: /tmp/tmp.uJJmzJMfpm/junit.xml ---------------
+=========================== short test summary info ============================
+FAILED tests/test_factory_callable_help.py::test_r1_not_called_on_construction
+FAILED tests/test_factory_callable_help.py::test_r1_not_called_on_construction_when_deprecated
+FAILED tests/test_factory_callable_help.py::test_r1_not_called_by_decorator
+FAILED tests/test_factory_callable_help.py::test_r1_called_once_per_get_help_record
+FAILED tests/test_factory_callable_help.py::test_r1_two_help_invocations_show_each_value
+FAILED tests/test_factory_callable_help.py::test_r2_none_result_gives_empty_description
+FAILED tests/test_factory_callable_help.py::test_r2_none_result_with_extras_only_shows_extras
+FAILED tests/test_factory_callable_help.py::test_r2_none_result_in_help_output_has_no_none_text
+FAILED tests/test_factory_callable_help.py::test_r3_default_suffix - Attribut...
+FAILED tests/test_factory_callable_help.py::test_r3_required_suffix - Attribu...
+FAILED tests/test_factory_callable_help.py::test_r3_range_suffix - AttributeE...
+FAILED tests/test_factory_callable_help.py::test_r3_envvar_suffix - Attribute...
+FAILED tests/test_factory_callable_help.py::test_r3_default_suffix_with_other_text
+FAILED tests/test_factory_callable_help.py::test_r3_property_matches_plain_string
+FAILED tests/test_factory_callable_help.py::test_r4_deprecated_label_appended[flag]
+FAILED tests/test_factory_callable_help.py::test_r4_deprecated_label_appended[msg]
+FAILED tests/test_factory_callable_help.py::test_r4_deprecated_message_text
+FAILED tests/test_factory_callable_help.py::test_r4_none_result_label_alone
+FAILED tests/test_factory_callable_help.py::test_r4_deprecated_with_extras - ...
+FAILED tests/test_factory_callable_help.py::test_r5_option_info_dict_reports_current_value
+FAILED tests/test_factory_callable_help.py::test_r5_option_info_dict_deprecated_label
+FAILED tests/test_factory_callable_help.py::test_r5_option_info_dict_none - A...
+FAILED tests/test_factory_callable_help.py::test_r5_option_info_dict_invoked_each_call
+FAILED tests/test_factory_callable_help.py::test_r5_argument_info_dict - Attr...
+FAILED tests/test_factory_callable_help.py::test_r5_argument_info_dict_none
+FAILED tests/test_factory_callable_help.py::test_r6_argument_not_called_at_construction
+FAILED tests/test_factory_callable_help.py::test_r6_argument_get_help_record_calls_each_time
+FAILED tests/test_factory_callable_help.py::test_r6_argument_none_gives_empty_text
+FAILED tests/test_factory_callable_help.py::test_r6_argument_in_help_output
+=== 29 failed, 2439 passed, 24 skipped, 31000 deselected, 1 xfailed in 6.00s ===
+{
+ "reward": 0.0,
+ "fail_to_pass_passed": [],
+ "fail_to_pass_failed": [
+  "tests/test_factory_callable_help.py::test_r1_called_once_per_get_help_record",
+  "tests/test_factory_callable_help.py::test_r1_not_called_by_decorator",
+  "tests/test_factory_callable_help.py::test_r1_not_called_on_construction",
+  "tests/test_factory_callable_help.py::test_r1_not_called_on_construction_when_deprecated",
+  "tests/test_factory_callable_help.py::test_r1_two_help_invocations_show_each_value",
+  "tests/test_factory_callable_help.py::test_r2_none_result_gives_empty_description",
+  "tests/test_factory_callable_help.py::test_r2_none_result_in_help_output_has_no_none_text",
+  "tests/test_factory_callable_help.py::test_r2_none_result_with_extras_only_shows_extras",
+  "tests/test_factory_callable_help.py::test_r3_default_suffix",
+  "tests/test_factory_callable_help.py::test_r3_default_suffix_with_other_text",
+  "tests/test_factory_callable_help.py::test_r3_envvar_suffix",
+  "tests/test_factory_callable_help.py::test_r3_property_matches_plain_string",
+  "tests/test_factory_callable_help.py::test_r3_range_suffix",
+  "tests/test_factory_callable_help.py::test_r3_required_suffix",
+  "tests/test_factory_callable_help.py::test_r4_deprecated_label_appended[flag]",
+  "tests/test_factory_callable_help.py::test_r4_deprecated_label_appended[msg]",
+  "tests/test_factory_callable_help.py::test_r4_deprecated_message_text",
+  "tests/test_factory_callable_help.py::test_r4_deprecated_with_extras",
+  "tests/test_factory_callable_help.py::test_r4_none_result_label_alone",
+  "tests/test_factory_callable_help.py::test_r5_argument_info_dict",
+  "tests/test_factory_callable_help.py::test_r5_argument_info_dict_none",
+  "tests/test_factory_callable_help.py::test_r5_option_info_dict_deprecated_label",
+  "tests/test_factory_callable_help.py::test_r5_option_info_dict_invoked_each_call",
+  "tests/test_factory_callable_help.py::test_r5_option_info_dict_none",
+  "tests/test_factory_callable_help.py::test_r5_option_info_dict_reports_current_value",
+  "tests/test_factory_callable_help.py::test_r6_argument_get_help_record_calls_each_time",
+  "tests/test_factory_callable_help.py::test_r6_argument_in_help_output",
+  "tests/test_factory_callable_help.py::test_r6_argument_none_gives_empty_text",
+  "tests/test_factory_callable_help.py::test_r6_argument_not_called_at_construction"
+ ],
+ "pass_to_pass_failed": [],
+ "pass_to_pass_total": 2377
+}

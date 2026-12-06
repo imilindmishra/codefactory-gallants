@@ -1,0 +1,13 @@
+{
+    "job_name": "2026-12-05__22-15-14",
+    "jobs_dir": "output/harbor_runs/clirunner-can-hide-the-host-environment/oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "output/tasks/clirunner-can-hide-the-host-environment"
+        }
+    ]
+}

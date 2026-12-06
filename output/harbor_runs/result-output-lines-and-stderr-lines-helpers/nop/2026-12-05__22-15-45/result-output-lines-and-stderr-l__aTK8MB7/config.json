@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "output/tasks/result-output-lines-and-stderr-lines-helpers"
+    },
+    "trial_name": "result-output-lines-and-stderr-l__aTK8MB7",
+    "trials_dir": "output/harbor_runs/result-output-lines-and-stderr-lines-helpers/nop/2026-12-05__22-15-45",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "57902ebf-f8f7-4042-9fb0-05733bfacf32"
+}

@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "output/tasks/show-full-help-page-on-usage-errors"
+    },
+    "trial_name": "show-full-help-page-on-usage-err__Q7nSyXc",
+    "trials_dir": "output/harbor_runs/show-full-help-page-on-usage-errors/oracle/2026-12-05__22-17-18",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "4cb17122-4cb1-484e-ba79-84b6af871870"
+}

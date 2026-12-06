@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "output/tasks/show-full-help-page-on-usage-errors"
+    },
+    "trial_name": "show-full-help-page-on-usage-err__jDCWjjW",
+    "trials_dir": "output/harbor_runs/show-full-help-page-on-usage-errors/nop/2026-12-05__22-16-49",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "48577ca4-e5b3-4a8b-9e0a-604defd51836"
+}

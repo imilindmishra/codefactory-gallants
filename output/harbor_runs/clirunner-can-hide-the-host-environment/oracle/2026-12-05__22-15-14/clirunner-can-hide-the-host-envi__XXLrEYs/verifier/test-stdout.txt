@@ -1,0 +1,107 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.0.2, pluggy-1.6.0
+rootdir: /app
+configfile: ../tmp/tmp.E34wNLWs0J/pyproject.toml
+collected 33484 items / 31000 deselected / 2484 selected
+
+tests/test_abort_interrupt.py ........                                   [  0%]
+tests/test_arguments.py ................................................ [  2%]
+....................................................................     [  4%]
+tests/test_basic.py .................................................... [  7%]
+.........................................................                [  9%]
+tests/test_chain.py ...............x                                     [ 10%]
+tests/test_command_decorators.py .........                               [ 10%]
+tests/test_commands.py ................................................. [ 12%]
+.......................................................                  [ 14%]
+tests/test_compat.py ................................................... [ 16%]
+........................................................................ [ 19%]
+....................................................                     [ 21%]
+tests/test_context.py ..............................                     [ 22%]
+tests/test_custom_classes.py ......                                      [ 23%]
+tests/test_defaults.py ..............................................    [ 24%]
+tests/test_deprecations.py ............................                  [ 26%]
+tests/test_exceptions/test_FileError.py .                                [ 26%]
+tests/test_factory_inherit_env.py .........................              [ 27%]
+tests/test_formatting.py .....................................           [ 28%]
+tests/test_imports.py .                                                  [ 28%]
+tests/test_info_dict.py ......................................           [ 30%]
+tests/test_normalization.py ...                                          [ 30%]
+tests/test_options.py .................................................. [ 32%]
+........................................................................ [ 35%]
+........................................................................ [ 38%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+..................................................                       [ 57%]
+tests/test_parser.py .......                                             [ 57%]
+tests/test_shell_completion.py ......................................... [ 59%]
+.................                                                        [ 60%]
+tests/test_stream_lifecycle.py ........................                  [ 61%]
+tests/test_termui.py ................................................... [ 63%]
+.....sssssssssssssssssssss..................ss.......................... [ 66%]
+........................................................................ [ 68%]
+........................................................................ [ 71%]
+...............                                                          [ 72%]
+tests/test_testing.py .................................s...........      [ 74%]
+tests/test_types/test_Choice.py .                                        [ 74%]
+tests/test_types/test_File.py ..                                         [ 74%]
+tests/test_types/test_FloatRange.py ........                             [ 74%]
+tests/test_types/test_FuncParamType.py ..                                [ 74%]
+tests/test_types/test_IntRange.py ..............                         [ 75%]
+tests/test_types/test_ParamType.py ..                                    [ 75%]
+tests/test_types/test_Path.py .........                                  [ 75%]
+tests/test_types/test_convert_type.py ..............................     [ 76%]
+tests/test_utils/test_KeepOpenFile.py .                                  [ 77%]
+tests/test_utils/test_LazyFile.py .                                      [ 77%]
+tests/test_utils/test__detect_program_name.py ......                     [ 77%]
+tests/test_utils/test__expand_args.py .                                  [ 77%]
+tests/test_utils/test_confirm.py ..                                      [ 77%]
+tests/test_utils/test_echo.py ......                                     [ 77%]
+tests/test_utils/test_echo_via_pager.py ................................ [ 78%]
+.............................                                            [ 80%]
+tests/test_utils/test_format_filename.py .                               [ 80%]
+tests/test_utils/test_make_default_short_help.py ....................... [ 81%]
+.............                                                            [ 81%]
+tests/test_utils/test_open_file.py ...........                           [ 82%]
+tests/test_utils/test_prompt.py .........                                [ 82%]
+tests/test_utils/test_sentinel.py ..........                             [ 82%]
+tests/test_utils/test_style.py ......................................... [ 84%]
+........................................................................ [ 87%]
+........................................................................ [ 90%]
+........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 98%]
+..........................                                               [100%]
+
+-------------- generated xml file: /tmp/tmp.vBjiOGa8qE/junit.xml ---------------
+======== 2459 passed, 24 skipped, 31000 deselected, 1 xfailed in 3.93s =========
+{
+ "reward": 1.0,
+ "fail_to_pass_passed": [
+  "tests/test_factory_inherit_env.py::test_r1_empty_environment_when_nothing_supplied",
+  "tests/test_factory_inherit_env.py::test_r1_environment_contains_only_supplied_entries",
+  "tests/test_factory_inherit_env.py::test_r1_host_variable_hidden_during_invoke",
+  "tests/test_factory_inherit_env.py::test_r1_isolation_hides_host_variables",
+  "tests/test_factory_inherit_env.py::test_r1_random_property",
+  "tests/test_factory_inherit_env.py::test_r2_call_env_overrides_runner_env",
+  "tests/test_factory_inherit_env.py::test_r2_override_in_isolation",
+  "tests/test_factory_inherit_env.py::test_r2_runner_value_used_when_call_does_not_override",
+  "tests/test_factory_inherit_env.py::test_r3_call_null_removes_runner_value",
+  "tests/test_factory_inherit_env.py::test_r3_call_value_overrides_runner_null",
+  "tests/test_factory_inherit_env.py::test_r3_null_in_isolation",
+  "tests/test_factory_inherit_env.py::test_r3_null_values_are_omitted[both-unset]",
+  "tests/test_factory_inherit_env.py::test_r3_null_values_are_omitted[call-unset]",
+  "tests/test_factory_inherit_env.py::test_r3_null_values_are_omitted[runner-unset]",
+  "tests/test_factory_inherit_env.py::test_r4_environment_restored_after_invoke",
+  "tests/test_factory_inherit_env.py::test_r4_restored_after_exception_caught",
+  "tests/test_factory_inherit_env.py::test_r4_restored_after_isolation",
+  "tests/test_factory_inherit_env.py::test_r4_restored_after_isolation_error",
+  "tests/test_factory_inherit_env.py::test_r4_restored_when_exception_propagates"
+ ],
+ "fail_to_pass_failed": [],
+ "pass_to_pass_failed": [],
+ "pass_to_pass_total": 2378
+}

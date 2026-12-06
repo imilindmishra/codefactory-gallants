@@ -1,0 +1,1468 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.0.2, pluggy-1.6.0
+rootdir: /app
+configfile: ../tmp/tmp.PXe2gm7RG4/pyproject.toml
+collected 33523 items / 31000 deselected / 2523 selected
+
+tests/test_abort_interrupt.py ........                                   [  0%]
+tests/test_arguments.py ................................................ [  2%]
+....................................................................     [  4%]
+tests/test_basic.py .................................................... [  6%]
+.........................................................                [  9%]
+tests/test_chain.py ...............x                                     [  9%]
+tests/test_command_decorators.py .........                               [ 10%]
+tests/test_commands.py ................................................. [ 12%]
+.......................................................                  [ 14%]
+tests/test_compat.py ................................................... [ 16%]
+........................................................................ [ 19%]
+....................................................                     [ 21%]
+tests/test_context.py ..............................                     [ 22%]
+tests/test_custom_classes.py ......                                      [ 22%]
+tests/test_defaults.py ..............................................    [ 24%]
+tests/test_deprecations.py ............................                  [ 25%]
+tests/test_exceptions/test_FileError.py .                                [ 25%]
+tests/test_factory_result_lines.py FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF [ 27%]
+FFFFFFFFFFFFFFFFFFFFFFF...F                                              [ 28%]
+tests/test_formatting.py .....................................           [ 29%]
+tests/test_imports.py .                                                  [ 29%]
+tests/test_info_dict.py ......................................           [ 31%]
+tests/test_normalization.py ...                                          [ 31%]
+tests/test_options.py .................................................. [ 33%]
+........................................................................ [ 36%]
+........................................................................ [ 39%]
+........................................................................ [ 41%]
+........................................................................ [ 44%]
+........................................................................ [ 47%]
+........................................................................ [ 50%]
+........................................................................ [ 53%]
+........................................................................ [ 56%]
+..................................................                       [ 58%]
+tests/test_parser.py .......                                             [ 58%]
+tests/test_shell_completion.py ......................................... [ 60%]
+.................                                                        [ 60%]
+tests/test_stream_lifecycle.py ........................                  [ 61%]
+tests/test_termui.py ................................................... [ 63%]
+.....sssssssssssssssssssss..................ss.......................... [ 66%]
+........................................................................ [ 69%]
+........................................................................ [ 72%]
+...............                                                          [ 72%]
+tests/test_testing.py .................................s...........      [ 74%]
+tests/test_types/test_Choice.py .                                        [ 74%]
+tests/test_types/test_File.py ..                                         [ 74%]
+tests/test_types/test_FloatRange.py ........                             [ 75%]
+tests/test_types/test_FuncParamType.py ..                                [ 75%]
+tests/test_types/test_IntRange.py ..............                         [ 75%]
+tests/test_types/test_ParamType.py ..                                    [ 75%]
+tests/test_types/test_Path.py .........                                  [ 76%]
+tests/test_types/test_convert_type.py ..............................     [ 77%]
+tests/test_utils/test_KeepOpenFile.py .                                  [ 77%]
+tests/test_utils/test_LazyFile.py .                                      [ 77%]
+tests/test_utils/test__detect_program_name.py ......                     [ 77%]
+tests/test_utils/test__expand_args.py .                                  [ 77%]
+tests/test_utils/test_confirm.py ..                                      [ 77%]
+tests/test_utils/test_echo.py ......                                     [ 78%]
+tests/test_utils/test_echo_via_pager.py ................................ [ 79%]
+.............................                                            [ 80%]
+tests/test_utils/test_format_filename.py .                               [ 80%]
+tests/test_utils/test_make_default_short_help.py ....................... [ 81%]
+.............                                                            [ 81%]
+tests/test_utils/test_open_file.py ...........                           [ 82%]
+tests/test_utils/test_prompt.py .........                                [ 82%]
+tests/test_utils/test_sentinel.py ..........                             [ 83%]
+tests/test_utils/test_style.py ......................................... [ 84%]
+........................................................................ [ 87%]
+........................................................................ [ 90%]
+........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 98%]
+..........................                                               [100%]
+
+=================================== FAILURES ===================================
+______________________ test_r1_output_lines_basic[three] _______________________
+
+data = b'x\ny\nz\n', expected = ['x', 'y', 'z']
+
+    @pytest.mark.parametrize(
+        ("data", "expected"),
+        [
+            (b"x\ny\nz\n", ["x", "y", "z"]),
+            (b"only\n", ["only"]),
+            (b"no newline at end", ["no newline at end"]),
+        ],
+        ids=["three", "single", "no-trailing-newline"],
+    )
+    def test_r1_output_lines_basic(data, expected):
+        r = make_result(output=data)
+>       assert r.output_lines == expected
+               ^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?
+
+tests/test_factory_result_lines.py:43: AttributeError
+______________________ test_r1_output_lines_basic[single] ______________________
+
+data = b'only\n', expected = ['only']
+
+    @pytest.mark.parametrize(
+        ("data", "expected"),
+        [
+            (b"x\ny\nz\n", ["x", "y", "z"]),
+            (b"only\n", ["only"]),
+            (b"no newline at end", ["no newline at end"]),
+        ],
+        ids=["three", "single", "no-trailing-newline"],
+    )
+    def test_r1_output_lines_basic(data, expected):
+        r = make_result(output=data)
+>       assert r.output_lines == expected
+               ^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?
+
+tests/test_factory_result_lines.py:43: AttributeError
+_______________ test_r1_output_lines_basic[no-trailing-newline] ________________
+
+data = b'no newline at end', expected = ['no newline at end']
+
+    @pytest.mark.parametrize(
+        ("data", "expected"),
+        [
+            (b"x\ny\nz\n", ["x", "y", "z"]),
+            (b"only\n", ["only"]),
+            (b"no newline at end", ["no newline at end"]),
+        ],
+        ids=["three", "single", "no-trailing-newline"],
+    )
+    def test_r1_output_lines_basic(data, expected):
+        r = make_result(output=data)
+>       assert r.output_lines == expected
+               ^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?
+
+tests/test_factory_result_lines.py:43: AttributeError
+__________ test_r1_output_lines_uses_combined_stream_and_is_read_only __________
+
+    def test_r1_output_lines_uses_combined_stream_and_is_read_only():
+        r = make_result(stdout=b"o\n", stderr=b"e\n", output=b"e\no\n")
+>       assert r.output_lines == ["e", "o"]
+               ^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?
+
+tests/test_factory_result_lines.py:49: AttributeError
+_______________________ test_r1_output_lines_from_invoke _______________________
+
+    def test_r1_output_lines_from_invoke():
+        @click.command()
+        def cli():
+            click.echo("first")
+            click.echo("second", err=True)
+            click.echo("third")
+    
+        r = CliRunner().invoke(cli, [])
+>       assert r.output_lines == ["first", "second", "third"]
+               ^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?
+
+tests/test_factory_result_lines.py:62: AttributeError
+_______________________ test_r2_stdout_lines_basic[two] ________________________
+
+data = b'p\nq\n', expected = ['p', 'q']
+
+    @pytest.mark.parametrize(
+        ("data", "expected"),
+        [(b"p\nq\n", ["p", "q"]), (b"solo", ["solo"])],
+        ids=["two", "no-newline"],
+    )
+    def test_r2_stdout_lines_basic(data, expected):
+        r = make_result(stdout=data, stderr=b"ignored\n", output=b"zzz\n")
+>       assert r.stdout_lines == expected
+               ^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'stdout_lines'. Did you mean: 'stdout_bytes'?
+
+tests/test_factory_result_lines.py:72: AttributeError
+____________________ test_r2_stdout_lines_basic[no-newline] ____________________
+
+data = b'solo', expected = ['solo']
+
+    @pytest.mark.parametrize(
+        ("data", "expected"),
+        [(b"p\nq\n", ["p", "q"]), (b"solo", ["solo"])],
+        ids=["two", "no-newline"],
+    )
+    def test_r2_stdout_lines_basic(data, expected):
+        r = make_result(stdout=data, stderr=b"ignored\n", output=b"zzz\n")
+>       assert r.stdout_lines == expected
+               ^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'stdout_lines'. Did you mean: 'stdout_bytes'?
+
+tests/test_factory_result_lines.py:72: AttributeError
+_______________ test_r2_stdout_lines_excludes_stderr_from_invoke _______________
+
+    def test_r2_stdout_lines_excludes_stderr_from_invoke():
+        @click.command()
+        def cli():
+            click.echo("out1")
+            click.echo("err1", err=True)
+            click.echo("out2")
+    
+        r = CliRunner().invoke(cli, [])
+>       assert r.stdout_lines == ["out1", "out2"]
+               ^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'stdout_lines'. Did you mean: 'stdout_bytes'?
+
+tests/test_factory_result_lines.py:84: AttributeError
+________________________ test_r2_stdout_lines_read_only ________________________
+
+    def test_r2_stdout_lines_read_only():
+        r = make_result(stdout=b"q\n")
+>       assert r.stdout_lines == ["q"]
+               ^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'stdout_lines'. Did you mean: 'stdout_bytes'?
+
+tests/test_factory_result_lines.py:90: AttributeError
+______________________ test_r3_stderr_lines_basic[three] _______________________
+
+data = b'e1\ne2\ne3\n', expected = ['e1', 'e2', 'e3']
+
+    @pytest.mark.parametrize(
+        ("data", "expected"),
+        [(b"e1\ne2\ne3\n", ["e1", "e2", "e3"]), (b"tail", ["tail"])],
+        ids=["three", "no-newline"],
+    )
+    def test_r3_stderr_lines_basic(data, expected):
+        r = make_result(stdout=b"ignored\n", stderr=data, output=b"zzz\n")
+>       assert r.stderr_lines == expected
+               ^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'stderr_lines'. Did you mean: 'stderr_bytes'?
+
+tests/test_factory_result_lines.py:102: AttributeError
+____________________ test_r3_stderr_lines_basic[no-newline] ____________________
+
+data = b'tail', expected = ['tail']
+
+    @pytest.mark.parametrize(
+        ("data", "expected"),
+        [(b"e1\ne2\ne3\n", ["e1", "e2", "e3"]), (b"tail", ["tail"])],
+        ids=["three", "no-newline"],
+    )
+    def test_r3_stderr_lines_basic(data, expected):
+        r = make_result(stdout=b"ignored\n", stderr=data, output=b"zzz\n")
+>       assert r.stderr_lines == expected
+               ^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'stderr_lines'. Did you mean: 'stderr_bytes'?
+
+tests/test_factory_result_lines.py:102: AttributeError
+_______________ test_r3_stderr_lines_excludes_stdout_from_invoke _______________
+
+    def test_r3_stderr_lines_excludes_stdout_from_invoke():
+        @click.command()
+        def cli():
+            click.echo("out1")
+            click.echo("err1", err=True)
+            click.echo("err2", err=True)
+    
+        r = CliRunner().invoke(cli, [])
+>       assert r.stderr_lines == ["err1", "err2"]
+               ^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'stderr_lines'. Did you mean: 'stderr_bytes'?
+
+tests/test_factory_result_lines.py:114: AttributeError
+________________________ test_r3_stderr_lines_read_only ________________________
+
+    def test_r3_stderr_lines_read_only():
+        r = make_result(stderr=b"q\n")
+>       assert r.stderr_lines == ["q"]
+               ^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'stderr_lines'. Did you mean: 'stderr_bytes'?
+
+tests/test_factory_result_lines.py:119: AttributeError
+________ test_r4_only_one_trailing_empty_dropped[k-blank-combined-prop] ________
+
+prop = 'output_lines', data = b'k\n\n', expected = ['k', '']
+
+    @pytest.mark.parametrize(
+        "prop", PROPS, ids=["combined-prop", "std-out-prop", "err-stream-prop"]
+    )
+    @pytest.mark.parametrize(
+        ("data", "expected"),
+        [
+            (b"k\n\n", ["k", ""]),
+            (b"\n\n", ["", ""]),
+            (b"\n\n\n", ["", "", ""]),
+            (b"k\n\n\n", ["k", "", ""]),
+        ],
+        ids=["k-blank", "two-newlines", "three-newlines", "k-two-blanks"],
+    )
+    def test_r4_only_one_trailing_empty_dropped(prop, data, expected):
+        r = make_all_same(data)
+>       assert getattr(r, prop) == expected
+               ^^^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?
+
+tests/test_factory_result_lines.py:139: AttributeError
+________ test_r4_only_one_trailing_empty_dropped[k-blank-std-out-prop] _________
+
+prop = 'stdout_lines', data = b'k\n\n', expected = ['k', '']
+
+    @pytest.mark.parametrize(
+        "prop", PROPS, ids=["combined-prop", "std-out-prop", "err-stream-prop"]
+    )
+    @pytest.mark.parametrize(
+        ("data", "expected"),
+        [
+            (b"k\n\n", ["k", ""]),
+            (b"\n\n", ["", ""]),
+            (b"\n\n\n", ["", "", ""]),
+            (b"k\n\n\n", ["k", "", ""]),
+        ],
+        ids=["k-blank", "two-newlines", "three-newlines", "k-two-blanks"],
+    )
+    def test_r4_only_one_trailing_empty_dropped(prop, data, expected):
+        r = make_all_same(data)
+>       assert getattr(r, prop) == expected
+               ^^^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'stdout_lines'. Did you mean: 'stdout_bytes'?
+
+tests/test_factory_result_lines.py:139: AttributeError
+_______ test_r4_only_one_trailing_empty_dropped[k-blank-err-stream-prop] _______
+
+prop = 'stderr_lines', data = b'k\n\n', expected = ['k', '']
+
+    @pytest.mark.parametrize(
+        "prop", PROPS, ids=["combined-prop", "std-out-prop", "err-stream-prop"]
+    )
+    @pytest.mark.parametrize(
+        ("data", "expected"),
+        [
+            (b"k\n\n", ["k", ""]),
+            (b"\n\n", ["", ""]),
+            (b"\n\n\n", ["", "", ""]),
+            (b"k\n\n\n", ["k", "", ""]),
+        ],
+        ids=["k-blank", "two-newlines", "three-newlines", "k-two-blanks"],
+    )
+    def test_r4_only_one_trailing_empty_dropped(prop, data, expected):
+        r = make_all_same(data)
+>       assert getattr(r, prop) == expected
+               ^^^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'stderr_lines'. Did you mean: 'stderr_bytes'?
+
+tests/test_factory_result_lines.py:139: AttributeError
+_____ test_r4_only_one_trailing_empty_dropped[two-newlines-combined-prop] ______
+
+prop = 'output_lines', data = b'\n\n', expected = ['', '']
+
+    @pytest.mark.parametrize(
+        "prop", PROPS, ids=["combined-prop", "std-out-prop", "err-stream-prop"]
+    )
+    @pytest.mark.parametrize(
+        ("data", "expected"),
+        [
+            (b"k\n\n", ["k", ""]),
+            (b"\n\n", ["", ""]),
+            (b"\n\n\n", ["", "", ""]),
+            (b"k\n\n\n", ["k", "", ""]),
+        ],
+        ids=["k-blank", "two-newlines", "three-newlines", "k-two-blanks"],
+    )
+    def test_r4_only_one_trailing_empty_dropped(prop, data, expected):
+        r = make_all_same(data)
+>       assert getattr(r, prop) == expected
+               ^^^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?
+
+tests/test_factory_result_lines.py:139: AttributeError
+______ test_r4_only_one_trailing_empty_dropped[two-newlines-std-out-prop] ______
+
+prop = 'stdout_lines', data = b'\n\n', expected = ['', '']
+
+    @pytest.mark.parametrize(
+        "prop", PROPS, ids=["combined-prop", "std-out-prop", "err-stream-prop"]
+    )
+    @pytest.mark.parametrize(
+        ("data", "expected"),
+        [
+            (b"k\n\n", ["k", ""]),
+            (b"\n\n", ["", ""]),
+            (b"\n\n\n", ["", "", ""]),
+            (b"k\n\n\n", ["k", "", ""]),
+        ],
+        ids=["k-blank", "two-newlines", "three-newlines", "k-two-blanks"],
+    )
+    def test_r4_only_one_trailing_empty_dropped(prop, data, expected):
+        r = make_all_same(data)
+>       assert getattr(r, prop) == expected
+               ^^^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'stdout_lines'. Did you mean: 'stdout_bytes'?
+
+tests/test_factory_result_lines.py:139: AttributeError
+____ test_r4_only_one_trailing_empty_dropped[two-newlines-err-stream-prop] _____
+
+prop = 'stderr_lines', data = b'\n\n', expected = ['', '']
+
+    @pytest.mark.parametrize(
+        "prop", PROPS, ids=["combined-prop", "std-out-prop", "err-stream-prop"]
+    )
+    @pytest.mark.parametrize(
+        ("data", "expected"),
+        [
+            (b"k\n\n", ["k", ""]),
+            (b"\n\n", ["", ""]),
+            (b"\n\n\n", ["", "", ""]),
+            (b"k\n\n\n", ["k", "", ""]),
+        ],
+        ids=["k-blank", "two-newlines", "three-newlines", "k-two-blanks"],
+    )
+    def test_r4_only_one_trailing_empty_dropped(prop, data, expected):
+        r = make_all_same(data)
+>       assert getattr(r, prop) == expected
+               ^^^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'stderr_lines'. Did you mean: 'stderr_bytes'?
+
+tests/test_factory_result_lines.py:139: AttributeError
+____ test_r4_only_one_trailing_empty_dropped[three-newlines-combined-prop] _____
+
+prop = 'output_lines', data = b'\n\n\n', expected = ['', '', '']
+
+    @pytest.mark.parametrize(
+        "prop", PROPS, ids=["combined-prop", "std-out-prop", "err-stream-prop"]
+    )
+    @pytest.mark.parametrize(
+        ("data", "expected"),
+        [
+            (b"k\n\n", ["k", ""]),
+            (b"\n\n", ["", ""]),
+            (b"\n\n\n", ["", "", ""]),
+            (b"k\n\n\n", ["k", "", ""]),
+        ],
+        ids=["k-blank", "two-newlines", "three-newlines", "k-two-blanks"],
+    )
+    def test_r4_only_one_trailing_empty_dropped(prop, data, expected):
+        r = make_all_same(data)
+>       assert getattr(r, prop) == expected
+               ^^^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?
+
+tests/test_factory_result_lines.py:139: AttributeError
+_____ test_r4_only_one_trailing_empty_dropped[three-newlines-std-out-prop] _____
+
+prop = 'stdout_lines', data = b'\n\n\n', expected = ['', '', '']
+
+    @pytest.mark.parametrize(
+        "prop", PROPS, ids=["combined-prop", "std-out-prop", "err-stream-prop"]
+    )
+    @pytest.mark.parametrize(
+        ("data", "expected"),
+        [
+            (b"k\n\n", ["k", ""]),
+            (b"\n\n", ["", ""]),
+            (b"\n\n\n", ["", "", ""]),
+            (b"k\n\n\n", ["k", "", ""]),
+        ],
+        ids=["k-blank", "two-newlines", "three-newlines", "k-two-blanks"],
+    )
+    def test_r4_only_one_trailing_empty_dropped(prop, data, expected):
+        r = make_all_same(data)
+>       assert getattr(r, prop) == expected
+               ^^^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'stdout_lines'. Did you mean: 'stdout_bytes'?
+
+tests/test_factory_result_lines.py:139: AttributeError
+___ test_r4_only_one_trailing_empty_dropped[three-newlines-err-stream-prop] ____
+
+prop = 'stderr_lines', data = b'\n\n\n', expected = ['', '', '']
+
+    @pytest.mark.parametrize(
+        "prop", PROPS, ids=["combined-prop", "std-out-prop", "err-stream-prop"]
+    )
+    @pytest.mark.parametrize(
+        ("data", "expected"),
+        [
+            (b"k\n\n", ["k", ""]),
+            (b"\n\n", ["", ""]),
+            (b"\n\n\n", ["", "", ""]),
+            (b"k\n\n\n", ["k", "", ""]),
+        ],
+        ids=["k-blank", "two-newlines", "three-newlines", "k-two-blanks"],
+    )
+    def test_r4_only_one_trailing_empty_dropped(prop, data, expected):
+        r = make_all_same(data)
+>       assert getattr(r, prop) == expected
+               ^^^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'stderr_lines'. Did you mean: 'stderr_bytes'?
+
+tests/test_factory_result_lines.py:139: AttributeError
+_____ test_r4_only_one_trailing_empty_dropped[k-two-blanks-combined-prop] ______
+
+prop = 'output_lines', data = b'k\n\n\n', expected = ['k', '', '']
+
+    @pytest.mark.parametrize(
+        "prop", PROPS, ids=["combined-prop", "std-out-prop", "err-stream-prop"]
+    )
+    @pytest.mark.parametrize(
+        ("data", "expected"),
+        [
+            (b"k\n\n", ["k", ""]),
+            (b"\n\n", ["", ""]),
+            (b"\n\n\n", ["", "", ""]),
+            (b"k\n\n\n", ["k", "", ""]),
+        ],
+        ids=["k-blank", "two-newlines", "three-newlines", "k-two-blanks"],
+    )
+    def test_r4_only_one_trailing_empty_dropped(prop, data, expected):
+        r = make_all_same(data)
+>       assert getattr(r, prop) == expected
+               ^^^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?
+
+tests/test_factory_result_lines.py:139: AttributeError
+______ test_r4_only_one_trailing_empty_dropped[k-two-blanks-std-out-prop] ______
+
+prop = 'stdout_lines', data = b'k\n\n\n', expected = ['k', '', '']
+
+    @pytest.mark.parametrize(
+        "prop", PROPS, ids=["combined-prop", "std-out-prop", "err-stream-prop"]
+    )
+    @pytest.mark.parametrize(
+        ("data", "expected"),
+        [
+            (b"k\n\n", ["k", ""]),
+            (b"\n\n", ["", ""]),
+            (b"\n\n\n", ["", "", ""]),
+            (b"k\n\n\n", ["k", "", ""]),
+        ],
+        ids=["k-blank", "two-newlines", "three-newlines", "k-two-blanks"],
+    )
+    def test_r4_only_one_trailing_empty_dropped(prop, data, expected):
+        r = make_all_same(data)
+>       assert getattr(r, prop) == expected
+               ^^^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'stdout_lines'. Did you mean: 'stdout_bytes'?
+
+tests/test_factory_result_lines.py:139: AttributeError
+____ test_r4_only_one_trailing_empty_dropped[k-two-blanks-err-stream-prop] _____
+
+prop = 'stderr_lines', data = b'k\n\n\n', expected = ['k', '', '']
+
+    @pytest.mark.parametrize(
+        "prop", PROPS, ids=["combined-prop", "std-out-prop", "err-stream-prop"]
+    )
+    @pytest.mark.parametrize(
+        ("data", "expected"),
+        [
+            (b"k\n\n", ["k", ""]),
+            (b"\n\n", ["", ""]),
+            (b"\n\n\n", ["", "", ""]),
+            (b"k\n\n\n", ["k", "", ""]),
+        ],
+        ids=["k-blank", "two-newlines", "three-newlines", "k-two-blanks"],
+    )
+    def test_r4_only_one_trailing_empty_dropped(prop, data, expected):
+        r = make_all_same(data)
+>       assert getattr(r, prop) == expected
+               ^^^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'stderr_lines'. Did you mean: 'stderr_bytes'?
+
+tests/test_factory_result_lines.py:139: AttributeError
+__________ test_r4_single_newline_gives_one_empty_line[combined-prop] __________
+
+prop = 'output_lines'
+
+    @pytest.mark.parametrize(
+        "prop", PROPS, ids=["combined-prop", "std-out-prop", "err-stream-prop"]
+    )
+    def test_r4_single_newline_gives_one_empty_line(prop):
+        r = make_all_same(b"\n")
+>       assert getattr(r, prop) == [""]
+               ^^^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?
+
+tests/test_factory_result_lines.py:147: AttributeError
+__________ test_r4_single_newline_gives_one_empty_line[std-out-prop] ___________
+
+prop = 'stdout_lines'
+
+    @pytest.mark.parametrize(
+        "prop", PROPS, ids=["combined-prop", "std-out-prop", "err-stream-prop"]
+    )
+    def test_r4_single_newline_gives_one_empty_line(prop):
+        r = make_all_same(b"\n")
+>       assert getattr(r, prop) == [""]
+               ^^^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'stdout_lines'. Did you mean: 'stdout_bytes'?
+
+tests/test_factory_result_lines.py:147: AttributeError
+_________ test_r4_single_newline_gives_one_empty_line[err-stream-prop] _________
+
+prop = 'stderr_lines'
+
+    @pytest.mark.parametrize(
+        "prop", PROPS, ids=["combined-prop", "std-out-prop", "err-stream-prop"]
+    )
+    def test_r4_single_newline_gives_one_empty_line(prop):
+        r = make_all_same(b"\n")
+>       assert getattr(r, prop) == [""]
+               ^^^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'stderr_lines'. Did you mean: 'stderr_bytes'?
+
+tests/test_factory_result_lines.py:147: AttributeError
+______________ test_r5_empty_text_gives_empty_list[combined-prop] ______________
+
+prop = 'output_lines'
+
+    @pytest.mark.parametrize(
+        "prop", PROPS, ids=["combined-prop", "std-out-prop", "err-stream-prop"]
+    )
+    def test_r5_empty_text_gives_empty_list(prop):
+        r = make_result(stdout=b"", stderr=b"", output=b"")
+>       value = getattr(r, prop)
+                ^^^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?
+
+tests/test_factory_result_lines.py:155: AttributeError
+______________ test_r5_empty_text_gives_empty_list[std-out-prop] _______________
+
+prop = 'stdout_lines'
+
+    @pytest.mark.parametrize(
+        "prop", PROPS, ids=["combined-prop", "std-out-prop", "err-stream-prop"]
+    )
+    def test_r5_empty_text_gives_empty_list(prop):
+        r = make_result(stdout=b"", stderr=b"", output=b"")
+>       value = getattr(r, prop)
+                ^^^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'stdout_lines'. Did you mean: 'stdout_bytes'?
+
+tests/test_factory_result_lines.py:155: AttributeError
+_____________ test_r5_empty_text_gives_empty_list[err-stream-prop] _____________
+
+prop = 'stderr_lines'
+
+    @pytest.mark.parametrize(
+        "prop", PROPS, ids=["combined-prop", "std-out-prop", "err-stream-prop"]
+    )
+    def test_r5_empty_text_gives_empty_list(prop):
+        r = make_result(stdout=b"", stderr=b"", output=b"")
+>       value = getattr(r, prop)
+                ^^^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'stderr_lines'. Did you mean: 'stderr_bytes'?
+
+tests/test_factory_result_lines.py:155: AttributeError
+______________________ test_r5_empty_invoke_has_no_lines _______________________
+
+    def test_r5_empty_invoke_has_no_lines():
+        @click.command()
+        def cli():
+            pass
+    
+        r = CliRunner().invoke(cli, [])
+>       assert r.output_lines == []
+               ^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?
+
+tests/test_factory_result_lines.py:166: AttributeError
+_________ test_r6_interior_blank_lines_preserved[middle-combined-prop] _________
+
+prop = 'output_lines', data = b'x\n\ny\n', expected = ['x', '', 'y']
+
+    @pytest.mark.parametrize(
+        "prop", PROPS, ids=["combined-prop", "std-out-prop", "err-stream-prop"]
+    )
+    @pytest.mark.parametrize(
+        ("data", "expected"),
+        [
+            (b"x\n\ny\n", ["x", "", "y"]),
+            (b"\nx\n", ["", "x"]),
+            (b"m\n\n\nn", ["m", "", "", "n"]),
+        ],
+        ids=["middle", "leading", "double-middle"],
+    )
+    def test_r6_interior_blank_lines_preserved(prop, data, expected):
+        r = make_all_same(data)
+>       assert getattr(r, prop) == expected
+               ^^^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?
+
+tests/test_factory_result_lines.py:185: AttributeError
+_________ test_r6_interior_blank_lines_preserved[middle-std-out-prop] __________
+
+prop = 'stdout_lines', data = b'x\n\ny\n', expected = ['x', '', 'y']
+
+    @pytest.mark.parametrize(
+        "prop", PROPS, ids=["combined-prop", "std-out-prop", "err-stream-prop"]
+    )
+    @pytest.mark.parametrize(
+        ("data", "expected"),
+        [
+            (b"x\n\ny\n", ["x", "", "y"]),
+            (b"\nx\n", ["", "x"]),
+            (b"m\n\n\nn", ["m", "", "", "n"]),
+        ],
+        ids=["middle", "leading", "double-middle"],
+    )
+    def test_r6_interior_blank_lines_preserved(prop, data, expected):
+        r = make_all_same(data)
+>       assert getattr(r, prop) == expected
+               ^^^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'stdout_lines'. Did you mean: 'stdout_bytes'?
+
+tests/test_factory_result_lines.py:185: AttributeError
+________ test_r6_interior_blank_lines_preserved[middle-err-stream-prop] ________
+
+prop = 'stderr_lines', data = b'x\n\ny\n', expected = ['x', '', 'y']
+
+    @pytest.mark.parametrize(
+        "prop", PROPS, ids=["combined-prop", "std-out-prop", "err-stream-prop"]
+    )
+    @pytest.mark.parametrize(
+        ("data", "expected"),
+        [
+            (b"x\n\ny\n", ["x", "", "y"]),
+            (b"\nx\n", ["", "x"]),
+            (b"m\n\n\nn", ["m", "", "", "n"]),
+        ],
+        ids=["middle", "leading", "double-middle"],
+    )
+    def test_r6_interior_blank_lines_preserved(prop, data, expected):
+        r = make_all_same(data)
+>       assert getattr(r, prop) == expected
+               ^^^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'stderr_lines'. Did you mean: 'stderr_bytes'?
+
+tests/test_factory_result_lines.py:185: AttributeError
+________ test_r6_interior_blank_lines_preserved[leading-combined-prop] _________
+
+prop = 'output_lines', data = b'\nx\n', expected = ['', 'x']
+
+    @pytest.mark.parametrize(
+        "prop", PROPS, ids=["combined-prop", "std-out-prop", "err-stream-prop"]
+    )
+    @pytest.mark.parametrize(
+        ("data", "expected"),
+        [
+            (b"x\n\ny\n", ["x", "", "y"]),
+            (b"\nx\n", ["", "x"]),
+            (b"m\n\n\nn", ["m", "", "", "n"]),
+        ],
+        ids=["middle", "leading", "double-middle"],
+    )
+    def test_r6_interior_blank_lines_preserved(prop, data, expected):
+        r = make_all_same(data)
+>       assert getattr(r, prop) == expected
+               ^^^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?
+
+tests/test_factory_result_lines.py:185: AttributeError
+_________ test_r6_interior_blank_lines_preserved[leading-std-out-prop] _________
+
+prop = 'stdout_lines', data = b'\nx\n', expected = ['', 'x']
+
+    @pytest.mark.parametrize(
+        "prop", PROPS, ids=["combined-prop", "std-out-prop", "err-stream-prop"]
+    )
+    @pytest.mark.parametrize(
+        ("data", "expected"),
+        [
+            (b"x\n\ny\n", ["x", "", "y"]),
+            (b"\nx\n", ["", "x"]),
+            (b"m\n\n\nn", ["m", "", "", "n"]),
+        ],
+        ids=["middle", "leading", "double-middle"],
+    )
+    def test_r6_interior_blank_lines_preserved(prop, data, expected):
+        r = make_all_same(data)
+>       assert getattr(r, prop) == expected
+               ^^^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'stdout_lines'. Did you mean: 'stdout_bytes'?
+
+tests/test_factory_result_lines.py:185: AttributeError
+_______ test_r6_interior_blank_lines_preserved[leading-err-stream-prop] ________
+
+prop = 'stderr_lines', data = b'\nx\n', expected = ['', 'x']
+
+    @pytest.mark.parametrize(
+        "prop", PROPS, ids=["combined-prop", "std-out-prop", "err-stream-prop"]
+    )
+    @pytest.mark.parametrize(
+        ("data", "expected"),
+        [
+            (b"x\n\ny\n", ["x", "", "y"]),
+            (b"\nx\n", ["", "x"]),
+            (b"m\n\n\nn", ["m", "", "", "n"]),
+        ],
+        ids=["middle", "leading", "double-middle"],
+    )
+    def test_r6_interior_blank_lines_preserved(prop, data, expected):
+        r = make_all_same(data)
+>       assert getattr(r, prop) == expected
+               ^^^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'stderr_lines'. Did you mean: 'stderr_bytes'?
+
+tests/test_factory_result_lines.py:185: AttributeError
+_____ test_r6_interior_blank_lines_preserved[double-middle-combined-prop] ______
+
+prop = 'output_lines', data = b'm\n\n\nn', expected = ['m', '', '', 'n']
+
+    @pytest.mark.parametrize(
+        "prop", PROPS, ids=["combined-prop", "std-out-prop", "err-stream-prop"]
+    )
+    @pytest.mark.parametrize(
+        ("data", "expected"),
+        [
+            (b"x\n\ny\n", ["x", "", "y"]),
+            (b"\nx\n", ["", "x"]),
+            (b"m\n\n\nn", ["m", "", "", "n"]),
+        ],
+        ids=["middle", "leading", "double-middle"],
+    )
+    def test_r6_interior_blank_lines_preserved(prop, data, expected):
+        r = make_all_same(data)
+>       assert getattr(r, prop) == expected
+               ^^^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?
+
+tests/test_factory_result_lines.py:185: AttributeError
+______ test_r6_interior_blank_lines_preserved[double-middle-std-out-prop] ______
+
+prop = 'stdout_lines', data = b'm\n\n\nn', expected = ['m', '', '', 'n']
+
+    @pytest.mark.parametrize(
+        "prop", PROPS, ids=["combined-prop", "std-out-prop", "err-stream-prop"]
+    )
+    @pytest.mark.parametrize(
+        ("data", "expected"),
+        [
+            (b"x\n\ny\n", ["x", "", "y"]),
+            (b"\nx\n", ["", "x"]),
+            (b"m\n\n\nn", ["m", "", "", "n"]),
+        ],
+        ids=["middle", "leading", "double-middle"],
+    )
+    def test_r6_interior_blank_lines_preserved(prop, data, expected):
+        r = make_all_same(data)
+>       assert getattr(r, prop) == expected
+               ^^^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'stdout_lines'. Did you mean: 'stdout_bytes'?
+
+tests/test_factory_result_lines.py:185: AttributeError
+____ test_r6_interior_blank_lines_preserved[double-middle-err-stream-prop] _____
+
+prop = 'stderr_lines', data = b'm\n\n\nn', expected = ['m', '', '', 'n']
+
+    @pytest.mark.parametrize(
+        "prop", PROPS, ids=["combined-prop", "std-out-prop", "err-stream-prop"]
+    )
+    @pytest.mark.parametrize(
+        ("data", "expected"),
+        [
+            (b"x\n\ny\n", ["x", "", "y"]),
+            (b"\nx\n", ["", "x"]),
+            (b"m\n\n\nn", ["m", "", "", "n"]),
+        ],
+        ids=["middle", "leading", "double-middle"],
+    )
+    def test_r6_interior_blank_lines_preserved(prop, data, expected):
+        r = make_all_same(data)
+>       assert getattr(r, prop) == expected
+               ^^^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'stderr_lines'. Did you mean: 'stderr_bytes'?
+
+tests/test_factory_result_lines.py:185: AttributeError
+______________________ test_r6_interior_blank_from_invoke ______________________
+
+    def test_r6_interior_blank_from_invoke():
+        @click.command()
+        def cli():
+            click.echo("p\n\n\nq")
+    
+        r = CliRunner().invoke(cli, [])
+>       assert r.output_lines == ["p", "", "", "q"]
+               ^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?
+
+tests/test_factory_result_lines.py:194: AttributeError
+__________________ test_r7_crlf_normalised[two-combined-prop] __________________
+
+prop = 'output_lines', data = b'x\r\ny\r\n', expected = ['x', 'y']
+
+    @pytest.mark.parametrize(
+        "prop", PROPS, ids=["combined-prop", "std-out-prop", "err-stream-prop"]
+    )
+    @pytest.mark.parametrize(
+        ("data", "expected"),
+        [
+            (b"x\r\ny\r\n", ["x", "y"]),
+            (b"x\r\ny\r\nz\r\n", ["x", "y", "z"]),
+            (b"x\r\n", ["x"]),
+            (b"\r\n", [""]),
+            (b"mixed\r\nends\n", ["mixed", "ends"]),
+        ],
+        ids=["two", "three", "one", "only-crlf", "mixed"],
+    )
+    def test_r7_crlf_normalised(prop, data, expected):
+        r = make_all_same(data)
+>       value = getattr(r, prop)
+                ^^^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?
+
+tests/test_factory_result_lines.py:215: AttributeError
+__________________ test_r7_crlf_normalised[two-std-out-prop] ___________________
+
+prop = 'stdout_lines', data = b'x\r\ny\r\n', expected = ['x', 'y']
+
+    @pytest.mark.parametrize(
+        "prop", PROPS, ids=["combined-prop", "std-out-prop", "err-stream-prop"]
+    )
+    @pytest.mark.parametrize(
+        ("data", "expected"),
+        [
+            (b"x\r\ny\r\n", ["x", "y"]),
+            (b"x\r\ny\r\nz\r\n", ["x", "y", "z"]),
+            (b"x\r\n", ["x"]),
+            (b"\r\n", [""]),
+            (b"mixed\r\nends\n", ["mixed", "ends"]),
+        ],
+        ids=["two", "three", "one", "only-crlf", "mixed"],
+    )
+    def test_r7_crlf_normalised(prop, data, expected):
+        r = make_all_same(data)
+>       value = getattr(r, prop)
+                ^^^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'stdout_lines'. Did you mean: 'stdout_bytes'?
+
+tests/test_factory_result_lines.py:215: AttributeError
+_________________ test_r7_crlf_normalised[two-err-stream-prop] _________________
+
+prop = 'stderr_lines', data = b'x\r\ny\r\n', expected = ['x', 'y']
+
+    @pytest.mark.parametrize(
+        "prop", PROPS, ids=["combined-prop", "std-out-prop", "err-stream-prop"]
+    )
+    @pytest.mark.parametrize(
+        ("data", "expected"),
+        [
+            (b"x\r\ny\r\n", ["x", "y"]),
+            (b"x\r\ny\r\nz\r\n", ["x", "y", "z"]),
+            (b"x\r\n", ["x"]),
+            (b"\r\n", [""]),
+            (b"mixed\r\nends\n", ["mixed", "ends"]),
+        ],
+        ids=["two", "three", "one", "only-crlf", "mixed"],
+    )
+    def test_r7_crlf_normalised(prop, data, expected):
+        r = make_all_same(data)
+>       value = getattr(r, prop)
+                ^^^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'stderr_lines'. Did you mean: 'stderr_bytes'?
+
+tests/test_factory_result_lines.py:215: AttributeError
+_________________ test_r7_crlf_normalised[three-combined-prop] _________________
+
+prop = 'output_lines', data = b'x\r\ny\r\nz\r\n', expected = ['x', 'y', 'z']
+
+    @pytest.mark.parametrize(
+        "prop", PROPS, ids=["combined-prop", "std-out-prop", "err-stream-prop"]
+    )
+    @pytest.mark.parametrize(
+        ("data", "expected"),
+        [
+            (b"x\r\ny\r\n", ["x", "y"]),
+            (b"x\r\ny\r\nz\r\n", ["x", "y", "z"]),
+            (b"x\r\n", ["x"]),
+            (b"\r\n", [""]),
+            (b"mixed\r\nends\n", ["mixed", "ends"]),
+        ],
+        ids=["two", "three", "one", "only-crlf", "mixed"],
+    )
+    def test_r7_crlf_normalised(prop, data, expected):
+        r = make_all_same(data)
+>       value = getattr(r, prop)
+                ^^^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?
+
+tests/test_factory_result_lines.py:215: AttributeError
+_________________ test_r7_crlf_normalised[three-std-out-prop] __________________
+
+prop = 'stdout_lines', data = b'x\r\ny\r\nz\r\n', expected = ['x', 'y', 'z']
+
+    @pytest.mark.parametrize(
+        "prop", PROPS, ids=["combined-prop", "std-out-prop", "err-stream-prop"]
+    )
+    @pytest.mark.parametrize(
+        ("data", "expected"),
+        [
+            (b"x\r\ny\r\n", ["x", "y"]),
+            (b"x\r\ny\r\nz\r\n", ["x", "y", "z"]),
+            (b"x\r\n", ["x"]),
+            (b"\r\n", [""]),
+            (b"mixed\r\nends\n", ["mixed", "ends"]),
+        ],
+        ids=["two", "three", "one", "only-crlf", "mixed"],
+    )
+    def test_r7_crlf_normalised(prop, data, expected):
+        r = make_all_same(data)
+>       value = getattr(r, prop)
+                ^^^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'stdout_lines'. Did you mean: 'stdout_bytes'?
+
+tests/test_factory_result_lines.py:215: AttributeError
+________________ test_r7_crlf_normalised[three-err-stream-prop] ________________
+
+prop = 'stderr_lines', data = b'x\r\ny\r\nz\r\n', expected = ['x', 'y', 'z']
+
+    @pytest.mark.parametrize(
+        "prop", PROPS, ids=["combined-prop", "std-out-prop", "err-stream-prop"]
+    )
+    @pytest.mark.parametrize(
+        ("data", "expected"),
+        [
+            (b"x\r\ny\r\n", ["x", "y"]),
+            (b"x\r\ny\r\nz\r\n", ["x", "y", "z"]),
+            (b"x\r\n", ["x"]),
+            (b"\r\n", [""]),
+            (b"mixed\r\nends\n", ["mixed", "ends"]),
+        ],
+        ids=["two", "three", "one", "only-crlf", "mixed"],
+    )
+    def test_r7_crlf_normalised(prop, data, expected):
+        r = make_all_same(data)
+>       value = getattr(r, prop)
+                ^^^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'stderr_lines'. Did you mean: 'stderr_bytes'?
+
+tests/test_factory_result_lines.py:215: AttributeError
+__________________ test_r7_crlf_normalised[one-combined-prop] __________________
+
+prop = 'output_lines', data = b'x\r\n', expected = ['x']
+
+    @pytest.mark.parametrize(
+        "prop", PROPS, ids=["combined-prop", "std-out-prop", "err-stream-prop"]
+    )
+    @pytest.mark.parametrize(
+        ("data", "expected"),
+        [
+            (b"x\r\ny\r\n", ["x", "y"]),
+            (b"x\r\ny\r\nz\r\n", ["x", "y", "z"]),
+            (b"x\r\n", ["x"]),
+            (b"\r\n", [""]),
+            (b"mixed\r\nends\n", ["mixed", "ends"]),
+        ],
+        ids=["two", "three", "one", "only-crlf", "mixed"],
+    )
+    def test_r7_crlf_normalised(prop, data, expected):
+        r = make_all_same(data)
+>       value = getattr(r, prop)
+                ^^^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?
+
+tests/test_factory_result_lines.py:215: AttributeError
+__________________ test_r7_crlf_normalised[one-std-out-prop] ___________________
+
+prop = 'stdout_lines', data = b'x\r\n', expected = ['x']
+
+    @pytest.mark.parametrize(
+        "prop", PROPS, ids=["combined-prop", "std-out-prop", "err-stream-prop"]
+    )
+    @pytest.mark.parametrize(
+        ("data", "expected"),
+        [
+            (b"x\r\ny\r\n", ["x", "y"]),
+            (b"x\r\ny\r\nz\r\n", ["x", "y", "z"]),
+            (b"x\r\n", ["x"]),
+            (b"\r\n", [""]),
+            (b"mixed\r\nends\n", ["mixed", "ends"]),
+        ],
+        ids=["two", "three", "one", "only-crlf", "mixed"],
+    )
+    def test_r7_crlf_normalised(prop, data, expected):
+        r = make_all_same(data)
+>       value = getattr(r, prop)
+                ^^^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'stdout_lines'. Did you mean: 'stdout_bytes'?
+
+tests/test_factory_result_lines.py:215: AttributeError
+_________________ test_r7_crlf_normalised[one-err-stream-prop] _________________
+
+prop = 'stderr_lines', data = b'x\r\n', expected = ['x']
+
+    @pytest.mark.parametrize(
+        "prop", PROPS, ids=["combined-prop", "std-out-prop", "err-stream-prop"]
+    )
+    @pytest.mark.parametrize(
+        ("data", "expected"),
+        [
+            (b"x\r\ny\r\n", ["x", "y"]),
+            (b"x\r\ny\r\nz\r\n", ["x", "y", "z"]),
+            (b"x\r\n", ["x"]),
+            (b"\r\n", [""]),
+            (b"mixed\r\nends\n", ["mixed", "ends"]),
+        ],
+        ids=["two", "three", "one", "only-crlf", "mixed"],
+    )
+    def test_r7_crlf_normalised(prop, data, expected):
+        r = make_all_same(data)
+>       value = getattr(r, prop)
+                ^^^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'stderr_lines'. Did you mean: 'stderr_bytes'?
+
+tests/test_factory_result_lines.py:215: AttributeError
+_______________ test_r7_crlf_normalised[only-crlf-combined-prop] _______________
+
+prop = 'output_lines', data = b'\r\n', expected = ['']
+
+    @pytest.mark.parametrize(
+        "prop", PROPS, ids=["combined-prop", "std-out-prop", "err-stream-prop"]
+    )
+    @pytest.mark.parametrize(
+        ("data", "expected"),
+        [
+            (b"x\r\ny\r\n", ["x", "y"]),
+            (b"x\r\ny\r\nz\r\n", ["x", "y", "z"]),
+            (b"x\r\n", ["x"]),
+            (b"\r\n", [""]),
+            (b"mixed\r\nends\n", ["mixed", "ends"]),
+        ],
+        ids=["two", "three", "one", "only-crlf", "mixed"],
+    )
+    def test_r7_crlf_normalised(prop, data, expected):
+        r = make_all_same(data)
+>       value = getattr(r, prop)
+                ^^^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?
+
+tests/test_factory_result_lines.py:215: AttributeError
+_______________ test_r7_crlf_normalised[only-crlf-std-out-prop] ________________
+
+prop = 'stdout_lines', data = b'\r\n', expected = ['']
+
+    @pytest.mark.parametrize(
+        "prop", PROPS, ids=["combined-prop", "std-out-prop", "err-stream-prop"]
+    )
+    @pytest.mark.parametrize(
+        ("data", "expected"),
+        [
+            (b"x\r\ny\r\n", ["x", "y"]),
+            (b"x\r\ny\r\nz\r\n", ["x", "y", "z"]),
+            (b"x\r\n", ["x"]),
+            (b"\r\n", [""]),
+            (b"mixed\r\nends\n", ["mixed", "ends"]),
+        ],
+        ids=["two", "three", "one", "only-crlf", "mixed"],
+    )
+    def test_r7_crlf_normalised(prop, data, expected):
+        r = make_all_same(data)
+>       value = getattr(r, prop)
+                ^^^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'stdout_lines'. Did you mean: 'stdout_bytes'?
+
+tests/test_factory_result_lines.py:215: AttributeError
+______________ test_r7_crlf_normalised[only-crlf-err-stream-prop] ______________
+
+prop = 'stderr_lines', data = b'\r\n', expected = ['']
+
+    @pytest.mark.parametrize(
+        "prop", PROPS, ids=["combined-prop", "std-out-prop", "err-stream-prop"]
+    )
+    @pytest.mark.parametrize(
+        ("data", "expected"),
+        [
+            (b"x\r\ny\r\n", ["x", "y"]),
+            (b"x\r\ny\r\nz\r\n", ["x", "y", "z"]),
+            (b"x\r\n", ["x"]),
+            (b"\r\n", [""]),
+            (b"mixed\r\nends\n", ["mixed", "ends"]),
+        ],
+        ids=["two", "three", "one", "only-crlf", "mixed"],
+    )
+    def test_r7_crlf_normalised(prop, data, expected):
+        r = make_all_same(data)
+>       value = getattr(r, prop)
+                ^^^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'stderr_lines'. Did you mean: 'stderr_bytes'?
+
+tests/test_factory_result_lines.py:215: AttributeError
+_________________ test_r7_crlf_normalised[mixed-combined-prop] _________________
+
+prop = 'output_lines', data = b'mixed\r\nends\n', expected = ['mixed', 'ends']
+
+    @pytest.mark.parametrize(
+        "prop", PROPS, ids=["combined-prop", "std-out-prop", "err-stream-prop"]
+    )
+    @pytest.mark.parametrize(
+        ("data", "expected"),
+        [
+            (b"x\r\ny\r\n", ["x", "y"]),
+            (b"x\r\ny\r\nz\r\n", ["x", "y", "z"]),
+            (b"x\r\n", ["x"]),
+            (b"\r\n", [""]),
+            (b"mixed\r\nends\n", ["mixed", "ends"]),
+        ],
+        ids=["two", "three", "one", "only-crlf", "mixed"],
+    )
+    def test_r7_crlf_normalised(prop, data, expected):
+        r = make_all_same(data)
+>       value = getattr(r, prop)
+                ^^^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?
+
+tests/test_factory_result_lines.py:215: AttributeError
+_________________ test_r7_crlf_normalised[mixed-std-out-prop] __________________
+
+prop = 'stdout_lines', data = b'mixed\r\nends\n', expected = ['mixed', 'ends']
+
+    @pytest.mark.parametrize(
+        "prop", PROPS, ids=["combined-prop", "std-out-prop", "err-stream-prop"]
+    )
+    @pytest.mark.parametrize(
+        ("data", "expected"),
+        [
+            (b"x\r\ny\r\n", ["x", "y"]),
+            (b"x\r\ny\r\nz\r\n", ["x", "y", "z"]),
+            (b"x\r\n", ["x"]),
+            (b"\r\n", [""]),
+            (b"mixed\r\nends\n", ["mixed", "ends"]),
+        ],
+        ids=["two", "three", "one", "only-crlf", "mixed"],
+    )
+    def test_r7_crlf_normalised(prop, data, expected):
+        r = make_all_same(data)
+>       value = getattr(r, prop)
+                ^^^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'stdout_lines'. Did you mean: 'stdout_bytes'?
+
+tests/test_factory_result_lines.py:215: AttributeError
+________________ test_r7_crlf_normalised[mixed-err-stream-prop] ________________
+
+prop = 'stderr_lines', data = b'mixed\r\nends\n', expected = ['mixed', 'ends']
+
+    @pytest.mark.parametrize(
+        "prop", PROPS, ids=["combined-prop", "std-out-prop", "err-stream-prop"]
+    )
+    @pytest.mark.parametrize(
+        ("data", "expected"),
+        [
+            (b"x\r\ny\r\n", ["x", "y"]),
+            (b"x\r\ny\r\nz\r\n", ["x", "y", "z"]),
+            (b"x\r\n", ["x"]),
+            (b"\r\n", [""]),
+            (b"mixed\r\nends\n", ["mixed", "ends"]),
+        ],
+        ids=["two", "three", "one", "only-crlf", "mixed"],
+    )
+    def test_r7_crlf_normalised(prop, data, expected):
+        r = make_all_same(data)
+>       value = getattr(r, prop)
+                ^^^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'stderr_lines'. Did you mean: 'stderr_bytes'?
+
+tests/test_factory_result_lines.py:215: AttributeError
+_______________________ test_r7_streams_independent_crlf _______________________
+
+    def test_r7_streams_independent_crlf():
+        r = make_result(
+            stdout=b"o1\r\no2\r\n", stderr=b"e1\r\n", output=b"o1\r\ne1\r\no2\r\n"
+        )
+>       assert r.stdout_lines == ["o1", "o2"]
+               ^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'stdout_lines'. Did you mean: 'stdout_bytes'?
+
+tests/test_factory_result_lines.py:224: AttributeError
+____________________ test_r8_stderr_lines_propagates_error _____________________
+
+    def test_r8_stderr_lines_propagates_error():
+        class NoStderr(Result):
+            @property
+            def stderr(self):
+                raise ValueError("stderr not separately captured here")
+    
+        r = NoStderr(
+            runner=CliRunner(),
+            stdout_bytes=b"a\n",
+            stderr_bytes=b"",
+            output_bytes=b"a\n",
+            return_value=None,
+            exit_code=0,
+            exception=None,
+        )
+        with pytest.raises(ValueError) as excinfo:
+            r.stderr
+        with pytest.raises(ValueError) as excinfo2:
+>           r.stderr_lines
+E           AttributeError: 'NoStderr' object has no attribute 'stderr_lines'. Did you mean: 'stderr_bytes'?
+
+tests/test_factory_result_lines.py:247: AttributeError
+______________ test_r8_error_not_swallowed_other_properties_work _______________
+
+    def test_r8_error_not_swallowed_other_properties_work():
+        class NoStderr(Result):
+            @property
+            def stderr(self):
+                raise ValueError("boom")
+    
+        r = NoStderr(
+            runner=CliRunner(),
+            stdout_bytes=b"s1\ns2\n",
+            stderr_bytes=b"",
+            output_bytes=b"s1\ns2\n",
+            return_value=None,
+            exit_code=0,
+            exception=None,
+        )
+>       assert r.stdout_lines == ["s1", "s2"]
+               ^^^^^^^^^^^^^^
+E       AttributeError: 'NoStderr' object has no attribute 'stdout_lines'. Did you mean: 'stdout_bytes'?
+
+tests/test_factory_result_lines.py:267: AttributeError
+________________ test_r7_property_random_lines_roundtrip[crlf] _________________
+
+crlf = True
+
+    @pytest.mark.parametrize("crlf", [True], ids=["crlf"])
+    def test_r7_property_random_lines_roundtrip(crlf):
+        rng = random.Random(20240607)
+        alphabet = "abcXYZ 019-_"
+        eol = "\r\n" if crlf else "\n"
+        for _ in range(200):
+            n = rng.randint(1, 8)
+            lines = [
+                "".join(rng.choice(alphabet) for _ in range(rng.randint(1, 5)))
+                for _ in range(n)
+            ]
+            data = "".join(line + eol for line in lines).encode()
+            r = make_result(stdout=data, stderr=data, output=data)
+>           assert r.output_lines == lines
+                   ^^^^^^^^^^^^^^
+E           AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?
+
+tests/test_factory_result_lines.py:316: AttributeError
+-------------- generated xml file: /tmp/tmp.MUiEKo93pY/junit.xml ---------------
+=========================== short test summary info ============================
+FAILED tests/test_factory_result_lines.py::test_r1_output_lines_basic[three]
+FAILED tests/test_factory_result_lines.py::test_r1_output_lines_basic[single]
+FAILED tests/test_factory_result_lines.py::test_r1_output_lines_basic[no-trailing-newline]
+FAILED tests/test_factory_result_lines.py::test_r1_output_lines_uses_combined_stream_and_is_read_only
+FAILED tests/test_factory_result_lines.py::test_r1_output_lines_from_invoke
+FAILED tests/test_factory_result_lines.py::test_r2_stdout_lines_basic[two] - ...
+FAILED tests/test_factory_result_lines.py::test_r2_stdout_lines_basic[no-newline]
+FAILED tests/test_factory_result_lines.py::test_r2_stdout_lines_excludes_stderr_from_invoke
+FAILED tests/test_factory_result_lines.py::test_r2_stdout_lines_read_only - A...
+FAILED tests/test_factory_result_lines.py::test_r3_stderr_lines_basic[three]
+FAILED tests/test_factory_result_lines.py::test_r3_stderr_lines_basic[no-newline]
+FAILED tests/test_factory_result_lines.py::test_r3_stderr_lines_excludes_stdout_from_invoke
+FAILED tests/test_factory_result_lines.py::test_r3_stderr_lines_read_only - A...
+FAILED tests/test_factory_result_lines.py::test_r4_only_one_trailing_empty_dropped[k-blank-combined-prop]
+FAILED tests/test_factory_result_lines.py::test_r4_only_one_trailing_empty_dropped[k-blank-std-out-prop]
+FAILED tests/test_factory_result_lines.py::test_r4_only_one_trailing_empty_dropped[k-blank-err-stream-prop]
+FAILED tests/test_factory_result_lines.py::test_r4_only_one_trailing_empty_dropped[two-newlines-combined-prop]
+FAILED tests/test_factory_result_lines.py::test_r4_only_one_trailing_empty_dropped[two-newlines-std-out-prop]
+FAILED tests/test_factory_result_lines.py::test_r4_only_one_trailing_empty_dropped[two-newlines-err-stream-prop]
+FAILED tests/test_factory_result_lines.py::test_r4_only_one_trailing_empty_dropped[three-newlines-combined-prop]
+FAILED tests/test_factory_result_lines.py::test_r4_only_one_trailing_empty_dropped[three-newlines-std-out-prop]
+FAILED tests/test_factory_result_lines.py::test_r4_only_one_trailing_empty_dropped[three-newlines-err-stream-prop]
+FAILED tests/test_factory_result_lines.py::test_r4_only_one_trailing_empty_dropped[k-two-blanks-combined-prop]
+FAILED tests/test_factory_result_lines.py::test_r4_only_one_trailing_empty_dropped[k-two-blanks-std-out-prop]
+FAILED tests/test_factory_result_lines.py::test_r4_only_one_trailing_empty_dropped[k-two-blanks-err-stream-prop]
+FAILED tests/test_factory_result_lines.py::test_r4_single_newline_gives_one_empty_line[combined-prop]
+FAILED tests/test_factory_result_lines.py::test_r4_single_newline_gives_one_empty_line[std-out-prop]
+FAILED tests/test_factory_result_lines.py::test_r4_single_newline_gives_one_empty_line[err-stream-prop]
+FAILED tests/test_factory_result_lines.py::test_r5_empty_text_gives_empty_list[combined-prop]
+FAILED tests/test_factory_result_lines.py::test_r5_empty_text_gives_empty_list[std-out-prop]
+FAILED tests/test_factory_result_lines.py::test_r5_empty_text_gives_empty_list[err-stream-prop]
+FAILED tests/test_factory_result_lines.py::test_r5_empty_invoke_has_no_lines
+FAILED tests/test_factory_result_lines.py::test_r6_interior_blank_lines_preserved[middle-combined-prop]
+FAILED tests/test_factory_result_lines.py::test_r6_interior_blank_lines_preserved[middle-std-out-prop]
+FAILED tests/test_factory_result_lines.py::test_r6_interior_blank_lines_preserved[middle-err-stream-prop]
+FAILED tests/test_factory_result_lines.py::test_r6_interior_blank_lines_preserved[leading-combined-prop]
+FAILED tests/test_factory_result_lines.py::test_r6_interior_blank_lines_preserved[leading-std-out-prop]
+FAILED tests/test_factory_result_lines.py::test_r6_interior_blank_lines_preserved[leading-err-stream-prop]
+FAILED tests/test_factory_result_lines.py::test_r6_interior_blank_lines_preserved[double-middle-combined-prop]
+FAILED tests/test_factory_result_lines.py::test_r6_interior_blank_lines_preserved[double-middle-std-out-prop]
+FAILED tests/test_factory_result_lines.py::test_r6_interior_blank_lines_preserved[double-middle-err-stream-prop]
+FAILED tests/test_factory_result_lines.py::test_r6_interior_blank_from_invoke
+FAILED tests/test_factory_result_lines.py::test_r7_crlf_normalised[two-combined-prop]
+FAILED tests/test_factory_result_lines.py::test_r7_crlf_normalised[two-std-out-prop]
+FAILED tests/test_factory_result_lines.py::test_r7_crlf_normalised[two-err-stream-prop]
+FAILED tests/test_factory_result_lines.py::test_r7_crlf_normalised[three-combined-prop]
+FAILED tests/test_factory_result_lines.py::test_r7_crlf_normalised[three-std-out-prop]
+FAILED tests/test_factory_result_lines.py::test_r7_crlf_normalised[three-err-stream-prop]
+FAILED tests/test_factory_result_lines.py::test_r7_crlf_normalised[one-combined-prop]
+FAILED tests/test_factory_result_lines.py::test_r7_crlf_normalised[one-std-out-prop]
+FAILED tests/test_factory_result_lines.py::test_r7_crlf_normalised[one-err-stream-prop]
+FAILED tests/test_factory_result_lines.py::test_r7_crlf_normalised[only-crlf-combined-prop]
+FAILED tests/test_factory_result_lines.py::test_r7_crlf_normalised[only-crlf-std-out-prop]
+FAILED tests/test_factory_result_lines.py::test_r7_crlf_normalised[only-crlf-err-stream-prop]
+FAILED tests/test_factory_result_lines.py::test_r7_crlf_normalised[mixed-combined-prop]
+FAILED tests/test_factory_result_lines.py::test_r7_crlf_normalised[mixed-std-out-prop]
+FAILED tests/test_factory_result_lines.py::test_r7_crlf_normalised[mixed-err-stream-prop]
+FAILED tests/test_factory_result_lines.py::test_r7_streams_independent_crlf
+FAILED tests/test_factory_result_lines.py::test_r8_stderr_lines_propagates_error
+FAILED tests/test_factory_result_lines.py::test_r8_error_not_swallowed_other_properties_work
+FAILED tests/test_factory_result_lines.py::test_r7_property_random_lines_roundtrip[crlf]
+=== 61 failed, 2437 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.75s ===
+{
+ "reward": 0.0,
+ "fail_to_pass_passed": [],
+ "fail_to_pass_failed": [
+  "tests/test_factory_result_lines.py::test_r1_output_lines_basic[no-trailing-newline]",
+  "tests/test_factory_result_lines.py::test_r1_output_lines_basic[single]",
+  "tests/test_factory_result_lines.py::test_r1_output_lines_basic[three]",
+  "tests/test_factory_result_lines.py::test_r1_output_lines_from_invoke",
+  "tests/test_factory_result_lines.py::test_r1_output_lines_uses_combined_stream_and_is_read_only",
+  "tests/test_factory_result_lines.py::test_r2_stdout_lines_basic[no-newline]",
+  "tests/test_factory_result_lines.py::test_r2_stdout_lines_basic[two]",
+  "tests/test_factory_result_lines.py::test_r2_stdout_lines_excludes_stderr_from_invoke",
+  "tests/test_factory_result_lines.py::test_r2_stdout_lines_read_only",
+  "tests/test_factory_result_lines.py::test_r3_stderr_lines_basic[no-newline]",
+  "tests/test_factory_result_lines.py::test_r3_stderr_lines_basic[three]",
+  "tests/test_factory_result_lines.py::test_r3_stderr_lines_excludes_stdout_from_invoke",
+  "tests/test_factory_result_lines.py::test_r3_stderr_lines_read_only",
+  "tests/test_factory_result_lines.py::test_r4_only_one_trailing_empty_dropped[k-blank-combined-prop]",
+  "tests/test_factory_result_lines.py::test_r4_only_one_trailing_empty_dropped[k-blank-err-stream-prop]",
+  "tests/test_factory_result_lines.py::test_r4_only_one_trailing_empty_dropped[k-blank-std-out-prop]",
+  "tests/test_factory_result_lines.py::test_r4_only_one_trailing_empty_dropped[k-two-blanks-combined-prop]",
+  "tests/test_factory_result_lines.py::test_r4_only_one_trailing_empty_dropped[k-two-blanks-err-stream-prop]",
+  "tests/test_factory_result_lines.py::test_r4_only_one_trailing_empty_dropped[k-two-blanks-std-out-prop]",
+  "tests/test_factory_result_lines.py::test_r4_only_one_trailing_empty_dropped[three-newlines-combined-prop]",
+  "tests/test_factory_result_lines.py::test_r4_only_one_trailing_empty_dropped[three-newlines-err-stream-prop]",
+  "tests/test_factory_result_lines.py::test_r4_only_one_trailing_empty_dropped[three-newlines-std-out-prop]",
+  "tests/test_factory_result_lines.py::test_r4_only_one_trailing_empty_dropped[two-newlines-combined-prop]",
+  "tests/test_factory_result_lines.py::test_r4_only_one_trailing_empty_dropped[two-newlines-err-stream-prop]",
+  "tests/test_factory_result_lines.py::test_r4_only_one_trailing_empty_dropped[two-newlines-std-out-prop]",
+  "tests/test_factory_result_lines.py::test_r4_single_newline_gives_one_empty_line[combined-prop]",
+  "tests/test_factory_result_lines.py::test_r4_single_newline_gives_one_empty_line[err-stream-prop]",
+  "tests/test_factory_result_lines.py::test_r4_single_newline_gives_one_empty_line[std-out-prop]",
+  "tests/test_factory_result_lines.py::test_r5_empty_invoke_has_no_lines",
+  "tests/test_factory_result_lines.py::test_r5_empty_text_gives_empty_list[combined-prop]",
+  "tests/test_factory_result_lines.py::test_r5_empty_text_gives_empty_list[err-stream-prop]",
+  "tests/test_factory_result_lines.py::test_r5_empty_text_gives_empty_list[std-out-prop]",
+  "tests/test_factory_result_lines.py::test_r6_interior_blank_from_invoke",
+  "tests/test_factory_result_lines.py::test_r6_interior_blank_lines_preserved[double-middle-combined-prop]",
+  "tests/test_factory_result_lines.py::test_r6_interior_blank_lines_preserved[double-middle-err-stream-prop]",
+  "tests/test_factory_result_lines.py::test_r6_interior_blank_lines_preserved[double-middle-std-out-prop]",
+  "tests/test_factory_result_lines.py::test_r6_interior_blank_lines_preserved[leading-combined-prop]",
+  "tests/test_factory_result_lines.py::test_r6_interior_blank_lines_preserved[leading-err-stream-prop]",
+  "tests/test_factory_result_lines.py::test_r6_interior_blank_lines_preserved[leading-std-out-prop]",
+  "tests/test_factory_result_lines.py::test_r6_interior_blank_lines_preserved[middle-combined-prop]",
+  "tests/test_factory_result_lines.py::test_r6_interior_blank_lines_preserved[middle-err-stream-prop]",
+  "tests/test_factory_result_lines.py::test_r6_interior_blank_lines_preserved[middle-std-out-prop]",
+  "tests/test_factory_result_lines.py::test_r7_crlf_normalised[mixed-combined-prop]",
+  "tests/test_factory_result_lines.py::test_r7_crlf_normalised[mixed-err-stream-prop]",
+  "tests/test_factory_result_lines.py::test_r7_crlf_normalised[mixed-std-out-prop]",
+  "tests/test_factory_result_lines.py::test_r7_crlf_normalised[one-combined-prop]",
+  "tests/test_factory_result_lines.py::test_r7_crlf_normalised[one-err-stream-prop]",
+  "tests/test_factory_result_lines.py::test_r7_crlf_normalised[one-std-out-prop]",
+  "tests/test_factory_result_lines.py::test_r7_crlf_normalised[only-crlf-combined-prop]",
+  "tests/test_factory_result_lines.py::test_r7_crlf_normalised[only-crlf-err-stream-prop]",
+  "tests/test_factory_result_lines.py::test_r7_crlf_normalised[only-crlf-std-out-prop]",
+  "tests/test_factory_result_lines.py::test_r7_crlf_normalised[three-combined-prop]",
+  "tests/test_factory_result_lines.py::test_r7_crlf_normalised[three-err-stream-prop]",
+  "tests/test_factory_result_lines.py::test_r7_crlf_normalised[three-std-out-prop]",
+  "tests/test_factory_result_lines.py::test_r7_crlf_normalised[two-combined-prop]",
+  "tests/test_factory_result_lines.py::test_r7_crlf_normalised[two-err-stream-prop]",
+  "tests/test_factory_result_lines.py::test_r7_crlf_normalised[two-std-out-prop]",
+  "tests/test_factory_result_lines.py::test_r7_property_random_lines_roundtrip[crlf]",
+  "tests/test_factory_result_lines.py::test_r7_streams_independent_crlf",
+  "tests/test_factory_result_lines.py::test_r8_error_not_swallowed_other_properties_work",
+  "tests/test_factory_result_lines.py::test_r8_stderr_lines_propagates_error"
+ ],
+ "pass_to_pass_failed": [],
+ "pass_to_pass_total": 2375
+}

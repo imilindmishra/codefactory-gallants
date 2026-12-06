@@ -1,0 +1,18 @@
+{
+    "job_name": "2026-12-05__22-16-49",
+    "jobs_dir": "output/harbor_runs/show-full-help-page-on-usage-errors/nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "output/tasks/show-full-help-page-on-usage-errors"
+        }
+    ]
+}

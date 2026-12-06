@@ -1,0 +1,13 @@
+{
+    "job_name": "2026-12-05__22-17-18",
+    "jobs_dir": "output/harbor_runs/show-full-help-page-on-usage-errors/oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "output/tasks/show-full-help-page-on-usage-errors"
+        }
+    ]
+}

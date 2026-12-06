@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "output/tasks/clirunner-can-hide-the-host-environment"
+    },
+    "trial_name": "clirunner-can-hide-the-host-envi__XXLrEYs",
+    "trials_dir": "output/harbor_runs/clirunner-can-hide-the-host-environment/oracle/2026-12-05__22-15-14",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "39d17f57-eed0-4655-95b6-1740a31cd625"
+}

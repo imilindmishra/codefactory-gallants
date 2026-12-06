@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "output/tasks/callable-help-text-evaluated-lazily"
+    },
+    "trial_name": "callable-help-text-evaluated-laz__LmqWWvZ",
+    "trials_dir": "output/harbor_runs/callable-help-text-evaluated-lazily/nop/2026-12-05__22-14-45",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "81be9fd8-89a6-4087-8e5c-1c7a921fe356"
+}

@@ -1,0 +1,13 @@
+{
+    "job_name": "2026-12-05__22-16-15",
+    "jobs_dir": "output/harbor_runs/result-output-lines-and-stderr-lines-helpers/oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "output/tasks/result-output-lines-and-stderr-lines-helpers"
+        }
+    ]
+}

@@ -1,0 +1,1369 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.0.2, pluggy-1.6.0
+rootdir: /app
+configfile: ../tmp/tmp.ILFBhlYwfo/pyproject.toml
+collected 33501 items / 31000 deselected / 2501 selected
+
+tests/test_abort_interrupt.py ........                                   [  0%]
+tests/test_arguments.py ................................................ [  2%]
+....................................................................     [  4%]
+tests/test_basic.py .................................................... [  7%]
+.........................................................                [  9%]
+tests/test_chain.py ...............x                                     [  9%]
+tests/test_command_decorators.py .........                               [ 10%]
+tests/test_commands.py ................................................. [ 12%]
+.......................................................                  [ 14%]
+tests/test_compat.py ................................................... [ 16%]
+........................................................................ [ 19%]
+....................................................                     [ 21%]
+tests/test_context.py ..............................                     [ 22%]
+tests/test_custom_classes.py ......                                      [ 22%]
+tests/test_defaults.py ..............................................    [ 24%]
+tests/test_deprecations.py ............................                  [ 25%]
+tests/test_exceptions/test_FileError.py .                                [ 25%]
+tests/test_factory_on_duplicate.py FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF..... [ 27%]
+..FFF                                                                    [ 27%]
+tests/test_formatting.py .....................................           [ 29%]
+tests/test_imports.py .                                                  [ 29%]
+tests/test_info_dict.py ......................................           [ 30%]
+tests/test_normalization.py ...                                          [ 30%]
+tests/test_options.py .................................................. [ 32%]
+........................................................................ [ 35%]
+........................................................................ [ 38%]
+........................................................................ [ 41%]
+........................................................................ [ 44%]
+........................................................................ [ 47%]
+........................................................................ [ 50%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+..................................................                       [ 57%]
+tests/test_parser.py .......                                             [ 58%]
+tests/test_shell_completion.py ......................................... [ 59%]
+.................                                                        [ 60%]
+tests/test_stream_lifecycle.py ........................                  [ 61%]
+tests/test_termui.py ................................................... [ 63%]
+.....sssssssssssssssssssss..................ss.......................... [ 66%]
+........................................................................ [ 69%]
+........................................................................ [ 72%]
+...............                                                          [ 72%]
+tests/test_testing.py .................................s...........      [ 74%]
+tests/test_types/test_Choice.py .                                        [ 74%]
+tests/test_types/test_File.py ..                                         [ 74%]
+tests/test_types/test_FloatRange.py ........                             [ 74%]
+tests/test_types/test_FuncParamType.py ..                                [ 74%]
+tests/test_types/test_IntRange.py ..............                         [ 75%]
+tests/test_types/test_ParamType.py ..                                    [ 75%]
+tests/test_types/test_Path.py .........                                  [ 75%]
+tests/test_types/test_convert_type.py ..............................     [ 77%]
+tests/test_utils/test_KeepOpenFile.py .                                  [ 77%]
+tests/test_utils/test_LazyFile.py .                                      [ 77%]
+tests/test_utils/test__detect_program_name.py ......                     [ 77%]
+tests/test_utils/test__expand_args.py .                                  [ 77%]
+tests/test_utils/test_confirm.py ..                                      [ 77%]
+tests/test_utils/test_echo.py ......                                     [ 77%]
+tests/test_utils/test_echo_via_pager.py ................................ [ 79%]
+.............................                                            [ 80%]
+tests/test_utils/test_format_filename.py .                               [ 80%]
+tests/test_utils/test_make_default_short_help.py ....................... [ 81%]
+.............                                                            [ 81%]
+tests/test_utils/test_open_file.py ...........                           [ 82%]
+tests/test_utils/test_prompt.py .........                                [ 82%]
+tests/test_utils/test_sentinel.py ..........                             [ 82%]
+tests/test_utils/test_style.py ......................................... [ 84%]
+........................................................................ [ 87%]
+........................................................................ [ 90%]
+........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 98%]
+..........................                                               [100%]
+
+=================================== FAILURES ===================================
+___________________ test_r1_valid_values_accepted[mode-rep] ____________________
+
+mode = 'replace'
+
+    @pytest.mark.parametrize(
+        "mode", [REPLACE, ERROR, IGNORE], ids=["mode-rep", "mode-err", "mode-ign"]
+    )
+    def test_r1_valid_values_accepted(mode):
+>       g = click.Group("g", on_duplicate=mode)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_factory_on_duplicate.py:31: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0xffff8664bb00>
+name = 'g', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None, kwargs = {'on_duplicate': 'replace'}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'on_duplicate'
+
+src/click/core.py:1743: TypeError
+___________________ test_r1_valid_values_accepted[mode-err] ____________________
+
+mode = 'error'
+
+    @pytest.mark.parametrize(
+        "mode", [REPLACE, ERROR, IGNORE], ids=["mode-rep", "mode-err", "mode-ign"]
+    )
+    def test_r1_valid_values_accepted(mode):
+>       g = click.Group("g", on_duplicate=mode)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_factory_on_duplicate.py:31: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0xffff86646630>
+name = 'g', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None, kwargs = {'on_duplicate': 'error'}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'on_duplicate'
+
+src/click/core.py:1743: TypeError
+___________________ test_r1_valid_values_accepted[mode-ign] ____________________
+
+mode = 'ignore'
+
+    @pytest.mark.parametrize(
+        "mode", [REPLACE, ERROR, IGNORE], ids=["mode-rep", "mode-err", "mode-ign"]
+    )
+    def test_r1_valid_values_accepted(mode):
+>       g = click.Group("g", on_duplicate=mode)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_factory_on_duplicate.py:31: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0xffff86646e40>
+name = 'g', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None, kwargs = {'on_duplicate': 'ignore'}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'on_duplicate'
+
+src/click/core.py:1743: TypeError
+______________ test_r1_invalid_value_raises_value_error[nonsense] ______________
+
+value = 'nonsense'
+
+    @pytest.mark.parametrize(
+        "value",
+        ["nonsense", "", "Skip", "overwrite", "fail", "ERRORS"],
+        ids=["nonsense", "empty", "skip", "overwrite", "fail", "plural-upper"],
+    )
+    def test_r1_invalid_value_raises_value_error(value):
+        with pytest.raises(ValueError):
+>           click.Group("g", on_duplicate=value)
+
+tests/test_factory_on_duplicate.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0xffff866485c0>
+name = 'g', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None, kwargs = {'on_duplicate': 'nonsense'}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'on_duplicate'
+
+src/click/core.py:1743: TypeError
+_______________ test_r1_invalid_value_raises_value_error[empty] ________________
+
+value = ''
+
+    @pytest.mark.parametrize(
+        "value",
+        ["nonsense", "", "Skip", "overwrite", "fail", "ERRORS"],
+        ids=["nonsense", "empty", "skip", "overwrite", "fail", "plural-upper"],
+    )
+    def test_r1_invalid_value_raises_value_error(value):
+        with pytest.raises(ValueError):
+>           click.Group("g", on_duplicate=value)
+
+tests/test_factory_on_duplicate.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0xffff86647d10>
+name = 'g', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None, kwargs = {'on_duplicate': ''}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'on_duplicate'
+
+src/click/core.py:1743: TypeError
+________________ test_r1_invalid_value_raises_value_error[skip] ________________
+
+value = 'Skip'
+
+    @pytest.mark.parametrize(
+        "value",
+        ["nonsense", "", "Skip", "overwrite", "fail", "ERRORS"],
+        ids=["nonsense", "empty", "skip", "overwrite", "fail", "plural-upper"],
+    )
+    def test_r1_invalid_value_raises_value_error(value):
+        with pytest.raises(ValueError):
+>           click.Group("g", on_duplicate=value)
+
+tests/test_factory_on_duplicate.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0xffff86647980>
+name = 'g', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None, kwargs = {'on_duplicate': 'Skip'}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'on_duplicate'
+
+src/click/core.py:1743: TypeError
+_____________ test_r1_invalid_value_raises_value_error[overwrite] ______________
+
+value = 'overwrite'
+
+    @pytest.mark.parametrize(
+        "value",
+        ["nonsense", "", "Skip", "overwrite", "fail", "ERRORS"],
+        ids=["nonsense", "empty", "skip", "overwrite", "fail", "plural-upper"],
+    )
+    def test_r1_invalid_value_raises_value_error(value):
+        with pytest.raises(ValueError):
+>           click.Group("g", on_duplicate=value)
+
+tests/test_factory_on_duplicate.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0xffff86646570>
+name = 'g', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None, kwargs = {'on_duplicate': 'overwrite'}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'on_duplicate'
+
+src/click/core.py:1743: TypeError
+________________ test_r1_invalid_value_raises_value_error[fail] ________________
+
+value = 'fail'
+
+    @pytest.mark.parametrize(
+        "value",
+        ["nonsense", "", "Skip", "overwrite", "fail", "ERRORS"],
+        ids=["nonsense", "empty", "skip", "overwrite", "fail", "plural-upper"],
+    )
+    def test_r1_invalid_value_raises_value_error(value):
+        with pytest.raises(ValueError):
+>           click.Group("g", on_duplicate=value)
+
+tests/test_factory_on_duplicate.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0xffff866475c0>
+name = 'g', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None, kwargs = {'on_duplicate': 'fail'}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'on_duplicate'
+
+src/click/core.py:1743: TypeError
+____________ test_r1_invalid_value_raises_value_error[plural-upper] ____________
+
+value = 'ERRORS'
+
+    @pytest.mark.parametrize(
+        "value",
+        ["nonsense", "", "Skip", "overwrite", "fail", "ERRORS"],
+        ids=["nonsense", "empty", "skip", "overwrite", "fail", "plural-upper"],
+    )
+    def test_r1_invalid_value_raises_value_error(value):
+        with pytest.raises(ValueError):
+>           click.Group("g", on_duplicate=value)
+
+tests/test_factory_on_duplicate.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0xffff866615b0>
+name = 'g', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None, kwargs = {'on_duplicate': 'ERRORS'}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'on_duplicate'
+
+src/click/core.py:1743: TypeError
+_________ test_r1_invalid_value_raises_value_error_with_commands_kwarg _________
+
+    def test_r1_invalid_value_raises_value_error_with_commands_kwarg():
+        with pytest.raises(ValueError):
+>           click.Group(name="g", commands={}, on_duplicate="whatever")
+
+tests/test_factory_on_duplicate.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0xffff86646a50>
+name = 'g', commands = {}, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None, kwargs = {'on_duplicate': 'whatever'}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'on_duplicate'
+
+src/click/core.py:1743: TypeError
+______________________ test_r2_error_raises_exact_message ______________________
+
+    def test_r2_error_raises_exact_message():
+>       g = click.Group("g", on_duplicate=ERROR)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_factory_on_duplicate.py:67: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0xffff86e22ff0>
+name = 'g', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None, kwargs = {'on_duplicate': 'error'}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'on_duplicate'
+
+src/click/core.py:1743: TypeError
+_____________________ test_r2_error_keeps_existing_command _____________________
+
+    def test_r2_error_keeps_existing_command():
+>       g = click.Group("g", on_duplicate=ERROR)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_factory_on_duplicate.py:75: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0xffff86e23b90>
+name = 'g', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None, kwargs = {'on_duplicate': 'error'}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'on_duplicate'
+
+src/click/core.py:1743: TypeError
+_________________ test_r2_error_uses_explicit_name_in_message __________________
+
+    def test_r2_error_uses_explicit_name_in_message():
+>       g = click.Group("g", on_duplicate=ERROR)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_factory_on_duplicate.py:85: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0xffff86e1bd70>
+name = 'g', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None, kwargs = {'on_duplicate': 'error'}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'on_duplicate'
+
+src/click/core.py:1743: TypeError
+__________ test_r2_error_conflict_between_explicit_name_and_cmd_name ___________
+
+    def test_r2_error_conflict_between_explicit_name_and_cmd_name():
+>       g = click.Group("g", on_duplicate=ERROR)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_factory_on_duplicate.py:95: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0xffff86644ec0>
+name = 'g', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None, kwargs = {'on_duplicate': 'error'}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'on_duplicate'
+
+src/click/core.py:1743: TypeError
+__________________________ test_r3_ignore_keeps_first __________________________
+
+    def test_r3_ignore_keeps_first():
+>       g = click.Group("g", on_duplicate=IGNORE)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_factory_on_duplicate.py:106: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0xffff86647c80>
+name = 'g', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None, kwargs = {'on_duplicate': 'ignore'}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'on_duplicate'
+
+src/click/core.py:1743: TypeError
+_______________ test_r3_ignore_with_explicit_name_and_invocation _______________
+
+    def test_r3_ignore_with_explicit_name_and_invocation():
+>       g = click.Group("g", on_duplicate=IGNORE)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_factory_on_duplicate.py:119: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0xffff865e78f0>
+name = 'g', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None, kwargs = {'on_duplicate': 'ignore'}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'on_duplicate'
+
+src/click/core.py:1743: TypeError
+_______________ test_r4_same_object_same_name_is_noop[mode-rep] ________________
+
+mode = 'replace'
+
+    @pytest.mark.parametrize(
+        "mode", [REPLACE, ERROR, IGNORE], ids=["mode-rep", "mode-err", "mode-ign"]
+    )
+    def test_r4_same_object_same_name_is_noop(mode):
+>       g = click.Group("g", on_duplicate=mode)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_factory_on_duplicate.py:134: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0xffff86647d40>
+name = 'g', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None, kwargs = {'on_duplicate': 'replace'}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'on_duplicate'
+
+src/click/core.py:1743: TypeError
+_______________ test_r4_same_object_same_name_is_noop[mode-err] ________________
+
+mode = 'error'
+
+    @pytest.mark.parametrize(
+        "mode", [REPLACE, ERROR, IGNORE], ids=["mode-rep", "mode-err", "mode-ign"]
+    )
+    def test_r4_same_object_same_name_is_noop(mode):
+>       g = click.Group("g", on_duplicate=mode)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_factory_on_duplicate.py:134: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0xffff86e1b890>
+name = 'g', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None, kwargs = {'on_duplicate': 'error'}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'on_duplicate'
+
+src/click/core.py:1743: TypeError
+_______________ test_r4_same_object_same_name_is_noop[mode-ign] ________________
+
+mode = 'ignore'
+
+    @pytest.mark.parametrize(
+        "mode", [REPLACE, ERROR, IGNORE], ids=["mode-rep", "mode-err", "mode-ign"]
+    )
+    def test_r4_same_object_same_name_is_noop(mode):
+>       g = click.Group("g", on_duplicate=mode)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_factory_on_duplicate.py:134: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0xffff86e23110>
+name = 'g', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None, kwargs = {'on_duplicate': 'ignore'}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'on_duplicate'
+
+src/click/core.py:1743: TypeError
+_____________ test_r4_same_object_explicit_name_is_noop[mode-rep] ______________
+
+mode = 'replace'
+
+    @pytest.mark.parametrize(
+        "mode", [REPLACE, ERROR, IGNORE], ids=["mode-rep", "mode-err", "mode-ign"]
+    )
+    def test_r4_same_object_explicit_name_is_noop(mode):
+>       g = click.Group("g", on_duplicate=mode)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_factory_on_duplicate.py:146: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0xffff866608f0>
+name = 'g', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None, kwargs = {'on_duplicate': 'replace'}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'on_duplicate'
+
+src/click/core.py:1743: TypeError
+_____________ test_r4_same_object_explicit_name_is_noop[mode-err] ______________
+
+mode = 'error'
+
+    @pytest.mark.parametrize(
+        "mode", [REPLACE, ERROR, IGNORE], ids=["mode-rep", "mode-err", "mode-ign"]
+    )
+    def test_r4_same_object_explicit_name_is_noop(mode):
+>       g = click.Group("g", on_duplicate=mode)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_factory_on_duplicate.py:146: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0xffff86660f80>
+name = 'g', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None, kwargs = {'on_duplicate': 'error'}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'on_duplicate'
+
+src/click/core.py:1743: TypeError
+_____________ test_r4_same_object_explicit_name_is_noop[mode-ign] ______________
+
+mode = 'ignore'
+
+    @pytest.mark.parametrize(
+        "mode", [REPLACE, ERROR, IGNORE], ids=["mode-rep", "mode-err", "mode-ign"]
+    )
+    def test_r4_same_object_explicit_name_is_noop(mode):
+>       g = click.Group("g", on_duplicate=mode)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_factory_on_duplicate.py:146: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0xffff86660680>
+name = 'g', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None, kwargs = {'on_duplicate': 'ignore'}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'on_duplicate'
+
+src/click/core.py:1743: TypeError
+__________ test_r4_same_object_under_different_names_is_not_duplicate __________
+
+    def test_r4_same_object_under_different_names_is_not_duplicate():
+>       g = click.Group("g", on_duplicate=ERROR)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_factory_on_duplicate.py:154: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0xffff86e20440>
+name = 'g', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None, kwargs = {'on_duplicate': 'error'}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'on_duplicate'
+
+src/click/core.py:1743: TypeError
+_____ test_r4_same_object_readd_leaves_registry_order_unchanged[mode-rep] ______
+
+mode = 'replace'
+
+    @pytest.mark.parametrize(
+        "mode", [REPLACE, ERROR, IGNORE], ids=["mode-rep", "mode-err", "mode-ign"]
+    )
+    def test_r4_same_object_readd_leaves_registry_order_unchanged(mode):
+>       g = click.Group("g", on_duplicate=mode)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_factory_on_duplicate.py:168: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0xffff86645d60>
+name = 'g', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None, kwargs = {'on_duplicate': 'replace'}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'on_duplicate'
+
+src/click/core.py:1743: TypeError
+_____ test_r4_same_object_readd_leaves_registry_order_unchanged[mode-err] ______
+
+mode = 'error'
+
+    @pytest.mark.parametrize(
+        "mode", [REPLACE, ERROR, IGNORE], ids=["mode-rep", "mode-err", "mode-ign"]
+    )
+    def test_r4_same_object_readd_leaves_registry_order_unchanged(mode):
+>       g = click.Group("g", on_duplicate=mode)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_factory_on_duplicate.py:168: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0xffff86660ad0>
+name = 'g', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None, kwargs = {'on_duplicate': 'error'}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'on_duplicate'
+
+src/click/core.py:1743: TypeError
+_____ test_r4_same_object_readd_leaves_registry_order_unchanged[mode-ign] ______
+
+mode = 'ignore'
+
+    @pytest.mark.parametrize(
+        "mode", [REPLACE, ERROR, IGNORE], ids=["mode-rep", "mode-err", "mode-ign"]
+    )
+    def test_r4_same_object_readd_leaves_registry_order_unchanged(mode):
+>       g = click.Group("g", on_duplicate=mode)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_factory_on_duplicate.py:168: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0xffff866d1580>
+name = 'g', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None, kwargs = {'on_duplicate': 'ignore'}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'on_duplicate'
+
+src/click/core.py:1743: TypeError
+_______________________ test_r5_command_decorator_error ________________________
+
+    def test_r5_command_decorator_error():
+>       g = click.Group("g", on_duplicate=ERROR)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_factory_on_duplicate.py:183: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0xffff866d07d0>
+name = 'g', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None, kwargs = {'on_duplicate': 'error'}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'on_duplicate'
+
+src/click/core.py:1743: TypeError
+______________ test_r5_command_decorator_error_name_from_function ______________
+
+    def test_r5_command_decorator_error_name_from_function():
+>       g = click.Group("g", on_duplicate=ERROR)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_factory_on_duplicate.py:199: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0xffff866d0770>
+name = 'g', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None, kwargs = {'on_duplicate': 'error'}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'on_duplicate'
+
+src/click/core.py:1743: TypeError
+________________________ test_r5_group_decorator_error _________________________
+
+    def test_r5_group_decorator_error():
+>       g = click.Group("g", on_duplicate=ERROR)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_factory_on_duplicate.py:210: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0xffff86661460>
+name = 'g', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None, kwargs = {'on_duplicate': 'error'}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'on_duplicate'
+
+src/click/core.py:1743: TypeError
+__________________ test_r5_command_then_group_conflict_error ___________________
+
+    def test_r5_command_then_group_conflict_error():
+>       g = click.Group("g", on_duplicate=ERROR)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_factory_on_duplicate.py:226: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0xffff8bd51100>
+name = 'g', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None, kwargs = {'on_duplicate': 'error'}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'on_duplicate'
+
+src/click/core.py:1743: TypeError
+_________________ test_r5_command_decorator_ignore_keeps_first _________________
+
+    def test_r5_command_decorator_ignore_keeps_first():
+>       g = click.Group("g", on_duplicate=IGNORE)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_factory_on_duplicate.py:233: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0xffff866d1790>
+name = 'g', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None, kwargs = {'on_duplicate': 'ignore'}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'on_duplicate'
+
+src/click/core.py:1743: TypeError
+__________________ test_r5_group_decorator_ignore_keeps_first __________________
+
+    def test_r5_group_decorator_ignore_keeps_first():
+>       g = click.Group("g", on_duplicate=IGNORE)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_factory_on_duplicate.py:247: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0xffff866d34a0>
+name = 'g', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None, kwargs = {'on_duplicate': 'ignore'}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'on_duplicate'
+
+src/click/core.py:1743: TypeError
+___________ test_r2_r3_r4_r6_random_sequences_match_model[mode-rep] ____________
+
+mode = 'replace'
+
+    @pytest.mark.parametrize(
+        "mode", [REPLACE, ERROR, IGNORE], ids=["mode-rep", "mode-err", "mode-ign"]
+    )
+    def test_r2_r3_r4_r6_random_sequences_match_model(mode):
+        rng = random.Random(20240607)
+        for _round in range(25):
+>           g = click.Group("g", on_duplicate=mode)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_factory_on_duplicate.py:341: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0xffff861f40e0>
+name = 'g', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None, kwargs = {'on_duplicate': 'replace'}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'on_duplicate'
+
+src/click/core.py:1743: TypeError
+___________ test_r2_r3_r4_r6_random_sequences_match_model[mode-err] ____________
+
+mode = 'error'
+
+    @pytest.mark.parametrize(
+        "mode", [REPLACE, ERROR, IGNORE], ids=["mode-rep", "mode-err", "mode-ign"]
+    )
+    def test_r2_r3_r4_r6_random_sequences_match_model(mode):
+        rng = random.Random(20240607)
+        for _round in range(25):
+>           g = click.Group("g", on_duplicate=mode)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_factory_on_duplicate.py:341: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0xffff861f4e90>
+name = 'g', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None, kwargs = {'on_duplicate': 'error'}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'on_duplicate'
+
+src/click/core.py:1743: TypeError
+___________ test_r2_r3_r4_r6_random_sequences_match_model[mode-ign] ____________
+
+mode = 'ignore'
+
+    @pytest.mark.parametrize(
+        "mode", [REPLACE, ERROR, IGNORE], ids=["mode-rep", "mode-err", "mode-ign"]
+    )
+    def test_r2_r3_r4_r6_random_sequences_match_model(mode):
+        rng = random.Random(20240607)
+        for _round in range(25):
+>           g = click.Group("g", on_duplicate=mode)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_factory_on_duplicate.py:341: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0xffff866d3bc0>
+name = 'g', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None, kwargs = {'on_duplicate': 'ignore'}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'on_duplicate'
+
+src/click/core.py:1743: TypeError
+-------------- generated xml file: /tmp/tmp.kDGkWyZFEf/junit.xml ---------------
+=========================== short test summary info ============================
+FAILED tests/test_factory_on_duplicate.py::test_r1_valid_values_accepted[mode-rep]
+FAILED tests/test_factory_on_duplicate.py::test_r1_valid_values_accepted[mode-err]
+FAILED tests/test_factory_on_duplicate.py::test_r1_valid_values_accepted[mode-ign]
+FAILED tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error[nonsense]
+FAILED tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error[empty]
+FAILED tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error[skip]
+FAILED tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error[overwrite]
+FAILED tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error[fail]
+FAILED tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error[plural-upper]
+FAILED tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error_with_commands_kwarg
+FAILED tests/test_factory_on_duplicate.py::test_r2_error_raises_exact_message
+FAILED tests/test_factory_on_duplicate.py::test_r2_error_keeps_existing_command
+FAILED tests/test_factory_on_duplicate.py::test_r2_error_uses_explicit_name_in_message
+FAILED tests/test_factory_on_duplicate.py::test_r2_error_conflict_between_explicit_name_and_cmd_name
+FAILED tests/test_factory_on_duplicate.py::test_r3_ignore_keeps_first - TypeE...
+FAILED tests/test_factory_on_duplicate.py::test_r3_ignore_with_explicit_name_and_invocation
+FAILED tests/test_factory_on_duplicate.py::test_r4_same_object_same_name_is_noop[mode-rep]
+FAILED tests/test_factory_on_duplicate.py::test_r4_same_object_same_name_is_noop[mode-err]
+FAILED tests/test_factory_on_duplicate.py::test_r4_same_object_same_name_is_noop[mode-ign]
+FAILED tests/test_factory_on_duplicate.py::test_r4_same_object_explicit_name_is_noop[mode-rep]
+FAILED tests/test_factory_on_duplicate.py::test_r4_same_object_explicit_name_is_noop[mode-err]
+FAILED tests/test_factory_on_duplicate.py::test_r4_same_object_explicit_name_is_noop[mode-ign]
+FAILED tests/test_factory_on_duplicate.py::test_r4_same_object_under_different_names_is_not_duplicate
+FAILED tests/test_factory_on_duplicate.py::test_r4_same_object_readd_leaves_registry_order_unchanged[mode-rep]
+FAILED tests/test_factory_on_duplicate.py::test_r4_same_object_readd_leaves_registry_order_unchanged[mode-err]
+FAILED tests/test_factory_on_duplicate.py::test_r4_same_object_readd_leaves_registry_order_unchanged[mode-ign]
+FAILED tests/test_factory_on_duplicate.py::test_r5_command_decorator_error - ...
+FAILED tests/test_factory_on_duplicate.py::test_r5_command_decorator_error_name_from_function
+FAILED tests/test_factory_on_duplicate.py::test_r5_group_decorator_error - Ty...
+FAILED tests/test_factory_on_duplicate.py::test_r5_command_then_group_conflict_error
+FAILED tests/test_factory_on_duplicate.py::test_r5_command_decorator_ignore_keeps_first
+FAILED tests/test_factory_on_duplicate.py::test_r5_group_decorator_ignore_keeps_first
+FAILED tests/test_factory_on_duplicate.py::test_r2_r3_r4_r6_random_sequences_match_model[mode-rep]
+FAILED tests/test_factory_on_duplicate.py::test_r2_r3_r4_r6_random_sequences_match_model[mode-err]
+FAILED tests/test_factory_on_duplicate.py::test_r2_r3_r4_r6_random_sequences_match_model[mode-ign]
+=== 35 failed, 2441 passed, 24 skipped, 31000 deselected, 1 xfailed in 6.72s ===
+{
+ "reward": 0.0,
+ "fail_to_pass_passed": [],
+ "fail_to_pass_failed": [
+  "tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error[empty]",
+  "tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error[fail]",
+  "tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error[nonsense]",
+  "tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error[overwrite]",
+  "tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error[plural-upper]",
+  "tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error[skip]",
+  "tests/test_factory_on_duplicate.py::test_r1_invalid_value_raises_value_error_with_commands_kwarg",
+  "tests/test_factory_on_duplicate.py::test_r1_valid_values_accepted[mode-err]",
+  "tests/test_factory_on_duplicate.py::test_r1_valid_values_accepted[mode-ign]",
+  "tests/test_factory_on_duplicate.py::test_r1_valid_values_accepted[mode-rep]",
+  "tests/test_factory_on_duplicate.py::test_r2_error_conflict_between_explicit_name_and_cmd_name",
+  "tests/test_factory_on_duplicate.py::test_r2_error_keeps_existing_command",
+  "tests/test_factory_on_duplicate.py::test_r2_error_raises_exact_message",
+  "tests/test_factory_on_duplicate.py::test_r2_error_uses_explicit_name_in_message",
+  "tests/test_factory_on_duplicate.py::test_r2_r3_r4_r6_random_sequences_match_model[mode-err]",
+  "tests/test_factory_on_duplicate.py::test_r2_r3_r4_r6_random_sequences_match_model[mode-ign]",
+  "tests/test_factory_on_duplicate.py::test_r2_r3_r4_r6_random_sequences_match_model[mode-rep]",
+  "tests/test_factory_on_duplicate.py::test_r3_ignore_keeps_first",
+  "tests/test_factory_on_duplicate.py::test_r3_ignore_with_explicit_name_and_invocation",
+  "tests/test_factory_on_duplicate.py::test_r4_same_object_explicit_name_is_noop[mode-err]",
+  "tests/test_factory_on_duplicate.py::test_r4_same_object_explicit_name_is_noop[mode-ign]",
+  "tests/test_factory_on_duplicate.py::test_r4_same_object_explicit_name_is_noop[mode-rep]",
+  "tests/test_factory_on_duplicate.py::test_r4_same_object_readd_leaves_registry_order_unchanged[mode-err]",
+  "tests/test_factory_on_duplicate.py::test_r4_same_object_readd_leaves_registry_order_unchanged[mode-ign]",
+  "tests/test_factory_on_duplicate.py::test_r4_same_object_readd_leaves_registry_order_unchanged[mode-rep]",
+  "tests/test_factory_on_duplicate.py::test_r4_same_object_same_name_is_noop[mode-err]",
+  "tests/test_factory_on_duplicate.py::test_r4_same_object_same_name_is_noop[mode-ign]",
+  "tests/test_factory_on_duplicate.py::test_r4_same_object_same_name_is_noop[mode-rep]",
+  "tests/test_factory_on_duplicate.py::test_r4_same_object_under_different_names_is_not_duplicate",
+  "tests/test_factory_on_duplicate.py::test_r5_command_decorator_error",
+  "tests/test_factory_on_duplicate.py::test_r5_command_decorator_error_name_from_function",
+  "tests/test_factory_on_duplicate.py::test_r5_command_decorator_ignore_keeps_first",
+  "tests/test_factory_on_duplicate.py::test_r5_command_then_group_conflict_error",
+  "tests/test_factory_on_duplicate.py::test_r5_group_decorator_error",
+  "tests/test_factory_on_duplicate.py::test_r5_group_decorator_ignore_keeps_first"
+ ],
+ "pass_to_pass_failed": [],
+ "pass_to_pass_total": 2379
+}

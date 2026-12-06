@@ -1,0 +1,120 @@
+{
+    "id": "e5cb4796-dde4-4386-b9c6-1d47553a0090",
+    "task_name": "factory/result-output-lines-and-stderr-lines-helpers",
+    "trial_name": "result-output-lines-and-stderr-l__aTK8MB7",
+    "trial_uri": "file:///Users/achal/Downloads/codefactory-gallants/output/harbor_runs/result-output-lines-and-stderr-lines-helpers/nop/2026-12-05__22-15-45/result-output-lines-and-stderr-l__aTK8MB7",
+    "task_id": {
+        "path": "output/tasks/result-output-lines-and-stderr-lines-helpers"
+    },
+    "source": null,
+    "task_checksum": "3dcee49533df4ca95eb79a4f4961f4332fefbc1f85efdd510ab98f6e01b753ea",
+    "config": {
+        "task": {
+            "path": "output/tasks/result-output-lines-and-stderr-lines-helpers",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "result-output-lines-and-stderr-l__aTK8MB7",
+        "trials_dir": "output/harbor_runs/result-output-lines-and-stderr-lines-helpers/nop/2026-12-05__22-15-45",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "nop",
+            "import_path": null,
+            "model_name": null,
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {},
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": false,
+            "stream": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "57902ebf-f8f7-4042-9fb0-05733bfacf32",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "nop",
+        "version": "1.0.0",
+        "model_info": null
+    },
+    "agent_result": {
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "separate",
+    "exception_info": null,
+    "started_at": "2026-12-05T16:45:46.011972Z",
+    "finished_at": "2026-12-05T16:46:11.392900Z",
+    "environment_setup": {
+        "started_at": "2026-12-05T16:45:46.216776Z",
+        "finished_at": "2026-12-05T16:45:51.138287Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-05T16:45:51.138454Z",
+        "finished_at": "2026-12-05T16:45:51.138604Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-05T16:45:51.138837Z",
+        "finished_at": "2026-12-05T16:45:51.140921Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-05T16:45:55.501444Z",
+        "finished_at": "2026-12-05T16:46:11.392802Z"
+    },
+    "step_results": null
+}

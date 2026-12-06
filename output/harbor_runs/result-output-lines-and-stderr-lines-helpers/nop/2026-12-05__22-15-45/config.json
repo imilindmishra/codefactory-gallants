@@ -1,0 +1,17 @@
+{
+    "jobs_dir": "output/harbor_runs/result-output-lines-and-stderr-lines-helpers/nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "output/tasks/result-output-lines-and-stderr-lines-helpers"
+        }
+    ]
+}

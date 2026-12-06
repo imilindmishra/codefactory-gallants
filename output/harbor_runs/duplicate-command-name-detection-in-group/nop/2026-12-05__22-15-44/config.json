@@ -1,0 +1,18 @@
+{
+    "job_name": "2026-12-05__22-15-44",
+    "jobs_dir": "output/harbor_runs/duplicate-command-name-detection-in-group/nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "output/tasks/duplicate-command-name-detection-in-group"
+        }
+    ]
+}

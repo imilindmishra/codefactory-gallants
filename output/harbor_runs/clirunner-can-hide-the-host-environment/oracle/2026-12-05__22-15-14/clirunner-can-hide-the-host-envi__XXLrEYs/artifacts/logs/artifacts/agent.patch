@@ -1,0 +1,101 @@
+diff --git a/src/click/testing.py b/src/click/testing.py
+index 58696e9..547a127 100644
+--- a/src/click/testing.py
++++ b/src/click/testing.py
+@@ -336,6 +336,15 @@ class CliRunner:
+         ``1`` and ``2`` via :func:`os.dup2` to a temporary file, also catching
+         output from stale stream references, C extensions, and subprocesses.
+         ``fd`` is not supported on Windows.
++    :param inherit_env: Whether the command sees the host environment. If
++        ``True`` (default), ``env`` entries are applied on top of
++        :data:`os.environ`. If ``False``, :data:`os.environ` only contains the
++        entries of the runner's ``env`` and the per-call ``env``, with
++        :data:`None` values omitted. The host environment is restored once
++        the invocation ends.
++
++    .. versionchanged:: 8.5.0
++        Added the ``inherit_env`` parameter.
+ 
+     .. versionchanged:: 8.4.0
+         Added the ``capture`` parameter. The default ``sys`` mode no longer exposes the
+@@ -355,6 +364,7 @@ class CliRunner:
+     echo_stdin: bool
+     catch_exceptions: bool
+     capture: CaptureMode
++    inherit_env: bool
+ 
+     def __init__(
+         self,
+@@ -363,6 +373,7 @@ class CliRunner:
+         echo_stdin: bool = False,
+         catch_exceptions: bool = True,
+         capture: CaptureMode = "sys",
++        inherit_env: bool = True,
+     ) -> None:
+         if capture not in {"sys", "fd"}:
+             raise ValueError(
+@@ -377,6 +388,7 @@ class CliRunner:
+         self.echo_stdin = echo_stdin
+         self.catch_exceptions = catch_exceptions
+         self.capture = capture
++        self.inherit_env = inherit_env
+ 
+     def get_default_prog_name(self, cli: Command) -> str:
+         """Given a command object it will return the default program name
+@@ -560,27 +572,38 @@ class CliRunner:
+ 
+         pdb.Pdb.__init__ = _patched_pdb_init  # type: ignore[assignment]
+ 
+-        old_env = {}
++        old_env: dict[str, str | None] = {}
++        saved_environ: dict[str, str] | None = (
++            None if self.inherit_env else dict(os.environ)
++        )
+         try:
+-            for key, value in env.items():
+-                old_env[key] = os.environ.get(key)
+-                if value is None:
+-                    try:
+-                        del os.environ[key]
+-                    except Exception:
+-                        pass
+-                else:
+-                    os.environ[key] = value
++            if saved_environ is not None:
++                os.environ.clear()
++                os.environ.update({k: v for k, v in env.items() if v is not None})
++            else:
++                for key, value in env.items():
++                    old_env[key] = os.environ.get(key)
++                    if value is None:
++                        try:
++                            del os.environ[key]
++                        except Exception:
++                            pass
++                    else:
++                        os.environ[key] = value
+             yield (stream_mixer.stdout, stream_mixer.stderr, stream_mixer.output)
+         finally:
+-            for key, value in old_env.items():
+-                if value is None:
+-                    try:
+-                        del os.environ[key]
+-                    except Exception:
+-                        pass
+-                else:
+-                    os.environ[key] = value
++            if saved_environ is not None:
++                os.environ.clear()
++                os.environ.update(saved_environ)
++            else:
++                for key, value in old_env.items():
++                    if value is None:
++                        try:
++                            del os.environ[key]
++                        except Exception:
++                            pass
++                    else:
++                        os.environ[key] = value
+             sys.stdout = old_stdout
+             sys.stderr = old_stderr
+             sys.stdin = old_stdin

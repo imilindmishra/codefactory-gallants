@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "output/harbor_runs/duplicate-command-name-detection-in-group/oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "output/tasks/duplicate-command-name-detection-in-group"
+        }
+    ]
+}

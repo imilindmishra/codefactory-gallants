@@ -1,0 +1,18 @@
+{
+    "job_name": "2026-12-05__22-14-45",
+    "jobs_dir": "output/harbor_runs/clirunner-can-hide-the-host-environment/nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "output/tasks/clirunner-can-hide-the-host-environment"
+        }
+    ]
+}
