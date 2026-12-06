@@ -2,8 +2,8 @@ Language: Python. Task format and runner: Harbor 0.25.0 (harbor lint, harbor run
 and oracle agents, harbor check). Isolation: Docker with buildx; tasks run without network and
 with a separate verifier image. Tests: click's own pytest suite, installed from its lock file,
 plus generated feature tests graded from JUnit XML. Models: Anthropic claude-sonnet-5-5 for most
-roles and claude-haiku-5-5 for the independent solver and the second equivalence judge, through
-a single OpenAI-compatible runner. Model IDs live in factory.toml; every model reply is cached by
+roles and claude-haiku-5-5 for the independent solver and the second equivalence judge, and claude-sonnet-5
+for the red team, through a single OpenAI-compatible runner. Model IDs live in factory.toml; every model reply is cached by
 content hash and replayed by make reproduce and make verify, except G11 and G12, whose agents run
 through Harbor and are not replayed; spend is logged and capped. Own components:
 an AST mutator, a reward-hack exploit suite, a novelty search, a selector with a cross matrix,

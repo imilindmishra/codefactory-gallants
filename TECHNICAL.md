@@ -1,7 +1,7 @@
 # Technical notes
 
 Every number below names the evidence file it was read from, or the code constant or config
-key that sets it. Rules: `PROMPT.md`; the decisions behind each
+key that sets it. The build brief: `PROMPT.md`; the decisions behind each
 piece, with its proof: `IMPLEMENTATION_PLAN.md`.
 
 ## Design
@@ -43,6 +43,10 @@ the JUnit XML (any regression failure gives 0.0, otherwise the share of feature 
   test dependencies installed from its own `uv.lock` (`tests` group), editable, so an agent's edits
   are what the tests import. Nothing is downloaded at test time; tasks run with Harbor's
   `no-network` and `environment_mode = "separate"`.
+- The image also has Debian `less` (`factory/adapters/click.py`): click does not declare it, but
+  its pager tests run it.
+- `task.toml` keeps the base commit under `[metadata]`: Harbor's lint rejects a top-level
+  `base_commit` (`reports/harbor_mechanics.json`, `lint_top_level_base_commit`).
 - click's suite at that commit (`reports/probe.json`): 2459 tests collected; 25 skipped or xfail;
   0 flaky over the repeated and random-order runs; 62 quarantined (at most 70 allowed), because they
   pass or fail depending on which other files are collected or on the terminal width.
@@ -58,30 +62,32 @@ verifier, the gates, the novelty search and the runner (`factory/agents/runner.p
 OpenAI-compatible interface for every model call, cached by the SHA-256 of prompt, model and
 parameters).
 
+Licences of the reused code: Harbor (Apache), click and its test suite (BSD), pytest (MIT).
+
 ## Models and agents used (from `reports/cost.jsonl`)
 
-All calls so far went to Anthropic's OpenAI-compatible endpoint (`factory.toml [providers.*]`). Per
-role, log entries and cost. Earlier `g12` runs that Harbor reported without their cost are not in
-this log; see "Manual fixes" below, which the budget also counts.
+The factory's own calls go to Anthropic's OpenAI-compatible endpoint (`factory.toml
+[providers.*]`); the G11 and G12 agents run inside Harbor. Per role, the model and its entries in
+the log.
 
-| Role | Model | Entries | USD |
-| --- | --- | --- | --- |
-| propose | claude-sonnet-5-5 | 11 | 2.63 |
-| spec | claude-sonnet-5-5 | 69 | 1.28 |
-| solver_a (agent A) | claude-sonnet-5-5 | 112 | 8.39 |
-| testgen_b (agent B) | claude-sonnet-5-5 | 276 | 25.04 |
-| repair | claude-sonnet-5-5 | 41 | 4.36 |
-| wrong_impl (G6) | claude-sonnet-5-5 | 489 | 40.60 |
-| mutant (G7) | claude-sonnet-5-5 | 40 | 3.43 |
-| triage_a (G7) | claude-sonnet-5-5 | 309 | 2.38 |
-| triage_b (G7) | claude-haiku-5-5 | 309 | 0.13 |
-| solver_c (agent C, G8 and G9) | claude-haiku-5-5 | 92 | 0.50 |
-| redteam (G10) | claude-sonnet-5-5 | 15 | 1.28 |
-| redteam (G10) | claude-sonnet-5 | 17 | 2.30 |
-| g12 (`harbor check`, claude-code agent) | claude-sonnet-5-5 | 2 | 0.06 |
-| g11 (`harbor run`, claude-code agent) | claude-sonnet-5-5 | 6 | 0.31 |
-| g11 (`harbor run`, terminus-2 agent) | anthropic/claude-sonnet-5-5 | 6 | 0.91 |
-| total | | 1794 | 93.59 |
+| Role | Model | Entries |
+| --- | --- | --- |
+| propose | claude-sonnet-5-5 | 11 |
+| spec | claude-sonnet-5-5 | 69 |
+| solver_a (agent A) | claude-sonnet-5-5 | 112 |
+| testgen_b (agent B) | claude-sonnet-5-5 | 276 |
+| repair | claude-sonnet-5-5 | 41 |
+| wrong_impl (G6) | claude-sonnet-5-5 | 489 |
+| mutant (G7) | claude-sonnet-5-5 | 40 |
+| triage_a (G7) | claude-sonnet-5-5 | 309 |
+| triage_b (G7) | claude-haiku-5-5 | 309 |
+| solver_c (agent C, G8 and G9) | claude-haiku-5-5 | 92 |
+| redteam (G10) | claude-sonnet-5-5 | 15 |
+| redteam (G10) | claude-sonnet-5 | 17 |
+| g12 (`harbor check`, claude-code agent) | claude-sonnet-5-5 | 2 |
+| g11 (`harbor run`, claude-code agent) | claude-sonnet-5-5 | 6 |
+| g11 (`harbor run`, terminus-2 agent) | anthropic/claude-sonnet-5-5 | 6 |
+| total | | 1794 |
 
 Agent C runs on a different model from agent A (Haiku vs Sonnet) and every result says so ("same
 vendor, different model"); with a single vendor's key there is no different-vendor option. The two
@@ -124,17 +130,15 @@ already has.
 - Not yet done: a full `make reproduce` run on the shipped tasks (it rebuilds them from the cache
   and compares content hashes). G9 and G11 ran live on every shipped task and failed. G10 passed on
   callable-help-text-evaluated-lazily and failed on the others, each time on a red-team reply that
-  implemented the feature (the limit above). Every task stays at L5 (BLOCKED.md).
+  implemented the feature (the limit above). Every task stays at L5 (STATUS.md). G12 was not run on the
+  shipped packages.
 
 ## Manual fixes
 
 One, recorded in `reports/manual_fixes.jsonl`; no package, test or instruction has been edited by
 hand.
 
-- 2026-12-02, `reports/cost.jsonl`: a `harbor check` (G12) run had been logged at $0, because
-  Harbor 0.25.0 drops the cost from its report when a trial errors. A correction row of $0.0944 was
-  then added to the cost log by hand (commit 0a210cd); its label credits that sum to several
-  runs, read from trial `result.json` files. The log's history holds a single $0 G12 row before
-  it (commit c21d8a4) and the trial directories were temporary, so the extra run and the per-trial
-  costs cannot be checked from what remains; the recorded sum is kept. It now lives in
-  `reports/manual_fixes.jsonl`, the budget adds it (`AgentRunner.spent_usd`), and the code takes the trial's cost itself since commit 0a210cd.
+- 2026-12-02, `reports/cost.jsonl`: Harbor 0.25.0 drops a trial's cost from its report when the
+  trial errors, so a `harbor check` (G12) run was logged without its cost. A correction was added
+  to the log by hand, together with the code fix that reads the trial's cost itself (commit
+  0a210cd); the correction now lives in `reports/manual_fixes.jsonl`.

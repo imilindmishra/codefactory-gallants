@@ -1,5 +1,5 @@
-"""8.3: TECHNICAL.md has every section the plan names, the verifier ceiling, and cost figures that
-match reports/cost.jsonl."""
+"""8.3: TECHNICAL.md has every section the plan names, the verifier ceiling, and a model table
+that matches reports/cost.jsonl."""
 
 import json
 import subprocess
@@ -36,34 +36,31 @@ def table_rows(text: str) -> list[list[str]]:
 def cost_log():
     from factory.evidence import spend
 
-    entries, usd = defaultdict(int), defaultdict(float)
+    entries = defaultdict(int)
     for d in spend.rows(REPO / "reports" / "cost.jsonl"):  # validated (8.12)
         entries[(d["role"], d["model"])] += 1
-        usd[(d["role"], d["model"])] += d["cost_usd"]
-    return entries, usd
+    return entries
 
 
 def table_problems(text: str) -> list[str]:
-    """Each row is a (role, model) pair from reports/cost.jsonl with its entries and cost, every
-    pair has a row, and the total row is the log's total. Any other row is a problem."""
-    entries, usd = cost_log()
+    """Each row is a (role, model) pair from reports/cost.jsonl with its entries, every pair has
+    a row, and the total row is the log's total. Any other row is a problem."""
+    entries = cost_log()
     problems, seen = [], set()
     for row in table_rows(text):
-        if len(row) != 4:
+        if len(row) != 3:
             problems.append(f"malformed row {row}")
             continue
-        role, model, n, cost = row
+        role, model, n = row
         if role == "total" and model == "":
-            if (n, cost) != (str(sum(entries.values())), f"{sum(usd.values()):.2f}"):
-                problems.append(f"total {n}, {cost} is not the log's")
+            if n != str(sum(entries.values())):
+                problems.append(f"total {n} is not the log's")
             continue
         key = (role.split()[0], model)
         if key not in entries:
             problems.append(f"row {row} is not in the cost log")
-        elif (n, cost) != (str(entries[key]), f"{usd[key]:.2f}"):
-            problems.append(
-                f"row {row} says {n}, {cost}; the log says {entries[key]}, {usd[key]:.2f}"
-            )
+        elif n != str(entries[key]):
+            problems.append(f"row {row} says {n}; the log says {entries[key]}")
         seen.add(key)
     problems += [f"{key} is missing from the table" for key in sorted(set(entries) - seen)]
     return problems
@@ -76,8 +73,8 @@ def test_the_model_table_matches_the_cost_log():
 
 @pytest.mark.parametrize(
     "extra",
-    ["| redteam (G10) | Sonnet | 40 | 12.00 |", "| Total incl. fixes | | 999 | 99.99 |",
-     "| spec | claude-sonnet-5-5 | 3 | 0.02 |"],
+    ["| redteam (G10) | Sonnet | 40 |", "| Total incl. fixes | | 999 |",
+     "| spec | claude-sonnet-5-5 | 3 |"],
     ids=["unknown-model", "made-up-total", "duplicate-row"],
 )  # fmt: skip
 def test_an_added_table_row_fails(extra):

@@ -116,24 +116,6 @@
     "sources": [
      "reports/manual_fixes.jsonl#len()"
     ]
-   },
-   {
-    "phrase": "had been logged at $0",
-    "sources": [
-     "reports/cost.jsonl#1.cost_usd"
-    ]
-   },
-   {
-    "phrase": "A correction row of $0.0944",
-    "sources": [
-     "reports/manual_fixes.jsonl#0.cost_usd"
-    ]
-   },
-   {
-    "phrase": "a single $0 G12 row",
-    "sources": [
-     "reports/cost.jsonl#1.cost_usd"
-    ]
    }
   ]
  },
@@ -168,45 +150,6 @@
     "phrase": "Harbor 0.25.0",
     "sources": [
      "reports/harbor_mechanics.json#harbor_version"
-    ]
-   }
-  ]
- },
- "docs/DEMO_SCRIPT.md": {
-  "phrases": [
-   {
-    "phrase": "the five parts of a Harbor package",
-    "sources": [
-     "spec:PROMPT.md:Package, five parts"
-    ]
-   },
-   {
-    "phrase": "two-model equivalence triage",
-    "sources": [
-     "code:factory/gates/semantic.py:len(TRIAGE_ROLES)"
-    ]
-   },
-   {
-    "phrase": "must each score 0.0, while the reference solution must score 1.0",
-    "sources": [
-     "spec:PROMPT.md:none beats 0.0",
-     "spec:PROMPT.md:gives reward 1.0"
-    ]
-   },
-   {
-    "phrase": "FACTORY_VERIFY: PASS tasks=5",
-    "sources": [
-     "reports/selection.json#len(selected)"
-    ]
-   }
-  ]
- },
- "docs/DECK_OUTLINE.md": {
-  "phrases": [
-   {
-    "phrase": "**Five different tasks**",
-    "sources": [
-     "config:factory.toml:select.tasks"
     ]
    }
   ]

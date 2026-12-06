@@ -3,11 +3,12 @@ import re
 import sys
 from pathlib import Path
 
-from factory.evidence import spend
 from factory.evidence.ledger import STAGES
 
 ROOT = Path(__file__).resolve().parent.parent
 HEADING = "## Results"
+LABELS = {"valid_card": "valid cards", "spec": "specs", "tests": "with tests",
+          "gates": "passed the gates"}  # fmt: skip
 
 
 def _read(path: Path):
@@ -69,14 +70,10 @@ def tables(root: Path) -> list[list[str]]:
             ]
         )
     funnel = _read(root / "reports" / "funnel.json")["passed"]
-    total = spend.total(root / "reports")
     run = [
-        ["Funnel", " → ".join(f"{funnel[s]} {s.replace('_', ' ')}" for s in STAGES if s in funnel)],
+        ["Funnel", " → ".join(f"{funnel[s]} {LABELS.get(s, s)}" for s in STAGES if s in funnel)],
         ["Yield", f"{len(tasks)} shipped of {funnel['proposed']} proposed "
                   f"({len(tasks) / funnel['proposed']:.1%})"],
-        ["Model spend, all runs so far",
-         f"${total:.2f} (`reports/cost.jsonl` and `reports/manual_fixes.jsonl`)"],
-        ["Cost per shipped task", f"${total / len(tasks):.2f}"],
     ]  # fmt: skip
     return [
         _table(

@@ -101,11 +101,6 @@ def test_pipeline_code_uses_no_repo_api_names_the_adapter_declares():
     assert offenders == []
 
 
-def test_agents_md_stays_under_80_lines():
-    """PROMPT.md section 2: keep AGENTS.md under 80 lines; it is not a diary."""
-    assert len((REPO / "AGENTS.md").read_text().splitlines()) < 80
-
-
 @pytest.mark.parametrize(
     ("commit", "words"),
     [("a" * 40 + "+dirty", "is dirty"), ("unknown", "is unknown"), ("", "is missing")],

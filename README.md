@@ -1,11 +1,11 @@
 # Click Task Factory
 
 Generates Harbor task packages from [pallets/click](https://github.com/pallets/click) at a pinned
-commit and proves each package with executable gates (G1–G12). LLMs propose, deterministic code
+commit and checks each package with executable gates (G1–G12). LLMs propose, deterministic code
 decides: every model output is a candidate that must pass the gates, and every gate writes JSON
-evidence. A task ships at level L4 or higher. Rules: `PROMPT.md`; progress:
-`IMPLEMENTATION_PLAN.md`; design, models used and limits: `TECHNICAL.md`; where things stand:
-`STATUS.md`.
+evidence. A task ships at level L4 or higher; the shipped tasks pass G1–G8 (level L5). Design,
+models used and limits: `TECHNICAL.md`; results and open items: `STATUS.md`; the build brief:
+`PROMPT.md`; the build log, with the proof for each item: `IMPLEMENTATION_PLAN.md`.
 
 ## Check it
 
@@ -24,14 +24,13 @@ FACTORY_VERIFY: PASS tasks=5 min_level=L5
 
 It builds the task images and runs each package's tests many times (do-nothing and reference
 runs, test-order variants, wrong implementations, mutants), so it takes a while. `STATUS.md` records
-the same command run in a fresh clone; `.github/workflows/verify.yml` holds it for GitHub Actions,
-which is switched off for now.
+the same command run in a fresh clone, with its time.
 
 ## Results
 
-Read from `reports/selection.json`, `reports/funnel.json`, the spend logs and each task's package
-and evidence (`output/tasks/<task>/`, `output/evidence/<task>/`). `scripts/results_table.py`
-writes the tables below, and `tests/test_readme.py` fails when they no longer match the evidence.
+Read from `reports/selection.json`, `reports/funnel.json` and each task's package and evidence
+(`output/tasks/<task>/`, `output/evidence/<task>/`). `scripts/results_table.py` writes the tables
+below, and `tests/test_readme.py` fails when they no longer match the evidence.
 
 | Task | Target mistake | Feature tests | Mutation score (G7) | G8 (independent solver) | Level |
 | --- | --- | --- | --- | --- | --- |
@@ -43,10 +42,8 @@ writes the tables below, and `tests/test_readme.py` fails when they no longer ma
 
 | Generation | From the evidence |
 | --- | --- |
-| Funnel | 165 proposed → 161 valid card → 63 novel → 63 spec → 58 solved → 55 tests → 55 packaged → 7 gates → 5 selected |
+| Funnel | 165 proposed → 161 valid cards → 63 novel → 63 specs → 58 solved → 55 with tests → 55 packaged → 7 passed the gates → 5 selected |
 | Yield | 5 shipped of 165 proposed (3.0%) |
-| Model spend, all runs so far | $93.68 (`reports/cost.jsonl` and `reports/manual_fixes.jsonl`) |
-| Cost per shipped task | $18.74 |
 
 The selector takes tasks only from different subsystems, with different target mistakes, whose
 reference patches score 0.0 on each other's tests and touch functions at least
@@ -60,8 +57,24 @@ reference patches score 0.0 on each other's tests and touch functions at least
 | result-output-lines-and-stderr-lines-helpers | `click.testing.Result` | `testing.py`: `Result` | 1.0 | 1.0; 0.0, 0.0, 0.0, 0.0 |
 | show-full-help-page-on-usage-errors | `click.exceptions.UsageError` | `core.py`: `Context`; `exceptions.py`: `UsageError` | 1.0 | 1.0; 0.0, 0.0, 0.0, 0.0 |
 
-L6 also needs G9 and G10. Both ran live on every task and failed, and G11's agents could not start
-without network (`STATUS.md`, "Still open").
+`TECHNICAL.md` explains each gate and level; `STATUS.md` lists what is still open.
+
+## What is where
+
+- `factory/`: the pipeline: stages, gates, the verifier and the adapters for click and zod.
+- `output/tasks/`: the shipped packages. `output/evidence/`: gate evidence for every packaged
+  candidate, shipped or rejected (`reports/selection.json`, `reports/rejections.json`).
+- `output/harbor_runs/`: the organisers' `harbor run` command with the nop and oracle agents on
+  each shipped package (`scripts/harbor_matrix.sh`); every run gives the expected reward.
+- `reports/`: run evidence (funnel, selection, rejections, the base-suite probe, the image, Harbor
+  mechanics, novelty searches, the fresh-run delta). `reports/rebuild/` is the final rebuild;
+  `reports/golden/`, `reports/scripted_demo/` and `reports/scripted_hardening/` come from fixture
+  and scripted runs.
+- `cache/llm/`: the cached model replies that `make verify` and `make reproduce` replay.
+- `targets/zod/`: the same factory on [colinhacks/zod](https://github.com/colinhacks/zod)
+  (TypeScript, vitest); no zod task ships (`STATUS.md`, "Zod").
+- `scripts/check_docs.py`: part of `make check`; it fails when a number in these docs does not
+  match its evidence.
 
 ## Requirements
 
@@ -110,7 +123,7 @@ FACTORY_VERIFY: FAIL <reasons>
 
 Every model role, its model ID, its provider and its token limit are in `factory.toml`
 (`[providers.*]`, `[roles.*]`, `[prices]`); the code names no model. The key is read from the
-environment variable each provider names (`ANTHROPIC_API_KEY` today), never from a file the
+environment variable each provider names (`ANTHROPIC_API_KEY`), never from a file the
 factory reads. If you keep it in a git-ignored `.env`, export it for that command only:
 
 ```bash
@@ -126,11 +139,10 @@ replays it for free.
 | Target | What it does |
 | --- | --- |
 | `make check` | lint, format check and the factory's unit tests (Docker needed, a few minutes) |
-| `make status` | milestone table |
 | `make probe` | runs the base suite in the environment image; writes `reports/probe.json` |
 | `make generate` | five tasks with a live model (needs a key) |
 | `make verify` | the single-line verdict above (no key) |
-| `make reproduce` | rebuilds the shipped packages from the LLM cache and compares content hashes |
+| `make reproduce` | rebuilds the shipped packages from the LLM cache and compares content hashes (not yet run end to end on the shipped tasks) |
 | `make pipeline TARGET=<t>` | runs `make install <t>` inside the pipeline container |
 
 The `factory` CLI (`.venv/bin/python -m factory <command> --help`) also runs single steps:

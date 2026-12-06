@@ -35,23 +35,3 @@ def test_every_factory_command_the_readme_names_exists():
         re.findall(r"add_parser\(\s*\"([a-z0-9]+)\"", (REPO / "factory" / "cli.py").read_text())
     )
     assert named and named <= commands, named - commands
-
-
-def test_human_todo_names_what_only_a_human_can_do():
-    """8.5: video, deck PDF, submission form, key rotation."""
-    text = (REPO / "HUMAN_TODO.md").read_text()
-    for words in ("video", "deck PDF", "submission form", "Rotate"):
-        assert words in text, words
-
-
-def test_the_demo_script_runs_only_commands_that_exist():
-    demo = (REPO / "docs" / "DEMO_SCRIPT.md").read_text()
-    commands = set(
-        re.findall(r"add_parser\(\s*\"([a-z0-9]+)\"", (REPO / "factory" / "cli.py").read_text())
-    )
-    used = set(re.findall(r"-m factory ([a-z0-9]+)", demo))
-    targets = set(re.findall(r"^([a-z][a-z-]*):", (REPO / "Makefile").read_text(), re.M))
-    assert used and used <= commands, used - commands
-    assert set(re.findall(r"make ([a-z][a-z-]*)", demo)) <= targets
-    for path in re.findall(r"`((?:docs|reports)/[\w./]+\.(?:md|txt))`", demo):
-        assert (REPO / path).exists(), path

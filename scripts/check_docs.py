@@ -1,8 +1,8 @@
 """Check the docs against the evidence (plan 8.4, 8.10; PROMPT.md 8, rule 3: no number without
 evidence).
 
-Checked: README.md, TECHNICAL.md, docs/BRIEF.txt, docs/STACK.txt, docs/DEMO_SCRIPT.md and
-docs/DECK_OUTLINE.md. BRIEF and STACK must also be at most 1,024 characters.
+Checked: README.md, TECHNICAL.md, docs/BRIEF.txt and docs/STACK.txt. BRIEF and STACK must also be
+at most 1,024 characters.
 
 Every number in a doc (digits with any sign, `$`, `%`, unit or ordinal attached, and cardinal
 number words) must sit inside a phrase listed for that doc in docs/numbers.json. The phrase's
@@ -44,7 +44,7 @@ LIMIT = 1024
 HAND_WRITTEN = ("reports/manual_fixes.jsonl",)
 MAX_ROUNDING = 0.05  # a rounded number may differ from its source by at most 5%
 LIMITED = ("docs/BRIEF.txt", "docs/STACK.txt")
-DOCS = ("README.md", "TECHNICAL.md", *LIMITED, "docs/DEMO_SCRIPT.md", "docs/DECK_OUTLINE.md")
+DOCS = ("README.md", "TECHNICAL.md", *LIMITED)
 _CARDINALS = (
     "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen "
     "sixteen seventeen eighteen nineteen twenty"
